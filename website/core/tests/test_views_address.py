@@ -282,7 +282,7 @@ class TestBaseAddressViewGetContextData:
 
         view.get_context_data()
 
-        mocks["fetch"].assert_called_once_with(ADDRESS, ADDRESS, light=True, permission=0)
+        mocks["fetch"].assert_called_once_with(ADDRESS, ADDRESS, light=True, permission=0, direct=False)
 
     def test_states_the_signed_in_readers_class_to_the_engine(self, mocker):
         """**The class signal, and this is the layer that knows it.**
@@ -454,7 +454,7 @@ class TestBaseAddressViewGetContextData:
 
         context = view.get_context_data()
 
-        mocks["fetch"].assert_called_once_with(ADDRESS, ADDRESS, light=True, permission=0)
+        mocks["fetch"].assert_called_once_with(ADDRESS, ADDRESS, light=True, permission=0, direct=False)
         assert context["account"] is sentinel
 
     def test_single_address_writes_address_key_not_bundle(self, mocker):
@@ -588,6 +588,8 @@ class TestBaseAddressViewGetContextData:
             "fiat",
             # Keyed too: the entry name carries `-notips` when it is off.
             "show_tooltips",
+            # Keyed too: the entry name carries `-direct` when it is on.
+            "direct_prices",
             "live_holdings",
         }
         assert set(context.keys()) == expected

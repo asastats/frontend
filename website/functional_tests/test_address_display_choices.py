@@ -98,6 +98,14 @@ class DisplayChoicesMixin:
             self.browser.find_element(By.CSS_SELECTOR, ".hidden-note").is_displayed()
         )
 
+        # "Unhide all" in the note, without opening the row; it lasts.
+        self.hide_first_asset()
+        self.browser.find_element(By.CSS_SELECTOR, ".hidden-unhide").click()
+        self.assertFalse(self.row_hidden(asset_id))
+        reload()
+        self.wait_for_display()
+        self.assertFalse(self.row_hidden(asset_id))
+
     def check_threshold(self):
         field = self.browser.find_element(By.ID, "dc-below")
         field.clear()

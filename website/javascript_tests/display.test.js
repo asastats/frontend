@@ -47,7 +47,8 @@ function mount({ buttons = false, main = true, head = true, note = true } = {}) 
     "</div>" +
     (note
       ? '<p class="hidden-note" hidden><span class="hidden-count"></span> ' +
-        '<button type="button" class="hidden-reveal">Show</button></p>'
+        '<button type="button" class="hidden-reveal">Show</button> ' +
+        '<button type="button" class="hidden-unhide" hidden>Unhide all</button></p>'
       : "") +
     "</div>";
   document.body.innerHTML = main ? `<main>${html}</main>` : html;
@@ -233,6 +234,23 @@ describe("hidden assets", () => {
     expect($(".hidden-note").hidden).toBe(true);
     $("#f2 [data-hide-asset]").click();
     expect($("#f2").hidden).toBe(true);
+    expect(text(".hidden-reveal")).toBe("Show");
+  });
+
+  test("unhide all brings back this page's assets and keeps other pages'", () => {
+    mount();
+    localStorage.setItem("hiddenassets", '["1", "3", "99"]');
+    localStorage.setItem("hidebelow", "1");
+    load();
+    expect($(".hidden-unhide").hidden).toBe(false);
+    $(".hidden-reveal").click();
+    $(".hidden-unhide").click();
+    expect(localStorage.getItem("hiddenassets")).toBe('["99"]');
+    expect($("#f1").hidden).toBe(false);
+    expect($("#f3").hidden).toBe(false);
+    // The threshold is not a hand-hidden asset: it stays, with no Unhide all.
+    expect($("#f2").hidden).toBe(true);
+    expect($(".hidden-unhide").hidden).toBe(true);
     expect(text(".hidden-reveal")).toBe("Show");
   });
 

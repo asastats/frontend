@@ -664,6 +664,62 @@ class TestCacheIsKeyedOnTheTooltips:
 
 
 @pytest.mark.django_db
+class TestCacheIsKeyedOnDirectPrices:
+    """Direct-pools-only prices change the payload, so they are in the key."""
+
+    MARKER = "Priced from direct ALGO pools only."
+
+    @staticmethod
+    def _direct_user(username, direct, permission=ASASTATSER, layout=""):
+        user = _user(username, permission=permission, layout=layout)
+        user.profile.direct_prices = direct
+        user.profile.save()
+        return user
+
+    def test_a_direct_page_is_not_served_to_a_routed_reader(self, payload):
+        cache.clear()
+        direct_html = _render(self._direct_user("directkey-1", True), payload)
+        routed_html = _render(self._direct_user("directkey-2", False), payload)
+
+        assert self.MARKER in direct_html
+        assert self.MARKER not in routed_html
+
+    def test_direct_readers_still_share_an_entry(self, payload):
+        cache.clear()
+        first = _render(self._direct_user("directkey-3", True), payload)
+        second = _render(self._direct_user("directkey-4", True), payload)
+
+        assert first == second
+
+    def test_below_asastatser_the_setting_is_ignored(self, payload):
+        cache.clear()
+        html = _render(self._direct_user("directkey-5", True, permission=INTRO), payload)
+
+        assert self.MARKER not in html
+
+    def test_the_dynamic_page_carries_the_label_too(self, payload):
+        cache.clear()
+        html = _render(self._direct_user("directkey-6", True, layout="dynamic"), payload)
+
+        assert self.MARKER in html
+
+    def test_the_engine_is_asked_for_direct_prices(self, payload):
+        cache.clear()
+        user = self._direct_user("directkey-7", True)
+        p1, p2, p3, p4 = _render_patches(payload)
+        with p1 as mocked, p2, p3, p4:
+            _client_for(user).get(f"/{ADDRESS}")
+
+        assert mocked.call_args.kwargs["direct"] is True
+
+    def test_signed_out_and_profileless_readers_get_routed_prices(self):
+        user = mock.Mock(is_authenticated=True, spec=["is_authenticated"])
+
+        assert core.views._uses_direct_prices(user) is False
+        assert core.views._uses_direct_prices(None) is False
+
+
+@pytest.mark.django_db
 class TestCacheIsKeyedOnTheAppClient:
     """The ASA Stats app and a browser never share an address page entry."""
 

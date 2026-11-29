@@ -162,7 +162,9 @@ def price_candles(asset_id, params):
     ).json()
 
 
-def fetch_serialized_account(value, addresses="", light=False, permission=0):
+def fetch_serialized_account(
+    value, addresses="", light=False, permission=0, direct=False
+):
     """Return serialized_data for a single address or a bundle.
 
     **Two endpoints, one shape apart.** `light=True` asks
@@ -182,6 +184,8 @@ def fetch_serialized_account(value, addresses="", light=False, permission=0):
     :type light: bool
     :param permission: the reader's class, for the engine to size admission by
     :type permission: int
+    :param direct: price from direct ALGO pools only (light payload only)
+    :type direct: bool
     """
     # **Set here, never taken from the browser.** This layer holds the
     # deployment credential and is the only party that knows who the reader is.
@@ -189,6 +193,8 @@ def fetch_serialized_account(value, addresses="", light=False, permission=0):
     params = {"addresses": addresses} if addresses else {}
     if permission:
         params["permission"] = permission
+    if direct and light:
+        params["pricing"] = "direct"
     params = params or None
     path = f"/api/v2/internal/accounts/{value}/"
     if light:

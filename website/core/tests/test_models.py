@@ -2807,6 +2807,23 @@ class TestCoreModelsProfilePreferredLayout:
         assert Profile(permission=intro).can_sync_display_choices() is True
         assert Profile(permission=intro - 1).can_sync_display_choices() is False
 
+    def test_core_models_profile_can_access_direct_prices_from_asastatser(self):
+        asastatser = SUBSCRIPTION_TIER_PERMISSIONS["Asastatser"]
+        assert Profile(permission=asastatser).can_access_direct_prices() is True
+        assert Profile(permission=asastatser - 1).can_access_direct_prices() is False
+
+    def test_core_models_profile_uses_direct_prices_needs_choice_and_tier(self):
+        asastatser = SUBSCRIPTION_TIER_PERMISSIONS["Asastatser"]
+        assert Profile(permission=asastatser).uses_direct_prices() is False
+        assert (
+            Profile(permission=asastatser, direct_prices=True).uses_direct_prices()
+            is True
+        )
+        assert (
+            Profile(permission=asastatser - 1, direct_prices=True).uses_direct_prices()
+            is False
+        )
+
     def test_core_models_profile_display_choices_default_is_empty(self):
         assert Profile().display_choices == {}
 

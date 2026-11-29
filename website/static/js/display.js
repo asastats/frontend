@@ -369,6 +369,7 @@
   function paintRows() {
     var count = 0;
     var value = 0;
+    var byHandHere = 0;
     var all = rows();
     // With nothing hidden the note (and its toggle) goes, so "Show" can't stick.
     if (!all.some(isHidden)) reveal = false;
@@ -376,13 +377,14 @@
       var hidden = isHidden(row);
       row.toggleAttribute("data-user-hidden", hidden);
       row.hidden = hidden && !reveal;
+      var byHand = state.hidden.indexOf(assetId(row)) !== -1;
       if (hidden) {
         count += 1;
         value += rowValue(row);
       }
+      if (byHand) byHandHere += 1;
       var button = row.querySelector("[data-hide-asset]");
       if (button) {
-        var byHand = state.hidden.indexOf(assetId(row)) !== -1;
         button.textContent = byHand ? "Unhide asset" : "Hide asset";
         button.setAttribute("aria-pressed", byHand ? "true" : "false");
       }
@@ -395,6 +397,8 @@
         text.textContent =
           count + " asset" + (count === 1 ? "" : "s") + " hidden (" + fmt(value) + " ALGO)";
       }
+      var unhide = note.querySelector(".hidden-unhide");
+      if (unhide) unhide.hidden = byHandHere === 0;
       var toggle = note.querySelector(".hidden-reveal");
       if (toggle) {
         toggle.textContent = reveal ? "Hide them again" : "Show";
@@ -461,6 +465,15 @@
     write(next);
   }
 
+  /** Unhide every asset hidden by hand on this page; other pages keep theirs. */
+  function unhideHere() {
+    var here = rows().map(assetId);
+    var next = copy();
+    next.hidden = next.hidden.filter(function (id) { return here.indexOf(id) === -1; });
+    reveal = false;
+    write(next);
+  }
+
   function onClick(event) {
     // A second run of this script binds again; only the latest instance acts.
     if (window.asastatsDisplay !== api) return;
@@ -470,6 +483,11 @@
     if (hide) {
       event.preventDefault();
       toggleHidden(hide.getAttribute("data-hide-asset"));
+      return;
+    }
+    if (target.closest(".hidden-unhide")) {
+      event.preventDefault();
+      unhideHere();
       return;
     }
     if (target.closest(".hidden-reveal")) {

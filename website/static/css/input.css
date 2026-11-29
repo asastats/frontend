@@ -3817,7 +3817,8 @@
   color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
 }
 .dynamic-page .hidden-note { font-size: 0.78rem; }
-.hidden-reveal { cursor: pointer; }
+.hidden-reveal, .hidden-unhide { cursor: pointer; }
+.hidden-unhide { margin-left: 0.5rem; }
 /* A hidden asset the reader has brought back to unhide stays marked as hidden. */
 .fitem[data-user-hidden]:not([hidden]) { opacity: 0.6; }
 .fitem[data-user-hidden]:not([hidden]):hover,

@@ -37,7 +37,7 @@ class TestApMainFunctions:
         returned = fetch_and_serialize_account(value, addresses)
         assert returned == mocked_fetch.return_value
         mocked_fetch.assert_called_once_with(
-            mocked_bundle.return_value, addresses, light=False, permission=0
+            mocked_bundle.return_value, addresses, light=False, permission=0, direct=False
         )
 
     def test_api_main_fetch_and_serialize_account_serves_a_fresh_snapshot(self, mocker):
@@ -53,13 +53,23 @@ class TestApMainFunctions:
         mocked_fetch.assert_not_called()
         mocked_annotate.assert_called_once_with(1, [])
 
+    def test_api_main_fetch_and_serialize_account_passes_direct_on(self, mocker):
+        mocked_snapshot = mocker.patch("api.main.live.snapshot")
+        mocked_fetch = mocker.patch("api.main.fetch_serialized_account")
+        value = API_EXAMPLE_ADDRESS1
+
+        fetch_and_serialize_account(value, value, light=True, fresh=True, direct=True)
+
+        mocked_snapshot.assert_not_called()
+        assert mocked_fetch.call_args.kwargs["direct"] is True
+
     def test_api_main_fetch_and_serialize_account_for_single_address(self, mocker):
         value = API_EXAMPLE_ADDRESS1
         mocked_bundle = mocker.patch("api.main.bundle_from_addresses")
         mocked_fetch = mocker.patch("api.main.fetch_serialized_account")
         returned = fetch_and_serialize_account(value, value)
         assert returned == mocked_fetch.return_value
-        mocked_fetch.assert_called_once_with(value, value, light=False, permission=0)
+        mocked_fetch.assert_called_once_with(value, value, light=False, permission=0, direct=False)
         mocked_bundle.assert_not_called()
 
     def test_api_main_fetch_and_serialize_account_asks_for_light_records(self, mocker):

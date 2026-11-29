@@ -92,6 +92,43 @@
     </div>
   </section>
 
+  <section class="rounded-box border border-base-300 bg-base-100" id="id-section-directprices">
+    <div class="border-b border-base-300 px-5 py-4">
+      <h2 class="text-base font-medium">Price source</h2>
+    </div>
+    <div class="space-y-4 px-5 py-5">
+      <p class="max-w-prose text-sm text-base-content/70">Price assets on an address page only from their direct ALGO pools, never through another asset's pool. Limit orders still count. An asset with no direct ALGO pool shows as having no direct price. Price charts and Historic stay as they are.</p>
+    {% if can_access_directprices %}
+    <form method="post" action="{% url 'profile_settings' %}"
+      hx-post="{% url 'profile_settings' %}"
+      hx-target="#id-section-directprices"
+      hx-select="#id-section-directprices"
+      hx-swap="outerHTML">
+      {% csrf_token %}
+      <input type="hidden" name="section" value="directprices">
+      <label class="flex cursor-pointer items-center gap-3">
+        {{ directprices_form.direct_prices }}
+        <span class="text-sm">Direct ALGO pools only</span>
+      </label>
+      <div class="mt-4">
+        <button type="submit" class="btn btn-primary" id="id_save_directprices">Save</button>
+      </div>
+      {% include "snippets/messages_section.html" with section="directprices" %}
+    </form>
+    {% else %}
+    {% if PURCHASE_HIDDEN %}<div title="Available from the Asastatser tier">{% else %}<a href="{% url 'subscriptions' %}" class="link link-hover" title="Available from the Asastatser tier — open subscriptions">{% endif %}
+      <div>
+        <label class="flex items-center gap-3">
+          <input type="checkbox" class="checkbox" disabled aria-disabled="true">
+          <span class="text-sm">Direct ALGO pools only</span>
+        </label>
+        <span class="mt-1 block text-xs text-base-content/60">Choosing the price source is available from the <span class="text-primary">Asastatser</span> tier.{% if not PURCHASE_HIDDEN %} Tap to upgrade.{% endif %}</span>
+      </div>
+    {% if PURCHASE_HIDDEN %}</div>{% else %}</a>{% endif %}
+    {% endif %}
+    </div>
+  </section>
+
   <section class="rounded-box border border-base-300 bg-base-100" id="id-section-explorer">
     <div class="border-b border-base-300 px-5 py-4">
       <h2 class="text-base font-medium">Explorer</h2>

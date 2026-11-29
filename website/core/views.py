@@ -55,6 +55,7 @@ from core.context_processors import load_typefaces
 from core.forms import (
     DeactivateProfileForm,
     ProfileBundleNameForm,
+    ProfileDirectPricesForm,
     ProfileExplorerForm,
     ProfileFiatForm,
     ProfileFormSet,
@@ -430,6 +431,9 @@ class BaseAddressView(TemplateView):
     #: The reader's tooltip setting, set by ``dispatch`` and part of the cache key.
     show_tooltips = True
 
+    #: Direct-pools-only prices, set by ``dispatch`` and part of the cache key.
+    direct_prices = False
+
     def dispatch(self, request, *args, **kwargs):
         """Validate URL value, resolve any bundle, render through the layout's
         own cache entry.
@@ -485,6 +489,7 @@ class BaseAddressView(TemplateView):
         self.layout = layout_for_user(getattr(request, "user", None))
         self.fiat = fiat_for_user(getattr(request, "user", None))
         self.show_tooltips = _shows_tooltips(getattr(request, "user", None))
+        self.direct_prices = _uses_direct_prices(getattr(request, "user", None))
         self.live_holdings = self._live_holdings(url_value)
         key_prefix = (
             f"layout-{self.layout}-{self._entitlement_key(request)}"
@@ -493,6 +498,8 @@ class BaseAddressView(TemplateView):
         # Only when off, so every existing entry keeps its key.
         if not self.show_tooltips:
             key_prefix = f"{key_prefix}-notips"
+        if self.direct_prices:
+            key_prefix = f"{key_prefix}-direct"
         if app_cache_prefix(request):
             key_prefix = f"{app_cache_prefix(request)}-{key_prefix}"
         cached = cache_page(self.cache_timeout, key_prefix=key_prefix)(super().dispatch)
@@ -627,6 +634,7 @@ class BaseAddressView(TemplateView):
         context["compact"] = layout_compact(self.layout)
         context["fiat"] = self.fiat
         context["show_tooltips"] = self.show_tooltips
+        context["direct_prices"] = self.direct_prices
 
         # Not reader-derived: a property of the addresses, identical for
         # everyone looking at them. In the key as well, so the markup and the
@@ -646,6 +654,7 @@ class BaseAddressView(TemplateView):
             self.addresses,
             light=True,
             permission=getattr(profile, "permission", 0) or 0,
+            direct=self.direct_prices,
         )
 
         # Address list for template URL helpers. We keep the legacy key
@@ -689,6 +698,19 @@ def _shows_tooltips(user):
         return True
     profile = getattr(user, "profile", None)
     return profile is None or profile.show_tooltips
+
+
+def _uses_direct_prices(user):
+    """Return whether `user`'s address pages are priced from direct pools only.
+
+    :param user: request's user, or None
+    :type user: :class:`User`
+    :return: bool
+    """
+    if not getattr(user, "is_authenticated", False):
+        return False
+    profile = getattr(user, "profile", None)
+    return profile is not None and profile.uses_direct_prices()
 
 
 def _no_browser_cache(response):
@@ -1468,6 +1490,8 @@ class ProfileSettingsView(View):
             "liverefresh_form": ProfileLiveRefreshForm(instance=profile),
             "fiat_form": ProfileFiatForm(instance=profile),
             "tooltips_form": ProfileTooltipsForm(instance=profile),
+            "directprices_form": ProfileDirectPricesForm(instance=profile),
+            "can_access_directprices": profile.can_access_direct_prices(),
             "can_access_liverefresh": profile.can_access_live_refresh(),
             # The refilling bucket's terms, or None where there is no limit.
             # The settings page turns it into the upgrade prompt; see
@@ -1554,6 +1578,20 @@ class ProfileSettingsView(View):
                 return redirect("profile_settings")
             context = self._context(request)
             context["tooltips_form"] = form
+            return render(request, self.template_name, context)
+
+        if section == "directprices":
+            if not profile.can_access_direct_prices():
+                return subscriptions_redirect(request, "profile_settings")
+            form = ProfileDirectPricesForm(data=request.POST, instance=profile)
+            if form.is_valid():
+                form.save()
+                messages.success(
+                    request, "Price source preference saved.", extra_tags="directprices"
+                )
+                return redirect("profile_settings")
+            context = self._context(request)
+            context["directprices_form"] = form
             return render(request, self.template_name, context)
 
         if section == "fiat":
@@ -2121,6 +2159,8 @@ class SwapEntryView(TemplateView):
         if (
             profile is not None
             and profile.live_refresh
+            # its pushes are routed prices; the reload re-renders direct ones
+            and not profile.uses_direct_prices()
             and profile.can_access_live_refresh(len(addresses))
             and _can_poll_liverefresh(user, addresses)
             and not widget_hidden(self.request, "liverefresh")

@@ -157,6 +157,10 @@
 {% if system.information %}
 <p class="band-note" role="status">{{ system.information }}</p>
 {% endif %}
+{# The cache key carries `direct_prices`. #}
+{% if direct_prices %}
+<p class="band-note">Priced from direct ALGO pools only. <a href="{% url 'profile_settings' %}#id-section-directprices">Change</a></p>
+{% endif %}
 {% if processing_tax %}
 <p class="band-note" role="status">Your tax report is being processed.</p>
 {% endif %}

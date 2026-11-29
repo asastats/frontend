@@ -7541,6 +7541,40 @@ rebuilt the untouched `input.css` to identical bytes first, so the diff in
   when open. Without that, a revealed list gives no sign of which rows are
   still on the hidden list.
 
+### `website/core/views.py` direct-pools-only prices, `Profile.direct_prices` (2026-11-29)
+
+User request #12: price an address page from direct ALGO pools only, never
+routed through another asset's pool. Decided with the user on 2026-11-29:
+everything on the address page except Historic; Asastatser and up; limit orders
+still count; an asset left without a price shows "no direct price". The engine
+half is in `backend/docs/logbook.md` under the same date
+(`Carrier(direct_only=...)`, `pricing=direct`).
+
+- `Profile.direct_prices` (migration core 0017) is the choice;
+  `uses_direct_prices()` is the choice *and* the tier, so a lapsed subscriber
+  falls back to routed prices without the field being cleared.
+- The address page cache key gets `-direct` only when it is on (the same
+  pattern as `-notips`), so every existing entry keeps its key. The engine
+  keeps its own entry too (`<key>:light:direct`).
+- `api.client.fetch_serialized_account(direct=True)` sends `pricing=direct`
+  only on the light (`batched`) path. `fetch_and_serialize_account` never
+  serves the live snapshot for a direct request, because that snapshot is
+  routed.
+- **Live refresh stands down for a direct reader** (`SwapEntryView`): its
+  pushes are routed re-prices of the page. The 60-second reload in `address.js`
+  takes over and re-renders from the direct payload. Making live refresh carry
+  a direct series would mean a second live pass per page.
+- The label "Priced from direct ALGO pools only. Change" sits under the total
+  in both designs. In the dynamic one it uses `band-note` and a bare `<a>`,
+  because `test_dynamic_design_classes` refuses classes that aren't declared in
+  `input.css`; `.dynamic-page .band-note a` underlines it (`style.tw.css`
+  rebuilt).
+- A "no direct price" row arrives as a not-evaluated row with reason
+  `no-direct` and its note. `nonval.html` hides the "Help evaluate this asset"
+  button for it: the asset is fine, the reader chose a stricter source.
+- Not covered: price charts (and P&L) read stored price history, which is
+  routed; the settings text says charts and Historic stay as they are.
+
 ### `website/static/js/display.js` reveal reset, `website/templates/address.html` display choices row (2026-11-29)
 
 Two failures from the user's first functional run:
@@ -7555,3 +7589,19 @@ Two failures from the user's first functional run:
   to a second line, 34px below the rest. The display choices now have their own
   full-width line under the original row, which is back to what it was.
   `#dc-below` is `w-24` (`style.tw.css` rebuilt).
+
+### `website/templates/snippets/hidden_note.html` "Unhide all" (2026-11-29)
+
+The user (signed in) hid an asset, reloaded, pressed "Show" and expected the
+asset to be back for good; every reload hid it again. "Show" only reveals the
+hidden rows for that page view, and the real control, "Unhide asset", sits in
+the row's body, so a reader has to open the row to find it. Nothing was wrong
+with storage or the account sync (a jsdom replay of hide, reload, Show,
+Unhide asset, reload kept it shown).
+
+The note now carries an "Unhide all" button, shown while any asset on this
+page is hidden by hand. It removes this page's assets from the hidden list and
+leaves the ids hidden on other addresses alone, because the list is global.
+"Hide under" is a threshold, not a hidden asset, so it stays and does not show
+the button. A button in each row's summary was rejected: both designs lay the
+summary out as a grid of named areas, and an extra child breaks it.

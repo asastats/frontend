@@ -18,6 +18,7 @@ from core.forms import (
     CustomSignupForm,
     DeactivateProfileForm,
     ProfileBundleNameForm,
+    ProfileDirectPricesForm,
     ProfileFormSet,
     ProfileLiveRefreshForm,
     ProfileTooltipsForm,
@@ -1192,6 +1193,62 @@ class ProfileSettingsPageTest(TestCase):
         self.user.profile.refresh_from_db()
         assert self.user.profile.show_tooltips is True
 
+    def test_settings_page_directprices_post_saves_for_asastatser(self):
+        self.user.profile.permission = SUBSCRIPTION_TIER_PERMISSIONS["Asastatser"]
+        self.user.profile.save()
+        with mock.patch("core.forms.swap_routers", return_value=[("folks", "Folks")]):
+            response = self.client.post(
+                reverse("profile_settings"),
+                data={"section": "directprices", "direct_prices": "on"},
+            )
+        self.assertRedirects(response, reverse("profile_settings"))
+        self.user.profile.refresh_from_db()
+        assert self.user.profile.direct_prices is True
+        tags = [m.extra_tags for m in get_messages(response.wsgi_request)]
+        assert tags == ["directprices"]
+
+    def test_settings_page_directprices_post_redirects_below_asastatser(self):
+        self.user.profile.permission = SUBSCRIPTION_TIER_PERMISSIONS["Asastatser"] - 1
+        self.user.profile.save()
+        with mock.patch("core.forms.swap_routers", return_value=[("folks", "Folks")]):
+            response = self.client.post(
+                reverse("profile_settings"),
+                data={"section": "directprices", "direct_prices": "on"},
+            )
+        assert "subscriptions" in response.url
+        self.user.profile.refresh_from_db()
+        assert self.user.profile.direct_prices is False
+
+    def test_settings_page_directprices_post_invalid_rerenders_bound_form(self):
+        self.user.profile.permission = SUBSCRIPTION_TIER_PERMISSIONS["Asastatser"]
+        self.user.profile.save()
+        with mock.patch("core.forms.swap_routers", return_value=[("folks", "Folks")]):
+            with mock.patch.object(
+                ProfileDirectPricesForm, "is_valid", return_value=False
+            ):
+                response = self.client.post(
+                    reverse("profile_settings"), data={"section": "directprices"}
+                )
+        self.assertTemplateUsed(response, "profile_settings.html")
+        assert response.context["directprices_form"].is_bound
+
+    def test_settings_page_directprices_section_for_asastatser(self):
+        self.user.profile.permission = SUBSCRIPTION_TIER_PERMISSIONS["Asastatser"]
+        self.user.profile.save()
+        with mock.patch("core.forms.swap_routers", return_value=[("folks", "Folks")]):
+            response = self.client.get(reverse("profile_settings"))
+        content = response.content.decode()
+        assert 'id="id-section-directprices"' in content
+        assert 'name="direct_prices"' in content
+
+    def test_settings_page_directprices_section_teases_below_asastatser(self):
+        with mock.patch("core.forms.swap_routers", return_value=[("folks", "Folks")]):
+            response = self.client.get(reverse("profile_settings"))
+        content = response.content.decode()
+        assert 'id="id-section-directprices"' in content
+        assert 'name="direct_prices"' not in content
+        assert "available from the <span class=\"text-primary\">Asastatser</span>" in content
+
     def test_settings_page_renders_the_tooltips_section(self):
         with mock.patch("core.forms.swap_routers", return_value=[("folks", "Folks")]):
             response = self.client.get(reverse("profile_settings"))
@@ -1592,6 +1649,22 @@ class SwapEntryViewTest(TestCase):
             address=self.address,
             canonical_address=self.address,
         )
+
+        self.assertContains(self.client.get(self.url), "id-liverefresh")
+
+    def test_swap_entry_liverefresh_stands_down_for_direct_prices(self):
+        """Its pushes are routed prices; the reload re-renders direct ones."""
+        self._login()
+        profile = self.user.profile
+        profile.live_refresh = True
+        profile.permission = SUBSCRIPTION_TIER_PERMISSIONS["Asastatser"]
+        profile.direct_prices = True
+        profile.save()
+
+        self.assertNotContains(self.client.get(self.url), "id-liverefresh")
+
+        profile.direct_prices = False
+        profile.save()
 
         self.assertContains(self.client.get(self.url), "id-liverefresh")
 

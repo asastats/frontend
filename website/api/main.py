@@ -133,7 +133,9 @@ def resolved_nft_links(serialized_data):
     }
 
 
-def fetch_and_serialize_account(value, addresses, light=False, permission=0, fresh=False):
+def fetch_and_serialize_account(
+    value, addresses, light=False, permission=0, fresh=False, direct=False
+):
     """Fetch and serialize an account for a single address or a bundle.
 
     ``value`` is the URL path segment as the visitor supplied it: a single
@@ -163,6 +165,8 @@ def fetch_and_serialize_account(value, addresses, light=False, permission=0, fre
         :func:`api.client.fetch_serialized_account`. The address page does; this
         app's own JSON API does not, because that is the shared contract.
     :type light: bool
+    :param direct: price from direct ALGO pools only; never from a snapshot
+    :type direct: bool
     :var serialized: the engine's payload for ``value``
     :type serialized: dict
     """
@@ -174,10 +178,10 @@ def fetch_and_serialize_account(value, addresses, light=False, permission=0, fre
     # `pid` is the website's identifier for a position and the engine does not
     # emit it, so a path that skipped this would serve positions with no
     # identity - the failure recorded above, arriving by a new route.
-    serialized = live.snapshot(value, addresses) if fresh else None
+    serialized = live.snapshot(value, addresses) if fresh and not direct else None
     if serialized is None:
         serialized = fetch_serialized_account(
-            value, addresses, light=light, permission=permission
+            value, addresses, light=light, permission=permission, direct=direct
         )
     for item in serialized.get("asaitems") or ():
         annotate_positions((item.get("asset") or {}).get("id"), item.get("programs"))

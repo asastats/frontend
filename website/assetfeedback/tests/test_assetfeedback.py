@@ -332,6 +332,26 @@ class TestNonvalButton:
         )
         assert f'hx-get="/asset-feedback/{ASSET}/' in html
 
+    def test_no_direct_price_row_shows_its_note_and_no_button(self):
+        """A choice of the reader's, not an asset anybody needs to evaluate."""
+        html = render_to_string(
+            "snippets/nonval.html",
+            {
+                "notevals": [
+                    {
+                        "id": ASSET,
+                        "asset": {"id": ASSET, "name": "A", "decimals": 0},
+                        "amount": 1,
+                        "programs": [],
+                        "reason": "no-direct",
+                        "note": "No direct price",
+                    }
+                ]
+            },
+        )
+        assert "No direct price" in html
+        assert "/asset-feedback/" not in html
+
     @pytest.mark.parametrize("reason", ["curated:suspicious", "pera:suspicious"])
     def test_label_is_escaped_and_changes_button_and_link_title(self, reason):
         html = render_to_string(

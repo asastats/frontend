@@ -259,6 +259,28 @@ class TestApiClientFunctions:
 
         assert mocked_request.call_args.kwargs["params"] is None
 
+    def test_api_client_fetch_serialized_account_asks_for_direct_prices(self, mocker):
+        value = API_EXAMPLE_ADDRESS1
+        mocked_request = mocker.patch("api.client._request")
+
+        fetch_serialized_account(value, light=True, direct=True)
+
+        mocked_request.assert_called_once_with(
+            "GET",
+            f"/api/v2/internal/accounts/{value}/batched",
+            params={"pricing": "direct"},
+        )
+
+    def test_api_client_fetch_serialized_account_direct_only_on_the_light_path(
+        self, mocker
+    ):
+        """The shared endpoint is a contract; direct pricing is the website's."""
+        mocked_request = mocker.patch("api.client._request")
+
+        fetch_serialized_account(API_EXAMPLE_ADDRESS1, direct=True)
+
+        assert mocked_request.call_args.kwargs["params"] is None
+
     def test_api_client_fetch_serialized_account_light_uses_the_batched_path(
         self, mocker
     ):

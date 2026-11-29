@@ -75,6 +75,8 @@ class Profile(models.Model):
     #: The address page's display choices, synced from the reader's browser.
     #: Shape enforced by `core.views_display.clean_choices`; {} = never synced.
     display_choices = models.JSONField(default=dict, blank=True)
+    #: Price from direct ALGO pools only, never routed ones (Asastatser and up).
+    direct_prices = models.BooleanField(default=False)
 
     #: Tokens issued before this moment are refused. Null means none are.
     #:
@@ -215,6 +217,20 @@ class Profile(models.Model):
         :return: Boolean
         """
         return self.permission >= SUBSCRIPTION_TIER_PERMISSIONS["Intro"]
+
+    def can_access_direct_prices(self):
+        """Return True if the user may price from direct ALGO pools only.
+
+        :return: Boolean
+        """
+        return self.permission >= SUBSCRIPTION_TIER_PERMISSIONS["Asastatser"]
+
+    def uses_direct_prices(self):
+        """Return True if the address page is priced from direct pools for this user.
+
+        :return: Boolean
+        """
+        return self.direct_prices and self.can_access_direct_prices()
 
     def can_access_explorer_setting(self):
         """Return True if the user may choose a preferred explorer.

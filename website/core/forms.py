@@ -422,6 +422,14 @@ class ProfileTooltipsForm(ModelForm):
         fields = ("show_tooltips",)
 
 
+class ProfileDirectPricesForm(ModelForm):
+    """Form for direct-pools-only prices; the view checks the tier before saving."""
+
+    class Meta:
+        model = Profile
+        fields = ("direct_prices",)
+
+
 class ProfileFiatForm(ModelForm):
     """Form for the fiat shown instead of USD; open to every authenticated reader."""
 
