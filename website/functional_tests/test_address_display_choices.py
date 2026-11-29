@@ -120,10 +120,12 @@ class DisplayChoicesMixin:
                 "function (row) { return row.hidden; });"
             )
         )
-        field.clear()
-        self.browser.execute_script(
-            "arguments[0].dispatchEvent(new Event('change', {bubbles: true}));", field
-        )
+        # The note names the limit and clears it, since no row button can.
+        note = self.browser.find_element(By.CSS_SELECTOR, ".hidden-note")
+        self.assertIn("under 1000000000 ALGO", note.text)
+        self.browser.find_element(By.CSS_SELECTOR, ".hidden-below-clear").click()
+        self.assertEqual(field.get_attribute("value"), "")
+        self.assertFalse(note.is_displayed())
 
     def check_masking(self, reload):
         self.press("dc-title")

@@ -366,10 +366,18 @@
     return algo.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
+  /** ", all under 1 ALGO": why rows the reader never hid by hand are gone. */
+  function belowNote(under, count) {
+    if (!under) return "";
+    var who = under === count ? (count === 1 ? "" : "all ") : under + " of them ";
+    return ", " + who + "under " + state.below + " ALGO";
+  }
+
   function paintRows() {
     var count = 0;
     var value = 0;
     var byHandHere = 0;
+    var underLimit = 0;
     var all = rows();
     // With nothing hidden the note (and its toggle) goes, so "Show" can't stick.
     if (!all.some(isHidden)) reveal = false;
@@ -381,6 +389,7 @@
       if (hidden) {
         count += 1;
         value += rowValue(row);
+        if (!byHand) underLimit += 1;
       }
       if (byHand) byHandHere += 1;
       var button = row.querySelector("[data-hide-asset]");
@@ -395,8 +404,11 @@
       var text = note.querySelector(".hidden-count");
       if (text) {
         text.textContent =
-          count + " asset" + (count === 1 ? "" : "s") + " hidden (" + fmt(value) + " ALGO)";
+          count + " asset" + (count === 1 ? "" : "s") + " hidden (" + fmt(value) + " ALGO)" +
+          belowNote(underLimit, count);
       }
+      var clear = note.querySelector(".hidden-below-clear");
+      if (clear) clear.hidden = underLimit === 0;
       var unhide = note.querySelector(".hidden-unhide");
       if (unhide) unhide.hidden = byHandHere === 0;
       var toggle = note.querySelector(".hidden-reveal");
@@ -488,6 +500,13 @@
     if (target.closest(".hidden-unhide")) {
       event.preventDefault();
       unhideHere();
+      return;
+    }
+    if (target.closest(".hidden-below-clear")) {
+      event.preventDefault();
+      var cleared = copy();
+      cleared.below = 0;
+      write(cleared);
       return;
     }
     if (target.closest(".hidden-reveal")) {

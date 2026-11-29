@@ -7605,3 +7605,18 @@ leaves the ids hidden on other addresses alone, because the list is global.
 "Hide under" is a threshold, not a hidden asset, so it stays and does not show
 the button. A button in each row's summary was rejected: both designs lay the
 summary out as a grid of named areas, and an extra child breaks it.
+
+### `website/static/js/display.js`, `website/templates/snippets/hidden_note.html`: the note names "Hide under" (2026-11-30)
+
+The user reported that an asset could not be unhidden: it came back hidden on
+every reload, whatever they did. The cause was the "Hide under" limit, not the
+hidden list. Nothing on the page said so: the note read only "N hidden", the
+row's button offered "Hide asset" (the asset was never hidden by hand), and
+"Unhide all" leaves the limit alone by design. The only way out was to find and
+clear the field in the toolbar.
+
+The note now says how many of the hidden rows the limit hides ("all under 1
+ALGO", "2 of them under 1 ALGO", or just "under 1 ALGO" for a single row) and
+offers `.hidden-below-clear` (Clear "Hide under"), which sets the limit to 0
+through the normal write, so the account sync gets it too. The row button is
+unchanged: a row under the limit can still be hidden by hand on top of it.

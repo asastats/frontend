@@ -48,7 +48,8 @@ function mount({ buttons = false, main = true, head = true, note = true } = {}) 
     (note
       ? '<p class="hidden-note" hidden><span class="hidden-count"></span> ' +
         '<button type="button" class="hidden-reveal">Show</button> ' +
-        '<button type="button" class="hidden-unhide" hidden>Unhide all</button></p>'
+        '<button type="button" class="hidden-unhide" hidden>Unhide all</button> ' +
+        '<button type="button" class="hidden-below-clear" hidden>Clear</button></p>'
       : "") +
     "</div>";
   document.body.innerHTML = main ? `<main>${html}</main>` : html;
@@ -199,7 +200,7 @@ describe("hidden assets", () => {
     load();
     expect($("#f2").hidden).toBe(true);
     expect($("#f3").hidden).toBe(false);
-    expect(text(".hidden-count")).toBe("1 asset hidden (0.50 ALGO)");
+    expect(text(".hidden-count")).toBe("1 asset hidden (0.50 ALGO), under 1 ALGO");
     expect(text("#f2 [data-hide-asset]")).toBe("Hide asset");
   });
 
@@ -207,7 +208,7 @@ describe("hidden assets", () => {
     mount();
     localStorage.setItem("hidebelow", "1000");
     load();
-    expect(text(".hidden-count")).toBe("3 assets hidden (97.50 ALGO)");
+    expect(text(".hidden-count")).toBe("3 assets hidden (97.50 ALGO), all under 1000 ALGO");
   });
 
   test("revealing shows hidden rows until asked to hide them again", () => {
@@ -252,6 +253,24 @@ describe("hidden assets", () => {
     expect($("#f2").hidden).toBe(true);
     expect($(".hidden-unhide").hidden).toBe(true);
     expect(text(".hidden-reveal")).toBe("Show");
+  });
+
+  test("the note names the limit and clears it", () => {
+    mount();
+    localStorage.setItem("hiddenassets", '["1"]');
+    localStorage.setItem("hidebelow", "1");
+    load();
+    expect(text(".hidden-count")).toBe(
+      "2 assets hidden (100.50 ALGO), 1 of them under 1 ALGO"
+    );
+    expect($(".hidden-below-clear").hidden).toBe(false);
+    $(".hidden-below-clear").click();
+    expect(localStorage.getItem("hidebelow")).toBeNull();
+    expect($("#dc-below").value).toBe("");
+    expect($("#f2").hidden).toBe(false);
+    expect($("#f1").hidden).toBe(true);
+    expect(text(".hidden-count")).toBe("1 asset hidden (100.00 ALGO)");
+    expect($(".hidden-below-clear").hidden).toBe(true);
   });
 
   test("a row's value falls back to the body cell, then to zero", () => {
