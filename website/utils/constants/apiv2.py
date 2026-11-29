@@ -377,6 +377,111 @@ VESTIGE_ASSET_PRICES_PARAMETERS = [
     ),
 ]
 
+PRICES_TAG = "Prices"
+PRICES_QUOTES = ("algo", "usd", "eur")
+PRICES_INTERVALS = ("5m", "15m", "1h", "4h", "1d", "1w")
+PRICES_MAX_CANDLES = 1000
+PRICES_DEFAULT_CANDLES = 500
+PRICES_MAX_ASSET_ID = 2**64 - 1
+#: Daily candles the keyless endpoint returns (user, 2026-11-29).
+PRICES_FREE_DAYS = 30
+#: Asset-row chart ranges as (interval, candles) (user, 2026-11-29).
+PRICES_CHART_RANGES = {"7d": ("1h", 168), "1y": ("1d", 365)}
+#: A range ending at or before `as_of` cannot change; docs/logbook.md, api/prices.py.
+PRICES_CLOSED_CACHE_SECONDS = 3600
+PRICES_OPEN_CACHE_SECONDS = 60
+PRICES_UNAVAILABLE_TEXT = "Price service unavailable."
+_PRICES_CANDLE_RULES = (
+    "Prices are per whole token. `quote` is `algo`, `usd` (USDC on Algorand) "
+    "or `eur` (USD converted at that day's exchange rate). Timestamps are unix "
+    "seconds, UTC.\n\n"
+    "Each candle: `t` is the bucket start (buckets are aligned to the epoch; "
+    "weeks start on Monday 00:00 UTC), `o` the price in force at the bucket "
+    "start, `h` and `l` the highest and lowest price in the bucket, `c` the "
+    "last one, and `n` the number of price changes in it. A price changes when "
+    "an asset's pool reserves change, so `n` measures activity, not trades.\n\n"
+    "A bucket with no price change is left out, unless `fill=true`: then it is "
+    "returned with the previous close and `n` 0. Prices are never made up "
+    "between changes. The last candle can still be open when "
+    "`t + interval > as_of`; `as_of` is the second up to which prices are "
+    "known.\n\n"
+    "An asset without a price history is answered with 404. If it has a pool "
+    "with ALGO or a stablecoin, pricing is scheduled and the message says so."
+)
+PRICES_CANDLES_DESCRIPTION = (
+    "Return an asset's price candles (OHLC), one page of them. `next` is the "
+    "`start` to send for the following page, or null on the last one.\n\n"
+    + _PRICES_CANDLE_RULES
+)
+PRICES_DAILY_DESCRIPTION = (
+    f"Return an asset's daily price candles for the last {PRICES_FREE_DAYS} "
+    "days. No token is needed. Calls are limited per IP address; the limit and "
+    "what is left of it are in the `X-RateLimit-Limit` and "
+    "`X-RateLimit-Remaining` response headers. Browsers may call it from any "
+    "origin. Other intervals and longer ranges are in `/api/v2/prices/{asset_id}"
+    "/candles/`, with a token.\n\n" + _PRICES_CANDLE_RULES
+)
+_PRICES_ASSET_PARAMETER = OpenApiParameter(
+    name="asset_id",
+    location=OpenApiParameter.PATH,
+    description="Asset identifier, 0 for ALGO.",
+    type=OpenApiTypes.INT,
+    examples=[OpenApiExample("goBTC", value=386192725)],
+)
+_PRICES_QUOTE_PARAMETER = OpenApiParameter(
+    name="quote",
+    description="Currency the prices are in.",
+    required=False,
+    type=OpenApiTypes.STR,
+    enum=PRICES_QUOTES,
+    default="usd",
+)
+_PRICES_FILL_PARAMETER = OpenApiParameter(
+    name="fill",
+    description="Return buckets without a price change too, with the previous close.",
+    required=False,
+    type=OpenApiTypes.BOOL,
+    default=False,
+)
+PRICES_CANDLES_PARAMETERS = [
+    _PRICES_ASSET_PARAMETER,
+    OpenApiParameter(
+        name="interval",
+        description="Bucket length.",
+        required=False,
+        type=OpenApiTypes.STR,
+        enum=PRICES_INTERVALS,
+        default="1d",
+    ),
+    OpenApiParameter(
+        name="start",
+        description="First second, inclusive, floored to the interval. "
+        "Default: `limit` buckets before `end`.",
+        required=False,
+        type=OpenApiTypes.INT,
+    ),
+    OpenApiParameter(
+        name="end",
+        description="Second the range stops before. Default: just after `as_of`.",
+        required=False,
+        type=OpenApiTypes.INT,
+    ),
+    _PRICES_QUOTE_PARAMETER,
+    OpenApiParameter(
+        name="limit",
+        description=f"Buckets per page, 1 to {PRICES_MAX_CANDLES}.",
+        required=False,
+        type=OpenApiTypes.INT,
+        default=PRICES_DEFAULT_CANDLES,
+    ),
+    _PRICES_FILL_PARAMETER,
+]
+PRICES_DAILY_PARAMETERS = [
+    _PRICES_ASSET_PARAMETER,
+    _PRICES_QUOTE_PARAMETER,
+    _PRICES_FILL_PARAMETER,
+]
+
 SPECTACULAR_DESCRIPTION = (
     r"""By using the ASA Stats API, developers and enthusiasts can """
     r"""create apps and websites that take advantage of all the capabilities offered """
@@ -403,8 +508,8 @@ You can get access to our API if you:
 * <a href="https://github.com/asastats/channel/wiki/GovernorCandidates#description">"""
     r"""have contributed</a> to the ASA Stats project
 
-The current prices under __Vestige compatibility__ are the exception: they need
-no token.
+The current prices under __Vestige compatibility__ and the daily candles of the
+last 30 days under __Prices__ are the exception: they need no token.
 
 __What your tier includes:__
 
@@ -417,6 +522,17 @@ __What your tier includes:__
 A request naming more addresses than your tier allows is refused, and the
 refusal names both numbers so you can act on it without opening a support
 thread.
+
+__Price calls per minute:__
+
+| Tier | Price calls per minute |
+| --- | --- |
+| Asastatser | 30 |
+| Professional | 120 |
+| Cluster | 1000 |
+
+Calls over the limit get `429` with a `Retry-After` header, and every price
+response carries `X-RateLimit-Limit` and `X-RateLimit-Remaining`.
 
 __How often to call us:__
 

@@ -143,7 +143,40 @@ def _vestige_price(entry, denominating_asset_id):
     }
 
 
-class VestigeView(APIView):
+class RateLimitHeadersMixin:
+    """Add `X-RateLimit-Limit` and `X-RateLimit-Remaining` from the view's throttle."""
+
+    def get_throttles(self):
+        """Return the request's throttles, kept for the response's headers.
+
+        :return: list
+        """
+        self.throttles = super().get_throttles()
+        return self.throttles
+
+    def finalize_response(self, request, response, *args, **kwargs):
+        """Add the rate limit headers to `response`.
+
+        :param request: incoming DRF request
+        :type request: :class:`rest_framework.request.Request`
+        :param response: view's response
+        :type response: :class:`rest_framework.response.Response`
+        :var throttle: request's throttle, if it got as far as being checked
+        :type throttle: :class:`SimpleRateThrottle` or None
+        :return: :class:`rest_framework.response.Response`
+        """
+        response = super().finalize_response(request, response, *args, **kwargs)
+        throttle = next(iter(getattr(self, "throttles", ())), None)
+        if throttle is not None and getattr(throttle, "num_requests", None):
+            response["X-RateLimit-Limit"] = str(throttle.num_requests)
+            response["X-RateLimit-Remaining"] = str(
+                max(throttle.num_requests - len(getattr(throttle, "history", ())), 0)
+            )
+
+        return response
+
+
+class VestigeView(RateLimitHeadersMixin, APIView):
     """Base of the Vestige-compatible views: no key, JSON only, any origin.
 
     :var authentication_classes: none, a token sent is not looked at
@@ -161,34 +194,17 @@ class VestigeView(APIView):
     throttle_classes = (VestigeRateThrottle,)
     renderer_classes = (JSONRenderer,)
 
-    def get_throttles(self):
-        """Return the request's throttles, kept for the response's headers.
-
-        :return: list
-        """
-        self.throttles = super().get_throttles()
-        return self.throttles
-
     def finalize_response(self, request, response, *args, **kwargs):
-        """Add the CORS header and Vestige's rate limit headers to `response`.
+        """Add the CORS header to `response`, after the rate limit headers.
 
         :param request: incoming DRF request
         :type request: :class:`rest_framework.request.Request`
         :param response: view's response
         :type response: :class:`rest_framework.response.Response`
-        :var throttle: request's throttle, if it got as far as being checked
-        :type throttle: :class:`VestigeRateThrottle` or None
         :return: :class:`rest_framework.response.Response`
         """
         response = super().finalize_response(request, response, *args, **kwargs)
         response["Access-Control-Allow-Origin"] = "*"
-        throttle = next(iter(getattr(self, "throttles", ())), None)
-        if throttle is not None and getattr(throttle, "num_requests", None):
-            response["X-RateLimit-Limit"] = str(throttle.num_requests)
-            response["X-RateLimit-Remaining"] = str(
-                max(throttle.num_requests - len(getattr(throttle, "history", ())), 0)
-            )
-
         return response
 
 

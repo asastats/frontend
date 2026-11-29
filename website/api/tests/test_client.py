@@ -17,6 +17,7 @@ from api.client import (
     fetch_price,
     fetch_serialized_account,
     pnl_state,
+    price_candles,
     prices_latest,
     reset_export,
     start_export,
@@ -183,6 +184,17 @@ class TestApiClientFunctions:
             "GET",
             "/api/v2/internal/prices/latest/",
             params={"asset_ids": "386192725,0", "quote": "usd"},
+        )
+
+    # # price_candles
+    def test_api_client_price_candles_functionality(self, mocker):
+        mocked_request = mocker.patch("api.client._request")
+        mocked_request.return_value.json.return_value = {"candles": []}
+        assert price_candles(386192725, {"interval": "1d"}) == {"candles": []}
+        mocked_request.assert_called_once_with(
+            "GET",
+            "/api/v2/internal/prices/386192725/candles/",
+            params={"interval": "1d"},
         )
 
     # # fetch_serialized_account

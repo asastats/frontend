@@ -54,6 +54,29 @@ API_TIER_BANDS = (
 DEFAULT_BAND = {"addresses": 1, "block_time": False}
 
 
+#: Price endpoint calls per minute, richest first; written out, as above.
+PRICE_TIER_BANDS = (
+    (SUBSCRIPTION_TIER_PERMISSIONS["Cluster"], {"rate": "1000/min"}),
+    (SUBSCRIPTION_TIER_PERMISSIONS["Professional"], {"rate": "120/min"}),
+    (SUBSCRIPTION_TIER_PERMISSIONS["Asastatser"], {"rate": "30/min"}),
+)
+#: Reachable only while `CanAccessApiPermission` is shadowing.
+PRICE_DEFAULT_BAND = {"rate": "30/min"}
+
+
+def price_band_for(permission):
+    """Return the price band `permission` falls in.
+
+    :param permission: the caller's permission integer
+    :type permission: int
+    :return: dict
+    """
+    for required, band in PRICE_TIER_BANDS:
+        if permission >= required:
+            return band
+    return PRICE_DEFAULT_BAND
+
+
 def band_for(permission):
     """Return the API band `permission` falls in.
 

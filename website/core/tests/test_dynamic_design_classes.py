@@ -96,6 +96,8 @@ SHARED_WITH_DESIGN_ONE = frozenset(
         "nftsec",
         "section-list",
         "epoch",
+        # `pricechart.js` fills `.pricechart` in an asset row of either design.
+        "pricechart",
         # `site.js` binds the clipboard control to `.copy` and copies the
         # element immediately before it.
         "copy",

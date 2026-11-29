@@ -757,3 +757,101 @@ class VestigeAssetPriceSerializer(Serializer):
     price = FloatField()
     confidence = FloatField()
     total_lockup = FloatField()
+
+
+class PriceAssetSerializer(Serializer):
+    """Describe the asset of a price response, for the schema.
+
+    :var PriceAssetSerializer.id: asset identifier, 0 for ALGO
+    :type PriceAssetSerializer.id: :class:`IntegerField`
+    :var PriceAssetSerializer.name: asset name
+    :type PriceAssetSerializer.name: :class:`CharField`
+    :var PriceAssetSerializer.unit: asset unit name
+    :type PriceAssetSerializer.unit: :class:`CharField`
+    :var PriceAssetSerializer.decimals: asset's number of decimals
+    :type PriceAssetSerializer.decimals: :class:`IntegerField`
+    """
+
+    id = IntegerField()
+    name = CharField()
+    unit = CharField()
+    decimals = IntegerField()
+
+
+class PriceCandleSerializer(Serializer):
+    """Describe one candle, for the schema.
+
+    :var PriceCandleSerializer.t: bucket start, unix seconds
+    :type PriceCandleSerializer.t: :class:`IntegerField`
+    :var PriceCandleSerializer.o: price in force at the bucket start
+    :type PriceCandleSerializer.o: :class:`FloatField`
+    :var PriceCandleSerializer.h: highest price in the bucket
+    :type PriceCandleSerializer.h: :class:`FloatField`
+    :var PriceCandleSerializer.l: lowest price in the bucket
+    :type PriceCandleSerializer.l: :class:`FloatField`
+    :var PriceCandleSerializer.c: last price in the bucket
+    :type PriceCandleSerializer.c: :class:`FloatField`
+    :var PriceCandleSerializer.n: price changes in the bucket
+    :type PriceCandleSerializer.n: :class:`IntegerField`
+    """
+
+    t = IntegerField()
+    o = FloatField()
+    h = FloatField()
+    l = FloatField()  # noqa: E741 - the published key
+    c = FloatField()
+    n = IntegerField()
+
+
+@extend_schema_serializer(
+    examples=[
+        OpenApiExample(
+            "goBTC daily in USD",
+            value={
+                "asset": {
+                    "id": 386192725,
+                    "name": "goBTC",
+                    "unit": "goBTC",
+                    "decimals": 8,
+                },
+                "quote": "usd",
+                "interval": "1d",
+                "as_of": 1795910400,
+                "next": None,
+                "candles": [
+                    {
+                        "t": 1795824000,
+                        "o": 94197.0,
+                        "h": 96100.5,
+                        "l": 93020.1,
+                        "c": 95510.2,
+                        "n": 37,
+                    }
+                ],
+            },
+        )
+    ]
+)
+class PriceCandlesSerializer(Serializer):
+    """Describe a page of candles, for the schema.
+
+    :var PriceCandlesSerializer.asset: the asset priced
+    :type PriceCandlesSerializer.asset: :class:`PriceAssetSerializer`
+    :var PriceCandlesSerializer.quote: currency the prices are in
+    :type PriceCandlesSerializer.quote: :class:`CharField`
+    :var PriceCandlesSerializer.interval: bucket length
+    :type PriceCandlesSerializer.interval: :class:`CharField`
+    :var PriceCandlesSerializer.as_of: second up to which prices are known
+    :type PriceCandlesSerializer.as_of: :class:`IntegerField`
+    :var PriceCandlesSerializer.next: `start` of the following page, or null
+    :type PriceCandlesSerializer.next: :class:`IntegerField`
+    :var PriceCandlesSerializer.candles: the page's candles
+    :type PriceCandlesSerializer.candles: :class:`PriceCandleSerializer`
+    """
+
+    asset = PriceAssetSerializer()
+    quote = CharField()
+    interval = CharField()
+    as_of = IntegerField()
+    next = IntegerField(allow_null=True)
+    candles = PriceCandleSerializer(many=True)

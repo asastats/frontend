@@ -112,6 +112,9 @@
         {% if asset.total %}<div><dt>Total supply</dt><dd class="num">{{ asset.total|floatformat:'g' }}</dd></div>{% endif %}
       </dl>
 
+      {% comment %} `pricechart.js` fills `.pricechart` on the row's first open, keyed on `data-asset`. {% endcomment %}
+      {% if asaitem.price %}<div class="pricechart" data-asset="{{ asset.id }}"></div>{% endif %}
+
       {% comment %} `swap.js` delegates a document-level click to
          `.id-swap-swap-toggle` and opens the modal on `data-from`; the `href`
          is the no-JS fallback it prevents. Gated on `url_value` because a swap

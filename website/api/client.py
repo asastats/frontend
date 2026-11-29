@@ -148,6 +148,20 @@ def prices_latest(asset_ids, quote):
     ).json()["prices"]
 
 
+def price_candles(asset_id, params):
+    """Return one page of the engine's candles of `asset_id`.
+
+    :param asset_id: Algorand standard asset identifier, 0 for ALGO
+    :type asset_id: int
+    :param params: engine query parameters (interval, quote, start, end, limit, fill)
+    :type params: dict
+    :return: dict
+    """
+    return _request(
+        "GET", f"/api/v2/internal/prices/{int(asset_id)}/candles/", params=params
+    ).json()
+
+
 def fetch_serialized_account(value, addresses="", light=False, permission=0):
     """Return serialized_data for a single address or a bundle.
 

@@ -90,6 +90,8 @@
               {% include "snippets/asas/links.html" with asset=asset %}
             </div>
           </div>
+          {% comment %} `pricechart.js` fills `.pricechart` on the row's first open, keyed on `data-asset`. {% endcomment %}
+          {% if asaitem.price %}<div class="pricechart mt-3" data-asset="{{ asset.id }}"></div>{% endif %}
         </div>
       </details>
     {% endwith %}

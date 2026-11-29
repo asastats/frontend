@@ -15,7 +15,7 @@ import re
 
 import pytest
 
-from api.tiers import block_time, max_addresses
+from api.tiers import block_time, max_addresses, price_band_for
 from utils.constants.apiv2 import SPECTACULAR_DESCRIPTION
 from utils.constants.users import SUBSCRIPTION_TIER_PERMISSIONS
 from widgets.inhouse.liverefresh import warmset
@@ -98,3 +98,22 @@ class TestPublishedTierTable:
         """The whole point of the section: without it, a customer paying for
         block-time data will reasonably assume they should poll every block."""
         assert "polling every 10 to 60 seconds" in SPECTACULAR_DESCRIPTION
+
+
+#: One row of the published price table: tier, calls per minute.
+PRICE_ROW = re.compile(r"^\| (Asastatser|Professional|Cluster) \| (\d+) \|$", re.MULTILINE)
+
+
+class TestPublishedPriceTable:
+    """The price calls table, checked against :func:`api.tiers.price_band_for`."""
+
+    def test_api_published_price_table_has_a_row_for_every_paid_tier(self):
+        rows = dict(PRICE_ROW.findall(SPECTACULAR_DESCRIPTION))
+        assert set(rows) == {"Asastatser", "Professional", "Cluster"}
+
+    @pytest.mark.parametrize("tier", ["Asastatser", "Professional", "Cluster"])
+    def test_api_published_price_rate_matches_what_is_enforced(self, tier):
+        rows = dict(PRICE_ROW.findall(SPECTACULAR_DESCRIPTION))
+        assert f"{rows[tier]}/min" == price_band_for(
+            SUBSCRIPTION_TIER_PERMISSIONS[tier]
+        )["rate"]

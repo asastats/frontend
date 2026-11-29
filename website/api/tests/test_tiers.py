@@ -186,3 +186,22 @@ class TestApiTierAddressLimit:
         bare = mocker.MagicMock(spec=[])
 
         enforce_address_limit(bare, " ".join("A" * 58 for _ in range(3)))
+
+
+class TestPriceBands:
+    """Testing class for :func:`api.tiers.price_band_for`."""
+
+    @pytest.mark.parametrize(
+        "tier,rate",
+        [("Asastatser", "30/min"), ("Professional", "120/min"), ("Cluster", "1000/min")],
+    )
+    def test_api_tiers_price_band_for_each_tier(self, tier, rate):
+        from api.tiers import price_band_for
+        from utils.constants.users import SUBSCRIPTION_TIER_PERMISSIONS
+
+        assert price_band_for(SUBSCRIPTION_TIER_PERMISSIONS[tier])["rate"] == rate
+
+    def test_api_tiers_price_band_for_below_every_band(self):
+        from api.tiers import PRICE_DEFAULT_BAND, price_band_for
+
+        assert price_band_for(0) is PRICE_DEFAULT_BAND

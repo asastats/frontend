@@ -434,6 +434,8 @@ REST_FRAMEWORK = {
         "app-auth-redeem": "10/min",  # app sign-in ticket (per IP)
         "app-auth-native": "10/min",  # app native sign-in (per IP)
         "vestige": "60/min",  # Vestige-compatible prices, no key (per IP)
+        "prices-free": "60/min",  # daily candles, no key (per IP)
+        "prices-chart": "60/min",  # asset-row chart candles (per IP)
     },
 }
 

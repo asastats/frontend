@@ -7413,3 +7413,63 @@ Correction (2026-11-28, same day): the ban came from fail2ban's `sshd-ddos` jail
 not `sshd`. A client that offers too many keys is cut off before authentication
 ("Too many authentication failures"), and `sshd-ddos` counts those disconnects.
 Same cause, so the skip still applies; check both jails when unbanning.
+
+## website/api/prices.py, website/api/tiers.py - price history endpoints (2026-11-29)
+
+Wiki requests #47 and #43 (plan: workspace `asastats_work/user_requests/PLAN.md`,
+group D1). The engine half was already built for the price API
+(`internal/prices/<id>/candles/`, engine e2af6b4). It builds candles on request
+from the pricer's files, ≤5 ms per 1,000 candles, so the pre-built table the
+plan named was not needed. The endpoint follows the priceapi design
+(workspace `priceapi/HANDOFF.md` §4.1, §5.6) rather than the plan's
+`/asas/<id>/history/`, which would also have sat next to the account routes.
+
+- `prices/<id>/candles/`: token plus `CanAccessApiPermission`, named intervals
+  only (the engine also takes seconds), limit 1–1,000 (the engine allows 3,000).
+  `PriceTierThrottle` is per user at the band's rate (`PRICE_TIER_BANDS`:
+  30/120/1,000 a minute) and enforced from day one regardless of
+  `API_TIER_ENFORCED`, because it protects the engine's 9 sync workers.
+- `prices/<id>/daily/`: no token, 1d for the last 30 days, 60/min per IP, any
+  origin. The free version agreed with the user on 2026-11-29.
+- `prices/<id>/chart/`: what the address page's asset-row chart calls. 7 days at
+  1h or 1 year at 1d (user, 2026-11-29), 60/min per IP, same origin, not in the
+  schema. Anything a page can fetch, anyone can fetch, so these ranges are
+  effectively free as well. That was accepted.
+- Each throttle has its own scope, so the chart, the daily candles and Vestige
+  never use up each other's allowance.
+- Cache: a range with an explicit `end` at or before `as_of` cannot change and
+  is kept for an hour. Everything else is kept for 60 s. Refusals are never
+  cached, so a newly priced asset appears at once. The engine's 400 and 404
+  details pass through; anything else (no scope, a 5xx, the engine down)
+  becomes 503 "Price service unavailable." and is logged.
+- `RateLimitHeadersMixin` was taken out of `VestigeView` so the price views
+  send the same headers. Vestige's behaviour is unchanged.
+- The tier rates are published in `SPECTACULAR_DESCRIPTION` and checked
+  against `price_band_for` by `test_published_tiers.py`.
+
+## website/static/js/pricechart.js, website/templates/snippets/asas.html, website/templates/snippets/dynamic/asset.html - price chart in an asset row (2026-11-29)
+
+Wiki requests #47/#43, group D1. Every asset row with a price gets an empty
+`.pricechart` placeholder. The first time the row opens, `pricechart.js` fetches
+`/api/v2/prices/<id>/chart/` and draws it. The placeholder is the same for every
+reader, so the shared page cache stays shared.
+
+- **Both designs.** Classic is the default layout (`DEFAULT_ADDRESS_LAYOUT`),
+  so a dynamic-only chart would have missed most readers. Both designs wrap a
+  row in `details.fitem`, so one delegated, captured `toggle` listener serves
+  both (`toggle` does not bubble).
+- **Inline SVG, not Chart.js.** The dynamic design deliberately ships without
+  Chart.js (`test_the_money_column_does_not_ship_chartjs`), and a 300×80 line
+  doesn't need it. Colours come from `currentColor` under `text-primary`, so
+  the themes apply. Only classes already in the built `style.tw.css` are used,
+  so no Tailwind rebuild was needed.
+- **Currency.** The shared `cur` key, the same one both designs' switches write.
+  The engine quotes ALGO, USD and EUR. Another fiat is drawn as USD at today's
+  rate (`Fiat.rate()`), which shifts the whole line but leaves its shape and
+  percentage change correct. ALGO's own row in ALGO would be a flat 1, so it
+  is drawn in USD. The chart is fetched again on reopening only if the currency
+  changed since it was drawn.
+- **No invented prices.** A bucket missing from the answer had no price change,
+  so the line holds the previous close across it. When fewer than a quarter of
+  the buckets had a change, a "Thin market" line says how many did. Fewer than
+  two points gets a message, not a drawing.
