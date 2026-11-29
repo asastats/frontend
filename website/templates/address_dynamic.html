@@ -33,6 +33,8 @@
 {% block content %}
 {% comment %} The reader's fiat for fiat.js; the cache key carries `fiat.code`. {% endcomment %}
 <span hidden data-fiat="{{ fiat.code|default:'USD' }}" data-fiat-rate="{{ fiat.rate|default:1|unlocalize }}"></span>
+{# `display.js` syncs the reader's display choices here (Intro); the same URL for everyone. #}
+<span hidden data-display-sync="{% url 'display_choices' %}"></span>
 {% comment %} `input.css` hides every `.tooltip` while this is on the page; the cache key carries `show_tooltips`. {% endcomment %}
 {% if not show_tooltips %}<span hidden data-tooltips-off></span>{% endif %}
 {% comment %} One scope class for the whole design: every rule in the dynamic
@@ -201,6 +203,7 @@
   {% endcomment %}
   {% if account.asaitems %}
     {% include "snippets/show_more.html" with hidden=account.asaitems|next_batch:shown noun="assets" hide=account.asaitems|length_is_at_most:shown %}
+    {% include "snippets/hidden_note.html" %}
   {% endif %}
   {% comment %} Where "Group: by venue" builds its list, empty and hidden.
 
@@ -245,4 +248,6 @@
    captured and redraws the band `dynamic.js` charts from, so both have to have
    taken their own snapshot of the served page first. {% endcomment %}
 <script src="{% static 'js/toolbar.js' %}"></script>
+{# After `toolbar.js`, which it re-renders when the reader hides an asset. #}
+<script src="{% static 'js/display.js' %}"></script>
 {% endblock %}

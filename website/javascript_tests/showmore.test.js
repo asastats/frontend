@@ -205,6 +205,19 @@ describe("unfolding a batch at a time", () => {
 
     expect(showing(section)).toBe(8);
   });
+
+  test("rows the reader hid are not counted", () => {
+    const section = mountSection({ total: 10, shown: 4 });
+    const rows = section.querySelectorAll(".fitem");
+    rows[0].hidden = true;
+    rows[1].hidden = true;
+    load();
+
+    press(section);
+
+    const shown = Array.prototype.filter.call(rows, (row) => !row.hidden && !row.classList.contains("folded"));
+    expect(shown).toHaveLength(8);
+  });
 });
 
 describe("two sections", () => {

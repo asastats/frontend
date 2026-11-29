@@ -40,6 +40,16 @@ describe("preferences.js", () => {
     expect(root.classList.contains("prefold")).toBe(true);
   });
 
+  test("masked figures keep the page unpainted until the DOM is ready", () => {
+    localStorage.setItem("masked", "y");
+    run();
+    expect(root.hasAttribute("data-masked")).toBe(true);
+    expect(root.style.visibility).toBe("hidden");
+    document.dispatchEvent(new Event("DOMContentLoaded"));
+    expect(root.style.visibility).toBe("");
+    root.removeAttribute("data-masked");
+  });
+
   test("marks prefold for a single fold", () => {
     localStorage.setItem("fold-collections", "5");
     run();

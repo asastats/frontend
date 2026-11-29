@@ -88,6 +88,8 @@
                 {% endfor %}
               </div>
               {% include "snippets/asas/links.html" with asset=asset %}
+              {# `display.js` binds `data-hide-asset` and relabels it. #}
+              <button type="button" class="btn btn-outline btn-sm mt-3" data-hide-asset="{{ asset.id }}" aria-pressed="false">Hide asset</button>
             </div>
           </div>
           {% comment %} `pricechart.js` fills `.pricechart` on the row's first open, keyed on `data-asset`. {% endcomment %}
@@ -99,6 +101,7 @@
   </div>
   {% if asaitems %}
     {% include "snippets/show_more.html" with hidden=asaitems|next_batch:shown noun="assets" hide=asaitems|length_is_at_most:shown %}
+    {% include "snippets/hidden_note.html" %}
   {% endif %}
   {% endwith %}
 </div>

@@ -4,6 +4,7 @@ from django.conf import settings
 from django.urls import path, re_path
 
 from core import views as core_views
+from core.views_display import DisplayChoicesView
 from core.views_connected_addresses import (
     profile_addresses,
     profile_addresses_action,
@@ -65,6 +66,12 @@ urlpatterns = [
         r"^profile/appearance/$",
         core_views.ProfileAppearanceView.as_view(),
         name="profile_appearance",
+    ),
+    # `display.js` on the address page; JSON, never cached.
+    re_path(
+        r"^profile/display-choices/$",
+        DisplayChoicesView.as_view(),
+        name="display_choices",
     ),
     re_path(
         r"^profile/settings/$",

@@ -48,7 +48,8 @@
    */
   function rows(container) {
     return Array.prototype.filter.call(container.children, function (child) {
-      return child.classList.contains("fitem");
+      // `display.js` hides the reader's hidden assets; the fold skips them.
+      return child.classList.contains("fitem") && !child.hidden;
     });
   }
 

@@ -2802,6 +2802,14 @@ class TestCoreModelsProfilePreferredLayout:
             is False
         )
 
+    def test_core_models_profile_can_sync_display_choices_from_intro(self):
+        intro = SUBSCRIPTION_TIER_PERMISSIONS["Intro"]
+        assert Profile(permission=intro).can_sync_display_choices() is True
+        assert Profile(permission=intro - 1).can_sync_display_choices() is False
+
+    def test_core_models_profile_display_choices_default_is_empty(self):
+        assert Profile().display_choices == {}
+
     def test_core_models_profile_layout_setting_gate_is_not_the_layout_gate(self):
         """Reaching the section is not reaching every option in it.
 

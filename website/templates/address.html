@@ -26,6 +26,8 @@
 {% block content %}
 {% comment %} The reader's fiat for fiat.js; the cache key carries `fiat.code`. {% endcomment %}
 <span hidden data-fiat="{{ fiat.code|default:'USD' }}" data-fiat-rate="{{ fiat.rate|default:1|unlocalize }}"></span>
+{# `display.js` syncs the reader's display choices here (Intro); the same URL for everyone. #}
+<span hidden data-display-sync="{% url 'display_choices' %}"></span>
 {% comment %} `input.css` hides every `.tooltip` while this is on the page; the cache key carries `show_tooltips`. {% endcomment %}
 {% if not show_tooltips %}<span hidden data-tooltips-off></span>{% endif %}
 <div id="id-swap-entry-container" hx-get="{% url 'swap_entry' url_value %}" hx-trigger="load" hx-swap="innerHTML"></div>
@@ -156,6 +158,10 @@
       <span>{{ system.information }}</span>
     </div>
   {% endif %}
+  {# The cache key carries `direct_prices`. #}
+  {% if direct_prices %}
+    <p class="mt-2 text-sm text-base-content/70">Priced from direct ALGO pools only. <a class="link" href="{% url 'profile_settings' %}#id-section-directprices">Change</a></p>
+  {% endif %}
 </header>
 
 {% comment %}
@@ -263,6 +269,28 @@
       </label>
     </div>
   </div>
+  {% comment %} The reader's display choices, on their own line so the row above
+     (and the live refresh badge it receives) stays one line. `display.js`
+     binds the `dc-` ids and sets their state on load. {% endcomment %}
+  <div class="flex w-full flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+    <label class="inline-flex cursor-pointer items-center gap-2" title="Replace every figure on this page with dots">
+      <input class="checkbox checkbox-sm" type="checkbox" id="dc-mask">
+      <span>Mask values</span>
+    </label>
+    <label class="inline-flex cursor-pointer items-center gap-2" title="Abbreviate large totals, such as 11.4M">
+      <input class="checkbox checkbox-sm" type="checkbox" id="dc-short">
+      <span>Short totals</span>
+    </label>
+    <label class="inline-flex cursor-pointer items-center gap-2" title="Show the total in the browser tab">
+      <input class="checkbox checkbox-sm" type="checkbox" id="dc-title">
+      <span>Total in tab</span>
+    </label>
+    <label class="inline-flex items-center gap-2" title="Hide assets worth less than this, in ALGO">
+      <span>Hide under</span>
+      <input class="input input-sm w-24" type="number" min="0" step="any" inputmode="decimal" id="dc-below" placeholder="0">
+      <span>ALGO</span>
+    </label>
+  </div>
 </div>
 
 {% include "snippets/asas.html" with asaitems=account.asaitems colors=colors pricealgo=total.pricealgo %}
@@ -287,4 +315,6 @@
    dynamic designs. {% endcomment %}
 <script src="{% static 'js/showmore.js' %}"></script>
 <script src="{% static 'js/pricechart.js' %}"></script>
+{# After `chart.min.js` and `showmore.js`: it masks the charts and refolds. #}
+<script src="{% static 'js/display.js' %}"></script>
 {% endblock %}

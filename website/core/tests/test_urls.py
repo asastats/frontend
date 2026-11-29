@@ -105,6 +105,12 @@ class TestCoreUrls:
         assert url.lookup_str == "core.views.ProfileAppearanceView"
         assert url.name == "profile_appearance"
 
+    def test_core_urls_display_choices(self):
+        url = self._url_from_pattern(r"^profile/display-choices/$")
+        assert isinstance(url, URLPattern)
+        assert url.lookup_str == "core.views_display.DisplayChoicesView"
+        assert url.name == "display_choices"
+
     def test_core_urls_profile_settings(self):
         url = self._url_from_pattern(r"^profile/settings/$")
         assert isinstance(url, URLPattern)
@@ -307,7 +313,7 @@ class TestCoreUrls:
         assert url.name == "alerts_service_worker"
 
     def test_core_urls_patterns_count(self):
-        assert len(urls.urlpatterns) == 46
+        assert len(urls.urlpatterns) == 47
 
 
 class RootAssetUrlTest(TestCase):

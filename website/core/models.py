@@ -72,6 +72,9 @@ class Profile(models.Model):
     live_refresh = models.BooleanField(default=False)
     #: Whether the address page shows its figures' other-currency tooltips.
     show_tooltips = models.BooleanField(default=True)
+    #: The address page's display choices, synced from the reader's browser.
+    #: Shape enforced by `core.views_display.clean_choices`; {} = never synced.
+    display_choices = models.JSONField(default=dict, blank=True)
 
     #: Tokens issued before this moment are refused. Null means none are.
     #:
@@ -198,6 +201,16 @@ class Profile(models.Model):
 
         Which layouts the list then holds is a separate, per-layout question --
         see :func:`utils.layouts.can_access_layout`.
+
+        :return: Boolean
+        """
+        return self.permission >= SUBSCRIPTION_TIER_PERMISSIONS["Intro"]
+
+    def can_sync_display_choices(self):
+        """Return True if the display choices may be saved to the account.
+
+        The choices themselves are free in any browser; following the reader to
+        another device is Intro, like the other saved settings.
 
         :return: Boolean
         """

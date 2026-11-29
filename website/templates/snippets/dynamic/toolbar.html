@@ -74,6 +74,21 @@
     <button class="ghost tb-toggle" id="tb-refresh" type="button" aria-pressed="false"
             title="Reload this page about once a minute, waiting for a pause if you are reading">Auto-refresh</button>
 
+    {% comment %} The reader's display choices, every page and both designs:
+       `display.js` binds the `dc-` ids and sets their state on load. "Reset
+       view" leaves them alone, as it leaves the currency. {% endcomment %}
+    <button class="ghost tb-toggle" id="dc-mask" type="button" aria-pressed="false"
+            title="Replace every figure on this page with dots">Mask values</button>
+    <button class="ghost tb-toggle" id="dc-short" type="button" aria-pressed="false"
+            title="Abbreviate large totals, such as 11.4M">Short totals</button>
+    <button class="ghost tb-toggle" id="dc-title" type="button" aria-pressed="false"
+            title="Show the total in the browser tab">Total in tab</button>
+    <label class="field" title="Hide assets worth less than this, in ALGO">
+      <span class="tb-label">Hide under</span>
+      <input id="dc-below" type="number" min="0" step="any" inputmode="decimal" placeholder="0 ALGO"
+             aria-label="Hide assets worth less than this many ALGO">
+    </label>
+
     <button class="ghost" id="tb-reset" type="button" disabled>Reset view</button>
   </div>
   {% comment %} One live region for the whole toolbar: filtering changes the

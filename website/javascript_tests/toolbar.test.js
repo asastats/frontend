@@ -553,6 +553,22 @@ describe("the category filter", () => {
     expect(visible()).toEqual(["f1", "f3", "f4"]);
   });
 
+  test("an asset the reader hid leaves the list but not the band", () => {
+    window.asastatsDisplay = { concealed: (card) => card.id === "f1" };
+    try {
+      load();
+      const before = document.querySelector('.figs [data-band="balance"] .fig-val').textContent;
+      expect(visible()).not.toContain("f1");
+      expect(visible()).toContain("f3");
+      delete window.asastatsDisplay;
+      window.asastatsToolbar.render();
+      expect(visible()).toContain("f1");
+      expect(document.querySelector('.figs [data-band="balance"] .fig-val').textContent).toBe(before);
+    } finally {
+      delete window.asastatsDisplay;
+    }
+  });
+
   test("the figure keeps reporting what the reader holds", () => {
     // Zeroing it would say "you have none" when what happened is "you hid it",
     // and a bar segment shrunk to nothing has no box left to click -- the

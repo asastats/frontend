@@ -7473,3 +7473,85 @@ reader, so the shared page cache stays shared.
   so the line holds the previous close across it. When fewer than a quarter of
   the buckets had a change, a "Thin market" line says how many did. Fewer than
   two points gets a message, not a drawing.
+
+## website/static/js/display.js, website/core/views_display.py - the reader's display choices (2026-11-29)
+
+Wiki requests #1–#5, group A. Five choices on the address page, in both
+designs: hide an asset, hide everything under X ALGO, mask the figures, short
+headline totals (11.4M), and the total in the tab title. Decisions (user,
+2026-11-29): all free in the browser, saving to the account is Intro; hiding is
+**global by asset id**, not per page like `pins:`; hidden rows **still count**
+in the total, the band and the charts, and the list says "N assets hidden
+(X ALGO)" with a Show link.
+
+- **Browser state, never the cached page.** Reader-level localStorage keys
+  next to `cur`: `hiddenassets` (JSON list of ids), `hidebelow`, `masked`,
+  `shortfig`, `titletotal`. The controls ship unpressed and `display.js` sets
+  them, as `toolbar.js` does.
+- **One text pipeline for #3, #4 and #5.** Each text node in `<main>` keeps its
+  original in a WeakMap and shows original → shortened (headline and band
+  scope only) → masked. A MutationObserver re-applies it to whatever live
+  refresh, the currency switch or the toolbar writes, so neither design's
+  writers had to change. Masking replaces each standalone number with `••••`
+  (not CSS blur or a fixed-width overlay, which would leak the digit count) and
+  covers `data-tip`, `title` and `aria-label` too, so the dynamic SVG charts'
+  labels and slice titles are masked without touching `dynamic.js`. Design 1's
+  Chart.js canvases get a registered plugin: no tooltip and no linear-axis
+  ticks while masked. Numbers inside words, `#12` ids and `3/7` paths are left
+  alone; dates and asset ids are masked, which is the safe side.
+- **No flash of figures.** `preferences.js` sets `visibility: hidden` on
+  `<html>` when `masked` is on and clears it at DOMContentLoaded; `display.js`
+  runs synchronously at the end of the body, before that. CSSOM writes are
+  not blocked by the CSP.
+- **Hidden rows** get `hidden` plus `data-user-hidden`. `showmore.js` skips
+  `hidden` rows when folding; `toolbar.js` asks `asastatsDisplay.concealed()`
+  and switches the asset's positions off (so venue grouping hides them too)
+  while leaving the band totals alone. The threshold compares `|value|`, so a
+  debt is not hidden as dust.
+- **Account sync** (`/profile/display-choices/`, `Profile.display_choices`,
+  `can_sync_display_choices` = Intro). The page carries only the URL
+  (`data-display-sync`, the same for everyone). `display.js` GETs it on load:
+  the account's choices win; an account with none gets this browser's uploaded.
+  Every change is POSTed with the CSRF token the GET returned. The GET is
+  `never_cache` and answers `{"sync": false}` without a query for anonymous
+  readers. That's one extra request per page view, accepted because the cached
+  page can't say who is signed in. `PnlHiddenAsset` stays separate for now:
+  P&L's hidden list and this one are not merged.
+- No new Tailwind classes (`w-auto` and the toolbar's own classes are in the
+  built stylesheet), so no `style.tw.css` rebuild. The hidden note and the Hide
+  button are unstyled beyond those.
+
+### `website/static/css/input.css` display choices styling, `style.tw.css` rebuilt (2026-11-29)
+
+The user approved the rebuild ("do whatever is necessary"). The pinned toolchain
+rebuilt the untouched `input.css` to identical bytes first, so the diff in
+`style.tw.css` is only these rules:
+
+- `#dc-below` is 5.5rem wide in the dynamic toolbar; the search field's 9.375rem
+  is too wide for a number. The ID outranks the narrow-screen
+  `.field input { width: 100% }`, which is intended: the field stays short even
+  when its label wraps to a full row.
+- The dynamic Hide asset button gets a border, so it reads as a button inside
+  the card body rather than as loose text. When the reader has revealed hidden
+  rows, it takes the pressed tint of `.tb-toggle` (same meaning: on).
+- `.hidden-note` uses muted text in both designs; in the dynamic one it's set to
+  the toolbar's 0.78rem.
+- A row the reader hid but brought back with "Show" (`[data-user-hidden]`
+  without `[hidden]`) is drawn at 0.6 opacity, and at full opacity on hover or
+  when open. Without that, a revealed list gives no sign of which rows are
+  still on the hidden list.
+
+### `website/static/js/display.js` reveal reset, `website/templates/address.html` display choices row (2026-11-29)
+
+Two failures from the user's first functional run:
+
+- `test_address_display_choices` (both designs), at the threshold step. A real
+  bug: after "Show", unhiding the last hidden asset hid the note, and with it
+  the only toggle that turns the reveal off, so the page stayed revealed and
+  every row hidden later (by "Hide under" or a Hide button) stayed visible.
+  `paintRows` now ends the reveal whenever nothing is hidden.
+- `test_liverefresh_page::...the_toolbar_row_shares_one_centre_line`: the
+  four new classic controls made the strip wrap, and the ALGO/USD switch fell
+  to a second line, 34px below the rest. The display choices now have their own
+  full-width line under the original row, which is back to what it was.
+  `#dc-below` is `w-24` (`style.tw.css` rebuilt).

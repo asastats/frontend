@@ -3008,6 +3008,7 @@
   font-size: 0.75rem;
   color: color-mix(in oklab, var(--color-base-content) 55%, transparent);
 }
+.dynamic-page .band-note a { text-decoration: underline; }
 
 /* The bar. `gap` rather than borders between segments, so a 0.4% slice is still
    visibly its own thing instead of a hairline swallowed by its neighbours. */
@@ -3799,10 +3800,28 @@
    rewrites its own label to say which. Tinting it would claim a state it does
    not have. */
 .dynamic-page .ghost.tb-toggle[aria-pressed="true"],
-.dynamic-page .ghost.tb-toggle[aria-pressed="true"]:hover {
+.dynamic-page .ghost.tb-toggle[aria-pressed="true"]:hover,
+.dynamic-page .ghost[data-hide-asset][aria-pressed="true"] {
   background: color-mix(in oklab, var(--color-primary) 16%, transparent);
   color: var(--color-primary);
 }
+
+/* Display choices (`display.js`); see the logbook, 2026-11-29. */
+.dynamic-page .field #dc-below { width: 5.5rem; }
+.dynamic-page .ghost[data-hide-asset] {
+  display: inline-block;
+  margin: 0.5rem 0 0.25rem;
+  border: 1px solid var(--color-base-300);
+}
+.hidden-note {
+  color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+}
+.dynamic-page .hidden-note { font-size: 0.78rem; }
+.hidden-reveal { cursor: pointer; }
+/* A hidden asset the reader has brought back to unhide stays marked as hidden. */
+.fitem[data-user-hidden]:not([hidden]) { opacity: 0.6; }
+.fitem[data-user-hidden]:not([hidden]):hover,
+.fitem[data-user-hidden][open] { opacity: 1; }
 
 /* The live region. Empty on an unfiltered page, so it takes no room until it
    has something to say. */

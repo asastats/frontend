@@ -433,7 +433,11 @@
     var kept = {};
     var totals = { balance: 0, staked: 0, liquidity: 0, defi: 0 };
 
+    var display = window.asastatsDisplay;
+    var concealed = {};
     rows.forEach(function (card) {
+      // The reader's hidden assets leave the list but stay in the totals.
+      concealed[card.id] = !!(display && display.concealed(card));
       // No query matches everything: skip reading the card's text.
       found[card.id] = !state.q || matchesText(cardText(card));
       values[card.id] = 0;
@@ -445,7 +449,7 @@
       var owner = position.getAttribute("data-owner");
       var category = position.getAttribute("data-cat") || "defi";
       var hit = found[owner] || matchesText(positionText(position));
-      var on = hit && state.cats.indexOf(category) !== -1;
+      var on = hit && state.cats.indexOf(category) !== -1 && !concealed[owner];
       position.classList.toggle(HIDDEN_CLASS, !on);
       if (allValues[owner] !== undefined) {
         allValues[owner] += num(position, "data-value");

@@ -24,4 +24,12 @@
     }
   }
   if (stamped) root.classList.add("prefold");
+  // Masked figures: nothing paints until `display.js` has masked them.
+  if (localStorage.getItem("masked") === "y") {
+    root.setAttribute("data-masked", "");
+    root.style.visibility = "hidden";
+    document.addEventListener("DOMContentLoaded", function () {
+      root.style.visibility = "";
+    });
+  }
 })();
