@@ -853,6 +853,9 @@ class TestNfdNames:
 
         for is_bundle in (True, False):
             context = _build_context(sample_payload, is_bundle=is_bundle)
+            if not is_bundle:
+                # a single page lists one address, as `core/views.py` passes it
+                context["address"] = context["address"][:1]
             addresses = context["bundle" if is_bundle else "address"]
             value = bundle_hash(addresses) if is_bundle else addresses[0]
             for template in self.TEMPLATES:

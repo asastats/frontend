@@ -7793,3 +7793,25 @@ supply" in the asset row of both designs** and **in the API**.
   puts how it was worked out in the cell's `title`. A refusal clears
   `data-supply-state`, so the next open asks again.
 - Market cap was not built (the user chose number, share and API only).
+
+## deploy/roles/nginx/templates/site_server_block.conf, templates/address.html: "By wallet" fixes after the first look (request #17, 2026-11-30)
+
+Correction to the #17 entry above. On a 13-address bundle the classic design
+valued 6 wallets and said "7 could not be valued"; switching to the dynamic
+design straight after valued 1 and said "12 could not be valued".
+
+- Cause: nginx, not the engine. `/<hash>/wallets/<i>/` matches the address
+  location's unanchored `^/([a-zA-Z0-9]{40}|[a-zA-Z0-9]{58})`, so every wallet
+  request spent a `zone=main` token (4r/m, burst 5, nodelay). Burst 5 plus one
+  is the 6 the classic run valued; the dynamic page load had spent the bucket
+  again, leaving 1. nginx answered the rest 503, which `bywallet.js` counts as a
+  wallet that could not be valued. `/<value>/nfd/` (B1, #14) spent a token on
+  every page view the same way, halving a reader's page budget.
+- Fix: a location for those two JSON paths, before the address location
+  (regex locations: the first match wins), without `limit_req`. Both views
+  throttle per user in Django (`bywallet` 60/min, `nfdnames` 30/min), and
+  `bywallet` requires a paid tier, so nginx's per-IP page limit adds nothing.
+- Classic chart size: `.bywallet-chart` was a full-width block, so the
+  responsive doughnut grew to the panel's width. It now sits in a
+  `grid md:grid-cols-2` row as a `.chart-container`, half width like the six
+  charts above; classes already in style.tw.css, no rebuild.
