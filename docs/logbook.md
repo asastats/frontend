@@ -8077,3 +8077,27 @@ both address designs, each row with price, 24h change, the row price chart and
   `?asset_id=&asset_unit=`, a price rule pre-filled (widgets logbook, same
   date). The profile page has no alerts modal (alerts belong to a page), so it
   shows no "Alert me".
+
+## website/core/views_optins.py, static/js/optins.js, templates/snippets/optins.html: "Applications" (requests #27, #15, 2026-11-30)
+
+A collapsed "Applications" section under the watchlist in both address
+designs lists each app the page's addresses are opted in to, the ALGO each
+opt-in locks, and a "can be left" badge where Dust Sweep may leave it.
+User's decisions: any signed-in reader; the list here, the close-out in Dust
+Sweep; only apps where nothing can be at stake (engine `core/optins.py`,
+backend docs/logbook.md the same date).
+
+- `GET /optins/<address or bundle hash>/<index>/`: one address per request,
+  like "By wallet" (each is an algod account read in the engine, up to ~1 s
+  for an account with 146 opt-ins). Two segments, so nginx's `zone=main`
+  does not apply. First 50 addresses of a bundle.
+- Anonymous readers get `200 {"signed_in": false}`, as the watchlist does:
+  the page is cached and shared, and only opening the section asks.
+- Engine answer cached 60 s per address (`optins:<address>`); throttle
+  `optins` 60/min per user. Rows are cut to the fields the page shows.
+- `optins.js` loads on the section's first `toggle` and walks the indexes one
+  after another; a failure clears the rows and lets the next open retry.
+  Masking needs nothing: `display.js` repaints text added under `main`.
+- No Tailwind rebuild: every class in the snippet was already in
+  `style.tw.css`.
+- Functional `test_address_optins.py` written, not run.

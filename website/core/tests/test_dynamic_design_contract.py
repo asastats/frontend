@@ -514,6 +514,14 @@ class TestTheAssetFacts:
         assert page.select("#asset-list details#f0 [data-consensus-url]") == cells
         assert cells[0]["data-consensus-url"].startswith("/consensus/")
 
+    def test_optins_section_once_with_index_zero(self, page):  # noqa: F811
+        """`optins.js` swaps the URL's trailing `0/` for each address index."""
+        sections = page.select("details#optins[data-optins]")
+        assert len(sections) == 1
+        assert sections[0]["data-optins"].startswith("/optins/")
+        assert sections[0]["data-optins"].endswith("/0/")
+        assert page.select("template#optins-row")
+
     def test_staking_cell_in_every_asset_row(self, page, sample_payload):  # noqa: F811
         """`staking.js` fills `[data-staking-asset]` on a row's first open."""
         ids = {item["asset"]["id"] for item in sample_payload["asaitems"]}

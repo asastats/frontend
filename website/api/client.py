@@ -197,6 +197,16 @@ def account_consensus(addresses, proposals=False):
     return _request("GET", "/api/v2/internal/consensus/", params=params).json()
 
 
+def account_optins(address):
+    """Return the engine's application opt-ins of `address` (#27, #15).
+
+    :param address: public Algorand address
+    :type address: str
+    :return: dict
+    """
+    return _request("GET", f"/api/v2/internal/accounts/{address}/optins").json()
+
+
 def fetch_serialized_account(
     value, addresses="", light=False, permission=0, direct=False
 ):

@@ -227,6 +227,7 @@
   {% endwith %}
 </section>
 {% include "snippets/watchlist.html" %}
+{% include "snippets/optins.html" %}
 
 {% comment %} The dynamic NFT section, not design 1's: its collections are asset
    cards, so the money column runs to the bottom of the page. {% endcomment %}
@@ -256,6 +257,7 @@
 <script src="{% static 'js/supply.js' %}"></script>
 <script src="{% static 'js/staking.js' %}"></script>
 <script src="{% static 'js/consensus.js' %}"></script>
+<script src="{% static 'js/optins.js' %}"></script>
 <script src="{% static 'js/bywallet.js' %}"></script>
 <script src="{% static 'js/nfdnames.js' %}"></script>
 {% comment %} **Last, deliberately.** `toolbar.js` re-bases the order `pins.js`

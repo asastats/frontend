@@ -443,6 +443,7 @@ REST_FRAMEWORK = {
         "idlefarms": "60/min",  # idle LP badge under opened rows (per user)
         "watchlist": "60/min",  # watchlist prices and its asset search (per user)
         "consensus": "30/min",  # ALGO row's consensus line (per user, else per IP)
+        "optins": "60/min",  # "Applications" section, one address each (per user)
     },
 }
 

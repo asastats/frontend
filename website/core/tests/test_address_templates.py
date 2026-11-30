@@ -8,6 +8,7 @@ behavior itself is covered by :mod:`core.tests.test_templatetags`.
 """
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -488,6 +489,15 @@ class TestAddressTemplateRenders:
         assert "js/consensus.js" in html
         assert html.count("data-consensus-url=") == 1
         assert 'data-consensus-url="/consensus/' in html
+
+    def test_optins_section_once_with_index_zero(self, sample_payload):
+        """`optins.js` swaps the URL's trailing `0/` for each address index."""
+        html = render_to_string("address.html", _build_context(sample_payload))
+
+        assert "js/optins.js" in html
+        assert html.count('id="optins"') == 1
+        assert re.search(r'data-optins="/optins/[0-9A-Z]{40,58}/0/"', html)
+        assert 'id="optins-row"' in html
 
     def test_asset_id_keeps_its_copy_control_adjacent(self, sample_payload):
         """`copyToClipboard` copies `$(this).prev()`.

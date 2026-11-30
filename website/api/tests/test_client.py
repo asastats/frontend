@@ -8,6 +8,7 @@ from api.client import (
     _headers,
     _request,
     account_consensus,
+    account_optins,
     asset_staking,
     asset_supply,
     download_export,
@@ -231,6 +232,15 @@ class TestApiClientFunctions:
             "addresses": "A",
             "proposals": "1",
         }
+
+    # # account_optins
+    def test_api_client_account_optins_functionality(self, mocker):
+        mocked_request = mocker.patch("api.client._request")
+        mocked_request.return_value.json.return_value = {"apps": []}
+        assert account_optins("A") == {"apps": []}
+        mocked_request.assert_called_once_with(
+            "GET", "/api/v2/internal/accounts/A/optins"
+        )
 
     # # fetch_serialized_account
     def test_api_client_fetch_serialized_account_without_addresses(self, mocker):

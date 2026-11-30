@@ -1030,3 +1030,126 @@ class DustSweepBundlePageEntryTest(AddressPageEngineMixin, FunctionalTest):
             self.browser.get(f"{self.server_url}/{self.BUNDLE}")
             self.find_elem_by_id("id-swap-entry-container")
             assert self.browser.find_elements(By.CSS_SELECTOR, ".id-dustsweep-open") == []
+
+
+class DustSweepAppLinesTest(FunctionalTest):
+    """App opt-ins in the sweep (requests #27, #15): rows, badges, the figure."""
+
+    PLAN = {
+        **DustSweepPlannedLinesTest.PLAN,
+        "holdings": [],
+        "summary": {
+            "close": 0,
+            "forfeit": 0,
+            "convert": 0,
+            "recoverable": 0,
+            "prompts": 0,
+        },
+        "apps": [
+            {
+                "id": 233725850,
+                "provider": "yieldly",
+                "name": "Yieldly stake",
+                "minimum": 728000,
+                "deleted": False,
+                "action": "close",
+                "why": "nothing staked and no rewards left",
+            },
+            {
+                "id": 12345,
+                "provider": None,
+                "name": None,
+                "minimum": 150000,
+                "deleted": False,
+                "action": None,
+                "why": "not an app ASA Stats knows",
+            },
+        ],
+        "apps_summary": {
+            "apps": 2,
+            "leavable": 1,
+            "locked": 878000,
+            "recoverable": 727000,
+            "fees": 1000,
+            "prompts": 1,
+        },
+        "apps_unavailable": None,
+        "refused_apps": [],
+    }
+
+    _link_address = DustSweepPageTest._link_address
+    _open_page = DustSweepPageTest._open_page
+
+    def setUp(self):
+        super().setUp()
+        patch = mock.patch(
+            "core.context_processors.fetch_capabilities", return_value={"permission": 100}
+        )
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def _open_planned_modal(self):
+        answered = mock.Mock()
+        answered.json.return_value = self.PLAN
+        with mock.patch(
+            "widgets.inhouse.dustsweep.views.engine_request", return_value=answered
+        ):
+            self.find_elem_by_css(".id-dustsweep-open").click()
+            return self.wait_until(
+                lambda: self.browser.find_elements(
+                    By.CSS_SELECTOR, ".dustsweep-line[data-app]"
+                )
+            )
+
+    def test_a_leavable_app_is_listed_with_its_badge_and_a_keep_box(self):
+        self._link_address()
+        self._open_page()
+        rows = self._open_planned_modal()
+
+        assert len(rows) == 1
+        row = rows[0]
+        assert row.get_attribute("data-app") == "233725850"
+        assert (
+            row.find_element(By.CSS_SELECTOR, ".dustsweep-line-unit").text
+            == "Yieldly stake"
+        )
+        assert (
+            row.find_element(By.CSS_SELECTOR, ".dustsweep-line-id").text == "#233725850"
+        )
+        assert (
+            row.find_element(By.CSS_SELECTOR, ".dustsweep-badge").get_attribute(
+                "textContent"
+            )
+            == "Close out"
+        )
+        assert row.find_element(By.CSS_SELECTOR, ".dustsweep-line-include").is_selected()
+        summary = self.find_elem_by_css(".id-dustsweep-summary").get_attribute(
+            "textContent"
+        )
+        assert "Apps1" in summary
+        assert "0.73 ALGO" in summary
+
+    def test_everything_also_shows_the_app_it_keeps(self):
+        self._link_address()
+        self._open_page()
+        self._open_planned_modal()
+        self.find_elem_by_css('[data-dustsweep-filter="all"]').click()
+        rows = self.wait_until(
+            lambda: len(
+                self.browser.find_elements(By.CSS_SELECTOR, ".dustsweep-line[data-app]")
+            )
+            == 2
+            and self.browser.find_elements(By.CSS_SELECTOR, ".dustsweep-line[data-app]")
+        )
+        kept = rows[1]
+        assert (
+            kept.find_element(By.CSS_SELECTOR, ".dustsweep-line-unit").text
+            == "Unknown app"
+        )
+        assert (
+            kept.find_element(By.CSS_SELECTOR, ".dustsweep-badge").get_attribute(
+                "textContent"
+            )
+            == "Keep"
+        )
+        assert not kept.find_elements(By.CSS_SELECTOR, ".dustsweep-line-include")

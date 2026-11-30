@@ -10,6 +10,7 @@ from core.views_notices import NoticesView
 from core.views_staking import IdleFarmsView
 from core.views_wallets import BundleWalletView
 from core.views_consensus import ConsensusView
+from core.views_optins import OptinsView
 from core.views_watchlist import (
     ProfileWatchlistView,
     WatchlistRemoveView,
@@ -198,6 +199,12 @@ urlpatterns = [
         r"^consensus/(?P<value>[0-9A-Za-z]{40}|[0-9A-Za-z]{58})/$",
         ConsensusView.as_view(),
         name="consensus",
+    ),
+    # `optins.js`, signed-in readers; one address of the page per request.
+    re_path(
+        r"^optins/(?P<value>[0-9A-Za-z]{40}|[0-9A-Za-z]{58})/(?P<index>\d{1,2})/$",
+        OptinsView.as_view(),
+        name="optins",
     ),
     re_path(r"^about/$", core_views.AboutView.as_view(), name="about"),
     re_path(r"^tokenomics/$", core_views.TokenomicsView.as_view(), name="tokenomics"),
