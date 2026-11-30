@@ -343,4 +343,4 @@ class TestApiUrls:
         assert url.name == "api_v2_name"
 
     def test_api_urls_patterns_count(self):
-        assert len(urls.urlpatterns) == 15
+        assert len(urls.urlpatterns) == 16

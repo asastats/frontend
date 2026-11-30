@@ -470,6 +470,15 @@ class TestAddressTemplateRenders:
             assert f'data-supply-asset="{asset_id}"' in html
         assert 'data-supply-asset="0"' not in html
 
+    def test_staking_cell_for_every_asset_algo_too(self, sample_payload):
+        """`staking.js` fills `[data-staking-asset]` on a row's first open."""
+        html = render_to_string("address.html", _build_context(sample_payload))
+        ids = {item["asset"]["id"] for item in sample_payload["asaitems"]}
+
+        assert "js/staking.js" in html
+        for asset_id in ids:
+            assert f'data-staking-asset="{asset_id}"' in html
+
     def test_asset_id_keeps_its_copy_control_adjacent(self, sample_payload):
         """`copyToClipboard` copies `$(this).prev()`.
 

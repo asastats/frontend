@@ -7821,3 +7821,22 @@ design straight after valued 1 and said "12 could not be valued".
   have the grid yet. `drawClassic` now also wraps the canvas in `.canvas` with
   the legend at its left, as the other classic charts are laid out, and comes
   out a little smaller than them.
+
+## website/api/staking.py, static/js/staking.js - staking options per asset (request #25, 2026-11-30)
+
+`GET /api/v2/asas/<id>/staking/` (keyless, `asset-staking` 60/min per IP,
+CORS `*`, cached 15 minutes under `staking:<id>`) passes on the engine's
+`internal/assets/<id>/staking/`. Unlike supply, asset 0 (ALGO) is accepted:
+Reti, Tinyman and Folks liquid staking take ALGO. Every engine failure is 503
+and is not cached; the engine answers 503 until its hourly index exists.
+Engine side, providers and the on-chain rules: backend/docs/logbook.md, same
+date.
+
+- The row cell `[data-staking-asset]` is in every asset row, ALGO too, in both
+  designs. `staking.js` fetches on the row's first open (the supply pattern),
+  lists the options as links in a new tab, and builds them with DOM calls,
+  only for `https://` URLs; anything else is plain text.
+- User's decisions: everyone, row details plus API, no APY, neutral order
+  (provider, name, app id) with no paid placement.
+- Not built: the PLAN's "dot when the reader holds the asset unstaked". The
+  user did not decide on it.

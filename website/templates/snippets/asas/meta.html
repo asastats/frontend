@@ -38,6 +38,10 @@
     <dd class="text-base-content tabular-nums" data-supply-asset="{{ asset.id }}">&hellip;</dd>
     {% endif %}
 
+    {# `staking.js` fills `data-staking-asset` on the row's first open; 0 is ALGO. #}
+    <dt>Staking</dt>
+    <dd class="text-base-content" data-staking-asset="{{ asset.id }}">&hellip;</dd>
+
     <dt>Decimals</dt>
     <dd class="text-base-content tabular-nums">{{ asset.decimals }}</dd>
 

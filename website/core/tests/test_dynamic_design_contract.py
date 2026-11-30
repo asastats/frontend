@@ -506,3 +506,12 @@ class TestTheAssetFacts:
             for cell in page.select("#asset-list details.fitem [data-supply-asset]")
         }
         assert cells == ids - {0}
+
+    def test_staking_cell_in_every_asset_row(self, page, sample_payload):  # noqa: F811
+        """`staking.js` fills `[data-staking-asset]` on a row's first open."""
+        ids = {item["asset"]["id"] for item in sample_payload["asaitems"]}
+        cells = {
+            int(cell.get("data-staking-asset"))
+            for cell in page.select("#asset-list details.fitem [data-staking-asset]")
+        }
+        assert cells == ids

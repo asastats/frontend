@@ -112,6 +112,8 @@
         {% if asset.total %}<div><dt>Total supply</dt><dd class="num">{{ asset.total|floatformat:'g' }}</dd></div>{% endif %}
         {# `supply.js` fills `data-supply-asset` on the row's first open. #}
         {% if asset.id != 0 %}<div><dt>Circulating supply</dt><dd class="num" data-supply-asset="{{ asset.id }}">&hellip;</dd></div>{% endif %}
+        {# `staking.js` fills `data-staking-asset` on the row's first open; 0 is ALGO. #}
+        <div><dt>Staking</dt><dd data-staking-asset="{{ asset.id }}">&hellip;</dd></div>
       </dl>
 
       {% comment %} `pricechart.js` fills `.pricechart` on the row's first open, keyed on `data-asset`. {% endcomment %}

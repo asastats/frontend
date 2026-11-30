@@ -509,6 +509,30 @@ SUPPLY_PARAMETERS = [
     )
 ]
 
+#: The engine rebuilds its index hourly (docs/logbook.md, api/staking.py).
+STAKING_CACHE_SECONDS = 900
+STAKING_UNAVAILABLE_TEXT = "Staking options are unavailable."
+STAKING_DESCRIPTION = (
+    "Return the open staking pools and farms that accept an asset; asset 0 is "
+    "ALGO. No token is needed. Calls are limited per IP address; the limit and "
+    "what is left of it are in the `X-RateLimit-Limit` and "
+    "`X-RateLimit-Remaining` response headers. Browsers may call it from any "
+    "origin.\n\n"
+    "`kind` is `stake` (the asset itself), `farm` (a liquidity pool token) or "
+    "`liquid` (ALGO for a liquid staking token). Pools that have ended are left "
+    "out. Covered: Pact farms, Alpha Arcade, CompX, CyberSkulls, Haystack, Reti, "
+    "Tinyman and Folks liquid staking. Options are listed by provider, with no "
+    "paid placement, and are up to an hour old."
+)
+STAKING_PARAMETERS = [
+    OpenApiParameter(
+        name="asset_id",
+        location=OpenApiParameter.PATH,
+        description="Asset identifier, 0 for ALGO.",
+        type=OpenApiTypes.INT,
+    )
+]
+
 SPECTACULAR_DESCRIPTION = (
     r"""By using the ASA Stats API, developers and enthusiasts can """
     r"""create apps and websites that take advantage of all the capabilities offered """

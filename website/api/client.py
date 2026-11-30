@@ -172,6 +172,16 @@ def asset_supply(asset_id):
     return _request("GET", f"/api/v2/internal/assets/{int(asset_id)}/supply/").json()
 
 
+def asset_staking(asset_id):
+    """Return the engine's open staking pools of `asset_id`, 0 for ALGO.
+
+    :param asset_id: Algorand standard asset identifier
+    :type asset_id: int
+    :return: dict
+    """
+    return _request("GET", f"/api/v2/internal/assets/{int(asset_id)}/staking/").json()
+
+
 def fetch_serialized_account(
     value, addresses="", light=False, permission=0, direct=False
 ):

@@ -893,3 +893,24 @@ class AssetSupplySerializer(Serializer):
     method = CharField()
     reserve = CharField(allow_null=True)
     burned = CharField(allow_null=True)
+
+
+class StakingOptionSerializer(Serializer):
+    """Describe one open staking pool, for the schema.
+
+    :var StakingOptionSerializer.kind: "stake", "farm" or "liquid"
+    :type StakingOptionSerializer.kind: :class:`CharField`
+    """
+
+    provider = CharField()
+    name = CharField()
+    kind = CharField()
+    app_id = IntegerField()
+    url = CharField()
+
+
+class AssetStakingSerializer(Serializer):
+    """Describe an asset's open staking pools, for the schema."""
+
+    asset_id = IntegerField()
+    options = StakingOptionSerializer(many=True)

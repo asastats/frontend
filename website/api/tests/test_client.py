@@ -7,6 +7,7 @@ from api.client import (
     BackendError,
     _headers,
     _request,
+    asset_staking,
     asset_supply,
     download_export,
     engine_request,
@@ -205,6 +206,15 @@ class TestApiClientFunctions:
         assert asset_supply(386192725) == {"total": 1}
         mocked_request.assert_called_once_with(
             "GET", "/api/v2/internal/assets/386192725/supply/"
+        )
+
+    # # asset_staking
+    def test_api_client_asset_staking_functionality(self, mocker):
+        mocked_request = mocker.patch("api.client._request")
+        mocked_request.return_value.json.return_value = {"options": []}
+        assert asset_staking(0) == {"options": []}
+        mocked_request.assert_called_once_with(
+            "GET", "/api/v2/internal/assets/0/staking/"
         )
 
     # # fetch_serialized_account
