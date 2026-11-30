@@ -9,6 +9,7 @@ from core.views_nfd import NfdNamesView
 from core.views_notices import NoticesView
 from core.views_staking import IdleFarmsView
 from core.views_wallets import BundleWalletView
+from core.views_consensus import ConsensusView
 from core.views_connected_addresses import (
     profile_addresses,
     profile_addresses_action,
@@ -179,6 +180,12 @@ urlpatterns = [
     path("notices/active/", NoticesView.as_view(), name="notices"),
     # `staking.js`'s idle badge, signed-in readers; two segments, as above.
     path("staking/idle/", IdleFarmsView.as_view(), name="idle_farms"),
+    # `consensus.js` in the ALGO row; two segments, as above.
+    re_path(
+        r"^consensus/(?P<value>[0-9A-Za-z]{40}|[0-9A-Za-z]{58})/$",
+        ConsensusView.as_view(),
+        name="consensus",
+    ),
     re_path(r"^about/$", core_views.AboutView.as_view(), name="about"),
     re_path(r"^tokenomics/$", core_views.TokenomicsView.as_view(), name="tokenomics"),
     re_path(r"^faq/$", core_views.FaqView.as_view(), name="faq"),

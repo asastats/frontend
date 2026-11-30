@@ -481,6 +481,14 @@ class TestAddressTemplateRenders:
             assert f'hx-get="/asset-feedback/{asset_id}/?topic=staking&amp;name=' in html
         assert html.count('id="id-asset-feedback-slot"') == 1
 
+    def test_consensus_cell_only_in_the_algo_row(self, sample_payload):
+        """`consensus.js` fills `[data-consensus-url]` on the ALGO row's first open."""
+        html = render_to_string("address.html", _build_context(sample_payload))
+
+        assert "js/consensus.js" in html
+        assert html.count("data-consensus-url=") == 1
+        assert 'data-consensus-url="/consensus/' in html
+
     def test_asset_id_keeps_its_copy_control_adjacent(self, sample_payload):
         """`copyToClipboard` copies `$(this).prev()`.
 

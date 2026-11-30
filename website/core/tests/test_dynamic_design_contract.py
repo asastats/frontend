@@ -507,6 +507,13 @@ class TestTheAssetFacts:
         }
         assert cells == ids - {0}
 
+    def test_consensus_cell_only_in_the_algo_row(self, page):  # noqa: F811
+        """`consensus.js` fills `[data-consensus-url]` on the ALGO row's first open."""
+        cells = page.select("#asset-list details.fitem [data-consensus-url]")
+        assert len(cells) == 1
+        assert page.select("#asset-list details#f0 [data-consensus-url]") == cells
+        assert cells[0]["data-consensus-url"].startswith("/consensus/")
+
     def test_staking_cell_in_every_asset_row(self, page, sample_payload):  # noqa: F811
         """`staking.js` fills `[data-staking-asset]` on a row's first open."""
         ids = {item["asset"]["id"] for item in sample_payload["asaitems"]}

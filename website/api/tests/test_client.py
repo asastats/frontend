@@ -7,6 +7,7 @@ from api.client import (
     BackendError,
     _headers,
     _request,
+    account_consensus,
     asset_staking,
     asset_supply,
     download_export,
@@ -216,6 +217,20 @@ class TestApiClientFunctions:
         mocked_request.assert_called_once_with(
             "GET", "/api/v2/internal/assets/0/staking/"
         )
+
+    # # account_consensus
+    def test_api_client_account_consensus_functionality(self, mocker):
+        mocked_request = mocker.patch("api.client._request")
+        mocked_request.return_value.json.return_value = {"accounts": []}
+        assert account_consensus(["A", "B"]) == {"accounts": []}
+        mocked_request.assert_called_once_with(
+            "GET", "/api/v2/internal/consensus/", params={"addresses": "A,B"}
+        )
+        account_consensus(["A"], proposals=True)
+        assert mocked_request.call_args.kwargs["params"] == {
+            "addresses": "A",
+            "proposals": "1",
+        }
 
     # # fetch_serialized_account
     def test_api_client_fetch_serialized_account_without_addresses(self, mocker):

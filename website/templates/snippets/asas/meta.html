@@ -45,6 +45,12 @@
     <dt class="sr-only">Report</dt>
     <dd class="col-span-2"><button type="button" class="btn btn-xs btn-outline" hx-get="{% url 'asset_feedback' asset.id %}?topic=staking&amp;name={{ asset.name|urlencode }}" hx-target="#id-asset-feedback-slot" hx-swap="innerHTML">Missing a pool?</button></dd>
 
+    {% if asset.id == 0 %}{% if is_bundle %}{% url 'consensus' bundle|bundle_hash as consensus_url %}{% elif address %}{% url 'consensus' address.0 as consensus_url %}{% endif %}{% if consensus_url %}
+    {# `consensus.js` fills `data-consensus-url` on the ALGO row's first open. #}
+    <dt>Consensus</dt>
+    <dd class="text-base-content" data-consensus-url="{{ consensus_url }}">&hellip;</dd>
+    {% endif %}{% endif %}
+
     <dt>Decimals</dt>
     <dd class="text-base-content tabular-nums">{{ asset.decimals }}</dd>
 

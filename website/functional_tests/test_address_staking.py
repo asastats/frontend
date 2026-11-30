@@ -35,6 +35,22 @@ def _engine_staking(asset_id):
     }
 
 
+def _algo_lp_tokens():
+    """Return the ALGO row's LP token ids, and those with some LP in the wallet."""
+    algo = next(
+        item for item in _sample_payload()["asaitems"] if item["asset"]["id"] == 0
+    )
+    linked = [
+        ld
+        for program in algo.get("programs", [])
+        for ld in program.get("linked", [])
+        if ld.get("text") == "Source LP token" and ld.get("id")
+    ]
+    return {str(ld["id"]) for ld in linked}, {
+        str(ld["id"]) for ld in linked if ld.get("balance")
+    }
+
+
 class StakingMixin:
     """Opening a row and reading its staking options."""
 
@@ -114,12 +130,12 @@ class StakingMixin:
             cell.get_attribute("data-farms-lp"): cell
             for cell in self.browser.find_elements(By.CSS_SELECTOR, cells)
         }
-        self.assertEqual(
-            set(lps), {"1247810105", "1256805381", "1129173576", "1294765516"}
-        )
+        expected, in_wallet = _algo_lp_tokens()
+        self.assertEqual(set(lps), expected)
         for cell in lps.values():
             self.assertIn("Pact farm", cell.text)
-        idle = {"1256805381", "1129173576"} if signed_in else set()
+        # The mocked engine has an open farm for every LP token.
+        idle = in_wallet if signed_in else set()
         self.wait_until(
             lambda: {
                 lp

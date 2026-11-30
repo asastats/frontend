@@ -182,6 +182,21 @@ def asset_staking(asset_id):
     return _request("GET", f"/api/v2/internal/assets/{int(asset_id)}/staking/").json()
 
 
+def account_consensus(addresses, proposals=False):
+    """Return the engine's consensus participation of `addresses` (#32).
+
+    :param addresses: public Algorand addresses
+    :type addresses: list
+    :param proposals: also count online addresses' blocks proposed
+    :type proposals: Boolean
+    :return: dict
+    """
+    params = {"addresses": ",".join(addresses)}
+    if proposals:
+        params["proposals"] = "1"
+    return _request("GET", "/api/v2/internal/consensus/", params=params).json()
+
+
 def fetch_serialized_account(
     value, addresses="", light=False, permission=0, direct=False
 ):

@@ -116,6 +116,10 @@
         <div><dt>Staking</dt><dd data-staking-asset="{{ asset.id }}">&hellip;</dd></div>
         {# Outside the filled cell; opens assetfeedback/_modal.html in #id-asset-feedback-slot. #}
         <div><dt class="sr-only">Report</dt><dd><button type="button" class="ghost" hx-get="{% url 'asset_feedback' asset.id %}?topic=staking&amp;name={{ asset.name|urlencode }}" hx-target="#id-asset-feedback-slot" hx-swap="innerHTML">Missing a pool?</button></dd></div>
+        {% if asset.id == 0 %}{% if is_bundle %}{% url 'consensus' bundle|bundle_hash as consensus_url %}{% elif address %}{% url 'consensus' address.0 as consensus_url %}{% endif %}{% if consensus_url %}
+        {# `consensus.js` fills `data-consensus-url` on the ALGO row's first open. #}
+        <div><dt>Consensus</dt><dd data-consensus-url="{{ consensus_url }}">&hellip;</dd></div>
+        {% endif %}{% endif %}
       </dl>
 
       {% comment %} `pricechart.js` fills `.pricechart` on the row's first open, keyed on `data-asset`. {% endcomment %}

@@ -7978,3 +7978,30 @@ is always open for ALGO, so the badge would be on nearly every page.
 Features (Staking Options) gains the LP farms line and the idle badge; the
 Subscriptions free list gains "Idle badge on LP tokens left unfarmed in the
 wallet (signed in)". Wording approved by the user after the no-ai-slop pass.
+
+## website/core/views_consensus.py, static/js/consensus.js, snippets/asas/meta.html, snippets/dynamic/asset.html: consensus participation in the ALGO row (request #32, 2026-11-30)
+
+The ALGO row, and only the ALGO row, gets a "Consensus" line in both designs,
+`[data-consensus-url="/consensus/<address or bundle hash>/"]`. `consensus.js`
+fills it on the row's first open, one line per online address (prefixed with
+the short address on a bundle): rewards eligibility, the key's days left
+(estimated at 2.8 s a round, hence "~"), share of online stake, last proposed
+round, and blocks proposed in 30 days. "not participating" when no address is
+online.
+
+User's decisions: status, key and stake share for everyone; **blocks proposed
+for any signed-in reader**; the line on the ALGO row.
+
+- `GET /consensus/<value>/` resolves the page as the NFD view does (bundle
+  privacy, forbidden addresses; 404 otherwise), cuts a bundle at 50 addresses,
+  throttles `consensus` 30/min per user (per IP when signed out), and asks the
+  engine's `internal/consensus/` with `proposals=1` only when signed in. The
+  answer is cached 60 s per page and signed-in state, never in the page cache.
+  Engine failure is 503 and is not cached.
+- The path has two segments with a non-address first one, so nginx serves it
+  from `location /`, not `zone=main`; no nginx change.
+- The engine deploys first (backend docs/logbook.md, same date). Robbie's
+  question (ALGO earned by consensus in Folks escrows) is still open: it needs
+  his example account.
+- Features gains "Consensus Participation" and the Subscriptions free list a
+  line; wording through no-ai-slop.
