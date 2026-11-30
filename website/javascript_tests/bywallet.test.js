@@ -143,6 +143,8 @@ describe("bywallet.js", () => {
       expect(chart.data.datasets[0].backgroundColor).toEqual(["red", "blue"]);
       expect(chart.options.plugins.title.text).toBe("1,234.50 ALGO");
       expect(target.querySelector("canvas").getAttribute("aria-label")).toBe("By wallet");
+      // in `.canvas`, as the other classic charts, so it keeps their size
+      expect(target.querySelector(".canvas > canvas")).not.toBeNull();
     });
 
     test("crossing a wallet out of the legend takes it off the total", () => {

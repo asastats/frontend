@@ -109,7 +109,12 @@
     canvas.width = 500;
     canvas.height = 500;
     canvas.setAttribute("aria-label", TITLE);
-    target.appendChild(canvas);
+    // In `.canvas`, as the other classic charts: a canvas straight in the
+    // flex `.chart-container` lets Chart.js's resize keep growing it.
+    var holder = document.createElement("div");
+    holder.className = "canvas";
+    holder.appendChild(canvas);
+    target.appendChild(holder);
 
     var chart = new window.Chart(canvas.getContext("2d"), {
       type: "doughnut",
@@ -139,6 +144,7 @@
             text: "",
           },
           legend: {
+            position: "left",
             labels: { color: "#ababab" },
             // Crossing a wallet out takes it off the total, as on the other charts.
             onClick: function (event, item, legend) {

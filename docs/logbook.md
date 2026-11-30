@@ -7815,3 +7815,9 @@ design straight after valued 1 and said "12 could not be valued".
   responsive doughnut grew to the panel's width. It now sits in a
   `grid md:grid-cols-2` row as a `.chart-container`, half width like the six
   charts above; classes already in style.tw.css, no rebuild.
+- Correction, same day: the user still saw the full-width doughnut after a
+  deploy. A headless Chromium check (real style.tw.css and chart.min.js) gave
+  the grid cell the same width as a classic pie, so the deployed page did not
+  have the grid yet. `drawClassic` now also wraps the canvas in `.canvas` with
+  the legend at its left, as the other classic charts are laid out, and comes
+  out a little smaller than them.
