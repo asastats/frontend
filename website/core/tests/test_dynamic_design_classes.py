@@ -103,6 +103,12 @@ SHARED_WITH_DESIGN_ONE = frozenset(
         "bywallet",
         "bywallet-load",
         "bywallet-note",
+        # `byaddress.js` binds the bundle "By address" table in either design.
+        "byaddress",
+        "byaddress-load",
+        "byaddress-csv",
+        "byaddress-table",
+        "byaddress-note",
         "borrow-note",
         # `site.js` binds the clipboard control to `.copy` and copies the
         # element immediately before it.

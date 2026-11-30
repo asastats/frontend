@@ -245,6 +245,13 @@
     <div class="grid gap-6 md:grid-cols-2"><div class="bywallet-chart chart-container"></div></div>
     <p class="bywallet-note mt-2 text-xs opacity-60"></p>
   </div>
+  <div class="byaddress mt-4" data-byaddress-url="{% url 'bundle_wallet' bundle|bundle_hash 0 %}">
+    {% comment %} `byaddress.js` binds to these classes; the URL ends in index 0, trimmed by the script. {% endcomment %}
+    <button type="button" class="byaddress-load btn btn-sm btn-outline">By address</button>
+    <button type="button" class="byaddress-csv btn btn-sm btn-outline" hidden>Download CSV</button>
+    <div class="byaddress-table mt-2 overflow-x-auto"></div>
+    <p class="byaddress-note mt-2 text-xs opacity-60"></p>
+  </div>
   {% endif %}
       <div class="floor mt-4 text-right">
         <label class="inline-flex cursor-pointer items-center gap-2 text-sm" title="Show NFT floor values pie chart">
@@ -348,6 +355,7 @@
 <script src="{% static 'js/consensus.js' %}"></script>
 <script src="{% static 'js/optins.js' %}"></script>
 <script src="{% static 'js/bywallet.js' %}"></script>
+<script src="{% static 'js/byaddress.js' %}"></script>
 <script src="{% static 'js/nfdnames.js' %}"></script>
 {# After `chart.min.js` and `showmore.js`: it masks the charts and refolds. #}
 <script src="{% static 'js/display.js' %}"></script>

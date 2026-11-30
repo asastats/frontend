@@ -884,6 +884,33 @@ class TestByWallet:
             assert "data-bywallet-url" not in render_to_string(template, context)
 
 
+class TestByAddress:
+    """The bundle "By address" table (#19): bundles only, both designs."""
+
+    TEMPLATES = ("address.html", "address_dynamic.html")
+
+    def test_bundles_carry_the_control_with_index_zero_url(self, sample_payload):
+        from core.templatetags.core_extras import bundle_hash
+
+        context = _build_context(sample_payload, is_bundle=True)
+        expected = f"/{bundle_hash(context['bundle'])}/wallets/0/"
+        for template in self.TEMPLATES:
+            html = render_to_string(template, context)
+            page = parse(html)
+            boxes = page.select("[data-byaddress-url]")
+            assert len(boxes) == 1, template
+            assert boxes[0].get("data-byaddress-url") == expected
+            for name in ("byaddress-load", "byaddress-table", "byaddress-note"):
+                assert boxes[0].select("." + name), (template, name)
+            assert boxes[0].select_one(".byaddress-csv").has_attr("hidden")
+            assert "js/byaddress.js" in html
+
+    def test_single_addresses_have_none(self, sample_payload):
+        context = _build_context(sample_payload, is_bundle=False)
+        for template in self.TEMPLATES:
+            assert "data-byaddress-url" not in render_to_string(template, context)
+
+
 class TestNfdNames:
     """The NFD names hooks (#14): one URL per page, every address marked."""
 

@@ -33,6 +33,29 @@ def _profile(request):
     return getattr(user, "profile", None)
 
 
+def wallet_assets(serialized):
+    """Return ``[{id, unit, name, decimals, amount, value}]`` of `serialized`'s assets.
+
+    :param serialized: one address's serialized account
+    :type serialized: dict or None
+    :return: list
+    """
+    assets = []
+    for item in (serialized or {}).get("asaitems") or []:
+        asset = item.get("asset") or {}
+        assets.append(
+            {
+                "id": asset.get("id"),
+                "unit": asset.get("unit") or "",
+                "name": asset.get("name") or "",
+                "decimals": asset.get("decimals") or 0,
+                "amount": item.get("amount") or 0,
+                "value": str(item.get("value") or 0),
+            }
+        )
+    return assets
+
+
 @method_decorator(never_cache, name="dispatch")
 class BundleWalletView(View):
     """GET one address's total of a bundle, by its index in the bundle."""
@@ -81,12 +104,15 @@ class BundleWalletView(View):
             return JsonResponse({"error": "backend"}, status=503)
 
         total = (serialized or {}).get("total") or {}
-        return JsonResponse(
-            {
-                "index": index,
-                "count": count,
-                "total_addresses": len(address_list),
-                "address": address,
-                "total": str(total.get("total") or 0),
-            }
-        )
+        answer = {
+            "index": index,
+            "count": count,
+            "total_addresses": len(address_list),
+            "address": address,
+            "total": str(total.get("total") or 0),
+        }
+        if request.GET.get("assets") == "1":
+            # the "By address" table (#19)
+            answer["assets"] = wallet_assets(serialized)
+            answer["nft"] = str(total.get("nft") or 0)
+        return JsonResponse(answer)

@@ -8101,3 +8101,28 @@ backend docs/logbook.md the same date).
 - No Tailwind rebuild: every class in the snippet was already in
   `style.tw.css`.
 - Functional `test_address_optins.py` written, not run.
+
+## website/static/js/byaddress.js, core/views_wallets.py `?assets=1`: "By address" table (request #19, 2026-11-30)
+
+A bundle's charts panel, in both designs, gets "By address" beside "By wallet":
+a table with one row per asset and one column per address (amounts in whole
+units, the total and its ALGO value), and a "Download CSV" of the same once it
+has loaded. The user said "do whatever suits you"; my choices:
+
+- **Same endpoint and tier as "By wallet" (Asastatser and up).** Both need
+  each address evaluated on its own (`fetch_and_serialize_account` per
+  address, light), so they share the cost, the throttle `bywallet` and the
+  403. `?assets=1` adds `assets` (`wallet_assets`: id, unit, name, decimals,
+  amount, value from `asaitems`) and `nft`; without it the answer is as
+  before.
+- Amounts are summed and printed with BigInt: decimals go to 19, past what a
+  float keeps.
+- The CSV is built in the browser from what was fetched, so it costs no
+  request and is not cached anywhere.
+- The dynamic band takes no Tailwind utility (`test_dynamic_design_classes`):
+  the script sets `overflow-x: auto` on `.byaddress-table` itself. The
+  `byaddress*` hooks are in `SHARED_WITH_DESIGN_ONE` like `bywallet*`. No
+  stylesheet rebuild.
+- NFTs are not rows: the evaluation's `asaitems` are fungible assets; `nft`
+  (the NFT total) is in the answer for a later column if wanted.
+- Functional `test_address_by_address.py` written, not run.

@@ -8,7 +8,11 @@ from django.test import TestCase
 from django.urls import reverse
 
 from api.client import BackendError
-from core.views_wallets import BY_WALLET_MAX_ADDRESSES, ByWalletRateThrottle
+from core.views_wallets import (
+    BY_WALLET_MAX_ADDRESSES,
+    ByWalletRateThrottle,
+    wallet_assets,
+)
 from utils.constants.users import SUBSCRIPTION_TIER_PERMISSIONS
 
 ADDRESS1 = "A" * 58
@@ -92,6 +96,38 @@ class BundleWalletViewTest(TestCase):
         user.profile.save()
         self.client.get(self._url())
         assert self.fetch.call_args.kwargs["direct"] is True
+
+    def test_core_views_wallets_assets_for_the_by_address_table(self):
+        self._sign_in()
+        self.fetch.return_value = {
+            "total": {"total": "12.5", "nft": "1"},
+            "asaitems": [
+                {
+                    "asset": {"id": 0, "unit": "ALGO", "name": "Algo", "decimals": 6},
+                    "amount": 169514449,
+                    "value": "169.514449",
+                }
+            ],
+        }
+        body = self.client.get(self._url() + "?assets=1").json()
+        assert body["assets"] == [
+            {
+                "id": 0,
+                "unit": "ALGO",
+                "name": "Algo",
+                "decimals": 6,
+                "amount": 169514449,
+                "value": "169.514449",
+            }
+        ]
+        assert body["nft"] == "1"
+        assert "assets" not in self.client.get(self._url()).json()
+
+    def test_core_views_wallets_assets_tolerate_missing_fields(self):
+        assert wallet_assets(None) == []
+        assert wallet_assets({"asaitems": [{}]}) == [
+            {"id": None, "unit": "", "name": "", "decimals": 0, "amount": 0, "value": "0"}
+        ]
 
     def test_core_views_wallets_missing_total_is_zero(self):
         self._sign_in()

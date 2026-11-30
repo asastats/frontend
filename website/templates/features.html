@@ -88,6 +88,17 @@
       <li>Free; sign in to see it</li>
     </ul>
   </div>
+  <h4 id="dust-sweep">Dust Sweep</h4>
+  <div class="mt-3 space-y-4 text-base-content/80">
+    <ul class="list-disc space-y-1 pl-5">
+      <li><strong>Closes the asset holdings and app opt-ins you no longer want</strong> on one address, and returns the ALGO they lock: 0.1 ALGO per asset, more per app</li>
+      <li>Empty holdings are closed; dust worth less than the 0.1 ALGO it locks goes back to the asset's creator; dust worth more is converted to ASASTATS with no router fee</li>
+      <li>You choose what counts as dust, from 0.1 to 10 ALGO (1 by default)</li>
+      <li>Staked, lent and pooled tokens and NFTs are never touched; an asset without a price is left alone unless you tick it, and you can untick any line to keep it</li>
+      <li>Your wallet signs one group at a time, and your browser checks each group against what it says it does before the wallet sees it</li>
+      <li>For addresses linked to your account, with your wallet connected; a free account is enough</li>
+    </ul>
+  </div>
   <h4 id="display-choices">Display Choices</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
@@ -114,6 +125,7 @@
     <ul class="list-disc space-y-1 pl-5">
       <li>On a bundle, a <strong>donut of each wallet's value</strong>, beside the other charts; cross a wallet out to take it off the total</li>
       <li>Each wallet is valued on its own</li>
+      <li><strong>By address</strong> opens a table with one row per asset, one column per address and a total; download it as a CSV file</li>
       <li>Available to <strong>Asastatser+ tiers</strong></li>
     </ul>
   </div>
