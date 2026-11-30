@@ -515,3 +515,10 @@ class TestTheAssetFacts:
             for cell in page.select("#asset-list details.fitem [data-staking-asset]")
         }
         assert cells == ids
+        reports = [
+            button
+            for button in page.select("#asset-list details.fitem button.ghost")
+            if "topic=staking" in (button.get("hx-get") or "")
+        ]
+        assert len(reports) == len(ids)
+        assert len(page.select("#id-asset-feedback-slot")) == 1

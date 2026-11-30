@@ -11,6 +11,7 @@ class AssetFeedback(models.Model):
         MARKET = "market", "Where it can be sold"
         ABOUT = "about", "What this asset is"
         NO_MARKET = "no_market", "I know of no market for it"
+        STAKING = "staking", "Where it can be staked or farmed"
         OTHER = "other", "Other"
 
     class Source(models.TextChoices):

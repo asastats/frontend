@@ -22,6 +22,8 @@ DAY = 86400
 ANONYMOUS_HOURLY_LIMIT = 10
 USER_HOURLY_LIMIT = 30
 NAME_LENGTH = 64
+#: `?topic=` values; staking comes from the asset rows' Staking line (#25).
+TOPIC_STAKING = "staking"
 MODAL = "assetfeedback/_modal.html"
 THANKS = "assetfeedback/_thanks.html"
 TOO_FAST = "That was very quick. Please check the form and send it again."
@@ -57,6 +59,17 @@ def _requester(request):
     return salted_hmac("assetfeedback", raw).hexdigest()[:32]
 
 
+def _topic(request):
+    """Return the form's topic from the query or the posted form, or "".
+
+    :param request: Django request object
+    :type request: :class:`django.http.HttpRequest`
+    :return: str
+    """
+    topic = request.GET.get("topic") or request.POST.get("topic") or ""
+    return topic if topic == TOPIC_STAKING else ""
+
+
 def _context(request, asset_id, form):
     """Return the modal's template context.
 
@@ -73,6 +86,7 @@ def _context(request, asset_id, form):
         "form": form,
         "name": (request.GET.get("name") or request.POST.get("name") or "")[:NAME_LENGTH],
         "show_personal": app_client(request) is None,
+        "topic": _topic(request),
     }
 
 
@@ -106,9 +120,12 @@ class AssetFeedbackView(View):
 
         :return: two-tuple
         """
+        initial = {"started": _signer.sign(str(asset_id))}
+        if _topic(request) == TOPIC_STAKING:
+            initial["kind"] = AssetFeedback.Kind.STAKING
         form = AssetFeedbackForm(
             data,
-            initial={"started": _signer.sign(str(asset_id))},
+            initial=initial,
             show_personal=app_client(request) is None,
             require_captcha=require_captcha,
         )

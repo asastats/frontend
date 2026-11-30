@@ -82,6 +82,33 @@ class TestAssetFeedbackGet:
         assert "asm-privacy" not in html
 
 
+class TestAssetFeedbackStakingTopic:
+    """`?topic=staking`, from the asset rows' Staking line (#25)."""
+
+    def test_staking_topic_asks_where_else_and_preselects_the_kind(self):
+        html = Client().get(URL, {"topic": "staking", "name": "Gold"}).content.decode()
+        assert "Where else can Gold be staked?" in html
+        assert '<option value="staking" selected>' in html
+        assert '<input type="hidden" name="topic" value="staking">' in html
+        assert "list a staking option" in html
+
+    def test_unknown_topic_is_the_evaluation_form(self):
+        html = Client().get(URL, {"topic": "<b>"}).content.decode()
+        assert "Help evaluate this asset" in html
+        assert '<input type="hidden" name="topic" value="">' in html
+        assert "evaluate this asset." in html
+
+    def test_algo_can_be_reported(self):
+        assert Client().get("/asset-feedback/0/", {"topic": "staking"}).status_code == 200
+
+    def test_staking_report_is_stored_and_keeps_its_topic_on_errors(self):
+        response = _post(kind="staking", details="", topic="staking")
+        assert "Where else can" in response.content.decode()
+        assert not AssetFeedback.objects.exists()
+        _post(kind="staking", details="", link="https://farm.example/x", topic="staking")
+        assert AssetFeedback.objects.get().kind == "staking"
+
+
 class TestAssetFeedbackPost:
     def test_post_for_asset_id_beyond_the_database_range_is_404(self):
         assert _post(url=f"/asset-feedback/{2**63}/").status_code == 404
@@ -324,6 +351,10 @@ class TestNonvalButton:
         html = self._html({"id": ASSET, "name": "A & B", "decimals": 0})
         assert f'hx-get="/asset-feedback/{ASSET}/?name=A%20%26%20B"' in html
         assert html.index("</details>") < html.index('id="id-asset-feedback-slot"')
+
+    def test_slot_is_there_without_not_evaluated_assets(self):
+        html = render_to_string("snippets/nonval.html", {"notevals": []})
+        assert html.count('id="id-asset-feedback-slot"') == 1
 
     def test_null_asset_with_engine_id_gets_a_button(self):
         html = render_to_string(

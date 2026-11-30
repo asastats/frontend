@@ -70,6 +70,27 @@ class StakingMixin:
         )
         self.assertEqual(link.get_attribute("target"), "_blank")
         mocked_staking.assert_called_once_with(int(asset_id))
+
+        # A reader who knows a pool we miss opens the feedback form from here.
+        cell_element = self.browser.find_element(By.CSS_SELECTOR, selector)
+        self.browser.execute_script(
+            "arguments[0].closest('details')"
+            ".querySelector(\"button[hx-get*='topic=staking']\").click();",
+            cell_element,
+        )
+        self.wait_until(
+            lambda: self.browser.execute_script(
+                "var d = document.getElementById('id-asset-feedback-dialog');"
+                "return !!(d && d.open);"
+            ),
+            timeout=10,
+        )
+        dialog = self.browser.find_element(By.ID, "id-asset-feedback-dialog")
+        self.assertIn("be staked?", dialog.text)
+        self.assertEqual(
+            dialog.find_element(By.NAME, "kind").get_attribute("value"), "staking"
+        )
+        self.assertTrue(cell_element.is_displayed())
         self.assertEqual(self.javascript_errors(), [])
 
 

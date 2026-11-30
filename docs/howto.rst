@@ -169,6 +169,10 @@ Read asset feedback reports
 Readers send reports about not-evaluated assets from the button on each card. They are stored in the ``AssetFeedback`` table
 and change nothing by themselves: an accepted report becomes engine work by hand.
 
+Readers also report staking pools and farms that the Staking line in an asset row misses, from its "Missing a pool?"
+button. Those reports have the kind ``staking``. An accepted one means adding the provider or pool to the engine's tables
+(``engine/core/staking.py`` and the backend logbook's 2026-11-30 entry).
+
 Run these on the frontend host, from the ``website`` directory, with ``--settings=config.settings.production``:
 
 .. list-table::

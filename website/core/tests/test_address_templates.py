@@ -478,6 +478,8 @@ class TestAddressTemplateRenders:
         assert "js/staking.js" in html
         for asset_id in ids:
             assert f'data-staking-asset="{asset_id}"' in html
+            assert f'hx-get="/asset-feedback/{asset_id}/?topic=staking&amp;name=' in html
+        assert html.count('id="id-asset-feedback-slot"') == 1
 
     def test_asset_id_keeps_its_copy_control_adjacent(self, sample_payload):
         """`copyToClipboard` copies `$(this).prev()`.

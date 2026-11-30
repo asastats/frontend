@@ -7840,3 +7840,24 @@ date.
   (provider, name, app id) with no paid placement.
 - Not built: the PLAN's "dot when the reader holds the asset unstaked". The
   user did not decide on it.
+
+## website/assetfeedback, templates/snippets/nonval.html: reports of missed staking pools (request #25, 2026-11-30)
+
+The user asked for a way for readers to tell us about a staking pool or farm
+that the Staking line misses. It reuses the not-evaluated assets' report
+(`AssetFeedback`): same table, throttles, captcha, honeypot, privacy, export
+and twice-daily mail.
+
+- New kind `staking`, "Where it can be staked or farmed" (migration 0002).
+- `?topic=staking` (the only accepted topic; anything else is ignored)
+  preselects that kind, asks "Where else can <name> be staked?", and words
+  the rewards sentence as "helps us list a staking option". A hidden `topic`
+  field keeps it when a send fails validation.
+- A "Missing a pool?" button sits beside the Staking line in every asset row,
+  ALGO too (asset 0 is a valid report), in both designs: `btn btn-xs
+  btn-outline` in design 1, `ghost` in the dynamic one. It is outside the
+  `[data-staking-asset]` cell, which `staking.js` overwrites.
+- `#id-asset-feedback-slot` moved out of `{% if notevals %}` in
+  `snippets/nonval.html`, so every address page has exactly one, after the
+  not-evaluated `<details>` as before. Until then a page without
+  not-evaluated assets had nowhere to open the form.

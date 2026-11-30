@@ -41,6 +41,8 @@
     {# `staking.js` fills `data-staking-asset` on the row's first open; 0 is ALGO. #}
     <dt>Staking</dt>
     <dd class="text-base-content" data-staking-asset="{{ asset.id }}">&hellip;</dd>
+    {# Outside the filled cell; opens assetfeedback/_modal.html in #id-asset-feedback-slot. #}
+    <dd class="col-span-2"><button type="button" class="btn btn-xs btn-outline" hx-get="{% url 'asset_feedback' asset.id %}?topic=staking&amp;name={{ asset.name|urlencode }}" hx-target="#id-asset-feedback-slot" hx-swap="innerHTML">Missing a pool?</button></dd>
 
     <dt>Decimals</dt>
     <dd class="text-base-content tabular-nums">{{ asset.decimals }}</dd>
