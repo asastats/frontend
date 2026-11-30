@@ -3,7 +3,8 @@
 The thing to reach for when a credential leaks. Sets
 `Profile.api_tokens_valid_from` to now, after which
 `api.authentication.RevocableJWTAuthentication` refuses any token issued
-earlier - which is all of them.
+earlier - which is all of them - and `ApiKeyAuthentication` refuses every
+server key created earlier.
 
 **Why not rotate the signing key.** That is the only other kill switch a
 stateless JWT has, and it invalidates every token in existence at once:
@@ -85,8 +86,8 @@ class Command(BaseCommand):
         profile.save(update_fields=["api_tokens_valid_from"])
         self.stdout.write(
             self.style.SUCCESS(
-                f"\nREVOKED at {profile.api_tokens_valid_from}. Every token this "
-                "account holds is now refused."
+                f"\nREVOKED at {profile.api_tokens_valid_from}. Every token and "
+                "server key this account holds is now refused."
             )
         )
         # Said plainly because it decides whether this is safe to run: the

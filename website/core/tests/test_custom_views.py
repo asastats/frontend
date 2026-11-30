@@ -1692,6 +1692,7 @@ class TestDbProfileApiView(BaseView):
         self.request.GET = {"refresh": "yes"}
         self.request.user = mocker.MagicMock()
         mocker.patch("core.views.TemplateView.get_context_data", return_value={})
+        mocker.patch("core.views.ApiKey")
         mocked_token = mocker.patch("core.views.RefreshToken")
         context = view.get_context_data()
         mocked_token.for_user.assert_called_once_with(self.request.user)
@@ -1701,7 +1702,9 @@ class TestDbProfileApiView(BaseView):
     def test_core_views_profileapiview_get_context_data_without_refresh(self, mocker):
         view = self.setup_view(ProfileApiView(), self.request)
         self.request.GET = {}
+        self.request.user = mocker.MagicMock()
         mocker.patch("core.views.TemplateView.get_context_data", return_value={})
+        mocker.patch("core.views.ApiKey")
         mocked_token = mocker.patch("core.views.RefreshToken")
         context = view.get_context_data()
         assert "refresh" not in context

@@ -23,6 +23,21 @@ WATCHLIST_SIZE_PER_TIER = {
     "Cluster": 200,
 }
 
+#: Server API keys one account may hold, by tier (user, 2026-11-30, #60).
+SERVER_KEYS_PER_TIER = {"Professional": 2, "Cluster": 5}
+#: Every server key starts with this, so it is told apart from a JWT.
+SERVER_KEY_PREFIX = "asak_"
+#: Characters of a key shown in the list after it is created.
+SERVER_KEY_SHOWN = 12
+SERVER_KEY_NAME_LEN = 50
+SERVER_KEY_TIER_ERROR = "Server keys come with Professional and Cluster subscriptions."
+SERVER_KEY_COUNT_ERROR = (
+    "Your subscription allows {limit} server keys. Revoke one to create another."
+)
+SERVER_KEY_NAME_ERROR = "Give the key a name, so you can tell it apart later."
+SERVER_KEY_REVOKED_MESSAGE = "Server key revoked. It stops working immediately."
+SERVER_KEY_NOT_FOUND_ERROR = "That server key no longer exists."
+
 SUBSCRIPTION_TIER_BUNDLE_NAMES_COUNT = {
     "Trial": (BundleLimit(0, 5),),
     "Intro": (BundleLimit(3, 8),),

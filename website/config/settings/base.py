@@ -426,7 +426,11 @@ REST_FRAMEWORK = {
     # is the only way to kill one leaked credential without rotating the
     # signing key and taking every other token with it. See
     # `api.authentication`.
-    "DEFAULT_AUTHENTICATION_CLASSES": ("api.authentication.RevocableJWTAuthentication",),
+    # Server keys (#60): `Authorization: Api-Key ...`; see `api.authentication`.
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "api.authentication.RevocableJWTAuthentication",
+        "api.authentication.ApiKeyAuthentication",
+    ),
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_THROTTLE_RATES": {
         "walletauth": "10/min",  # authorize (per user)

@@ -75,6 +75,11 @@ urlpatterns = [
     ),
     re_path(r"^profile/api/$", core_views.ProfileApiView.as_view(), name="profile_api"),
     path(
+        "profile/api/keys/<int:pk>/revoke/",
+        core_views.ProfileApiKeyRevokeView.as_view(),
+        name="profile_api_key_revoke",
+    ),
+    path(
         "profile/watchlist/", ProfileWatchlistView.as_view(), name="profile_watchlist"
     ),
     re_path(

@@ -74,7 +74,7 @@ from core.helpers import (
     reset_export,
     start_export,
 )
-from core.models import BundleName, Profile
+from core.models import ApiKey, BundleName, Profile
 from core.permission_provider import get_permission_provider
 from core.permissions import (
     CanAccessApiMixin,
@@ -106,6 +106,12 @@ from utils.constants.users import (
     BUNDLE_NAME_DELETED_MESSAGE,
     BUNDLE_NAME_NOT_FOUND_ERROR,
     BUNDLE_NOT_VIEWABLE_ERROR,
+    SERVER_KEY_COUNT_ERROR,
+    SERVER_KEY_NAME_ERROR,
+    SERVER_KEY_NAME_LEN,
+    SERVER_KEY_NOT_FOUND_ERROR,
+    SERVER_KEY_REVOKED_MESSAGE,
+    SERVER_KEY_TIER_ERROR,
 )
 from utils.fiat import USD_FIAT, fiat_code_for_user, fiat_for_user
 from utils.helpers import (
@@ -1401,7 +1407,64 @@ class ProfileApiView(CanAccessApiMixin, TemplateView):
             refresh_token = RefreshToken.for_user(self.request.user)
             context["refresh"] = str(refresh_token)
             context["access"] = str(refresh_token.access_token)
+        profile = self.request.user.profile
+        context["server_keys"] = list(ApiKey.objects.filter(profile=profile))
+        context["server_keys_limit"] = profile.server_keys_limit()
+        context["server_key_name_len"] = SERVER_KEY_NAME_LEN
         return context
+
+    def post(self, request, *args, **kwargs):
+        """Create a server key and show its secret this once (#60).
+
+        :param request: HTTP request object
+        :type request: :class:`django.http.HttpRequest`
+        :return: :class:`django.http.HttpResponse`
+        """
+        profile = request.user.profile
+        name = request.POST.get("name", "").strip()[:SERVER_KEY_NAME_LEN]
+        limit = profile.server_keys_limit()
+        if not limit:
+            messages.error(request, SERVER_KEY_TIER_ERROR)
+            return redirect("profile_api")
+        if ApiKey.objects.filter(profile=profile).count() >= limit:
+            messages.error(request, SERVER_KEY_COUNT_ERROR.format(limit=limit))
+            return redirect("profile_api")
+        if not name:
+            messages.error(request, SERVER_KEY_NAME_ERROR)
+            return redirect("profile_api")
+
+        key, secret = ApiKey.issue(profile, name)
+        context = self.get_context_data(**kwargs)
+        context["new_key"] = key
+        context["new_secret"] = secret
+        response = self.render_to_response(context)
+        patch_cache_control(response, no_store=True)
+        return response
+
+
+@method_decorator(login_required(login_url="/accounts/login/"), name="dispatch")
+class ProfileApiKeyRevokeView(View):
+    """Revoke one of the reader's server keys (POST only)."""
+
+    http_method_names = ["post"]
+
+    def post(self, request, pk):
+        """Delete the reader's key `pk` and return to the API page.
+
+        :param request: HTTP request object
+        :type request: :class:`django.http.HttpRequest`
+        :param pk: the key's id
+        :type pk: int
+        :return: :class:`django.http.HttpResponseRedirect`
+        """
+        deleted, _ = ApiKey.objects.filter(
+            pk=pk, profile=request.user.profile
+        ).delete()
+        if deleted:
+            messages.success(request, SERVER_KEY_REVOKED_MESSAGE)
+        else:
+            messages.error(request, SERVER_KEY_NOT_FOUND_ERROR)
+        return redirect("profile_api")
 
 
 @method_decorator(login_required(login_url="/accounts/login/"), name="dispatch")

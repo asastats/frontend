@@ -1,6 +1,8 @@
 """Module containing website's ORM models."""
 
+import hashlib
 import logging
+import secrets
 from collections import Counter
 
 from algosdk.constants import ADDRESS_LEN
@@ -18,6 +20,10 @@ from utils.constants.users import (
     DUPLICATE_BUNDLE_NAME_ERROR,
     DUPLICATE_PUBLIC_BUNDLE_NAME_ERROR,
     PUBLIC_BUNDLE_ADDRESSES_NOT_ALLOWED_HELP_TEXT,
+    SERVER_KEY_NAME_LEN,
+    SERVER_KEY_PREFIX,
+    SERVER_KEY_SHOWN,
+    SERVER_KEYS_PER_TIER,
     SUBSCRIPTION_TIER_BUNDLE_NAMES_COUNT,
     SUBSCRIPTION_TIER_PERMISSIONS,
     SUBSCRIPTION_TIER_PUBLIC_BUNDLE_NAMES_COUNT,
@@ -241,6 +247,20 @@ class Profile(models.Model):
         :return: int
         """
         return WATCHLIST_SIZE_PER_TIER[self.tier_name()]
+
+    def server_keys_limit(self):
+        """Return how many server API keys this profile may hold.
+
+        :return: int
+        """
+        return SERVER_KEYS_PER_TIER.get(self.tier_name(), 0)
+
+    def can_use_server_keys(self):
+        """Return True if this profile's tier includes server API keys.
+
+        :return: Boolean
+        """
+        return self.server_keys_limit() > 0
 
     def can_view_nfd_names(self):
         """Return True if the user sees NFD names under the page's addresses.
@@ -1146,3 +1166,59 @@ class Notice(models.Model):
             return profile.votes > 0
         tier = self.Audience(self.audience).name.capitalize()
         return profile.permission >= SUBSCRIPTION_TIER_PERMISSIONS[tier]
+
+
+class ApiKey(models.Model):
+    """A named server API key that does not expire (#60).
+
+    Only the key's SHA-256 is stored; the key is shown once, on creation.
+    Authenticated by `api.authentication.ApiKeyAuthentication`; see
+    docs/logbook.md.
+    """
+
+    profile = models.ForeignKey(Profile, on_delete=models.CASCADE)
+    name = models.CharField(max_length=SERVER_KEY_NAME_LEN)
+    #: The key's first characters, for the list; never enough to use it.
+    shown = models.CharField(max_length=SERVER_KEY_SHOWN)
+    key_hash = models.CharField(max_length=64, unique=True)
+    created = models.DateTimeField(auto_now_add=True)
+    last_used = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["created", "id"]
+
+    def __str__(self):
+        """Return the key's name and its shown characters.
+
+        :return: str
+        """
+        return f"{self.name} ({self.shown}...)"
+
+    @staticmethod
+    def hashed(key):
+        """Return the stored hash of `key`.
+
+        :param key: the full server key
+        :type key: str
+        :return: str
+        """
+        return hashlib.sha256(key.encode()).hexdigest()
+
+    @classmethod
+    def issue(cls, profile, name):
+        """Create a key for `profile` and return it with the one-time secret.
+
+        :param profile: the key's owner
+        :type profile: :class:`Profile`
+        :param name: the reader's label for the key
+        :type name: str
+        :return: (:class:`ApiKey`, str)
+        """
+        key = SERVER_KEY_PREFIX + secrets.token_urlsafe(30)
+        instance = cls.objects.create(
+            profile=profile,
+            name=name,
+            shown=key[:SERVER_KEY_SHOWN],
+            key_hash=cls.hashed(key),
+        )
+        return instance, key

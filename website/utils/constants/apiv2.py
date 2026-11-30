@@ -562,6 +562,11 @@ You can get access to our API if you:
 The current prices under __Vestige compatibility__ and the daily candles of the
 last 30 days under __Prices__ are the exception: they need no token.
 
+On Professional and Cluster you can also create server keys on your profile's
+API token page: Professional 2, Cluster 5. A server key does not expire; send it
+as `Authorization: Api-Key <key>` instead of the `Bearer` token, and revoke it
+there when you no longer need it.
+
 __What your tier includes:__
 
 | Tier | Addresses per request | Data freshness | Addresses kept live |

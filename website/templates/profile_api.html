@@ -74,6 +74,76 @@
     </div>
   </section>
 
+  {% comment %} Server keys (#60). The secret is in the page only on the POST
+     response that created it; `.copy` follows its `<code>` as above.
+  {% endcomment %}
+  <section class="rounded-box border border-base-300 bg-base-100" id="server-keys">
+    <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-base-300 px-5 py-4">
+      <h2 class="text-base font-medium">Server keys</h2>
+      {% if server_keys_limit %}
+      <p class="text-sm text-base-content/60" id="id_server_keys_count">{{ server_keys|length }} of {{ server_keys_limit }}</p>
+      {% endif %}
+    </div>
+
+    <div class="space-y-5 px-5 py-5">
+      <p class="text-sm text-base-content/60">
+        A server key does not expire. Send it as
+        <code class="text-xs">Authorization: Api-Key &lt;key&gt;</code>
+        and revoke it here when you no longer need it.
+      </p>
+
+      {% if new_secret %}
+      <div>
+        <p class="mb-1 text-sm text-base-content/60" id="id_new_key_label">New key: {{ new_key.name }}</p>
+        <div class="flex items-start gap-2">
+          <code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs" aria-labelledby="id_new_key_label" id="id_new_key">{{ new_secret }}</code><button type="button" class="copy btn btn-ghost btn-sm" title="Copy server key" aria-label="Copy server key">&#128203;</button>
+        </div>
+        <p class="mt-1 text-xs font-medium text-error">Copy it now. We keep only a hash, so it can't be shown again.</p>
+      </div>
+      {% endif %}
+
+      {% if server_keys %}
+      <ul class="divide-y divide-base-300 rounded-box border border-base-300" id="id_server_keys">
+        {% for key in server_keys %}
+        <li class="flex flex-wrap items-center justify-between gap-3 px-3 py-2">
+          <div class="min-w-0">
+            <p class="text-sm font-medium break-all">{{ key.name }}</p>
+            <p class="text-xs text-base-content/60">
+              <code class="text-xs">{{ key.shown }}&hellip;</code>
+              &middot; created {{ key.created|date:"Y-m-d" }}
+              &middot; last used {% if key.last_used %}{{ key.last_used|date:"Y-m-d" }}{% else %}never{% endif %}
+            </p>
+          </div>
+          <form method="post" action="{% url 'profile_api_key_revoke' key.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-ghost btn-sm" aria-label="Revoke {{ key.name }}">Revoke</button>
+          </form>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      {% if server_keys_limit %}
+        {% if server_keys|length < server_keys_limit %}
+        <form method="post" action="{% url 'profile_api' %}" class="flex flex-wrap items-center gap-3" id="id_server_key_form">
+          {% csrf_token %}
+          <label class="sr-only" for="id_server_key_name">Key name</label>
+          <input type="text" name="name" id="id_server_key_name" maxlength="{{ server_key_name_len }}" required placeholder="Key name, e.g. price bot" class="input input-sm w-full max-w-xs">
+          <button type="submit" class="btn btn-primary btn-sm">Create key</button>
+        </form>
+        {% else %}
+        <p class="text-xs text-base-content/60">You hold all {{ server_keys_limit }} keys your subscription allows. Revoke one to create another.</p>
+        {% endif %}
+      {% else %}
+      <p class="text-sm text-base-content/60">
+        Server keys come with
+        <a class="link" href="{% url 'subscriptions' %}">Professional and Cluster</a>
+        subscriptions.
+      </p>
+      {% endif %}
+    </div>
+  </section>
+
   <div>
     <a class="btn btn-ghost" href="{% url 'profile' %}">Back</a>
   </div>

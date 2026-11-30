@@ -8126,3 +8126,58 @@ has loaded. The user said "do whatever suits you"; my choices:
 - NFTs are not rows: the evaluation's `asaitems` are fungible assets; `nft`
   (the NFT total) is in the answer for a later column if wanted.
 - Functional `test_address_by_address.py` written, not run.
+
+## website/api/authentication.py `ApiKeyAuthentication`, core/models.py `ApiKey`, templates/profile_api.html: server keys that do not expire (request #60, 2026-11-30)
+
+A reader asked for an API key "that doesn't expire ... I will shove this api
+key into my own API and not think about it again". The JWT pair lasts 365/730
+days and can only be revoked for a whole account (`api_tokens_valid_from`).
+Making the JWT lifetime unlimited was rejected: a leaked token could then only
+be stopped by revoking every token of the account.
+
+User's decisions (2026-11-30): **Professional and Cluster only; Professional 2
+keys, Cluster 5** (`SERVER_KEYS_PER_TIER`). Asastatser keeps the JWT pair.
+
+- **The key.** `asak_` + `secrets.token_urlsafe(30)` (45 characters). The
+  prefix tells it apart from a JWT and lets secret scanners match it; the
+  authentication class refuses anything without it before touching the
+  database. Only the SHA-256 is stored (`key_hash`, unique, the lookup);
+  a slow hash buys nothing for a 240-bit random secret. `shown` keeps the
+  first 12 characters (prefix + 7) for the list.
+- **Shown once.** The secret is only in the response to the POST that created
+  it, sent `Cache-Control: no-store`; it is never put in the session or a
+  redirect. A reload of that response asks the browser to resubmit, which
+  creates a second key (or hits the limit); accepted, since the list shows it.
+- **Header.** `Authorization: Api-Key <key>` (keyword case-insensitive). The
+  class sits after `RevocableJWTAuthentication`, which returns None for any
+  keyword other than `Bearer`; the JWT class stays first so a 401's
+  `WWW-Authenticate` is still `Bearer` for existing clients.
+- **Statuses.** Unknown key, inactive user: 401. Key created before the
+  account's `api_tokens_valid_from`: 401 "revoked", so `revoke_api_tokens`
+  kills keys as well as JWTs and a key made after it works. Tier below
+  Professional: **403 raised from the authentication class**, so it covers
+  every DRF view that uses the default classes, not only the ones with
+  `CanAccessApiPermission`. The key is kept, so it works again when the
+  subscription renews. This tier check ignores `API_TIER_ENFORCED`: keys are
+  new, so no existing integration depends on a shadowed pass.
+- **`last_used`** is written at most once an hour per key
+  (`API_KEY_LAST_USED_EVERY`), with an `update()` rather than a save; the page
+  shows the date only.
+- **Throttles** are the JWT's: `request.user` is the key's owner, so every
+  `UserRateThrottle` band applies unchanged.
+- **Page.** A "Server keys" section under the JWT pair on `/profile/api/`
+  (Asastatser and up can open the page). Below Professional it links
+  Subscriptions, but a downgraded reader still sees and can revoke old keys.
+  Revoke is `POST /profile/api/keys/<id>/revoke/`, filtered by the reader's
+  profile, so another account's id is "no longer exists". Classes in the
+  section are all already in `style.tw.css` (no rebuild).
+- **Schema.** `ApiKeyAuthenticationScheme` (drf-spectacular extension, same
+  module, registered on import) adds `serverKey` beside the JWT scheme; the
+  API description names the header and the counts.
+- Migration core 0020.
+- **Correction, same day: the schema had no JWT scheme either.** Since
+  `RevocableJWTAuthentication` replaced simplejwt's class, drf-spectacular
+  warned "could not resolve authenticator" for every view and Swagger offered
+  no Authorize box for the token. `RevocableJWTScheme` (simplejwt's
+  `SimpleJWTScheme` aimed at our subclass) brings `jwtAuth` back beside
+  `serverKey`.
