@@ -5,6 +5,7 @@ from django.urls import path, re_path
 
 from core import views as core_views
 from core.views_display import DisplayChoicesView
+from core.views_nfd import NfdNamesView
 from core.views_wallets import BundleWalletView
 from core.views_connected_addresses import (
     profile_addresses,
@@ -149,6 +150,12 @@ urlpatterns = [
         r"^(?P<value>[0-9A-Za-z]{40})/wallets/(?P<index>\d{1,3})/$",
         BundleWalletView.as_view(),
         name="bundle_wallet",
+    ),
+    # `nfdnames.js` on an address or bundle page; JSON, never cached.
+    re_path(
+        r"^(?P<value>[0-9A-Za-z]{40}|[0-9A-Za-z]{58})/nfd/$",
+        NfdNamesView.as_view(),
+        name="nfd_names",
     ),
     re_path(
         r"^([-\w]+\.(algo|Algo|ALGO))/(ans|Ans|ANS)$",

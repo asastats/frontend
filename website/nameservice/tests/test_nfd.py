@@ -806,3 +806,124 @@ class TestNameServiceNfdPublicFunctions:
         mocker.patch("nameservice.nfd.nfd_app_id_from_algo_name", return_value=None)
         mocker.patch("nameservice.nfd._app_state_for_algo_name", return_value=state)
         assert check_name(name, algod_client) == TESTING_NFD_ADDRESS
+
+
+# # Reverse lookup, NFD API
+class TestNfdReverseLookup:
+    """`_lookup_names` and `primary_names`."""
+
+    A1 = "A" * 58
+    A2 = "B" * 58
+
+    @pytest.fixture(autouse=True)
+    def clear_cache(self):
+        from django.core.cache import cache
+
+        cache.clear()
+        yield
+        cache.clear()
+
+    def _response(self, mocker, status=200, body=None, error=None):
+        response = mocker.MagicMock(status_code=status)
+        if error:
+            response.json.side_effect = error
+        else:
+            response.json.return_value = body
+        return mocker.patch("nameservice.nfd.requests.get", return_value=response)
+
+    def test_nameservice_nfd_lookup_names_asks_for_verified_only(self, mocker):
+        from nameservice.nfd import _lookup_names
+        from utils.constants.nameservice import NFD_LOOKUP_TIMEOUT, NFD_LOOKUP_URL
+
+        get = self._response(
+            mocker,
+            body={
+                self.A1: {"name": "one.algo", "caAlgo": [self.A1]},
+                self.A2: {"name": "two.algo", "caAlgo": ["C" * 58]},
+            },
+        )
+        assert _lookup_names([self.A1, self.A2]) == {self.A1: "one.algo"}
+        get.assert_called_once_with(
+            NFD_LOOKUP_URL,
+            params={
+                "address": [self.A1, self.A2],
+                "view": "tiny",
+                "allowUnverified": "false",
+            },
+            timeout=NFD_LOOKUP_TIMEOUT,
+        )
+
+    @pytest.mark.parametrize(
+        "entry",
+        [
+            None,
+            "one.algo",
+            {"caAlgo": ["A" * 58]},
+            {"name": 5, "caAlgo": ["A" * 58]},
+            {"name": "one.evil", "caAlgo": ["A" * 58]},
+            {"name": "one.algo"},
+        ],
+    )
+    def test_nameservice_nfd_lookup_names_skips_bad_entries(self, mocker, entry):
+        from nameservice.nfd import _lookup_names
+
+        self._response(mocker, body={self.A1: entry})
+        assert _lookup_names([self.A1]) == {}
+
+    def test_nameservice_nfd_lookup_names_404_is_no_names(self, mocker):
+        from nameservice.nfd import _lookup_names
+
+        self._response(mocker, status=404)
+        assert _lookup_names([self.A1]) == {}
+
+    @pytest.mark.parametrize(
+        "status,body,error", [(500, None, None), (200, [], None), (200, None, ValueError)]
+    )
+    def test_nameservice_nfd_lookup_names_failure_is_none(
+        self, mocker, status, body, error
+    ):
+        from nameservice.nfd import _lookup_names
+
+        self._response(mocker, status=status, body=body, error=error)
+        assert _lookup_names([self.A1]) is None
+
+    def test_nameservice_nfd_lookup_names_network_failure_is_none(self, mocker):
+        import requests
+
+        from nameservice.nfd import _lookup_names
+
+        mocker.patch(
+            "nameservice.nfd.requests.get", side_effect=requests.ConnectionError
+        )
+        assert _lookup_names([self.A1]) is None
+
+    def test_nameservice_nfd_primary_names_caches_names_and_misses(self, mocker):
+        from nameservice.nfd import primary_names
+
+        lookup = mocker.patch(
+            "nameservice.nfd._lookup_names", return_value={self.A1: "one.algo"}
+        )
+        assert primary_names([self.A1, self.A2, self.A1]) == {self.A1: "one.algo"}
+        lookup.assert_called_once_with([self.A1, self.A2])
+        assert primary_names([self.A1, self.A2]) == {self.A1: "one.algo"}
+        lookup.assert_called_once()
+
+    def test_nameservice_nfd_primary_names_does_not_cache_a_failure(self, mocker):
+        from nameservice.nfd import primary_names
+
+        lookup = mocker.patch("nameservice.nfd._lookup_names", return_value=None)
+        assert primary_names([self.A1]) == {}
+        assert primary_names([self.A1]) == {}
+        assert lookup.call_count == 2
+
+    def test_nameservice_nfd_primary_names_batches(self, mocker):
+        from nameservice.nfd import primary_names
+        from utils.constants.nameservice import NFD_LOOKUP_BATCH
+
+        addresses = [f"{index:058d}" for index in range(NFD_LOOKUP_BATCH + 1)]
+        lookup = mocker.patch("nameservice.nfd._lookup_names", return_value={})
+        primary_names(addresses)
+        assert [len(call.args[0]) for call in lookup.call_args_list] == [
+            NFD_LOOKUP_BATCH,
+            1,
+        ]

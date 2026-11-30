@@ -86,6 +86,12 @@ describe("bywallet.js", () => {
     expect(ByWallet.shortAddress(A1)).toBe("AAAAAA…WXYZ");
   });
 
+  test("parts use the NFD name when the page has one", () => {
+    window.asastatsNfdNames = { [A1]: "one.algo" };
+    expect(ByWallet.parts([{ address: A1, total: "1" }])[0].label).toBe("one.algo");
+    delete window.asastatsNfdNames;
+  });
+
   test("parts skip holes and read totals as numbers", () => {
     const wallets = [];
     wallets[1] = { address: A1, total: "1.5" };

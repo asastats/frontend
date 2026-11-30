@@ -25,6 +25,8 @@ BUNDLE = "A" * 40
 PANELS = {"classic": "id-cons", "dynamic": "charts"}
 
 
+#: `check_pnl_state` resolves the bundle again through `api.helpers`.
+@mock.patch("api.helpers.check_bundle_addresses")
 @mock.patch("core.views_wallets.check_forbidden_addresses")
 @mock.patch("core.views_wallets.check_bundle_addresses")
 @mock.patch("core.views_wallets.fetch_and_serialize_account")
@@ -37,10 +39,21 @@ class ByWalletTest(MoneyPageMixin, FunctionalTest):
     """The press, by tier, in both designs."""
 
     def _mock(self, mocks, permission):
-        (page_fetch, page_bundle, _, status, capabilities, wallet_fetch, wallet_bundle, _) = mocks
+        (
+            page_fetch,
+            page_bundle,
+            _,
+            status,
+            capabilities,
+            wallet_fetch,
+            wallet_bundle,
+            _,
+            pnl_bundle,
+        ) = mocks
         addresses = f"{ADDRESS} {ADDRESS2}"
         page_fetch.return_value = _sample_payload()
         page_bundle.return_value = addresses
+        pnl_bundle.return_value = addresses
         wallet_bundle.return_value = addresses
         status.return_value = {}
         capabilities.return_value = {"permission": permission}
@@ -70,16 +83,12 @@ class ByWalletTest(MoneyPageMixin, FunctionalTest):
             with self.subTest(layout=layout):
                 self.sign_in(f"bywallet-{layout}@example.com", ASASTATSER, layout)
                 note = self._press(layout)
-                self.wait_until(
-                    lambda: "valued on its own" in note.text, timeout=15
-                )
+                self.wait_until(lambda: "valued on its own" in note.text, timeout=15)
                 if layout == "dynamic":
                     chart = self.browser.find_element(
                         By.CSS_SELECTOR, '#charts-grid [data-chart="bywallet"]'
                     )
-                    self.assertEqual(
-                        len(chart.find_elements(By.CSS_SELECTOR, ".key")), 2
-                    )
+                    self.assertEqual(len(chart.find_elements(By.CSS_SELECTOR, ".key")), 2)
                     self.assertIn("40.00", chart.text)
                 else:
                     self.assertTrue(

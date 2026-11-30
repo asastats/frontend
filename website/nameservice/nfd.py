@@ -5,13 +5,20 @@ import hashlib
 import logging
 from copy import deepcopy
 
+import requests
 from algosdk.encoding import encode_address
+from django.core.cache import cache
 from algosdk.transaction import LogicSigAccount
 
 from utils.constants.core import ALGOD_EXCEPTIONS
 from utils.constants.nameservice import (
     NFD_APP_ID,
     NFD_LOGICSIG_BYTECODE,
+    NFD_LOOKUP_BATCH,
+    NFD_LOOKUP_CACHE_PREFIX,
+    NFD_LOOKUP_CACHE_TTL,
+    NFD_LOOKUP_TIMEOUT,
+    NFD_LOOKUP_URL,
     NFD_OWNER_KEY,
     NFD_SUFFIX,
     NFD_VERIFIED_CAALGO_KEY,
@@ -327,3 +334,84 @@ def nfd_app_id_from_algo_name(name, algod_client):
     hexed = base64.b64decode(response.get("value")).hex()
 
     return int(hexed[16:], 16)
+
+
+# # Reverse lookup, NFD API
+def _lookup_names(addresses):
+    """Return `addresses`' primary NFD names from the NFD API, or None on failure.
+
+    An address absent from the answer has no NFD; a 404 means none of them has.
+
+    :param addresses: at most `NFD_LOOKUP_BATCH` public Algorand addresses
+    :type addresses: list
+    :return: dict or None
+    """
+    try:
+        response = requests.get(
+            NFD_LOOKUP_URL,
+            params={"address": addresses, "view": "tiny", "allowUnverified": "false"},
+            timeout=NFD_LOOKUP_TIMEOUT,
+        )
+    except requests.RequestException:
+        logger.warning("NFD lookup failed", exc_info=True)
+        return None
+    if response.status_code == 404:
+        return {}
+    if response.status_code != 200:
+        logger.warning("NFD lookup returned %s", response.status_code)
+        return None
+    try:
+        data = response.json()
+    except ValueError:
+        return None
+    if not isinstance(data, dict):
+        return None
+
+    names = {}
+    for address in addresses:
+        entry = data.get(address)
+        if not isinstance(entry, dict):
+            continue
+        name = entry.get("name")
+        # only a verified link counts, never the owner or an unverified address
+        if (
+            isinstance(name, str)
+            and name.endswith(".algo")
+            and address in (entry.get("caAlgo") or ())
+        ):
+            names[address] = name
+    return names
+
+
+def primary_names(addresses):
+    """Return a mapping of address to primary NFD name, for those that have one.
+
+    Answers are cached for `NFD_LOOKUP_CACHE_TTL`, an address without a name
+    too (as ""); a failed lookup is not cached.
+
+    :param addresses: public Algorand addresses
+    :type addresses: list
+    :return: dict
+    """
+    keys = {address: NFD_LOOKUP_CACHE_PREFIX + address for address in addresses}
+    cached = cache.get_many(list(keys.values()))
+    names = {}
+    missing = []
+    for address, key in keys.items():
+        if key in cached:
+            if cached[key]:
+                names[address] = cached[key]
+        elif address not in missing:
+            missing.append(address)
+
+    for start in range(0, len(missing), NFD_LOOKUP_BATCH):
+        batch = missing[start : start + NFD_LOOKUP_BATCH]
+        found = _lookup_names(batch)
+        if found is None:
+            continue
+        cache.set_many(
+            {keys[address]: found.get(address, "") for address in batch},
+            NFD_LOOKUP_CACHE_TTL,
+        )
+        names.update(found)
+    return names

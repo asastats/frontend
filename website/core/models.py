@@ -232,6 +232,13 @@ class Profile(models.Model):
         """
         return self.permission >= SUBSCRIPTION_TIER_PERMISSIONS["Asastatser"]
 
+    def can_view_nfd_names(self):
+        """Return True if the user sees NFD names under the page's addresses.
+
+        :return: Boolean
+        """
+        return self.permission >= SUBSCRIPTION_TIER_PERMISSIONS["Asastatser"]
+
     def uses_direct_prices(self):
         """Return True if the address page is priced from direct pools for this user.
 

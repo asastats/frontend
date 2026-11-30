@@ -57,3 +57,11 @@ NFD_LOGICSIG_BYTECODE = [
     0x26,
     0x01,
 ]
+
+#: NFD's reverse lookup: an address's primary NFD among those it is a verified
+#: (caAlgo) address of. See docs/logbook.md (2026-11-30, nameservice/nfd.py).
+NFD_LOOKUP_URL = "https://api.nf.domains/nfd/lookup"
+NFD_LOOKUP_BATCH = 20
+NFD_LOOKUP_TIMEOUT = 5
+NFD_LOOKUP_CACHE_TTL = 24 * 60 * 60
+NFD_LOOKUP_CACHE_PREFIX = "nfdname:"

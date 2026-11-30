@@ -90,11 +90,12 @@
         {% endpartialdef bandusd %}
       </div>
       <p class="total-note">Everything this address holds.</p>
-      <div class="total-sub">
+      {% comment %} `nfdnames.js` puts a name after each `data-nfd-address` element. {% endcomment %}
+      <div class="total-sub" data-nfd-url="{% if is_bundle %}{% url 'nfd_names' bundle|bundle_hash %}{% else %}{% url 'nfd_names' address.0 %}{% endif %}" data-nfd-class="ghost">
         {% if is_bundle %}
-          {% for addr in bundle %}<a class="addr" href="{% url 'address' addr %}" title="Open address {{ addr }}">{{ addr|short_address }}</a>{% endfor %}
+          {% for addr in bundle %}<a class="addr" href="{% url 'address' addr %}" title="Open address {{ addr }}" data-nfd-address="{{ addr }}">{{ addr|short_address }}</a>{% endfor %}
         {% else %}
-          {% for addr in address %}<a class="addr" href="{% explorer_base %}account/{{ addr }}" target="_blank" title="Open {{ addr }} in the explorer">{{ addr|short_address }}</a>{% endfor %}
+          {% for addr in address %}<a class="addr" href="{% explorer_base %}account/{{ addr }}" target="_blank" title="Open {{ addr }} in the explorer" data-nfd-address="{{ addr }}">{{ addr|short_address }}</a>{% endfor %}
         {% endif %}
         {% if account_info.online %}<span class="state-chip">Online</span>{% endif %}
       </div>
@@ -251,6 +252,7 @@
 <script src="{% static 'js/dynamic.js' %}"></script>
 <script src="{% static 'js/pricechart.js' %}"></script>
 <script src="{% static 'js/bywallet.js' %}"></script>
+<script src="{% static 'js/nfdnames.js' %}"></script>
 {% comment %} **Last, deliberately.** `toolbar.js` re-bases the order `pins.js`
    captured and redraws the band `dynamic.js` charts from, so both have to have
    taken their own snapshot of the served page first. {% endcomment %}

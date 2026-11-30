@@ -95,13 +95,14 @@
     </div>
   {% endif %}
 
+  {% comment %} `nfdnames.js` puts a name after each `data-nfd-address` element. {% endcomment %}
   {% if is_bundle %}
-    <div class="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm">
-    {% for addr in bundle %}<a class="link link-hover" href="{% url 'address' addr %}" target="_blank" title="Open address {{ addr }}">{{ addr|short_address }}</a>{% endfor %}
+    <div class="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm" data-nfd-url="{% url 'nfd_names' bundle|bundle_hash %}" data-nfd-class="link link-hover opacity-70">
+    {% for addr in bundle %}<a class="link link-hover" href="{% url 'address' addr %}" target="_blank" title="Open address {{ addr }}" data-nfd-address="{{ addr }}">{{ addr|short_address }}</a>{% endfor %}
     </div>
   {% else %}
-    <p class="mt-3 truncate text-sm">
-      <a class="link link-hover" href="{% explorer_url 'address' address.0 %}" target="_blank" title="Open address in {% explorer_name %}">{{ address.0 }}</a>
+    <p class="mt-3 truncate text-sm" data-nfd-url="{% url 'nfd_names' address.0 %}" data-nfd-class="link link-hover opacity-70 ml-2">
+      <a class="link link-hover" href="{% explorer_url 'address' address.0 %}" target="_blank" title="Open address in {% explorer_name %}" data-nfd-address="{{ address.0 }}">{{ address.0 }}</a>
     </p>
   {% endif %}
 
@@ -335,6 +336,7 @@
 <script src="{% static 'js/showmore.js' %}"></script>
 <script src="{% static 'js/pricechart.js' %}"></script>
 <script src="{% static 'js/bywallet.js' %}"></script>
+<script src="{% static 'js/nfdnames.js' %}"></script>
 {# After `chart.min.js` and `showmore.js`: it masks the charts and refolds. #}
 <script src="{% static 'js/display.js' %}"></script>
 {% endblock %}

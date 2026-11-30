@@ -2812,6 +2812,11 @@ class TestCoreModelsProfilePreferredLayout:
         assert Profile(permission=asastatser).can_access_direct_prices() is True
         assert Profile(permission=asastatser - 1).can_access_direct_prices() is False
 
+    def test_core_models_profile_can_view_nfd_names_from_asastatser(self):
+        asastatser = SUBSCRIPTION_TIER_PERMISSIONS["Asastatser"]
+        assert Profile(permission=asastatser).can_view_nfd_names() is True
+        assert Profile(permission=asastatser - 1).can_view_nfd_names() is False
+
     def test_core_models_profile_can_view_wallet_totals_from_asastatser(self):
         asastatser = SUBSCRIPTION_TIER_PERMISSIONS["Asastatser"]
         assert Profile(permission=asastatser).can_view_wallet_totals() is True

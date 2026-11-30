@@ -48,7 +48,7 @@
     // forEach skips the holes a failed wallet leaves
     wallets.forEach(function (wallet, index) {
       result.push({
-        label: shortAddress(wallet.address),
+        label: (window.asastatsNfdNames || {})[wallet.address] || shortAddress(wallet.address),
         value: parseFloat(wallet.total) || 0,
         color: color(index),
         id: wallet.address,

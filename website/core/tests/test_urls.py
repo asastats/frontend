@@ -119,6 +119,14 @@ class TestCoreUrls:
         assert url.lookup_str == "core.views_wallets.BundleWalletView"
         assert url.name == "bundle_wallet"
 
+    def test_core_urls_nfd_names(self):
+        url = self._url_from_pattern(
+            r"^(?P<value>[0-9A-Za-z]{40}|[0-9A-Za-z]{58})/nfd/$"
+        )
+        assert isinstance(url, URLPattern)
+        assert url.lookup_str == "core.views_nfd.NfdNamesView"
+        assert url.name == "nfd_names"
+
     def test_core_urls_profile_settings(self):
         url = self._url_from_pattern(r"^profile/settings/$")
         assert isinstance(url, URLPattern)
@@ -321,7 +329,7 @@ class TestCoreUrls:
         assert url.name == "alerts_service_worker"
 
     def test_core_urls_patterns_count(self):
-        assert len(urls.urlpatterns) == 48
+        assert len(urls.urlpatterns) == 49
 
 
 class RootAssetUrlTest(TestCase):

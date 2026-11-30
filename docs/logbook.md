@@ -7735,3 +7735,38 @@ address in every engine collector (exact, but size L) and valuing balances only
   (#14).
 - Public bundles: the endpoint uses `may_view_bundle` like the page and returns
   only the addresses the bundle already lists.
+
+## website/nameservice/nfd.py `primary_names`, core/views_nfd.py, static/js/nfdnames.js: NFD names beside addresses (request #14, 2026-11-30)
+
+The 2023 request (wiki, Settings): "add NFD name(s) under the wallet address and
+make them all click to copy". Nothing here went from address to name before:
+`check_name` only goes from a name to its addresses. On chain, the NFD
+registry (760937186) boxes `addr/algo/` + public key were not found for
+asastats.algo, nfdomains.algo, patrick.algo or silvio.algo (2026-11-30).
+
+Source chosen with the user (2026-11-30), from notes the user had from NFD's
+developer: the wallets (Pera, Defly) use NFD's API, and on-chain only misses
+v1 NFDs and changed reverse links. Points from those notes the code relies on:
+- reverse lookup is **linkage, not ownership**: only verified `caAlgo`
+  addresses are reverse matches, never the owner;
+- the API also matches unverified addresses unless told not to, so
+  `allowUnverified=false`, and `_lookup_names` also drops an answer whose
+  `caAlgo` does not hold the address;
+- the primary NFD of an address is the first one linked to it, which is what
+  `/nfd/lookup` returns.
+
+- **Server-side**, so readers' IPs never reach NFD. `GET /nfd/lookup?address=..
+  &view=tiny&allowUnverified=false`, up to 20 addresses a call
+  (`NFD_LOOKUP_BATCH`), 5 s timeout. An address without a name is left out of
+  the answer; all of them without one is a 404. Measured 0.25 s (2026-11-30).
+- Cached a day per address in the Django cache, a miss too (as ""); a failed
+  call is not cached and shows no names.
+- `GET /<address or bundle hash>/nfd/`, **Asastatser and up** (user), throttle
+  `nfdnames` 30/min per user. The page is shared, so `nfdnames.js` asks after
+  load and is silent on 403 and on any failure.
+- The name is a button put after each `[data-nfd-address]` element (dynamic:
+  the address chips, `ghost`; classic: the bundle links and the single
+  address, `link`); a press copies it. Addresses keep their links; they are
+  not made copy controls (the shown text is shortened).
+- The "By wallet" chart labels a wallet with its name when the page has one
+  (`window.asastatsNfdNames`).

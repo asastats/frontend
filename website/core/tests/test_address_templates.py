@@ -829,3 +829,26 @@ class TestByWallet:
         context = _build_context(sample_payload, is_bundle=False)
         for template in self.TEMPLATES:
             assert "data-bywallet-url" not in render_to_string(template, context)
+
+
+class TestNfdNames:
+    """The NFD names hooks (#14): one URL per page, every address marked."""
+
+    TEMPLATES = ("address.html", "address_dynamic.html")
+
+    def test_bundle_and_single_pages_carry_the_hooks(self, sample_payload):
+        from core.templatetags.core_extras import bundle_hash
+
+        for is_bundle in (True, False):
+            context = _build_context(sample_payload, is_bundle=is_bundle)
+            addresses = context["bundle" if is_bundle else "address"]
+            value = bundle_hash(addresses) if is_bundle else addresses[0]
+            for template in self.TEMPLATES:
+                page = parse(render_to_string(template, context))
+                boxes = page.select("[data-nfd-url]")
+                assert len(boxes) == 1, template
+                assert boxes[0].get("data-nfd-url") == f"/{value}/nfd/"
+                assert boxes[0].get("data-nfd-class")
+                marked = [n.get("data-nfd-address") for n in page.select("[data-nfd-address]")]
+                assert marked == list(addresses), template
+                assert "js/nfdnames.js" in render_to_string(template, context)
