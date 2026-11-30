@@ -440,6 +440,7 @@ REST_FRAMEWORK = {
         "asset-staking": "60/min",  # staking options, no key (per IP)
         "nfdnames": "30/min",  # NFD names under a page's addresses (per user)
         "bywallet": "60/min",  # bundle "By wallet" chart, one address each (per user)
+        "idlefarms": "60/min",  # idle LP badge under opened rows (per user)
     },
 }
 

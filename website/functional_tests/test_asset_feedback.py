@@ -17,10 +17,15 @@ class AssetFeedbackFormTest(FunctionalTest):
 
     def _open_modal(self):
         self.browser.get(f"{self.server_url}/{ADDRESS}")
-        self.browser.find_element(
+        summary = self.browser.find_element(
             By.XPATH, "//summary[contains(., 'not evaluated')]"
+        )
+        summary.click()
+        # Inside the opened section: every asset row also has a hidden
+        # "Missing a pool?" button to the same form (?topic=staking).
+        summary.find_element(
+            By.XPATH, "./ancestor::details[1]//*[contains(@hx-get, 'asset-feedback')]"
         ).click()
-        self.browser.find_element(By.CSS_SELECTOR, "[hx-get*='asset-feedback']").click()
         WebDriverWait(self.browser, 10).until(
             lambda browser: browser.find_elements(
                 By.CSS_SELECTOR, "#id-asset-feedback-dialog[open]"

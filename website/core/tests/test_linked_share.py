@@ -104,3 +104,25 @@ class TestLinkedShare:
     def test_plain_link_is_kept(self):
         for html in (_classic_raw(_prog(FARM)), _dynamic_raw(_prog(FARM))):
             assert 'href="https://www.alphaarcade.com/stake"' in html
+
+
+class TestLpFarmsLine:
+    """`staking.js` fills `[data-farms-list]` under an LP position's farms line."""
+
+    def test_both_layouts_carry_the_lp_token_and_idle_marker(self):
+        for html in (_classic_raw(_prog(SOURCE, FARM)), _dynamic_raw(_prog(SOURCE, FARM))):
+            assert 'data-farms-lp="2741116468" data-farms-idle>' in html
+            assert html.count("data-farms-list") == 1
+            assert "Farms: …" in _text(html)
+
+    def test_all_staked_is_not_idle(self):
+        source = {**SOURCE, "balance": 0}
+        for html in (_classic_raw(_prog(source, FARM)), _dynamic_raw(_prog(source, FARM))):
+            assert 'data-farms-lp="2741116468">' in html
+            assert "data-farms-idle" not in html
+
+    def test_no_lp_token_no_farms_line(self):
+        source = {key: value for key, value in SOURCE.items() if key != "id"}
+        for prog in (_prog(FARM), _prog(source, FARM)):
+            for html in (_classic_raw(prog), _dynamic_raw(prog)):
+                assert "data-farms-lp" not in html

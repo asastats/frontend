@@ -7,6 +7,7 @@ from core import views as core_views
 from core.views_display import DisplayChoicesView
 from core.views_nfd import NfdNamesView
 from core.views_notices import NoticesView
+from core.views_staking import IdleFarmsView
 from core.views_wallets import BundleWalletView
 from core.views_connected_addresses import (
     profile_addresses,
@@ -176,6 +177,8 @@ urlpatterns = [
     # `notices.js` on every page; JSON, never cached. Two segments, so nginx's
     # one-segment `zone=main` location does not limit it.
     path("notices/active/", NoticesView.as_view(), name="notices"),
+    # `staking.js`'s idle badge, signed-in readers; two segments, as above.
+    path("staking/idle/", IdleFarmsView.as_view(), name="idle_farms"),
     re_path(r"^about/$", core_views.AboutView.as_view(), name="about"),
     re_path(r"^tokenomics/$", core_views.TokenomicsView.as_view(), name="tokenomics"),
     re_path(r"^faq/$", core_views.FaqView.as_view(), name="faq"),

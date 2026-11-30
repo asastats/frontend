@@ -133,6 +133,12 @@ class TestCoreUrls:
         assert url.lookup_str == "core.views_notices.NoticesView"
         assert url.name == "notices"
 
+    def test_core_urls_idle_farms(self):
+        url = self._url_from_pattern("staking/idle/")
+        assert isinstance(url, URLPattern)
+        assert url.lookup_str == "core.views_staking.IdleFarmsView"
+        assert url.name == "idle_farms"
+
     def test_core_urls_profile_settings(self):
         url = self._url_from_pattern(r"^profile/settings/$")
         assert isinstance(url, URLPattern)
@@ -335,7 +341,7 @@ class TestCoreUrls:
         assert url.name == "alerts_service_worker"
 
     def test_core_urls_patterns_count(self):
-        assert len(urls.urlpatterns) == 50
+        assert len(urls.urlpatterns) == 51
 
 
 class RootAssetUrlTest(TestCase):

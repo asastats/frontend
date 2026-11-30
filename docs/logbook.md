@@ -7940,3 +7940,41 @@ Features gains "Staking Options" (#25, after Circulating Supply) and "Notices"
 (#45) works. The Subscriptions free list adds staking options and "flash on big
 moves" to the display choices. The user asked for the update; the wording went
 through the no-ai-slop skill.
+
+## website/static/js/staking.js, core/views_staking.py, snippets/asas/program.html, snippets/dynamic/position.html: farms under LP positions and the idle badge (request #25, 2026-11-30)
+
+**Why.** The engine's staking index is keyed by the staked asset. For an LP
+farm that is the LP token, and an LP token never has an asset row of its own:
+it is a liquidity position inside the rows of its two assets. So the row's
+"Staking" cell (the asset's own id) could never list a farm, and the farms we
+index were visible only through the API. The user noticed it (2026-11-30).
+
+**Farms line (everyone).** Every position whose linked data has a
+"Source LP token" with an `id` renders `[data-farms-lp="<LP id>"]` with a
+`[data-farms-list]` placeholder, in both designs. On the row's first open
+`staking.js` fills it from the keyless `/api/v2/asas/<LP id>/staking/`, the same
+endpoint and messages as the row cell ("none known", 429, 503). One promise per
+LP token per page: an LP shows under both of its assets and is fetched once.
+A failed fetch is dropped from that cache so the next open asks again.
+
+**Idle badge (any signed-in reader, user's decision).** `data-farms-idle` is
+rendered when the entry's `balance` (the LP held in the wallet, as opposed to
+the share in farms; see the 2026-10-05 entry above) is non-zero. The page is
+cached and shared, so the marker is account-neutral and the account is checked
+by `GET /staking/idle/?lp=<id>,<id>` (`core/views_staking.py`, 403 for
+anonymous, `idlefarms` 60/min per user, at most 20 ids, never cached). It
+answers which of the ids have an open option. The browser asks it only for
+idle LP tokens whose list came back non-empty, and stops asking for the rest of
+the page view after a 403, so an anonymous reader costs one request at most.
+The badge is `badge badge-xs badge-warning` "idle", already in the built
+stylesheet; no Tailwind rebuild. Two segments in the path keep it out of
+nginx's one-segment `zone=main`; it falls under `location /`.
+
+User's decisions: the badge sits on the position line inside the row (not on
+the closed row's summary), LP tokens only. A single asset held unstaked gets no
+badge: the row's "Staking" cell already lists its options, and liquid staking
+is always open for ALGO, so the badge would be on nearly every page.
+
+Features (Staking Options) gains the LP farms line and the idle badge; the
+Subscriptions free list gains "Idle badge on LP tokens left unfarmed in the
+wallet (signed in)". Wording approved by the user after the no-ai-slop pass.

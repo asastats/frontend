@@ -156,4 +156,146 @@ describe("staking.js", () => {
       expect(global.fetch).toHaveBeenCalledTimes(1);
     });
   });
+
+  describe("LP farms", () => {
+    /** An asset row with an LP position; `idle` marks LP held in the wallet. */
+    function lpPage(idle = true, lp = "9") {
+      document.body.innerHTML =
+        '<details id="f5" class="fitem"><summary>X</summary>' +
+        '<span data-farms-lp="' + lp + '"' + (idle ? " data-farms-idle" : "") +
+        '>Farms: <span data-farms-list>-</span></span>' +
+        "</details>" +
+        '<details id="f6" class="fitem"><summary>Y</summary>' +
+        '<span data-farms-lp="' + lp + '" data-farms-idle>Farms: <span data-farms-list>-</span></span>' +
+        "</details>";
+      return document.querySelector("[data-farms-lp]");
+    }
+
+    /** Staking answers with `options`, the idle endpoint with `idle`. */
+    function routes(options, idle = { body: { farmable: [9] }, status: 200 }) {
+      global.fetch = jest.fn((url) =>
+        url.indexOf("/staking/idle/") === 0
+          ? answer(idle.body, idle.status)
+          : answer({ asset_id: 9, options })
+      );
+    }
+
+    const idleCalls = () => global.fetch.mock.calls.filter(([url]) => url.indexOf("/staking/idle/") === 0);
+
+    beforeEach(() => Staking.reset());
+
+    test("an idle LP with an open farm gets the list and the badge", async () => {
+      const cell = lpPage();
+      routes([PACT]);
+      await Staking.onToggle({ target: Object.assign(document.getElementById("f5"), { open: true }) });
+      expect(global.fetch).toHaveBeenCalledWith("/api/v2/asas/9/staking/", expect.any(Object));
+      expect(global.fetch).toHaveBeenCalledWith("/staking/idle/?lp=9", {
+        credentials: "same-origin",
+        headers: { Accept: "application/json" },
+      });
+      expect(cell.querySelector("[data-farms-list]").textContent).toBe("Pact farm");
+      const badge = cell.querySelector(".farms-idle");
+      expect(badge.textContent).toBe("idle");
+      expect(badge.className).toBe("farms-idle badge badge-xs badge-warning");
+      expect(cell.textContent).toBe("idle Farms: Pact farm");
+      expect(cell.getAttribute("data-farms-state")).toBe("done");
+    });
+
+    test("the second row of the same LP reuses the options", async () => {
+      lpPage();
+      routes([PACT]);
+      await Staking.onToggle({ target: Object.assign(document.getElementById("f5"), { open: true }) });
+      await Staking.onToggle({ target: Object.assign(document.getElementById("f6"), { open: true }) });
+      const stakingCalls = global.fetch.mock.calls.filter(([url]) => url.indexOf("/api/") === 0);
+      expect(stakingCalls).toHaveLength(1);
+      expect(document.querySelectorAll(".farms-idle")).toHaveLength(2);
+    });
+
+    test("reopening asks nothing again, and a badge is never doubled", async () => {
+      const cell = lpPage();
+      routes([PACT]);
+      const row = Object.assign(document.getElementById("f5"), { open: true });
+      await Staking.onToggle({ target: row });
+      expect(Staking.onToggle({ target: row })).toBeUndefined();
+      await Staking.markIdle([cell]);
+      expect(cell.querySelectorAll(".farms-idle")).toHaveLength(1);
+    });
+
+    test("no farm: none known, no idle request", async () => {
+      const cell = lpPage();
+      routes([]);
+      await Staking.onToggle({ target: Object.assign(document.getElementById("f5"), { open: true }) });
+      expect(cell.textContent).toBe("Farms: none known");
+      expect(idleCalls()).toHaveLength(0);
+    });
+
+    test("all staked: the list without a badge or idle request", async () => {
+      const cell = lpPage(false);
+      routes([PACT]);
+      await Staking.onToggle({ target: Object.assign(document.getElementById("f5"), { open: true }) });
+      expect(cell.textContent).toBe("Farms: Pact farm");
+      expect(idleCalls()).toHaveLength(0);
+    });
+
+    test("an anonymous reader is refused once, then never asked again", async () => {
+      const cell = lpPage();
+      routes([PACT], { body: { error: "account" }, status: 403 });
+      await Staking.onToggle({ target: Object.assign(document.getElementById("f5"), { open: true }) });
+      await Staking.onToggle({ target: Object.assign(document.getElementById("f6"), { open: true }) });
+      expect(idleCalls()).toHaveLength(1);
+      expect(cell.querySelector(".farms-idle")).toBeNull();
+      expect(cell.textContent).toBe("Farms: Pact farm");
+    });
+
+    test("an id the endpoint does not confirm gets no badge", async () => {
+      const cell = lpPage();
+      routes([PACT], { body: {}, status: 200 });
+      await Staking.onToggle({ target: Object.assign(document.getElementById("f5"), { open: true }) });
+      expect(cell.querySelector(".farms-idle")).toBeNull();
+    });
+
+    test("a 503 from the idle endpoint keeps asking later; offline is quiet", async () => {
+      const cell = lpPage();
+      routes([PACT], { body: {}, status: 503 });
+      await Staking.markIdle([cell]);
+      await Staking.markIdle([cell]);
+      expect(idleCalls()).toHaveLength(2);
+      global.fetch = jest.fn(() => Promise.reject(new TypeError("offline")));
+      await Staking.markIdle([cell]);
+      expect(cell.querySelector(".farms-idle")).toBeNull();
+    });
+
+    test("one request names each LP once", async () => {
+      routes([PACT]);
+      lpPage();
+      const cells = Array.from(document.querySelectorAll("[data-farms-lp]"));
+      await Staking.markIdle(cells);
+      expect(idleCalls()[0][0]).toBe("/staking/idle/?lp=9");
+      await Staking.markIdle([]);
+      expect(idleCalls()).toHaveLength(1);
+    });
+
+    test.each([
+      [429, "too many requests, try again in a minute"],
+      [503, "unavailable right now"],
+    ])("a %i on the options says so and the next open asks again", async (status, message) => {
+      const cell = lpPage();
+      global.fetch = jest.fn(() => answer({}, status));
+      const row = Object.assign(document.getElementById("f5"), { open: true });
+      await Staking.onToggle({ target: row });
+      expect(cell.querySelector("[data-farms-list]").textContent).toBe(message);
+      expect(cell.hasAttribute("data-farms-state")).toBe(false);
+      await Staking.onToggle({ target: row });
+      expect(global.fetch).toHaveBeenCalledTimes(2);
+    });
+
+    test("a cell without a list is filled itself", async () => {
+      document.body.innerHTML = '<span data-farms-lp="9"></span>';
+      routes([PACT]);
+      const cell = document.querySelector("[data-farms-lp]");
+      expect(await Staking.loadFarms(cell)).toBe(true);
+      expect(cell.textContent).toBe("Pact farm");
+    });
+  });
 });
+

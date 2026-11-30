@@ -1,7 +1,7 @@
 """Functional tests for the staking options in an asset row, both designs.
 
-The engine call is mocked; the request from the page to
-`/api/v2/asas/<id>/staking/` is real.
+The engine call is mocked; the requests from the page to
+`/api/v2/asas/<id>/staking/` and `/staking/idle/` are real.
 """
 
 from unittest import mock
@@ -93,6 +93,44 @@ class StakingMixin:
         self.assertTrue(cell_element.is_displayed())
         self.assertEqual(self.javascript_errors(), [])
 
+    def check_lp_farms(self, signed_in):
+        """Open the ALGO row: each LP position lists its farms; idle ones get a badge."""
+        self.browser.execute_script(
+            "document.querySelectorAll('dialog[open]').forEach("
+            "function (d) { d.close(); });"
+            "var row = document.getElementById('f0');"
+            "row.classList.remove('folded');"
+            "if (!row.open) row.querySelector('summary').click();"
+        )
+        cells = "#f0 [data-farms-lp]"
+        self.wait_until(
+            lambda: all(
+                cell.get_attribute("data-farms-state") == "done"
+                for cell in self.browser.find_elements(By.CSS_SELECTOR, cells)
+            ),
+            timeout=10,
+        )
+        lps = {
+            cell.get_attribute("data-farms-lp"): cell
+            for cell in self.browser.find_elements(By.CSS_SELECTOR, cells)
+        }
+        self.assertEqual(
+            set(lps), {"1247810105", "1256805381", "1129173576", "1294765516"}
+        )
+        for cell in lps.values():
+            self.assertIn("Pact farm", cell.text)
+        idle = {"1256805381", "1129173576"} if signed_in else set()
+        self.wait_until(
+            lambda: {
+                lp
+                for lp, cell in lps.items()
+                if cell.find_elements(By.CSS_SELECTOR, ".farms-idle")
+            }
+            == idle,
+            timeout=10,
+        )
+        self.assertEqual(self.javascript_errors(), [])
+
 
 class ClassicStakingTest(StakingMixin, FunctionalTest):
     """The staking options in design 1's asset rows."""
@@ -115,6 +153,7 @@ class ClassicStakingTest(StakingMixin, FunctionalTest):
         self.record_javascript_errors()
         self.browser.get(f"{self.server_url}/{ADDRESS}")
         self.check_staking(mocked_staking)
+        self.check_lp_farms(signed_in=False)
 
 
 class DynamicStakingTest(MoneyPageMixin, StakingMixin, FunctionalTest):
@@ -136,3 +175,4 @@ class DynamicStakingTest(MoneyPageMixin, StakingMixin, FunctionalTest):
         self.open_address()
         self.assertTrue(self.browser.find_elements(By.CSS_SELECTOR, ".dynamic-page"))
         self.check_staking(mocked_staking)
+        self.check_lp_farms(signed_in=True)
