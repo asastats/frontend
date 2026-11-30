@@ -30,7 +30,7 @@
    here from `prog`, and once a block by the liverefresh widget from the
    engine's payload, which has no `prog` and no `asset`. The partials below
    read these names and nothing else. {% endcomment %}
-{% with pid=prog.pid pambig=prog.pid_ambiguous pvalue=prog.value pamount=prog.amount passet=asset.id pdecimals=asset.decimals punit=asset.unit pbreakdown=has_breakdown pdistkey=prog|breakdown_key:counter %}
+{% with pid=prog.pid pambig=prog.pid_ambiguous pvalue=prog.value pamount=prog.amount passet=asset.id pcategory=asset.category pdecimals=asset.decimals punit=asset.unit pbreakdown=has_breakdown pdistkey=prog|breakdown_key:counter %}
 {% comment %} `data-cat` is what makes the allocation band a control: pressing
    "Staked" hides every row whose category is not that one. See
    `position_band`. `data-search` is the row's own haystack, so filtering
@@ -44,9 +44,10 @@
 {% endcomment %}
 <div class="position"
      data-owner="f{{ asset.id }}"
-     data-cat="{{ prog|position_band }}"
+     data-cat="{{ prog|position_band:pcategory }}"
      data-value="{{ prog.value|default_if_none:0 }}"
      data-search="{{ program.type|default:'' }} {{ program.name|default:'' }} {{ program.code|default:'' }} {{ asset.unit|default:'' }}"
+     {% if program.type == "Borrowed" %}data-borrowed{% endif %}
      {% if prog.pid %}data-pid="{{ prog.pid }}"
      data-amount="{{ prog.amount|default_if_none:'' }}"
      {% if prog.pid_ambiguous %}data-pid-ambiguous="true"{% endif %}{% endif %}>

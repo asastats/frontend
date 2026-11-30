@@ -88,7 +88,9 @@ describe("with nothing stored", () => {
   test("changes nothing on the page", () => {
     mount();
     const api = load();
-    expect(api.state()).toEqual({ hidden: [], below: 0, mask: false, short: false, title: false });
+    expect(api.state()).toEqual({
+      hidden: [], below: 0, mask: false, short: false, title: false, noborrow: false,
+    });
     expect($("#f1").hidden).toBe(false);
     expect($(".hidden-note").hidden).toBe(true);
     expect(text(".pricetip")).toBe("1,234,567.89 ALGO");
@@ -523,6 +525,102 @@ describe("the total in the tab title", () => {
   });
 });
 
+describe("the total without borrows", () => {
+  /** Design 1 marks the program panel, design 2 the position row. */
+  function borrows({ classic = -40, dynamic = -10, total = "1000" } = {}) {
+    document.body.innerHTML =
+      "<main>" +
+      `<h1><span class="pricetip" data-totalwnft="${total}">1,000 ALGO</span></h1>` +
+      '<input type="checkbox" id="dc-noborrow">' +
+      '<p class="borrow-note" hidden></p>' +
+      (classic === null
+        ? ""
+        : `<div data-borrowed><span class="program-value" data-val="${classic}">x</span></div>`) +
+      (dynamic === null
+        ? ""
+        : `<div class="position" data-borrowed><span class="amt val" data-val="${dynamic}">y</span></div>`) +
+      '<div class="position"><span class="amt val" data-val="500">z</span></div>' +
+      '<div data-borrowed><span class="program-value" data-val="nope">n</span></div>' +
+      "</main>";
+  }
+
+  test("is off by default and the note stays hidden", () => {
+    borrows();
+    load();
+    expect($(".borrow-note").hidden).toBe(true);
+    expect($("#dc-noborrow").checked).toBe(false);
+  });
+
+  test("the checkbox shows the total without both designs' borrows", () => {
+    borrows();
+    load();
+    change($("#dc-noborrow"), true);
+    expect(localStorage.getItem("noborrow")).toBe("y");
+    expect($(".borrow-note").hidden).toBe(false);
+    expect(text(".borrow-note")).toBe("Without borrows: 1,050.00 ALGO (50.00 ALGO borrowed)");
+    change($("#dc-noborrow"), false);
+    expect($(".borrow-note").hidden).toBe(true);
+    expect(localStorage.getItem("noborrow")).toBeNull();
+  });
+
+  test("a page with nothing borrowed says so", () => {
+    borrows({ classic: null, dynamic: null });
+    localStorage.setItem("noborrow", "y");
+    load();
+    expect(text(".borrow-note")).toBe("Nothing borrowed here");
+  });
+
+  test("without a headline total only the borrowed amount is given", () => {
+    borrows({ total: "" });
+    localStorage.setItem("noborrow", "y");
+    load();
+    expect(text(".borrow-note")).toBe("50.00 ALGO borrowed");
+  });
+
+  test("the button form toggles it", () => {
+    borrows();
+    $("#dc-noborrow").outerHTML = '<button id="dc-noborrow" aria-pressed="false">B</button>';
+    load();
+    $("#dc-noborrow").click();
+    expect($("#dc-noborrow").getAttribute("aria-pressed")).toBe("true");
+    expect($(".borrow-note").hidden).toBe(false);
+  });
+
+  test("a live swap repaints the note, only while the choice is on", () => {
+    borrows();
+    load();
+    $(".position[data-borrowed] .val").setAttribute("data-val", "-60");
+    document.dispatchEvent(new Event("htmx:oobAfterSwap"));
+    expect($(".borrow-note").textContent).toBe("");
+
+    change($("#dc-noborrow"), true);
+    $(".position[data-borrowed] .val").setAttribute("data-val", "-20");
+    document.dispatchEvent(new Event("htmx:afterSettle"));
+    expect(text(".borrow-note")).toBe("Without borrows: 1,060.00 ALGO (60.00 ALGO borrowed)");
+  });
+
+  test("a stale instance ignores swaps", () => {
+    borrows();
+    localStorage.setItem("noborrow", "y");
+    load();
+    window.asastatsDisplay = {};
+    $(".position[data-borrowed] .val").setAttribute("data-val", "-90");
+    document.dispatchEvent(new Event("htmx:afterSettle"));
+    expect(text(".borrow-note")).toBe("Without borrows: 1,050.00 ALGO (50.00 ALGO borrowed)");
+  });
+
+  test("the account's choice is read back", () => {
+    borrows();
+    const api = load();
+    api.write(Object.assign(api.state(), { noborrow: true }));
+    const note = $(".borrow-note").firstChild;
+    api.write(api.state());
+    expect(api.state().noborrow).toBe(true);
+    // an unchanged note is not rewritten (the mask observer would repaint it)
+    expect($(".borrow-note").firstChild).toBe(note);
+  });
+});
+
 describe("controls", () => {
   test("checkboxes reflect and change the choices", () => {
     mount();
@@ -672,7 +770,7 @@ describe("the account sync", () => {
     expect(url).toBe(URL);
     expect(options.headers["X-CSRFToken"]).toBe("tok");
     expect(JSON.parse(options.body)).toEqual({
-      hidden: ["1", "2"], below: 0, mask: false, short: true, title: false,
+      hidden: ["1", "2"], below: 0, mask: false, short: true, title: false, noborrow: false,
     });
   });
 

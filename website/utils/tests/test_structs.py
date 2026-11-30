@@ -149,6 +149,7 @@ class TestUtilsStructsNamedTuples:
             "staked",
             "liquidity",
             "defi",
+            "stable",
             "nftfloor",
         )
 

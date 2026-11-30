@@ -1037,7 +1037,7 @@ def collection_tile(name):
 
 
 @register.filter
-def position_band(program):
+def position_band(program, category=None):
     """Return the allocation category one position belongs to.
 
     **This rule is reproduced from :mod:`utils.charts` and drift is caught by a
@@ -1057,15 +1057,19 @@ def position_band(program):
 
     :param program: one entry from an asaitem's ``programs``
     :type program: dict
+    :param category: the asset's ``category``; "stable" wins over the program
+    :type category: str
     :var detail: the position's ``program`` sub-dict
     :type detail: dict
     :var kind: the position's type, e.g. "Balance", "Staked", "Added"
     :type kind: str
     :var name: the position's program name, e.g. "Liquidity", "AlgoRai farm"
     :type name: str
-    :return: one of "balance", "staked", "liquidity", "defi"
+    :return: one of "balance", "staked", "liquidity", "defi", "stable"
     :rtype: str
     """
+    if category == "stable":
+        return "stable"
     detail = (program or {}).get("program") or {}
     kind = detail.get("type") or ""
     name = detail.get("name") or ""
@@ -1087,6 +1091,7 @@ ALLOCATION_BANDS = (
     ("staked", "Staked"),
     ("liquidity", "Liquidity"),
     ("defi", "DeFi"),
+    ("stable", "Stable & wrapped"),
     ("nft", "NFT"),
 )
 
@@ -1121,7 +1126,7 @@ def breakdown_key(program, counter):
 
 @register.filter
 def allocation_bands(consolidated, total):
-    """Return the five allocation categories with their values and shares.
+    """Return the six allocation categories with their values and shares.
 
     The "where the money is" band, the category figures beside it and the ratio
     donut are three drawings of one set of numbers, so they are computed once
@@ -1171,6 +1176,7 @@ def allocation_bands(consolidated, total):
         "staked": _field(consolidated, "staked"),
         "liquidity": _field(consolidated, "liquidity"),
         "defi": _field(consolidated, "defi"),
+        "stable": _field(consolidated, "stable"),
         "nft": _field(total, "nft"),
     }
     # Magnitude, not the signed value: a borrowed position is a negative number

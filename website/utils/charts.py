@@ -15,6 +15,7 @@ from utils.constants.charts import (
     DISTINCT_COLORS,
     DISTINCT_COLORS_2,
     DISTRIBUTION_COLORS,
+    DISTRIBUTION_KEYS,
     HIDE_LAST_PERCENT,
     PIE_CHART_MAXIMUM_ITEMS,
 )
@@ -282,7 +283,7 @@ def _distribution_chart_data(asas, values, consolidated_data):
     total = 0
     labels = []
     data = defaultdict(list)
-    segments = [name.lower() for name in DISTRIBUTION_COLORS]
+    segments = list(DISTRIBUTION_KEYS.values())
 
     count = sum(1 for val in values if val[0] > 0)
     rows = [val for val in values if val[0] > 0]
@@ -356,7 +357,7 @@ def _distribution_chart_data_from_assets_data(assets_data, consolidated_data):
     total = 0
     labels = []
     data = defaultdict(list)
-    segments = [name.lower() for name in DISTRIBUTION_COLORS]
+    segments = list(DISTRIBUTION_KEYS.values())
 
     count = len(assets_data.get("asa", []))
     rows = [item for item in assets_data.get("asa", [])]
@@ -412,7 +413,7 @@ def _distribution_setup(labels=[], data={}, ids=None):
         "datasets": [
             {
                 "label": typ,
-                "data": data.get(typ.lower(), []),
+                "data": data.get(DISTRIBUTION_KEYS[typ], []),
                 "backgroundColor": color,
                 "borderWidth": 0,
                 "hoverOffset": 0,
@@ -652,7 +653,9 @@ def _consolidated_data_from_assets_data(assets_data):
     liquidity_values = _liquidity_totals_from_assets_data(assets_data)
     defi_values = _defi_totals_from_assets_data(assets_data)
 
-    return Consolidated(balance_values, staked_values, liquidity_values, defi_values, ())
+    return Consolidated(
+        balance_values, staked_values, liquidity_values, defi_values, {}, ()
+    )
 
 
 def _consolidated_data_from_serialized_data(serialized_data):
@@ -676,10 +679,21 @@ def _consolidated_data_from_serialized_data(serialized_data):
     staked_values = _staked_totals_from_serialized_data(serialized_data)
     liquidity_values = _liquidity_totals_from_serialized_data(serialized_data)
     defi_values = _defi_totals_from_serialized_data(serialized_data)
+    stable_values = _stable_totals_from_serialized_data(serialized_data)
     nftfloor_values = _nftfloor_totals_from_serialized_data(serialized_data)
 
+    # a stable asset's every position is "stable" and nothing else (#24)
+    for values in (balance_values, staked_values, liquidity_values, defi_values):
+        for asset_id in stable_values:
+            values.pop(asset_id, None)
+
     return Consolidated(
-        balance_values, staked_values, liquidity_values, defi_values, nftfloor_values
+        balance_values,
+        staked_values,
+        liquidity_values,
+        defi_values,
+        stable_values,
+        nftfloor_values,
     )
 
 
@@ -704,10 +718,16 @@ def _consolidated_totals_from_consolidated_data(consolidated_data):
     total_staked = sum(value for value in consolidated_data.staked.values())
     total_liquidity = sum(value for value in consolidated_data.liquidity.values())
     total_defi = sum(value for value in consolidated_data.defi.values())
+    total_stable = sum(value for value in consolidated_data.stable.values())
     total_nftfloor = sum(row[0] for row in consolidated_data.nftfloor)
 
     return Consolidated(
-        total_balance, total_staked, total_liquidity, total_defi, total_nftfloor
+        total_balance,
+        total_staked,
+        total_liquidity,
+        total_defi,
+        total_stable,
+        total_nftfloor,
     )
 
 
@@ -791,7 +811,7 @@ def _distribution_chart_data_from_serialized_data(serialized_data, consolidated_
     total = 0
     labels = []
     data = defaultdict(list)
-    segments = [name.lower() for name in DISTRIBUTION_COLORS]
+    segments = list(DISTRIBUTION_KEYS.values())
     count = len(rows)
 
     ids = []
@@ -956,6 +976,22 @@ def _staked_totals_from_serialized_data(serialized_data):
             and "farm" not in program.get("program").get("name")
         )
         for asaitem in serialized_data.get("asaitems", [])
+    }
+
+
+def _stable_totals_from_serialized_data(serialized_data):
+    """Return {asset id: value of all its positions} for stablecoins and wrapped assets.
+
+    :param serialized_data: serialized account's data
+    :type serialized_data: dict
+    :return: dict
+    """
+    return {
+        asaitem.get("asset").get("id"): sum(
+            float(program.get("value", 0)) for program in asaitem.get("programs", [])
+        )
+        for asaitem in serialized_data.get("asaitems", [])
+        if asaitem.get("asset").get("category") == "stable"
     }
 
 

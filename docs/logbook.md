@@ -7620,3 +7620,78 @@ ALGO", "2 of them under 1 ALGO", or just "under 1 ALGO" for a single row) and
 offers `.hidden-below-clear` (Clear "Hide under"), which sets the limit to 0
 through the normal write, so the account sync gets it too. The row button is
 unchanged: a row under the limit can still be hidden by hand on top of it.
+
+## website/utils/charts.py, core/templatetags/core_extras.py, static/js/toolbar.js: "Stable & wrapped" category (request #24, 2026-11-30)
+
+A sixth allocation category. The user decided (2026-11-30) that **every
+position** of a stablecoin or wrapped asset moves there, not only the wallet
+balance, and that it is one category, "Stable & wrapped". Which assets count is
+the engine's list (`STABLE_WRAPPED_ASSETS`, engine a08d8d8, backend logbook of
+the same date); the website only reads `asset.category == "stable"`.
+
+- `utils.structs.Consolidated` gained `stable` **before `nftfloor`**: the
+  classic scripts (`totalChart` in `address.js` and `consolidated.js`) sum every
+  entry of the `#consolidated` JSON but the last and treat the last as the floor.
+  `updateConsolidatedData` writes indexes 0-4 by name.
+- `_consolidated_data_from_serialized_data` computes the four old categories as
+  before, then **removes** the stable assets' ids from them and puts the sum of
+  all their positions in `stable`. The payload is per asset (an LP's USDC share
+  sits under the USDC row), so "every position" is the whole row. The
+  `assets_data` path (Historic) has no category and gets an empty `stable`, so
+  Historic shows the category at 0; it was not split there.
+- `position_band(prog, category)`: "stable" wins over the program. The
+  templates bind `pcategory=asset.category` with `{% with %}` before using it as
+  the filter argument, for the reason `program.html` already gives (a failed
+  lookup in a filter argument raises; in a `with` it does not).
+  `test_position_band_agrees_with_consolidated` now also runs on the sample
+  payload with its stablecoins marked.
+- `DISTRIBUTION_KEYS` maps the chart labels to the `Consolidated` fields,
+  because "Stable & wrapped" does not lower-case to `stable` the way "DeFi"
+  lower-cases to `defi`. The classic scripts use `RATIO_KEYS` for the same
+  reason; `dynamic.js` uses `BAND_LABELS` for the donut legend.
+- **Stored views.** `toolbar.js` stores the switched-on categories per address.
+  A view saved before this lists the old four, which would have loaded the new
+  category switched off. Views now carry `v: 2`; an older one gets "stable"
+  added, unless it is empty (a reader who switched everything off).
+- Colour `#8a3fbf` (dark `#c99bf0`): hue 275, the largest gap left between
+  Liquidity's blue (229) and NFT's red (349). Contrast 5.9:1 on white and 7.1:1
+  on `#1d232a`, in line with the other five. Category colours still do not
+  follow the theme.
+- Classic header: a seventh figure; grid `sm:grid-cols-4 xl:grid-cols-7`.
+- `api/serializers.py` `AsaSerializer.category` (optional, null when absent), so
+  `/api/v2/` passes the engine's field on. The address page reads the engine
+  payload directly and did not need it.
+- `style.tw.css` rebuilt. The committed one was already behind the templates:
+  `subscriptions.html` (8f5922e) says "mask values", Tailwind picks the word up
+  as daisyUI's `.mask`, and `test_the_committed_stylesheet_is_not_behind_the_templates`
+  failed at HEAD. The rebuild includes it.
+- Live refresh: see the widgets logbook (the classic fragment rewrites
+  `data-cat`, so the band has to come from the engine's `category`).
+
+## website/static/js/display.js "Without borrows" (request #6, 2026-11-30)
+
+The 2022 request (wiki, Settings): "a button to be able to see the portfolio
+value with and without borrows included". PLAN.md had it as done on the dynamic
+page because crossing out a band category takes it off the total. Checked
+2026-11-30: that was wrong. A Folks borrow is program type "Borrowed" and
+`position_band` puts it in DeFi with deposits, collateral and supplied
+positions, so crossing out DeFi drops all of those; design 1 had nothing.
+
+The user chose (2026-11-30) a display choice, free, in the browser, synced to
+the account for Intro like the rest (`noborrow` in `core/views_display.py`
+`FLAGS`; no migration, it is a key in the existing JSON field).
+
+- **The headline stays the real total.** The choice adds a second figure under
+  it, `.borrow-note`: "Without borrows: X ALGO (N ALGO borrowed)". Rewriting the
+  headline would have fought live refresh, the currency switch and "short
+  totals" over one element, and the request asks to see both figures anyway.
+  It is in ALGO, like the hidden note, whatever the page currency.
+- Borrowed figures are found by `[data-borrowed]` on an element live refresh
+  never replaces: design 1's `.asar` program panel (the `.program-value` span
+  inside it is swapped out of band and would lose the marker), design 2's
+  `.position` row. The note is recomputed on `htmx:afterSettle` and
+  `htmx:oobAfterSwap` while the choice is on.
+- The band, the category figures and the charts are unchanged; borrows still
+  count in DeFi (or in "Stable & wrapped" for a borrowed stablecoin).
+- Masking covers the note through the existing observer. An unchanged note is
+  not rewritten, so the observer is not handed the same text again.

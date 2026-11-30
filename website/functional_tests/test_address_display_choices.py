@@ -144,6 +144,24 @@ class DisplayChoicesMixin:
         self.assertNotIn("••••", self.browser.find_element(By.CSS_SELECTOR, ".pricetip").text)
         self.assertFalse(self.browser.title.startswith("••••"))
 
+    def check_borrows(self, reload):
+        """The total without borrows (#6): a second figure, masked with the rest."""
+        note = self.browser.find_element(By.CSS_SELECTOR, ".borrow-note")
+        self.assertFalse(note.is_displayed())
+        self.press("dc-noborrow")
+        self.assertTrue(note.is_displayed())
+        self.assertRegex(note.text, r"^Without borrows: [\d,.]+ ALGO \([\d,.]+ ALGO borrowed\)$")
+
+        reload()
+        self.wait_for_display()
+        note = self.browser.find_element(By.CSS_SELECTOR, ".borrow-note")
+        self.assertTrue(note.is_displayed())
+        self.press("dc-mask")
+        self.assertEqual(self.browser.execute_script(UNMASKED_FIGURES), [])
+        self.press("dc-mask")
+        self.press("dc-noborrow")
+        self.assertFalse(note.is_displayed())
+
     def check_short(self):
         exact = self.browser.find_element(By.CSS_SELECTOR, ".pricetip").text
         self.press("dc-short")
@@ -184,6 +202,7 @@ class ClassicDisplayChoicesTest(DisplayChoicesMixin, FunctionalTest):
         self.check_threshold()
         self.check_masking(self.open)
         self.check_short()
+        self.check_borrows(self.open)
         self.assertEqual(self.javascript_errors(), [])
 
 
@@ -212,6 +231,7 @@ class DynamicDisplayChoicesTest(MoneyPageMixin, DisplayChoicesMixin, FunctionalT
         self.check_threshold()
         self.check_masking(self.open)
         self.check_short()
+        self.check_borrows(self.open)
 
         # Hidden on this device, saved to the account, back on a fresh browser.
         asset_id = self.hide_first_asset()

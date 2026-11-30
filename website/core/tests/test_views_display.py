@@ -10,7 +10,14 @@ from django.urls import reverse
 from core.views_display import MAX_BELOW, MAX_BODY, MAX_HIDDEN, clean_choices
 from utils.constants.users import SUBSCRIPTION_TIER_PERMISSIONS
 
-CHOICES = {"hidden": ["31566704"], "below": 1.5, "mask": True, "short": False, "title": True}
+CHOICES = {
+    "hidden": ["31566704"],
+    "below": 1.5,
+    "mask": True,
+    "short": False,
+    "title": True,
+    "noborrow": True,
+}
 
 
 class TestCleanChoices:
@@ -26,6 +33,7 @@ class TestCleanChoices:
             "mask": False,
             "short": False,
             "title": False,
+            "noborrow": False,
         }
 
     def test_core_views_display_clean_choices_ids_as_strings_once(self):
@@ -48,6 +56,7 @@ class TestCleanChoices:
             {"mask": "y"},
             {"short": 1},
             {"title": None},
+            {"noborrow": "y"},
         ],
     )
     def test_core_views_display_clean_choices_refuses(self, body):

@@ -33,6 +33,7 @@ from utils.constants.charts import (
     DISTINCT_COLORS,
     DISTINCT_COLORS_2,
     DISTRIBUTION_COLORS,
+    DISTRIBUTION_KEYS,
 )
 from utils.structs import Consolidated, Total
 
@@ -346,6 +347,7 @@ class TestUtilsChartConsolidatedFunctions:
             mocked_staked.return_value,
             mocked_liquidity.return_value,
             mocked_defi.return_value,
+            {},
             (),
         )
         mocked_staked.assert_called_once_with(assets_data)
@@ -363,6 +365,9 @@ class TestUtilsChartConsolidatedFunctions:
             "utils.charts._liquidity_totals_from_serialized_data"
         )
         mocked_defi = mocker.patch("utils.charts._defi_totals_from_serialized_data")
+        mocked_stable = mocker.patch(
+            "utils.charts._stable_totals_from_serialized_data", return_value={}
+        )
         mocked_nftfloor = mocker.patch(
             "utils.charts._nftfloor_totals_from_serialized_data"
         )
@@ -372,13 +377,44 @@ class TestUtilsChartConsolidatedFunctions:
             mocked_staked.return_value,
             mocked_liquidity.return_value,
             mocked_defi.return_value,
+            mocked_stable.return_value,
             mocked_nftfloor.return_value,
         )
+        mocked_stable.assert_called_once_with(serialized_data)
         mocked_balance.assert_called_once_with(serialized_data)
         mocked_staked.assert_called_once_with(serialized_data)
         mocked_liquidity.assert_called_once_with(serialized_data)
         mocked_defi.assert_called_once_with(serialized_data)
         mocked_nftfloor.assert_called_once_with(serialized_data)
+
+    def test_utils_charts_consolidated_data_moves_a_stable_asset_whole(self):
+        serialized_data = {
+            "asaitems": [
+                {
+                    "asset": {"id": 31566704, "category": "stable"},
+                    "programs": [
+                        {"program": {"type": "Balance"}, "value": "5"},
+                        {
+                            "program": {"type": "Added", "name": "Liquidity"},
+                            "value": "3",
+                        },
+                        {"program": {"type": "Supplied", "name": "Folks"}, "value": "2"},
+                    ],
+                },
+                {
+                    "asset": {"id": 7, "category": None},
+                    "programs": [{"program": {"type": "Balance"}, "value": "4"}],
+                },
+            ]
+        }
+        returned = _consolidated_data_from_serialized_data(serialized_data)
+        assert returned.stable == {31566704: 10.0}
+        assert returned.balance == {7: 4.0}
+        assert 31566704 not in returned.liquidity
+        assert 31566704 not in returned.defi
+        assert 31566704 not in returned.staked
+        totals = _consolidated_totals_from_consolidated_data(returned)
+        assert (totals.balance, totals.stable) == (4.0, 10.0)
 
     # # _consolidated_totals_from_consolidated_data
     def test_utils_charts_consolidated_totals_from_consolidated_data_functionality(
@@ -394,10 +430,11 @@ class TestUtilsChartConsolidatedFunctions:
             staked_values,
             liquidity_values,
             defi_values,
+            {},
             nftfloor_values,
         )
         returned = _consolidated_totals_from_consolidated_data(consolidated_data)
-        assert returned == Consolidated(800, 803, 830, 900, 8000)
+        assert returned == Consolidated(800, 803, 830, 900, 0, 8000)
 
     # # _defi_totals_from_assets_data
     def test_utils_charts_defi_totals_from_assets_data_functionality(self, mocker):
@@ -488,7 +525,7 @@ class TestUtilsChartConsolidatedFunctions:
     def test_utils_charts_distribution_chart_data_from_serialized_data_empty_asaitems(
         self,
     ):
-        consolidated = Consolidated({}, {}, {}, {}, ())
+        consolidated = Consolidated({}, {}, {}, {}, {}, ())
         assert (
             _distribution_chart_data_from_serialized_data({"asaitems": []}, consolidated)
             == {}
@@ -498,7 +535,7 @@ class TestUtilsChartConsolidatedFunctions:
         self,
     ):
         asaitems = [_asaitem(0, 1, "A"), _asaitem(0, 2, "B")]
-        consolidated = Consolidated({}, {}, {}, {}, ())
+        consolidated = Consolidated({}, {}, {}, {}, {}, ())
         assert (
             _distribution_chart_data_from_serialized_data(
                 {"asaitems": asaitems}, consolidated
@@ -519,6 +556,7 @@ class TestUtilsChartConsolidatedFunctions:
             staked={10: 25, 20: 15, 30: 10},
             liquidity={10: 15, 20: 10, 30: 5},
             defi={10: 10, 20: 5, 30: 5},
+            stable={},
             nftfloor=(),
         )
         returned = _distribution_chart_data_from_serialized_data(
@@ -526,7 +564,7 @@ class TestUtilsChartConsolidatedFunctions:
         )
         assert returned["labels"] == ["A", "B", "C"]
         for segment_name in DISTRIBUTION_COLORS:
-            assert len(returned["data"][segment_name.lower()]) == 3
+            assert len(returned["data"][DISTRIBUTION_KEYS[segment_name]]) == 3
 
     def test_utils_charts_distribution_chart_data_from_serialized_data_per_segment(
         self,
@@ -540,6 +578,7 @@ class TestUtilsChartConsolidatedFunctions:
             staked={10: 20, 20: 15},
             liquidity={10: 10, 20: 5},
             defi={10: 0, 20: 0},
+            stable={},
             nftfloor=(),
         )
         returned = _distribution_chart_data_from_serialized_data(
@@ -564,6 +603,7 @@ class TestUtilsChartConsolidatedFunctions:
             staked={10: 300, 20: 5, 30: 3, 40: 2},
             liquidity={10: 100, 20: 3, 30: 1, 40: 1},
             defi={10: 60, 20: 2, 30: 1, 40: 2},
+            stable={},
             nftfloor=(),
         )
         with mock.patch("utils.charts.HIDE_LAST_PERCENT", 0.05):

@@ -228,7 +228,7 @@ function mountPage() {
   band.appendChild(readout);
   const bar = document.createElement("div");
   bar.id = "allocation-bar";
-  ["balance", "staked", "liquidity", "defi", "nft"].forEach((key) =>
+  ["balance", "staked", "liquidity", "defi", "stable", "nft"].forEach((key) =>
     bar.appendChild(segment(key))
   );
   const figs = document.createElement("div");
@@ -237,6 +237,7 @@ function mountPage() {
   figs.appendChild(fig("staked", 30));
   figs.appendChild(fig("liquidity", 20));
   figs.appendChild(fig("defi", 10));
+  figs.appendChild(fig("stable", 0));
   figs.appendChild(fig("nft", 50));
   band.appendChild(bar);
   band.appendChild(figs);
@@ -602,7 +603,7 @@ describe("the category filter", () => {
     // Otherwise the page empties with no obvious way back. A reader pressing
     // an already-solo category means "show me everything again".
     const toolbar = load();
-    ["staked", "liquidity", "defi"].forEach((key) =>
+    ["staked", "liquidity", "defi", "stable"].forEach((key) =>
       document.querySelector(`.figs [data-band="${key}"]`).click()
     );
     expect(visible()).toEqual(["f1"]);
@@ -610,7 +611,7 @@ describe("the category filter", () => {
     document.querySelector('.figs [data-band="balance"]').click();
 
     expect(visible()).toEqual(["f1", "f2", "f3", "f4"]);
-    expect(toolbar.state().cats).toHaveLength(4);
+    expect(toolbar.state().cats).toHaveLength(5);
   });
 
   test("the NFT figure shows and hides the collections section", () => {
@@ -1114,6 +1115,37 @@ describe("the stored view", () => {
     expect(visible()).toEqual([]);
   });
 
+  test("a view stored before the stable category gets it switched on", () => {
+    window.localStorage.setItem(
+      "view:" + window.location.pathname.replace(/^\/+|\/+$/g, ""),
+      JSON.stringify({ cats: ["balance"] })
+    );
+
+    const toolbar = load();
+
+    expect(toolbar.state().cats).toEqual(["balance", "stable"]);
+  });
+
+  test("a view stored since the stable category is taken as it is", () => {
+    window.localStorage.setItem(
+      "view:" + window.location.pathname.replace(/^\/+|\/+$/g, ""),
+      JSON.stringify({ cats: ["balance"], v: 2 })
+    );
+
+    const toolbar = load();
+
+    expect(toolbar.state().cats).toEqual(["balance"]);
+  });
+
+  test("a saved view carries its version", () => {
+    load();
+
+    document.querySelector('.figs [data-band="staked"]').click();
+
+    const key = "view:" + window.location.pathname.replace(/^\/+|\/+$/g, "");
+    expect(JSON.parse(window.localStorage.getItem(key)).v).toBe(2);
+  });
+
   test("stored nonsense is ignored rather than thrown", () => {
     window.localStorage.setItem(
       "view:" + window.location.pathname.replace(/^\/+|\/+$/g, ""),
@@ -1551,6 +1583,7 @@ describe("values the markup did not supply", () => {
       "balance",
       "defi",
       "liquidity",
+      "stable",
       "staked",
     ]);
   });

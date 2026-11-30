@@ -74,8 +74,9 @@ LimitOrder = namedtuple(
     "LimitOrder",
     ["amount_in", "asset_out", "amount_out", "price", "escrow"],
 )
+# nftfloor stays last: the scripts sum every entry but the last (`totalChart`)
 Consolidated = namedtuple(
-    "Consolidated", ["balance", "staked", "liquidity", "defi", "nftfloor"]
+    "Consolidated", ["balance", "staked", "liquidity", "defi", "stable", "nftfloor"]
 )
 LedgerProgram = namedtuple("LedgerProgram", ["asset", "code", "dapp"])
 

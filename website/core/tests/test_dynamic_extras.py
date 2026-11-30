@@ -18,6 +18,7 @@ original against the real payload. That pairing is the condition on restating
 anything: a copy nothing compares is a copy that has already drifted.
 """
 
+import copy
 import json
 from collections import namedtuple
 from pathlib import Path
@@ -43,7 +44,9 @@ from core.templatetags.core_extras import (
 
 #: Stands in for `utils.structs.Consolidated` without importing the real one,
 #: so these tests fail on a field rename rather than following it silently.
-Totals = namedtuple("Totals", ["balance", "staked", "liquidity", "defi", "nftfloor"])
+Totals = namedtuple(
+    "Totals", ["balance", "staked", "liquidity", "defi", "stable", "nftfloor"]
+)
 
 #: The captured bundle payload: 76 assets, 190 positions, every position type
 #: the engine emits. A hand-built fixture would agree with whatever rule it was
@@ -152,21 +155,22 @@ class TestProgramGroups:
 
 
 class TestAllocationBands:
-    """The five categories, computed once for three drawings of them."""
+    """The six categories, computed once for three drawings of them."""
 
-    def test_the_five_categories_are_always_present(self):
+    def test_the_six_categories_are_always_present(self):
         """Including the ones worth nothing.
 
         A category that vanishes when it is empty makes the band a different
         shape on every address, and a reader cannot learn a legend that moves.
         """
-        bands = allocation_bands(Totals(1, 0, 0, 0, 0), {"nft": 0})
+        bands = allocation_bands(Totals(1, 0, 0, 0, 0, 0), {"nft": 0})
 
         assert [band["key"] for band in bands] == [
             "balance",
             "staked",
             "liquidity",
             "defi",
+            "stable",
             "nft",
         ]
 
@@ -180,16 +184,16 @@ class TestAllocationBands:
         summing to 100%. Nothing errored, and the page looked entirely
         plausible. Found by looking at a screenshot, not by a test.
         """
-        bands = allocation_bands(Totals(1, 1, 1, 1, 0), {"nft": 96})
+        bands = allocation_bands(Totals(1, 1, 1, 1, 0, 0), {"nft": 96})
 
         assert bands[-1]["value"] == 96
         assert bands[-1]["share"] == 96
 
     def test_the_consolidated_figures_come_from_a_namedtuple(self):
         """The other half of the same asymmetry, pinned so it stays true."""
-        bands = allocation_bands(Totals(10, 20, 30, 40, 0), {"nft": 0})
+        bands = allocation_bands(Totals(10, 20, 30, 40, 50, 0), {"nft": 0})
 
-        assert [band["value"] for band in bands[:4]] == [10, 20, 30, 40]
+        assert [band["value"] for band in bands[:5]] == [10, 20, 30, 40, 50]
 
     def test_the_nft_floor_is_not_the_nft_holding(self):
         """`Consolidated`'s last field is the *floor*, and using it under-reports.
@@ -197,7 +201,7 @@ class TestAllocationBands:
         The two are different numbers for the same collections, and the floor is
         the smaller one by construction.
         """
-        bands = allocation_bands(Totals(0, 0, 0, 0, 5), {"nft": 100})
+        bands = allocation_bands(Totals(0, 0, 0, 0, 0, 5), {"nft": 100})
 
         assert bands[-1]["value"] == 100
 
@@ -206,7 +210,7 @@ class TestAllocationBands:
 
         A rounding gap at the right-hand end reads as money gone missing.
         """
-        bands = allocation_bands(Totals(3, 5, 7, 11, 0), {"nft": 13})
+        bands = allocation_bands(Totals(3, 5, 7, 11, 2, 0), {"nft": 13})
 
         assert round(sum(band["share"] for band in bands), 6) == 100
 
@@ -216,19 +220,19 @@ class TestAllocationBands:
         Summing signed values would give a total smaller than its parts, and
         shares over 100% -- segments lapping the bar.
         """
-        bands = allocation_bands(Totals(75, 0, -25, 0, 0), {"nft": 0})
+        bands = allocation_bands(Totals(75, 0, -25, 0, 0, 0), {"nft": 0})
 
         assert bands[0]["share"] == 75
         assert bands[2]["share"] == 25
         assert bands[2]["value"] == -25
 
     def test_an_empty_address_divides_by_nothing(self):
-        bands = allocation_bands(Totals(0, 0, 0, 0, 0), {"nft": 0})
+        bands = allocation_bands(Totals(0, 0, 0, 0, 0, 0), {"nft": 0})
 
-        assert [band["share"] for band in bands] == [0, 0, 0, 0, 0]
+        assert [band["share"] for band in bands] == [0, 0, 0, 0, 0, 0]
 
     def test_an_unevaluated_figure_counts_as_zero(self):
-        bands = allocation_bands(Totals("nope", 0, 0, 0, 0), {"nft": 50})
+        bands = allocation_bands(Totals("nope", 0, 0, 0, 0, 0), {"nft": 50})
 
         assert bands[0]["value"] == 0
         assert bands[-1]["share"] == 100
@@ -238,7 +242,7 @@ class TestAllocationBands:
         assert allocation_bands(None, {"nft": 1}) == []
 
     def test_every_band_names_itself(self):
-        bands = allocation_bands(Totals(1, 1, 1, 1, 0), {"nft": 1})
+        bands = allocation_bands(Totals(1, 1, 1, 1, 1, 0), {"nft": 1})
 
         assert all(band["label"] for band in bands)
 
@@ -292,6 +296,15 @@ class TestPositionBand:
         assert position_band(None) == "defi"
         assert position_band({"program": None}) == "defi"
 
+    def test_a_stable_asset_wins_over_the_program(self):
+        """Request #24: every position of a stablecoin or wrapped asset."""
+        assert position_band(_program("", 1, type_="Balance"), "stable") == "stable"
+        assert position_band(_program("Liquidity", 1, type_="Added"), "stable") == (
+            "stable"
+        )
+        assert position_band(_program("", 1, type_="Balance"), None) == "balance"
+        assert position_band(_program("", 1, type_="Balance"), "") == "balance"
+
 
 @pytest.mark.parametrize(
     "band, field",
@@ -300,9 +313,11 @@ class TestPositionBand:
         ("staked", "staked"),
         ("liquidity", "liquidity"),
         ("defi", "defi"),
+        ("stable", "stable"),
     ],
 )
-def test_position_band_agrees_with_consolidated(payload, band, field):
+@pytest.mark.parametrize("stable", [False, True])
+def test_position_band_agrees_with_consolidated(payload, band, field, stable):
     """Sum the real payload by category and compare against `Consolidated`.
 
     This is the test that makes reproducing the rule acceptable. `utils.charts`
@@ -317,6 +332,13 @@ def test_position_band_agrees_with_consolidated(payload, band, field):
         _consolidated_totals_from_consolidated_data,
     )
 
+    if stable:
+        # the reference payload predates `category`; mark the stablecoins it holds
+        payload = copy.deepcopy(payload)
+        for item in payload["asaitems"]:
+            if item["asset"]["id"] in (31566704, 312769, 386195940, 760037151):
+                item["asset"]["category"] = "stable"
+
     totals = _consolidated_totals_from_consolidated_data(
         _consolidated_data_from_serialized_data(payload)
     )
@@ -325,8 +347,10 @@ def test_position_band_agrees_with_consolidated(payload, band, field):
         float(program.get("value") or 0)
         for item in payload["asaitems"]
         for program in (item.get("programs") or [])
-        if position_band(program) == band
+        if position_band(program, item["asset"].get("category")) == band
     )
+    if stable and band == "stable":
+        assert summed > 0
 
     assert round(summed, 6) == round(float(getattr(totals, field)), 6)
 

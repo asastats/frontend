@@ -787,3 +787,19 @@ class TestTheLoadMoreControlKeepsItsPromise:
                     "collections",
                 ), f"{template}: a control carries {noun!r} as its noun"
                 assert noun in control.select_one(".show-more-open").text()
+
+
+class TestBorrowedPositionsAreMarked:
+    """`display.js` totals `[data-borrowed]` figures for "Without borrows" (#6)."""
+
+    @pytest.mark.parametrize("template", ["address.html", "address_dynamic.html"])
+    def test_the_folks_borrow_is_marked_and_nothing_else(self, sample_payload, template):
+        html = render_to_string(template, _build_context(sample_payload))
+        doc = parse(html)
+        marked = doc.select("[data-borrowed]")
+        assert len(marked) == 1
+        figure = marked[0].select_one(".program-value[data-val], .val[data-val]")
+        assert figure is not None
+        assert float(figure["data-val"]) < 0
+        assert doc.select_one(".borrow-note") is not None
+        assert doc.select_one("#dc-noborrow") is not None

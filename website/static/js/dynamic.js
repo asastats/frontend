@@ -493,6 +493,9 @@
     }
   }
 
+  /** Legend names a capitalised key would get wrong. */
+  var BAND_LABELS = { stable: "Stable & wrapped" };
+
   /**
    * Redraw the allocation donut from the toolbar's filtered totals.
    * Bar, five figures, this chart = three drawings of one set.
@@ -514,7 +517,7 @@
       })
       .map(function (key) {
         return {
-          label: key.charAt(0).toUpperCase() + key.slice(1),
+          label: BAND_LABELS[key] || key.charAt(0).toUpperCase() + key.slice(1),
           value: totals[key],
           color: "var(--c-" + key + ")",
         };

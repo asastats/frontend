@@ -98,6 +98,8 @@ SHARED_WITH_DESIGN_ONE = frozenset(
         "epoch",
         # `pricechart.js` fills `.pricechart` in an asset row of either design.
         "pricechart",
+        # `display.js` fills `.borrow-note` under the total in either design.
+        "borrow-note",
         # `site.js` binds the clipboard control to `.copy` and copies the
         # element immediately before it.
         "copy",

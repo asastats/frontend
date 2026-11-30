@@ -9,6 +9,15 @@ DISTRIBUTION_COLORS = {
     "Staked": "#00c896",
     "Liquidity": "#575757",
     "DeFi": "#ababab",
+    "Stable & wrapped": "#8a3fbf",
+}
+# label -> `utils.structs.Consolidated` field; same order as DISTRIBUTION_COLORS
+DISTRIBUTION_KEYS = {
+    "Balance": "balance",
+    "Staked": "staked",
+    "Liquidity": "liquidity",
+    "DeFi": "defi",
+    "Stable & wrapped": "stable",
 }
 CHART_NFT_COLOR = "#c82500"
 DISTINCT_COLORS = (

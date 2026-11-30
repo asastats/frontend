@@ -19,7 +19,7 @@ MAX_HIDDEN = 2000
 MAX_BELOW = 1e12
 #: The request body is a few kilobytes at most.
 MAX_BODY = 64 * 1024
-FLAGS = ("mask", "short", "title")
+FLAGS = ("mask", "short", "title", "noborrow")
 
 
 def clean_choices(data):
@@ -27,7 +27,7 @@ def clean_choices(data):
 
     :param data: the decoded request body
     :type data: dict
-    :return: dict with ``hidden``, ``below``, ``mask``, ``short`` and ``title``
+    :return: dict with ``hidden``, ``below`` and every flag in ``FLAGS``
     """
     if not isinstance(data, dict):
         raise ValueError("not an object")

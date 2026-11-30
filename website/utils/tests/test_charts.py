@@ -35,6 +35,7 @@ from utils.constants.charts import (
     CHART_NFT_COLOR,
     DISTINCT_COLORS_2,
     DISTRIBUTION_COLORS,
+    DISTRIBUTION_KEYS,
 )
 from utils.structs import Consolidated, Total
 
@@ -383,6 +384,7 @@ class TestUtilsChartFunctions:
             {row[1]: (i + 1) * 10 for i, row in enumerate(TESTING_VALUES_SMALL)},
             {row[1]: (i + 1) * 100 for i, row in enumerate(TESTING_VALUES_SMALL)},
             {row[1]: (i + 1) * 1000 for i, row in enumerate(TESTING_VALUES_SMALL)},
+            {},
             {row[1]: (i + 1) * 10000 for i, row in enumerate(TESTING_VALUES_SMALL)},
         )
         returned = _distribution_chart_data(
@@ -392,7 +394,8 @@ class TestUtilsChartFunctions:
         assert isinstance(returned.get("data"), dict)
         assert len(returned.get("labels")) == len(TESTING_VALUES_SMALL)
         assert all(
-            len(returned.get("data").get(typ.lower())) == len(TESTING_VALUES_SMALL)
+            len(returned.get("data").get(DISTRIBUTION_KEYS[typ]))
+            == len(TESTING_VALUES_SMALL)
             for typ in DISTRIBUTION_COLORS
         )
 
@@ -409,6 +412,7 @@ class TestUtilsChartFunctions:
             {312769: 400, 31566704: 50, 319473667: 150, 508: 00, 329110405: 0},
             {312769: 200, 31566704: 150, 319473667: 0, 508: 50, 329110405: 0},
             {312769: 100, 31566704: 100, 319473667: 0, 508: 50, 329110405: 5},
+            {},
             {312769: 500, 31566704: 200, 319473667: 200, 508: 400, 329110405: 500},
         )
         hide_last_percent = 0.1
@@ -416,13 +420,14 @@ class TestUtilsChartFunctions:
             returned = _distribution_chart_data(TESTING_ASAS, values, consolidated_data)
         assert len(returned.get("labels")) == 4
         assert all(
-            len(returned.get("data").get(typ.lower())) == 4 for typ in DISTRIBUTION_COLORS
+            len(returned.get("data").get(DISTRIBUTION_KEYS[typ])) == 4
+            for typ in DISTRIBUTION_COLORS
         )
         assert returned.get("labels")[-1] == "others"
         assert sum(
             float(val)
             for typ in DISTRIBUTION_COLORS
-            for val in returned.get("data").get(typ.lower())
+            for val in returned.get("data").get(DISTRIBUTION_KEYS[typ])
         ) == sum(value[0] for value in values)
 
     # # _distribution_chart_data_from_assets_data
@@ -477,6 +482,7 @@ class TestUtilsChartFunctions:
             {505: 2000, 506: 1200, 507: 4300},
             {505: 4100, 506: 2500, 507: 800},
             {},
+            {},
         )
         returned = _distribution_chart_data_from_assets_data(
             assets_data, consolidated_data
@@ -485,7 +491,8 @@ class TestUtilsChartFunctions:
         assert isinstance(returned.get("data"), dict)
         assert len(returned.get("labels")) == 3
         assert all(
-            len(returned.get("data").get(typ.lower())) == 3 for typ in DISTRIBUTION_COLORS
+            len(returned.get("data").get(DISTRIBUTION_KEYS[typ])) == 3
+            for typ in DISTRIBUTION_COLORS
         )
 
     def test_utils_charts_distribution_chart_data_from_assets_data_returns_limited_size(
@@ -530,6 +537,7 @@ class TestUtilsChartFunctions:
             {505: 2000, 506: 1200, 507: 4300},
             {505: 4100, 506: 2500, 507: 800},
             {},
+            {},
         )
         hide_last_percent = 0.1
         with mock.patch("utils.charts.HIDE_LAST_PERCENT", hide_last_percent):
@@ -538,14 +546,15 @@ class TestUtilsChartFunctions:
             )
         assert len(returned.get("labels")) == 4
         assert all(
-            len(returned.get("data").get(typ.lower())) == 4 for typ in DISTRIBUTION_COLORS
+            len(returned.get("data").get(DISTRIBUTION_KEYS[typ])) == 4
+            for typ in DISTRIBUTION_COLORS
         )
         assert returned.get("labels")[-1] == "others"
         assert (
             sum(
                 float(val)
                 for typ in DISTRIBUTION_COLORS
-                for val in returned.get("data").get(typ.lower())
+                for val in returned.get("data").get(DISTRIBUTION_KEYS[typ])
             )
             == 21500
         )
@@ -587,6 +596,7 @@ class TestUtilsChartFunctions:
             "staked": [0, 800, 0],
             "liquidity": [1000, 0, 10],
             "defi": [2500, 0, 100],
+            "stable": [0, 0, 50],
         }
         returned = _distribution_setup(labels=labels, data=data)
         assert returned == {
@@ -594,7 +604,7 @@ class TestUtilsChartFunctions:
             "datasets": [
                 {
                     "label": typ,
-                    "data": data.get(typ.lower()),
+                    "data": data.get(DISTRIBUTION_KEYS[typ]),
                     "backgroundColor": color,
                     "borderWidth": 0,
                     "hoverOffset": 0,
@@ -1085,7 +1095,7 @@ class TestChartsCarryAssetIds:
         from utils.structs import Consolidated
 
         consolidated = Consolidated(
-            {2200000000: 1.0, 378382099: 0.07}, {}, {}, {2200000000: 30399.0}, {}
+            {2200000000: 1.0, 378382099: 0.07}, {}, {}, {2200000000: 30399.0}, {}, {}
         )
         chart = _distribution_chart_from_serialized_data(
             {

@@ -1,7 +1,7 @@
 /**
  * The reader's display choices on the address page, in both designs:
- * hidden assets, hide below a value, masked figures, short headline figures
- * and the total in the tab title. Reader-level localStorage keys, like `cur`;
+ * hidden assets, hide below a value, masked figures, short headline figures,
+ * the total in the tab title and the total without borrows. Reader-level localStorage keys, like `cur`;
  * never rendered into the cached page. See docs/logbook.md (static/js/display.js).
  */
 (function () {
@@ -14,6 +14,7 @@
     mask: "masked",
     short: "shortfig",
     title: "titletotal",
+    noborrow: "noborrow",
   };
   var MASK = "••••";
   /** A number standing on its own: not inside a word, an id like #12 or a path. */
@@ -24,6 +25,9 @@
   var MASKED_ATTRS = ["data-tip", "title", "aria-label"];
   /** The asset rows of either design; the inner `.fitem` of design 1 has no `f`. */
   var ROWS = '.asasec details.fitem[id^="f"]';
+  /** Borrowed positions' figures: design 1 marks the panel, design 2 the row. */
+  var BORROWED =
+    "[data-borrowed] .program-value[data-val], .position[data-borrowed] .val[data-val]";
 
   var state = null;
   /** Text node -> {original, shown}; element -> {attr: {original, shown}}. */
@@ -83,6 +87,7 @@
       mask: get(KEYS.mask) === "y",
       short: get(KEYS.short) === "y",
       title: get(KEYS.title) === "y",
+      noborrow: get(KEYS.noborrow) === "y",
     };
   }
 
@@ -94,6 +99,7 @@
     put(KEYS.mask, next.mask ? "y" : "");
     put(KEYS.short, next.short ? "y" : "");
     put(KEYS.title, next.title ? "y" : "");
+    put(KEYS.noborrow, next.noborrow ? "y" : "");
     apply();
     if (!fromAccount) push();
     document.dispatchEvent(new CustomEvent("asastats:display", { detail: next }));
@@ -111,6 +117,7 @@
       mask: saved.mask === true,
       short: saved.short === true,
       title: saved.title === true,
+      noborrow: saved.noborrow === true,
     };
   }
 
@@ -435,6 +442,38 @@
     });
   }
 
+  // -- borrows --------------------------------------------------------------
+
+  /** The total without borrowed positions, beside the real one (request #6). */
+  function paintBorrows() {
+    var sum = 0;
+    var count = 0;
+    Array.prototype.forEach.call(document.querySelectorAll(BORROWED), function (cell) {
+      var value = parseFloat(cell.getAttribute("data-val"));
+      if (!isFinite(value)) return;
+      sum += value;
+      count += 1;
+    });
+    var head = document.querySelector(".pricetip");
+    var total = head ? parseFloat(head.getAttribute("data-totalwnft")) : NaN;
+    Array.prototype.forEach.call(document.querySelectorAll(".borrow-note"), function (note) {
+      note.hidden = !state.noborrow;
+      if (!state.noborrow) return;
+      var text = !count
+        ? "Nothing borrowed here"
+        : isFinite(total)
+          ? "Without borrows: " + fmt(total - sum) + " ALGO (" + fmt(Math.abs(sum)) + " ALGO borrowed)"
+          : fmt(Math.abs(sum)) + " ALGO borrowed";
+      if (note.textContent !== text) note.textContent = text;
+    });
+  }
+
+  /** Live refresh swaps figures in; the note follows them. */
+  function onSwap() {
+    if (window.asastatsDisplay !== api || !state.noborrow) return;
+    paintBorrows();
+  }
+
   // -- controls -------------------------------------------------------------
 
   function setControl(id, on) {
@@ -448,12 +487,14 @@
     setControl("dc-mask", state.mask);
     setControl("dc-short", state.short);
     setControl("dc-title", state.title);
+    setControl("dc-noborrow", state.noborrow);
     var below = document.getElementById("dc-below");
     if (below && document.activeElement !== below) below.value = state.below > 0 ? String(state.below) : "";
   }
 
   function apply() {
     paintRows();
+    paintBorrows();
     paintFigures();
     watchTitle();
     paintControls();
@@ -466,6 +507,7 @@
       mask: state.mask,
       short: state.short,
       title: state.title,
+      noborrow: state.noborrow,
     };
   }
 
@@ -515,7 +557,7 @@
       paintRows();
       return;
     }
-    var control = target.closest("#dc-mask, #dc-short, #dc-title");
+    var control = target.closest("#dc-mask, #dc-short, #dc-title, #dc-noborrow");
     if (!control || control.type === "checkbox") return;
     var key = control.id.slice(3);
     var next = copy();
@@ -531,7 +573,7 @@
     if (control.id === "dc-below") {
       var value = parseFloat(control.value);
       next.below = isFinite(value) && value > 0 ? value : 0;
-    } else if (/^dc-(mask|short|title)$/.test(control.id) && control.type === "checkbox") {
+    } else if (/^dc-(mask|short|title|noborrow)$/.test(control.id) && control.type === "checkbox") {
       next[control.id.slice(3)] = control.checked;
     } else {
       return;
@@ -559,6 +601,8 @@
   window.asastatsDisplay = api;
   document.addEventListener("click", onClick);
   document.addEventListener("change", onChange);
+  document.addEventListener("htmx:afterSettle", onSwap);
+  document.addEventListener("htmx:oobAfterSwap", onSwap);
   // Synchronous on purpose: masked figures must be in place before
   // preferences.js reveals the page at DOMContentLoaded.
   init();

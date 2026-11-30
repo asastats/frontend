@@ -108,6 +108,32 @@ class TestApiSerializersProvider:
 class TestApiSerializersRepresentation:
     """Testing class for :py:mod:`api.serializers` serializer representation."""
 
+    # # AsaSerializer.category
+    def test_api_serializer_asaserializer_passes_the_engine_category_on(self):
+        asset = {
+            "id": 31566704,
+            "name": "USDC",
+            "unit": "USDC",
+            "total": 1,
+            "decimals": 6,
+            "url": "",
+            "links": [],
+            "category": "stable",
+        }
+        assert api.serializers.AsaSerializer(asset).data["category"] == "stable"
+
+    def test_api_serializer_asaserializer_nulls_a_missing_category(self):
+        asset = {
+            "id": 1,
+            "name": "A",
+            "unit": "A",
+            "total": 1,
+            "decimals": 0,
+            "url": "",
+            "links": [],
+        }
+        assert api.serializers.AsaSerializer(asset).data["category"] is None
+
     # # AsaProgramSerializer
     def test_api_serializer_asaprogramserializer_omits_empty_values(self):
         struct = api.structs.AsaProgram(code="code")

@@ -327,6 +327,8 @@ class AsaSerializer(Serializer):
     :type AsaSerializer.url: :class:`CharField`
     :var AsaSerializer.links: asset's offchain links
     :type AsaSerializer.links: :class:`AsaLinkSerializer`
+    :var AsaSerializer.category: "stable" for stablecoins and wrapped assets
+    :type AsaSerializer.category: :class:`CharField`
     """
 
     id = IntegerField()
@@ -336,6 +338,8 @@ class AsaSerializer(Serializer):
     decimals = IntegerField()
     url = CharField(max_length=96)
     links = AsaLinkSerializer(many=True)
+    # the engine's; null for other assets and from an older engine
+    category = CharField(max_length=8, required=False, allow_null=True)
 
 
 @extend_schema_serializer(component_name="AsaItem")

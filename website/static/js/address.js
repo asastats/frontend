@@ -603,19 +603,19 @@ function readAssetValues() {
 /**
  * Initialize category buckets for each asset.
  * @param {Object} assets - asset key -> total value
- * @returns {Object} asset key -> { balance, staked, liquidity, defi }
+ * @returns {Object} asset key -> { balance, staked, liquidity, defi, stable }
  */
 function initCategoryBuckets(assets) {
   var categories = {};
   Object.keys(assets).forEach(function (key) {
-    categories[key] = { balance: 0, staked: 0, liquidity: 0, defi: 0 };
+    categories[key] = { balance: 0, staked: 0, liquidity: 0, defi: 0, stable: 0 };
   });
   return categories;
 }
 
 /**
  * Read program-value elements and add to category buckets.
- * @param {Object} categories - asset key -> { balance, staked, liquidity, defi }
+ * @param {Object} categories - asset key -> { balance, staked, liquidity, defi, stable }
  * @returns {Object} updated categories
  */
 function readProgramValues(categories) {
@@ -669,12 +669,12 @@ function readAssetValuesById() {
 /**
  * Sum program values into category buckets keyed by asset id.
  * @param {Object} byId - asset id -> total value, for the assets on the page
- * @returns {Object} asset id -> { balance, staked, liquidity, defi }
+ * @returns {Object} asset id -> { balance, staked, liquidity, defi, stable }
  */
 function readProgramValuesById(byId) {
   var categories = {};
   Object.keys(byId).forEach(function (id) {
-    categories[id] = { balance: 0, staked: 0, liquidity: 0, defi: 0 };
+    categories[id] = { balance: 0, staked: 0, liquidity: 0, defi: 0, stable: 0 };
   });
   document.querySelectorAll(".asasec .program-value[data-cat]").forEach(function (value) {
     var bucket = categories[value.getAttribute("data-asset") || ""];
@@ -729,10 +729,10 @@ function repaintClassicLive() {
 /**
  * Sum category totals across all assets from live data.
  * @param {Object} live - { assets: {...}, categories: {...} }
- * @returns {Object} { balance, staked, liquidity, defi }
+ * @returns {Object} { balance, staked, liquidity, defi, stable }
  */
 function computeCategoryTotals(live) {
-  var totals = { balance: 0, staked: 0, liquidity: 0, defi: 0 };
+  var totals = { balance: 0, staked: 0, liquidity: 0, defi: 0, stable: 0 };
   Object.keys(live.categories).forEach(function (asset) {
     Object.keys(totals).forEach(function (category) {
       totals[category] += live.categories[asset][category];
@@ -744,7 +744,7 @@ function computeCategoryTotals(live) {
 /**
  * Update header data-attributes and visible figures for each category.
  * @param {Element} header - #id-cons-header element
- * @param {Object} totals - { balance, staked, liquidity, defi }
+ * @param {Object} totals - { balance, staked, liquidity, defi, stable }
  */
 function updateHeaderFigures(header, totals) {
   var code = localStorage.getItem("cur") || "ALGO";
@@ -762,22 +762,25 @@ function updateHeaderFigures(header, totals) {
 
 /**
  * Update the consolidated JSON block with new category totals.
- * @param {Object} totals - { balance, staked, liquidity, defi }
+ * @param {Object} totals - { balance, staked, liquidity, defi, stable }
  */
 function updateConsolidatedData(totals) {
   var consolidated = document.getElementById("consolidated");
   if (!consolidated) return;
   var stored = JSON.parse(consolidated.textContent);
-  ["balance", "staked", "liquidity", "defi"].forEach(function (category, index) {
+  ["balance", "staked", "liquidity", "defi", "stable"].forEach(function (category, index) {
     stored[index] = totals[category];
   });
   consolidated.textContent = JSON.stringify(stored);
 }
 
+/** Ratio chart labels that do not lower-case to their category key. */
+var RATIO_KEYS = { "Stable & wrapped": "stable" };
+
 /**
  * Update the ratio (allocation) chart with new category totals.
  * Includes NFT in the total. Handles zero-total edge case.
- * @param {Object} totals - { balance, staked, liquidity, defi }
+ * @param {Object} totals - { balance, staked, liquidity, defi, stable }
  */
 function updateRatioChart(totals) {
   var ratio = chartDatasets.ratiochart;
@@ -789,7 +792,7 @@ function updateRatioChart(totals) {
   if (!ratio || !ratio.datasets || !ratio.datasets[0]) return;
 
   ratio.datasets[0].data = ratio.labels.map(function (label) {
-    var category = String(label).toLowerCase();
+    var category = RATIO_KEYS[label] || String(label).toLowerCase();
     var value = category === "nft" ? nft : totals[category] || 0;
     return ratioTotal ? String(100 * value / ratioTotal) : "0";
   });
@@ -848,7 +851,7 @@ function updateDistributionChart(live) {
 
   var buckets = Array.isArray(distribution.ids) ? live.categoriesById : live.categories;
   distribution.datasets.forEach(function (dataset) {
-    var category = String(dataset.label || "").toLowerCase();
+    var category = RATIO_KEYS[dataset.label] || String(dataset.label || "").toLowerCase();
     var listed = 0;
     dataset.data = distribution.labels.map(function (label, index) {
       var key = String(label).toLowerCase();

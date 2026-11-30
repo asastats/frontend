@@ -161,6 +161,8 @@
 {% if direct_prices %}
 <p class="band-note">Priced from direct ALGO pools only. <a href="{% url 'profile_settings' %}#id-section-directprices">Change</a></p>
 {% endif %}
+{# Filled by `display.js` when the reader leaves borrows out. #}
+<p class="band-note borrow-note" hidden></p>
 {% if processing_tax %}
 <p class="band-note" role="status">Your tax report is being processed.</p>
 {% endif %}

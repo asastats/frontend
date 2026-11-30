@@ -360,6 +360,7 @@ class DynamicRenderTest(TestCase):
             "staked": float(consolidated.staked),
             "liquidity": float(consolidated.liquidity),
             "defi": float(consolidated.defi),
+            "stable": float(consolidated.stable),
             "nft": held,
         }
         summed = sum(abs(value) for value in values.values())

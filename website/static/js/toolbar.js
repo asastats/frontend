@@ -38,8 +38,11 @@
     refresh: "refresh",
   };
 
-  /** The four categories that describe a *position*. NFT is a section. */
-  var CATEGORIES = ["balance", "staked", "liquidity", "defi"];
+  /** The five categories that describe a *position*. NFT is a section. */
+  var CATEGORIES = ["balance", "staked", "liquidity", "defi", "stable"];
+
+  /** Stored views without it predate "stable" (#24), which then starts on. */
+  var VIEW_VERSION = 2;
 
   /** Sort keys, mapped to the data attribute each reads. */
   var SORTS = {
@@ -108,6 +111,9 @@
           return CATEGORIES.indexOf(key) !== -1;
         })
       : null;
+    if (cats && cats.length && stored.v !== VIEW_VERSION && cats.indexOf("stable") === -1) {
+      cats.push("stable");
+    }
 
     return {
       q: typeof stored.q === "string" ? stored.q : DEFAULTS.q,
@@ -172,6 +178,7 @@
         Object.keys(DEFAULTS).forEach(function (key) {
           view[key] = state[key];
         });
+        view.v = VIEW_VERSION;
         window.localStorage.setItem(viewKey(), JSON.stringify(view));
       }
     } catch (error) {
@@ -407,7 +414,7 @@
    *
    * One pass, producing everything the rest of the render needs: which
    * positions are live, which assets keep any, each asset's filtered value, and
-   * the four category totals the band draws. Computing these separately is how
+   * the five category totals the band draws. Computing these separately is how
    * a bar and a figure come to disagree.
    *
    * A position is live when its category is on **and** it matches the query, or
@@ -431,7 +438,7 @@
     var values = {};
     var allValues = {};
     var kept = {};
-    var totals = { balance: 0, staked: 0, liquidity: 0, defi: 0 };
+    var totals = { balance: 0, staked: 0, liquidity: 0, defi: 0, stable: 0 };
 
     var display = window.asastatsDisplay;
     var concealed = {};
@@ -950,6 +957,7 @@
       staked: view.totals.staked,
       liquidity: view.totals.liquidity,
       defi: view.totals.defi,
+      stable: view.totals.stable,
       nft: state.nft ? nft : 0,
     };
     var summed = Object.keys(totals).reduce(function (sum, key) {

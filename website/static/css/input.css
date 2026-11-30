@@ -2825,7 +2825,7 @@
    else it keeps.
 
    The category colours do NOT follow the theme, and that is not an oversight.
-   The allocation bar, the five figures and the donut are three drawings of one
+   The allocation bar, the six figures and the donut are three drawings of one
    set of numbers, and balance-is-green has to mean the same thing in all 57
    themes or they stop reading as the same picture. They are checked for
    contrast against both light and dark surfaces rather than against any one
@@ -2836,6 +2836,7 @@
   --c-staked: #1f7a9c;
   --c-liquidity: #3f5bd6;
   --c-defi: #a8630c;
+  --c-stable: #8a3fbf;
   --c-nft: #b3324a;
 }
 
@@ -2848,6 +2849,7 @@
   --c-staked: light-dark(#1f7a9c, #54c3e8);
   --c-liquidity: light-dark(#3f5bd6, #93a3f7);
   --c-defi: light-dark(#a8630c, #e0a548);
+  --c-stable: light-dark(#8a3fbf, #c99bf0);
   --c-nft: light-dark(#b3324a, #f0708a);
 }
 
@@ -2855,6 +2857,7 @@
 .cat-staked { color: var(--c-staked); }
 .cat-liquidity { color: var(--c-liquidity); }
 .cat-defi { color: var(--c-defi); }
+.cat-stable { color: var(--c-stable); }
 .cat-nft { color: var(--c-nft); }
 
 /* The allocation bar's segments are painted, not tinted: `currentColor` lets
@@ -2863,6 +2866,7 @@
 .allocation-bar > .cat-staked,
 .allocation-bar > .cat-liquidity,
 .allocation-bar > .cat-defi,
+.allocation-bar > .cat-stable,
 .allocation-bar > .cat-nft {
   background: currentColor;
 }

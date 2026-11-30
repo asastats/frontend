@@ -162,19 +162,22 @@
   {% if direct_prices %}
     <p class="mt-2 text-sm text-base-content/70">Priced from direct ALGO pools only. <a class="link" href="{% url 'profile_settings' %}#id-section-directprices">Change</a></p>
   {% endif %}
+  {# Filled by `display.js` when the reader leaves borrows out. #}
+  <p class="borrow-note mt-2 text-sm text-base-content/70" hidden></p>
 </header>
 
 {% comment %}
   The consolidated totals double as the charts' disclosure: the summary is the
-  six figures and opening it reveals the charts they describe. The browser owns
+  seven figures and opening it reveals the charts they describe. The browser owns
   the open state and `address.js` only records it.
 {% endcomment %}
 <div class="mt-8 consolidated">
   <details id="id-cons" class="group rounded-box border border-base-300 bg-base-100" open>
     <summary id="id-cons-header" class="item-header consolidated cursor-pointer list-none p-4"
       data-balance={{ consolidated.balance }} data-staked={{ consolidated.staked }}
-      data-liquidity={{ consolidated.liquidity }} data-defi={{ consolidated.defi }}>
-      <div class="grid grid-cols-2 gap-4 text-center sm:grid-cols-3 xl:grid-cols-6">
+      data-liquidity={{ consolidated.liquidity }} data-defi={{ consolidated.defi }}
+      data-stable={{ consolidated.stable }}>
+      <div class="grid grid-cols-2 gap-4 text-center sm:grid-cols-4 xl:grid-cols-7">
         <div class="cons">
           <span class="cons-text block text-xs uppercase tracking-wide opacity-60">Balance</span>
            <span class="cons-value val font-medium tooltip-bottom" data-band="balance" data-val="{{ consolidated.balance }}">{{ consolidated.balance|floatformat:"2g" }} ALGO</span>
@@ -190,6 +193,10 @@
         <div class="cons">
           <span class="cons-text block text-xs uppercase tracking-wide opacity-60">DeFi</span>
            <span class="cons-value val font-medium tooltip-bottom" data-band="defi" data-val="{{ consolidated.defi }}">{{ consolidated.defi|floatformat:"2g" }} ALGO</span>
+        </div>
+        <div class="cons">
+          <span class="cons-text block text-xs uppercase tracking-wide opacity-60">Stable &amp; wrapped</span>
+           <span class="cons-value val font-medium tooltip-bottom" data-band="stable" data-val="{{ consolidated.stable }}">{{ consolidated.stable|floatformat:"2g" }} ALGO</span>
         </div>
         <div class="cons">
           <span class="cons-text block text-xs uppercase tracking-wide opacity-60">NFT estimated</span>
@@ -284,6 +291,10 @@
     <label class="inline-flex cursor-pointer items-center gap-2" title="Show the total in the browser tab">
       <input class="checkbox checkbox-sm" type="checkbox" id="dc-title">
       <span>Total in tab</span>
+    </label>
+    <label class="inline-flex cursor-pointer items-center gap-2" title="Also show the total without borrowed positions">
+      <input class="checkbox checkbox-sm" type="checkbox" id="dc-noborrow">
+      <span>Without borrows</span>
     </label>
     <label class="inline-flex items-center gap-2" title="Hide assets worth less than this, in ALGO">
       <span>Hide under</span>

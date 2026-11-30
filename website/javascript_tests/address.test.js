@@ -1766,8 +1766,8 @@ describe("classicLiveValues refactored internals", function () {
     mountInternalsFixture();
     const assets = { algo: 100, usdc: 200 };
     const buckets = address.initCategoryBuckets(assets);
-    expect(buckets.algo).toEqual({ balance: 0, staked: 0, liquidity: 0, defi: 0 });
-    expect(buckets.usdc).toEqual({ balance: 0, staked: 0, liquidity: 0, defi: 0 });
+    expect(buckets.algo).toEqual({ balance: 0, staked: 0, liquidity: 0, defi: 0, stable: 0 });
+    expect(buckets.usdc).toEqual({ balance: 0, staked: 0, liquidity: 0, defi: 0, stable: 0 });
   });
 
   it("readProgramValues adds values to category buckets", function () {
@@ -1931,7 +1931,7 @@ describe("repaintClassicLive (direct)", function () {
 
     const ratioData = { labels: ["balance", "staked", "liquidity", "defi", "nft"], datasets: [{ data: ["25", "25", "25", "25", "0"], backgroundColor: ["#1", "#2", "#3", "#4", "#5"] }] };
     const asaData = { labels: ["algo", "usdc"], datasets: [{ data: ["50", "50"], backgroundColor: ["#1", "#2"] }] };
-    const distData = { labels: ["algo", "usdc"], datasets: [{ label: "balance", data: ["40", "10"] }, { label: "staked", data: ["10", "20"] }, { label: "liquidity", data: ["10", "30"] }, { label: "defi", data: ["10", "40"] }] };
+    const distData = { labels: ["algo", "usdc"], datasets: [{ label: "balance", data: ["40", "10"] }, { label: "staked", data: ["10", "20"] }, { label: "liquidity", data: ["10", "30"] }, { label: "defi", data: ["10", "40"] }, { label: "Stable & wrapped", data: ["0", "0"] }] };
 
     const ratioScript = document.createElement("script");
     ratioScript.id = "ratiochart";
@@ -2003,7 +2003,7 @@ describe("repaintClassicLive (direct)", function () {
 
     const consolidated = document.getElementById("consolidated");
     const stored = JSON.parse(consolidated.textContent);
-    expect(stored).toEqual([80, 20, 150, 50]);
+    expect(stored).toEqual([80, 20, 150, 50, 0]);
   });
 
   it("updates ratio chart data", function () {
@@ -2088,7 +2088,8 @@ describe("repaintClassicLive (direct)", function () {
         { label: "balance", data: ["40", "10", "0"] }, 
         { label: "staked", data: ["10", "20", "0"] },
         { label: "liquidity", data: ["5", "5", "0"] },
-        { label: "defi", data: ["5", "5", "0"] }
+        { label: "defi", data: ["5", "5", "0"] },
+        { label: "Stable & wrapped", data: ["0", "0", "0"] }
       ] 
     };
     const distScript = document.createElement("script");
@@ -2122,7 +2123,8 @@ describe("repaintClassicLive (direct)", function () {
         { label: "balance", data: ["40", "10", "0"] },
         { label: "staked", data: ["10", "20", "0"] },
         { label: "liquidity", data: ["5", "5", "0"] },
-        { label: "defi", data: ["5", "5", "0"] }
+        { label: "defi", data: ["5", "5", "0"] },
+        { label: "Stable & wrapped", data: ["0", "0", "0"] }
       ] 
     };
     const distScript = document.createElement("script");
@@ -2394,7 +2396,7 @@ describe("repaintClassicLive branch coverage", function () {
 
     const ratioData = { labels: ["balance", "staked", "liquidity", "defi", "nft"], datasets: [{ data: ["25", "25", "25", "25", "0"], backgroundColor: ["#1", "#2", "#3", "#4", "#5"] }] };
     const asaData = { labels: ["algo", "usdc", "others"], datasets: [{ data: ["50", "30", "20"], backgroundColor: ["#1", "#2", "#3"] }] };
-    const distData = { labels: ["algo", "usdc", "others"], datasets: [{ label: "balance", data: ["40", "10", "0"] }, { label: "staked", data: ["10", "20", "0"] }, { label: "liquidity", data: ["5", "5", "0"] }, { label: "defi", data: ["5", "5", "0"] }] };
+    const distData = { labels: ["algo", "usdc", "others"], datasets: [{ label: "balance", data: ["40", "10", "0"] }, { label: "staked", data: ["10", "20", "0"] }, { label: "liquidity", data: ["5", "5", "0"] }, { label: "defi", data: ["5", "5", "0"] }, { label: "Stable & wrapped", data: ["0", "0", "0"] }] };
 
     ["ratiochart", "asachart", "distchart"].forEach((name) => {
       const canvas = document.createElement("canvas");
@@ -2734,7 +2736,7 @@ describe("repaintClassicLive refactored internals", function () {
 
     const ratioData = { labels: ["balance", "staked", "liquidity", "defi", "nft"], datasets: [{ data: ["25", "25", "25", "25", "0"], backgroundColor: ["#1", "#2", "#3", "#4", "#5"] }] };
     const asaData = { labels: ["algo", "usdc", "others"], datasets: [{ data: ["50", "30", "20"], backgroundColor: ["#1", "#2", "#3"] }] };
-    const distData = { labels: ["algo", "usdc", "others"], datasets: [{ label: "balance", data: ["40", "10", "0"] }, { label: "staked", data: ["10", "20", "0"] }, { label: "liquidity", data: ["5", "5", "0"] }, { label: "defi", data: ["5", "5", "0"] }] };
+    const distData = { labels: ["algo", "usdc", "others"], datasets: [{ label: "balance", data: ["40", "10", "0"] }, { label: "staked", data: ["10", "20", "0"] }, { label: "liquidity", data: ["5", "5", "0"] }, { label: "defi", data: ["5", "5", "0"] }, { label: "Stable & wrapped", data: ["0", "0", "0"] }] };
 
     ["ratiochart", "asachart", "distchart"].forEach((name) => {
       const canvas = document.createElement("canvas");
@@ -2798,10 +2800,10 @@ describe("repaintClassicLive refactored internals", function () {
   });
 
   it("updateConsolidatedData updates JSON in consolidated element", function () {
-    const totals = { balance: 80, staked: 20, liquidity: 10, defi: 5 };
+    const totals = { balance: 80, staked: 20, liquidity: 10, defi: 5, stable: 3 };
     address.updateConsolidatedData(totals);
     const consolidated = document.getElementById("consolidated");
-    expect(JSON.parse(consolidated.textContent)).toEqual([80, 20, 10, 5]);
+    expect(JSON.parse(consolidated.textContent)).toEqual([80, 20, 10, 5, 3]);
   });
 
   it("updateRatioChart handles zero ratioTotal", function () {
@@ -2986,7 +2988,7 @@ describe("repaintClassicLive internals edge cases", function () {
 
     const ratioData = { labels: ["balance", "staked", "liquidity", "defi", "nft"], datasets: [{ data: ["25", "25", "25", "25", "0"], backgroundColor: ["#1", "#2", "#3", "#4", "#5"] }] };
     const asaData = { labels: ["algo", "usdc", "others"], datasets: [{ data: ["50", "30", "20"], backgroundColor: ["#1", "#2", "#3"] }] };
-    const distData = { labels: ["algo", "usdc", "others"], datasets: [{ label: "balance", data: ["40", "10", "0"] }, { label: "staked", data: ["10", "20", "0"] }, { label: "liquidity", data: ["5", "5", "0"] }, { label: "defi", data: ["5", "5", "0"] }] };
+    const distData = { labels: ["algo", "usdc", "others"], datasets: [{ label: "balance", data: ["40", "10", "0"] }, { label: "staked", data: ["10", "20", "0"] }, { label: "liquidity", data: ["5", "5", "0"] }, { label: "defi", data: ["5", "5", "0"] }, { label: "Stable & wrapped", data: ["0", "0", "0"] }] };
 
     ["ratiochart", "asachart", "distchart"].forEach((name) => {
       const canvas = document.createElement("canvas");
@@ -3046,7 +3048,7 @@ describe("repaintClassicLive internals edge cases", function () {
    });
 
   it("updateDistributionChart handles missing dataset label (line 699)", function () {
-    const distData = { labels: ["algo", "usdc", "others"], datasets: [{ label: "", data: ["40", "10", "0"] }, { label: "staked", data: ["10", "20", "0"] }, { label: "liquidity", data: ["5", "5", "0"] }, { label: "defi", data: ["5", "5", "0"] }] };
+    const distData = { labels: ["algo", "usdc", "others"], datasets: [{ label: "", data: ["40", "10", "0"] }, { label: "staked", data: ["10", "20", "0"] }, { label: "liquidity", data: ["5", "5", "0"] }, { label: "defi", data: ["5", "5", "0"] }, { label: "Stable & wrapped", data: ["0", "0", "0"] }] };
     const distScript = document.getElementById("distchart");
     distScript.textContent = JSON.stringify(distData);
     address.parseJsonScript("distchart");
