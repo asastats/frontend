@@ -718,10 +718,7 @@ class TestApiV2SettingsView:
 
     def test_settingsview_get_ignores_args_and_kwargs(self, mocker):
         # The URL pattern doesn't capture any path parameters, but the
-        # method signature accepts *args / **kwargs for forwarding
-        # compatibility with @method_decorator(cache_page).
-        # This test guards against a regression where someone accidentally
-        # tightens the signature and breaks the cache_page wrapping.
+        # method signature accepts *args / **kwargs; keep it that way.
         sentinel = {"slogans": []}
         mocker.patch("api.views.API_GLOBAL_SETTINGS", sentinel)
 

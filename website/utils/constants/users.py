@@ -30,6 +30,8 @@ SERVER_KEY_PREFIX = "asak_"
 #: Characters of a key shown in the list after it is created.
 SERVER_KEY_SHOWN = 12
 SERVER_KEY_NAME_LEN = 50
+#: Open WebSocket API connections per account, by tier (user, 2026-11-30, #49).
+WEBSOCKET_CONNECTIONS_PER_TIER = {"Professional": 3, "Cluster": 20}
 SERVER_KEY_TIER_ERROR = "Server keys come with Professional and Cluster subscriptions."
 SERVER_KEY_COUNT_ERROR = (
     "Your subscription allows {limit} server keys. Revoke one to create another."

@@ -183,6 +183,16 @@ def fetch_and_serialize_account(
         serialized = fetch_serialized_account(
             value, addresses, light=light, permission=permission, direct=direct
         )
+    return annotated_account(serialized)
+
+
+def annotated_account(serialized):
+    """Return `serialized` with every position given its `pid`, in place.
+
+    :param serialized: the engine's payload or a live snapshot
+    :type serialized: dict
+    :return: dict
+    """
     for item in serialized.get("asaitems") or ():
         annotate_positions((item.get("asset") or {}).get("id"), item.get("programs"))
     return serialized

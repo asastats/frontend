@@ -29,6 +29,7 @@ from utils.constants.users import (
     SUBSCRIPTION_TIER_PUBLIC_BUNDLE_NAMES_COUNT,
     SYSTEM_RESERVED_URL_PATH_ERROR,
     WATCHLIST_SIZE_PER_TIER,
+    WEBSOCKET_CONNECTIONS_PER_TIER,
 )
 from utils.explorers import normalized_explorer
 from utils.helpers import bundle_from_addresses, create_bundle
@@ -261,6 +262,13 @@ class Profile(models.Model):
         :return: Boolean
         """
         return self.server_keys_limit() > 0
+
+    def websocket_connections_limit(self):
+        """Return how many WebSocket API connections this profile may hold open.
+
+        :return: int
+        """
+        return WEBSOCKET_CONNECTIONS_PER_TIER.get(self.tier_name(), 0)
 
     def can_view_nfd_names(self):
         """Return True if the user sees NFD names under the page's addresses.

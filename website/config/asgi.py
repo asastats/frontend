@@ -21,13 +21,17 @@ django_asgi_app = get_asgi_application()
 
 # noqa: E402 - after `get_asgi_application()` on purpose, per the note above:
 # routing imports consumers, and those import models.
+from api.stream import WebsocketApplication  # noqa: E402
 from config.routing import websocket_urlpatterns  # noqa: E402
 
 application = ProtocolTypeRouter(
     {
         "http": django_asgi_app,
-        "websocket": AllowedHostsOriginValidator(
-            AuthMiddlewareStack(URLRouter(websocket_urlpatterns))
+        # `/api/v2/live/` (#49) first, outside the origin check; see api.stream.
+        "websocket": WebsocketApplication(
+            AllowedHostsOriginValidator(
+                AuthMiddlewareStack(URLRouter(websocket_urlpatterns))
+            )
         ),
     }
 )

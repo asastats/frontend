@@ -8181,3 +8181,78 @@ keys, Cluster 5** (`SERVER_KEYS_PER_TIER`). Asastatser keeps the JWT pair.
   no Authorize box for the token. `RevocableJWTScheme` (simplejwt's
   `SimpleJWTScheme` aimed at our subclass) brings `jwtAuth` back beside
   `serverKey`.
+
+## website/api/stream.py, config/asgi.py, deploy/roles/nginx/templates/site_server_block.conf: WebSocket API (request #49, 2026-11-30)
+
+User's decisions (2026-11-30): **Professional 3 open connections, Cluster
+20** (`WEBSOCKET_CONNECTIONS_PER_TIER`); not Asastatser.
+
+- **No engine load.** The consumer reads the live pass's `lvn:<page>`
+  snapshot, the same one block-time REST callers get (`api.live`), and
+  subscribes the page with `live.subscribe` every 30 s (inside the engine's
+  90-second window). So a followed page counts against the warm set (5
+  addresses Professional, 20 Cluster) shared with REST, and the whole thing
+  stands down with `API_LIVE_ENABLED` (4503 when off). The only engine call
+  is the first document of a subscription when no snapshot exists yet, as
+  the REST API's first request; subscribes are capped at 10 a minute per
+  connection.
+- **Change detection by the snapshot's bytes.** `lvnh:` is the holdings
+  fingerprint (`api.live`), so it is not assumed to move when only prices
+  move; each tick (1 s)
+  GETs `lvn:` and compares a SHA-256. A changed snapshot is processed like
+  the REST answer (`annotated_account` - split out of
+  `fetch_and_serialize_account` for this - `resolved_nft_links`,
+  `processed_account` with the subscription's options) and diffed.
+- **Differences as RFC 7386 merge patches** of a "keyed" document:
+  `asaitems` by asset id, `nftcollections` by name. Plain merge patch
+  replaces whole lists, and nearly every block moves some asset's value, so
+  without keying each update would be the full account. Lists inside an item
+  (`programs`) are still replaced whole. Patches are computed on the
+  JSON-decoded form (`normalized`) so Decimals compare as the client sees
+  them; a snapshot whose processed figures did not change sends nothing.
+- **Auth at the handshake** with the REST header, by calling the two DRF
+  authentication classes on a stub request: JWT revocation and server keys
+  (#60) apply unchanged. No query-string token (it would land in access
+  logs); browsers cannot set the header, which is fine for a server API.
+  The connection is accepted first so a refusal can say why in an error
+  frame before closing with 4000 + the HTTP status (4401, 4403, 4429, 4503).
+- **Outside `AllowedHostsOriginValidator`.** Channels refuses a handshake
+  without an `Origin` header unless `*` is allowed, and server clients send
+  none. Since the stream never reads cookies, an origin check protects
+  nothing there; `WebsocketApplication` routes `/api/v2/live/` to the
+  consumer and everything else to the old origin-checked stack.
+- **Connection cap** in Redis, `wsc:<user pk>`, members = channel names
+  scored by heartbeat; a member older than 120 s is stale (a Daphne process
+  killed without `disconnect`). Refreshed every 30 s.
+- **Threads.** Redis and engine calls run with `thread_sensitive=False`
+  (`off_thread`): the default executor is one thread per process, where an
+  engine call would stall every other connection (and the historic widget).
+  Only the authentication and the profile read stay thread-sensitive.
+- **Frames.** A snapshot over 1,000,000 bytes is refused with `too_large`
+  (subscribe with `headers` or `limit`), after the historic consumer's
+  Daphne payload note. A heartbeat after 60 s of silence keeps nginx's
+  241-s read timeout from closing a quiet connection.
+- **Backpressure** is the loop itself: one subscription per connection, at
+  most one frame per tick, always a patch against the last document sent,
+  so a slow reader never queues a backlog of stale updates.
+- **nginx:** `location = /api/v2/live/` to `channels-backend` with the
+  Upgrade headers, before the regex API location; handshakes without
+  `Authorization` fall in `zone=api_unauth` (10/min). **Takes effect only
+  when the nginx role runs**, then `nginx -t`.
+
+## website/api/views.py `SettingsView`: no page cache (2026-11-30)
+
+`SettingsView` was wrapped in `cache_page(CACHE_TTL_ADDRESS)` (60 s), "to match
+the v1 endpoint". The functional test `test_profile_server_keys.py` caught what
+that does to revocation: a server key that had been used answered 200 again
+right after it was revoked, because the cached response for that key was served
+without running authentication. DRF's authenticated responses carry
+`Vary: Accept, Authorization, origin`, so the cache is per credential: callers
+without credentials were never let in (checked, 401), but any credential already
+answered kept its 200 for up to 60 s after a revoke, a JWT revoked through
+`api_tokens_valid_from`, or a tier drop. The payload is the constant
+`API_GLOBAL_SETTINGS`, so the cache saved one authentication lookup and nothing
+else; it was removed rather than worked around. Rule for API views behind
+authentication: cache the data, never the response.
+Test: `core/tests/test_server_keys.py` `..._401_for_a_used_then_revoked_key`
+(fails with the old decorator).

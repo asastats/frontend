@@ -567,6 +567,28 @@ API token page: Professional 2, Cluster 5. A server key does not expire; send it
 as `Authorization: Api-Key <key>` instead of the `Bearer` token, and revoke it
 there when you no longer need it.
 
+__WebSocket API (Professional and Cluster):__
+
+Connect to `wss://www.asastats.com/api/v2/live/` with the same
+`Authorization` header as the REST API (`Bearer` token or `Api-Key`).
+Professional may keep 3 connections open, Cluster 20. Each connection follows
+one address or bundle at a time:
+
+* send `{"action": "subscribe", "page": "<address or bundle hash>"}`, with
+  `fiat`, `usd`, `headers` or `limit` as on the REST endpoint if you want them
+* the first answer is `{"type": "snapshot", "data": {...}}`: the account as the
+  REST endpoint returns it, except that `asaitems` is keyed by asset id and
+  `nftcollections` by name
+* after that, `{"type": "update", "patch": {...}}` arrives whenever a figure
+  changes, as a JSON merge patch (RFC 7386) of that document
+* `{"action": "unsubscribe"}` stops it and `{"action": "ping"}` answers
+  `{"type": "pong"}`; a `heartbeat` frame comes after a minute of silence
+
+A followed page counts against the addresses your tier keeps live, as a REST
+call does. Errors arrive as `{"type": "error", "error": ..., "detail": ...}`.
+A refused connection is closed with 4401 (bad credentials), 4403 (tier),
+4429 (too many connections) or 4503 (live data unavailable).
+
 __What your tier includes:__
 
 | Tier | Addresses per request | Data freshness | Addresses kept live |

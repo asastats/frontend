@@ -2,6 +2,7 @@
 
 import pytest
 from django.contrib.auth.models import User
+from django.core.cache import cache
 from django.urls import reverse
 
 from core.models import ApiKey, Profile
@@ -257,6 +258,19 @@ class TestServerKeyOnTheApi:
             reverse("api_v2_settings"), HTTP_AUTHORIZATION=f"Api-Key {secret}"
         )
         assert response.status_code == 401
+
+    def test_core_server_keys_settings_endpoint_401_for_a_used_then_revoked_key(
+        self, client
+    ):
+        cache.clear()
+        user = _user("api_used_revoked")
+        key, secret = ApiKey.issue(user.profile, "bot")
+        header = {"HTTP_AUTHORIZATION": f"Api-Key {secret}"}
+        assert client.get(reverse("api_v2_settings"), **header).status_code == 200
+        client.force_login(user)
+        client.post(reverse("profile_api_key_revoke", args=[key.pk]))
+        client.logout()
+        assert client.get(reverse("api_v2_settings"), **header).status_code == 401
 
     def test_core_server_keys_schema_lists_the_server_key_scheme(self, client):
         response = client.get(reverse("api_schema"), {"format": "json"})

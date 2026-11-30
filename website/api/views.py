@@ -6,7 +6,6 @@ import logging
 
 from algosdk.constants import ADDRESS_LEN
 from django.utils.decorators import method_decorator
-from django.views.decorators.cache import cache_page
 from django.views.decorators.csrf import csrf_protect
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema, extend_schema_view
@@ -81,7 +80,6 @@ from utils.constants.apiv2 import (
     RAW_POST_DESCRIPTION,
     SETTINGS_DESCRIPTION,
 )
-from utils.constants.core import CACHE_TTL_ADDRESS
 from utils.helpers import check_bundle_addresses, create_bundle
 
 logger = logging.getLogger(__name__)
@@ -981,15 +979,14 @@ class RawPostView(APIView):
         tags=["Account"],
     )
 )
-@method_decorator(cache_page(CACHE_TTL_ADDRESS), name="dispatch")
 @method_decorator(csrf_protect, name="dispatch")
 class SettingsView(APIView):
     """API view used to return global settings data.
 
     Returns the same ``API_GLOBAL_SETTINGS`` payload the v1 ``ApiSettingsView``
     served, kept identical so the mobile-app migration to v2 is a pure URL
-    swap on the settings call. Cached for ``CACHE_TTL_ADDRESS`` to match the
-    v1 endpoint's behaviour.
+    swap on the settings call. **Never ``cache_page``**: it keys on the URL
+    alone and served one caller's 200 to everyone (see docs/logbook.md).
 
     :var permission_classes: collection of DRF permission classes
     :type permission_classes: tuple

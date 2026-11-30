@@ -6,6 +6,7 @@ from channels.sessions import CookieMiddleware, SessionMiddleware
 from django.core.handlers.asgi import ASGIHandler
 from django.urls import URLPattern
 
+from api.stream import WebsocketApplication
 from config import asgi
 
 
@@ -18,13 +19,18 @@ class TestAsastatsAsgi:
         self.app = asgi.application
         self.router = self.app.application_mapping.get(
             "websocket"
-        ).application.inner.inner.inner
+        ).site.application.inner.inner.inner
 
     def test_config_asgi_sets_application_as_protocoltyperouter(self):
         assert isinstance(self.app, ProtocolTypeRouter)
 
+    def test_config_asgi_routes_the_api_stream_first(self):
+        assert isinstance(
+            self.app.application_mapping.get("websocket"), WebsocketApplication
+        )
+
     def test_config_asgi_sets_websocket_as_authmiddlewarestack(self):
-        middleware = self.app.application_mapping.get("websocket")
+        middleware = self.app.application_mapping.get("websocket").site
         assert isinstance(middleware.application, CookieMiddleware)
         assert isinstance(middleware.application.inner, SessionMiddleware)
         assert isinstance(middleware.application.inner.inner, AuthMiddleware)
