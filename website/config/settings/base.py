@@ -436,6 +436,7 @@ REST_FRAMEWORK = {
         "vestige": "60/min",  # Vestige-compatible prices, no key (per IP)
         "prices-free": "60/min",  # daily candles, no key (per IP)
         "prices-chart": "60/min",  # asset-row chart candles (per IP)
+        "bywallet": "60/min",  # bundle "By wallet" chart, one address each (per user)
     },
 }
 

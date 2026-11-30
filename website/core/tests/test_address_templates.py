@@ -803,3 +803,29 @@ class TestBorrowedPositionsAreMarked:
         assert float(figure["data-val"]) < 0
         assert doc.select_one(".borrow-note") is not None
         assert doc.select_one("#dc-noborrow") is not None
+
+
+class TestByWallet:
+    """The bundle "By wallet" control (#17): bundles only, both designs."""
+
+    TEMPLATES = ("address.html", "address_dynamic.html")
+
+    def test_bundles_carry_the_control_with_index_zero_url(self, sample_payload):
+        from core.templatetags.core_extras import bundle_hash
+
+        context = _build_context(sample_payload, is_bundle=True)
+        expected = f"/{bundle_hash(context['bundle'])}/wallets/0/"
+        for template, layout in zip(self.TEMPLATES, ("classic", "dynamic")):
+            page = parse(render_to_string(template, context))
+            boxes = page.select("[data-bywallet-url]")
+            assert len(boxes) == 1, template
+            assert boxes[0].get("data-bywallet-url") == expected
+            assert boxes[0].get("data-bywallet-layout") == layout
+            assert boxes[0].get("data-subscriptions-url") == "/subscriptions/"
+            assert page.select(".bywallet-load") and page.select(".bywallet-note")
+            assert "js/bywallet.js" in render_to_string(template, context)
+
+    def test_single_addresses_have_none(self, sample_payload):
+        context = _build_context(sample_payload, is_bundle=False)
+        for template in self.TEMPLATES:
+            assert "data-bywallet-url" not in render_to_string(template, context)

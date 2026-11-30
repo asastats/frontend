@@ -237,6 +237,14 @@
           <div class="canvas"><canvas id="id-nftfloorchart" width="500" height="500"></canvas></div>
         </div>
       </div>
+      {% if is_bundle %}
+  <div class="bywallet mt-4" data-bywallet-url="{% url 'bundle_wallet' bundle|bundle_hash 0 %}" data-bywallet-layout="classic" data-subscriptions-url="{% url 'subscriptions' %}">
+    {% comment %} `bywallet.js` binds to these classes; the URL ends in index 0, trimmed by the script. {% endcomment %}
+    <button type="button" class="bywallet-load btn btn-sm btn-outline">By wallet</button>
+    <div class="bywallet-chart"></div>
+    <p class="bywallet-note mt-2 text-xs opacity-60"></p>
+  </div>
+  {% endif %}
       <div class="floor mt-4 text-right">
         <label class="inline-flex cursor-pointer items-center gap-2 text-sm" title="Show NFT floor values pie chart">
           <input class="checkbox checkbox-sm" type="checkbox">
@@ -326,6 +334,7 @@
    dynamic designs. {% endcomment %}
 <script src="{% static 'js/showmore.js' %}"></script>
 <script src="{% static 'js/pricechart.js' %}"></script>
+<script src="{% static 'js/bywallet.js' %}"></script>
 {# After `chart.min.js` and `showmore.js`: it masks the charts and refolds. #}
 <script src="{% static 'js/display.js' %}"></script>
 {% endblock %}

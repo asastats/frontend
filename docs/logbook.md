@@ -7695,3 +7695,43 @@ the account for Intro like the rest (`noborrow` in `core/views_display.py`
   count in DeFi (or in "Stable & wrapped" for a borrowed stablecoin).
 - Masking covers the note through the existing observer. An unchanged note is
   not rewritten, so the observer is not handed the same text again.
+
+## website/core/views_wallets.py, static/js/bywallet.js: "By wallet" chart for bundles (request #17, 2026-11-30)
+
+Asked in 2021 and 2025 (#17, duplicates #18 and #50): a pie of a bundle's
+wallets. PLAN.md said "the engine already values each address separately
+before adding them up". Checked 2026-11-30: that was wrong.
+`fetch_info_and_apps` (engine `utils/helpers.py`) adds every address's ALGO and
+asset amounts together before anything is priced, so no position carries the
+address it came from.
+
+The user chose (2026-11-30) to **evaluate each address on its own**, for
+**Asastatser and up**. The alternatives were tagging every position with its
+address in every engine collector (exact, but size L) and valuing balances only
+(cheap, but it leaves out DeFi, LP and staking).
+
+- `GET /<bundle hash>/wallets/<index>/` returns one address's `total` (ALGO,
+  NFTs included, the same figure as the header's `data-totalwnft`). One address
+  per request, and `bywallet.js` asks for them one after another, so a cold
+  bundle never holds a gunicorn worker for N evaluations in one request, and
+  the donut fills in as each one arrives.
+- Each call is `fetch_and_serialize_account(address, address, light=True, ...)`,
+  so it uses the engine's per-address cache and singleflight. It is already
+  warm when someone has viewed that address. The reader's direct-pools setting
+  (#12) is passed on, so the wallets are priced the way the page is.
+- Tier checked in the endpoint, never in the cached page: the button is
+  rendered on every bundle page, and a 403 shows a note naming the tiers.
+- Throttle `bywallet` 60/min per user (DRF `UserRateThrottle`, called from a
+  plain Django view). Cap: the first 50 addresses (`BY_WALLET_MAX_ADDRESSES`);
+  the note says "The first 50 of N addresses".
+- The wallets can add up to slightly more or less than the bundle total
+  (negligible-asset dismissal and the reduced-account limit run per
+  evaluation), and the note says so.
+- Dynamic: the donut is `asastatsDynamic.chart()` appended to `#charts-grid`
+  (`data-chart="bywallet"`), so it looks like the others and crossing out uses
+  dynamic.js's delegated legend handler. Classic: a Chart.js doughnut in
+  `.bywallet-chart`, in ALGO only (the classic charts' currency switch is not
+  wired to it). Labels are short addresses; NFD names can replace them with B1
+  (#14).
+- Public bundles: the endpoint uses `may_view_bundle` like the page and returns
+  only the addresses the bundle already lists.

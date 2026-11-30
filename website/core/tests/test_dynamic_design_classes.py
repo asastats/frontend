@@ -99,6 +99,10 @@ SHARED_WITH_DESIGN_ONE = frozenset(
         # `pricechart.js` fills `.pricechart` in an asset row of either design.
         "pricechart",
         # `display.js` fills `.borrow-note` under the total in either design.
+        # `bywallet.js` binds the bundle "By wallet" button in either design.
+        "bywallet",
+        "bywallet-load",
+        "bywallet-note",
         "borrow-note",
         # `site.js` binds the clipboard control to `.copy` and copies the
         # element immediately before it.

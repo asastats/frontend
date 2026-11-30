@@ -108,7 +108,7 @@ class DynamicStableCategoryTest(MoneyPageMixin, FunctionalTest):
         )
 
         fig = self.browser.find_element(By.CSS_SELECTOR, '.figs .fig[data-band="stable"]')
-        self.assertIn("Stable & wrapped", fig.text)
+        self.assertIn("STABLE & WRAPPED", fig.text)
         share = float(fig.find_element(By.CSS_SELECTOR, ".fig-share").text.rstrip("%"))
         self.assertGreater(share, 0)
         segment = self.browser.find_element(

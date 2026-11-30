@@ -225,6 +225,13 @@ class Profile(models.Model):
         """
         return self.permission >= SUBSCRIPTION_TIER_PERMISSIONS["Asastatser"]
 
+    def can_view_wallet_totals(self):
+        """Return True if the user may see a bundle's "By wallet" chart.
+
+        :return: Boolean
+        """
+        return self.permission >= SUBSCRIPTION_TIER_PERMISSIONS["Asastatser"]
+
     def uses_direct_prices(self):
         """Return True if the address page is priced from direct pools for this user.
 

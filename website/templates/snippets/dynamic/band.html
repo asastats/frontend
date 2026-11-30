@@ -75,5 +75,12 @@
        reader who never opens the panel. {% endcomment %}
     <div class="charts-grid" id="charts-grid"></div>
     <p class="band-note" id="charts-note"></p>
+    {% if is_bundle %}
+    <div class="bywallet" data-bywallet-url="{% url 'bundle_wallet' bundle|bundle_hash 0 %}" data-bywallet-layout="dynamic" data-subscriptions-url="{% url 'subscriptions' %}">
+      {% comment %} `bywallet.js` binds to these classes and draws into `#charts-grid`; the URL ends in index 0, trimmed by the script. {% endcomment %}
+      <button type="button" class="bywallet-load ghost">By wallet</button>
+      <p class="bywallet-note band-note"></p>
+    </div>
+    {% endif %}
   </details>
 </section>

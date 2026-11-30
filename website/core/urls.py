@@ -5,6 +5,7 @@ from django.urls import path, re_path
 
 from core import views as core_views
 from core.views_display import DisplayChoicesView
+from core.views_wallets import BundleWalletView
 from core.views_connected_addresses import (
     profile_addresses,
     profile_addresses_action,
@@ -143,6 +144,12 @@ urlpatterns = [
     ),
     re_path(r"^([0-9A-Za-z]{58})$", core_views.AddressView.as_view(), name="address"),
     re_path(r"^([0-9A-Za-z]{40})$", core_views.AddressView.as_view(), name="bundle"),
+    # `bywallet.js` on a bundle page; JSON, never cached.
+    re_path(
+        r"^(?P<value>[0-9A-Za-z]{40})/wallets/(?P<index>\d{1,3})/$",
+        BundleWalletView.as_view(),
+        name="bundle_wallet",
+    ),
     re_path(
         r"^([-\w]+\.(algo|Algo|ALGO))/(ans|Ans|ANS)$",
         core_views.AnsView.as_view(),
