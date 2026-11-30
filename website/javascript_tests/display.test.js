@@ -36,7 +36,7 @@ function mount({ buttons = false, main = true, head = true, note = true } = {}) 
       ? '<h1><span class="pricetip" data-tip="123,456.78 USD">1,234,567.89 ALGO</span></h1>'
       : "") +
     controls +
-    '<input id="dc-below" type="number"><input id="other" type="text" value="42">' +
+    '<input id="dc-below" type="number"><input id="dc-flash" type="number"><input id="other" type="text" value="42">' +
     '<span class="cons-value" data-band="nft">8,500 ALGO</span>' +
     '<p class="words">NFT #12 on v2 at 3/7, holding 25,000 of 1,000,000.</p>' +
     '<script type="application/json">{"n": 12345}</script>' +
@@ -89,8 +89,9 @@ describe("with nothing stored", () => {
     mount();
     const api = load();
     expect(api.state()).toEqual({
-      hidden: [], below: 0, mask: false, short: false, title: false, noborrow: false,
+      hidden: [], below: 0, mask: false, short: false, title: false, noborrow: false, flash: 2,
     });
+    expect(document.documentElement.getAttribute("data-flash-move")).toBe("2");
     expect($("#f1").hidden).toBe(false);
     expect($(".hidden-note").hidden).toBe(true);
     expect(text(".pricetip")).toBe("1,234,567.89 ALGO");
@@ -646,6 +647,31 @@ describe("controls", () => {
     expect(localStorage.getItem("hidebelow")).toBeNull();
   });
 
+  test("the flash field sets the live refresh threshold; 0 is off, empty the default", () => {
+    mount();
+    load();
+    expect($("#dc-flash").value).toBe("2");
+    change($("#dc-flash"), "5");
+    expect(localStorage.getItem("flashmove")).toBe("5");
+    expect(document.documentElement.getAttribute("data-flash-move")).toBe("5");
+    change($("#dc-flash"), "0");
+    expect(localStorage.getItem("flashmove")).toBe("0");
+    expect(document.documentElement.getAttribute("data-flash-move")).toBe("0");
+    change($("#dc-flash"), "500");
+    expect(localStorage.getItem("flashmove")).toBe("100");
+    for (const typed of ["", "-3", "x"]) {
+      change($("#dc-flash"), typed);
+      expect(localStorage.getItem("flashmove")).toBeNull();
+      expect($("#dc-flash").value).toBe("2");
+    }
+  });
+
+  test("a stored flash threshold is read back", () => {
+    mount();
+    localStorage.setItem("flashmove", "0.5");
+    expect(load().state().flash).toBe(0.5);
+  });
+
   test("the field being typed into is not rewritten under the cursor", () => {
     mount();
     const api = load();
@@ -771,7 +797,18 @@ describe("the account sync", () => {
     expect(options.headers["X-CSRFToken"]).toBe("tok");
     expect(JSON.parse(options.body)).toEqual({
       hidden: ["1", "2"], below: 0, mask: false, short: true, title: false, noborrow: false,
+      flash: 2,
     });
+  });
+
+  test("the account's flash threshold applies, 0 included", async () => {
+    withMarker();
+    fakeFetch({ sync: true, csrf: "tok", choices: { hidden: [], flash: 0 } });
+    const api = load();
+    await flush();
+    expect(api.state().flash).toBe(0);
+    expect(localStorage.getItem("flashmove")).toBe("0");
+    expect(document.documentElement.getAttribute("data-flash-move")).toBe("0");
   });
 
   test("an account that already agrees changes nothing", async () => {

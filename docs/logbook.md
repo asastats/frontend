@@ -7861,3 +7861,82 @@ and twice-daily mail.
   `snippets/nonval.html`, so every address page has exactly one, after the
   not-evaluated `<details>` as before. Until then a page without
   not-evaluated assets had nowhere to open the form.
+
+## core/models.py Notice, core/views_notices.py, static/js/notices.js, templates/base.html: staff notices (requests #33, #34, 2026-11-30)
+
+#33 asked for governor actions on the site, #34 for ASA Stats announcements;
+PLAN.md made them one channel. The user's decisions (2026-11-30): written with
+management commands (the site has no Django admin and no staff pages), shown
+in a bar under the header on every page, each notice has an audience, and it
+can be pushed to readers who opted in to alerts.
+
+- `Notice`: plain text (≤500), optional `link` that must be a path on this
+  site (`clean_link`: starts with one `/`, no backslash, no spaces), audience
+  `everyone`, `governors` (`profile.votes > 0`) or a tier and up
+  (`profile.permission >= SUBSCRIPTION_TIER_PERMISSIONS[tier]`), `starts`,
+  `ends`, `pushed_at`. Migration core 0018.
+- Pages are cached and shared, so `#id-notices` is rendered empty and hidden,
+  and `notices.js` asks `GET /notices/active/` (never cached) on every page.
+  The text goes in as `textContent` and the link only if it is a site path, so
+  a notice can never carry markup. Dismissed ids live in localStorage
+  `notices:dismissed`, pruned to the notices still active; not synced to the
+  account.
+- **Two path segments on purpose.** nginx's `location ~* ^/([A-Za-z0-9._-]+)/?$`
+  (the bundle slug lookup) applies `zone=main` (4r/m, burst 5). A one-segment
+  `/notices/` would match it, so every page view would spend the reader's page
+  budget and soon answer 503, as the By wallet JSON did (8643056).
+  `/notices/active/` falls to `location /` and `@fallback`, which have no
+  `limit_req`. No nginx change.
+- One request per page view, so the active notices are cached for 60 s
+  (`notices:active`) and filtered per reader in Python; `noticeadd` and
+  `noticeend` delete the key. The view also drops a cached notice whose `ends`
+  has passed.
+- Commands: `noticeadd "text" [--audience governors] [--link /dao/] [--starts
+  ...] [--ends "2026-12-07 12:22"] [--push]` (UTC dates), `noticelist [--all]`,
+  `noticeend <id>`. `--push` calls `widgets.inhouse.alerts.push.notify` for
+  every user with a browser subscription or an app device whose profile the
+  audience reaches (tag `notice-<id>`, opens the link or `/`); a notice that
+  starts later can't be pushed at creation.
+- The bar's classes (`alert alert-info mt-2 text-sm`, `flex-1`, `link`, `btn
+  btn-ghost btn-xs`) all appear in templates too, so a Tailwind rebuild keeps
+  them; `static/js` is not a Tailwind `@source`.
+- Jest fixtures regenerated (`javascript_tests/index.html` and the historic
+  widget's) for the new box and script.
+
+## static/js/display.js, core/views_display.py, templates (dc-flash): flash on big moves (request #45, 2026-11-30)
+
+The user's decision (2026-11-30): a display choice, 2% by default. The flash
+itself is `liverefresh.js` in the widgets submodule (its logbook, same date);
+here is only the threshold.
+
+- `#dc-flash` beside "Hide under" in both designs (classic strip, dynamic
+  toolbar), a number 0-100: the percent a swapped value has to move for its
+  asset row to flash; 0 turns it off. Shown to every reader, though only live
+  refresh (Asastatser and up) swaps values: the page is cached and shared, so
+  the control can't depend on the tier, and the title says "With live refresh".
+- localStorage `flashmove`: empty means the default 2 (so an untouched
+  browser stores nothing, as the other choices), otherwise the number, "0"
+  included. Typed nonsense or a negative goes back to 2; above 100 is 100.
+- `display.js` stamps the threshold on `<html data-flash-move>` at every
+  paint; `liverefresh.js` reads that attribute after each swap, so neither
+  script imports the other and a page without `display.js` gets 2%.
+- Account sync: `clean_choices` now keeps `flash` (number 0-100, default 2
+  when missing). Without it the field would be dropped from the saved
+  choices and the next load would reset a synced reader to 2%. No migration:
+  `Profile.display_choices` is JSON.
+- `input.css` gives `#dc-flash` the dynamic toolbar width of `#dc-below`.
+  **`style.tw.css` is not rebuilt yet**; until it is, the field is the
+  toolbar's default 9.375rem wide.
+
+Correction to the #45 entry above (2026-11-30): live refresh is not only
+Asastatser and up. Free accounts get 2 hours per connected address and Intro 4
+hours on any address (Features, Live Refresh), so the flash reaches every
+reader with live refresh time left; Asastatser and up are unlimited.
+
+## templates/features.html, templates/subscriptions.html: staking options, notices, flash (2026-11-30)
+
+Features gains "Staking Options" (#25, after Circulating Supply) and "Notices"
+(#33/#34, after Live Refresh), and the Live Refresh list says how the flash
+(#45) works. The Subscriptions free list adds staking options and "flash on big
+moves" to the display choices. The user asked for the update; the wording went
+through the no-ai-slop skill.

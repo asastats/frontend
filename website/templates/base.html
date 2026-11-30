@@ -110,6 +110,8 @@
   </div>
 </header>
 {% endblock %}
+{# `notices.js` fills it with the reader's notices; the page itself is shared and cached. #}
+<div id="id-notices" class="mx-auto w-full max-w-6xl px-4" data-notices-url="{% url 'notices' %}" hidden></div>
 {% block banner %}{% endblock %}
 <main class="flex-1">
   <div class="mx-auto w-full max-w-6xl px-4 py-8">
@@ -226,6 +228,7 @@
 <script src="{% static 'js/fiat.js' %}"></script>
 <script src="{% static 'js/theme.js' %}"></script>
 <script src="{% static 'js/authmodal.js' %}"></script>
+<script src="{% static 'js/notices.js' %}"></script>
 <script type="module" src="{% static 'js/bundle.js' %}"></script>
 {% if APP_CLIENT %}<script type="module" src="{% static 'js/app.js' %}"></script>{% endif %}
 {% block otherfooter %}{% endblock %}

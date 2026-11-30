@@ -127,6 +127,28 @@ class DisplayChoicesMixin:
         self.assertEqual(field.get_attribute("value"), "")
         self.assertFalse(note.is_displayed())
 
+    def check_flash(self, reload):
+        """The live refresh flash threshold (#45): 2% by default, kept on reload."""
+        root = "return document.documentElement.getAttribute('data-flash-move');"
+        field = self.browser.find_element(By.ID, "dc-flash")
+        self.assertEqual(field.get_attribute("value"), "2")
+        self.assertEqual(self.browser.execute_script(root), "2")
+        field.clear()
+        field.send_keys("0")
+        self.browser.execute_script(
+            "arguments[0].dispatchEvent(new Event('change', {bubbles: true}));", field
+        )
+        self.assertEqual(self.browser.execute_script(root), "0")
+        reload()
+        self.wait_for_display()
+        self.assertEqual(self.browser.find_element(By.ID, "dc-flash").get_attribute("value"), "0")
+        field = self.browser.find_element(By.ID, "dc-flash")
+        field.clear()
+        self.browser.execute_script(
+            "arguments[0].dispatchEvent(new Event('change', {bubbles: true}));", field
+        )
+        self.assertEqual(self.browser.execute_script(root), "2")
+
     def check_masking(self, reload):
         self.press("dc-title")
         self.press("dc-mask")
@@ -203,6 +225,7 @@ class ClassicDisplayChoicesTest(DisplayChoicesMixin, FunctionalTest):
         self.check_masking(self.open)
         self.check_short()
         self.check_borrows(self.open)
+        self.check_flash(self.open)
         self.assertEqual(self.javascript_errors(), [])
 
 
@@ -232,6 +255,7 @@ class DynamicDisplayChoicesTest(MoneyPageMixin, DisplayChoicesMixin, FunctionalT
         self.check_masking(self.open)
         self.check_short()
         self.check_borrows(self.open)
+        self.check_flash(self.open)
 
         # Hidden on this device, saved to the account, back on a fresh browser.
         asset_id = self.hide_first_asset()

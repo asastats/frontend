@@ -17,6 +17,7 @@ CHOICES = {
     "short": False,
     "title": True,
     "noborrow": True,
+    "flash": 5,
 }
 
 
@@ -30,11 +31,16 @@ class TestCleanChoices:
         assert clean_choices({}) == {
             "hidden": [],
             "below": 0,
+            "flash": 2,
             "mask": False,
             "short": False,
             "title": False,
             "noborrow": False,
         }
+
+    def test_core_views_display_clean_choices_flash_zero_is_off_not_default(self):
+        assert clean_choices({"flash": 0})["flash"] == 0
+        assert clean_choices({"flash": 0.5})["flash"] == 0.5
 
     def test_core_views_display_clean_choices_ids_as_strings_once(self):
         assert clean_choices({"hidden": [1, "1", "2"]})["hidden"] == ["1", "2"]
@@ -57,6 +63,11 @@ class TestCleanChoices:
             {"short": 1},
             {"title": None},
             {"noborrow": "y"},
+            {"flash": "2"},
+            {"flash": True},
+            {"flash": -1},
+            {"flash": 101},
+            {"flash": float("inf")},
         ],
     )
     def test_core_views_display_clean_choices_refuses(self, body):

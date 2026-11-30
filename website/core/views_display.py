@@ -20,6 +20,9 @@ MAX_BELOW = 1e12
 #: The request body is a few kilobytes at most.
 MAX_BODY = 64 * 1024
 FLAGS = ("mask", "short", "title", "noborrow")
+#: Live refresh flash threshold in percent (#45); `display.js` has the same pair.
+DEFAULT_FLASH = 2
+MAX_FLASH = 100
 
 
 def clean_choices(data):
@@ -27,7 +30,7 @@ def clean_choices(data):
 
     :param data: the decoded request body
     :type data: dict
-    :return: dict with ``hidden``, ``below`` and every flag in ``FLAGS``
+    :return: dict with ``hidden``, ``below``, ``flash`` and every flag in ``FLAGS``
     """
     if not isinstance(data, dict):
         raise ValueError("not an object")
@@ -49,7 +52,15 @@ def clean_choices(data):
         or not 0 <= below <= MAX_BELOW
     ):
         raise ValueError("below")
-    cleaned = {"hidden": ids, "below": below}
+    flash = data.get("flash", DEFAULT_FLASH)
+    if (
+        isinstance(flash, bool)
+        or not isinstance(flash, (int, float))
+        or not math.isfinite(flash)
+        or not 0 <= flash <= MAX_FLASH
+    ):
+        raise ValueError("flash")
+    cleaned = {"hidden": ids, "below": below, "flash": flash}
     for flag in FLAGS:
         value = data.get(flag, False)
         if not isinstance(value, bool):

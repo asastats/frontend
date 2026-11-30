@@ -90,6 +90,11 @@
       <input id="dc-below" type="number" min="0" step="any" inputmode="decimal" placeholder="0 ALGO"
              aria-label="Hide assets worth less than this many ALGO">
     </label>
+    <label class="field" title="With live refresh, flash a row whose value moves more than this; 0 turns it off">
+      <span class="tb-label">Flash over</span>
+      <input id="dc-flash" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="2 %"
+             aria-label="With live refresh, flash a row whose value moves more than this many percent; 0 turns it off">
+    </label>
 
     <button class="ghost" id="tb-reset" type="button" disabled>Reset view</button>
   </div>

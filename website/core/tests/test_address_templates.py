@@ -828,6 +828,18 @@ class TestBorrowedPositionsAreMarked:
         assert doc.select_one("#dc-noborrow") is not None
 
 
+class TestFlashThreshold:
+    """`display.js` binds `#dc-flash`; `liverefresh.js` reads its result (#45)."""
+
+    @pytest.mark.parametrize("template", ["address.html", "address_dynamic.html"])
+    def test_the_flash_field_is_a_percent_from_0_to_100(self, sample_payload, template):
+        doc = parse(render_to_string(template, _build_context(sample_payload)))
+        field = doc.select_one("input#dc-flash")
+        assert field is not None
+        assert (field["type"], field["min"], field["max"]) == ("number", "0", "100")
+        assert "live refresh" in field.parent["title"].lower()
+
+
 class TestByWallet:
     """The bundle "By wallet" control (#17): bundles only, both designs."""
 

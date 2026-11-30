@@ -3811,7 +3811,8 @@
 }
 
 /* Display choices (`display.js`); see the logbook, 2026-11-29. */
-.dynamic-page .field #dc-below { width: 5.5rem; }
+.dynamic-page .field #dc-below,
+.dynamic-page .field #dc-flash { width: 5.5rem; }
 .dynamic-page .ghost[data-hide-asset] {
   display: inline-block;
   margin: 0.5rem 0 0.25rem;

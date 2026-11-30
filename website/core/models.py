@@ -1068,3 +1068,71 @@ class AppLoginTicket(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     expires_at = models.DateTimeField()
     used_at = models.DateTimeField(null=True, blank=True)
+
+
+class Notice(models.Model):
+    """A staff notice shown in the bar on every page (#33, #34).
+
+    Written with the `noticeadd` command, never rendered into cached HTML:
+    `static/js/notices.js` fetches the reader's notices. See docs/logbook.md.
+    """
+
+    class Audience(models.TextChoices):
+        EVERYONE = "everyone", "Everyone"
+        GOVERNORS = "governors", "Governors"
+        INTRO = "intro", "Intro and up"
+        ASASTATSER = "asastatser", "Asastatser and up"
+        PROFESSIONAL = "professional", "Professional and up"
+        CLUSTER = "cluster", "Cluster"
+
+    #: Plain text; `notices.js` sets it as `textContent`.
+    text = models.CharField(max_length=500)
+    #: A path on this site ("/dao/"), validated by `clean_link`; empty for none.
+    link = models.CharField(max_length=200, blank=True, default="")
+    audience = models.CharField(
+        max_length=16, choices=Audience.choices, default=Audience.EVERYONE
+    )
+    starts = models.DateTimeField(default=timezone.now)
+    ends = models.DateTimeField(null=True, blank=True)
+    pushed_at = models.DateTimeField(null=True, blank=True)
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-starts", "-pk"]
+
+    def __str__(self):
+        return f"{self.pk} {self.audience} {self.text[:40]}"
+
+    @staticmethod
+    def clean_link(link):
+        """Return `link` if it is a path on this site, else raise ValidationError.
+
+        :param link: the link as given, may be empty
+        :type link: str
+        :return: str
+        """
+        link = (link or "").strip()
+        if link and (
+            not link.startswith("/")
+            or link.startswith("//")
+            or "\\" in link
+            or any(char.isspace() for char in link)
+        ):
+            raise ValidationError("The link must be a path on this site, like /dao/.")
+        return link
+
+    def reaches(self, profile):
+        """Return True if this notice is meant for `profile` (None when signed out).
+
+        :param profile: the reader's profile, or None
+        :type profile: :class:`Profile`
+        :return: Boolean
+        """
+        if self.audience == self.Audience.EVERYONE:
+            return True
+        if profile is None:
+            return False
+        if self.audience == self.Audience.GOVERNORS:
+            return profile.votes > 0
+        tier = self.Audience(self.audience).name.capitalize()
+        return profile.permission >= SUBSCRIPTION_TIER_PERMISSIONS[tier]

@@ -1,7 +1,7 @@
 /**
  * The reader's display choices on the address page, in both designs:
  * hidden assets, hide below a value, masked figures, short headline figures,
- * the total in the tab title and the total without borrows. Reader-level localStorage keys, like `cur`;
+ * the total in the tab title, the total without borrows and the live refresh flash. Reader-level localStorage keys, like `cur`;
  * never rendered into the cached page. See docs/logbook.md (static/js/display.js).
  */
 (function () {
@@ -15,7 +15,11 @@
     short: "shortfig",
     title: "titletotal",
     noborrow: "noborrow",
+    flash: "flashmove",
   };
+  /** Live refresh flashes a row moving more than this %; 0 is off (#45). */
+  var DEFAULT_FLASH = 2;
+  var MAX_FLASH = 100;
   var MASK = "••••";
   /** A number standing on its own: not inside a word, an id like #12 or a path. */
   var NUMBER = /(^|[^\w#\/.])([+-]?\d(?:[\d,]*\d)?(?:\.\d+)?[KMBT]?)(?![\w\/]|\.\d)/g;
@@ -79,6 +83,14 @@
     return isFinite(below) && below > 0 ? below : 0;
   }
 
+  /** A stored or typed threshold; empty or unreadable is the default. */
+  function cleanFlash(value) {
+    if (value === "" || value === null || value === undefined) return DEFAULT_FLASH;
+    var flash = parseFloat(value);
+    if (!isFinite(flash) || flash < 0) return DEFAULT_FLASH;
+    return Math.min(flash, MAX_FLASH);
+  }
+
   /** @returns {object} the reader's choices as stored. */
   function read() {
     return {
@@ -88,6 +100,7 @@
       short: get(KEYS.short) === "y",
       title: get(KEYS.title) === "y",
       noborrow: get(KEYS.noborrow) === "y",
+      flash: cleanFlash(get(KEYS.flash)),
     };
   }
 
@@ -100,6 +113,7 @@
     put(KEYS.short, next.short ? "y" : "");
     put(KEYS.title, next.title ? "y" : "");
     put(KEYS.noborrow, next.noborrow ? "y" : "");
+    put(KEYS.flash, next.flash === DEFAULT_FLASH ? "" : String(next.flash));
     apply();
     if (!fromAccount) push();
     document.dispatchEvent(new CustomEvent("asastats:display", { detail: next }));
@@ -118,6 +132,7 @@
       short: saved.short === true,
       title: saved.title === true,
       noborrow: saved.noborrow === true,
+      flash: typeof saved.flash === "number" ? cleanFlash(saved.flash) : DEFAULT_FLASH,
     };
   }
 
@@ -490,6 +505,10 @@
     setControl("dc-noborrow", state.noborrow);
     var below = document.getElementById("dc-below");
     if (below && document.activeElement !== below) below.value = state.below > 0 ? String(state.below) : "";
+    var flash = document.getElementById("dc-flash");
+    if (flash && document.activeElement !== flash) flash.value = String(state.flash);
+    // Read by liverefresh.js (widgets) after each swap.
+    document.documentElement.setAttribute("data-flash-move", String(state.flash));
   }
 
   function apply() {
@@ -508,6 +527,7 @@
       short: state.short,
       title: state.title,
       noborrow: state.noborrow,
+      flash: state.flash,
     };
   }
 
@@ -573,6 +593,8 @@
     if (control.id === "dc-below") {
       var value = parseFloat(control.value);
       next.below = isFinite(value) && value > 0 ? value : 0;
+    } else if (control.id === "dc-flash") {
+      next.flash = cleanFlash(control.value);
     } else if (/^dc-(mask|short|title|noborrow)$/.test(control.id) && control.type === "checkbox") {
       next[control.id.slice(3)] = control.checked;
     } else {

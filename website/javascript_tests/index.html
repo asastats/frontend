@@ -51,7 +51,8 @@
     
     <link href="/static/css/style.tw.css" type="text/css" rel="stylesheet" media="screen">
     
-    
+
+
     
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
@@ -64,6 +65,8 @@
 <body class="min-h-screen bg-base-200 text-base-content flex flex-col">
 <script src="/static/js/csp-safe-handlers.js"></script>
 
+
+<div id="id-notices" class="mx-auto w-full max-w-6xl px-4" data-notices-url="/notices/active/" hidden></div>
 
 <main class="flex-1">
   <div class="mx-auto w-full max-w-6xl px-4 py-8">
@@ -81,10 +84,10 @@
   </div>
   <div class="mt-8">
     <div>
-      <h1 class="index-slogan">The maximum value of your assets aggregated using the entire ecosystem liquidity</h1>
+      <h1 class="index-slogan">Algorand analytics built by the community, for the community</h1>
     </div>
     <form method="POST" action="." id="id_form">
-      <input type="hidden" name="csrfmiddlewaretoken" value="EAdEoiu2Amzq7zCbq9QalSR2YC2aLMZkbysDpTF6A3nN12IknhxhzcsGbdcuki01">
+      <input type="hidden" name="csrfmiddlewaretoken" value="aUOTRsMqb4BWGQjzvTOVvJ70TcAOoTYfNhAkWBggVbnnvymixEsHan2HWOpTvmSS">
       <div class="mt-6 flex items-center gap-2 rounded-field border border-base-300 bg-base-100 px-3">
         
         <img class="prefix h-5 w-5 flex-none cursor-pointer opacity-60" src="/static/img/expand.png" alt="Click to expand" title="Enter several addresses">
@@ -220,7 +223,7 @@
       
       <div id="modal-tab-login" class="modal-tab-panel is-active">
         <form class="login" id="modal_login_form" method="POST" action="/accounts/login/">
-          <input type="hidden" name="csrfmiddlewaretoken" value="EAdEoiu2Amzq7zCbq9QalSR2YC2aLMZkbysDpTF6A3nN12IknhxhzcsGbdcuki01">
+          <input type="hidden" name="csrfmiddlewaretoken" value="aUOTRsMqb4BWGQjzvTOVvJ70TcAOoTYfNhAkWBggVbnnvymixEsHan2HWOpTvmSS">
           <input type="hidden" name="next" value="" id="id_modal_login_next" />
           <label class="block">
             <span class="mb-1 block text-sm">Login:</span>
@@ -266,7 +269,7 @@
 
 
 <div id="wallet-connect" data-api-base="/api/v2/wallet/login">
-  <input type="hidden" name="csrfmiddlewaretoken" value="EAdEoiu2Amzq7zCbq9QalSR2YC2aLMZkbysDpTF6A3nN12IknhxhzcsGbdcuki01">
+  <input type="hidden" name="csrfmiddlewaretoken" value="aUOTRsMqb4BWGQjzvTOVvJ70TcAOoTYfNhAkWBggVbnnvymixEsHan2HWOpTvmSS">
 
   <h5 class="text-lg font-semibold">Sign in with your wallet</h5>
   <p class="mt-2 text-sm text-base-content/80">Connect a wallet you have already linked to your
@@ -456,7 +459,7 @@
      data-api-base="/api/v2/wallet/login"
      data-wc-project-id="111111111111111111111"
      class="">
-  <input type="hidden" name="csrfmiddlewaretoken" value="EAdEoiu2Amzq7zCbq9QalSR2YC2aLMZkbysDpTF6A3nN12IknhxhzcsGbdcuki01">
+  <input type="hidden" name="csrfmiddlewaretoken" value="aUOTRsMqb4BWGQjzvTOVvJ70TcAOoTYfNhAkWBggVbnnvymixEsHan2HWOpTvmSS">
 
   <h5>Other chains (EVM)</h5>
   <p>Connect an Ethereum-compatible wallet and prove control by signing a
@@ -495,6 +498,7 @@
 <script src="/static/js/fiat.js"></script>
 <script src="/static/js/theme.js"></script>
 <script src="/static/js/authmodal.js"></script>
+<script src="/static/js/notices.js"></script>
 <script type="module" src="/static/js/bundle.js"></script>
 
 
