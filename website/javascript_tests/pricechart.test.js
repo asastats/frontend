@@ -236,6 +236,14 @@ describe("pricechart.js", () => {
       expect(fetch).not.toHaveBeenCalled();
     });
 
+    test("a watchlist row draws its chart too", () => {
+      document.body.innerHTML =
+        '<details class="witem"><summary>X</summary><div class="pricechart" data-asset="7"></div></details>';
+      global.fetch = jest.fn(() => answer({ candles: [] }));
+      open(document.querySelector("details.witem"));
+      expect(fetch.mock.calls[0][0]).toContain("/api/v2/prices/7/chart/");
+    });
+
     test("the real toggle event reaches the handler", async () => {
       const box = page();
       const row = box.closest("details");

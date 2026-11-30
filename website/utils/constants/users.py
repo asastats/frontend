@@ -14,6 +14,15 @@ SUBSCRIPTION_TIER_PERMISSIONS = {
     "Cluster": 3_236_067_977_500,
 }
 
+#: Assets a signed-in reader may watch, by tier (user, 2026-11-30).
+WATCHLIST_SIZE_PER_TIER = {
+    "Trial": 10,
+    "Intro": 25,
+    "Asastatser": 50,
+    "Professional": 100,
+    "Cluster": 200,
+}
+
 SUBSCRIPTION_TIER_BUNDLE_NAMES_COUNT = {
     "Trial": (BundleLimit(0, 5),),
     "Intro": (BundleLimit(3, 8),),

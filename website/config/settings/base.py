@@ -441,6 +441,7 @@ REST_FRAMEWORK = {
         "nfdnames": "30/min",  # NFD names under a page's addresses (per user)
         "bywallet": "60/min",  # bundle "By wallet" chart, one address each (per user)
         "idlefarms": "60/min",  # idle LP badge under opened rows (per user)
+        "watchlist": "60/min",  # watchlist prices and its asset search (per user)
         "consensus": "30/min",  # ALGO row's consensus line (per user, else per IP)
     },
 }

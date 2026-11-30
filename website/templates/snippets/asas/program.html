@@ -85,7 +85,7 @@
           {% endcomment %}
           {% for ld in prog.linked %}
             {% if ld.text != "Source LP token" %}
-            <div class="text-sm text-base-content/70">
+            <div class="text-sm text-base-content/70"{% if ld.share %} data-farm-line="{{ ld.text }}"{% endif %}>
               {% if ld.link %}
                 <a class="link link-hover" href="{% program_url ld.link %}" target="_blank" title="{{ ld.text }}">{{ ld.text }}</a>
               {% else %}
@@ -98,8 +98,8 @@
             {% endif %}
           {% endfor %}
           {% for ld in prog.linked %}{% if ld.text == "Source LP token" and ld.id %}
-            {# `staking.js` fills `[data-farms-list]` on the row's first open; `data-farms-idle`: some of the LP token is in the wallet. #}
-            <div class="text-sm text-base-content/70" data-farms-lp="{{ ld.id }}"{% if ld.balance %} data-farms-idle{% endif %}>Farms: <span data-farms-list>&hellip;</span></div>
+            {# `staking.js` fills `[data-farms-list]` on the row's first open and badges an ended `[data-farm-line]`; `data-farms-idle`: some of the LP token is in the wallet. #}
+            <div class="text-sm text-base-content/70" data-farms-lp="{{ ld.id }}"{% if ld.balance %} data-farms-idle{% endif %}>Open farms: <span data-farms-list>&hellip;</span></div>
           {% endif %}{% endfor %}
 
           {% comment %} The amount line: an accented label for Balance, "Type:

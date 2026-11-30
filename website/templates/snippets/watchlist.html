@@ -1,0 +1,36 @@
+{% comment %} Hidden for everyone; `watchlist.js` shows it when `data-watchlist`
+   answers and clones `#watchlist-row` (classes here, where Tailwind scans).
+   `details.witem` is what `pricechart.js` opens. {% endcomment %}
+<section id="watchlist" class="mt-6 rounded-box border border-base-300 bg-base-100" hidden
+         data-watchlist="{% url 'watchlist' %}"
+         data-watchlist-remove="{% url 'watchlist_remove' %}"
+         data-watchlist-search="{% url 'watchlist_search' %}"{% if always %} data-watchlist-page{% endif %}>
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-base-300 px-5 py-4">
+    <h2 class="text-base font-medium">Watchlist <span class="text-sm text-base-content/60" data-watchlist-count></span></h2>
+    <label class="relative w-full max-w-xs">
+      <span class="sr-only">Add an asset</span>
+      <input type="search" class="input input-sm w-full" placeholder="Add: name, unit or asset ID" autocomplete="off" data-watchlist-query>
+      <ul class="menu absolute z-20 mt-1 w-full rounded-box border border-base-300 bg-base-100 shadow" hidden data-watchlist-matches></ul>
+    </label>
+  </div>
+  <p class="px-5 pt-3 text-sm text-base-content/60" data-watchlist-note></p>
+  <div class="px-5 pb-4" data-watchlist-rows></div>
+  <template id="watchlist-row">
+    <details class="witem border-t border-base-300 py-2">
+      <summary class="flex cursor-pointer items-center gap-3">
+        <span class="font-medium" data-watch-unit></span>
+        <span class="min-w-0 flex-1 truncate text-sm text-base-content/60" data-watch-name></span>
+        <span class="num text-right" data-watch-price></span>
+        <span class="num w-24 text-right text-sm" data-watch-change></span>
+      </summary>
+      <div class="pricechart mt-2" data-watch-chart></div>
+      <div class="mt-2 flex flex-wrap gap-2">
+        <button type="button" class="btn btn-xs btn-outline" hidden data-watch-alert>Alert me</button>
+        <button type="button" class="btn btn-xs btn-ghost" data-watch-remove>Remove</button>
+      </div>
+    </details>
+  </template>
+  <template id="watchlist-match">
+    <li><button type="button" class="flex items-center gap-2" data-watch-add><span class="font-medium" data-watch-unit></span><span class="truncate text-sm text-base-content/60" data-watch-name></span></button></li>
+  </template>
+</section>

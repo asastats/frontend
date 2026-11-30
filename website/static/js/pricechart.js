@@ -270,7 +270,7 @@
    */
   function onToggle(event) {
     var row = event.target;
-    if (!row.open || !row.matches || !row.matches("details.fitem")) return;
+    if (!row.open || !row.matches || !row.matches("details.fitem, details.witem")) return;
     var box = row.querySelector(".pricechart");
     if (!box) return;
     if (box.getAttribute("data-ccy") === quoteFor(currency(), box.getAttribute("data-asset")).unit) {

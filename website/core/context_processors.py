@@ -52,6 +52,7 @@ PROFILE_SECTIONS = [
     ("profile_api", "API token"),
     ("profile_addresses", "Addresses"),
     ("profile_settings", "Settings"),
+    ("profile_watchlist", "Watchlist"),
     ("profile_appearance", "Appearance"),
 ]
 

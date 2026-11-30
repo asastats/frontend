@@ -22,6 +22,7 @@ from utils.constants.users import (
     SUBSCRIPTION_TIER_PERMISSIONS,
     SUBSCRIPTION_TIER_PUBLIC_BUNDLE_NAMES_COUNT,
     SYSTEM_RESERVED_URL_PATH_ERROR,
+    WATCHLIST_SIZE_PER_TIER,
 )
 from utils.explorers import normalized_explorer
 from utils.helpers import bundle_from_addresses, create_bundle
@@ -77,6 +78,8 @@ class Profile(models.Model):
     display_choices = models.JSONField(default=dict, blank=True)
     #: Price from direct ALGO pools only, never routed ones (Asastatser and up).
     direct_prices = models.BooleanField(default=False)
+    #: Watched assets as ``[{"id", "unit", "name"}]``; `core.views_watchlist`.
+    watchlist = models.JSONField(default=list, blank=True)
 
     #: Tokens issued before this moment are refused. Null means none are.
     #:
@@ -231,6 +234,13 @@ class Profile(models.Model):
         :return: Boolean
         """
         return self.permission >= SUBSCRIPTION_TIER_PERMISSIONS["Asastatser"]
+
+    def watchlist_size(self):
+        """Return how many assets this profile may watch.
+
+        :return: int
+        """
+        return WATCHLIST_SIZE_PER_TIER[self.tier_name()]
 
     def can_view_nfd_names(self):
         """Return True if the user sees NFD names under the page's addresses.

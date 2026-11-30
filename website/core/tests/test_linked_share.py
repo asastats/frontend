@@ -113,13 +113,22 @@ class TestLpFarmsLine:
         for html in (_classic_raw(_prog(SOURCE, FARM)), _dynamic_raw(_prog(SOURCE, FARM))):
             assert 'data-farms-lp="2741116468" data-farms-idle>' in html
             assert html.count("data-farms-list") == 1
-            assert "Farms: …" in _text(html)
+            assert "Open farms: …" in _text(html)
 
     def test_all_staked_is_not_idle(self):
         source = {**SOURCE, "balance": 0}
         for html in (_classic_raw(_prog(source, FARM)), _dynamic_raw(_prog(source, FARM))):
             assert 'data-farms-lp="2741116468">' in html
             assert "data-farms-idle" not in html
+
+    def test_a_staked_share_line_names_its_farm_for_the_ended_badge(self):
+        for html in (_classic_raw(_prog(SOURCE, FARM)), _dynamic_raw(_prog(SOURCE, FARM))):
+            assert 'data-farm-line="Alpha Arcade stake"' in html
+
+    def test_a_line_without_a_share_is_not_a_farm_line(self):
+        plain = {key: value for key, value in FARM.items() if key != "share"}
+        for html in (_classic_raw(_prog(SOURCE, plain)), _dynamic_raw(_prog(SOURCE, plain))):
+            assert "data-farm-line" not in html
 
     def test_no_lp_token_no_farms_line(self):
         source = {key: value for key, value in SOURCE.items() if key != "id"}

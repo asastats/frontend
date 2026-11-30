@@ -120,9 +120,7 @@ class TestCoreUrls:
         assert url.name == "bundle_wallet"
 
     def test_core_urls_nfd_names(self):
-        url = self._url_from_pattern(
-            r"^(?P<value>[0-9A-Za-z]{40}|[0-9A-Za-z]{58})/nfd/$"
-        )
+        url = self._url_from_pattern(r"^(?P<value>[0-9A-Za-z]{40}|[0-9A-Za-z]{58})/nfd/$")
         assert isinstance(url, URLPattern)
         assert url.lookup_str == "core.views_nfd.NfdNamesView"
         assert url.name == "nfd_names"
@@ -138,6 +136,30 @@ class TestCoreUrls:
         assert isinstance(url, URLPattern)
         assert url.lookup_str == "core.views_staking.IdleFarmsView"
         assert url.name == "idle_farms"
+
+    def test_core_urls_watchlist(self):
+        url = self._url_from_pattern("watchlist/assets/")
+        assert isinstance(url, URLPattern)
+        assert url.lookup_str == "core.views_watchlist.WatchlistView"
+        assert url.name == "watchlist"
+
+    def test_core_urls_watchlist_remove(self):
+        url = self._url_from_pattern("watchlist/remove/")
+        assert isinstance(url, URLPattern)
+        assert url.lookup_str == "core.views_watchlist.WatchlistRemoveView"
+        assert url.name == "watchlist_remove"
+
+    def test_core_urls_watchlist_search(self):
+        url = self._url_from_pattern("watchlist/search/")
+        assert isinstance(url, URLPattern)
+        assert url.lookup_str == "core.views_watchlist.WatchlistSearchView"
+        assert url.name == "watchlist_search"
+
+    def test_core_urls_profile_watchlist(self):
+        url = self._url_from_pattern("profile/watchlist/")
+        assert isinstance(url, URLPattern)
+        assert url.lookup_str == "core.views_watchlist.ProfileWatchlistView"
+        assert url.name == "profile_watchlist"
 
     def test_core_urls_consensus(self):
         url = self._url_from_pattern(
@@ -349,7 +371,7 @@ class TestCoreUrls:
         assert url.name == "alerts_service_worker"
 
     def test_core_urls_patterns_count(self):
-        assert len(urls.urlpatterns) == 52
+        assert len(urls.urlpatterns) == 56
 
 
 class RootAssetUrlTest(TestCase):

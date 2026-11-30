@@ -11,6 +11,7 @@
 
   var MESSAGES = {
     empty: "none known",
+    noFarm: "none",
     429: "too many requests, try again in a minute",
     error: "unavailable right now",
   };
@@ -18,6 +19,14 @@
   /** Signed-in readers only; it answers which LP tokens have an open farm. */
   var IDLE_URL = "/staking/idle/";
   var IDLE_TITLE = "Some of this LP token is in the wallet, earning nothing, and a farm below takes it";
+
+  var ENDED_TITLE = "This farm no longer pays: no open farm of its name takes this LP token";
+
+  /**
+   * Farm names the staking index covers in full, so a missing one has ended.
+   * "CompX LP staking" is out: CompX v1 shares the name and is not indexed.
+   */
+  var ENDED_CHECKED = ["Pact farm", "Alpha Arcade stake", "CyberSkulls LP staking"];
 
   /** LP token id -> promise of its options; an LP shows under both its assets. */
   var farms = {};
@@ -53,11 +62,12 @@
    * Replace `cell`'s content with `options`' links, comma separated.
    * @param {HTMLElement} cell - `[data-staking-asset]`.
    * @param {Array} options - the endpoint's `options`.
+   * @param {string} [empty] - the text when there are none.
    */
-  function fill(cell, options) {
+  function fill(cell, options, empty) {
     cell.textContent = "";
     if (!options.length) {
-      cell.textContent = MESSAGES.empty;
+      cell.textContent = empty || MESSAGES.empty;
       return;
     }
     options.forEach(function (option, index) {
@@ -115,7 +125,8 @@
     if (!farms[lp]) farms[lp] = fetchOptions(lp);
     return farms[lp]
       .then(function (options) {
-        fill(list, options);
+        fill(list, options, MESSAGES.noFarm);
+        markEnded(cell, options);
         cell.setAttribute("data-farms-state", "done");
         return options.length > 0;
       })
@@ -125,6 +136,29 @@
         cell.removeAttribute("data-farms-state");
         return false;
       });
+  }
+
+  /**
+   * Badge the position's staked farm lines that no open farm of `options` names.
+   * @param {HTMLElement} cell - `[data-farms-lp]`; its siblings hold the lines.
+   * @param {Array} options - the LP token's open farms.
+   */
+  function markEnded(cell, options) {
+    var open = options.map(function (option) {
+      return option.name;
+    });
+    var lines = cell.parentNode ? cell.parentNode.querySelectorAll("[data-farm-line]") : [];
+    Array.prototype.forEach.call(lines, function (line) {
+      var name = line.getAttribute("data-farm-line");
+      if (ENDED_CHECKED.indexOf(name) < 0 || open.indexOf(name) >= 0) return;
+      if (line.querySelector(".farms-ended")) return;
+      var badge = document.createElement("span");
+      badge.className = "farms-ended badge badge-xs badge-warning";
+      badge.textContent = "ended";
+      badge.title = ENDED_TITLE;
+      line.appendChild(document.createTextNode(" "));
+      line.appendChild(badge);
+    });
   }
 
   /**
@@ -203,6 +237,7 @@
     fill: fill,
     load: load,
     loadFarms: loadFarms,
+    markEnded: markEnded,
     markIdle: markIdle,
     onToggle: onToggle,
     reset: function () {

@@ -10,6 +10,12 @@ from core.views_notices import NoticesView
 from core.views_staking import IdleFarmsView
 from core.views_wallets import BundleWalletView
 from core.views_consensus import ConsensusView
+from core.views_watchlist import (
+    ProfileWatchlistView,
+    WatchlistRemoveView,
+    WatchlistSearchView,
+    WatchlistView,
+)
 from core.views_connected_addresses import (
     profile_addresses,
     profile_addresses_action,
@@ -67,6 +73,9 @@ urlpatterns = [
         name="deactivate_profile",
     ),
     re_path(r"^profile/api/$", core_views.ProfileApiView.as_view(), name="profile_api"),
+    path(
+        "profile/watchlist/", ProfileWatchlistView.as_view(), name="profile_watchlist"
+    ),
     re_path(
         r"^profile/appearance/$",
         core_views.ProfileAppearanceView.as_view(),
@@ -180,6 +189,10 @@ urlpatterns = [
     path("notices/active/", NoticesView.as_view(), name="notices"),
     # `staking.js`'s idle badge, signed-in readers; two segments, as above.
     path("staking/idle/", IdleFarmsView.as_view(), name="idle_farms"),
+    # `watchlist.js`, signed-in readers; two segments, as above.
+    path("watchlist/assets/", WatchlistView.as_view(), name="watchlist"),
+    path("watchlist/remove/", WatchlistRemoveView.as_view(), name="watchlist_remove"),
+    path("watchlist/search/", WatchlistSearchView.as_view(), name="watchlist_search"),
     # `consensus.js` in the ALGO row; two segments, as above.
     re_path(
         r"^consensus/(?P<value>[0-9A-Za-z]{40}|[0-9A-Za-z]{58})/$",

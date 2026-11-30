@@ -163,10 +163,10 @@ describe("staking.js", () => {
       document.body.innerHTML =
         '<details id="f5" class="fitem"><summary>X</summary>' +
         '<span data-farms-lp="' + lp + '"' + (idle ? " data-farms-idle" : "") +
-        '>Farms: <span data-farms-list>-</span></span>' +
+        '>Open farms: <span data-farms-list>-</span></span>' +
         "</details>" +
         '<details id="f6" class="fitem"><summary>Y</summary>' +
-        '<span data-farms-lp="' + lp + '" data-farms-idle>Farms: <span data-farms-list>-</span></span>' +
+        '<span data-farms-lp="' + lp + '" data-farms-idle>Open farms: <span data-farms-list>-</span></span>' +
         "</details>";
       return document.querySelector("[data-farms-lp]");
     }
@@ -197,7 +197,7 @@ describe("staking.js", () => {
       const badge = cell.querySelector(".farms-idle");
       expect(badge.textContent).toBe("idle");
       expect(badge.className).toBe("farms-idle badge badge-xs badge-warning");
-      expect(cell.textContent).toBe("idle Farms: Pact farm");
+      expect(cell.textContent).toBe("idle Open farms: Pact farm");
       expect(cell.getAttribute("data-farms-state")).toBe("done");
     });
 
@@ -221,11 +221,11 @@ describe("staking.js", () => {
       expect(cell.querySelectorAll(".farms-idle")).toHaveLength(1);
     });
 
-    test("no farm: none known, no idle request", async () => {
+    test("no farm: none, no idle request", async () => {
       const cell = lpPage();
       routes([]);
       await Staking.onToggle({ target: Object.assign(document.getElementById("f5"), { open: true }) });
-      expect(cell.textContent).toBe("Farms: none known");
+      expect(cell.textContent).toBe("Open farms: none");
       expect(idleCalls()).toHaveLength(0);
     });
 
@@ -233,7 +233,7 @@ describe("staking.js", () => {
       const cell = lpPage(false);
       routes([PACT]);
       await Staking.onToggle({ target: Object.assign(document.getElementById("f5"), { open: true }) });
-      expect(cell.textContent).toBe("Farms: Pact farm");
+      expect(cell.textContent).toBe("Open farms: Pact farm");
       expect(idleCalls()).toHaveLength(0);
     });
 
@@ -244,7 +244,7 @@ describe("staking.js", () => {
       await Staking.onToggle({ target: Object.assign(document.getElementById("f6"), { open: true }) });
       expect(idleCalls()).toHaveLength(1);
       expect(cell.querySelector(".farms-idle")).toBeNull();
-      expect(cell.textContent).toBe("Farms: Pact farm");
+      expect(cell.textContent).toBe("Open farms: Pact farm");
     });
 
     test("an id the endpoint does not confirm gets no badge", async () => {
@@ -263,6 +263,50 @@ describe("staking.js", () => {
       global.fetch = jest.fn(() => Promise.reject(new TypeError("offline")));
       await Staking.markIdle([cell]);
       expect(cell.querySelector(".farms-idle")).toBeNull();
+    });
+
+    /** A position with staked farm lines beside its farms line. */
+    function endedPage(lines) {
+      document.body.innerHTML =
+        '<details id="f5" class="fitem"><summary>X</summary><div>' +
+        lines.map((name) => '<span data-farm-line="' + name + '">' + name + " 100.00%</span>").join("") +
+        '<span data-farms-lp="9">Open farms: <span data-farms-list>-</span></span>' +
+        "</div></details>";
+      return document.querySelector("[data-farms-lp]");
+    }
+
+    const ended = () => Array.from(document.querySelectorAll(".farms-ended")).map((b) => b.parentNode.getAttribute("data-farm-line"));
+
+    test("a staked Pact farm with no open Pact farm is ended", async () => {
+      endedPage(["Pact farm"]);
+      routes([]);
+      await Staking.onToggle({ target: Object.assign(document.getElementById("f5"), { open: true }) });
+      const badge = document.querySelector(".farms-ended");
+      expect(badge.className).toBe("farms-ended badge badge-xs badge-warning");
+      expect(badge.textContent).toBe("ended");
+      expect(badge.parentNode.textContent).toBe("Pact farm 100.00% ended");
+    });
+
+    test("an open farm of the same name keeps the line plain", async () => {
+      endedPage(["Pact farm"]);
+      routes([PACT]);
+      await Staking.onToggle({ target: Object.assign(document.getElementById("f5"), { open: true }) });
+      expect(ended()).toEqual([]);
+    });
+
+    test("only names the index covers in full are judged", async () => {
+      endedPage(["Humble farm", "CompX LP staking", "Alpha Arcade stake", "CyberSkulls LP staking"]);
+      routes([]);
+      await Staking.onToggle({ target: Object.assign(document.getElementById("f5"), { open: true }) });
+      expect(ended()).toEqual(["Alpha Arcade stake", "CyberSkulls LP staking"]);
+    });
+
+    test("an ended badge is never doubled, and a detached cell is quiet", () => {
+      const cell = endedPage(["Pact farm"]);
+      Staking.markEnded(cell, []);
+      Staking.markEnded(cell, []);
+      expect(ended()).toEqual(["Pact farm"]);
+      Staking.markEnded(document.createElement("span"), []);
     });
 
     test("one request names each LP once", async () => {

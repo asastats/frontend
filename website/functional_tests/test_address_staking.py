@@ -145,6 +145,10 @@ class StakingMixin:
             == idle,
             timeout=10,
         )
+        # Every Pact farm line has an open Pact farm in the mock: none ended.
+        self.assertEqual(
+            self.browser.find_elements(By.CSS_SELECTOR, "#f0 .farms-ended"), []
+        )
         self.assertEqual(self.javascript_errors(), [])
 
 

@@ -319,6 +319,7 @@
 </div>
 
 {% include "snippets/asas.html" with asaitems=account.asaitems colors=colors pricealgo=total.pricealgo %}
+{% include "snippets/watchlist.html" %}
 {% if account.nftcollections %}{% include "snippets/nfts.html" with nftcollections=account.nftcollections nft_colors=nft_colors %}{% endif %}
 {% include "snippets/nonval.html" with notevals=account.notevals %}
 
@@ -340,6 +341,7 @@
    dynamic designs. {% endcomment %}
 <script src="{% static 'js/showmore.js' %}"></script>
 <script src="{% static 'js/pricechart.js' %}"></script>
+<script src="{% static 'js/watchlist.js' %}"></script>
 <script src="{% static 'js/supply.js' %}"></script>
 <script src="{% static 'js/staking.js' %}"></script>
 <script src="{% static 'js/consensus.js' %}"></script>

@@ -8005,3 +8005,75 @@ for any signed-in reader**; the line on the ALGO row.
   his example account.
 - Features gains "Consensus Participation" and the Subscriptions free list a
   line; wording through no-ai-slop.
+
+## website/static/js/staking.js, snippets/asas/program.html, snippets/dynamic/position.html: "Open farms" and the ended badge (request #25, 2026-11-30)
+
+The user saw "Pact farm 21.57%" over "Farms: none known" on a Pact ALGO-ASASTATS
+position (production, bundle "Test") and read it as a bug. It was not: both of
+that bundle's Pact ALGO-ASASTATS LP tokens (1129173576, 2757667448) sit in
+ended Pact escrow farms (1140566471 and 2966663202, `Duration` and
+`NextDuration` 0 on chain), and the open ASASTATS farm 3767131033 takes another
+pool's LP token, 3684485531. The farms line lists open farms only, so the
+answer was right and the layout misleading.
+
+- The line now says "Open farms:", and "none" when empty ("none known" stays
+  for the asset row's Staking cell).
+- A linked line with a `share` (LP staked in a program) carries
+  `data-farm-line="<name>"`. After the LP token's lookup, `markEnded` badges
+  "ended" on a line whose name no open option has. Everyone sees it; the
+  lookup is keyless.
+- Judged only for names the engine's index covers in full: "Pact farm",
+  "Alpha Arcade stake", "CyberSkulls LP staking". "CompX LP staking" is the
+  name of v1 (`cxslp`, not indexed) and v2 (`cx2lp`), so a v1 line would read
+  ended falsely. Humble, Cometa, Gainify and the rest are not indexed.
+- Misses on purpose: a reader in an ended Pact farm while another Pact farm on
+  the same LP token is open sees no badge (the line has no app id). A failed
+  node read during the engine's hourly refresh drops a farm for that hour and
+  could badge an open farm ended; offered to the user as an engine fix (keep
+  the previous entry), not built.
+- The badge reuses the idle badge's classes, so no Tailwind rebuild;
+  `farms-ended` is in `test_template_hooks.NOT_IN_TEMPLATES`.
+
+## website/core/views_watchlist.py, static/js/watchlist.js, templates/snippets/watchlist.html, templates/profile_watchlist.html: the watchlist (requests #21, #22, 2026-11-30)
+
+User's decisions (2026-11-30): **signed-in readers only** (no anonymous
+watchlist), sizes per tier Trial 10, Intro 25, Asastatser 50, Professional 100,
+Cluster 200 (`utils/constants/users.py` `WATCHLIST_SIZE_PER_TIER`), stored on
+the account, a `/profile/watchlist/` page plus a section under the assets on
+both address designs, each row with price, 24h change, the row price chart and
+"Alert me".
+
+- Storage: `Profile.watchlist`, a JSON list of `{id, unit, name}` (migration
+  core 0019). Unit and name are looked up once when the asset is added
+  (`assets:lookup`, exact id), so listing needs no lookup. ALGO (id 0) is not
+  watchable: it is on every page.
+- `GET /watchlist/assets/?quote=algo|usd|eur` prices the list with the engine's
+  `internal/prices/latest/` in batches of 100. Anonymous readers get
+  `200 {"signed_in": false}`, not 403: the address page is cached and shared,
+  so the script cannot know who is reading and asks on every view; a 403 would
+  log a "Forbidden" warning per anonymous page view. POST adds (409 at the
+  tier size), `/watchlist/remove/` removes, `/watchlist/search/?q=` searches
+  (the same lookup the swap and alerts pickers use, as JSON, first 10). All
+  two segments, outside nginx's one-segment `zone=main`. Throttle `watchlist`
+  60/min per user on the priced list and the search.
+- 24h change: from the row chart's own 7-day request (1h candles, `fill=false`)
+  through `api.prices.cached_candles` with the chart's exact parameters, so the
+  watchlist and the chart share one cache entry per asset and quote (60 s).
+  The reference is the price in force 24 h before `as_of`: the open of the
+  candle covering that hour, else the close of the last candle before it, else
+  the first candle's open (no change since). No candles: no change shown.
+- The section is served hidden to everyone and shown by `watchlist.js` when the
+  endpoint answers for a signed-in reader. Rows are cloned from
+  `<template id="watchlist-row">` so their classes are in a template, where
+  Tailwind scans; only classes already in `style.tw.css` are used, so no
+  rebuild. Rows are `details.witem`; `pricechart.js` now opens charts in
+  `details.fitem, details.witem`. Other row scripts bind to `.fitem` only, so
+  the watchlist never counts towards totals, hiding or pins.
+- Currency: `PriceChart.quoteFor` (ALGO, USD, EUR from the engine; another
+  fiat is USD times `Fiat.rate()`). The page's currency switch fires no event,
+  so any click reprices the list if the currency changed.
+- "Alert me" shows only where the page has an alerts button (address pages for
+  a reader entitled to alerts) and opens that page's alerts modal with
+  `?asset_id=&asset_unit=`, a price rule pre-filled (widgets logbook, same
+  date). The profile page has no alerts modal (alerts belong to a page), so it
+  shows no "Alert me".

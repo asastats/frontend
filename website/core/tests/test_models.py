@@ -48,6 +48,7 @@ class TestProfileModel:
             ("permission", models.BigIntegerField),
             ("currency", models.CharField),
             ("api_tokens_valid_from", models.DateTimeField),
+            ("watchlist", models.JSONField),
         ],
     )
     def test_profile_model_fields(self, name, typ):
@@ -377,6 +378,23 @@ class TestProfileModel:
         profile = Profile()
         profile.permission = permission
         assert profile.tier_name() == name
+
+    # # watchlist
+    def test_profile_model_watchlist_is_an_empty_list_by_default(self):
+        assert Profile().watchlist == []
+
+    @pytest.mark.parametrize(
+        "permission,size",
+        [
+            (0, 10),
+            (2_329_968_943, 25),
+            (23_299_689_438, 50),
+            (258_885_438_200, 100),
+            (3_236_067_977_500, 200),
+        ],
+    )
+    def test_profile_model_watchlist_size_follows_the_tier(self, permission, size):
+        assert Profile(permission=permission).watchlist_size() == size
 
     # # update_authorized
     @pytest.mark.django_db
