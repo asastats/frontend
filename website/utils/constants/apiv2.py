@@ -482,6 +482,33 @@ PRICES_DAILY_PARAMETERS = [
     _PRICES_FILL_PARAMETER,
 ]
 
+ASSETS_TAG = "Assets"
+#: The engine asks the node; supply moves slowly (docs/logbook.md, api/supply.py).
+SUPPLY_CACHE_SECONDS = 3600
+SUPPLY_UNAVAILABLE_TEXT = "Supply service unavailable."
+SUPPLY_DESCRIPTION = (
+    "Return an asset's total and circulating supply, in whole tokens, as "
+    "decimal strings. No token is needed. Calls are limited per IP address; the "
+    "limit and what is left of it are in the `X-RateLimit-Limit` and "
+    "`X-RateLimit-Remaining` response headers. Browsers may call it from any "
+    "origin.\n\n"
+    "Circulating supply follows ARC-62. `method` is `arc62` when the asset is "
+    "configured in the ARC-62 Circulating Supply app (mainnet app 3749374065), "
+    "which then gives the figure. Otherwise `method` is `reserve`: the total "
+    "minus the reserve address' balance (`reserve`) and, for an asset without a "
+    "clawback address, minus the ARC-54 burn address' balance (`burned`). "
+    "`circulating_share` is the circulating supply as a percentage of the "
+    "total. Figures are up to an hour old."
+)
+SUPPLY_PARAMETERS = [
+    OpenApiParameter(
+        name="asset_id",
+        location=OpenApiParameter.PATH,
+        description="Asset identifier.",
+        type=OpenApiTypes.INT,
+    )
+]
+
 SPECTACULAR_DESCRIPTION = (
     r"""By using the ASA Stats API, developers and enthusiasts can """
     r"""create apps and websites that take advantage of all the capabilities offered """

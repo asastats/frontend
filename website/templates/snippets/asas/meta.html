@@ -32,6 +32,12 @@
     <dt>Total supply</dt>
     <dd class="text-base-content tabular-nums">{{ asset.total|floatformat:'g' }}</dd>
 
+    {% if asset.id != 0 %}
+    {# `supply.js` fills `data-supply-asset` on the row's first open. #}
+    <dt>Circulating supply</dt>
+    <dd class="text-base-content tabular-nums" data-supply-asset="{{ asset.id }}">&hellip;</dd>
+    {% endif %}
+
     <dt>Decimals</dt>
     <dd class="text-base-content tabular-nums">{{ asset.decimals }}</dd>
 

@@ -495,3 +495,14 @@ class TestTheAssetFacts:
                 checked += 1
 
         assert checked, "no Total supply row was compared"
+
+    def test_circulating_supply_cell_in_every_asset_row_but_algo(
+        self, page, sample_payload  # noqa: F811
+    ):
+        """`supply.js` fills `[data-supply-asset]` on a row's first open."""
+        ids = {item["asset"]["id"] for item in sample_payload["asaitems"]}
+        cells = {
+            int(cell.get("data-supply-asset"))
+            for cell in page.select("#asset-list details.fitem [data-supply-asset]")
+        }
+        assert cells == ids - {0}

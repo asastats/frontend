@@ -7,6 +7,7 @@ from api.client import (
     BackendError,
     _headers,
     _request,
+    asset_supply,
     download_export,
     engine_request,
     export_status,
@@ -195,6 +196,15 @@ class TestApiClientFunctions:
             "GET",
             "/api/v2/internal/prices/386192725/candles/",
             params={"interval": "1d"},
+        )
+
+    # # asset_supply
+    def test_api_client_asset_supply_functionality(self, mocker):
+        mocked_request = mocker.patch("api.client._request")
+        mocked_request.return_value.json.return_value = {"total": 1}
+        assert asset_supply(386192725) == {"total": 1}
+        mocked_request.assert_called_once_with(
+            "GET", "/api/v2/internal/assets/386192725/supply/"
         )
 
     # # fetch_serialized_account

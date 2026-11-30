@@ -12,7 +12,7 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView,
 )
 
-from api import prices
+from api import prices, supply
 from api import views as api_views
 
 
@@ -83,7 +83,7 @@ swagger_view = no_html_minification(swagger_view)
 redoc_view = no_html_minification(redoc_view)
 
 urlpatterns = [
-    ## Prices; first, so no account pattern ever takes them
+    ## Prices and asset facts; first, so no account pattern ever takes them
     path(
         "prices/<int:asset_id>/candles/",
         prices.PriceCandlesView.as_view(),
@@ -98,6 +98,11 @@ urlpatterns = [
         "prices/<int:asset_id>/chart/",
         prices.PriceChartView.as_view(),
         name="api_v2_prices_chart",
+    ),
+    path(
+        "asas/<int:asset_id>/supply/",
+        supply.AssetSupplyView.as_view(),
+        name="api_v2_asas_supply",
     ),
     ## API
     re_path(r"$", api_views.RawPostView.as_view(), name="api_v2_raw"),

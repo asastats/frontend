@@ -460,6 +460,16 @@ class TestAddressTemplateRenders:
         assert "<dt" in html
         assert html.count("<dt") == html.count("<dd")
 
+    def test_circulating_supply_cell_for_every_asset_but_algo(self, sample_payload):
+        """`supply.js` fills `[data-supply-asset]` on a row's first open."""
+        html = render_to_string("address.html", _build_context(sample_payload))
+        ids = {item["asset"]["id"] for item in sample_payload["asaitems"]}
+
+        assert "js/supply.js" in html
+        for asset_id in ids - {0}:
+            assert f'data-supply-asset="{asset_id}"' in html
+        assert 'data-supply-asset="0"' not in html
+
     def test_asset_id_keeps_its_copy_control_adjacent(self, sample_payload):
         """`copyToClipboard` copies `$(this).prev()`.
 
@@ -636,7 +646,9 @@ class TestTheExportActionLooksLikeOne:
 
     def _pnl_links(self, html):
         return [
-            node for node in parse(html).select("a") if "/pnl/" in (node.get("href") or "")
+            node
+            for node in parse(html).select("a")
+            if "/pnl/" in (node.get("href") or "")
         ]
 
     def test_a_ready_pnl_report_is_the_loud_one_until_seen(self, sample_payload):
@@ -849,6 +861,8 @@ class TestNfdNames:
                 assert len(boxes) == 1, template
                 assert boxes[0].get("data-nfd-url") == f"/{value}/nfd/"
                 assert boxes[0].get("data-nfd-class")
-                marked = [n.get("data-nfd-address") for n in page.select("[data-nfd-address]")]
+                marked = [
+                    n.get("data-nfd-address") for n in page.select("[data-nfd-address]")
+                ]
                 assert marked == list(addresses), template
                 assert "js/nfdnames.js" in render_to_string(template, context)

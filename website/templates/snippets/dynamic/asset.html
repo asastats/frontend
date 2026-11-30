@@ -110,6 +110,8 @@
            dividing by `10 ** decimals` a second time is wrong by that factor.
         {% endcomment %}
         {% if asset.total %}<div><dt>Total supply</dt><dd class="num">{{ asset.total|floatformat:'g' }}</dd></div>{% endif %}
+        {# `supply.js` fills `data-supply-asset` on the row's first open. #}
+        {% if asset.id != 0 %}<div><dt>Circulating supply</dt><dd class="num" data-supply-asset="{{ asset.id }}">&hellip;</dd></div>{% endif %}
       </dl>
 
       {% comment %} `pricechart.js` fills `.pricechart` on the row's first open, keyed on `data-asset`. {% endcomment %}

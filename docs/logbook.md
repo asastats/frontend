@@ -7770,3 +7770,26 @@ v1 NFDs and changed reverse links. Points from those notes the code relies on:
   not made copy controls (the shown text is shortened).
 - The "By wallet" chart labels a wallet with its name when the page has one
   (`window.asastatsNfdNames`).
+
+## website/api/supply.py, static/js/supply.js - circulating supply (request #13, 2026-11-30)
+
+User's decisions (2026-11-30): **ARC-62 only** (no hand-made list of
+non-circulating addresses), **free for everyone**, shown **under "Total
+supply" in the asset row of both designs** and **in the API**.
+
+- `GET /api/v2/asas/<id>/supply/` (`AssetSupplyView`, `api_v2_asas_supply`):
+  no token, any origin, throttle `asset-supply` 60/min per IP, like the daily
+  candles. Figures are whole tokens as decimal strings (exact, unlike floats),
+  plus `circulating_share` (%), `method` (`arc62` or `reserve`) and, for
+  `reserve`, the `reserve` and `burned` balances. Cached an hour per asset
+  (`supply:<id>`, `SUPPLY_CACHE_SECONDS`); a 404 is not cached. ALGO (0) is a
+  404: its supply is not an ASA's.
+- The engine works it out (`backend/docs/logbook.md`,
+  engine/core/supply.py): the ARC-62 singleton app if the asset is configured
+  there, else total minus the reserve's balance and, without a clawback, the
+  ARC-54 burn address' balance.
+- The row cell `[data-supply-asset]` is a placeholder in the shared page;
+  `supply.js` fetches on the row's first open (the price chart's pattern) and
+  puts how it was worked out in the cell's `title`. A refusal clears
+  `data-supply-state`, so the next open asks again.
+- Market cap was not built (the user chose number, share and API only).

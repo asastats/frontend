@@ -8,30 +8,30 @@
   <p class="mt-3 text-lg text-base-content/70">Tools for Tracking, Evaluating, and Acting on Your Algorand Portfolio</p>
 </header>
 <article class="mx-auto max-w-3xl text-left">
-  <p>{{ WEBSITE_NAME }} provides a full-stack solution for ASA and NFT management — from wallet overviews to advanced DeFi analytics and trading tools. Whether you’re a casual user or a professional builder, these features give you real-time visibility and control.</p>
+  <p>{{ WEBSITE_NAME }} tracks and values ASA and NFT holdings on Algorand: wallet balances, liquidity pools, staking, lending and other DeFi positions. Charts, exports, trading widgets and an API are built on the same figures.</p>
   <h2>Live Features</h2>
-  <p>These features are fully developed and available to all users (some with tiered access):</p>
+  <p>These work today. Some need a subscription tier, named in each section.</p>
   <h4 id="tracker">Portfolio Tracker</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
       <li>View full ASA & NFT holdings for any <strong>Algorand address</strong></li>
       <li>Track values in <strong>ALGO, USD or EUR</strong>: choose your currency in your profile, and the address pages, history, profit and loss, alerts and CSV export all follow it (EUR at the European Central Bank's daily rate)</li>
-      <li>Analyze <strong>wallets, liquidity pools, staked funds</strong>, and more — all in one place</li>
+      <li><strong>Wallets, liquidity pools, staked funds</strong> and other positions on one page</li>
     </ul>
   </div>
   <h4 id="user-bundles">User Bundles</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
       <li>Combine multiple addresses (or .algo names) into one <strong>portfolio view</strong></li>
-      <li>Create up to 38 bundles (Cluster tier); 3 bundles always available for free users</li>
+      <li>Up to 38 bundles on the Cluster tier; free users always get 3</li>
     </ul>
   </div>
   <h4 id="valuation">Real-Time ASA & NFT Valuation</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>Fetch live prices from <strong>DEXs like Tinyman, Pact, and Humble</strong></li>
-      <li>Consolidate data from swaps, vaults, and liquidity pools</li>
-      <li><strong>NFT collections auto-aggregated</strong>, with floor and estimated value</li>
+      <li>Live prices from <strong>DEXs such as Tinyman, Pact and Humble</strong></li>
+      <li>Swaps, vaults and liquidity pools counted in the same portfolio</li>
+      <li><strong>NFTs grouped by collection</strong>, with floor and estimated value</li>
     </ul>
   </div>
   <h4 id="price-history">Price History</h4>
@@ -41,6 +41,14 @@
       <li>Free for everyone, with no account needed</li>
       <li><strong>Free price history API</strong>: daily candles for the last 30 days, no key, 60 calls a minute</li>
       <li>Any interval from 5 minutes to a week, over any range, with an API key: <strong>Asastatser</strong> 30 calls a minute, <strong>Professional</strong> 120, <strong>Cluster</strong> 1,000</li>
+    </ul>
+  </div>
+  <h4 id="circulating-supply">Circulating Supply</h4>
+  <div class="mt-3 space-y-4 text-base-content/80">
+    <ul class="list-disc space-y-1 pl-5">
+      <li><strong>Circulating supply in every asset row</strong>, as a number and a share of the total supply; hover over it to see how it was worked out</li>
+      <li>Worked out the ARC-62 way: from the asset's ARC-62 app if it has one, otherwise total supply minus the reserve address and burned tokens</li>
+      <li>Free for everyone, also in the <strong>free API</strong>: <code>/api/v2/asas/{id}/supply/</code>, no key, 60 calls a minute</li>
     </ul>
   </div>
   <h4 id="display-choices">Display Choices</h4>
@@ -82,15 +90,14 @@
   </div>
   <h4 id="liverefresh">Live Refresh</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
-    <p>Watch a portfolio move as the chain does. Every Algorand block &mdash;
-      about once every 2.7 seconds &mdash; the figures on an address page are
-      re-priced and the ones that changed are swapped in place, so your scroll
-      position, open rows and filters all survive. The alternative is the page
-      reloading itself every minute and losing where you were.</p>
+    <p>On every Algorand block, about once every 2.7 seconds, the figures on an
+      address page are re-priced and the ones that changed are swapped in place.
+      Your scroll position, open rows and filters stay as they were. Without it,
+      the page reloads itself every minute and you lose your place.</p>
     <ul class="list-disc space-y-1 pl-5">
-      <li>Totals and per-asset values update <strong>every block</strong>, not on a timer</li>
+      <li>Totals and per-asset values update on <strong>every block</strong></li>
       <li>Buying, selling or staking is picked up in the <strong>next block</strong></li>
-      <li>DeFi positions &mdash; staked, deposited, supplied, borrowed &mdash; re-priced alongside wallet balances</li>
+      <li>DeFi positions (staked, deposited, supplied, borrowed) are re-priced with wallet balances</li>
       <li>Switch it off at any time; the allowance only counts time you are actually watching</li>
     </ul>
     <p>Free accounts get <strong>2 hours on each address they have connected</strong>,
@@ -102,7 +109,7 @@
   <h4 id="api">API v2 Access</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>Get programmable access to the same valuation engine used on-site</li>
+      <li>The same valuation engine the website uses</li>
       <li>Query bundles, addresses, and NFTs via REST API (JSON/XML/YAML), with values in ALGO, USD or EUR</li>
       <li>Available to <strong>Asastatser+ tiers</strong> and all DAO governors</li>
     </ul>
@@ -112,40 +119,40 @@
     <ul class="list-disc space-y-1 pl-5">
       <li>Export transactions by address, wallet group, or bundle</li>
       <li>Filter by asset type, protocol, or value threshold</li>
-      <li>Planned tax-compliant CSV formatting under development</li>
+      <li>Tax report CSV formats are in development</li>
     </ul>
   </div>
   <h2>In Beta / Preview Mode</h2>
   <h4 id="historical">Historical Portfolio Charts</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>Visualize portfolio value over time</li>
-      <li>Currently rolling out as <strong>“Historic Data” widget</strong></li>
+      <li>Portfolio value over time</li>
+      <li>Rolling out as the <strong>“Historic Data” widget</strong></li>
     </ul>
   </div>
   <h4 id="nft-pricing">NFT Pricing Model (AI-assisted)</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>Beta model trained on real market data + metadata rarity</li>
-      <li>Continually retrained based on new listing and sale patterns</li>
+      <li>A beta model trained on market sales and metadata rarity</li>
+      <li>Retrained as new listings and sales come in</li>
     </ul>
   </div>
   <h4 id="public-bundles">Bundle Sharing (Public URLs)</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
       <li>Reserve public URLs for bundles</li>
-      <li>Public views display real-time value, allocation, and asset labels</li>
-      <li>Part of a future release phase</li>
+      <li>A public view shows live value, allocation and asset labels</li>
+      <li>Coming in a later release</li>
     </ul>
   </div>
   <h2>Feature Requests & Community Input</h2>
-  <p>{{ WEBSITE_NAME }} development is <strong>driven by user demand</strong>. Most new features originate from:</p>
+  <p>Most new {{ WEBSITE_NAME }} features start as requests from users:</p>
   <ul class="list-disc space-y-1 pl-5">
     <li>GitHub issues</li>
     <li>Community proposals</li>
     <li>Rewarded contributions (via ASASTATS tokens)</li>
   </ul>
-  <p>Got a feature idea or improvement request? Submit a <a href="https://github.com/asastats/channel/issues" target="_blank" rel="noopener" title="Visit issues section of our GitHub">GitHub Issue</a>.</p>
+  <p>To ask for a feature or an improvement, open a <a href="https://github.com/asastats/channel/issues" target="_blank" rel="noopener" title="Visit issues section of our GitHub">GitHub Issue</a>.</p>
   
 </article>
 {% endblock %}

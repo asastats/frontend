@@ -859,3 +859,37 @@ class PriceCandlesSerializer(Serializer):
     as_of = IntegerField()
     next = IntegerField(allow_null=True)
     candles = PriceCandleSerializer(many=True)
+
+
+@extend_schema_serializer(
+    examples=[
+        OpenApiExample(
+            "Asset supply",
+            value={
+                "asset_id": 386192725,
+                "decimals": 8,
+                "total": "21000000.00000000",
+                "circulating": "105.50000000",
+                "circulating_share": 0.0,
+                "method": "reserve",
+                "reserve": "20999894.50000000",
+                "burned": "0.00000000",
+            },
+        )
+    ]
+)
+class AssetSupplySerializer(Serializer):
+    """Describe an asset's supply, for the schema.
+
+    :var AssetSupplySerializer.method: "arc62" or "reserve"
+    :type AssetSupplySerializer.method: :class:`CharField`
+    """
+
+    asset_id = IntegerField()
+    decimals = IntegerField()
+    total = CharField()
+    circulating = CharField()
+    circulating_share = FloatField()
+    method = CharField()
+    reserve = CharField(allow_null=True)
+    burned = CharField(allow_null=True)

@@ -5,11 +5,10 @@
 {% block content %}
 <header class="mx-auto mb-10 max-w-6xl text-center">
   <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Subscription Plans</h1>
-  <p class="mt-3 text-lg text-base-content/70">Unlock More Power with ASASTATS</p>
+  <p class="mt-3 text-lg text-base-content/70">What Each ASA Stats Tier Includes</p>
 </header>
 <article class="mx-auto max-w-6xl">
-  <p>ASA Stats offers a free-tier portfolio tracker with real-time valuations — and optional paid plans for users who want more control, analytics, and integrations. Subscriptions are {% if not PURCHASE_HIDDEN %}powered by <strong>ASASTATS tokens</strong> and {% endif %}managed transparently through <strong>on-chain smart contracts</strong> via Subtopia.</p>
-  <p class="mt-4">Whether you’re managing a single wallet or operating a DeFi dashboard, there’s a plan that fits.</p>
+  <p>The ASA Stats portfolio tracker is free, with live valuations. Paid tiers add more bundles, address layouts, user widgets and API access. Subscriptions are {% if not PURCHASE_HIDDEN %}paid in <strong>ASASTATS tokens</strong> and {% endif %}run through Subtopia's <strong>on-chain smart contracts</strong>.</p>
   <h3 id="free">Always Free for Everyone</h3>
   <div class="mt-3 space-y-4 text-base-content/80">
     <p>You can use ASA Stats without logging in or paying anything.</p>
@@ -23,13 +22,14 @@
       <li>✅ Price charts in every asset row: 7 days hourly, 1 year daily</li>
       <li>✅ Display choices: hide assets, hide small values, mask values, short totals, total in the browser tab, total without borrows</li>
       <li>✅ Free price history API: daily candles for the last 30 days, no key</li>
+      <li>✅ Circulating supply of every asset, in the page and the free API</li>
       <li>❌ No API key, no advanced user widgets</li>
     </ul>
     <p>Try it now → <a href="{{ WEBSITE_URL }}" target="_blank" rel="noopener" title="Go to the ASA Stats index page">Launch Dashboard</a></p>
   </div>
   <h3 id="tiers">Subscription Tiers</h3>
   <div class="mt-3 space-y-4 text-base-content/80">
-    <p>{% if not PURCHASE_HIDDEN %}All subscription payments are made in ASASTATS (token ID: 393537671) and processed via <strong>Subtopia smart contracts</strong>. {% endif %}Subscriptions grant <strong>automated, on-chain permission access</strong> for features.</p>
+    <p>{% if not PURCHASE_HIDDEN %}All subscription payments are made in ASASTATS (token ID: 393537671) and processed via <strong>Subtopia smart contracts</strong>. {% endif %}Your subscription is recorded <strong>on chain</strong>, and it sets which features you can use.</p>
   </div>
   <h3 id="how-it-works">How Subscriptions Work (Under the Hood)</h3>
   <div class="mt-3 space-y-4 text-base-content/80">
@@ -45,7 +45,7 @@
   <h3 id="howto">How to Subscribe</h3>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ol class="list-decimal space-y-1 pl-5">
-      <li>Hold enough ASASTATS in your wallet.</li>
+      <li>Hold enough ASASTATS in your wallet</li>
       <li>Select your tier from the Subscription Model below and confirm payment via WalletConnect</li>
       <li>Your permission level updates automatically</li>
     </ol>
@@ -57,7 +57,7 @@
     <div class="card row-span-3 grid grid-rows-subgrid gap-0 bg-base-100 shadow-sm border border-base-300">
         <div class="card-body items-center gap-2 text-center">
           <h5 class="text-lg font-semibold">Intro</h5>
-          <p class="text-sm text-base-content/70">Basic subscription tier that allows only a very reduced set of additional functionalities</p>
+          <p class="text-sm text-base-content/70">The entry tier, with a few extras over the free plan</p>
         </div>
         {% if not PURCHASE_HIDDEN %}
         <div class="card-actions flex-col items-center gap-3 border-t border-base-300 p-5">
@@ -94,7 +94,7 @@
     <div class="card row-span-3 grid grid-rows-subgrid gap-0 bg-base-100 shadow-sm border border-base-300">
         <div class="card-body items-center gap-2 text-center">
           <h5 class="text-lg font-semibold">Asastatser</h5>
-          <p class="text-sm text-base-content/70">Tier for early adopters and Algorand Enthusiasts</p>
+          <p class="text-sm text-base-content/70">For early adopters and Algorand enthusiasts</p>
         </div>
         {% if not PURCHASE_HIDDEN %}
         <div class="card-actions flex-col items-center gap-3 border-t border-base-300 p-5">
@@ -136,7 +136,7 @@
     <div class="card row-span-3 grid grid-rows-subgrid gap-0 bg-base-100 shadow-sm border border-base-300">
         <div class="card-body items-center gap-2 text-center">
           <h5 class="text-lg font-semibold">Professional</h5>
-          <p class="text-sm text-base-content/70">Ideal for trading professionals, bringing advanced user widgets suitable for ASA trading in real-time</p>
+          <p class="text-sm text-base-content/70">For traders, with specialized user widgets for trading ASAs in real time</p>
         </div>
         {% if not PURCHASE_HIDDEN %}
         <div class="card-actions flex-col items-center gap-3 border-t border-base-300 p-5">
@@ -180,7 +180,7 @@
     <div class="card row-span-3 grid grid-rows-subgrid gap-0 bg-base-100 shadow-sm border border-base-300">
         <div class="card-body items-center gap-2 text-center">
           <h5 class="text-lg font-semibold">Cluster</h5>
-          <p class="text-sm text-base-content/70">Ideal for developers and IT companies. Leverage ASA Stats API & resources to build complete software solutions</p>
+          <p class="text-sm text-base-content/70">For developers and companies building software on the ASA Stats API and resources</p>
         </div>
         {% if not PURCHASE_HIDDEN %}
         <div class="card-actions flex-col items-center gap-3 border-t border-base-300 p-5">
@@ -226,7 +226,7 @@
     <div class="card bg-base-100 shadow-sm border border-base-300">
         <div class="card-body items-center gap-2 text-center">
           <h5 class="text-lg font-semibold">Free</h5>
-          <p class="text-sm text-base-content/70">Basic ASA Stats functionalities will always be free to use for everyone.</p>
+          <p class="text-sm text-base-content/70">The basic ASA Stats features stay free for everyone.</p>
         </div>
         <div class="card-actions flex-col items-center gap-3 border-t border-base-300 p-5">
           {% if not PURCHASE_HIDDEN %}<strong>0 ASASTATS / Month</strong>{% endif %}
