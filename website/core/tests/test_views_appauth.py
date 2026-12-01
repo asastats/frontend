@@ -230,9 +230,9 @@ class TestCoreViewsAppauthComplete:
         assert row.challenge == CHALLENGE
         assert row.next_url == "/profile/"
         assert row.used_at is None
-        assert row.expires_at - row.created_at == pytest.approx(
-            TICKET_LIFETIME, abs=timedelta(seconds=2)
-        )
+        # pytest.approx ignores `abs` for timedelta and compares exactly.
+        lifetime = row.expires_at - row.created_at
+        assert abs(lifetime - TICKET_LIFETIME) <= timedelta(seconds=2)
         assert ticket not in str(AppLoginTicket.objects.values_list())
 
     def test_core_views_appauth_complete_redirects_to_the_callback(self, client, user):
