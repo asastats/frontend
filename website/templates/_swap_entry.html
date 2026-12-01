@@ -3,6 +3,15 @@
 {# reader baked into it is served to the next. htmx executes these scripts     #}
 {# when the partial swaps in.                                                  #}
 {% load static %}{% load core_extras %}
+{% if nftgroups_page %}
+{# `#nftgroups-root` is what `nftgroups.js` reads its URLs from. #}
+<span id="nftgroups-root" hidden
+      data-page="{{ nftgroups_page }}"
+      data-groups-url="{% url 'nftgroups' nftgroups_page %}"
+      data-items-url="{% url 'nftgroups_items' nftgroups_page %}"
+      data-signed-in="{% if user.is_authenticated %}1{% endif %}"></span>
+<script src="{% static 'nftgroups/nftgroups.js' %}"></script>
+{% endif %}
 {% if swap_url %}
 <span id="id-swap-enabled"
       data-swap-base="{{ swap_url }}"

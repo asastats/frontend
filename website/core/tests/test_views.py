@@ -1668,6 +1668,21 @@ class SwapEntryViewTest(TestCase):
 
         self.assertContains(self.client.get(self.url), "id-liverefresh")
 
+    def test_swap_entry_offers_nft_groups_to_everyone(self):
+        """My NFT groups (#30): browser-only for anonymous readers."""
+        response = self.client.get(self.url)
+        self.assertContains(response, 'id="nftgroups-root"')
+        self.assertContains(response, f'data-groups-url="/widgets/nftgroups/{self.address}"')
+        self.assertContains(response, 'data-signed-in=""')
+        self.assertContains(response, "nftgroups/nftgroups.js")
+        self._login()
+        self.assertContains(self.client.get(self.url), 'data-signed-in="1"')
+
+    def test_swap_entry_nft_groups_hidden_in_the_app(self):
+        with mock.patch("core.views.widget_hidden", side_effect=lambda r, name: name == "nftgroups"):
+            response = self.client.get(self.url)
+        self.assertNotContains(response, "nftgroups-root")
+
     def test_swap_entry_liverefresh_is_absent_for_anonymous(self):
         """No profile, no opt-in, and nothing to poll on somebody's behalf."""
         response = self.client.get(self.url)

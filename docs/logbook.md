@@ -8439,3 +8439,11 @@ router quote (no fees, limits or discount).
   The engine does not give USD because the router's price map is per process (see the backend logbook).
 - **No cache:** the request was "near real time"; the engine reads live pools.
 - `integration_tests/test_value_integration.py` needs the engine change in `~/dev/backend/engine` first.
+
+## core/views.py SwapEntryView, templates/_swap_entry.html, config/settings/base.py - My NFT groups widget (2026-12-02)
+
+Wiki request #30, widgets de88312. `nftgroups` joins `INHOUSE_WIDGETS` (static and template paths; the widgets
+repo's own list mounts its URLs). The per-reader partial renders `#nftgroups-root` (the page, the two widget URLs,
+whether the reader is signed in) and loads `nftgroups/nftgroups.js` for every reader, anonymous too, because groups
+kept in the browser need no account. It sits above the `is_authenticated` return in `SwapEntryView` for that
+reason. `widget_hidden(request, "nftgroups")` leaves it out where the widget is switched off.

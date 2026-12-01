@@ -2230,6 +2230,10 @@ class SwapEntryView(TemplateView):
         # The live log's figures are in it; this partial is never cached.
         context["fiat"] = fiat_for_user(self.request.user)
         user = self.request.user
+        # My NFT groups (#30) works for everyone; signed-in readers can also save.
+        context["nftgroups_page"] = (
+            "" if widget_hidden(self.request, "nftgroups") else self.args[0].upper()
+        )
         if not user.is_authenticated:
             return context
         value = self.args[0].upper()
