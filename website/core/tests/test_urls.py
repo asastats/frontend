@@ -349,6 +349,12 @@ class TestCoreUrls:
         assert url.lookup_str == "core.views.TermsView"
         assert url.name == "terms"
 
+    def test_core_urls_desk_display(self):
+        url = self._url_from_pattern(r"^how-to/desk-display/$")
+        assert isinstance(url, URLPattern)
+        assert url.lookup_str == "core.views.DeskDisplayView"
+        assert url.name == "desk_display"
+
     def test_core_urls_export_address(self):
         url = self._url_from_pattern(r"^export/([0-9A-Za-z]{58})/$")
         assert isinstance(url, URLPattern)
@@ -397,7 +403,7 @@ class TestCoreUrls:
         assert url.name == "alerts_service_worker"
 
     def test_core_urls_patterns_count(self):
-        assert len(urls.urlpatterns) == 62
+        assert len(urls.urlpatterns) == 63
 
 
 class RootAssetUrlTest(TestCase):

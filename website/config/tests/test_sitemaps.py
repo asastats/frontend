@@ -69,6 +69,9 @@ class SitemapTest(TestCase):
     def test_sitemap_covers_terms_page(self):
         self.check_for_sole_item("terms")
 
+    def test_sitemap_covers_desk_display_page(self):
+        self.check_for_sole_item("desk_display")
+
     def test_sitemap_covers_account_signup_page(self):
         self.check_for_sole_item("account_signup")
 

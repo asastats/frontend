@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}A desk price display - {{ WEBSITE_NAME }}{% endblock %}
+{% block description %}Build a small wifi display that shows an Algorand asset's price from ASA Stats' free price endpoints.{% endblock %}
+{% block keywords %}{{ WEBSITE_SHORT_NAME }},Algorand,price display,ESP32,ticker,API{% endblock %}
+{% block content %}
+<header class="mx-auto mb-10 max-w-3xl text-center">
+  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">A desk price display</h1>
+  <p class="mt-3 text-base-content/70">A small screen on your desk or shelf that shows one asset's price, powered by ASA Stats.</p>
+</header>
+<article class="mx-auto max-w-3xl text-left">
+  <h2 id="hardware">What you need</h2>
+  <div class="mt-3 space-y-4 text-base-content/80">
+    <p>Any board that can join a wifi network, make an HTTPS request and drive a small screen. ESP32 boards with a built-in TFT or e-paper display are the common choice and cost little. A Raspberry Pi with a small display works too.</p>
+    <p>ASA Stats does not sell or support hardware. This page lists the two addresses your display reads and the limits that apply.</p>
+  </div>
+
+  <h2 id="price">The current price</h2>
+  <div class="mt-3 space-y-4 text-base-content/80">
+    <p>No key and no account are needed. Ask for one asset, or for up to 100 separated by commas, in ALGO (<code>0</code>) or in USDC (<code>31566704</code>):</p>
+    <p><code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">https://www.asastats.com/api/vestige/assets/price?asset_ids=2582590415&amp;denominating_asset_id=31566704</code></p>
+    <p>The answer is a list with one object per asset. Read <code>price</code> from it:</p>
+    <p><code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">[{"network_id": 0, "asset_id": 2582590415, "denominating_asset_id": 31566704, "price": 0.0123, "confidence": 1.0, "total_lockup": 123456.7}]</code></p>
+    <p>An asset with no price answers <code>0</code> for both <code>price</code> and <code>confidence</code>; show a dash rather than zero.</p>
+  </div>
+
+  <h2 id="chart">A small chart</h2>
+  <div class="mt-3 space-y-4 text-base-content/80">
+    <p>The daily candles of the last 30 days, also free, for a sparkline or the 24 hour change. Use <code>quote=usd</code>, <code>algo</code> or <code>eur</code>:</p>
+    <p><code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">https://www.asastats.com/api/v2/prices/2582590415/daily/?quote=usd</code></p>
+  </div>
+
+  <h2 id="limits">How often to ask</h2>
+  <div class="mt-3 space-y-4 text-base-content/80">
+    <ul class="list-disc space-y-1 pl-5">
+      <li>Each address allows 60 requests a minute from one IP address. A display that asks once a minute uses one of them.</li>
+      <li>Prices change every few seconds at most, so once a minute, or every 5 or 10 minutes, is plenty. Ask for the daily candles once an hour.</li>
+      <li>When an answer is not 200, keep showing the last price with its time, and try again at the next interval.</li>
+    </ul>
+  </div>
+
+  <h2 id="credit">Credit</h2>
+  <div class="mt-3 space-y-4 text-base-content/80">
+    <p>Show "Powered by ASA Stats" somewhere on the screen or the case. If you build one, show us: we would like to see it.</p>
+  </div>
+</article>
+{% endblock %}

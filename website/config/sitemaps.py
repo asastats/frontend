@@ -42,6 +42,7 @@ class StaticViewSitemap(sitemaps.Sitemap):
             ("disclaimer", ()),
             ("html_file", ["auth_privacy.html"]),
             ("terms", ()),
+            ("desk_display", ()),
             ("asm_privacy", ()),
             ("account_signup", ()),
             ("account_login", ()),

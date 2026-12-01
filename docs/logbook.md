@@ -8412,3 +8412,15 @@ designs (`data-nft-counts`), from the collections' `amount`. NFDs are the collec
 own data, so the shared page cache is fine. Free for everyone, as the plan proposed and the user agreed
 (BACKLOG-PLAN section 8, 2026-12-01). "Other selectable entries" is not built: no reader asked for a choice of what
 to count. In design 1 the heading is uppercase, so the line is too; `normal-case` would need a stylesheet rebuild.
+
+## templates/desk_display.html, core/views.py DeskDisplayView - desk price display how-to (2026-12-02)
+
+Wiki request #58 (SideQuest, Discord, issue #1293): a small wifi gadget showing one asset's price. The software part
+only, as the plan proposed and the user agreed (BACKLOG-PLAN section 8, 2026-12-01): a static page at
+`/how-to/desk-display/` (in the sitemap) naming the two keyless endpoints a device can poll, the Vestige-compatible
+`api/vestige/assets/price` (up to 100 assets, 60 a minute per IP) and the free daily candles
+`api/v2/prices/<id>/daily/` (30 days, 60 a minute per IP), with the JSON field to read and a polling rule.
+- **No reference sketch.** The plan offered MicroPython for an ESP32; it must run on a real board before it is
+  published, and nobody has one to test with. Add it under `static/desk-display/` once someone does.
+- **No hardware sale, no holder eligibility:** business decisions (stock, shipping, support), and payments would be
+  in ASASTATS only.

@@ -901,6 +901,12 @@ class TermsView(BaseStaticPageView):
     template_name = "terms.html"
 
 
+class DeskDisplayView(BaseStaticPageView):
+    """How to build a desk price display from the free price endpoints (#58)."""
+
+    template_name = "desk_display.html"
+
+
 # # TAX
 @method_decorator(csrf_protect, name="dispatch")
 class ExportView(FormView):

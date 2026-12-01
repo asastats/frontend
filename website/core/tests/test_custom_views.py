@@ -45,6 +45,7 @@ from core.views import (
     AnsView,
     ASMPrivacyView,
     TermsView,
+    DeskDisplayView,
     BaseAddressView,
     BaseStaticPageView,
     BundleNameAddDisplay,
@@ -760,6 +761,22 @@ class TestTermsView:
 
     def test_core_views_termsview_sets_template_name(self):
         assert TermsView.template_name == "terms.html"
+
+
+class TestDeskDisplayView:
+    """Testing class for :class:`core.views.DeskDisplayView` (#58)."""
+
+    def test_core_views_deskdisplayview_is_a_static_page(self):
+        assert issubclass(DeskDisplayView, BaseStaticPageView)
+        assert DeskDisplayView.template_name == "desk_display.html"
+
+    def test_core_views_deskdisplayview_page_names_the_free_endpoints(self, client):
+        response = client.get("/how-to/desk-display/")
+        assert response.status_code == 200
+        content = response.content.decode()
+        assert "/api/vestige/assets/price?asset_ids=" in content
+        assert "/api/v2/prices/2582590415/daily/" in content
+        assert "Powered by ASA Stats" in content
 
 
 # # TAX
