@@ -81,7 +81,7 @@ from core.views import (
     export_download,
     html_file,
 )
-from utils.constants.tax import TAX_PROCESSING_NOTE
+from utils.constants.tax import TAX_CANCEL_FAILED_MESSAGE, TAX_PROCESSING_NOTE
 from utils.constants.core import ALGORAND_WALLETS
 from utils.constants.nameservice import NAME_SERVICE_MULTIPLE
 from utils.constants.users import (
@@ -1150,6 +1150,46 @@ class TestTaxAddressPostRefreshView(BasePostRefreshView):
         mocked_delete.assert_called_once_with(TEST_BUNDLE)
         mocked_success.assert_called_once_with(typ="refresh")
         mocked_response.assert_called_once_with(mocked_success.return_value)
+
+
+class TestTaxPostCancelView(BasePostRefreshView):
+    """Testing class for :meth:`core.views.ExportView.post` cancelling (#1063)."""
+
+    def setup_method(self):
+        self.request = RequestFactory().post("/submit/", {"cancel": "1"})
+
+    def _view(self, processing=True):
+        view = self.setup_view(ExportView(), self.request, TEST_BUNDLE.lower())
+        view._tax_data = {"processing_tax": True} if processing else {}
+        return view
+
+    def test_core_views_exportview_post_cancels_a_processing_export(self, mocker):
+        mocked_cancel = mocker.patch("core.views.cancel_export", return_value=True)
+        mocked_success = mocker.patch("core.views.ExportView.get_success_url")
+        mocked_response = mocker.patch("core.views.HttpResponseRedirect")
+        mocked_messages = mocker.patch("core.views.messages")
+        returned = self._view().post(self.request)
+        assert returned == mocked_response.return_value
+        mocked_cancel.assert_called_once_with(TEST_BUNDLE)
+        mocked_success.assert_called_once_with(typ="refresh")
+        mocked_messages.warning.assert_not_called()
+
+    def test_core_views_exportview_post_cancel_that_fails_warns(self, mocker):
+        mocker.patch("core.views.cancel_export", return_value=False)
+        mocker.patch("core.views.ExportView.get_success_url")
+        mocker.patch("core.views.HttpResponseRedirect")
+        mocked_messages = mocker.patch("core.views.messages")
+        self._view().post(self.request)
+        mocked_messages.warning.assert_called_once_with(
+            self.request, TAX_CANCEL_FAILED_MESSAGE
+        )
+
+    def test_core_views_exportview_post_cancel_when_nothing_processes(self, mocker):
+        mocked_cancel = mocker.patch("core.views.cancel_export")
+        mocked_post = mocker.patch("core.views.FormView.post")
+        returned = self._view(processing=False).post(self.request)
+        assert returned == mocked_post.return_value
+        mocked_cancel.assert_not_called()
 
 
 class TestTaxAddressPostDownloadView(BasePostDownloadView):

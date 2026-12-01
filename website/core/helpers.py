@@ -9,6 +9,7 @@ from django.core.exceptions import ValidationError
 from django.http import Http404
 
 from api.client import BackendError, export_status, pnl_state
+from api.client import cancel_export as _cancel_export
 from api.client import reset_export as _reset_export
 from api.client import start_export as _start_export
 from core.models import BundleName
@@ -263,6 +264,19 @@ def reset_export(url_value):
     return _reset_export(url_value)
 
 
+def cancel_export(url_value):
+    """Stop the export processing for `url_value`; return False when none was (#1063).
+
+    :param url_value: address or bundle value found in url
+    :type url_value: str
+    :return: Boolean
+    """
+    try:
+        return bool(_cancel_export(url_value).get("cancelled"))
+    except BackendError:
+        return False
+
+
 def start_export(url_value, addresses, request, **kwargs):
     """Start addresss processing task and record it.
 
@@ -275,7 +289,9 @@ def start_export(url_value, addresses, request, **kwargs):
     """
     _send_enqueued_messages(request, addresses)  # keep the open UX messaging
     options = {
-        key: kwargs[key] for key in ("provider", "use_mve", "non_zero") if key in kwargs
+        key: kwargs[key]
+        for key in ("provider", "use_mve", "non_zero", "group")
+        if kwargs.get(key) not in (None, "")
     }
     fiat = fiat_code_for_user(getattr(request, "user", None))
     if fiat != "USD":

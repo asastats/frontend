@@ -25,12 +25,27 @@ TAX_FORM_NON_ZERO_HELP_TEXT = (
     "with only non-zero entries (in USD)"
 )
 
+#: `group` choices; the values are the engine's `TAX_GROUP_PERIODS` plus "none" (#1063).
+TAX_FORM_GROUP_CHOICES = (
+    ("none", "No grouping"),
+    ("week", "Per week"),
+    ("month", "Per month"),
+)
+TAX_FORM_GROUP_HELP_TEXT = (
+    "Fewer rows for tax software that charges per row: network fees paid on their own, "
+    "and rewards, airdrops and other income that only arrive, become one row per week "
+    "or month for each kind and asset. Trades and pool moves are never grouped."
+)
+
 #: The processing screen's note; kept in step with TAX_DURATION_MESSAGE (issue #1063).
 TAX_PROCESSING_NOTE = (
     "This can take from a few minutes to many hours. The first report for an address "
     "fetches its whole history from the blockchain; later reports use the stored data. "
     "You can leave this page: when the report is ready, this page and the CSV export "
     "button on the address page offer the download."
+)
+TAX_CANCEL_FAILED_MESSAGE = (
+    "The report could not be cancelled; it may have just finished. Reload this page."
 )
 TAX_DURATION_MESSAGE = (
     "The procedure entails retrieving every address transaction and handling it "

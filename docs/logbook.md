@@ -8387,3 +8387,18 @@ button; only the script changes:
 - Each app under "Contracts and the reserve" gets a "Stakers" link to `/holders/<app id>/`, so the way in is an
   asset's run (ASASTATS lists the staking apps that hold it). Pact escrows get none: each escrow app has one farmer.
 - No new CSS classes (`link link-hover` is already in the stylesheet); no view or URL change.
+
+## core/views.py ExportView.post, snippets/taxprocessing.html, core/forms.py ExportForm.group - CSV export: cancel and grouping (2026-12-02)
+
+asastats/channel#1063, with engine 66e9673:
+- **Cancel:** the processing screen has a Cancel button (`#cancel_form`, `name="cancel"`). `ExportView.post` reads
+  it only while the status says processing, calls `api.client.cancel_export` (engine
+  `POST exports/<key>/cancel/`, canonicalised like the other export calls), and reloads the page, which then shows
+  the options form again. A 409 (it had just finished) or an unreachable engine shows a warning message. Any other
+  POST goes on to the form as before.
+- **Grouping:** `ExportForm.group` (none, week, month; default none) under Options, passed on by `start_export`
+  only when set. The engine merges lone network-fee rows and receive-only income rows per period (see the backend
+  logbook). `chosen_options` adds "Group small rows: Per week/month" to the options line; "none" adds nothing, so
+  earlier reports read as before.
+- **Fees:** nothing new on the website. Fees have been in the CSV since the engine's 2026-10-14 change; the
+  grouping is the answer to "Koinly charges per row".

@@ -314,7 +314,7 @@ def fetch_capabilities():
 def start_export(value, addresses, options=None):
     """Trigger backend CSV-export processing. `addresses` is authoritative.
 
-    `options` holds the export form's provider, use_mve and non_zero.
+    `options` holds the export form's provider, use_mve, non_zero and group.
     """
     return _request(
         "POST",
@@ -371,6 +371,11 @@ def reset_export(bundle):
     archive the reader asked to be rid of exactly where it was.
     """
     return _request("DELETE", f"/api/v2/exports/{canonical_bundle(bundle)}/").json()
+
+
+def cancel_export(bundle):
+    """Stop the export processing for ``bundle`` (#1063); canonicalised as above."""
+    return _request("POST", f"/api/v2/exports/{canonical_bundle(bundle)}/cancel/").json()
 
 
 def engine_request(scope, method, path, allowed_scopes, **kwargs):

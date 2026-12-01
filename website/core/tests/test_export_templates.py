@@ -220,3 +220,23 @@ def test_export_taxprocessing_shows_the_note_and_the_options():
 def test_export_taxprocessing_note_does_not_promise_an_alert():
     assert "alert" not in TAX_PROCESSING_NOTE
     assert "you will receive an alert" not in TAX_DURATION_MESSAGE
+
+
+def test_export_taxprocessing_offers_a_cancel():
+    rendered = render_to_string(
+        "snippets/taxprocessing.html",
+        {"url_value": "A" * 58, "processing_note": TAX_PROCESSING_NOTE},
+        request=RequestFactory().get("/"),
+    )
+    assert 'id="cancel_form"' in rendered
+    assert 'name="cancel" value="1"' in rendered
+    assert 'name="csrfmiddlewaretoken"' in rendered
+
+
+def test_export_taxprepare_offers_the_grouping():
+    from core.forms import ExportForm
+
+    rendered = render_to_string("snippets/taxprepare.html", {"form": ExportForm()})
+    assert 'name="group"' in rendered
+    assert "Group small rows" in rendered
+    assert '<option value="month">Per month</option>' in rendered

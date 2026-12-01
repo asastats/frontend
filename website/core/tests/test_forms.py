@@ -168,6 +168,24 @@ class TestExportForm:
             ("Worth amounts in", "EUR"),
         ]
 
+    def test_exportform_chosen_options_shows_a_grouping(self):
+        assert ExportForm.chosen_options({"provider": "koinly", "group": "month"})[-1] == (
+            "Group small rows",
+            "Per month",
+        )
+        for group in ("none", "", None):
+            labels = [label for label, _ in ExportForm.chosen_options({"group": group})]
+            assert "Group small rows" not in labels
+
+    def test_exportform_group_field(self):
+        form = ExportForm()
+        field = form.fields["group"]
+        assert isinstance(field, ChoiceField)
+        assert [value for value, _ in field.choices] == ["none", "week", "month"]
+        assert field.initial == "none" and field.required is False
+        assert ExportForm({"provider": "koinly", "group": "week"}).is_valid()
+        assert not ExportForm({"provider": "koinly", "group": "year"}).is_valid()
+
     def test_exportform_chosen_options_unknown_provider_is_shown_as_is(self):
         assert ExportForm.chosen_options({"provider": "other"})[0] == ("Format", "other")
 
@@ -243,7 +261,12 @@ class TestExportForm:
         form = ExportForm(data={"provider": "koinly", "use_mve": True, "non_zero": True})
         form.is_valid()
         returned = form.clean()
-        assert returned == {"provider": "koinly", "use_mve": True, "non_zero": True}
+        assert returned == {
+            "provider": "koinly",
+            "use_mve": True,
+            "non_zero": True,
+            "group": "",
+        }
 
     def test_exportform_clean_accepts_cointracking(self):
         form = ExportForm(

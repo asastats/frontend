@@ -58,6 +58,14 @@
       <p class="mt-1 pl-6 text-xs text-base-content/60">{{ form.non_zero.help_text|safe }}</p>
       {% endif %}
     </div>
+
+    <div>
+      <label class="text-sm" for="{{ form.group.id_for_label }}">{{ form.group.label }}</label>
+      <div class="mt-1">{{ form.group }}</div>
+      {% if form.group.help_text %}
+      <p class="mt-1 text-xs text-base-content/60">{{ form.group.help_text }}</p>
+      {% endif %}
+    </div>
   </fieldset>
 
   <p class="text-xs text-base-content/60">Worth amounts in {{ export_fiat|default:"USD" }}{% if export_fiat and export_fiat != "USD" %}, converted from USD at the European Central Bank's rate of each transaction's day{% endif %}. Your currency is set in your profile.</p>

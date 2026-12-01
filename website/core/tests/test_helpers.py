@@ -11,6 +11,7 @@ from django.http import Http404
 import core.helpers
 from api.client import BackendError
 from core.helpers import (
+    cancel_export,
     BUNDLE_SEPARATION_CHARS,
     INVALID_ADDRESS_TEXT,
     MAX_BUNDLE_SIZE,
@@ -409,6 +410,30 @@ class TestCoreHelpersTaxClientSideFunctions:
         mocked_start.assert_called_once_with(
             TEST_BUNDLE, "FOO", {"provider": "koinly", "use_mve": True, "non_zero": False}
         )
+
+    def test_core_helpers_start_export_passes_the_grouping(self, mocker):
+        mocker.patch("core.helpers._send_enqueued_messages")
+        mocked_start = mocker.patch("core.helpers._start_export")
+        start_export(
+            TEST_BUNDLE, "FOO", mocker.MagicMock(), provider="koinly", group="week"
+        )
+        mocked_start.assert_called_once_with(
+            TEST_BUNDLE, "FOO", {"provider": "koinly", "group": "week"}
+        )
+        mocked_start.reset_mock()
+        start_export(TEST_BUNDLE, "FOO", mocker.MagicMock(), provider="koinly", group="")
+        mocked_start.assert_called_once_with(TEST_BUNDLE, "FOO", {"provider": "koinly"})
+
+    def test_core_helpers_cancel_export(self, mocker):
+        mocked = mocker.patch(
+            "core.helpers._cancel_export", return_value={"cancelled": True}
+        )
+        assert cancel_export(TEST_BUNDLE) is True
+        mocked.assert_called_once_with(TEST_BUNDLE)
+        mocked.return_value = {}
+        assert cancel_export(TEST_BUNDLE) is False
+        mocked.side_effect = core.helpers.BackendError("409")
+        assert cancel_export(TEST_BUNDLE) is False
 
     def test_core_helpers_start_export_in_the_readers_fiat(self, mocker):
         mocker.patch("core.helpers._send_enqueued_messages")

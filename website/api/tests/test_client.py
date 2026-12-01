@@ -4,6 +4,7 @@ import pytest
 import requests
 
 from api.client import (
+    cancel_export,
     BackendError,
     _headers,
     _request,
@@ -575,6 +576,13 @@ class TestApiClientFunctions:
 
         mocked_canonical.assert_called_once_with("0" * 40)
         assert str(mocked_canonical.return_value) in mocked_request.call_args.args[1]
+
+    def test_api_client_cancel_export_posts_to_the_canonical_key(self, mocker):
+        mocker.patch("api.client.canonical_bundle", return_value="KEY")
+        mocked_request = mocker.patch("api.client._request")
+        returned = cancel_export("0" * 40)
+        mocked_request.assert_called_once_with("POST", "/api/v2/exports/KEY/cancel/")
+        assert returned == mocked_request.return_value.json.return_value
 
     def test_api_client_export_status_functionality(self, mocker):
         bundle = API_EXAMPLE_BUNDLE1

@@ -66,6 +66,7 @@ from core.forms import (
     UpdateUserForm,
 )
 from core.helpers import (
+    cancel_export,
     check_export_status,
     check_pnl_state,
     check_forbidden_addresses,
@@ -100,7 +101,7 @@ from utils.constants.core import (
     MAX_BUNDLE_SIZE,
 )
 from utils.constants.nameservice import NAME_SERVICE_MULTIPLE
-from utils.constants.tax import TAX_PROCESSING_NOTE
+from utils.constants.tax import TAX_CANCEL_FAILED_MESSAGE, TAX_PROCESSING_NOTE
 from utils.constants.users import (
     AUTHORIZATION_TRANSACTION_CONFIRMED_MESSAGE,
     AUTHORIZATION_TRANSACTION_ERROR_MESSAGE,
@@ -935,6 +936,21 @@ class ExportView(FormView):
 
         self._tax_data = check_export_status(url_value)
         return super().dispatch(request, *args, **kwargs)
+
+    def post(self, request, *args, **kwargs):
+        """Cancel a processing export on the processing screen's Cancel, else submit.
+
+        :param request: Django request object
+        :type request: :class:`django.http.HttpRequest`
+        :return: :class:`HttpResponseRedirect` or the form's response
+        """
+        if request.POST.get("cancel") and self._tax_data.get("processing_tax"):
+            url_value = self.args[0].upper()
+            if not cancel_export(url_value):
+                messages.warning(request, TAX_CANCEL_FAILED_MESSAGE)
+            return HttpResponseRedirect(self.get_success_url(typ="refresh"))
+
+        return super().post(request, *args, **kwargs)
 
     def form_invalid(self, form):
         """Show errors or redirect to success url if user wants refreshed data.

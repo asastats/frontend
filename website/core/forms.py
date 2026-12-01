@@ -26,6 +26,8 @@ from core.signals import user_deactivated
 from utils.constants.core import INVALID_ADDRESS_TEXT, MAX_BUNDLE_SIZE
 from utils.constants.tax import (
     TAX_FORM_COINTRACKING_HELP_TEXT,
+    TAX_FORM_GROUP_CHOICES,
+    TAX_FORM_GROUP_HELP_TEXT,
     TAX_FORM_IMPLEMENTED_PROVIDERS,
     TAX_FORM_NON_ZERO_HELP_TEXT,
     TAX_FORM_NOT_IMPLEMENTED_ERROR,
@@ -141,12 +143,20 @@ class ExportForm(Form):
         label="Include CSV file with non-zero values",
         help_text=TAX_FORM_NON_ZERO_HELP_TEXT,
     )
+    group = ChoiceField(
+        required=False,
+        label="Group small rows",
+        choices=TAX_FORM_GROUP_CHOICES,
+        initial="none",
+        widget=Select(attrs={"class": "select select-sm w-full"}),
+        help_text=TAX_FORM_GROUP_HELP_TEXT,
+    )
 
     @classmethod
     def chosen_options(cls, options):
         """Return the export's chosen `options` as ``(label, value)`` pairs (#1063).
 
-        :param options: the engine's stored ``{provider, use_mve, non_zero, fiat}``
+        :param options: the engine's stored ``{provider, use_mve, non_zero, fiat, group}``
         :type options: dict or None
         :return: list
         """
@@ -161,6 +171,13 @@ class ExportForm(Form):
             )
         if options.get("fiat"):
             pairs.append(("Worth amounts in", options["fiat"]))
+        if options.get("group") in ("week", "month"):
+            pairs.append(
+                (
+                    cls.base_fields["group"].label,
+                    dict(TAX_FORM_GROUP_CHOICES)[options["group"]],
+                )
+            )
         return pairs
 
     def clean(self):
