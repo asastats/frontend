@@ -135,3 +135,20 @@ class TestLpFarmsLine:
         for prog in (_prog(FARM), _prog(source, FARM)):
             for html in (_classic_raw(prog), _dynamic_raw(prog)):
                 assert "data-farms-lp" not in html
+
+
+class TestLpHoldersLink:
+    """An LP position links to its LP token's top holders page (#1464, #1465)."""
+
+    def test_both_layouts_link_the_lp_tokens_holders_page(self):
+        for html in (_classic_raw(_prog(SOURCE, FARM)), _dynamic_raw(_prog(SOURCE, FARM))):
+            assert html.count('href="/holders/2741116468/"') == 1
+            assert 'data-holders-lp="2741116468"' in html
+            assert "Top holders of this pool" in _text(html)
+
+    def test_no_lp_token_no_holders_link(self):
+        source = {key: value for key, value in SOURCE.items() if key != "id"}
+        for prog in (_prog(FARM), _prog(source, FARM)):
+            for html in (_classic_raw(prog), _dynamic_raw(prog)):
+                assert "data-holders-lp" not in html
+                assert "Top holders of this pool" not in _text(html)

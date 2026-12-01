@@ -100,6 +100,7 @@
           {% for ld in prog.linked %}{% if ld.text == "Source LP token" and ld.id %}
             {# `staking.js` fills `[data-farms-list]` on the row's first open and badges an ended `[data-farm-line]`; `data-farms-idle`: some of the LP token is in the wallet. #}
             <div class="text-sm text-base-content/70" data-farms-lp="{{ ld.id }}"{% if ld.balance %} data-farms-idle{% endif %}>Open farms: <span data-farms-list>&hellip;</span></div>
+            <div class="text-sm text-base-content/70"><a class="link link-hover" href="{% url 'holders' ld.id %}" data-holders-lp="{{ ld.id }}">Top holders of this pool</a></div>
           {% endif %}{% endfor %}
 
           {% comment %} The amount line: an accented label for Balance, "Type:

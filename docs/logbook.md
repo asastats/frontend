@@ -8365,3 +8365,13 @@ alert" to stand out, and apple31415 (2025-01) for the chosen options on the proc
   no line.
 - Not built: cancelling a running export (needs an engine endpoint), a network fees option, grouping small
   transactions. They are questions for the user (`asastats_work/user_requests/github-issues/ANALYSIS-2026-12-01.md`).
+
+## website/templates/snippets/asas/program.html, snippets/dynamic/position.html - "Top holders of this pool" (2026-12-01)
+
+Issues asastats/channel#1464 and #1465 ("top accounts in a pool/farm", a bundle of a pool's top contributors) are
+answered by `/holders/<LP token id>/` since engine fd36aa4, but nothing on the site led there: the "Top holders"
+link sits in an asset's row, and an LP position is shown under the pool's two assets, never as an LP token row. An
+LP position now links to its LP token's page from the engine's "Source LP token" linked item, the same item the
+"Open farms" line uses, in both designs. The link is shown to everybody (address pages are cached per layout, not
+per reader); the holders page itself tells lower tiers which tiers include it. A pool shows the link once per side,
+so the ALGO row and the other asset's row both carry it.

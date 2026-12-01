@@ -149,6 +149,15 @@ class StakingMixin:
         self.assertEqual(
             self.browser.find_elements(By.CSS_SELECTOR, "#f0 .farms-ended"), []
         )
+        # Each LP position links to its pool's top holders (#1464).
+        links = self.browser.find_elements(By.CSS_SELECTOR, "#f0 [data-holders-lp]")
+        self.assertEqual(
+            {link.get_attribute("data-holders-lp") for link in links}, expected
+        )
+        for link in links:
+            lp = link.get_attribute("data-holders-lp")
+            self.assertTrue(link.get_attribute("href").endswith(f"/holders/{lp}/"))
+            self.assertEqual(link.text, "Top holders of this pool")
         self.assertEqual(self.javascript_errors(), [])
 
 
