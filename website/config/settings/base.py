@@ -448,6 +448,7 @@ REST_FRAMEWORK = {
         "watchlist": "60/min",  # watchlist prices and its asset search (per user)
         "consensus": "30/min",  # ALGO row's consensus line (per user, else per IP)
         "optins": "60/min",  # "Applications" section, one address each (per user)
+        "holders": "60/min",  # top holders page: data, run, bundle (per user)
     },
 }
 

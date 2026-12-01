@@ -9,6 +9,7 @@ from api.client import (
     _request,
     account_consensus,
     account_optins,
+    asset_holders,
     asset_staking,
     asset_supply,
     download_export,
@@ -23,6 +24,7 @@ from api.client import (
     pnl_state,
     price_candles,
     prices_latest,
+    queue_asset_holders,
     reset_export,
     start_export,
 )
@@ -217,6 +219,33 @@ class TestApiClientFunctions:
         assert asset_staking(0) == {"options": []}
         mocked_request.assert_called_once_with(
             "GET", "/api/v2/internal/assets/0/staking/"
+        )
+
+    # # asset_holders
+    def test_api_client_asset_holders_functionality(self, mocker):
+        mocked_request = mocker.patch("api.client._request")
+        mocked_request.return_value.json.return_value = {"state": "running"}
+        assert asset_holders(386192725) == {"state": "running"}
+        mocked_request.assert_called_once_with(
+            "GET", "/api/v2/internal/assets/386192725/holders/"
+        )
+
+    def test_api_client_asset_holders_404_is_none(self, mocker):
+        mocker.patch("api.client._request", side_effect=BackendError("x", status_code=404))
+        assert asset_holders(1) == {"state": "none"}
+
+    def test_api_client_asset_holders_other_errors_raise(self, mocker):
+        mocker.patch("api.client._request", side_effect=BackendError("x", status_code=503))
+        with pytest.raises(BackendError):
+            asset_holders(1)
+
+    # # queue_asset_holders
+    def test_api_client_queue_asset_holders_functionality(self, mocker):
+        mocked_request = mocker.patch("api.client._request")
+        mocked_request.return_value.json.return_value = {"state": "queued"}
+        assert queue_asset_holders(386192725) == {"state": "queued"}
+        mocked_request.assert_called_once_with(
+            "POST", "/api/v2/internal/assets/386192725/holders/"
         )
 
     # # account_consensus

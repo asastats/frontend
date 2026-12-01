@@ -143,6 +143,18 @@ class TestCoreUrls:
         assert url.lookup_str == "core.views_staking.IdleFarmsView"
         assert url.name == "idle_farms"
 
+    def test_core_urls_holders(self):
+        for pattern, view, name in (
+            ("holders/<int:asset_id>/", "HoldersPageView", "holders"),
+            ("holders/<int:asset_id>/data/", "HoldersDataView", "holders_data"),
+            ("holders/<int:asset_id>/run/", "HoldersRunView", "holders_run"),
+            ("holders/<int:asset_id>/bundle/", "HoldersBundleView", "holders_bundle"),
+        ):
+            url = self._url_from_pattern(pattern)
+            assert isinstance(url, URLPattern)
+            assert url.lookup_str == f"core.views_holders.{view}"
+            assert url.name == name
+
     def test_core_urls_watchlist(self):
         url = self._url_from_pattern("watchlist/assets/")
         assert isinstance(url, URLPattern)
@@ -385,7 +397,7 @@ class TestCoreUrls:
         assert url.name == "alerts_service_worker"
 
     def test_core_urls_patterns_count(self):
-        assert len(urls.urlpatterns) == 58
+        assert len(urls.urlpatterns) == 62
 
 
 class RootAssetUrlTest(TestCase):

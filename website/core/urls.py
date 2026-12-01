@@ -5,6 +5,12 @@ from django.urls import path, re_path
 
 from core import views as core_views
 from core.views_display import DisplayChoicesView
+from core.views_holders import (
+    HoldersBundleView,
+    HoldersDataView,
+    HoldersPageView,
+    HoldersRunView,
+)
 from core.views_nfd import NfdNamesView
 from core.views_notices import NoticesView
 from core.views_staking import IdleFarmsView
@@ -195,6 +201,13 @@ urlpatterns = [
     path("notices/active/", NoticesView.as_view(), name="notices"),
     # `staking.js`'s idle badge, signed-in readers; two segments, as above.
     path("staking/idle/", IdleFarmsView.as_view(), name="idle_farms"),
+    # Top holders (#26): the page, and `holders.js`'s JSON; two segments or more.
+    path("holders/<int:asset_id>/", HoldersPageView.as_view(), name="holders"),
+    path("holders/<int:asset_id>/data/", HoldersDataView.as_view(), name="holders_data"),
+    path("holders/<int:asset_id>/run/", HoldersRunView.as_view(), name="holders_run"),
+    path(
+        "holders/<int:asset_id>/bundle/", HoldersBundleView.as_view(), name="holders_bundle"
+    ),
     # `watchlist.js`, signed-in readers; two segments, as above.
     path("watchlist/assets/", WatchlistView.as_view(), name="watchlist"),
     path("watchlist/remove/", WatchlistRemoveView.as_view(), name="watchlist_remove"),

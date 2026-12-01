@@ -396,6 +396,19 @@ class TestProfileModel:
     def test_profile_model_watchlist_size_follows_the_tier(self, permission, size):
         assert Profile(permission=permission).watchlist_size() == size
 
+    @pytest.mark.parametrize(
+        "permission,runs",
+        [
+            (0, 0),
+            (2_329_968_943, 0),
+            (23_299_689_438, 0),
+            (258_885_438_200, 3),
+            (3_236_067_977_500, 20),
+        ],
+    )
+    def test_profile_model_top_holders_runs_limit_follows_the_tier(self, permission, runs):
+        assert Profile(permission=permission).top_holders_runs_limit() == runs
+
     # # update_authorized
     @pytest.mark.django_db
     def test_profile_model_update_authorized_records_and_refreshes(self, mocker):

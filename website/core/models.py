@@ -28,6 +28,7 @@ from utils.constants.users import (
     SUBSCRIPTION_TIER_PERMISSIONS,
     SUBSCRIPTION_TIER_PUBLIC_BUNDLE_NAMES_COUNT,
     SYSTEM_RESERVED_URL_PATH_ERROR,
+    TOP_HOLDERS_RUNS_PER_TIER,
     WATCHLIST_SIZE_PER_TIER,
     WEBSOCKET_CONNECTIONS_PER_TIER,
 )
@@ -269,6 +270,13 @@ class Profile(models.Model):
         :return: int
         """
         return WEBSOCKET_CONNECTIONS_PER_TIER.get(self.tier_name(), 0)
+
+    def top_holders_runs_limit(self):
+        """Return how many new assets' top holders this profile may run a day (#26).
+
+        :return: int
+        """
+        return TOP_HOLDERS_RUNS_PER_TIER.get(self.tier_name(), 0)
 
     def can_view_nfd_names(self):
         """Return True if the user sees NFD names under the page's addresses.

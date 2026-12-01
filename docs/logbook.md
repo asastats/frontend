@@ -8284,3 +8284,45 @@ unrelated: the failing upstream in every line is the gunicorn socket.
 Fix: the task chowns openresty's five `*_temp` directories to `webapp_user`,
 recursively, on every run. The server was fixed by hand the same way first.
 Diagnosis script: workspace `asastats_logs/bugs/truncation-check.sh`.
+
+## website/core/views_holders.py - top holders page (requests #26, #28, #20; 2026-12-01)
+
+`/holders/<asset id>/` lists an asset's top 100 holders from the engine's run
+(`internal/assets/<id>/holders/`, engine `core/holders.py`; backend logbook
+2026-12-01). Each holder's amount counts the asset in its wallet and through
+pools, farms, staking and lending; pools, app accounts and the reserve are
+looked through and listed apart, never ranked.
+
+Decisions (user, 2026-11-30 and 2026-12-01; `asastats_work/user_requests/b3-holders/PLAN.md`):
+Professional and Cluster only; a run is queued, never on page load; a run of
+an asset nobody ran this week counts against the reader's day (Professional 3,
+Cluster 20, `TOP_HOLDERS_RUNS_PER_TIER`); a stored run is free to view; no
+labels or NFD names for holders.
+
+How it is built, following the C1/B1 pattern (`core/views_wallets.py`): the
+page is cached and shared, so `HoldersPageView` renders the same markup for
+everyone and `static/js/holders.js` asks the JSON views, which check the tier
+and the `holders` throttle (60/min per user). Every route has two segments or
+more, because one-segment URLs fall under nginx `zone=main` (4r/m).
+
+- `data/` (GET): the engine's answer ("ready" with the run, "running", or
+  "none" from the engine's 404) plus `runs_left` and a CSRF token for the
+  POSTs.
+- `run/` (POST): a stored or running run is answered without counting; past
+  the allowance is 429 `quota`; the allowance is counted only when the engine
+  answers "queued", so a reader who loses the race to another reader is not
+  charged. The count is Redis `thq:<user id>:<UTC day>`, kept two days.
+- `bundle/` (POST, #20): saves the holders as the reader's private bundle
+  `top-holders-<asset id>`, cut at the bundle size limit that bundle would
+  have, refreshed in place when it exists. No free bundle slot is 409
+  `slots`. When the same address set is already saved under another name
+  (`unique_profile_bundle`), that bundle is returned instead.
+
+## website/static/js/holders.js - top holders page script (2026-12-01)
+
+Fills `#holders` from `data-holders` and clones `#holders-row` and
+`#holders-contract` from `templates/holders.html`, where Tailwind can see
+their classes. While a run is "running" or "queued" it asks again every 15 s.
+Amounts come in base units and are shown in whole tokens using the run's
+`decimals`; shares are of the circulating supply. jest covers it at 100%
+(`javascript_tests/holders.test.js`, which reads the template's section).

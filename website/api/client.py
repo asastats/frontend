@@ -182,6 +182,34 @@ def asset_staking(asset_id):
     return _request("GET", f"/api/v2/internal/assets/{int(asset_id)}/staking/").json()
 
 
+def asset_holders(asset_id):
+    """Return the engine's top holders run of `asset_id` and its ``state`` (#26).
+
+    "ready" carries the run, "running" nothing else; an asset never run is
+    ``{"state": "none"}``, which the engine answers with a 404.
+
+    :param asset_id: Algorand standard asset identifier
+    :type asset_id: int
+    :return: dict
+    """
+    try:
+        return _request("GET", f"/api/v2/internal/assets/{int(asset_id)}/holders/").json()
+    except BackendError as error:
+        if error.status_code == 404:
+            return {"state": "none"}
+        raise
+
+
+def queue_asset_holders(asset_id):
+    """Ask the engine for a top holders run of `asset_id`; "queued" is a new one.
+
+    :param asset_id: Algorand standard asset identifier
+    :type asset_id: int
+    :return: dict
+    """
+    return _request("POST", f"/api/v2/internal/assets/{int(asset_id)}/holders/").json()
+
+
 def account_consensus(addresses, proposals=False):
     """Return the engine's consensus participation of `addresses` (#32).
 
