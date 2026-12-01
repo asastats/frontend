@@ -9,6 +9,7 @@ from django.contrib.auth import get_user_model
 from selenium.webdriver.common.by import By
 
 from core.models import BundleName
+from core.tests.test_views_holders import FakeRedis
 from utils.constants.users import SUBSCRIPTION_TIER_PERMISSIONS
 
 from .base import FunctionalTest
@@ -40,11 +41,24 @@ READY = {
 }
 
 
+#: One in-memory quota store per test, so a day's count never leaks between runs.
+_QUOTA = {}
+
+
+def _quota():
+    return _QUOTA.setdefault("store", FakeRedis())
+
+
+@mock.patch(f"{VIEWS}.redis_instance", side_effect=_quota)
 @mock.patch("core.context_processors.fetch_capabilities", return_value={})
 @mock.patch(f"{VIEWS}.queue_asset_holders", return_value={"state": "queued"})
 @mock.patch(f"{VIEWS}.asset_holders")
 class HoldersPageTest(MoneyPageMixin, FunctionalTest):
     """A Professional reader runs an asset's top holders and saves them as a bundle."""
+
+    def setUp(self):
+        super().setUp()
+        _QUOTA.clear()
 
     def note(self):
         return self.browser.find_element(By.CSS_SELECTOR, "[data-holders-note]")
@@ -98,12 +112,14 @@ class HoldersPageTest(MoneyPageMixin, FunctionalTest):
         heading = self.browser.find_element(By.CSS_SELECTOR, "[data-holders-asset]")
         self.assertEqual(heading.get_attribute("textContent"), f"ASASTATS #{ASSET}")
 
-        # She saves the holders as a bundle and lands on it.
+        # She saves the holders as a bundle and lands on it (a name redirects to its hash).
         self.browser.find_element(By.CSS_SELECTOR, "[data-holders-bundle-button]").click()
-        self.wait_until(
-            lambda: self.browser.current_url.endswith(f"/top-holders-{ASSET}"), 10
-        )
         profile = get_user_model().objects.get(username="holly-pro@example.com").profile
+        self.wait_until(lambda: BundleName.objects.filter(profile=profile).exists(), 10)
         bundlename = BundleName.objects.get(profile=profile)
+        self.assertEqual(bundlename.name, f"top-holders-{ASSET}")
         self.assertEqual(bundlename.addresses, f"{HOLDER1} {HOLDER2}")
+        self.wait_until(
+            lambda: self.browser.current_url.endswith(f"/{bundlename.bundle}"), 10
+        )
         self.assertEqual(self.javascript_errors(), [])
