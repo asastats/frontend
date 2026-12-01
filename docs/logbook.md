@@ -8424,3 +8424,18 @@ only, as the plan proposed and the user agreed (BACKLOG-PLAN section 8, 2026-12-
   published, and nobody has one to test with. Add it under `static/desk-display/` once someone does.
 - **No hardware sale, no holder eligibility:** business decisions (stock, shipping, support), and payments would be
   in ASASTATS only.
+
+## api/value.py - Maximum Value Engine value of an asset amount (2026-12-02)
+
+Wiki request #48 (DragMZ, 2022): `GET /api/v2/asas/<id>/value/?amount=<base units>&currency=algo|usd`, over engine
+56454b9's `internal/assets/<id>/value/`. It answers `{asset_id, amount, currency, value, proxy, venues: [{name,
+amount, value}]}`: what selling the amount is worth now, split across the pools the way the portfolio values
+holdings. The schema description says how it differs from the spot price (`api/vestige/assets/price`) and from a
+router quote (no fees, limits or discount).
+- **Tiers:** JWT or server key with `CanAccessApiPermission` and the default v2 throttles, like the rest of API v2
+  (Asastatser and up once `API_TIER_ENFORCED` is on), as the plan proposed and the user agreed (BACKLOG-PLAN
+  section 8, 2026-12-01). No free variant.
+- **USD:** ALGO's latest USD price from `internal/prices/latest`, multiplied in here; 503 when there is none.
+  The engine does not give USD because the router's price map is per process (see the backend logbook).
+- **No cache:** the request was "near real time"; the engine reads live pools.
+- `integration_tests/test_value_integration.py` needs the engine change in `~/dev/backend/engine` first.

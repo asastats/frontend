@@ -509,6 +509,42 @@ SUPPLY_PARAMETERS = [
     )
 ]
 
+VALUE_CURRENCIES = ("algo", "usd")
+VALUE_UNAVAILABLE_TEXT = "Values are unavailable."
+VALUE_DESCRIPTION = (
+    "Return what selling `amount` of an asset is worth now, through the Maximum "
+    "Value Engine: the amount is split across the asset's pools so the total "
+    "received is as high as it can be, and `venues` lists each pool's part. This "
+    "is the rule ASA Stats values holdings with. It is not a swap quote: network "
+    "fees, transaction limits and router discounts are left out. For the spot "
+    "price of one unit use `/api/vestige/assets/price`.\n\n"
+    "`amount` is in base units (the asset's smallest unit). `currency` is `algo` "
+    "(default) or `usd`; USD uses ALGO's latest USD price. LP tokens are worth 0 "
+    "here, as on the address page. Pools are read live, without caching."
+)
+VALUE_PARAMETERS = [
+    OpenApiParameter(
+        name="asset_id",
+        location=OpenApiParameter.PATH,
+        description="Asset identifier, not ALGO.",
+        type=OpenApiTypes.INT,
+    ),
+    OpenApiParameter(
+        name="amount",
+        location=OpenApiParameter.QUERY,
+        description="Amount to value, in base units.",
+        type=OpenApiTypes.INT,
+        required=True,
+    ),
+    OpenApiParameter(
+        name="currency",
+        location=OpenApiParameter.QUERY,
+        description="`algo` (default) or `usd`.",
+        type=OpenApiTypes.STR,
+        required=False,
+    ),
+]
+
 #: The engine rebuilds its index hourly (docs/logbook.md, api/staking.py).
 STAKING_CACHE_SECONDS = 900
 STAKING_UNAVAILABLE_TEXT = "Staking options are unavailable."

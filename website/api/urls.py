@@ -12,7 +12,7 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView,
 )
 
-from api import prices, staking, supply
+from api import prices, staking, supply, value
 from api import views as api_views
 
 
@@ -108,6 +108,11 @@ urlpatterns = [
         "asas/<int:asset_id>/staking/",
         staking.AssetStakingView.as_view(),
         name="api_v2_asas_staking",
+    ),
+    path(
+        "asas/<int:asset_id>/value/",
+        value.AssetValueView.as_view(),
+        name="api_v2_asas_value",
     ),
     ## API
     re_path(r"$", api_views.RawPostView.as_view(), name="api_v2_raw"),

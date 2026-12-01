@@ -895,6 +895,25 @@ class AssetSupplySerializer(Serializer):
     burned = CharField(allow_null=True)
 
 
+class AssetValueVenueSerializer(Serializer):
+    """One pool's part of a Maximum Value Engine value, for the schema."""
+
+    name = CharField()
+    amount = IntegerField()
+    value = FloatField()
+
+
+class AssetValueSerializer(Serializer):
+    """An asset amount's Maximum Value Engine value (#48), for the schema."""
+
+    asset_id = IntegerField()
+    amount = IntegerField()
+    currency = CharField()
+    value = FloatField()
+    proxy = BooleanField()
+    venues = AssetValueVenueSerializer(many=True)
+
+
 class StakingOptionSerializer(Serializer):
     """Describe one open staking pool, for the schema.
 
