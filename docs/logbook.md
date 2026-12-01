@@ -8460,3 +8460,10 @@ not ready. The text says wash trades are not filtered and what is dropped instea
   `.stats` and `test_stylesheet_build` asked for a rebuild.
 - Collection names are plain text: the site has no collection page to link to.
 - `integration_tests/test_nft_market_integration.py` needs the engine change in `~/dev/backend/engine` first.
+
+## templates/features.html - Top Holders wording after a no-ai-slop pass (2026-12-02)
+
+41a322d's four bullets went live on 2026-12-01 without the pass. Rewritten at the user's request: two short
+sentences instead of one long clause, "never ranked" instead of "looked through ... listed apart", a bullet for LP
+pools (095c785) and staking apps (2d4a8cc), and "assets or apps" in the allowance, since an app's stakers count
+against the same daily allowance. The Subscriptions page's "Top holders: 3 new assets a day" is unchanged.
