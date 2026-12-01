@@ -12,8 +12,8 @@
          data-holders-run="{% url 'holders_run' asset_id %}"
          data-holders-bundle="{% url 'holders_bundle' asset_id %}">
   <header class="mb-6">
-    <h1 class="text-2xl font-semibold">Top holders <span class="text-base-content/60" data-holders-asset>#{{ asset_id }}</span></h1>
-    <p class="mt-2 text-sm text-base-content/70">Each holder's amount counts the asset in its wallet and what it holds through pools, farms, staking and lending. Pools and other contracts are looked through to the accounts behind them and listed apart.</p>
+    <h1 class="text-2xl font-semibold"><span data-holders-title>Top holders</span> <span class="text-base-content/60" data-holders-asset>#{{ asset_id }}</span></h1>
+    <p class="mt-2 text-sm text-base-content/70" data-holders-intro>Each holder's amount counts the asset in its wallet and what it holds through pools, farms, staking and lending. Pools and other contracts are looked through to the accounts behind them and listed apart.</p>
   </header>
 
   <p class="text-sm text-base-content/70" data-holders-note>Loading&hellip;</p>
@@ -24,7 +24,7 @@
   </div>
 
   <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:grid-cols-4" hidden data-holders-summary>
-    <dt class="text-base-content/60">Circulating supply</dt><dd class="tabular-nums" data-holders-circulating></dd>
+    <dt class="text-base-content/60" data-holders-circulating-label>Circulating supply</dt><dd class="tabular-nums" data-holders-circulating></dd>
     <dt class="text-base-content/60">Found in holders</dt><dd class="tabular-nums" data-holders-resolved></dd>
     <dt class="text-base-content/60">Accounts valued</dt><dd class="tabular-nums" data-holders-candidates></dd>
     <dt class="text-base-content/60">Updated</dt><dd data-holders-updated></dd>
@@ -59,7 +59,7 @@
     </tr>
   </template>
   <template id="holders-contract">
-    <li class="flex flex-wrap gap-x-3"><a class="link link-hover break-all" data-contract-address></a><span data-contract-kind></span><span class="tabular-nums text-base-content/70" data-contract-amount></span></li>
+    <li class="flex flex-wrap gap-x-3"><a class="link link-hover break-all" data-contract-address></a><span data-contract-kind></span><span class="tabular-nums text-base-content/70" data-contract-amount></span><a class="link link-hover" hidden data-contract-stakers>Stakers</a></li>
   </template>
 </section>
 {% endblock %}

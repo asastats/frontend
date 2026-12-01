@@ -308,4 +308,52 @@ describe("holders.js", () => {
     Holders.onClick({ target: { parentElement: null } });
     expect(global.fetch).toHaveBeenCalledTimes(2);
   });
+
+  test("an app's stakers: heading, labels and no contracts", () => {
+    page();
+    global.fetch = jest.fn(() => answer({}));
+    Holders.init();
+    Holders.render({
+      ...READY,
+      reserve: null,
+      contracts: [],
+      app: { id: 2559394617, provider: "compx", address: B, cut: false },
+      unit: "COMPX",
+    });
+    expect(part("holders-title").textContent).toBe("Top stakers");
+    expect(part("holders-asset").textContent).toBe("compx app 2559394617 · COMPX");
+    expect(part("holders-intro").textContent).toContain("staked in this app");
+    expect(part("holders-circulating-label").textContent).toBe("Staked");
+    expect(part("holders-contracts").hidden).toBe(true);
+    expect(part("holders-note").textContent).toBe("");
+  });
+
+  test("an app without a provider or a unit, and nobody staked", () => {
+    page();
+    global.fetch = jest.fn(() => answer({}));
+    Holders.init();
+    Holders.render({ ...READY, reserve: null, contracts: [], holders: [], unit: "", name: "", app: { id: 9, provider: null } });
+    expect(part("holders-asset").textContent).toBe("app 9");
+    expect(part("holders-note").textContent).toBe("No stakers found.");
+    expect(part("holders-bundle-button").hidden).toBe(true);
+  });
+
+  test("apps among the contracts link to their stakers, escrows and pools do not", () => {
+    page();
+    global.fetch = jest.fn(() => answer({}));
+    Holders.init();
+    Holders.render({
+      ...READY,
+      reserve: null,
+      contracts: [
+        { address: A, kind: "app", app: 1500, provider: "pact farm", lp_tokens: [], amount: 0, cut: false },
+        { address: B, kind: "app", app: 1600, provider: "pact escrow", lp_tokens: [], amount: 5, cut: false },
+        { address: B, kind: "pool", app: null, provider: null, lp_tokens: [7], amount: 3, cut: false },
+      ],
+    });
+    const links = [...document.querySelectorAll("[data-contract-stakers]")];
+    expect(links.map((link) => link.hidden)).toEqual([false, true, true]);
+    expect(links[0].getAttribute("href")).toBe("/holders/1500/");
+    expect(part("holders-title").textContent).toBe("Top holders");
+  });
 });

@@ -23,7 +23,12 @@
     unknown: "Top holders are for assets, not ALGO.",
     throttled: "Too many requests; try again in a minute.",
     error: "Top holders are unavailable right now.",
+    stakersIntro:
+      "The accounts with the most staked in this app, as each account's page shows it. Share is of the total these accounts stake.",
   };
+
+  /** App ids whose stakers are one escrow each: no "Stakers" link. */
+  var NO_STAKERS_LINK = ["pact escrow"];
 
   var NUMBER = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
 
@@ -142,13 +147,35 @@
     node.querySelector("[data-contract-amount]").textContent = contract.amount
       ? tokens(contract.amount, result.decimals)
       : "";
+    if (contract.kind === "app" && contract.app && NO_STAKERS_LINK.indexOf(contract.provider) === -1) {
+      var stakers = node.querySelector("[data-contract-stakers]");
+      stakers.setAttribute("href", "/holders/" + contract.app + "/");
+      stakers.hidden = false;
+    }
     return node;
+  }
+
+  /**
+   * The heading and labels of an asset's run, or of an app's stakers.
+   * @param {Object} result - a "ready" answer; `app` is set for an app's stakers.
+   */
+  function heading(result) {
+    var label = result.unit || result.name || "";
+    var app = result.app;
+    if (!app) {
+      part("holders-asset").textContent = (label ? label + " " : "") + "#" + result.asset_id;
+      return;
+    }
+    part("holders-title").textContent = "Top stakers";
+    part("holders-asset").textContent =
+      (app.provider ? app.provider + " " : "") + "app " + app.id + (label ? " · " + label : "");
+    part("holders-intro").textContent = MESSAGES.stakersIntro;
+    part("holders-circulating-label").textContent = "Staked";
   }
 
   /** @param {Object} result - a "ready" answer. */
   function render(result) {
-    var label = result.unit || result.name || "";
-    part("holders-asset").textContent = (label ? label + " " : "") + "#" + result.asset_id;
+    heading(result);
     part("holders-circulating").textContent = tokens(result.circulating, result.decimals);
     part("holders-resolved").textContent = share(result.resolved, result.circulating);
     part("holders-candidates").textContent =
@@ -173,7 +200,7 @@
     part("holders-contracts-count").textContent = contracts.length ? "(" + contracts.length + ")" : "";
     part("holders-contracts").hidden = contracts.length === 0;
 
-    note((result.holders || []).length ? "" : "No holders found.");
+    note((result.holders || []).length ? "" : result.app ? "No stakers found." : "No holders found.");
     part("holders-bundle-button").hidden = !(result.holders || []).length;
     part("holders-run-button").hidden = true;
   }

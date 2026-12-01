@@ -8375,3 +8375,15 @@ LP position now links to its LP token's page from the engine's "Source LP token"
 "Open farms" line uses, in both designs. The link is shown to everybody (address pages are cached per layout, not
 per reader); the holders page itself tells lower tiers which tiers include it. A pool shows the link once per side,
 so the ALGO row and the other asset's row both carry it.
+
+## static/js/holders.js, templates/holders.html - top stakers of an app (2026-12-02)
+
+asastats/channel#1464 and #1465, "stakers of app X". The engine (4b54412) answers an app id on the same
+`internal/assets/<id>/holders/` route with the app's stakers and an `app` block, because assets and apps share one
+id counter on Algorand. So `/holders/<app id>/` is the stakers page, with the same views, allowance and bundle
+button; only the script changes:
+- `heading()`: with `result.app`, the title reads "Top stakers", the label "<provider> app <id> · <unit>", the
+  intro explains the share, and "Circulating supply" becomes "Staked". An empty run says "No stakers found."
+- Each app under "Contracts and the reserve" gets a "Stakers" link to `/holders/<app id>/`, so the way in is an
+  asset's run (ASASTATS lists the staking apps that hold it). Pact escrows get none: each escrow app has one farmer.
+- No new CSS classes (`link link-hover` is already in the stylesheet); no view or URL change.
