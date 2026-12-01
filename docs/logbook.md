@@ -8402,3 +8402,13 @@ asastats/channel#1063, with engine 66e9673:
   earlier reports read as before.
 - **Fees:** nothing new on the website. Fees have been in the CSV since the engine's 2026-10-14 change; the
   grouping is the answer to "Koinly charges per row".
+
+## core/templatetags/core_extras.py nft_counts, snippets/nfts.html, snippets/dynamic/nfts.html - NFT counts line (2026-12-02)
+
+Wiki request #29 (pin.algo, 2022-12): "a total number of NFTs, NFDs, and other selectable entries". The NFT section
+heading showed the number of collections only. It now reads "1,234 NFTs in 56 collections · 12 NFDs" in both
+designs (`data-nft-counts`), from the collections' `amount`. NFDs are the collections the engine names "NFD ..."
+(`nft/collection.py`), counted apart and left out of the collection count. Computed at render time from the page's
+own data, so the shared page cache is fine. Free for everyone, as the plan proposed and the user agreed
+(BACKLOG-PLAN section 8, 2026-12-01). "Other selectable entries" is not built: no reader asked for a choice of what
+to count. In design 1 the heading is uppercase, so the line is too; `normal-case` would need a stylesheet rebuild.

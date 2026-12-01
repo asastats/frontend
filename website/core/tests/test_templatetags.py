@@ -4,6 +4,7 @@ import pytest
 from django.conf import settings
 
 from core.templatetags.core_extras import (
+    nft_counts,
     abs_value,
     amount_repr,
     asa_icon,
@@ -1033,3 +1034,32 @@ class TestFiatFigureTag:
         template = Template('{% load core_extras %}[{% fiat_figure band.x fiat "2g" %}]')
         assert template.render(Context({})) == "[]"
         assert template.render(Context({"band": {"x": 3}})) == "[3.00]"
+
+
+class TestNftCounts:
+    """Testing class for :func:`core_extras.nft_counts` (#29)."""
+
+    def test_nft_counts_dicts(self):
+        collections = [
+            {"name": "Al Goanna", "amount": 3},
+            {"name": "NFD 5 letters", "amount": 2},
+            {"name": "NFD premium", "amount": 1},
+            {"name": "Shitty Kitties", "amount": 1200.4},
+            {"name": "Odd", "amount": None},
+            {"name": None, "amount": "x"},
+        ]
+        assert nft_counts(collections) == "1,203 NFTs in 4 collections · 3 NFDs"
+
+    def test_nft_counts_objects_and_singulars(self):
+        class Collection:
+            def __init__(self, name, amount):
+                self.name, self.amount = name, amount
+
+        assert nft_counts([Collection("A", 1), Collection("NFD x", 1)]) == (
+            "1 NFT in 1 collection · 1 NFD"
+        )
+        assert nft_counts([object()]) == "0 NFTs in 1 collection"
+
+    def test_nft_counts_nothing(self):
+        assert nft_counts(None) == "0 NFTs in 0 collections"
+        assert nft_counts([]) == "0 NFTs in 0 collections"

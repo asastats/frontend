@@ -19,7 +19,7 @@
 <section class="section nftsec section-list" id="nft-section" data-initial="{{ ADDRESS_INITIAL_COLLECTIONS }}">
   <div class="section-head">
     <h2 class="eyebrow">NFT collections</h2>
-    <span class="count num">{{ nftcollections|length }}</span>
+    <span class="count num" data-nft-counts>{{ nftcollections|nft_counts }}</span>
   </div>
   {% with shown=ADDRESS_INITIAL_COLLECTIONS %}
   <div class="rows{% if compact %} cards{% endif %}" id="nft-list" data-folding>

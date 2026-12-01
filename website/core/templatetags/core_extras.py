@@ -1230,3 +1230,38 @@ def fiat_figure(usd, fiat, arg=-1):
     """
     value = in_fiat(fiat, usd)
     return "" if value is None else floatformat(value, arg)
+
+
+@register.filter
+def nft_counts(collections):
+    """Return "1,234 NFTs in 56 collections · 12 NFDs" for the NFT section (#29).
+
+    NFD collections (names starting with "NFD ") are counted apart.
+
+    :param collections: the page's NFT collections, dicts or objects
+    :type collections: list
+    :return: str
+    """
+    nfts = nfds = groups = 0
+    for collection in collections or ():
+        get = (
+            collection.get
+            if isinstance(collection, dict)
+            else (lambda key, default=None, item=collection: getattr(item, key, default))
+        )
+        try:
+            amount = int(round(float(get("amount", 0) or 0)))
+        except (TypeError, ValueError):
+            amount = 0
+        if str(get("name", "") or "").startswith("NFD "):
+            nfds += amount
+        else:
+            nfts += amount
+            groups += 1
+
+    text = f"{nfts:,} NFT{'' if nfts == 1 else 's'} in {groups:,} collection" + (
+        "" if groups == 1 else "s"
+    )
+    if nfds:
+        text += f" · {nfds:,} NFD{'' if nfds == 1 else 's'}"
+    return text
