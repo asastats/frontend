@@ -8326,3 +8326,15 @@ their classes. While a run is "running" or "queued" it asks again every 15 s.
 Amounts come in base units and are shown in whole tokens using the run's
 `decimals`; shares are of the circulating supply. jest covers it at 100%
 (`javascript_tests/holders.test.js`, which reads the template's section).
+
+## website/api/stream.py authenticate - a real HttpRequest for DRF 3.18 (2026-12-01)
+
+The handshake's `Authorization` header used to reach the DRF authenticators in a `SimpleNamespace(META=...)`.
+DRF 3.18 changed `rest_framework.authentication.get_authorization_header` (and the throttles' `get_ident`) from
+`request.META[...]` to `request.headers[...]`. CI installs the newest release because `requirements/base.txt` says
+`djangorestframework>=3.17.1`, and on 3.18.3 all 17 `api/tests/test_stream.py` tests that authenticate failed with
+`'types.SimpleNamespace' object has no attribute 'headers'` (build run 46698225241). The local venv still had 3.17.1,
+so they passed here. `authenticate` now builds a `django.http.HttpRequest` and sets the header in `META`. Its
+`headers` property is derived from `META`, so DRF 3.17, DRF 3.18 and simplejwt (which still reads `META`) all work.
+Checked with both DRF versions on the path. A server whose venv has DRF 3.18 refuses every WebSocket handshake
+until this is deployed; production's version was not checked when this was written.

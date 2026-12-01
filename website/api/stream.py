@@ -11,7 +11,6 @@ import hashlib
 import json
 import logging
 import time
-from types import SimpleNamespace
 
 import msgpack
 from algosdk.encoding import is_valid_address
@@ -19,6 +18,7 @@ from asgiref.sync import sync_to_async
 from channels.generic.websocket import AsyncJsonWebsocketConsumer
 from django.conf import settings
 from django.core.serializers.json import DjangoJSONEncoder
+from django.http import HttpRequest
 from rest_framework.exceptions import (
     AuthenticationFailed,
     PermissionDenied,
@@ -164,7 +164,9 @@ def authenticate(headers):
     :return: :class:`django.contrib.auth.models.User` or None
     """
     value = dict(headers).get(b"authorization", b"")
-    request = SimpleNamespace(META={"HTTP_AUTHORIZATION": value.decode("latin-1")})
+    # DRF >= 3.18 reads `request.headers`, simplejwt reads `request.META`.
+    request = HttpRequest()
+    request.META["HTTP_AUTHORIZATION"] = value.decode("latin-1")
     for authenticator in (RevocableJWTAuthentication(), ApiKeyAuthentication()):
         result = authenticator.authenticate(request)
         if result is not None:
