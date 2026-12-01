@@ -17,16 +17,16 @@
   <h2 id="price">The current price</h2>
   <div class="mt-3 space-y-4 text-base-content/80">
     <p>No key and no account are needed. Ask for one asset, or for up to 100 separated by commas, in ALGO (<code>0</code>) or in USDC (<code>31566704</code>):</p>
-    <p><code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">https://www.asastats.com/api/vestige/assets/price?asset_ids=2582590415&amp;denominating_asset_id=31566704</code></p>
+    <p><code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">https://www.asastats.com/api/vestige/assets/price?asset_ids=393537671&amp;denominating_asset_id=31566704</code></p>
     <p>The answer is a list with one object per asset. Read <code>price</code> from it:</p>
-    <p><code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">[{"network_id": 0, "asset_id": 2582590415, "denominating_asset_id": 31566704, "price": 0.0123, "confidence": 1.0, "total_lockup": 123456.7}]</code></p>
+    <p><code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">[{"network_id": 0, "asset_id": 393537671, "denominating_asset_id": 31566704, "price": 0.0123, "confidence": 1.0, "total_lockup": 123456.7}]</code></p>
     <p>An asset with no price answers <code>0</code> for both <code>price</code> and <code>confidence</code>; show a dash rather than zero.</p>
   </div>
 
   <h2 id="chart">A small chart</h2>
   <div class="mt-3 space-y-4 text-base-content/80">
     <p>The daily candles of the last 30 days, also free, for a sparkline or the 24 hour change. Use <code>quote=usd</code>, <code>algo</code> or <code>eur</code>:</p>
-    <p><code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">https://www.asastats.com/api/v2/prices/2582590415/daily/?quote=usd</code></p>
+    <p><code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">https://www.asastats.com/api/v2/prices/393537671/daily/?quote=usd</code></p>
   </div>
 
   <h2 id="limits">How often to ask</h2>

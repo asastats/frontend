@@ -775,7 +775,7 @@ class TestDeskDisplayView:
         assert response.status_code == 200
         content = response.content.decode()
         assert "/api/vestige/assets/price?asset_ids=" in content
-        assert "/api/v2/prices/2582590415/daily/" in content
+        assert "/api/v2/prices/393537671/daily/" in content
         assert "Powered by ASA Stats" in content
 
 
