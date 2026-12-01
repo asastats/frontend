@@ -90,3 +90,6 @@ API_GLOBAL_SETTINGS = {
     "providers": {"path": "static/icons/providers/"},
     "slogans": ASASTATS_SLOGANS,
 }
+
+#: `api.views.BundleNameView` detail; a test asserts it.
+BUNDLE_NAME_NOT_AVAILABLE = "Bundle names are not available through the API yet."

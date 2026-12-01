@@ -8338,3 +8338,13 @@ so they passed here. `authenticate` now builds a `django.http.HttpRequest` and s
 `headers` property is derived from `META`, so DRF 3.17, DRF 3.18 and simplejwt (which still reads `META`) all work.
 Checked with both DRF versions on the path. A server whose venv has DRF 3.18 refuses every WebSocket handshake
 until this is deployed; production's version was not checked when this was written.
+
+## website/api/views.py BundleNameView - 404 instead of 500 (2026-12-01)
+
+`api/v2/<name>/` is the catch-all at the end of `api/urls.py` and its view
+was a placeholder that raised `NotImplementedError`: 401 without a key, 500
+with one. That is how the first WebSocket smoke run, before the nginx
+snippets were provisioned, ended in an HTTP 500 for `/api/v2/live/`
+(workspace `asastats_work/user_requests/HANDOFF.md` §0n). It now raises DRF's
+`NotFound` with `BUNDLE_NAME_NOT_AVAILABLE`; unauthenticated callers still get
+401 first. Serving bundle names here is still to be built.

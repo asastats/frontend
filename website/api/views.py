@@ -10,6 +10,7 @@ from django.views.decorators.csrf import csrf_protect
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import status
+from rest_framework.exceptions import NotFound
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -46,7 +47,7 @@ from api.serializers import (
     NftSaleTypeQuerySerializer,
 )
 from api.tiers import enforce_address_limit
-from utils.constants.api import API_GLOBAL_SETTINGS
+from utils.constants.api import API_GLOBAL_SETTINGS, BUNDLE_NAME_NOT_AVAILABLE
 from utils.constants.apiv2 import (
     ACCOUNT_ASAS_ASSET_PARAMETERS,
     ACCOUNT_ASAS_PARAMETERS,
@@ -483,8 +484,11 @@ class BundleNameView(APIView):
     permission_classes = (IsAuthenticated,)
 
     def get(self, request, *args, **kwargs):
-        """ """
-        raise NotImplementedError
+        """Answer 404 until bundle names are served here (it was a 500).
+
+        :raises: :class:`rest_framework.exceptions.NotFound`
+        """
+        raise NotFound(BUNDLE_NAME_NOT_AVAILABLE)
 
 
 @extend_schema_view(

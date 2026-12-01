@@ -5,6 +5,7 @@ from django.contrib.auth.models import User
 from factory import Sequence
 from factory.django import DjangoModelFactory
 from rest_framework import status
+from rest_framework.exceptions import NotFound
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.test import APIRequestFactory, force_authenticate
 from rest_framework.views import APIView
@@ -29,6 +30,7 @@ from api.views import (
     RawPostView,
     SettingsView,
 )
+from utils.constants.api import BUNDLE_NAME_NOT_AVAILABLE
 
 pytestmark = pytest.mark.django_db
 
@@ -520,8 +522,21 @@ class TestApiV2NfdBundleNameView(BaseView):
         view = self.setup_view(view, self.request)
         # Make an authenticated request to the view...
         force_authenticate(self.request, user=self.user)
-        with pytest.raises(NotImplementedError):
+        with pytest.raises(NotFound) as error:
             view.get(self.request)
+        assert error.value.detail == BUNDLE_NAME_NOT_AVAILABLE
+
+    def test_api_v2_bundlenameview_answers_404_with_a_key(self, mocker):
+        self.request = self.factory.get("/api/v2/foo/")
+        force_authenticate(self.request, user=self.user)
+        response = BundleNameView.as_view()(self.request, name="foo")
+        assert response.status_code == 404
+        assert response.data == {"detail": BUNDLE_NAME_NOT_AVAILABLE}
+
+    def test_api_v2_bundlenameview_answers_401_without_a_key(self, mocker):
+        self.request = self.factory.get("/api/v2/foo/")
+        response = BundleNameView.as_view()(self.request, name="foo")
+        assert response.status_code == 401
 
 
 class TestApiV2BundleView(BaseView):
