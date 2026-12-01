@@ -81,6 +81,7 @@ from core.views import (
     export_download,
     html_file,
 )
+from utils.constants.tax import TAX_PROCESSING_NOTE
 from utils.constants.core import ALGORAND_WALLETS
 from utils.constants.nameservice import NAME_SERVICE_MULTIPLE
 from utils.constants.users import (
@@ -895,6 +896,32 @@ class TestExportView(BaseView):
         mocked_prepare = mocker.patch("core.views.prepare_tax_context")
         view.get_context_data()
         assert mocked_prepare.call_args_list[0][0][0].get("export_fiat") == "EUR"
+
+    def test_core_views_exportview_get_context_data_shows_the_stored_options(
+        self, mocker
+    ):
+        view = ExportView()
+        view = self.setup_view(view, self.request, TEST_ADDRESS)
+        view._tax_data = {
+            "processing_tax": True,
+            "options": {"provider": "koinly", "use_mve": True, "non_zero": False},
+        }
+        mocked_prepare = mocker.patch("core.views.prepare_tax_context")
+        view.get_context_data()
+        context = mocked_prepare.call_args_list[0][0][0]
+        assert context["export_options"] == [
+            ("Format", "Koinly"),
+            ("Use maximum value engine", "Yes"),
+            ("Include CSV file with non-zero values", "No"),
+        ]
+        assert context["processing_note"] == TAX_PROCESSING_NOTE
+
+    def test_core_views_exportview_get_context_data_without_stored_options(self, mocker):
+        view = ExportView()
+        view = self.setup_view(view, self.request, TEST_ADDRESS)
+        mocked_prepare = mocker.patch("core.views.prepare_tax_context")
+        view.get_context_data()
+        assert mocked_prepare.call_args_list[0][0][0]["export_options"] == []
 
     def test_core_views_exportview_get_context_data_for_bundle(self, mocker):
         # Setup view

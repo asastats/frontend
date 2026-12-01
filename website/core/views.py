@@ -100,6 +100,7 @@ from utils.constants.core import (
     MAX_BUNDLE_SIZE,
 )
 from utils.constants.nameservice import NAME_SERVICE_MULTIPLE
+from utils.constants.tax import TAX_PROCESSING_NOTE
 from utils.constants.users import (
     AUTHORIZATION_TRANSACTION_CONFIRMED_MESSAGE,
     AUTHORIZATION_TRANSACTION_ERROR_MESSAGE,
@@ -988,6 +989,10 @@ class ExportView(FormView):
             context["processing_tax"] = url_value
 
         context["export_fiat"] = fiat_code_for_user(getattr(self.request, "user", None))
+        context["export_options"] = ExportForm.chosen_options(
+            self._tax_data.get("options")
+        )
+        context["processing_note"] = TAX_PROCESSING_NOTE
 
         if self._tax_data.get("analysis_tax"):
             analysis_data = self._tax_data.get("analysis_tax", {})

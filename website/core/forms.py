@@ -142,6 +142,27 @@ class ExportForm(Form):
         help_text=TAX_FORM_NON_ZERO_HELP_TEXT,
     )
 
+    @classmethod
+    def chosen_options(cls, options):
+        """Return the export's chosen `options` as ``(label, value)`` pairs (#1063).
+
+        :param options: the engine's stored ``{provider, use_mve, non_zero, fiat}``
+        :type options: dict or None
+        :return: list
+        """
+        if not options:
+            return []
+
+        provider = options.get("provider", "")
+        pairs = [("Format", dict(TAX_FORM_PROVIDERS).get(provider, provider))]
+        for name in ("use_mve", "non_zero"):
+            pairs.append(
+                (cls.base_fields[name].label, "Yes" if options.get(name) else "No")
+            )
+        if options.get("fiat"):
+            pairs.append(("Worth amounts in", options["fiat"]))
+        return pairs
+
     def clean(self):
         """Raise ValidationError if provider isn't implemented yet.
 

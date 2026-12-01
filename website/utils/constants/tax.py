@@ -25,6 +25,13 @@ TAX_FORM_NON_ZERO_HELP_TEXT = (
     "with only non-zero entries (in USD)"
 )
 
+#: The processing screen's note; kept in step with TAX_DURATION_MESSAGE (issue #1063).
+TAX_PROCESSING_NOTE = (
+    "This can take from a few minutes to many hours. The first report for an address "
+    "fetches its whole history from the blockchain; later reports use the stored data. "
+    "You can leave this page: when the report is ready, this page and the CSV export "
+    "button on the address page offer the download."
+)
 TAX_DURATION_MESSAGE = (
     "The procedure entails retrieving every address transaction and handling it "
     "through our engine. The first request for an address will last the longest as "
@@ -34,8 +41,8 @@ TAX_DURATION_MESSAGE = (
     "The entire procedure could take a few minutes to many hours, depending on whether "
     "it is the first request for an address, the volume of address transactions, and "
     "the number of addresses in our engine's queue.\n"
-    "As soon as your report is ready, you will receive an alert on the ASA Stats "
-    "website.\n"
+    "As soon as your report is ready, this page and the CSV export button on the "
+    "address page offer the download.\n"
     "(*) All the ASA Stats Governors' addresses and a few hundred other addresses "
     "are prefetched and tested during the development.\n"
 )

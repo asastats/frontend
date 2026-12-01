@@ -155,6 +155,22 @@ class TestExportForm:
     def test_exportform_issubclass_of_form(self):
         assert issubclass(ExportForm, Form)
 
+    def test_exportform_chosen_options_for_nothing_stored(self):
+        assert ExportForm.chosen_options(None) == []
+        assert ExportForm.chosen_options({}) == []
+
+    def test_exportform_chosen_options_labels_and_values(self):
+        options = {"provider": "cointracking", "use_mve": False, "non_zero": True}
+        assert ExportForm.chosen_options({**options, "fiat": "EUR"}) == [
+            ("Format", "CoinTracking"),
+            ("Use maximum value engine", "No"),
+            ("Include CSV file with non-zero values", "Yes"),
+            ("Worth amounts in", "EUR"),
+        ]
+
+    def test_exportform_chosen_options_unknown_provider_is_shown_as_is(self):
+        assert ExportForm.chosen_options({"provider": "other"})[0] == ("Format", "other")
+
     def test_exportform_has_provider_field_as_choicefield(self):
         form = ExportForm()
         assert form.fields.get("provider") is not None

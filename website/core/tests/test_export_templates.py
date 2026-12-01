@@ -22,6 +22,7 @@ from django.template.loader import render_to_string
 from django.test import RequestFactory
 
 from core.tests.dom import parse
+from utils.constants.tax import TAX_DURATION_MESSAGE, TAX_PROCESSING_NOTE
 
 #: Where each link must go. The GitHub and Discord destinations are specific --
 #: an issue form and one channel -- so a rewrite that redirects them at the
@@ -187,3 +188,35 @@ def test_export_taxfinished_download_is_marked_for_the_app(rendered):
     marked = [element.attrs.get("id") for element in dom.select("[data-app-download]")]
 
     assert marked == ["download"]
+
+
+def test_export_taxoptions_line_lists_the_options():
+    rendered = render_to_string(
+        "snippets/taxoptions.html",
+        {"export_options": [("Format", "Koinly"), ("Use maximum value engine", "Yes")]},
+    )
+    assert 'id="export-options"' in rendered
+    assert "Format: Koinly &middot; Use maximum value engine: Yes" in rendered
+
+
+def test_export_taxoptions_line_is_absent_without_options():
+    assert "export-options" not in render_to_string("snippets/taxoptions.html", {})
+
+
+def test_export_taxprocessing_shows_the_note_and_the_options():
+    rendered = render_to_string(
+        "snippets/taxprocessing.html",
+        {
+            "url_value": "A" * 58,
+            "processing_note": TAX_PROCESSING_NOTE,
+            "export_options": [("Format", "Koinly")],
+        },
+    )
+    assert TAX_PROCESSING_NOTE in rendered
+    assert "Format: Koinly" in rendered
+    assert 'id="back"' in rendered
+
+
+def test_export_taxprocessing_note_does_not_promise_an_alert():
+    assert "alert" not in TAX_PROCESSING_NOTE
+    assert "you will receive an alert" not in TAX_DURATION_MESSAGE

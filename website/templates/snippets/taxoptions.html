@@ -1,0 +1,6 @@
+{% comment %} The options the report was made with (issue #1063). Context: export_options,
+   ``(label, value)`` pairs from `ExportForm.chosen_options`; nothing when the engine
+   stored none (reports made before 2026-12-01). {% endcomment %}
+{% if export_options %}
+<p class="mt-4 text-sm text-base-content/70" id="export-options">{% for label, value in export_options %}{{ label }}: {{ value }}{% if not forloop.last %} &middot; {% endif %}{% endfor %}</p>
+{% endif %}

@@ -8348,3 +8348,20 @@ snippets were provisioned, ended in an HTTP 500 for `/api/v2/live/`
 (workspace `asastats_work/user_requests/HANDOFF.md` §0n). It now raises DRF's
 `NotFound` with `BUNDLE_NAME_NOT_AVAILABLE`; unauthenticated callers still get
 401 first. Serving bundle names here is still to be built.
+
+## website/templates/snippets/taxprocessing.html, taxoptions.html, core/forms.py ExportForm.chosen_options - export options and timing shown (2026-12-01)
+
+Issue asastats/channel#1063: kerr (2024) asked for "could take a few minutes to many hours ... you will receive an
+alert" to stand out, and apple31415 (2025-01) for the chosen options on the processing and download screens.
+
+- The timing was only in `TAX_DURATION_MESSAGE`, emitted as toasts after the submit, which are easy to miss. The
+  processing screen now carries `TAX_PROCESSING_NOTE` in an info box. Both texts used to promise "an alert on the
+  ASA Stats website": there is no such alert. What a reader sees is the address page's "Your tax report is being
+  processed." note, then the CSV export button turning into "Download processed CSV file", so both texts now say
+  that.
+- The engine stores the export's options in its status record (backend logbook, same date). `ExportView` passes them
+  through `ExportForm.chosen_options` (the form's own labels and provider names) to `snippets/taxoptions.html`,
+  included on the processing and finished screens. A report made before the engine change has no options and shows
+  no line.
+- Not built: cancelling a running export (needs an engine endpoint), a network fees option, grouping small
+  transactions. They are questions for the user (`asastats_work/user_requests/github-issues/ANALYSIS-2026-12-01.md`).
