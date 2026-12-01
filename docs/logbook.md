@@ -8467,3 +8467,10 @@ not ready. The text says wash trades are not filtered and what is dropped instea
 sentences instead of one long clause, "never ranked" instead of "looked through ... listed apart", a bullet for LP
 pools (095c785) and staking apps (2d4a8cc), and "assets or apps" in the allowance, since an app's stakers count
 against the same daily allowance. The Subscriptions page's "Top holders: 3 new assets a day" is unchanged.
+
+## templates/holders.html - intro and contracts note, same wording as the Features page (2026-12-02)
+
+The page's intro and the "Contracts and the reserve" note used the old phrasing ("looked through ... listed
+apart", "belongs to the accounts behind them"). They now say what the Features bullets say since 66afd37: amount =
+wallet balance plus pools, farms, staking and lending; pools, apps and the reserve are never ranked and count for the
+accounts behind them. The stakers intro `holders.js` swaps in (`MESSAGES.stakersIntro`) is unchanged.

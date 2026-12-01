@@ -13,7 +13,7 @@
          data-holders-bundle="{% url 'holders_bundle' asset_id %}">
   <header class="mb-6">
     <h1 class="text-2xl font-semibold"><span data-holders-title>Top holders</span> <span class="text-base-content/60" data-holders-asset>#{{ asset_id }}</span></h1>
-    <p class="mt-2 text-sm text-base-content/70" data-holders-intro>Each holder's amount counts the asset in its wallet and what it holds through pools, farms, staking and lending. Pools and other contracts are looked through to the accounts behind them and listed apart.</p>
+    <p class="mt-2 text-sm text-base-content/70" data-holders-intro>Each holder's amount is their wallet balance plus what they have in pools, farms, staking and lending. Pools, apps and the reserve are never ranked. Their tokens count for the accounts behind them, and they are listed under "Contracts and the reserve".</p>
   </header>
 
   <p class="text-sm text-base-content/70" data-holders-note>Loading&hellip;</p>
@@ -42,7 +42,7 @@
   <details class="mt-6 rounded-box border border-base-300 bg-base-100" hidden data-holders-contracts>
     <summary class="cursor-pointer px-5 py-3 font-medium">Contracts and the reserve <span class="text-sm text-base-content/60" data-holders-contracts-count></span></summary>
     <div class="px-5 pb-4">
-      <p class="text-sm text-base-content/60">What these accounts hold belongs to the accounts behind them, which are counted above. The reserve is the asset's own, not in circulation.</p>
+      <p class="text-sm text-base-content/60">These accounts are not ranked. What they hold counts for the accounts behind them, in the table above. The reserve is the asset's own and is not in circulation.</p>
       <ul class="mt-2 space-y-1 text-sm" data-holders-contract-rows></ul>
     </div>
   </details>
