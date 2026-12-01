@@ -349,6 +349,12 @@ class TestCoreUrls:
         assert url.lookup_str == "core.views.TermsView"
         assert url.name == "terms"
 
+    def test_core_urls_nft_market(self):
+        url = self._url_from_pattern(r"^nft/market/$")
+        assert isinstance(url, URLPattern)
+        assert url.lookup_str == "core.views.NftMarketView"
+        assert url.name == "nft_market"
+
     def test_core_urls_desk_display(self):
         url = self._url_from_pattern(r"^how-to/desk-display/$")
         assert isinstance(url, URLPattern)
@@ -403,7 +409,7 @@ class TestCoreUrls:
         assert url.name == "alerts_service_worker"
 
     def test_core_urls_patterns_count(self):
-        assert len(urls.urlpatterns) == 63
+        assert len(urls.urlpatterns) == 64
 
 
 class RootAssetUrlTest(TestCase):

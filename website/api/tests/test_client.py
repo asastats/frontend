@@ -4,6 +4,7 @@ import pytest
 import requests
 
 from api.client import (
+    nft_market_stats,
     cancel_export,
     BackendError,
     _headers,
@@ -576,6 +577,12 @@ class TestApiClientFunctions:
 
         mocked_canonical.assert_called_once_with("0" * 40)
         assert str(mocked_canonical.return_value) in mocked_request.call_args.args[1]
+
+    def test_api_client_nft_market_stats(self, mocker):
+        mocked_request = mocker.patch("api.client._request")
+        returned = nft_market_stats()
+        mocked_request.assert_called_once_with("GET", "/api/v2/internal/nft/market-stats/")
+        assert returned == mocked_request.return_value.json.return_value
 
     def test_api_client_cancel_export_posts_to_the_canonical_key(self, mocker):
         mocker.patch("api.client.canonical_bundle", return_value="KEY")

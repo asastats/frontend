@@ -8447,3 +8447,16 @@ repo's own list mounts its URLs). The per-reader partial renders `#nftgroups-roo
 whether the reader is signed in) and loads `nftgroups/nftgroups.js` for every reader, anonymous too, because groups
 kept in the browser need no account. It sits above the `is_authenticated` return in `SwapEntryView` for that
 reason. `widget_hidden(request, "nftgroups")` leaves it out where the widget is switched off.
+
+## templates/nft_market.html, core/views.py NftMarketView - NFT market statistics page (2026-12-02)
+
+Wiki request #44, over engine 1fe2cfc's `internal/nft/market-stats/` (written daily by `nftmarketstats`). A public
+page at `/nft/market/` (in the sitemap), cached like the other static pages: one `<details>` per window (last 24
+hours open; 7 days, 30 days, all time) with the window's totals and NFD totals in the summary and the top 100
+collections by volume, then the monthly volume as a table with a bar per month (no script; the bar's height is an
+inline style because `h-2` is not in the built stylesheet). Before the first engine run it says the statistics are
+not ready. The text says wash trades are not filtered and what is dropped instead.
+- The context variable is `market`, not `stats`: Tailwind's scanner read the word in the template as DaisyUI's
+  `.stats` and `test_stylesheet_build` asked for a rebuild.
+- Collection names are plain text: the site has no collection page to link to.
+- `integration_tests/test_nft_market_integration.py` needs the engine change in `~/dev/backend/engine` first.

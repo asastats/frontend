@@ -188,6 +188,14 @@ def asset_value(asset_id, amount):
     ).json()
 
 
+def nft_market_stats():
+    """Return the engine's daily NFT market statistics (#44).
+
+    :return: dict
+    """
+    return _request("GET", "/api/v2/internal/nft/market-stats/").json()
+
+
 def asset_staking(asset_id):
     """Return the engine's open staking pools of `asset_id`, 0 for ALGO.
 

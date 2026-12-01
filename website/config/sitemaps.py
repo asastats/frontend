@@ -43,6 +43,7 @@ class StaticViewSitemap(sitemaps.Sitemap):
             ("html_file", ["auth_privacy.html"]),
             ("terms", ()),
             ("desk_display", ()),
+            ("nft_market", ()),
             ("asm_privacy", ()),
             ("account_signup", ()),
             ("account_login", ()),

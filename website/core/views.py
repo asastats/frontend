@@ -3,6 +3,7 @@
 import logging
 import os
 import sys
+from datetime import UTC, datetime
 
 from algosdk.encoding import is_valid_address
 from django.conf import settings
@@ -38,6 +39,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 
 from api.client import (
     BackendError,
+    nft_market_stats,
     download_export,
     fetch_collection_items,
     fetch_price,
@@ -899,6 +901,40 @@ class TermsView(BaseStaticPageView):
     """View for presenting the Terms of Use page."""
 
     template_name = "terms.html"
+
+
+class NftMarketView(BaseStaticPageView):
+    """Public NFT market statistics, from the engine's daily file (#44)."""
+
+    template_name = "nft_market.html"
+
+    def get_context_data(self, **kwargs):
+        """Add the statistics, or None when the engine has none.
+
+        :return: dict
+        """
+        context = super().get_context_data(**kwargs)
+        try:
+            stats = nft_market_stats()
+        except BackendError:
+            stats = None
+        # `market`, not `stats`: Tailwind reads the word as DaisyUI's `.stats`
+        context["market"] = stats
+        if stats:
+            context["generated"] = datetime.fromtimestamp(
+                stats.get("generated", 0), UTC
+            ).strftime("%Y-%m-%d %H:%M")
+            labels = (("24h", "Last 24 hours"), ("7d", "Last 7 days"), ("30d", "Last 30 days"), ("all", "All time"))
+            context["windows"] = [
+                {"key": key, "label": label, **stats["windows"].get(key, {})}
+                for key, label in labels
+            ]
+            top = max((row["volume"] for row in stats.get("monthly", [])), default=0)
+            context["monthly"] = [
+                {**row, "share": round(row["volume"] / top * 100, 1) if top else 0}
+                for row in stats.get("monthly", [])
+            ]
+        return context
 
 
 class DeskDisplayView(BaseStaticPageView):

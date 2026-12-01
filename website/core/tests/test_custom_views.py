@@ -46,6 +46,7 @@ from core.views import (
     ASMPrivacyView,
     TermsView,
     DeskDisplayView,
+    NftMarketView,
     BaseAddressView,
     BaseStaticPageView,
     BundleNameAddDisplay,
@@ -777,6 +778,56 @@ class TestDeskDisplayView:
         assert "/api/vestige/assets/price?asset_ids=" in content
         assert "/api/v2/prices/393537671/daily/" in content
         assert "Powered by ASA Stats" in content
+
+
+STATS = {
+    "generated": 1_800_000_000,
+    "max_sales_a_day": 3,
+    "windows": {
+        "24h": {
+            "collections": [
+                {"collection": "Al Goanna", "volume": 1234.5, "sales": 3, "average": 411.5, "highest": 900.25}
+            ],
+            "totals": {"volume": 1500.0, "sales": 4},
+            "nfd": {"volume": 50.0, "sales": 1},
+        },
+        "7d": {"collections": [], "totals": {"volume": 0.0, "sales": 0}, "nfd": {"volume": 0.0, "sales": 0}},
+    },
+    "monthly": [{"month": "2026-10", "volume": 500.0, "sales": 2}, {"month": "2026-11", "volume": 1000.0, "sales": 5}],
+}
+
+
+class TestNftMarketView:
+    """Testing class for :class:`core.views.NftMarketView` (#44)."""
+
+    def test_core_views_nftmarketview_is_a_static_page(self):
+        assert issubclass(NftMarketView, BaseStaticPageView)
+        assert NftMarketView.template_name == "nft_market.html"
+
+    def test_core_views_nftmarketview_renders_the_statistics(self, client, mocker):
+        mocker.patch("core.views.nft_market_stats", return_value=STATS)
+        content = client.get("/nft/market/").content.decode()
+        assert "Last 24 hours: 1,500 ALGO in 4 sales, NFDs 50 ALGO in 1" in content
+        assert "Al Goanna" in content and "1,235" in content and "900.25" in content
+        assert "No sales in this period." in content
+        assert "Last 30 days" in content
+        assert "2027-01-15 08:00 UTC" in content
+        assert "width: 100.0%" in content and "width: 50.0%" in content
+        assert content.index("2026-11") < content.index("2026-10")
+
+    def test_core_views_nftmarketview_before_the_first_run(self, client, mocker):
+        mocker.patch("core.views.nft_market_stats", side_effect=BackendError("404"))
+        assert "not ready yet" in client.get("/nft/market/").content.decode()
+
+    def test_core_views_nftmarketview_no_monthly_volume(self, mocker):
+        mocker.patch(
+            "core.views.nft_market_stats",
+            return_value={**STATS, "monthly": [{"month": "2026-10", "volume": 0.0, "sales": 0}]},
+        )
+        view = NftMarketView()
+        view.request = RequestFactory().get("/nft/market/")
+        view.kwargs = {}
+        assert view.get_context_data()["monthly"][0]["share"] == 0
 
 
 # # TAX
