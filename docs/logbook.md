@@ -8256,3 +8256,31 @@ else; it was removed rather than worked around. Rule for API views behind
 authentication: cache the data, never the response.
 Test: `core/tests/test_server_keys.py` `..._401_for_a_used_then_revoked_key`
 (fails with the old decorator).
+
+## deploy/roles/nginx/tasks/setup_openresty.yml: temp directories owned by the worker user (2026-12-01)
+
+Symptom: on big bundle pages the Charts panel stayed empty and "By wallet" and
+"By address" did nothing, with no console error. Firefox's "Save page" ended
+in "Failed". `document.querySelectorAll("script[src]").length` returned 3 of
+25: the HTML stopped partway through the asset list, so none of the scripts at
+the end of the page ever loaded.
+
+Cause: openresty, not the code. nginx error log, 2026-12-01: `[crit] open()
+"/usr/local/openresty/nginx/proxy_temp/..." failed (13: Permission denied)
+while reading upstream`, on bundle pages, `/api/v2/<address>`, a Koinly export
+and `whitepaper.pdf`. A response larger than the in-memory buffers
+(`proxy_buffers 8 24k` plus `proxy_buffer_size`) spills into `proxy_temp`.
+The workers run as `webapp_user` (`user` line in `setup_nginx.yml`), and the
+directory is not theirs, so nginx sends what it buffered and drops the rest.
+That day's access log showed bundle pages ending at 94208, 102400 and 106496
+bytes, multiples of 4096. Disk was 50% used.
+
+Why it showed up now: the new sections in asset rows (staking, supply,
+watchlist, opt-ins, By address) pushed more bundle pages past the buffers, and
+the openresty install on the single server (2026-11-28) never handed these
+directories to the worker user. The WebSocket API (#49, `asgi.py`, Daphne) is
+unrelated: the failing upstream in every line is the gunicorn socket.
+
+Fix: the task chowns openresty's five `*_temp` directories to `webapp_user`,
+recursively, on every run. The server was fixed by hand the same way first.
+Diagnosis script: workspace `asastats_logs/bugs/truncation-check.sh`.

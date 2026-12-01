@@ -80,6 +80,19 @@
   notify: Restart openresty
   tags: [nginx, openresty, nginx-configuration]
 
+# Workers run as webapp_user; temp dirs left to `nobody` truncate big pages (logbook, 2026-12-01).
+- name: Give the nginx worker user openresty's temp directories
+  ansible.builtin.file:
+    path: "/usr/local/openresty/nginx/{{ item }}"
+    state: directory
+    owner: "{{ webapp_user }}"
+    group: "{{ webapp_group }}"
+    mode: "0700"
+    recurse: true
+  loop: [client_body_temp, proxy_temp, fastcgi_temp, uwsgi_temp, scgi_temp]
+  become: true
+  tags: [nginx, openresty, nginx-configuration]
+
 - name: Enable openresty at boot
   ansible.builtin.systemd:
     name: openresty
