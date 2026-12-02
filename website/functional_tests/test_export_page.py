@@ -10,14 +10,15 @@ from unittest import mock
 
 from django.contrib.auth import get_user_model
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import Select
 
 from .base import COOKIE_SEED_URL, FunctionalTest
 
 ADDRESS = "2EVGZ4BGOSL3J64UYDE2BUGTNTBZZZLI54VUQQNZZLYCDODLY33UGXNSIU"
 
 
-class ExportPageCurrencyTest(FunctionalTest):
-    """The CSV's currency and format: said on the form, sent with the export."""
+class ExportPageMixin:
+    """Patched engine calls and the form helpers both export tests use."""
 
     def setUp(self):
         super().setUp()
@@ -26,11 +27,11 @@ class ExportPageCurrencyTest(FunctionalTest):
             mock.patch("core.views.check_export_status"),
             mock.patch("core.helpers._start_export"),
         ]
-        capabilities, status, self.start = [patch.start() for patch in patches]
+        capabilities, self.status, self.start = [patch.start() for patch in patches]
         for patch in patches:
             self.addCleanup(patch.stop)
         capabilities.return_value = {"permission": 100}
-        status.return_value = {}
+        self.status.return_value = {}
 
     def _log_in(self, fiat):
         cookie = self.create_session_cookie(
@@ -54,6 +55,10 @@ class ExportPageCurrencyTest(FunctionalTest):
             time.sleep(0.1)
         self.start.assert_called_once()
         return self.start.call_args.args[2]
+
+
+class ExportPageCurrencyTest(ExportPageMixin, FunctionalTest):
+    """The CSV's currency and format: said on the form, sent with the export."""
 
     def test_an_anonymous_reader_is_told_usd(self):
         form = self._open()
@@ -80,3 +85,71 @@ class ExportPageCurrencyTest(FunctionalTest):
         self.assertIn("choose UTC as the time zone", form.text)
         form.find_element(By.CSS_SELECTOR, 'input[value="cointracking"]').click()
         self.assertEqual(self._submit().get("provider"), "cointracking")
+
+    def test_a_reader_groups_small_rows_per_month(self):
+        self._log_in("USD")
+        form = self._open()
+        self.assertIn("Group small rows", form.text)
+        Select(self.find_elem_by_id("id_group")).select_by_value("month")
+        self.assertEqual(self._submit().get("group"), "month")
+
+    def test_no_grouping_is_the_default(self):
+        self._log_in("USD")
+        self._open()
+        self.assertEqual(self._submit().get("group"), "none")
+
+
+class ExportPageCancelTest(ExportPageMixin, FunctionalTest):
+    """The processing screen shows the chosen options and cancels the export (#1063)."""
+
+    PROCESSING = {
+        "processing_tax": True,
+        "options": {
+            "provider": "koinly",
+            "use_mve": True,
+            "non_zero": False,
+            "group": "month",
+        },
+    }
+
+    def setUp(self):
+        super().setUp()
+        patch = mock.patch("core.views.cancel_export")
+        self.cancel = patch.start()
+        self.addCleanup(patch.stop)
+        self.status.return_value = self.PROCESSING
+        self._log_in("USD")
+
+    def _open_processing(self):
+        self.browser.get(f"{self.server_url}/export/{ADDRESS}/")
+        return self.find_elem_by_id("cancel")
+
+    def test_a_reader_sees_the_options_while_it_is_processing(self):
+        self._open_processing()
+        options = self.find_elem_by_id("export-options").text
+        self.assertIn("Group small rows: Per month", options)
+        self.assertIn("Format: Koinly", options)
+
+    def _after_cancel(self, status, cancelled):
+        """The engine's answer to Cancel; the status changes only once it is asked."""
+
+        def cancel(url_value):
+            self.status.return_value = status
+            return cancelled
+
+        self.cancel.side_effect = cancel
+
+    def test_a_reader_cancels_and_gets_the_form_back(self):
+        self._after_cancel({}, True)
+        button = self._open_processing()
+        button.click()
+        self.find_elem_by_id("process_form")
+        self.cancel.assert_called_once_with(ADDRESS)
+        self.assertNotIn("could not be cancelled", self.browser.page_source)
+
+    def test_a_cancel_that_comes_too_late_is_explained(self):
+        self._after_cancel({"tax_report": "report.csv"}, False)
+        button = self._open_processing()
+        button.click()
+        self.wait_until(lambda: "could not be cancelled" in self.browser.page_source, 10)
+        self.cancel.assert_called_once_with(ADDRESS)

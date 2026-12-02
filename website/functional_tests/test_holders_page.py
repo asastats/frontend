@@ -123,3 +123,134 @@ class HoldersPageTest(MoneyPageMixin, FunctionalTest):
             lambda: self.browser.current_url.endswith(f"/{bundlename.bundle}"), 10
         )
         self.assertEqual(self.javascript_errors(), [])
+
+
+COMETA = 1200689207
+VAULT = 3656084807
+ESCROW = 3700000001
+STAKER = "DZJR7GV6Q74AFL4LOOL6ZCPH3DCHN23KY7K3ISWU2NDMYNNLOQ2D7QISZ4"
+CONTRACTS = [
+    # the engine's flag decides; runs stored before it carry none
+    {
+        "address": "C" * 58,
+        "kind": "app",
+        "app": COMETA,
+        "provider": "cometa",
+        "amount": 500,
+        "stakers": True,
+    },
+    {
+        "address": "V" * 58,
+        "kind": "app",
+        "app": VAULT,
+        "provider": "pact vault",
+        "amount": 400,
+        "stakers": False,
+    },
+    {
+        "address": "E" * 58,
+        "kind": "app",
+        "app": ESCROW,
+        "provider": "pact escrow",
+        "amount": 30,
+    },
+    {
+        "address": "O" * 58,
+        "kind": "app",
+        "app": 751347943,
+        "provider": "yieldly",
+        "amount": 20,
+    },
+    {"address": "P" * 58, "kind": "pool", "lp_tokens": [3684485531], "amount": 10},
+]
+STAKERS = {
+    **READY,
+    "asset_id": ASSET,
+    "circulating": 4291999,
+    "resolved": 4291999,
+    "candidates": 209,
+    "app": {"id": COMETA, "provider": "cometa", "cut": False},
+    "holders": [
+        {
+            "address": STAKER,
+            "amount": 2085088,
+            "wallet": 0,
+            "liquidity": 0,
+            "other": 2085088,
+        }
+    ],
+}
+
+
+@mock.patch(f"{VIEWS}.redis_instance", side_effect=_quota)
+@mock.patch("core.context_processors.fetch_capabilities", return_value={})
+@mock.patch(f"{VIEWS}.queue_asset_holders", return_value={"state": "queued"})
+@mock.patch(f"{VIEWS}.asset_holders")
+class HoldersStakersTest(MoneyPageMixin, FunctionalTest):
+    """The contracts list links staking apps to their stakers, and an app's page ranks them (#1464, #1465)."""
+
+    def setUp(self):
+        super().setUp()
+        _QUOTA.clear()
+
+    def note(self):
+        return self.browser.find_element(By.CSS_SELECTOR, "[data-holders-note]")
+
+    def part(self, name):
+        return self.browser.find_element(By.CSS_SELECTOR, f"[data-holders-{name}]")
+
+    def test_a_reader_follows_a_stakers_link_to_the_app_s_stakers(
+        self, mocked_holders, *_
+    ):
+        runs = {ASSET: {**READY, "contracts": CONTRACTS}, COMETA: STAKERS}
+        mocked_holders.side_effect = lambda asset_id: runs[asset_id]
+        self.sign_in("holly-pro@example.com", PROFESSIONAL, "dynamic")
+        self.record_javascript_errors()
+
+        # The asset's run lists five contracts; only the staking apps link to their stakers.
+        self.browser.get(f"{self.server_url}/holders/{ASSET}/")
+        self.wait_until(lambda: self.note().get_attribute("textContent") != "Loading…")
+        self.assertEqual(self.part("contracts-count").get_attribute("textContent"), "(5)")
+        self.part("contracts").find_element(By.TAG_NAME, "summary").click()
+        links = {
+            row.find_element(
+                By.CSS_SELECTOR, "[data-contract-address]"
+            ).text: row.find_element(By.CSS_SELECTOR, "[data-contract-stakers]")
+            for row in self.browser.find_elements(
+                By.CSS_SELECTOR, "[data-holders-contract-rows] li"
+            )
+        }
+        shown = {address[0] for address, link in links.items() if link.is_displayed()}
+        # Cometa by its flag, old Yieldly by the old rule; not the vault, the escrow or the pool
+        self.assertEqual(shown, {"C", "O"})
+        cometa = links["C" * 58]
+        self.assertTrue(cometa.get_attribute("href").endswith(f"/holders/{COMETA}/"))
+
+        # The Cometa link opens the app's stakers.
+        cometa.click()
+        self.wait_until(lambda: self.browser.current_url.endswith(f"/holders/{COMETA}/"))
+        self.wait_until(lambda: self.note().get_attribute("textContent") != "Loading…")
+        self.assertEqual(self.part("title").get_attribute("textContent"), "Top stakers")
+        self.assertEqual(
+            self.part("asset").get_attribute("textContent"),
+            f"cometa app {COMETA} · ASASTATS",
+        )
+        self.assertEqual(
+            self.part("circulating-label").get_attribute("textContent"), "Staked"
+        )
+        rows = self.browser.find_elements(By.CSS_SELECTOR, "[data-holders-rows] tr")
+        self.assertEqual(len(rows), 1)
+        self.assertIn(STAKER, rows[0].get_attribute("textContent"))
+        self.assertIn("48.58%", rows[0].get_attribute("textContent"))
+        self.assertTrue(self.part("contracts").get_attribute("hidden") is not None)
+        self.assertEqual(self.javascript_errors(), [])
+
+    def test_an_app_with_no_stakers_says_so(self, mocked_holders, *_):
+        mocked_holders.return_value = {**STAKERS, "holders": [], "resolved": 0}
+        self.sign_in("holly-pro@example.com", PROFESSIONAL, "dynamic")
+        self.record_javascript_errors()
+        self.browser.get(f"{self.server_url}/holders/{COMETA}/")
+        self.wait_until(lambda: self.note().get_attribute("textContent") != "Loading…")
+        self.assertEqual(self.note().get_attribute("textContent"), "No stakers found.")
+        self.assertFalse(self.part("bundle-button").is_displayed())
+        self.assertEqual(self.javascript_errors(), [])
