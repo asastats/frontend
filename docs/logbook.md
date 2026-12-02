@@ -8499,3 +8499,19 @@ template block was rendered by hand for both networks.
 
 The hint above now gives Defly's path too, as the user gave it: More → Preferences →
 Advanced → Developer mode Enabled. Tests not run here, for the same reason.
+
+## website/core/forms.py ExportForm.group - "Group small rows" select clipped (2026-12-02)
+
+The user saw the chosen item ("No grouping") not fit its box, vertically off. The form is `.form-fields`, and
+`.form-fields select` in input.css (padding 0.5rem 0.75rem, line-height 1.75rem, `font: inherit`) is more specific
+than daisyUI's `.select`/`.select-sm`, which fix the height at 2rem. So 2.75rem of content sat in a 2rem box.
+Chromium hides it fairly well; Firefox clips the text. The widget now has no classes, like the profile form's bare
+selects, so `.form-fields` sizes it exactly like the text inputs beside it. No stylesheet rebuild was needed.
+
+## templates/desk_display.html - community firmware note (2026-12-02)
+
+The user asked for this: community member @dragmz has already built firmware for such a device. The page now opens
+with an info box under the header (`#firmware`) that points to the #gadgets channel of the Discord
+(`discord.com/channels/906917846754418770/1327626448290316371`), plus the invite link for readers who are not
+members yet (a channel link opens only for members). "Does not sell or support hardware" became "does not sell
+hardware. Builders help each other in #gadgets", and the Credit section's "show us" links to #gadgets too.

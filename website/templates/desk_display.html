@@ -7,11 +7,17 @@
   <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">A desk price display</h1>
   <p class="mt-3 text-base-content/70">A small screen on your desk or shelf that shows one asset's price, powered by ASA Stats.</p>
 </header>
+<div id="firmware" class="alert alert-info mx-auto mb-10 max-w-3xl" role="note">
+  <div class="text-left">
+    <p class="font-semibold">Ready-made firmware already exists</p>
+    <p class="mt-1">Our community member <strong>@dragmz</strong> has built firmware for such a display. Before you write your own, ask about it in the <a class="link font-medium" href="https://discord.com/channels/906917846754418770/1327626448290316371" target="_blank" rel="noopener">#gadgets channel</a> of our Discord (not a member yet? <a class="link" href="https://discord.gg/{{ DISCORD_INVITE }}" target="_blank" rel="noopener">join here</a> first).</p>
+  </div>
+</div>
 <article class="mx-auto max-w-3xl text-left">
   <h2 id="hardware">What you need</h2>
   <div class="mt-3 space-y-4 text-base-content/80">
     <p>Any board that can join a wifi network, make an HTTPS request and drive a small screen. ESP32 boards with a built-in TFT or e-paper display are the common choice and cost little. A Raspberry Pi with a small display works too.</p>
-    <p>ASA Stats does not sell or support hardware. This page lists the two addresses your display reads and the limits that apply.</p>
+    <p>ASA Stats does not sell hardware. Builders help each other in #gadgets; this page lists the two addresses your display reads and the limits that apply.</p>
   </div>
 
   <h2 id="price">The current price</h2>
@@ -40,7 +46,7 @@
 
   <h2 id="credit">Credit</h2>
   <div class="mt-3 space-y-4 text-base-content/80">
-    <p>Show "Powered by ASA Stats" somewhere on the screen or the case. If you build one, show us: we would like to see it.</p>
+    <p>Show "Powered by ASA Stats" somewhere on the screen or the case. If you build one, show it in <a class="link" href="https://discord.com/channels/906917846754418770/1327626448290316371" target="_blank" rel="noopener">#gadgets</a>: we would like to see it.</p>
   </div>
 </article>
 {% endblock %}

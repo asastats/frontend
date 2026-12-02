@@ -779,6 +779,13 @@ class TestDeskDisplayView:
         assert "/api/v2/prices/393537671/daily/" in content
         assert "Powered by ASA Stats" in content
 
+    def test_core_views_deskdisplayview_page_points_to_the_community_firmware(self, client):
+        content = client.get("/how-to/desk-display/").content.decode()
+        assert "@dragmz" in content
+        assert content.count(
+            "https://discord.com/channels/906917846754418770/1327626448290316371"
+        ) == 2
+
 
 STATS = {
     "generated": 1_800_000_000,

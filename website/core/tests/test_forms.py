@@ -185,6 +185,8 @@ class TestExportForm:
         assert field.initial == "none" and field.required is False
         assert ExportForm({"provider": "koinly", "group": "week"}).is_valid()
         assert not ExportForm({"provider": "koinly", "group": "year"}).is_valid()
+        # `.form-fields select` sizes it; daisyUI's select-sm clipped its text
+        assert "class" not in field.widget.attrs
 
     def test_exportform_chosen_options_unknown_provider_is_shown_as_is(self):
         assert ExportForm.chosen_options({"provider": "other"})[0] == ("Format", "other")

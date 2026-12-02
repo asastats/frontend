@@ -148,7 +148,7 @@ class ExportForm(Form):
         label="Group small rows",
         choices=TAX_FORM_GROUP_CHOICES,
         initial="none",
-        widget=Select(attrs={"class": "select select-sm w-full"}),
+        # no daisyUI classes: `.form-fields select` (input.css) sizes it like the inputs
         help_text=TAX_FORM_GROUP_HELP_TEXT,
     )
 
