@@ -8474,3 +8474,23 @@ The page's intro and the "Contracts and the reserve" note used the old phrasing 
 apart", "belongs to the accounts behind them"). They now say what the Features bullets say since 66afd37: amount =
 wallet balance plus pools, farms, staking and lending; pools, apps and the reserve are never ranked and count for the
 accounts behind them. The stakers intro `holders.js` swaps in (`MESSAGES.stakersIntro`) is unchanged.
+
+## website/templates/daovoting/_vote_panel.html - TestNet hint on the vote panel (2026-12-02)
+
+Testnet session 4 (app 777468304, session 1): two governors could not vote. Pera
+showed "Could not validate WalletConnect transaction, caused by: invalid testnet
+genesis" (screenshot in the workspace, `dao-voting/testnet-dry-run/IMG_6721.webp`).
+Pera checks a transaction's genesis against the node the app is set to; their Pera
+was on MainNet and the vote is a TestNet call. The chain id 416002 sent since
+2026-11-25 (`withChainId`) does not make Pera switch: it connects, then refuses at
+signing. Disconnect and reconnect alone does not help, which is what they were told.
+
+The panel now says so on testnet only (`data-vote-network-hint`): switch the wallet
+app to TestNet (Pera: Settings → Developer Settings → Node Settings) before
+connecting. Mainnet pages are unchanged; on mainnet the reverse happens to a governor
+who leaves Pera on TestNet after the trial ("invalid mainnet genesis"), worth a line
+in the mainnet announcement.
+
+Tests: two assertions in the open-session panel test and a mainnet test without the
+hint. Not run here on 2026-12-02: the test database refused the `.env` password; the
+template block was rendered by hand for both networks.

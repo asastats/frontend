@@ -717,6 +717,8 @@ class TestDaovotingVotePanelViews:
         assert 'data-permission-app-id="750094865"' in content
         assert 'data-vote-method="vote(uint64,uint64)void"' in content
         assert 'data-network="testnet"' in content
+        assert "data-vote-network-hint>This session runs on TestNet." in content
+        assert 'refuses to sign with "invalid testnet genesis"' in content
         assert content.count("data-vote-option=") == 6  # both seats can vote
         assert "gat 1047879402" in content and "LP token 1234" in content
         assert "Where the lowest amount was found (so far)" in content
@@ -733,6 +735,12 @@ class TestDaovotingVotePanelViews:
         assert "data-vote-chosen>Option 0 (your vote)</button>" in content
         assert '">Change to Option 1</button>' in content
         assert '">Vote Option 0</button>' in content  # seat C hasn't voted
+
+    def test_daovoting_vote_panel_mainnet_has_no_network_hint(self, client, settings):
+        settings.DAO_PROVIDER = MAINNET_FAKE
+        content = client.get("/dao/session/2/").content.decode()
+        assert 'data-network="mainnet"' in content
+        assert "data-vote-network-hint" not in content
 
     def test_daovoting_vote_panel_without_sofar(self, client):
         with mock.patch.dict(fakes.DOCUMENTS, {2: {"proposal.md": fakes.PROPOSAL}}):
