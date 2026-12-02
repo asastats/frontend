@@ -128,7 +128,7 @@ class FooterLinksTest(TestCase):
             list(columns),
             ["Product", "Explore", "Developers", "Token", "Community", "About"],
         )
-        self.assertEqual(columns["Explore"], ["NFT market statistics", "P&L methodology", "FAQ"])
+        self.assertEqual(columns["Explore"], ["NFT market statistics", "P&L methodology", "FAQ", "Sitemap"])
         self.assertEqual(columns["Developers"], ["API", "Desk price display", "GitHub"])
         self.assertEqual(columns["Community"], ["X", "Discord", "Reddit", "Medium"])
         footer = self._footer(self.client.get(self.url))
@@ -165,10 +165,10 @@ class FooterLinksTest(TestCase):
         self.assertIn(reverse("home"), self._footer(self.client.get(self.url)))
 
     def test_core_footer_account_link_keeps_one_slot(self):
-        """The account action stays first and Home follows the site map.
+        """The account action stays first and Home comes last.
 
-        Home is useful only to signed-in readers, but it belongs with the map
-        after Sitemap rather than replacing the account action.
+        Home is useful only to signed-in readers; it goes at the end rather than
+        replacing the account action. Sitemap is in Explore since 2026-12-02.
         """
         anonymous = self._columns(self.client.get(self.url))
         self._sign_in()
@@ -182,9 +182,9 @@ class FooterLinksTest(TestCase):
         self.assertEqual(anonymous["About"][0], "Log in")
         self.assertEqual(
             signed_in["About"],
-            ["Log out", "About", "Privacy", "Disclaimer", "Sitemap", "Home"],
+            ["Log out", "About", "Privacy", "Disclaimer", "Home"],
         )
         self.assertEqual(
             anonymous["About"],
-            ["Log in", "About", "Privacy", "Disclaimer", "Sitemap"],
+            ["Log in", "About", "Privacy", "Disclaimer"],
         )

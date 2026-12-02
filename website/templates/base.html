@@ -161,6 +161,7 @@
             <li><a class="link link-hover" href="{% url 'nft_market' %}">NFT market statistics</a></li>
             <li><a class="link link-hover" href="{% url 'methodology' %}">P&L methodology</a></li>
             <li><a class="link link-hover" href="{% url 'faq' %}">FAQ</a></li>
+            <li><a class="link link-hover" href="{% url 'sitemap' %}">Sitemap</a></li>
           </ul>
         </div>
 
@@ -206,7 +207,6 @@
             <li><a class="link link-hover" href="{% url 'about' %}">About</a></li>
             <li>{% if APP_CLIENT %}<a class="link link-hover" href="{% url 'asm_privacy' %}">{% trans "Privacy" %}</a>{% else %}<a class="link link-hover" href="{{ WEBSITE_URL }}/auth_privacy.html" target="_blank" rel="noopener">{% trans "Privacy" %}</a>{% endif %}</li>
             <li><a class="link link-hover" href="{% url 'disclaimer' %}">Disclaimer</a></li>
-            <li><a class="link link-hover" href="{% url 'sitemap' %}">Sitemap</a></li>
             {% if user.is_authenticated %}
             <li><a class="link link-hover" href="{% url 'home' %}">Home</a></li>
             {% endif %}

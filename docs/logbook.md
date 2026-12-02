@@ -8533,3 +8533,6 @@ address page. `/dao/` stays unlinked on purpose (voting runs on testnet).
 - The HTML sitemap page (`sitemap.html`) renders only the names it knows, so methodology, the NFT market page
   and the desk display were missing from it although they are in `config/sitemaps.py`. All three are added.
   `FooterLinksTest.test_core_footer_has_six_groups` pins the groups.
+
+**Addition (2026-12-02, same day):** the user moved Sitemap from About to Explore, beside FAQ. About is now the
+account action, About, Privacy, Disclaimer, and Home for signed-in readers.
