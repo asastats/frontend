@@ -8515,3 +8515,21 @@ with an info box under the header (`#firmware`) that points to the #gadgets chan
 (`discord.com/channels/906917846754418770/1327626448290316371`), plus the invite link for readers who are not
 members yet (a channel link opens only for members). "Does not sell or support hardware" became "does not sell
 hardware. Builders help each other in #gadgets", and the Credit section's "show us" links to #gadgets too.
+
+## templates/base.html footer, faq.html, features.html, sitemap.html - links to pages linked nowhere (2026-12-02)
+
+The user found that nothing linked `/how-to/desk-display/` and asked for every newly built page with no link.
+Checked by URL name across templates, scripts and views, plus literal paths: `nft_market` (`/nft/market/`, #44) and
+`desk_display` (#58) were reachable only from `sitemap.xml`. `profile_account` and `profile_watchlist` come from
+the profile menu (`context_processors`). `optins`, `watchlist`, `idle_farms` and `consensus` are endpoints inside the
+address page. `/dao/` stays unlinked on purpose (voting runs on testnet).
+- **Footer (user's choice of three layouts):** six groups in `sm:grid-cols-3` (two rows of three, two columns on
+  phones). Product: Features, Subscriptions, the stores. Explore: NFT market statistics, P&L methodology, FAQ ("stats" alone would read to Tailwind as the daisyUI class).
+  Developers: API, Desk price display, GitHub (moved from Community). Token, Community and About are unchanged
+  otherwise. Five columns would have needed `lg:grid-cols-5`, which is not in the built stylesheet (a rebuild of
+  the pinned toolchain), so that layout was rejected.
+- The desk display is also linked from the FAQ (Developers: "Can I build a desk price display?") and from Features
+  (Price History).
+- The HTML sitemap page (`sitemap.html`) renders only the names it knows, so methodology, the NFT market page
+  and the desk display were missing from it although they are in `config/sitemaps.py`. All three are added.
+  `FooterLinksTest.test_core_footer_has_six_groups` pins the groups.

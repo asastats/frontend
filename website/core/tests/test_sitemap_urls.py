@@ -46,6 +46,12 @@ class SitemapUrlTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn(TEST_DOMAIN, html)
 
+    def test_core_sitemap_page_lists_every_public_page_of_the_sitemap(self):
+        html = self.client.get(reverse("sitemap")).content.decode()
+
+        for name in ("methodology", "nft_market", "desk_display"):
+            self.assertIn(reverse(name), html, name)
+
     def test_core_sitemap_page_hardcodes_no_domain(self):
         """Django's placeholder is the one that actually shipped."""
         response = self.client.get(reverse("sitemap"))

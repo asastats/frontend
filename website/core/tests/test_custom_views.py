@@ -619,6 +619,10 @@ class TestFaqView:
     def test_core_views_faqview_sets_template_name(self):
         assert FaqView.template_name == "faq.html"
 
+    def test_core_views_faqview_links_the_desk_display(self, client):
+        content = client.get("/faq/").content.decode()
+        assert 'href="/how-to/desk-display/"' in content
+
 
 class TestFeaturesView:
     """Testing class for :class:`core.views.FeaturesView`."""
@@ -628,6 +632,10 @@ class TestFeaturesView:
 
     def test_core_views_featuresview_sets_template_name(self):
         assert FeaturesView.template_name == "features.html"
+
+    def test_core_views_featuresview_links_the_desk_display(self, client):
+        content = client.get("/features/").content.decode()
+        assert 'href="/how-to/desk-display/"' in content
 
 
 class TestMethodologyView:

@@ -120,6 +120,21 @@ class FooterLinksTest(TestCase):
         self.assertIn("apps.apple.com", footer)
         self.assertIn("play.google.com", footer)
 
+    def test_core_footer_has_six_groups(self):
+        """Three columns, two rows; every page linked nowhere else is here."""
+        columns = self._columns(self.client.get(self.url))
+
+        self.assertEqual(
+            list(columns),
+            ["Product", "Explore", "Developers", "Token", "Community", "About"],
+        )
+        self.assertEqual(columns["Explore"], ["NFT market statistics", "P&L methodology", "FAQ"])
+        self.assertEqual(columns["Developers"], ["API", "Desk price display", "GitHub"])
+        self.assertEqual(columns["Community"], ["X", "Discord", "Reddit", "Medium"])
+        footer = self._footer(self.client.get(self.url))
+        self.assertIn(reverse("nft_market"), footer)
+        self.assertIn(reverse("desk_display"), footer)
+
     def test_core_footer_offers_login_to_a_signed_out_reader(self):
         footer = self._footer(self.client.get(self.url))
 
