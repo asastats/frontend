@@ -27,7 +27,7 @@
       "The accounts with the most staked in this app, as each account's page shows it. Share is of the total these accounts stake.",
   };
 
-  /** App ids whose stakers are one escrow each: no "Stakers" link. */
+  /** Runs stored before the engine's `stakers` flag: escrows get no "Stakers" link. */
   var NO_STAKERS_LINK = ["pact escrow"];
 
   var NUMBER = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
@@ -133,6 +133,17 @@
   }
 
   /**
+   * Whether a contract links to its stakers: the engine decides (`stakers`).
+   * @param {Object} contract - {kind, app, provider, stakers}.
+   * @returns {boolean}
+   */
+  function hasStakersLink(contract) {
+    if (contract.kind !== "app" || !contract.app) return false;
+    if (typeof contract.stakers === "boolean") return contract.stakers;
+    return NO_STAKERS_LINK.indexOf(contract.provider) === -1;
+  }
+
+  /**
    * One contract line from `#holders-contract`.
    * @param {Object} contract - as `contractKind` takes, with `amount`.
    * @param {Object} result - the run.
@@ -147,7 +158,7 @@
     node.querySelector("[data-contract-amount]").textContent = contract.amount
       ? tokens(contract.amount, result.decimals)
       : "";
-    if (contract.kind === "app" && contract.app && NO_STAKERS_LINK.indexOf(contract.provider) === -1) {
+    if (hasStakersLink(contract)) {
       var stakers = node.querySelector("[data-contract-stakers]");
       stakers.setAttribute("href", "/holders/" + contract.app + "/");
       stakers.hidden = false;

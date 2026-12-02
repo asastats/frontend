@@ -356,4 +356,23 @@ describe("holders.js", () => {
     expect(links[0].getAttribute("href")).toBe("/holders/1500/");
     expect(part("holders-title").textContent).toBe("Top holders");
   });
+
+  test("the engine's stakers flag decides the link when a run carries it", () => {
+    page();
+    global.fetch = jest.fn(() => answer({}));
+    Holders.init();
+    Holders.render({
+      ...READY,
+      reserve: null,
+      contracts: [
+        { address: A, kind: "app", app: 1500, provider: "cometa", lp_tokens: [], amount: 9, cut: false, stakers: true },
+        { address: B, kind: "app", app: 1600, provider: "valar", lp_tokens: [], amount: 5, cut: false, stakers: false },
+        { address: B, kind: "app", app: 1700, provider: "pact escrow", lp_tokens: [], amount: 5, cut: false, stakers: true },
+        { address: B, kind: "app", app: null, provider: "x", lp_tokens: [], amount: 5, cut: false, stakers: true },
+      ],
+    });
+    const links = [...document.querySelectorAll("[data-contract-stakers]")];
+    expect(links.map((link) => link.hidden)).toEqual([false, true, false, true]);
+    expect(links[2].getAttribute("href")).toBe("/holders/1700/");
+  });
 });

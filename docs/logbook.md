@@ -8536,3 +8536,10 @@ address page. `/dao/` stays unlinked on purpose (voting runs on testnet).
 
 **Addition (2026-12-02, same day):** the user moved Sitemap from About to Explore, beside FAQ. About is now the
 account action, About, Privacy, Disclaimer, and Home for signed-in readers.
+
+## website/static/js/holders.js hasStakersLink - the engine decides the Stakers link (2026-12-02)
+
+The contracts list showed a Stakers link for every app except "pact escrow" (`NO_STAKERS_LINK`). The stakers audit
+of 2026-12-02 found the link leading nowhere for order books, managers, consensus platforms and apps that hold none
+of the asset (see the backend logbook, `core/holders.py` entry of the same date). The engine now sends `stakers` on
+every contract, and `hasStakersLink` follows it. Runs stored before the flag (served for a week) keep the old rule.
