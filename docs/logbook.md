@@ -8543,3 +8543,12 @@ The contracts list showed a Stakers link for every app except "pact escrow" (`NO
 of 2026-12-02 found the link leading nowhere for order books, managers, consensus platforms and apps that hold none
 of the asset (see the backend logbook, `core/holders.py` entry of the same date). The engine now sends `stakers` on
 every contract, and `hasStakersLink` follows it. Runs stored before the flag (served for a week) keep the old rule.
+
+## website/core/views.py NftMarketView, BaseStaticPageView.cache_timeout - /nft/market/ cached 15 minutes (2026-12-02)
+
+The engine rebuilds `market.json` hourly from 2026-12-02 (deploy cron at minute 41; it was daily at 05:41). At the
+static pages' `CACHE_TTL` (5,310 s in production) readers would still often get a copy one or two runs old. So
+`BaseStaticPageView` reads its timeout from a `cache_timeout` attribute (default `CACHE_TTL`, so every other static
+page is unchanged), and `NftMarketView` sets `CACHE_TTL_NFT_MARKET` (900 s). The view only reads one small JSON from
+the engine's internal endpoint, so a short cache costs little. Worst case, the page is about 75 minutes behind the
+purchase files.

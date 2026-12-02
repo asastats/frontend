@@ -18,6 +18,8 @@ REDUCED_ACCOUNT_WARNING_MESSAGE = "Reduced account data!"
 
 CACHE_TTL_ADDRESS = 60  # cache address page for this much seconds
 CACHE_TTL_CUSTOM_ADDRESS = 900
+#: /nft/market/ follows the engine's hourly statistics file.
+CACHE_TTL_NFT_MARKET = 900
 
 ALGO_ID = 0
 USDC_ID = 31566704

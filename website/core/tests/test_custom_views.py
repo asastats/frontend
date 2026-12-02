@@ -39,6 +39,7 @@ from core.permissions import (
     CanUseBundleNamesMixin,
 )
 from core.views import (
+    CACHE_TTL,
     AboutView,
     AddressView,
     AddressViewCustom,
@@ -84,7 +85,7 @@ from core.views import (
     html_file,
 )
 from utils.constants.tax import TAX_CANCEL_FAILED_MESSAGE, TAX_PROCESSING_NOTE
-from utils.constants.core import ALGORAND_WALLETS
+from utils.constants.core import ALGORAND_WALLETS, CACHE_TTL_NFT_MARKET
 from utils.constants.nameservice import NAME_SERVICE_MULTIPLE
 from utils.constants.users import (
     AUTHORIZATION_TRANSACTION_CONFIRMED_MESSAGE,
@@ -569,6 +570,10 @@ class TestBaseStaticPageView(BaseView):
     def test_core_views_basestaticpageview_is_subclass_of_templateview(self):
         assert issubclass(BaseStaticPageView, TemplateView)
 
+    def test_core_views_basestaticpageview_caches_for_the_page_cache_time(self):
+        assert BaseStaticPageView.cache_timeout == CACHE_TTL
+        assert AboutView.cache_timeout == CACHE_TTL
+
     # # get_context_data
     def test_core_views_basestaticpageview_get_context_data_for_dark_mode(self, mocker):
         # Setup view
@@ -818,6 +823,15 @@ class TestNftMarketView:
     def test_core_views_nftmarketview_is_a_static_page(self):
         assert issubclass(NftMarketView, BaseStaticPageView)
         assert NftMarketView.template_name == "nft_market.html"
+
+    def test_core_views_nftmarketview_is_cached_for_fifteen_minutes(self):
+        assert NftMarketView.cache_timeout == CACHE_TTL_NFT_MARKET == 900
+
+    def test_core_views_nftmarketview_caches_with_its_own_timeout(self, mocker):
+        cache_page = mocker.patch("core.views.cache_page")
+        request = RequestFactory().get("/nft/market/")
+        NftMarketView.as_view()(request)
+        assert cache_page.call_args.args == (900,)
 
     def test_core_views_nftmarketview_renders_the_statistics(self, client, mocker):
         mocker.patch("core.views.nft_market_stats", return_value=STATS)

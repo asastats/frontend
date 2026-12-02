@@ -96,6 +96,7 @@ from utils.clients import redis_instance
 from utils.constants.core import (
     CACHE_TTL_ADDRESS,
     CACHE_TTL_CUSTOM_ADDRESS,
+    CACHE_TTL_NFT_MARKET,
     CONTENT_TYPES_FOR_EXTENSION,
     DEFAULT_ADDRESS_LAYOUT,
     LIVEREFRESH_HIDDEN_GRACE_SECONDS,
@@ -758,6 +759,8 @@ class AddressViewCustom(BaseAddressView):
 class BaseStaticPageView(TemplateView):
     """Base view for presenting static pages."""
 
+    cache_timeout = CACHE_TTL
+
     def dispatch(self, request, *args, **kwargs):
         """Render through the cache entry for this request's client, app or browser.
 
@@ -767,9 +770,9 @@ class BaseStaticPageView(TemplateView):
         :type request: :class:`django.http.HttpRequest`
         :return: :class:`django.http.HttpResponse`
         """
-        cached = cache_page(CACHE_TTL, key_prefix=self.cache_key_prefix(request))(
-            csrf_protect(super().dispatch)
-        )
+        cached = cache_page(
+            self.cache_timeout, key_prefix=self.cache_key_prefix(request)
+        )(csrf_protect(super().dispatch))
         return cached(request, *args, **kwargs)
 
     def cache_key_prefix(self, request):
@@ -907,6 +910,8 @@ class NftMarketView(BaseStaticPageView):
     """Public NFT market statistics, from the engine's daily file (#44)."""
 
     template_name = "nft_market.html"
+    # the engine rebuilds the file hourly (cron at minute 41)
+    cache_timeout = CACHE_TTL_NFT_MARKET
 
     def get_context_data(self, **kwargs):
         """Add the statistics, or None when the engine has none.
