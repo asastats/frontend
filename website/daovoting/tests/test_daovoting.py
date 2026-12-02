@@ -719,6 +719,7 @@ class TestDaovotingVotePanelViews:
         assert 'data-network="testnet"' in content
         assert "data-vote-network-hint>This session runs on TestNet." in content
         assert 'refuses to sign with "invalid testnet genesis"' in content
+        assert "Defly: More → Preferences → Advanced → Developer mode Enabled" in content
         assert content.count("data-vote-option=") == 6  # both seats can vote
         assert "gat 1047879402" in content and "LP token 1234" in content
         assert "Where the lowest amount was found (so far)" in content

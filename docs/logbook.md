@@ -8494,3 +8494,8 @@ in the mainnet announcement.
 Tests: two assertions in the open-session panel test and a mainnet test without the
 hint. Not run here on 2026-12-02: the test database refused the `.env` password; the
 template block was rendered by hand for both networks.
+
+## website/templates/daovoting/_vote_panel.html - Defly in the TestNet hint (2026-12-02)
+
+The hint above now gives Defly's path too, as the user gave it: More → Preferences →
+Advanced → Developer mode Enabled. Tests not run here, for the same reason.

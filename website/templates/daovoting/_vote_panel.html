@@ -8,7 +8,7 @@
   {% if vote_panel.can_vote %}
   <p class="text-sm text-base-content/70">Weight is min(votes × 1 ASASTATS, the lowest ASASTATS on the seat address while voting is open), known after voting ends. The vote is an application call signed by the seat's own account. Connect the wallet that holds it, then pick an option. You can change your vote until voting ends.</p>
   {% if network == "testnet" %}
-  <p class="text-sm mt-2" data-vote-network-hint>This session runs on TestNet. Switch your wallet app to TestNet before you connect (Pera: Settings → Developer Settings → Node Settings → TestNet), otherwise it refuses to sign with "invalid testnet genesis". If it still refuses, click Disconnect and connect again.</p>
+  <p class="text-sm mt-2" data-vote-network-hint>This session runs on TestNet. Switch your wallet app to TestNet before you connect (Pera: Settings → Developer Settings → Node Settings → TestNet; Defly: More → Preferences → Advanced → Developer mode Enabled), otherwise it refuses to sign with "invalid testnet genesis". If it still refuses, click Disconnect and connect again.</p>
   {% endif %}
   <div class="mt-3 mb-2 flex flex-wrap gap-2" data-vote-wallets></div>
   <p class="text-sm text-base-content/70" data-vote-accounts></p>
