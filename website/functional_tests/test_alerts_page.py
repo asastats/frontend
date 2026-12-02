@@ -310,9 +310,11 @@ class AlertsModalTest(AlertsReaderMixin, FunctionalTest):
         self.open_modal_url()
 
         options = self.find_elems_by_css(".alerts-subject option")
+        # every priced subject: the liquidity move is priced too (#46)
         assert [option.get_attribute("value") for option in options] == [
             Subject.ASA_PRICE,
             Subject.ASA_PRICE_PERCENT,
+            Subject.ASA_LIQUIDITY_PERCENT,
         ]
         note = self.find_elem_by_class("alerts-tiernote")
         assert "Portfolio alerts" in note.text
