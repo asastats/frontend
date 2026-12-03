@@ -1,5 +1,7 @@
 """Integration tests of the circulating supply (#13), through to the engine."""
 
+from decimal import Decimal
+
 from django.core.cache import cache
 from django.test import TestCase
 
@@ -41,8 +43,10 @@ class SupplyIntegrationTest(TestCase):
         self.assertEqual(response.status_code, 200)
         body = response.json()
         self.assertEqual(body["total"], "18446744073709.551615")
-        self.assertGreater(body["circulating_share"], 0)
-        self.assertLessEqual(body["circulating_share"], 100)
+        self.assertGreater(Decimal(body["circulating"]), 0)
+        # USDC's total is 2**64 - 1 base units: its share rounds to 0.0
+        share = 100 * Decimal(body["circulating"]) / Decimal(body["total"])
+        self.assertAlmostEqual(body["circulating_share"], float(share), delta=0.005)
         self.assertEqual(response["Access-Control-Allow-Origin"], "*")
 
     def test_supply_integration_api_missing_asset_is_404(self):
