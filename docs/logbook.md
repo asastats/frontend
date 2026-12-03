@@ -8587,3 +8587,11 @@ by a helper, `ACCOUNT_RESOLVERS`, `VERIFIERS`, `ProfileFormSet`) is "pinned" jus
 modules consist entirely of assignments and are not touched. Enum, `NamedTuple` and `TypedDict` classes count as
 constant declarations, not code. `core/tests/test_sign_in_with_apple.py` had a second import block halfway down; it
 was merged into the first so that `_KEY` could move.
+
+## website/templates/features.html, subscriptions.html - Top Holders wording, second pass (2026-12-02)
+
+A second no-ai-slop pass on the Top Holders section (the first was 66afd37). Bullets drop their full stops, like the
+neighbouring Features sections. The pools-and-apps bullet now says where the contracts are listed ("under the
+table"). LP pages and Stakers links are two bullets, and the limit names the tiers first. The Subscriptions lines say
+"Top holders and stakers: N new assets or apps a day", since the daily limit counts apps too.
+
