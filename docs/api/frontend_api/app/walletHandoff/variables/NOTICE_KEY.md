@@ -8,6 +8,6 @@
 
 > `const` **NOTICE\_KEY**: `"asastats.walletNotice"` = `"asastats.walletNotice"`
 
-Defined in: [app/walletHandoff.ts:16](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L16)
+Defined in: [app/walletHandoff.ts:17](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L17)
 
 localStorage key: the wallet `{id, name}` to explain on the next page.

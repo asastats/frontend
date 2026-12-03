@@ -8,7 +8,7 @@
 
 > **resumeStep**(`href`, `storage?`, `open?`, `now?`, `wait?`): `Promise`\<[`Resumed`](../type-aliases/Resumed.md)\>
 
-Defined in: [walletResume.ts:507](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L507)
+Defined in: [walletResume.ts:508](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L508)
 
 On page load, finish this page's pending step if the wallet answered.
 

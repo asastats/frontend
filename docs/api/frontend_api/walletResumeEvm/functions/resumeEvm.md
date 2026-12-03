@@ -8,7 +8,7 @@
 
 > **resumeEvm**(`container`, `host`, `step`, `restore`, `wait?`): `Promise`\<[`EvmResumed`](../type-aliases/EvmResumed.md)\>
 
-Defined in: [walletResumeEvm.ts:391](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L391)
+Defined in: [walletResumeEvm.ts:392](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L392)
 
 After a restart, finish the EVM step the phone interrupted, asking first.
 

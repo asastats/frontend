@@ -8,7 +8,7 @@
 
 > **initSwapBridge**(`doc?`): `Promise`\<`void`\>
 
-Defined in: [swapBootstrap.ts:242](https://github.com/asastats/frontend/blob/main/wallet/src/swapBootstrap.ts#L242)
+Defined in: [swapBootstrap.ts:243](https://github.com/asastats/frontend/blob/main/wallet/src/swapBootstrap.ts#L243)
 
 Publish wallet connection state, and the swap bridge when a swap is present.
 

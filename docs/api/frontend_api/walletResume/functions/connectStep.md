@@ -8,7 +8,7 @@
 
 > **connectStep**(`wallet`, `url`, `now?`): (`session`) => [`ConnectStep`](../interfaces/ConnectStep.md) \| `null`
 
-Defined in: [walletResume.ts:179](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L179)
+Defined in: [walletResume.ts:180](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L180)
 
 The step for a connect in progress.
 

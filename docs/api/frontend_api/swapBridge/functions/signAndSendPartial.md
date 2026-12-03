@@ -8,7 +8,7 @@
 
 > **signAndSendPartial**(`group`, `deps`): `Promise`\<`string`\>
 
-Defined in: [swapBridge.ts:416](https://github.com/asastats/frontend/blob/main/wallet/src/swapBridge.ts#L416)
+Defined in: [swapBridge.ts:417](https://github.com/asastats/frontend/blob/main/wallet/src/swapBridge.ts#L417)
 
 ## Parameters
 

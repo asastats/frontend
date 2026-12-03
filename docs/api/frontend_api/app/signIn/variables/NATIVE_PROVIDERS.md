@@ -8,6 +8,6 @@
 
 > `const` **NATIVE\_PROVIDERS**: `string`[]
 
-Defined in: [app/signIn.ts:43](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L43)
+Defined in: [app/signIn.ts:44](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L44)
 
 Must match frontend `NATIVE_PROVIDERS` and the native-sign-in URLs.

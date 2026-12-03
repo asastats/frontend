@@ -8,7 +8,7 @@
 
 > **attachmentName**(`header`): `string` \| `null`
 
-Defined in: [app/downloads.ts:35](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L35)
+Defined in: [app/downloads.ts:36](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L36)
 
 Return the file name from a `Content-Disposition` header, or null when the
 response is not an attachment.

@@ -8,7 +8,7 @@
 
 > **rescueDiagnosis**(`bodies`, `quoteIndex`, `target`): `string`
 
-Defined in: [swapBridge.ts:342](https://github.com/asastats/frontend/blob/main/wallet/src/swapBridge.ts#L342)
+Defined in: [swapBridge.ts:343](https://github.com/asastats/frontend/blob/main/wallet/src/swapBridge.ts#L343)
 
 ## Parameters
 

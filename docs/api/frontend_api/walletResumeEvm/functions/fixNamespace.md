@@ -8,7 +8,7 @@
 
 > **fixNamespace**(`provider`): `void`
 
-Defined in: [walletResumeEvm.ts:209](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L209)
+Defined in: [walletResumeEvm.ts:210](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L210)
 
 Give a restored provider its session's methods back.
 

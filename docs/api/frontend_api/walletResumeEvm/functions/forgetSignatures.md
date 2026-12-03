@@ -8,7 +8,7 @@
 
 > **forgetSignatures**(`provider`): `void`
 
-Defined in: [walletResumeEvm.ts:262](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L262)
+Defined in: [walletResumeEvm.ts:263](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L263)
 
 Delete the stored `personal_sign` answers of the provider's session (V3, E4).
 

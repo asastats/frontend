@@ -8,7 +8,7 @@
 
 > **ask**(`container`, `text`, `yes`, `onYes`, `onNo`, `handsOff?`): `HTMLElement`
 
-Defined in: [walletResumeEvm.ts:345](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L345)
+Defined in: [walletResumeEvm.ts:346](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L346)
 
 Ask a question in the notice with a yes and a no button (V4).
 

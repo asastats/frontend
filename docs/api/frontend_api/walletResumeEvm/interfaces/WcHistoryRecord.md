@@ -6,7 +6,7 @@
 
 # Interface: WcHistoryRecord
 
-Defined in: [walletResumeEvm.ts:45](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L45)
+Defined in: [walletResumeEvm.ts:46](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L46)
 
 The WalletConnect history record fields read here (V7: a Jest test pins them).
 
@@ -16,7 +16,7 @@ The WalletConnect history record fields read here (V7: a Jest test pins them).
 
 > **id**: `number`
 
-Defined in: [walletResumeEvm.ts:46](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L46)
+Defined in: [walletResumeEvm.ts:47](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L47)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [walletResumeEvm.ts:46](https://github.com/asastats/frontend/blob/ma
 
 > **request**: `object`
 
-Defined in: [walletResumeEvm.ts:48](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L48)
+Defined in: [walletResumeEvm.ts:49](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L49)
 
 #### method
 
@@ -40,7 +40,7 @@ Defined in: [walletResumeEvm.ts:48](https://github.com/asastats/frontend/blob/ma
 
 > `optional` **response?**: `object`
 
-Defined in: [walletResumeEvm.ts:49](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L49)
+Defined in: [walletResumeEvm.ts:50](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L50)
 
 #### error?
 
@@ -56,4 +56,4 @@ Defined in: [walletResumeEvm.ts:49](https://github.com/asastats/frontend/blob/ma
 
 > **topic**: `string`
 
-Defined in: [walletResumeEvm.ts:47](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L47)
+Defined in: [walletResumeEvm.ts:48](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L48)

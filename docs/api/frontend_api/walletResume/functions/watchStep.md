@@ -8,7 +8,7 @@
 
 > **watchStep**(`wallet`, `describe`, `target?`): () => `void`
 
-Defined in: [walletResume.ts:143](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L143)
+Defined in: [walletResume.ts:144](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L144)
 
 Keep `step` while the wallet is in front; drop it once the page's own flow ends.
 

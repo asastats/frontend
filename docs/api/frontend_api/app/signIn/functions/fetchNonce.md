@@ -8,7 +8,7 @@
 
 > **fetchNonce**(): `Promise`\<\{ `google_client_id`: `string`; `nonce`: `string`; \}\>
 
-Defined in: [app/signIn.ts:177](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L177)
+Defined in: [app/signIn.ts:186](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L186)
 
 Ask the server for this session's single-use nonce.
 

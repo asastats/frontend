@@ -12,9 +12,10 @@ import { Directory, Filesystem } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
 
 import { notify } from "../notify";
+import { gettext } from "../i18n";
 
-/** Shown when the file could not be fetched or saved. */
-export const DOWNLOAD_ERROR = "The download failed. Please try again.";
+/** Shown when the file could not be fetched or saved; a function, so it follows the reader's language. */
+export const downloadError = (): string => gettext("The download failed. Please try again.");
 
 /** Used when the response names no file. */
 export const DEFAULT_FILENAME = "asastats-download";
@@ -127,7 +128,7 @@ export async function download(
     await shareFile(file);
     return true;
   } catch {
-    notify(host, DOWNLOAD_ERROR);
+    notify(host, downloadError());
     return false;
   }
 }

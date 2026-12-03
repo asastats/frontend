@@ -8,6 +8,6 @@
 
 > `const` **HANDOFF\_KEY**: `"asastats.walletHandoff"` = `"asastats.walletHandoff"`
 
-Defined in: [app/walletHandoff.ts:13](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L13)
+Defined in: [app/walletHandoff.ts:14](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L14)
 
 localStorage key: `{id, name, url, at}` of the wallet step in progress.

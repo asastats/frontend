@@ -8,7 +8,7 @@
 
 > **storedUrls**(): [`DeviceUrls`](../interfaces/DeviceUrls.md) \| `null`
 
-Defined in: [app/push.ts:65](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L65)
+Defined in: [app/push.ts:75](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L75)
 
 Return the stored device urls, or null when this device was never turned on.
 

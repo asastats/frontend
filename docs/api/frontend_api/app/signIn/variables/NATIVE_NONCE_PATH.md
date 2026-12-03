@@ -8,4 +8,4 @@
 
 > `const` **NATIVE\_NONCE\_PATH**: `"/app/auth/native/nonce/"` = `"/app/auth/native/nonce/"`
 
-Defined in: [app/signIn.ts:44](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L44)
+Defined in: [app/signIn.ts:45](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L45)

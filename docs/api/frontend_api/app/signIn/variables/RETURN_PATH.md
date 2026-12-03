@@ -8,6 +8,6 @@
 
 > `const` **RETURN\_PATH**: `"/app/auth/return/"` = `"/app/auth/return/"`
 
-Defined in: [app/signIn.ts:48](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L48)
+Defined in: [app/signIn.ts:49](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L49)
 
 Must match `app_auth_return` and the plugin's callback path.

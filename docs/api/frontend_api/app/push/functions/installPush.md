@@ -8,7 +8,7 @@
 
 > **installPush**(`doc?`, `navigate?`): `void`
 
-Defined in: [app/push.ts:206](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L206)
+Defined in: [app/push.ts:216](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L216)
 
 Re-register refreshed tokens, open tapped notifications, unregister on logout.
 

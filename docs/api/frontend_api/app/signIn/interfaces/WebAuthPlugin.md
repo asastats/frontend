@@ -6,7 +6,7 @@
 
 # Interface: WebAuthPlugin
 
-Defined in: [app/signIn.ts:16](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L16)
+Defined in: [app/signIn.ts:17](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L17)
 
 The local plugin in mobile/; it builds the start URL itself.
 
@@ -16,7 +16,7 @@ The local plugin in mobile/; it builds the start URL itself.
 
 > **start**(`options`): `Promise`\<\{ `url`: `string`; \}\>
 
-Defined in: [app/signIn.ts:17](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L17)
+Defined in: [app/signIn.ts:18](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L18)
 
 #### Parameters
 

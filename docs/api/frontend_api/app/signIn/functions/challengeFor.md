@@ -8,7 +8,7 @@
 
 > **challengeFor**(`verifier`): `Promise`\<`string`\>
 
-Defined in: [app/signIn.ts:86](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L86)
+Defined in: [app/signIn.ts:95](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L95)
 
 The server's `challenge_for`: base64url SHA-256 of the verifier.
 

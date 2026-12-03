@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 18:02+0000\n"
+"POT-Creation-Date: 2026-12-03 18:14+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -626,4 +626,230 @@ msgstr ""
 
 #: static/js/watchlist.js:96
 msgid "Change over 24 hours"
+msgstr ""
+
+#: wallet_i18n/app/downloads.js:24
+msgid "The download failed. Please try again."
+msgstr ""
+
+#: wallet_i18n/app/push.js:28
+msgid "This device is on."
+msgstr ""
+
+#: wallet_i18n/app/push.js:31
+msgid ""
+"Notifications are off for ASA Stats. Turn them on in the phone's Settings."
+msgstr ""
+
+#: wallet_i18n/app/push.js:34
+msgid "The server refused this device."
+msgstr ""
+
+#: wallet_i18n/app/push.js:37
+msgid "Could not enable notifications."
+msgstr ""
+
+#: wallet_i18n/app/signIn.js:34
+msgid ""
+"Social sign-in in the app needs iOS 17.4 or later, or Chrome 137 or later on "
+"Android. Sign in with email or a wallet, or link this sign-in on the website."
+msgstr ""
+
+#: wallet_i18n/app/signIn.js:38
+msgid "Sign-in did not finish. Try again."
+msgstr ""
+
+#: wallet_i18n/app/signIn.js:41
+msgid ""
+"Add a Google account to this phone first, or connect Google on the website."
+msgstr ""
+
+#. Translators: wallet is a wallet name such as Pera.
+#: wallet_i18n/app/walletHandoff.js:131
+msgid ""
+"Your phone closed ASA Stats while %(wallet)s was open, so that step did not "
+"finish. Please connect again."
+msgstr ""
+
+#: wallet_i18n/evmWalletComponent.js:261 wallet_i18n/walletComponent.js:158
+#: wallet_i18n/walletResume.js:516
+msgid "Verification failed"
+msgstr ""
+
+#. Translators: wallet is a wallet name such as Pera.
+#: wallet_i18n/main.js:119
+msgid "Checking %(wallet)s's answer…"
+msgstr ""
+
+#: wallet_i18n/main.js:133
+msgid "Sign in"
+msgstr ""
+
+#. Translators: wallet is a wallet name; next is the label of the button to tap, such as "Sign in".
+#: wallet_i18n/main.js:135
+msgid "%(wallet)s is connected. Tap %(next)s to finish."
+msgstr ""
+
+#: wallet_i18n/main.js:141
+msgid ""
+"%(wallet)s did not answer in time, so that step did not finish. Please "
+"connect again."
+msgstr ""
+
+#: wallet_i18n/manageAdapters.js:20
+msgid "No EVM wallet available"
+msgstr ""
+
+#: wallet_i18n/manageAdapters.js:24
+msgid "Connected wallet is not your primary address"
+msgstr ""
+
+#: wallet_i18n/manageAdapters.js:38
+msgid "Failed to load supported wallets"
+msgstr ""
+
+#: wallet_i18n/manageAdapters.js:52
+msgid ""
+"Connect your primary Algorand wallet (the one you sign in with) and make it "
+"the active account, then try again"
+msgstr ""
+
+#: wallet_i18n/manageAdapters.js:66 wallet_i18n/walletComponent.js:146
+msgid "No signed transaction returned"
+msgstr ""
+
+#: wallet_i18n/manageBootstrap.js:77
+msgid "Operation failed"
+msgstr ""
+
+#: wallet_i18n/swapBootstrap.js:84 wallet_i18n/swapBootstrap.js:121
+#: wallet_i18n/swapBootstrap.js:199
+msgid "Connect your Algorand wallet and select an account"
+msgstr ""
+
+#: wallet_i18n/swapBridge.js:54
+msgid "No active wallet account"
+msgstr ""
+
+#: wallet_i18n/swapBridge.js:127 wallet_i18n/swapBridge.js:359
+msgid "Wallet did not sign a required transaction"
+msgstr ""
+
+#: wallet_i18n/swapBridge.js:351
+msgid "Wallet returned an incomplete transaction group"
+msgstr ""
+
+#: wallet_i18n/voteBootstrap.js:46 wallet_i18n/voteBridge.js:87
+msgid "Connect the wallet holding %(address)s first"
+msgstr ""
+
+#: wallet_i18n/voteBootstrap.js:101
+msgid "Connected in this browser: %(accounts)s"
+msgstr ""
+
+#: wallet_i18n/voteBootstrap.js:102
+msgid "No wallet is connected in this browser."
+msgstr ""
+
+#: wallet_i18n/voteBootstrap.js:126
+msgid "Disconnect"
+msgstr ""
+
+#. Translators: wallet is a wallet name such as Pera.
+#: wallet_i18n/voteBootstrap.js:134
+msgid "Connect %(wallet)s"
+msgstr ""
+
+#: wallet_i18n/voteBootstrap.js:165
+msgid "Option %(option)s"
+msgstr ""
+
+#: wallet_i18n/voteBootstrap.js:174
+msgid "Option %(index)s (your vote)"
+msgstr ""
+
+#: wallet_i18n/voteBootstrap.js:175
+msgid "Change to Option %(index)s"
+msgstr ""
+
+#: wallet_i18n/voteBootstrap.js:192
+msgid "The wallet is still loading. Try again in a moment."
+msgstr ""
+
+#: wallet_i18n/voteBootstrap.js:198
+msgid "Waiting for your wallet to sign…"
+msgstr ""
+
+#: wallet_i18n/voteBootstrap.js:203
+msgid ""
+"Vote for Option %(option)s confirmed in transaction %(txid)s. The ballots "
+"below update within a minute."
+msgstr ""
+
+#: wallet_i18n/voteBootstrap.js:302
+msgid "The wallet could not be loaded on this page."
+msgstr ""
+
+#: wallet_i18n/voteBridge.js:93
+msgid "The wallet did not sign the vote"
+msgstr ""
+
+#: wallet_i18n/walletComponent.js:239
+msgid "Active"
+msgstr ""
+
+#: wallet_i18n/walletComponent.js:260
+msgid "No accounts"
+msgstr ""
+
+#. Translators: wallet is a wallet name such as Pera.
+#: wallet_i18n/walletResume.js:491 wallet_i18n/walletResumeEvm.js:395
+msgid ""
+"%(wallet)s signed before your phone closed ASA Stats. Finish signing in?"
+msgstr ""
+
+#: wallet_i18n/walletResume.js:497 wallet_i18n/walletResumeEvm.js:367
+#: wallet_i18n/walletResumeEvm.js:395
+msgid "Finish signing in"
+msgstr ""
+
+#: wallet_i18n/walletResume.js:501 wallet_i18n/walletResumeEvm.js:309
+msgid "Not now"
+msgstr ""
+
+#: wallet_i18n/walletResumeEvm.js:125
+msgid "Your wallet"
+msgstr ""
+
+#: wallet_i18n/walletResumeEvm.js:340
+msgid "Checking your wallet's answer…"
+msgstr ""
+
+#. Translators: wallet is a wallet name such as Pera, or "Your wallet".
+#: wallet_i18n/walletResumeEvm.js:367
+msgid ""
+"%(wallet)s connected before your phone closed ASA Stats. Finish signing in?"
+msgstr ""
+
+#: wallet_i18n/walletResumeEvm.js:368 wallet_i18n/walletResumeEvm.js:384
+msgid "Open %(wallet)s and sign the message."
+msgstr ""
+
+#: wallet_i18n/walletResumeEvm.js:371 wallet_i18n/walletResumeEvm.js:386
+msgid "That did not finish. Please connect again."
+msgstr ""
+
+#: wallet_i18n/walletResumeEvm.js:383
+msgid ""
+"%(wallet)s did not answer before your phone closed ASA Stats. Sign in again?"
+msgstr ""
+
+#: wallet_i18n/walletResumeEvm.js:383
+msgid "Sign in with %(wallet)s"
+msgstr ""
+
+#: wallet_i18n/walletResumeEvm.js:413
+msgid ""
+"Your wallet did not answer in time, so that step did not finish. Please "
+"connect again."
 msgstr ""

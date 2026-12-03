@@ -6,7 +6,7 @@
 
 # Interface: EvmConnectStep
 
-Defined in: [walletResumeEvm.ts:23](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L23)
+Defined in: [walletResumeEvm.ts:24](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L24)
 
 A connect the wallet was asked to approve.
 
@@ -16,7 +16,7 @@ A connect the wallet was asked to approve.
 
 > **at**: `number`
 
-Defined in: [walletResumeEvm.ts:26](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L26)
+Defined in: [walletResumeEvm.ts:27](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L27)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [walletResumeEvm.ts:26](https://github.com/asastats/frontend/blob/ma
 
 > **kind**: `"connect"`
 
-Defined in: [walletResumeEvm.ts:24](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L24)
+Defined in: [walletResumeEvm.ts:25](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L25)
 
 ***
 
@@ -32,4 +32,4 @@ Defined in: [walletResumeEvm.ts:24](https://github.com/asastats/frontend/blob/ma
 
 > **url**: `string`
 
-Defined in: [walletResumeEvm.ts:25](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L25)
+Defined in: [walletResumeEvm.ts:26](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L26)

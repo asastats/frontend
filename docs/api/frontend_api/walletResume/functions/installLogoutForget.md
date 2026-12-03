@@ -8,7 +8,7 @@
 
 > **installLogoutForget**(`doc?`): `void`
 
-Defined in: [walletResume.ts:618](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L618)
+Defined in: [walletResume.ts:624](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L624)
 
 Drop a pending step when the reader logs out (R4).
 

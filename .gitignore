@@ -40,3 +40,4 @@ website/static/css/daisyui-theme.mjs
 # website/build-static.sh and preferred by collectstatic in production. Source
 # is what lives in the repo; this is regenerated.
 website/static/build/
+website/wallet_i18n/

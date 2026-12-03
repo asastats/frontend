@@ -8,7 +8,7 @@
 
 > **redeem**(`ticket`, `verifier`, `doc?`): `void`
 
-Defined in: [app/signIn.ts:153](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L153)
+Defined in: [app/signIn.ts:162](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L162)
 
 POST the ticket and verifier, so neither lands in history.
 

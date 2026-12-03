@@ -8,4 +8,4 @@
 
 > `const` **NativeSignIn**: [`NativeSignInPlugin`](../interfaces/NativeSignInPlugin.md)
 
-Defined in: [app/signIn.ts:40](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L40)
+Defined in: [app/signIn.ts:41](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L41)

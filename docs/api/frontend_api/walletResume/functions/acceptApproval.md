@@ -8,7 +8,7 @@
 
 > **acceptApproval**(`step`): (`message`) => `false` \| \{ `accounts`: `string`[]; `chainId`: `number`; `peerId`: `string`; `peerMeta`: \{ \} \| `null`; \} \| `null`
 
-Defined in: [walletResume.ts:369](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L369)
+Defined in: [walletResume.ts:370](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L370)
 
 Accept only the approval of this connect (R2).
 

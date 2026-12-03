@@ -8,7 +8,7 @@
 
 > **shareFile**(`file`): `Promise`\<`void`\>
 
-Defined in: [app/downloads.ts:92](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L92)
+Defined in: [app/downloads.ts:93](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L93)
 
 Write `file` to the cache directory and open the share sheet for it.
 

@@ -8,7 +8,7 @@
 
 > **reveal**(`container`): `void`
 
-Defined in: [walletResumeEvm.ts:304](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L304)
+Defined in: [walletResumeEvm.ts:305](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L305)
 
 Bring the EVM container into view: open the login dialog on its tab when it is closed.
 

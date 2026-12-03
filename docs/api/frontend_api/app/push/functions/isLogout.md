@@ -8,7 +8,7 @@
 
 > **isLogout**(`target`): `boolean`
 
-Defined in: [app/push.ts:195](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L195)
+Defined in: [app/push.ts:205](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L205)
 
 Whether `target` points at the logout page.
 

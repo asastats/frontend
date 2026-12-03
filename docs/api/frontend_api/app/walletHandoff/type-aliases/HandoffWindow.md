@@ -8,7 +8,7 @@
 
 > **HandoffWindow** = `Pick`\<`Window`, `"localStorage"` \| `"sessionStorage"` \| `"document"`\> & `object`
 
-Defined in: [app/walletHandoff.ts:38](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L38)
+Defined in: [app/walletHandoff.ts:39](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L39)
 
 What `installHandoff` reads from the window.
 

@@ -8,4 +8,4 @@
 
 > `const` **WebAuth**: [`WebAuthPlugin`](../interfaces/WebAuthPlugin.md)
 
-Defined in: [app/signIn.ts:20](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L20)
+Defined in: [app/signIn.ts:21](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L21)

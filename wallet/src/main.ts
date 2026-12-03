@@ -1,5 +1,6 @@
 import { WalletManager } from "@txnlab/use-wallet";
 import { createWalletManager } from "./walletAdapters";
+import { gettext } from "./i18n";
 import { WalletComponent } from "./walletComponent";
 import { install as installTestHarness } from "./walletTestHarness";
 import { initEvm } from "./evmBootstrap";
@@ -125,7 +126,8 @@ export class App {
     const pending = document.querySelector("[data-notice]")?.closest('[id^="wallet-"]');
     const wallet = pending?.id.replace(/^wallet-/, "");
     if (wallet && RESUMABLE[wallet]) {
-      say(document, wallet, `Checking ${RESUMABLE[wallet].name}'s answer…`);
+      // Translators: wallet is a wallet name such as Pera.
+      say(document, wallet, gettext("Checking %(wallet)s's answer…", { wallet: RESUMABLE[wallet].name }));
     }
     return resumeStep(window.location.href);
   }
@@ -138,15 +140,22 @@ export class App {
   private explain(resumed: Resumed) {
     if (resumed.kind === "connected") {
       /** The card's own next-step label: "Sign in" on login, "Authorize address" when linking. */
-      const next = document.getElementById(`auth-button-${resumed.wallet}`)?.textContent?.trim() || "Sign in";
-      say(document, resumed.wallet, `${RESUMABLE[resumed.wallet].name} is connected. Tap ${next} to finish.`);
+      const next = document.getElementById(`auth-button-${resumed.wallet}`)?.textContent?.trim() || gettext("Sign in");
+      // Translators: wallet is a wallet name; next is the label of the button to tap, such as "Sign in".
+      say(
+        document,
+        resumed.wallet,
+        gettext("%(wallet)s is connected. Tap %(next)s to finish.", { wallet: RESUMABLE[resumed.wallet].name, next })
+      );
     } else if (resumed.kind === "signed") {
       offerSignIn(document, resumed.step, resumed.signed, csrfToken());
     } else if (resumed.kind === "lost") {
       say(
         document,
         resumed.wallet,
-        `${RESUMABLE[resumed.wallet].name} did not answer in time, so that step did not finish. Please connect again.`
+        gettext("%(wallet)s did not answer in time, so that step did not finish. Please connect again.", {
+          wallet: RESUMABLE[resumed.wallet].name,
+        })
       );
     }
   }

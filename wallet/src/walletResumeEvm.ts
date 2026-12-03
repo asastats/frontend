@@ -7,6 +7,7 @@
 
 import type { Eip1193Provider } from "./evmWalletComponent";
 import { ANSWER_WAIT_MS, RESUME_FOR_MS, inApp } from "./walletResume";
+import { gettext } from "./i18n";
 
 /** localStorage key: the pending EVM step (`EvmStep`), one at a time. */
 export const EVM_RESUME_KEY = "asastats.walletResumeEvm";
@@ -175,7 +176,7 @@ export function sessionAddress(session: WcSession | undefined): string | null {
  */
 export function peerName(session: WcSession | undefined): string {
   const name = session?.peer?.metadata?.name;
-  return typeof name === "string" && name.trim() ? name.trim().slice(0, 40) : "Your wallet";
+  return typeof name === "string" && name.trim() ? name.trim().slice(0, 40) : gettext("Your wallet");
 }
 
 /**
@@ -361,7 +362,7 @@ export function ask(
   const cancel = doc.createElement("button");
   cancel.type = "button";
   cancel.className = "btn btn-ghost btn-sm mt-2";
-  cancel.textContent = "Not now";
+  cancel.textContent = gettext("Not now");
   const buttons = doc.createElement("div");
   buttons.append(finish, cancel);
   notice.appendChild(buttons);
@@ -400,7 +401,7 @@ export async function resumeEvm(
   container.ownerDocument.querySelectorAll('[data-wallet-handoff="evm"]').forEach((notice) => {
     if (!container.contains(notice)) notice.remove();
   });
-  sayEvm(container, "Checking your wallet's answer…");
+  sayEvm(container, gettext("Checking your wallet's answer…"));
   let provider: RestoredProvider;
   try {
     provider = await restore();
@@ -425,12 +426,13 @@ export async function resumeEvm(
   if (step.kind === "connect") {
     ask(
       container,
-      `${name} connected before your phone closed ASA Stats. Finish signing in?`,
-      "Finish signing in",
+      // Translators: wallet is a wallet name such as Pera, or "Your wallet".
+      gettext("%(wallet)s connected before your phone closed ASA Stats. Finish signing in?", { wallet: name }),
+      gettext("Finish signing in"),
       async () => {
-        sayEvm(container, `Open ${name} and sign the message.`);
+        sayEvm(container, gettext("Open %(wallet)s and sign the message.", { wallet: name }));
         if (await host.signInWith(provider, address, name)) return;
-        sayEvm(container, "That did not finish. Please connect again.");
+        sayEvm(container, gettext("That did not finish. Please connect again."));
         // V5: a failed resumed connect leaves no session behind
         await disconnect();
       },
@@ -447,12 +449,12 @@ export async function resumeEvm(
   if (!answer) {
     ask(
       container,
-      `${name} did not answer before your phone closed ASA Stats. Sign in again?`,
-      `Sign in with ${name}`,
+      gettext("%(wallet)s did not answer before your phone closed ASA Stats. Sign in again?", { wallet: name }),
+      gettext("Sign in with %(wallet)s", { wallet: name }),
       async () => {
-        sayEvm(container, `Open ${name} and sign the message.`);
+        sayEvm(container, gettext("Open %(wallet)s and sign the message.", { wallet: name }));
         if (!(await host.signInWith(provider, address, name))) {
-          sayEvm(container, "That did not finish. Please connect again.");
+          sayEvm(container, gettext("That did not finish. Please connect again."));
         }
       },
       async () => {
@@ -465,8 +467,8 @@ export async function resumeEvm(
   const { signature, record } = answer;
   ask(
     container,
-    `${name} signed before your phone closed ASA Stats. Finish signing in?`,
-    "Finish signing in",
+    gettext("%(wallet)s signed before your phone closed ASA Stats. Finish signing in?", { wallet: name }),
+    gettext("Finish signing in"),
     async () => {
       provider.signer.client.core.history.delete(record.topic, record.id);
       await host.verify(step.apiBase, step.nonce, signature, step.binding);
@@ -488,7 +490,7 @@ export async function resumeEvm(
 function lost(container: HTMLElement): "lost" {
   sayEvm(
     container,
-    "Your wallet did not answer in time, so that step did not finish. Please connect again."
+    gettext("Your wallet did not answer in time, so that step did not finish. Please connect again.")
   );
   return "lost";
 }

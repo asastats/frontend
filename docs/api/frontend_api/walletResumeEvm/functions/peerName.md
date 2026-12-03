@@ -8,7 +8,7 @@
 
 > **peerName**(`session`): `string`
 
-Defined in: [walletResumeEvm.ts:176](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L176)
+Defined in: [walletResumeEvm.ts:177](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L177)
 
 The wallet's name from the session's peer metadata, for text only.
 

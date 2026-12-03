@@ -8,7 +8,7 @@
 
 > **messageHex**(`message`): `string`
 
-Defined in: [walletResumeEvm.ts:221](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L221)
+Defined in: [walletResumeEvm.ts:222](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L222)
 
 The hex of a UTF-8 message, as `personal_sign` carries it.
 

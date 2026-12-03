@@ -8,7 +8,7 @@
 
 > **installHandoff**(`target?`, `now?`): `boolean`
 
-Defined in: [app/walletHandoff.ts:169](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L169)
+Defined in: [app/walletHandoff.ts:172](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L172)
 
 Note wallet hand-offs; after a restart go back to their page and explain.
 

@@ -8,4 +8,4 @@
 
 > `const` **FirebaseMessaging**: [`FirebaseMessagingPlugin`](../interfaces/FirebaseMessagingPlugin.md)
 
-Defined in: [app/push.ts:45](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L45)
+Defined in: [app/push.ts:46](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L46)

@@ -8,7 +8,7 @@
 
 > **forgetEvmStep**(`storage?`): `void`
 
-Defined in: [walletResumeEvm.ts:111](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L111)
+Defined in: [walletResumeEvm.ts:112](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L112)
 
 Drop the pending EVM step.
 

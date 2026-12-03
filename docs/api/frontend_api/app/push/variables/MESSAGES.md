@@ -8,22 +8,48 @@
 
 > `const` **MESSAGES**: `object`
 
-Defined in: [app/push.ts:53](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L53)
+Defined in: [app/push.ts:55](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L55)
+
+Getters, so the text is looked up in the reader's language when shown.
 
 ## Type Declaration
 
 ### denied
 
-> **denied**: `string` = `"Notifications are off for ASA Stats. Turn them on in the phone's Settings."`
+#### Get Signature
+
+> **get** **denied**(): `string`
+
+##### Returns
+
+`string`
 
 ### failed
 
-> **failed**: `string` = `"Could not enable notifications."`
+#### Get Signature
+
+> **get** **failed**(): `string`
+
+##### Returns
+
+`string`
 
 ### on
 
-> **on**: `string` = `"This device is on."`
+#### Get Signature
+
+> **get** **on**(): `string`
+
+##### Returns
+
+`string`
 
 ### refused
 
-> **refused**: `string` = `"The server refused this device."`
+#### Get Signature
+
+> **get** **refused**(): `string`
+
+##### Returns
+
+`string`

@@ -8,6 +8,6 @@
 
 > `const` **HANDOFF\_FOR\_MS**: `number`
 
-Defined in: [app/walletHandoff.ts:22](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L22)
+Defined in: [app/walletHandoff.ts:23](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L23)
 
 How long after the wallet opened a fresh start still explains it.

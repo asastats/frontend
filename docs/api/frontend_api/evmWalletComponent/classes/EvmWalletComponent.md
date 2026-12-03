@@ -6,7 +6,7 @@
 
 # Class: EvmWalletComponent
 
-Defined in: [evmWalletComponent.ts:69](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L69)
+Defined in: [evmWalletComponent.ts:70](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L70)
 
 Drives the EVM / xChain wallet flow for both authentication (login) and
 authorization (linking). The two modes differ only by `apiBase`
@@ -32,7 +32,7 @@ await c.bind();
 
 > **new EvmWalletComponent**(`element`, `apiBase?`, `deps`): `EvmWalletComponent`
 
-Defined in: [evmWalletComponent.ts:84](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L84)
+Defined in: [evmWalletComponent.ts:85](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L85)
 
 #### Parameters
 
@@ -64,7 +64,7 @@ Injected wallet/network collaborators.
 
 > `private` **apiBase**: `string`
 
-Defined in: [evmWalletComponent.ts:73](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L73)
+Defined in: [evmWalletComponent.ts:74](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L74)
 
 Base path of the EVM walletauth endpoints.
 
@@ -74,7 +74,7 @@ Base path of the EVM walletauth endpoints.
 
 > `private` **connectors**: [`EvmConnector`](../interfaces/EvmConnector.md)[] = `[]`
 
-Defined in: [evmWalletComponent.ts:77](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L77)
+Defined in: [evmWalletComponent.ts:78](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L78)
 
 Connectors rendered on the last `render`, for click lookup.
 
@@ -84,7 +84,7 @@ Connectors rendered on the last `render`, for click lookup.
 
 > `private` **deps**: [`EvmDeps`](../interfaces/EvmDeps.md)
 
-Defined in: [evmWalletComponent.ts:75](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L75)
+Defined in: [evmWalletComponent.ts:76](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L76)
 
 Injected collaborators.
 
@@ -94,7 +94,7 @@ Injected collaborators.
 
 > `private` **element**: `HTMLElement`
 
-Defined in: [evmWalletComponent.ts:71](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L71)
+Defined in: [evmWalletComponent.ts:72](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L72)
 
 The bound container (carries `#evm-wallet-list` and error slot).
 
@@ -104,7 +104,7 @@ The bound container (carries `#evm-wallet-list` and error slot).
 
 > `private` **addEventListeners**(): `void`
 
-Defined in: [evmWalletComponent.ts:184](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L184)
+Defined in: [evmWalletComponent.ts:185](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L185)
 
 Wires click delegation; routes connector-button clicks to the flow.
 
@@ -118,7 +118,7 @@ Wires click delegation; routes connector-button clicks to the flow.
 
 > **authorizeWith**(`connector`): `Promise`\<`boolean`\>
 
-Defined in: [evmWalletComponent.ts:207](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L207)
+Defined in: [evmWalletComponent.ts:208](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L208)
 
 Connects the chosen wallet and runs the nonce → sign → verify exchange.
 
@@ -142,7 +142,7 @@ Whether the reader was signed in.
 
 > **bind**(): `Promise`\<`void`\>
 
-Defined in: [evmWalletComponent.ts:95](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L95)
+Defined in: [evmWalletComponent.ts:96](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L96)
 
 Discovers connectors, renders buttons, and wires click delegation.
 
@@ -156,7 +156,7 @@ Discovers connectors, renders buttons, and wires click delegation.
 
 > `private` **connect**(`connector`): `Promise`\<\{ `address`: `string`; `provider`: [`Eip1193Provider`](../interfaces/Eip1193Provider.md); \}\>
 
-Defined in: [evmWalletComponent.ts:271](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L271)
+Defined in: [evmWalletComponent.ts:272](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L272)
 
 Opens the wallet; WalletConnect's picker cannot show above the open login
 dialog (top layer), so the dialog closes until the connect ends.
@@ -181,7 +181,7 @@ The provider and address.
 
 > `private` **getCsrfToken**(): `string`
 
-Defined in: [evmWalletComponent.ts:156](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L156)
+Defined in: [evmWalletComponent.ts:157](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L157)
 
 Reads the CSRF token from the cookie, falling back to a hidden input.
 
@@ -197,7 +197,7 @@ The CSRF token, or an empty string when none is present.
 
 > `private` **headers**(): `object`
 
-Defined in: [evmWalletComponent.ts:337](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L337)
+Defined in: [evmWalletComponent.ts:338](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L338)
 
 Shared headers, including CSRF for the session-authenticated link API.
 
@@ -219,7 +219,7 @@ Shared headers, including CSRF for the session-authenticated link API.
 
 > `private` **render**(): `Promise`\<`void`\>
 
-Defined in: [evmWalletComponent.ts:105](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L105)
+Defined in: [evmWalletComponent.ts:106](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L106)
 
 Renders one button per discovered connector into `#evm-wallet-list`
 (falling back to the container itself). With no connectors, reveals the
@@ -235,7 +235,7 @@ Renders one button per discovered connector into `#evm-wallet-list`
 
 > `private` **showError**(`message`): `void`
 
-Defined in: [evmWalletComponent.ts:179](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L179)
+Defined in: [evmWalletComponent.ts:180](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L180)
 
 Surfaces an error through the host, falling back to a transient notice.
 
@@ -260,7 +260,7 @@ Human-readable error text (treated as untrusted).
 
 > `private` **showNoWallets**(): `void`
 
-Defined in: [evmWalletComponent.ts:142](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L142)
+Defined in: [evmWalletComponent.ts:143](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L143)
 
 Reveals the no-wallet error banner when present.
 
@@ -274,7 +274,7 @@ Reveals the no-wallet error banner when present.
 
 > **signInWith**(`provider`, `address`, `name`): `Promise`\<`boolean`\>
 
-Defined in: [evmWalletComponent.ts:290](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L290)
+Defined in: [evmWalletComponent.ts:291](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L291)
 
 Runs the sign-in with a provider that is already connected (a resumed session).
 
@@ -310,7 +310,7 @@ Whether the reader was signed in.
 
 > **verify**(`apiBase`, `nonce`, `signature`, `binding`): `Promise`\<`boolean`\>
 
-Defined in: [evmWalletComponent.ts:307](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L307)
+Defined in: [evmWalletComponent.ts:308](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L308)
 
 Posts a signature to `<apiBase>/verify/` and follows the redirect.
 

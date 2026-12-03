@@ -23,6 +23,7 @@ import {
   makeAssetTransferTxnWithSuggestedParamsFromObject,
 } from "algosdk";
 import { getReferrerLogicSig, prepareReferrerOptIntoAsset } from "@folks-router/js-sdk";
+import { gettext } from "./i18n";
 
 /** Options passed from the controller with each swap call. */
 export interface SwapOpts {
@@ -123,7 +124,7 @@ export async function signAndSend(
   }
   const sender = deps.activeAddress();
   if (!sender) {
-    throw new Error("No active wallet account");
+    throw new Error(gettext("No active wallet account"));
   }
   const sp = await deps.suggestedParams();
 
@@ -206,7 +207,7 @@ export async function signAndSend(
   const signedBlobs: Uint8Array[] = entries.map((e, i) => {
     if (e.lsig) return signLogicSigTransactionObject(e.txn, e.lsig).blob;
     const s = walletSigned[i];
-    if (!s) throw new Error("Wallet did not sign a required transaction");
+    if (!s) throw new Error(gettext("Wallet did not sign a required transaction"));
     return s;
   });
 
@@ -467,14 +468,14 @@ export async function signAndSendPartial(
     walletIndexes,
   );
   if (walletSigned.length !== group.transactions.length) {
-    throw new Error("Wallet returned an incomplete transaction group");
+    throw new Error(gettext("Wallet returned an incomplete transaction group"));
   }
 
   const signed = group.transactions.map((_, index) => {
     const backend = preSigned.get(index);
     if (backend) return backend;
     const wallet = walletSigned[index];
-    if (!wallet) throw new Error("Wallet did not sign a required transaction");
+    if (!wallet) throw new Error(gettext("Wallet did not sign a required transaction"));
     return wallet;
   });
 

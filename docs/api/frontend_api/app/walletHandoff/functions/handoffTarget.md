@@ -8,7 +8,7 @@
 
 > **handoffTarget**(`storage`, `session`, `origin`, `now`): [`HandoffWallet`](../interfaces/HandoffWallet.md) & `object` \| `null`
 
-Defined in: [app/walletHandoff.ts:106](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L106)
+Defined in: [app/walletHandoff.ts:107](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L107)
 
 Return the interrupted hand-off, if this load is the app starting over.
 

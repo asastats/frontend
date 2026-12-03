@@ -8,18 +8,38 @@
 
 > `const` **MESSAGES**: `object`
 
-Defined in: [app/signIn.ts:51](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L51)
+Defined in: [app/signIn.ts:53](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L53)
+
+Getters, so the text is looked up in the reader's language when shown.
 
 ## Type Declaration
 
 ### connectOnWebsite
 
-> **connectOnWebsite**: `string` = `"Add a Google account to this phone first, or connect Google on the website."`
+#### Get Signature
+
+> **get** **connectOnWebsite**(): `string`
+
+##### Returns
+
+`string`
 
 ### failed
 
-> **failed**: `string` = `"Sign-in did not finish. Try again."`
+#### Get Signature
+
+> **get** **failed**(): `string`
+
+##### Returns
+
+`string`
 
 ### unsupported
 
-> **unsupported**: `string`
+#### Get Signature
+
+> **get** **unsupported**(): `string`
+
+##### Returns
+
+`string`

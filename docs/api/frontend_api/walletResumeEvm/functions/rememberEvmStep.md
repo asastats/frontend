@@ -8,7 +8,7 @@
 
 > **rememberEvmStep**(`step`, `target?`): `void`
 
-Defined in: [walletResumeEvm.ts:97](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L97)
+Defined in: [walletResumeEvm.ts:98](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L98)
 
 Note the EVM step being handed to the wallet (V1: app only, one at a time).
 

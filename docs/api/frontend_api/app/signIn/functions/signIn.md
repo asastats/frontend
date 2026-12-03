@@ -8,7 +8,7 @@
 
 > **signIn**(`provider`, `next?`, `say?`): `Promise`\<`boolean`\>
 
-Defined in: [app/signIn.ts:231](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L231)
+Defined in: [app/signIn.ts:240](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L240)
 
 Sign in with `provider`: its native sheet where the phone has one, else the
 system browser.

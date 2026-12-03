@@ -8,4 +8,4 @@
 
 > `const` **REDEEM\_PATH**: `"/app/auth/redeem/"` = `"/app/auth/redeem/"`
 
-Defined in: [app/signIn.ts:49](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L49)
+Defined in: [app/signIn.ts:50](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L50)

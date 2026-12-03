@@ -8,4 +8,4 @@
 
 > **EvmStep** = [`EvmConnectStep`](../interfaces/EvmConnectStep.md) \| [`EvmSignStep`](../interfaces/EvmSignStep.md)
 
-Defined in: [walletResumeEvm.ts:42](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L42)
+Defined in: [walletResumeEvm.ts:43](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L43)

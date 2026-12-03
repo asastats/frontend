@@ -8,7 +8,7 @@
 
 > **installDownloads**(`doc?`): `void`
 
-Defined in: [app/downloads.ts:145](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L145)
+Defined in: [app/downloads.ts:146](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L146)
 
 Take over taps on `a[data-app-download]`, and submits of a
 `form[data-app-download]` or through a submit button carrying it.

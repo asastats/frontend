@@ -8,7 +8,7 @@
 
 > **inApp**(`doc?`): `boolean`
 
-Defined in: [walletResume.ts:90](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L90)
+Defined in: [walletResume.ts:91](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L91)
 
 Whether this page runs in the ASA Stats app (R9).
 

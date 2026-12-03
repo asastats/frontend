@@ -6,7 +6,7 @@
 
 # Interface: WalletConnectionApi
 
-Defined in: [swapBootstrap.ts:97](https://github.com/asastats/frontend/blob/main/wallet/src/swapBootstrap.ts#L97)
+Defined in: [swapBootstrap.ts:98](https://github.com/asastats/frontend/blob/main/wallet/src/swapBootstrap.ts#L98)
 
 Which Algorand account this browser has connected -- and nothing else.
 
@@ -23,7 +23,7 @@ that does not depend on the swap, and one did: see the note on `signer`.
 
 > **activeAddress**: () => `string` \| `null`
 
-Defined in: [swapBootstrap.ts:99](https://github.com/asastats/frontend/blob/main/wallet/src/swapBootstrap.ts#L99)
+Defined in: [swapBootstrap.ts:100](https://github.com/asastats/frontend/blob/main/wallet/src/swapBootstrap.ts#L100)
 
 Currently active/connected Algorand address, or null.
 

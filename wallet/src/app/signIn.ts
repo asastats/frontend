@@ -9,6 +9,7 @@
  */
 
 import { registerPlugin } from "@capacitor/core";
+import { gettext } from "../i18n";
 
 import { csrfToken } from "./push";
 
@@ -48,12 +49,20 @@ export const NATIVE_PATH = "/app/auth/native/";
 export const RETURN_PATH = "/app/auth/return/";
 export const REDEEM_PATH = "/app/auth/redeem/";
 
+/** Getters, so the text is looked up in the reader's language when shown. */
 export const MESSAGES = {
-  unsupported:
-    "Social sign-in in the app needs iOS 17.4 or later, or Chrome 137 or later on Android. " +
-    "Sign in with email or a wallet, or link this sign-in on the website.",
-  failed: "Sign-in did not finish. Try again.",
-  connectOnWebsite: "Add a Google account to this phone first, or connect Google on the website.",
+  get unsupported(): string {
+    return gettext(
+      "Social sign-in in the app needs iOS 17.4 or later, or Chrome 137 or later on Android. " +
+        "Sign in with email or a wallet, or link this sign-in on the website."
+    );
+  },
+  get failed(): string {
+    return gettext("Sign-in did not finish. Try again.");
+  },
+  get connectOnWebsite(): string {
+    return gettext("Add a Google account to this phone first, or connect Google on the website.");
+  },
 };
 
 /**

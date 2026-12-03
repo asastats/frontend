@@ -8,7 +8,7 @@
 
 > **OpenSocket** = (`url`) => `WebSocket`
 
-Defined in: [walletResume.ts:82](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L82)
+Defined in: [walletResume.ts:83](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L83)
 
 Opens a WebSocket; replaced in tests.
 

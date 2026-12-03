@@ -8,7 +8,7 @@
 
 > **sayEvm**(`container`, `text`): `HTMLElement`
 
-Defined in: [walletResumeEvm.ts:320](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L320)
+Defined in: [walletResumeEvm.ts:321](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L321)
 
 Put `text` in the EVM container's notice (the one `app/walletHandoff.ts` shows), or a new one.
 

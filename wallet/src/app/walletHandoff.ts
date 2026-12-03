@@ -8,6 +8,7 @@
 import { App } from "@capacitor/app";
 
 import { forgetReturn } from "./returnPage";
+import { gettext } from "../i18n";
 
 /** localStorage key: `{id, name, url, at}` of the wallet step in progress. */
 export const HANDOFF_KEY = "asastats.walletHandoff";
@@ -151,9 +152,11 @@ export function showHandoffNotice(doc: Document, wallet: HandoffWallet): HTMLEle
   // walletResumeEvm.ts replaces this notice when it can finish the step
   notice.dataset.walletHandoff = wallet.id;
   notice.setAttribute("role", "status");
-  notice.textContent =
-    `Your phone closed ASA Stats while ${wallet.name} was open, so that step did not finish. ` +
-    "Please connect again.";
+  // Translators: wallet is a wallet name such as Pera.
+  notice.textContent = gettext(
+    "Your phone closed ASA Stats while %(wallet)s was open, so that step did not finish. Please connect again.",
+    { wallet: wallet.name }
+  );
   if (host === card) host.appendChild(notice);
   else host.prepend(notice);
   return notice;

@@ -8,7 +8,7 @@
 
 > **walletSession**(`wallet`): [`Session`](../interfaces/Session.md) \| `null`
 
-Defined in: [walletResume.ts:100](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L100)
+Defined in: [walletResume.ts:101](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L101)
 
 The WalletConnect session of a use-wallet Pera/Defly wallet, if it has one.
 

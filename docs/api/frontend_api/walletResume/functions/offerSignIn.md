@@ -8,7 +8,7 @@
 
 > **offerSignIn**(`doc`, `step`, `signed`, `csrf`, `go?`): `HTMLElement` \| `null`
 
-Defined in: [walletResume.ts:562](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L562)
+Defined in: [walletResume.ts:563](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L563)
 
 Ask before using a collected signature to sign in (R5), then post it.
 

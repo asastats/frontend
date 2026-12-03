@@ -8,7 +8,7 @@
 
 > **download**(`url`, `init?`, `fallback?`, `host?`): `Promise`\<`boolean`\>
 
-Defined in: [app/downloads.ts:115](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L115)
+Defined in: [app/downloads.ts:116](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L116)
 
 Download `url` and share it; show the page instead if it is not a file.
 

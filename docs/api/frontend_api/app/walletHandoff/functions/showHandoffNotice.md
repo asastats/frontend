@@ -8,7 +8,7 @@
 
 > **showHandoffNotice**(`doc`, `wallet`): `HTMLElement` \| `null`
 
-Defined in: [app/walletHandoff.ts:143](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L143)
+Defined in: [app/walletHandoff.ts:144](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L144)
 
 Explain the lost wallet step in the wallet's card, or at the top of the page.
 

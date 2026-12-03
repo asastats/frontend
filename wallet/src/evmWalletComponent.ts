@@ -1,5 +1,6 @@
 import { newBinding } from "./binding";
 import { notify } from "./notify";
+import { gettext } from "./i18n";
 import { forgetEvmStep, forgetSignatures, rememberEvmStep } from "./walletResumeEvm";
 
 /** Default mount point of the EVM walletauth API (overridable per instance). */
@@ -315,7 +316,7 @@ export class EvmWalletComponent {
       /** `{ success, redirect_url }` or `{ success:false, error }`. */
       const verifyData = await verifyResponse.json();
       if (!verifyData.success) {
-        throw new Error(verifyData.error || "Verification failed");
+        throw new Error(verifyData.error || gettext("Verification failed"));
       }
 
       const navigate =

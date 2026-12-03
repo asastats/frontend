@@ -8,7 +8,7 @@
 
 > **enablePush**(`urls`): `Promise`\<[`PushResult`](../interfaces/PushResult.md)\>
 
-Defined in: [app/push.ts:119](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L119)
+Defined in: [app/push.ts:129](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L129)
 
 Ask permission, get the token and register it; remember the urls on success.
 

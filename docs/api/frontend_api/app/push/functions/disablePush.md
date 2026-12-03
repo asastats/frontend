@@ -8,7 +8,7 @@
 
 > **disablePush**(): `Promise`\<`void`\>
 
-Defined in: [app/push.ts:159](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L159)
+Defined in: [app/push.ts:169](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L169)
 
 Remove this device from the account and drop its token. Never throws: a
 logout must go ahead even offline (the server re-homes the token anyway).

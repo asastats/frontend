@@ -8,7 +8,7 @@
 
 > **base64url**(`bytes`): `string`
 
-Defined in: [app/signIn.ts:65](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L65)
+Defined in: [app/signIn.ts:74](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L74)
 
 Encode bytes as base64url without padding.
 

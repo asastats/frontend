@@ -12,6 +12,7 @@ import {
   type ABIType,
   type Transaction,
 } from "algosdk";
+import { gettext } from "./i18n";
 
 /** One vote, as the panel's data attributes describe it. */
 export interface VoteRequest {
@@ -120,13 +121,13 @@ export function buildVoteTransaction(req: VoteRequest, suggestedParams: any): Tr
  */
 export async function castVote(req: VoteRequest, deps: VoteDeps): Promise<string> {
   if (!deps.accounts().includes(req.seat)) {
-    throw new Error(`Connect the wallet holding ${req.seat} first`);
+    throw new Error(gettext("Connect the wallet holding %(address)s first", { address: req.seat }));
   }
   deps.useAccount(req.seat);
   const txn = buildVoteTransaction(req, await deps.suggestedParams());
   const [signed] = await deps.signTransactions([encodeUnsignedTransaction(txn)], [0]);
   if (!signed) {
-    throw new Error("The wallet did not sign the vote");
+    throw new Error(gettext("The wallet did not sign the vote"));
   }
   const txid = await deps.submit([signed]);
   await deps.waitForConfirmation(txid);

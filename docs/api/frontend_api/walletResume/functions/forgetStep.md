@@ -8,7 +8,7 @@
 
 > **forgetStep**(`storage?`): `void`
 
-Defined in: [walletResume.ts:124](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L124)
+Defined in: [walletResume.ts:125](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L125)
 
 Drop the pending step.
 

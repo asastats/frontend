@@ -8,7 +8,7 @@
 
 > **rememberHandoff**(`wallet`, `url`, `storage`, `now`): `void`
 
-Defined in: [app/walletHandoff.ts:69](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L69)
+Defined in: [app/walletHandoff.ts:70](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L70)
 
 Note that the reader is about to leave for `wallet`.
 

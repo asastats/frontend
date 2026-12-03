@@ -8,7 +8,7 @@
 
 > **armConnect**(`doc?`): `Promise`\<`void`\>
 
-Defined in: [app/signIn.ts:282](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L282)
+Defined in: [app/signIn.ts:291](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L291)
 
 Arm the Connections page's `data-app-connect` buttons this phone has a sheet
 for: show them (`hidden` in the template) and hide their website-only note.

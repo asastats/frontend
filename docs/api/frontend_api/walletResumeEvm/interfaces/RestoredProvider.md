@@ -6,7 +6,7 @@
 
 # Interface: RestoredProvider
 
-Defined in: [walletResumeEvm.ts:61](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L61)
+Defined in: [walletResumeEvm.ts:62](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L62)
 
 The `@walletconnect/ethereum-provider` surface the resume uses.
 
@@ -20,7 +20,7 @@ The `@walletconnect/ethereum-provider` surface the resume uses.
 
 > `optional` **session?**: [`WcSession`](WcSession.md)
 
-Defined in: [walletResumeEvm.ts:62](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L62)
+Defined in: [walletResumeEvm.ts:63](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L63)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [walletResumeEvm.ts:62](https://github.com/asastats/frontend/blob/ma
 
 > **signer**: `object`
 
-Defined in: [walletResumeEvm.ts:63](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L63)
+Defined in: [walletResumeEvm.ts:64](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L64)
 
 #### client
 
@@ -98,7 +98,7 @@ Defined in: [walletResumeEvm.ts:63](https://github.com/asastats/frontend/blob/ma
 
 > **disconnect**(): `Promise`\<`void`\>
 
-Defined in: [walletResumeEvm.ts:80](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L80)
+Defined in: [walletResumeEvm.ts:81](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L81)
 
 #### Returns
 
@@ -110,7 +110,7 @@ Defined in: [walletResumeEvm.ts:80](https://github.com/asastats/frontend/blob/ma
 
 > **request**(`args`): `Promise`\<`unknown`\>
 
-Defined in: [evmWalletComponent.ts:13](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L13)
+Defined in: [evmWalletComponent.ts:14](https://github.com/asastats/frontend/blob/main/wallet/src/evmWalletComponent.ts#L14)
 
 #### Parameters
 

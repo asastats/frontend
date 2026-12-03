@@ -6,7 +6,7 @@
 
 # Interface: NativeSignInPlugin
 
-Defined in: [app/signIn.ts:31](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L31)
+Defined in: [app/signIn.ts:32](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L32)
 
 The local plugin in mobile/ (O3); app versions without it reject every call.
 
@@ -16,7 +16,7 @@ The local plugin in mobile/ (O3); app versions without it reject every call.
 
 > **isAvailable**(`options`): `Promise`\<\{ `available`: `boolean`; \}\>
 
-Defined in: [app/signIn.ts:32](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L32)
+Defined in: [app/signIn.ts:33](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L33)
 
 #### Parameters
 
@@ -36,7 +36,7 @@ Defined in: [app/signIn.ts:32](https://github.com/asastats/frontend/blob/main/wa
 
 > **signIn**(`options`): `Promise`\<[`NativeSignInResult`](NativeSignInResult.md)\>
 
-Defined in: [app/signIn.ts:33](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L33)
+Defined in: [app/signIn.ts:34](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L34)
 
 #### Parameters
 

@@ -8,7 +8,7 @@
 
 > **nativeAvailable**(`provider`): `Promise`\<`boolean`\>
 
-Defined in: [app/signIn.ts:163](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L163)
+Defined in: [app/signIn.ts:172](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L172)
 
 Whether this phone has a native sheet for `provider`.
 

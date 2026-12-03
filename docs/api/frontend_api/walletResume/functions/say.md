@@ -8,7 +8,7 @@
 
 > **say**(`doc`, `wallet`, `text`): `HTMLElement` \| `null`
 
-Defined in: [walletResume.ts:538](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L538)
+Defined in: [walletResume.ts:539](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L539)
 
 Put `text` in the wallet card's notice (the one `app/walletHandoff.ts` shows), or a new one.
 

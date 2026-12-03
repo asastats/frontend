@@ -8,7 +8,7 @@
 
 > **sameOriginUrl**(`href`, `origin`): `string` \| `null`
 
-Defined in: [app/push.ts:179](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L179)
+Defined in: [app/push.ts:189](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L189)
 
 Return `href` if it is a page of this site, else null.
 

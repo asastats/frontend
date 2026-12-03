@@ -8,7 +8,7 @@
 
 > **nextFor**(`location`): `string` \| `undefined`
 
-Defined in: [app/signIn.ts:98](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L98)
+Defined in: [app/signIn.ts:107](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L107)
 
 The page to land on after sign-in: the `next` parameter, else this page,
 except the sign-in pages themselves (the server then uses its default).

@@ -8,7 +8,7 @@
 
 > **blobToBase64**(`blob`): `Promise`\<`string`\>
 
-Defined in: [app/downloads.ts:78](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L78)
+Defined in: [app/downloads.ts:79](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L79)
 
 Return `blob` as base64, the form `Filesystem.writeFile` takes.
 

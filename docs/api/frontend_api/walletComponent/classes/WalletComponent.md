@@ -6,7 +6,7 @@
 
 # Class: WalletComponent
 
-Defined in: [walletComponent.ts:36](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L36)
+Defined in: [walletComponent.ts:37](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L37)
 
 Manages a single Algorand wallet's connection and the address-authorization
 flow for the website's authorize page.
@@ -35,7 +35,7 @@ component.bind(document.getElementById("wallet-pera")!);
 
 > **new WalletComponent**(`wallet`, `manager`, `apiBase?`): `WalletComponent`
 
-Defined in: [walletComponent.ts:55](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L55)
+Defined in: [walletComponent.ts:56](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L56)
 
 #### Parameters
 
@@ -69,7 +69,7 @@ Base path of the walletauth API (default
 
 > `private` **apiBase**: `string`
 
-Defined in: [walletComponent.ts:42](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L42)
+Defined in: [walletComponent.ts:43](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L43)
 
 Base path of the walletauth API endpoints.
 
@@ -79,7 +79,7 @@ Base path of the walletauth API endpoints.
 
 > `private` **element**: `HTMLElement` \| `null` = `null`
 
-Defined in: [walletComponent.ts:46](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L46)
+Defined in: [walletComponent.ts:47](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L47)
 
 The bound DOM root of this wallet's card, or null before `bind`.
 
@@ -89,7 +89,7 @@ The bound DOM root of this wallet's card, or null before `bind`.
 
 > **manager**: `WalletManager`
 
-Defined in: [walletComponent.ts:40](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L40)
+Defined in: [walletComponent.ts:41](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L41)
 
 The wallet manager, used here for its configured algod client.
 
@@ -99,7 +99,7 @@ The wallet manager, used here for its configured algod client.
 
 > `private` `optional` **unsubscribe?**: () => `void`
 
-Defined in: [walletComponent.ts:44](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L44)
+Defined in: [walletComponent.ts:45](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L45)
 
 Unsubscribe handle returned by `wallet.subscribe`.
 
@@ -113,7 +113,7 @@ Unsubscribe handle returned by `wallet.subscribe`.
 
 > **wallet**: `BaseWallet`
 
-Defined in: [walletComponent.ts:38](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L38)
+Defined in: [walletComponent.ts:39](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L39)
 
 The wallet instance this component manages.
 
@@ -123,7 +123,7 @@ The wallet instance this component manages.
 
 > **addEventListeners**(): `void`
 
-Defined in: [walletComponent.ts:355](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L355)
+Defined in: [walletComponent.ts:356](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L356)
 
 Wires click and change delegation on the card root.
 
@@ -140,7 +140,7 @@ a change on the account `<select>` updates the active account.
 
 > **auth**(): `Promise`\<`void`\>
 
-Defined in: [walletComponent.ts:232](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L232)
+Defined in: [walletComponent.ts:233](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L233)
 
 Authorizes the active account against the backend.
 
@@ -160,7 +160,7 @@ branch slot in without a request reshape.
 
 > **bind**(`element`): `void`
 
-Defined in: [walletComponent.ts:73](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L73)
+Defined in: [walletComponent.ts:74](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L74)
 
 Binds the component to its card element and wires event listeners.
 
@@ -182,7 +182,7 @@ The wallet card root (`#wallet-<id>`).
 
 > **connect**(): `Promise`\<`void`\>
 
-Defined in: [walletComponent.ts:168](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L168)
+Defined in: [walletComponent.ts:169](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L169)
 
 Connects the wallet.
 
@@ -196,7 +196,7 @@ Connects the wallet.
 
 > **destroy**(): `void`
 
-Defined in: [walletComponent.ts:390](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L390)
+Defined in: [walletComponent.ts:391](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L391)
 
 Tears down the wallet state subscription.
 
@@ -212,7 +212,7 @@ Should be called when the component is discarded to avoid leaks.
 
 > **disconnect**(): `Promise`\<`void`\>
 
-Defined in: [walletComponent.ts:180](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L180)
+Defined in: [walletComponent.ts:181](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L181)
 
 Disconnects the wallet and clears its session.
 
@@ -226,7 +226,7 @@ Disconnects the wallet and clears its session.
 
 > `private` **getCsrfToken**(): `string`
 
-Defined in: [walletComponent.ts:194](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L194)
+Defined in: [walletComponent.ts:195](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L195)
 
 Reads the CSRF token from the cookie, falling back to a hidden input.
 
@@ -242,7 +242,7 @@ The CSRF token, or an empty string when none is present.
 
 > `private` **render**(`state`): `void`
 
-Defined in: [walletComponent.ts:93](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L93)
+Defined in: [walletComponent.ts:94](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L94)
 
 Reflects the current wallet state into the card's controls.
 
@@ -291,7 +291,7 @@ Whether the wallet is connected.
 
 > **setActive**(): `Promise`\<`void`\>
 
-Defined in: [walletComponent.ts:185](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L185)
+Defined in: [walletComponent.ts:186](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L186)
 
 Makes this wallet the active wallet for signing.
 
@@ -305,7 +305,7 @@ Makes this wallet the active wallet for signing.
 
 > **setActiveAccount**(`event`): `Promise`\<`void`\>
 
-Defined in: [walletComponent.ts:343](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L343)
+Defined in: [walletComponent.ts:344](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L344)
 
 Sets the active account from the dropdown selection.
 
@@ -327,7 +327,7 @@ The `change` event from the account `<select>`.
 
 > `private` **showError**(`message`): `void`
 
-Defined in: [walletComponent.ts:219](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L219)
+Defined in: [walletComponent.ts:220](https://github.com/asastats/frontend/blob/main/wallet/src/walletComponent.ts#L220)
 
 Surfaces an error to the user via a Materialize toast when available,
 otherwise appends a transient message node to the card.

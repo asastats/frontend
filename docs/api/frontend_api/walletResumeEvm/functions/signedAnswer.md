@@ -8,7 +8,7 @@
 
 > **signedAnswer**(`provider`, `step`): \{ `record`: [`WcHistoryRecord`](../interfaces/WcHistoryRecord.md); `signature`: `string`; \} \| `null`
 
-Defined in: [walletResumeEvm.ts:235](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L235)
+Defined in: [walletResumeEvm.ts:236](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L236)
 
 The wallet's answer to our sign request, if the library has stored it (V2).
 

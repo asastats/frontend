@@ -6,6 +6,7 @@ import { WalletManager } from "@txnlab/use-wallet";
 import { waitForConfirmation as algoWaitForConfirmation } from "algosdk";
 import { createWalletManager } from "./walletAdapters";
 import { castVote, type VoteDeps, type VoteRequest } from "./voteBridge";
+import { gettext } from "./i18n";
 
 /** The panel's id; `daovoting/_vote_panel.html` renders it. */
 export const PANEL = "#id-dao-vote-panel";
@@ -32,7 +33,7 @@ declare global {
 }
 
 /** A supported wallet as `/wallets/` lists it. */
-interface WalletDescriptor {
+export interface WalletDescriptor {
   id: string;
   name: string;
 }
@@ -64,7 +65,7 @@ export function buildVoteDeps(manager: WalletManager): VoteDeps {
         (w) => w.isConnected && w.accounts.some((account) => account.address === address),
       );
       if (!wallet) {
-        throw new Error(`Connect the wallet holding ${address} first`);
+        throw new Error(gettext("Connect the wallet holding %(address)s first", { address }));
       }
       wallet.setActive();
       wallet.setActiveAccount(address);
@@ -125,8 +126,8 @@ export function showAccounts(panel: HTMLElement, accounts: string[]): void {
     panel,
     "[data-vote-accounts]",
     accounts.length
-      ? `Connected in this browser: ${accounts.map(shortAddress).join(", ")}`
-      : "No wallet is connected in this browser.",
+      ? gettext("Connected in this browser: %(accounts)s", { accounts: accounts.map(shortAddress).join(", ") })
+      : gettext("No wallet is connected in this browser."),
   );
   panel.querySelectorAll<HTMLElement>("[data-vote-seat]").forEach((card) => {
     card.dataset.voteConnected = String(accounts.includes(card.dataset.voteSeat || ""));
@@ -152,7 +153,7 @@ export function renderWallets(doc: Document, panel: HTMLElement, wallets: Wallet
   disconnect.type = "button";
   disconnect.className = "btn btn-sm btn-ghost";
   disconnect.dataset.voteDisconnect = "";
-  disconnect.textContent = "Disconnect";
+  disconnect.textContent = gettext("Disconnect");
   disconnect.hidden = true;
   box.replaceChildren(
     ...wallets.map((wallet) => {
@@ -160,7 +161,8 @@ export function renderWallets(doc: Document, panel: HTMLElement, wallets: Wallet
       button.type = "button";
       button.className = "btn btn-sm btn-outline";
       button.dataset.voteConnect = wallet.id;
-      button.textContent = `Connect ${wallet.name}`;
+      // Translators: wallet is a wallet name such as Pera.
+      button.textContent = gettext("Connect %(wallet)s", { wallet: wallet.name });
       return button;
     }),
     disconnect,
@@ -195,7 +197,7 @@ export function voteRequest(panel: HTMLElement, card: HTMLElement, option: numbe
 export function markVoted(card: HTMLElement, option: number): void {
   const current = card.querySelector<HTMLElement>("[data-vote-current]");
   if (current) {
-    current.textContent = `Option ${option}`;
+    current.textContent = gettext("Option %(option)s", { option });
     current.classList.add("badge", "badge-success");
   }
   card.querySelectorAll<HTMLButtonElement>("button[data-vote-option]").forEach((button) => {
@@ -203,7 +205,9 @@ export function markVoted(card: HTMLElement, option: number): void {
     const chosen = index === option;
     button.classList.toggle("btn-outline", chosen);
     button.toggleAttribute("data-vote-chosen", chosen);
-    button.textContent = chosen ? `Option ${index} (your vote)` : `Change to Option ${index}`;
+    button.textContent = chosen
+      ? gettext("Option %(index)s (your vote)", { index })
+      : gettext("Change to Option %(index)s", { index });
   });
 }
 
@@ -220,13 +224,13 @@ export async function onVote(panel: HTMLElement, button: HTMLButtonElement): Pro
   }
   const api = window.asastatsVote;
   if (!api) {
-    say(card, "[data-vote-status]", "The wallet is still loading. Try again in a moment.");
+    say(card, "[data-vote-status]", gettext("The wallet is still loading. Try again in a moment."));
     return;
   }
   const option = Number(button.dataset.voteOption);
   const buttons = card.querySelectorAll<HTMLButtonElement>("button[data-vote-option]");
   buttons.forEach((b) => (b.disabled = true));
-  say(card, "[data-vote-status]", "Waiting for your wallet to sign…");
+  say(card, "[data-vote-status]", gettext("Waiting for your wallet to sign…"));
   try {
     const txid = await api.castVote(voteRequest(panel, card, option));
     card.dataset.voteSent = String(option);
@@ -234,7 +238,10 @@ export async function onVote(panel: HTMLElement, button: HTMLButtonElement): Pro
     say(
       card,
       "[data-vote-status]",
-      `Vote for Option ${option} confirmed in transaction ${txid}. The ballots below update within a minute.`,
+      gettext(
+        "Vote for Option %(option)s confirmed in transaction %(txid)s. The ballots below update within a minute.",
+        { option, txid },
+      ),
     );
   } catch (error) {
     say(card, "[data-vote-status]", error instanceof Error ? error.message : String(error));
@@ -327,7 +334,7 @@ export async function initVotePanel(doc: Document = document): Promise<void> {
     showAccounts(panel, window.asastatsVote.accounts());
   } catch (error) {
     console.error("Error loading the wallet:", error);
-    say(panel, "[data-vote-accounts]", "The wallet could not be loaded on this page.");
+    say(panel, "[data-vote-accounts]", gettext("The wallet could not be loaded on this page."));
   }
   window.dispatchEvent(new CustomEvent("asastats:vote-ready"));
 }

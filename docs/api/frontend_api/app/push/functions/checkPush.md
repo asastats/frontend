@@ -8,7 +8,7 @@
 
 > **checkPush**(`urls`): `Promise`\<`boolean`\>
 
-Defined in: [app/push.ts:141](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L141)
+Defined in: [app/push.ts:151](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L151)
 
 Re-register silently a device the reader turned on; never prompts.
 

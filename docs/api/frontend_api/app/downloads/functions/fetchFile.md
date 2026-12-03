@@ -8,7 +8,7 @@
 
 > **fetchFile**(`url`, `init?`): `Promise`\<\{ `file`: [`DownloadedFile`](../interfaces/DownloadedFile.md) \| `null`; `responseUrl`: `string`; \}\>
 
-Defined in: [app/downloads.ts:61](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L61)
+Defined in: [app/downloads.ts:62](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L62)
 
 Fetch `url` and return the file it answers with, or null if it is not one.
 

@@ -8,7 +8,7 @@
 
 > **ticketFrom**(`url`, `origin`): `string` \| `null`
 
-Defined in: [app/signIn.ts:112](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L112)
+Defined in: [app/signIn.ts:121](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L121)
 
 Return the ticket from the sheet's callback URL, if it is ours.
 

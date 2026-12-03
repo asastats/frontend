@@ -6,7 +6,7 @@
 
 # Interface: PartialSignedGroup
 
-Defined in: [swapBridge.ts:72](https://github.com/asastats/frontend/blob/main/wallet/src/swapBridge.ts#L72)
+Defined in: [swapBridge.ts:73](https://github.com/asastats/frontend/blob/main/wallet/src/swapBridge.ts#L73)
 
 A group whose quote authorization was signed by the backend.
 
@@ -16,7 +16,7 @@ A group whose quote authorization was signed by the backend.
 
 > **quoteSignerIndex**: `number`
 
-Defined in: [swapBridge.ts:78](https://github.com/asastats/frontend/blob/main/wallet/src/swapBridge.ts#L78)
+Defined in: [swapBridge.ts:79](https://github.com/asastats/frontend/blob/main/wallet/src/swapBridge.ts#L79)
 
 The quote-signer transaction index, required to be the final index.
 
@@ -26,7 +26,7 @@ The quote-signer transaction index, required to be the final index.
 
 > `optional` **reauthorize?**: (`transactions`, `authorization`) => `Promise`\<`Uint8Array`\<`ArrayBufferLike`\>\>
 
-Defined in: [swapBridge.ts:91](https://github.com/asastats/frontend/blob/main/wallet/src/swapBridge.ts#L91)
+Defined in: [swapBridge.ts:92](https://github.com/asastats/frontend/blob/main/wallet/src/swapBridge.ts#L92)
 
 Ask the backend to authorise the group the wallet handed back.
 
@@ -59,7 +59,7 @@ with a replacement authorisation signed over the wallet's group.
 
 > **signedTransactions**: `Record`\<`string`, `Uint8Array`\>
 
-Defined in: [swapBridge.ts:76](https://github.com/asastats/frontend/blob/main/wallet/src/swapBridge.ts#L76)
+Defined in: [swapBridge.ts:77](https://github.com/asastats/frontend/blob/main/wallet/src/swapBridge.ts#L77)
 
 Signed transaction blobs keyed by their group index.
 
@@ -69,6 +69,6 @@ Signed transaction blobs keyed by their group index.
 
 > **transactions**: `Uint8Array`\<`ArrayBufferLike`\>[]
 
-Defined in: [swapBridge.ts:74](https://github.com/asastats/frontend/blob/main/wallet/src/swapBridge.ts#L74)
+Defined in: [swapBridge.ts:75](https://github.com/asastats/frontend/blob/main/wallet/src/swapBridge.ts#L75)
 
 Complete ordered group, encoded without signatures.

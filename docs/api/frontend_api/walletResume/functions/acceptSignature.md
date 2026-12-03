@@ -8,7 +8,7 @@
 
 > **acceptSignature**(`step`): (`message`) => `string` \| `false` \| `null`
 
-Defined in: [walletResume.ts:414](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L414)
+Defined in: [walletResume.ts:415](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L415)
 
 Accept only a signature of this sign-in proof (R2): one signed 0-ALGO
 self-payment from the step's address with exactly the step's note.

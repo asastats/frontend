@@ -6,7 +6,7 @@
 
 # Class: App
 
-Defined in: [main.ts:38](https://github.com/asastats/frontend/blob/main/wallet/src/main.ts#L38)
+Defined in: [main.ts:40](https://github.com/asastats/frontend/blob/main/wallet/src/main.ts#L40)
 
 Bootstraps the wallet-connect experience on the website authorize page.
 
@@ -21,7 +21,7 @@ network selector: website authorizes on mainnet only.
 
 > **new App**(): `App`
 
-Defined in: [main.ts:47](https://github.com/asastats/frontend/blob/main/wallet/src/main.ts#L47)
+Defined in: [main.ts:49](https://github.com/asastats/frontend/blob/main/wallet/src/main.ts#L49)
 
 Installs the logout hook; `init` is started by the bootstrap below.
 
@@ -35,7 +35,7 @@ Installs the logout hook; `init` is started by the bootstrap below.
 
 > `private` **apiBase**: `string` = `DEFAULT_API_BASE`
 
-Defined in: [main.ts:44](https://github.com/asastats/frontend/blob/main/wallet/src/main.ts#L44)
+Defined in: [main.ts:46](https://github.com/asastats/frontend/blob/main/wallet/src/main.ts#L46)
 
 Resolved walletauth API base path.
 
@@ -45,7 +45,7 @@ Resolved walletauth API base path.
 
 > `private` **walletComponents**: [`WalletComponent`](../../walletComponent/classes/WalletComponent.md)[] = `[]`
 
-Defined in: [main.ts:42](https://github.com/asastats/frontend/blob/main/wallet/src/main.ts#L42)
+Defined in: [main.ts:44](https://github.com/asastats/frontend/blob/main/wallet/src/main.ts#L44)
 
 Bound wallet components, retained for cleanup.
 
@@ -55,7 +55,7 @@ Bound wallet components, retained for cleanup.
 
 > **walletManager**: `WalletManager` \| `null` = `null`
 
-Defined in: [main.ts:40](https://github.com/asastats/frontend/blob/main/wallet/src/main.ts#L40)
+Defined in: [main.ts:42](https://github.com/asastats/frontend/blob/main/wallet/src/main.ts#L42)
 
 The wallet manager, or null until [App.init](#init) runs.
 
@@ -65,7 +65,7 @@ The wallet manager, or null until [App.init](#init) runs.
 
 > `private` **explain**(`resumed`): `void`
 
-Defined in: [main.ts:137](https://github.com/asastats/frontend/blob/main/wallet/src/main.ts#L137)
+Defined in: [main.ts:140](https://github.com/asastats/frontend/blob/main/wallet/src/main.ts#L140)
 
 Tell the reader how the resumed step ended.
 
@@ -87,7 +87,7 @@ from [App.resume](#resume).
 
 > **init**(): `Promise`\<`void`\>
 
-Defined in: [main.ts:57](https://github.com/asastats/frontend/blob/main/wallet/src/main.ts#L57)
+Defined in: [main.ts:59](https://github.com/asastats/frontend/blob/main/wallet/src/main.ts#L59)
 
 Initializes wallets and binds components.
 
@@ -104,7 +104,7 @@ No-ops on pages without wallet cards. On failure it reveals the
 
 > `private` **resume**(): `Promise`\<[`Resumed`](../../walletResume/type-aliases/Resumed.md)\>
 
-Defined in: [main.ts:122](https://github.com/asastats/frontend/blob/main/wallet/src/main.ts#L122)
+Defined in: [main.ts:124](https://github.com/asastats/frontend/blob/main/wallet/src/main.ts#L124)
 
 In the app, finish a step the phone interrupted (walletResume.ts).
 

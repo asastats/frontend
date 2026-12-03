@@ -1,5 +1,6 @@
 import { WalletManager } from "@txnlab/use-wallet";
 import { createWalletManager } from "./walletAdapters";
+import { gettext } from "./i18n";
 import {
   encodeUnsignedTransaction,
   makeAssetTransferTxnWithSuggestedParamsFromObject,
@@ -159,7 +160,7 @@ function buildDeps(manager: WalletManager): OptInDeps {
     signTransactions: (txns, indexesToSign) => {
       const wallet = connectedWallet(manager);
       if (!wallet) {
-        throw new Error("Connect your Algorand wallet and select an account");
+        throw new Error(gettext("Connect your Algorand wallet and select an account"));
       }
       // Forward all txns + explicit indexes: wallets like Pera verify group
       // integrity by checking the group-id field on every transaction in the
@@ -198,7 +199,7 @@ function buildDeps(manager: WalletManager): OptInDeps {
     buildOptIn: async (assetId) => {
       const sender = connectedWallet(manager)?.activeAccount?.address;
       if (!sender) {
-        throw new Error("Connect your Algorand wallet and select an account");
+        throw new Error(gettext("Connect your Algorand wallet and select an account"));
       }
       const suggestedParams = await algod.getTransactionParams().do();
       // 0-amount self transfer of the target asset = opt-in (0.1 ALGO MBR).
@@ -281,7 +282,7 @@ export async function initSwapBridge(doc: Document = document): Promise<void> {
     const haystackSigner: HaystackSignerFn = (txnGroup, indexesToSign) => {
       const wallet = connectedWallet(manager);
       if (!wallet) {
-        throw new Error("Connect your Algorand wallet and select an account");
+        throw new Error(gettext("Connect your Algorand wallet and select an account"));
       }
       const encoded = txnGroup.map((txn) => encodeUnsignedTransaction(txn));
       return wallet.signTransactions(encoded, indexesToSign);

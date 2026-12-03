@@ -265,6 +265,32 @@ describe("markVoted", () => {
     markVoted(card, 2);
     expect(card.querySelector("button")!.textContent).toBe("Option 2 (your vote)");
   });
+
+  it("labels in the reader's language when /jsi18n/ is loaded", () => {
+    const croatian: Record<string, string> = {
+      "Option %(option)s": "Opcija %(option)s",
+      "Option %(index)s (your vote)": "Opcija %(index)s (tvoj glas)",
+      "Change to Option %(index)s": "Promijeni u opciju %(index)s",
+    };
+    (globalThis as any).gettext = (msgid: string) => croatian[msgid] ?? msgid;
+    try {
+      document.body.innerHTML = `
+        <div data-vote-seat="S">
+          <span data-vote-current></span>
+          <button data-vote-option="0"></button>
+          <button data-vote-option="1"></button>
+        </div>`;
+      const card = document.querySelector<HTMLElement>("[data-vote-seat]")!;
+      markVoted(card, 1);
+      expect(card.querySelector("[data-vote-current]")!.textContent).toBe("Opcija 1");
+      expect(Array.from(card.querySelectorAll("button"), (b) => b.textContent)).toEqual([
+        "Promijeni u opciju 0",
+        "Opcija 1 (tvoj glas)",
+      ]);
+    } finally {
+      delete (globalThis as any).gettext;
+    }
+  });
 });
 
 describe("onVote", () => {

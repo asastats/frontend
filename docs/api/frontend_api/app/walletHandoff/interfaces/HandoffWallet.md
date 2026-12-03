@@ -6,7 +6,7 @@
 
 # Interface: HandoffWallet
 
-Defined in: [app/walletHandoff.ts:32](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L32)
+Defined in: [app/walletHandoff.ts:33](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L33)
 
 The wallet a hand-off was made to.
 
@@ -16,7 +16,7 @@ The wallet a hand-off was made to.
 
 > **id**: `string`
 
-Defined in: [app/walletHandoff.ts:33](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L33)
+Defined in: [app/walletHandoff.ts:34](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L34)
 
 ***
 
@@ -24,4 +24,4 @@ Defined in: [app/walletHandoff.ts:33](https://github.com/asastats/frontend/blob/
 
 > **name**: `string`
 
-Defined in: [app/walletHandoff.ts:34](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L34)
+Defined in: [app/walletHandoff.ts:35](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L35)

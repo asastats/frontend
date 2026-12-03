@@ -8,7 +8,7 @@
 
 > **waitFor**\<`T`\>(`check`, `wait?`, `every?`): `Promise`\<`T` \| `null`\>
 
-Defined in: [walletResumeEvm.ts:285](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L285)
+Defined in: [walletResumeEvm.ts:286](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L286)
 
 Resolve with `check()`'s first truthy value, polling until `wait` ms pass.
 

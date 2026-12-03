@@ -6,7 +6,7 @@
 
 # Interface: EvmResumeHost
 
-Defined in: [walletResumeEvm.ts:84](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L84)
+Defined in: [walletResumeEvm.ts:85](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L85)
 
 What the restored page can do with the component that drew the buttons.
 
@@ -16,7 +16,7 @@ What the restored page can do with the component that drew the buttons.
 
 > **signInWith**(`provider`, `address`, `name`): `Promise`\<`boolean`\>
 
-Defined in: [walletResumeEvm.ts:86](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L86)
+Defined in: [walletResumeEvm.ts:87](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L87)
 
 Runs nonce, sign and verify with `provider`; resolves true once signed in.
 
@@ -44,7 +44,7 @@ Runs nonce, sign and verify with `provider`; resolves true once signed in.
 
 > **verify**(`apiBase`, `nonce`, `signature`, `binding`): `Promise`\<`boolean`\>
 
-Defined in: [walletResumeEvm.ts:88](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L88)
+Defined in: [walletResumeEvm.ts:89](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L89)
 
 Posts a collected signature to verify and follows the redirect; true on success.
 

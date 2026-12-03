@@ -1,5 +1,6 @@
 import { buildStepUpSign } from "./manageAdapters";
 import { notify } from "./notify";
+import { gettext } from "./i18n";
 import { runStepUp } from "./manageBridge";
 
 const DEFAULT_MANAGE_API_BASE = "/api/v2/wallet";
@@ -92,6 +93,6 @@ export function initManageAddresses(doc: Document = document): void {
   // Server-signalled failures arrive as an HX-Trigger "wallet-error" event.
   doc.body.addEventListener("wallet-error", (event: Event) => {
     const detail = (event as CustomEvent).detail;
-    toast(detail?.value || (typeof detail === "string" ? detail : "Operation failed"));
+    toast(detail?.value || (typeof detail === "string" ? detail : gettext("Operation failed")));
   });
 }

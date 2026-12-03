@@ -8,7 +8,7 @@
 
 > **collect**\<`T`\>(`step`, `accept`, `open`, `wait?`): `Promise`\<`T` \| `null`\>
 
-Defined in: [walletResume.ts:316](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L316)
+Defined in: [walletResume.ts:317](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L317)
 
 Wait on the bridge for the first message `accept` takes (R8: once, then close).
 

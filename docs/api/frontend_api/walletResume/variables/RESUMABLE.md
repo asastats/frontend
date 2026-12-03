@@ -8,6 +8,6 @@
 
 > `const` **RESUMABLE**: `Record`\<`string`, \{ `name`: `string`; `storage`: `string`; `type`: `string`; \}\>
 
-Defined in: [walletResume.ts:27](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L27)
+Defined in: [walletResume.ts:28](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L28)
 
 Wallets this works for, with their connect library's record.

@@ -8,7 +8,7 @@
 
 > **takeStep**(`storage`, `href`, `now`): [`Step`](../type-aliases/Step.md) \| `null`
 
-Defined in: [walletResume.ts:234](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L234)
+Defined in: [walletResume.ts:235](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L235)
 
 Take this page's pending step out of storage (R4: before any network call).
 

@@ -8,7 +8,7 @@
 
 > **nativeSignIn**(`provider`, `process`, `next`, `say`): `Promise`\<`"sent"` \| `"fallback"` \| `"stopped"`\>
 
-Defined in: [app/signIn.ts:197](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L197)
+Defined in: [app/signIn.ts:206](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L206)
 
 Sign in or connect with a native sheet.
 

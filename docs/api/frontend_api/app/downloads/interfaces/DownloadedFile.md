@@ -6,7 +6,7 @@
 
 # Interface: DownloadedFile
 
-Defined in: [app/downloads.ts:23](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L23)
+Defined in: [app/downloads.ts:24](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L24)
 
 A response that carries a file, with the name the server gave it.
 
@@ -16,7 +16,7 @@ A response that carries a file, with the name the server gave it.
 
 > **blob**: `Blob`
 
-Defined in: [app/downloads.ts:25](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L25)
+Defined in: [app/downloads.ts:26](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L26)
 
 ***
 
@@ -24,4 +24,4 @@ Defined in: [app/downloads.ts:25](https://github.com/asastats/frontend/blob/main
 
 > **filename**: `string`
 
-Defined in: [app/downloads.ts:24](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L24)
+Defined in: [app/downloads.ts:25](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L25)

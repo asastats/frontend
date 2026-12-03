@@ -8855,3 +8855,38 @@ data attributes (entry "machine numbers unlocalized" above), and `byaddress.js`'
 The fixture reads `templates/holders.html` raw. Step 2 area 4 marked its title, so the test saw the literal
 `{% translate "Top holders" %}`; it went unnoticed because Jest could not run on the Pi then. The fixture now
 replaces simple translate tags with their English text, as Django renders them.
+
+## wallet/src/i18n.ts, wallet/scripts/i18n-strip.cjs - the wallet package translated (2026-12-03)
+
+Plan step 2, area 9. `bundle.js` and `app.js` are built from `wallet/` and were left out of areas 1 to 8, so the
+vote panel, the sign-in cards, the resume notices, the manage page's step-up errors, the swap errors a reader can
+act on and the app's sign-in, push and download messages were English on every language. 50 msgids now.
+
+`i18n.ts` exports `gettext(msgid, params)`. It reads the `gettext` global that `/jsi18n/` defines and returns the
+English msgid when that global is missing, which happens on `404.html` and the API pages' `_app_head.html`: both
+load `app.js` without the catalogue. Placeholders are Django's `%(name)s` form, filled by the module itself so the
+fallback fills them too. The import is named `gettext` because that is a keyword xgettext extracts by default.
+Wallet names are always `%(wallet)s`, with a `Translators:` comment at the first use in each file; the vote panel's
+"Option %(index)s (your vote)" and "Change to Option %(index)s" read the same as `_vote_panel.html`'s (django
+domain) so the two catalogues agree. The `MESSAGES` objects in `app/push.ts` and `app/signIn.ts` became getters,
+and `app/downloads.ts`' `DOWNLOAD_ERROR` constant became `downloadError()`, so the text is looked up when shown,
+not when the module loads.
+
+Left English on purpose: `swapBridge.ts`' integrity errors (backend signature checks, the divergence report, "Empty
+transaction group"), "Unsupported chain", "Unknown wallet", "Unexpected vote method", "Invalid EVM address", "htmx
+is not loaded on this page", and every `console` line. They report a bug in our code or in a widget rather than
+something the reader can do, and they are read by us in bug reports. "Failed to load supported wallets" is
+translated only where the manage page shows it; the vote panel and swap catch it and show their own text or none.
+Server-sent `error` fields come from Django, already translated.
+
+Extraction: xgettext 0.21 has no TypeScript parser, and the minified bundles rename functions. `i18n-strip.cjs`
+writes the sources (no tests, no `setupTests.ts`, no `walletTestHarness.ts`) as ES2015 JavaScript into
+`website/wallet_i18n/` with the wallet's own TypeScript `transpileModule`, `makemessages -d djangojs` reads them
+there, and `--clean` removes the folder (also in `.gitignore`). esbuild was the plan's first choice and was
+dropped: it removes ordinary comments, so the translator comments were lost (checked 2026-12-03). The `#:`
+references in the catalogue point at `wallet_i18n/*.js` lines, not the `.ts` lines. The strip must run before
+every `djangojs` regeneration, or the 50 wallet msgids go obsolete and `--no-obsolete` deletes them.
+
+Tests: `i18n.test.ts` covers the fallback, a loaded catalogue, placeholders and a non-function global;
+`voteBootstrap.test.ts` checks one translated card. The other tests run without a catalogue and still assert the
+English text. Coverage stays at 100%.

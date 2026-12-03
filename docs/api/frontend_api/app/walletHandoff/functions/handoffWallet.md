@@ -8,7 +8,7 @@
 
 > **handoffWallet**(`target`): [`HandoffWallet`](../interfaces/HandoffWallet.md) \| `null`
 
-Defined in: [app/walletHandoff.ts:48](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L48)
+Defined in: [app/walletHandoff.ts:49](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L49)
 
 The wallet behind a tapped hand-off button, or null for any other click.
 

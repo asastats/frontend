@@ -8,7 +8,7 @@
 
 > **decryptPayload**(`payload`, `keyHex`, `subtle?`): `Promise`\<`Record`\<`string`, `unknown`\> \| `null`\>
 
-Defined in: [walletResume.ts:281](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L281)
+Defined in: [walletResume.ts:282](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L282)
 
 Decrypt a WalletConnect v1 payload, checking its HMAC first (R1).
 

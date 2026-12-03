@@ -6,7 +6,7 @@
 
 # Interface: Session
 
-Defined in: [walletResume.ts:33](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L33)
+Defined in: [walletResume.ts:34](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L34)
 
 The WalletConnect v1 session fields a step needs.
 
@@ -16,7 +16,7 @@ The WalletConnect v1 session fields a step needs.
 
 > **bridge**: `string`
 
-Defined in: [walletResume.ts:35](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L35)
+Defined in: [walletResume.ts:36](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L36)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [walletResume.ts:35](https://github.com/asastats/frontend/blob/main/
 
 > **clientId**: `string`
 
-Defined in: [walletResume.ts:37](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L37)
+Defined in: [walletResume.ts:38](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L38)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [walletResume.ts:37](https://github.com/asastats/frontend/blob/main/
 
 > **clientMeta**: `unknown`
 
-Defined in: [walletResume.ts:38](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L38)
+Defined in: [walletResume.ts:39](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L39)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: [walletResume.ts:38](https://github.com/asastats/frontend/blob/main/
 
 > **connected**: `boolean`
 
-Defined in: [walletResume.ts:34](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L34)
+Defined in: [walletResume.ts:35](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L35)
 
 ***
 
@@ -48,7 +48,7 @@ Defined in: [walletResume.ts:34](https://github.com/asastats/frontend/blob/main/
 
 > **handshakeId**: `number`
 
-Defined in: [walletResume.ts:39](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L39)
+Defined in: [walletResume.ts:40](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L40)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: [walletResume.ts:39](https://github.com/asastats/frontend/blob/main/
 
 > **handshakeTopic**: `string`
 
-Defined in: [walletResume.ts:40](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L40)
+Defined in: [walletResume.ts:41](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L41)
 
 ***
 
@@ -64,4 +64,4 @@ Defined in: [walletResume.ts:40](https://github.com/asastats/frontend/blob/main/
 
 > **key**: `string`
 
-Defined in: [walletResume.ts:36](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L36)
+Defined in: [walletResume.ts:37](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L37)

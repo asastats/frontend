@@ -6,6 +6,7 @@
  */
 
 import { decodeSignedTransaction, isValidAddress } from "algosdk";
+import { gettext } from "./i18n";
 
 /** localStorage key: the pending step (`Step`), one at a time. */
 export const RESUME_KEY = "asastats.walletResume";
@@ -567,16 +568,21 @@ export function offerSignIn(
   go: (url: string) => void = (url) => window.location.assign(url)
 ): HTMLElement | null {
   const name = RESUMABLE[step.wallet].name;
-  const notice = say(doc, step.wallet, `${name} signed before your phone closed ASA Stats. Finish signing in?`);
+  // Translators: wallet is a wallet name such as Pera.
+  const notice = say(
+    doc,
+    step.wallet,
+    gettext("%(wallet)s signed before your phone closed ASA Stats. Finish signing in?", { wallet: name })
+  );
   if (!notice) return null;
   const finish = doc.createElement("button");
   finish.type = "button";
   finish.className = "btn btn-primary btn-sm mt-2 mr-2";
-  finish.textContent = "Finish signing in";
+  finish.textContent = gettext("Finish signing in");
   const cancel = doc.createElement("button");
   cancel.type = "button";
   cancel.className = "btn btn-ghost btn-sm mt-2";
-  cancel.textContent = "Not now";
+  cancel.textContent = gettext("Not now");
   const buttons = doc.createElement("div");
   buttons.append(finish, cancel);
   notice.appendChild(buttons);
@@ -599,7 +605,7 @@ export function offerSignIn(
           }),
         });
         const data = await response.json();
-        if (!data.success) throw new Error(data.error || "Verification failed");
+        if (!data.success) throw new Error(data.error || gettext("Verification failed"));
         go(data.redirect_url || "/");
       } catch (error: unknown) {
         say(doc, step.wallet, error instanceof Error ? error.message : String(error));

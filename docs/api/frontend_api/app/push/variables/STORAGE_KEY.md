@@ -8,6 +8,6 @@
 
 > `const` **STORAGE\_KEY**: `"asastats.push"` = `"asastats.push"`
 
-Defined in: [app/push.ts:48](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L48)
+Defined in: [app/push.ts:49](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L49)
 
 localStorage key holding the `DeviceUrls` once this device is on.

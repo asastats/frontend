@@ -8,7 +8,7 @@
 
 > **connect**(`provider`, `say?`): `Promise`\<`boolean`\>
 
-Defined in: [app/signIn.ts:267](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L267)
+Defined in: [app/signIn.ts:276](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L276)
 
 Connect `provider` to the signed-in account with its native sheet.
 

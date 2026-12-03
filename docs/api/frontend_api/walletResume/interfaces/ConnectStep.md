@@ -6,7 +6,7 @@
 
 # Interface: ConnectStep
 
-Defined in: [walletResume.ts:53](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L53)
+Defined in: [walletResume.ts:54](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L54)
 
 A connect the wallet was asked to approve.
 
@@ -20,7 +20,7 @@ A connect the wallet was asked to approve.
 
 > **at**: `number`
 
-Defined in: [walletResume.ts:46](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L46)
+Defined in: [walletResume.ts:47](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L47)
 
 #### Inherited from
 
@@ -32,7 +32,7 @@ Defined in: [walletResume.ts:46](https://github.com/asastats/frontend/blob/main/
 
 > **bridge**: `string`
 
-Defined in: [walletResume.ts:47](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L47)
+Defined in: [walletResume.ts:48](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L48)
 
 #### Inherited from
 
@@ -44,7 +44,7 @@ Defined in: [walletResume.ts:47](https://github.com/asastats/frontend/blob/main/
 
 > **clientId**: `string`
 
-Defined in: [walletResume.ts:49](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L49)
+Defined in: [walletResume.ts:50](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L50)
 
 #### Inherited from
 
@@ -56,7 +56,7 @@ Defined in: [walletResume.ts:49](https://github.com/asastats/frontend/blob/main/
 
 > **clientMeta**: `unknown`
 
-Defined in: [walletResume.ts:57](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L57)
+Defined in: [walletResume.ts:58](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L58)
 
 ***
 
@@ -64,7 +64,7 @@ Defined in: [walletResume.ts:57](https://github.com/asastats/frontend/blob/main/
 
 > **handshakeId**: `number`
 
-Defined in: [walletResume.ts:55](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L55)
+Defined in: [walletResume.ts:56](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L56)
 
 ***
 
@@ -72,7 +72,7 @@ Defined in: [walletResume.ts:55](https://github.com/asastats/frontend/blob/main/
 
 > **handshakeTopic**: `string`
 
-Defined in: [walletResume.ts:56](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L56)
+Defined in: [walletResume.ts:57](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L57)
 
 ***
 
@@ -80,7 +80,7 @@ Defined in: [walletResume.ts:56](https://github.com/asastats/frontend/blob/main/
 
 > **key**: `string`
 
-Defined in: [walletResume.ts:48](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L48)
+Defined in: [walletResume.ts:49](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L49)
 
 #### Inherited from
 
@@ -92,7 +92,7 @@ Defined in: [walletResume.ts:48](https://github.com/asastats/frontend/blob/main/
 
 > **kind**: `"connect"`
 
-Defined in: [walletResume.ts:54](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L54)
+Defined in: [walletResume.ts:55](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L55)
 
 ***
 
@@ -100,7 +100,7 @@ Defined in: [walletResume.ts:54](https://github.com/asastats/frontend/blob/main/
 
 > **url**: `string`
 
-Defined in: [walletResume.ts:45](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L45)
+Defined in: [walletResume.ts:46](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L46)
 
 #### Inherited from
 
@@ -112,7 +112,7 @@ Defined in: [walletResume.ts:45](https://github.com/asastats/frontend/blob/main/
 
 > **wallet**: `string`
 
-Defined in: [walletResume.ts:44](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L44)
+Defined in: [walletResume.ts:45](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L45)
 
 #### Inherited from
 

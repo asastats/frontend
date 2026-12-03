@@ -8,6 +8,7 @@
 
 import { App } from "@capacitor/app";
 import { Capacitor, registerPlugin, type PluginListenerHandle } from "@capacitor/core";
+import { gettext } from "../i18n";
 
 /** The device register/unregister endpoints, from the modal's data attributes. */
 export interface DeviceUrls {
@@ -50,11 +51,20 @@ export const STORAGE_KEY = "asastats.push";
 /** allauth's logout; `ACCOUNT_LOGOUT_ON_GET` makes the link itself log out. */
 export const LOGOUT_PATH = "/accounts/logout/";
 
+/** Getters, so the text is looked up in the reader's language when shown. */
 export const MESSAGES = {
-  on: "This device is on.",
-  denied: "Notifications are off for ASA Stats. Turn them on in the phone's Settings.",
-  refused: "The server refused this device.",
-  failed: "Could not enable notifications.",
+  get on(): string {
+    return gettext("This device is on.");
+  },
+  get denied(): string {
+    return gettext("Notifications are off for ASA Stats. Turn them on in the phone's Settings.");
+  },
+  get refused(): string {
+    return gettext("The server refused this device.");
+  },
+  get failed(): string {
+    return gettext("Could not enable notifications.");
+  },
 };
 
 /**

@@ -6,7 +6,7 @@
 
 # Interface: FirebaseMessagingPlugin
 
-Defined in: [app/push.ts:30](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L30)
+Defined in: [app/push.ts:31](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L31)
 
 The part of `@capacitor-firebase/messaging` this module calls.
 
@@ -21,7 +21,7 @@ Firebase SDK, which `app.js` must not pull in. See docs/logbook.md.
 
 > **addListener**(`eventName`, `listener`): `Promise`\<`PluginListenerHandle`\>
 
-Defined in: [app/push.ts:35](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L35)
+Defined in: [app/push.ts:36](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L36)
 
 ##### Parameters
 
@@ -41,7 +41,7 @@ Defined in: [app/push.ts:35](https://github.com/asastats/frontend/blob/main/wall
 
 > **addListener**(`eventName`, `listener`): `Promise`\<`PluginListenerHandle`\>
 
-Defined in: [app/push.ts:39](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L39)
+Defined in: [app/push.ts:40](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L40)
 
 ##### Parameters
 
@@ -63,7 +63,7 @@ Defined in: [app/push.ts:39](https://github.com/asastats/frontend/blob/main/wall
 
 > **checkPermissions**(): `Promise`\<\{ `receive`: `string`; \}\>
 
-Defined in: [app/push.ts:31](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L31)
+Defined in: [app/push.ts:32](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L32)
 
 #### Returns
 
@@ -75,7 +75,7 @@ Defined in: [app/push.ts:31](https://github.com/asastats/frontend/blob/main/wall
 
 > **deleteToken**(): `Promise`\<`void`\>
 
-Defined in: [app/push.ts:34](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L34)
+Defined in: [app/push.ts:35](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L35)
 
 #### Returns
 
@@ -87,7 +87,7 @@ Defined in: [app/push.ts:34](https://github.com/asastats/frontend/blob/main/wall
 
 > **getToken**(): `Promise`\<\{ `token`: `string`; \}\>
 
-Defined in: [app/push.ts:33](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L33)
+Defined in: [app/push.ts:34](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L34)
 
 #### Returns
 
@@ -99,7 +99,7 @@ Defined in: [app/push.ts:33](https://github.com/asastats/frontend/blob/main/wall
 
 > **requestPermissions**(): `Promise`\<\{ `receive`: `string`; \}\>
 
-Defined in: [app/push.ts:32](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L32)
+Defined in: [app/push.ts:33](https://github.com/asastats/frontend/blob/main/wallet/src/app/push.ts#L33)
 
 #### Returns
 

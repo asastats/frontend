@@ -8,6 +8,6 @@
 
 > `const` **DEFAULT\_FILENAME**: `"asastats-download"` = `"asastats-download"`
 
-Defined in: [app/downloads.ts:20](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L20)
+Defined in: [app/downloads.ts:21](https://github.com/asastats/frontend/blob/main/wallet/src/app/downloads.ts#L21)
 
 Used when the response names no file.

@@ -8,7 +8,7 @@
 
 > **storeConnection**(`step`, `approval`, `storage`): `void`
 
-Defined in: [walletResume.ts:449](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L449)
+Defined in: [walletResume.ts:450](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L450)
 
 Store a connect the wallet approved where its library and use-wallet read it back.
 

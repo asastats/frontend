@@ -7,7 +7,7 @@ import {
   blobToBase64,
   DEFAULT_FILENAME,
   download,
-  DOWNLOAD_ERROR,
+  downloadError,
   fetchFile,
   installDownloads,
   shareFile,
@@ -161,7 +161,7 @@ describe("download", () => {
     fetchMock.mockRejectedValue(new Error("offline"));
     const host = document.createElement("div");
     expect(await download("/x/", {}, jest.fn(), host)).toBe(false);
-    expect(notify).toHaveBeenCalledWith(host, DOWNLOAD_ERROR);
+    expect(notify).toHaveBeenCalledWith(host, downloadError());
   });
 });
 

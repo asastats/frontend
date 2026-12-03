@@ -1,5 +1,6 @@
 import { WalletManager } from "@txnlab/use-wallet";
 import { createWalletManager, uint8ArrayToBase64 } from "./walletAdapters";
+import { gettext } from "./i18n";
 import {
   makePaymentTxnWithSuggestedParamsFromObject,
   encodeUnsignedTransaction,
@@ -42,11 +43,11 @@ async function evmStepUp(
   );
   const [connector] = await getDefaultConnectors(wcProjectId);
   if (!connector) {
-    throw new Error("No EVM wallet available");
+    throw new Error(gettext("No EVM wallet available"));
   }
   const { provider, address } = await connector.connect();
   if (!address || address.toLowerCase() !== primary.toLowerCase()) {
-    throw new Error("Connected wallet is not your primary address");
+    throw new Error(gettext("Connected wallet is not your primary address"));
   }
   return { signature: await defaultEvmSigner(provider, address, message) };
 }
@@ -60,7 +61,7 @@ async function algorandManager(apiBase: string): Promise<WalletManager> {
   }
   const response = await fetch(`${apiBase}/wallets/`);
   if (!response.ok) {
-    throw new Error("Failed to load supported wallets");
+    throw new Error(gettext("Failed to load supported wallets"));
   }
   const wallets = await response.json();
   const manager = createWalletManager(wallets);
@@ -80,8 +81,9 @@ async function algorandStepUp(
   );
   if (!wallet) {
     throw new Error(
-      "Connect your primary Algorand wallet (the one you sign in with) and " +
-        "make it the active account, then try again"
+      gettext(
+        "Connect your primary Algorand wallet (the one you sign in with) and make it the active account, then try again"
+      )
     );
   }
   const note = new TextEncoder().encode(message);
@@ -96,7 +98,7 @@ async function algorandStepUp(
   const encoded = encodeUnsignedTransaction(transaction);
   const signed = await wallet.signTransactions([encoded]);
   if (!signed[0]) {
-    throw new Error("No signed transaction returned");
+    throw new Error(gettext("No signed transaction returned"));
   }
   return { signedTransaction: uint8ArrayToBase64(signed[0]) };
 }

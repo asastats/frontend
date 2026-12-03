@@ -8,6 +8,6 @@
 
 > `const` **ANSWER\_WAIT\_MS**: `20000` = `20_000`
 
-Defined in: [walletResume.ts:17](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L17)
+Defined in: [walletResume.ts:18](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L18)
 
 How long to wait for the wallet's answer on the bridge (R8).

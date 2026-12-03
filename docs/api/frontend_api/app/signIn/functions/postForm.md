@@ -8,7 +8,7 @@
 
 > **postForm**(`action`, `fields`, `doc?`): `void`
 
-Defined in: [app/signIn.ts:130](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L130)
+Defined in: [app/signIn.ts:139](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L139)
 
 POST `fields` and the CSRF token as a hidden form, so nothing lands in
 history and the server's answer (a redirect, a signup form) is the next page.

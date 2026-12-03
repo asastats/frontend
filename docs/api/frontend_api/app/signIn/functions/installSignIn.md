@@ -8,7 +8,7 @@
 
 > **installSignIn**(`doc?`): `void`
 
-Defined in: [app/signIn.ts:300](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L300)
+Defined in: [app/signIn.ts:309](https://github.com/asastats/frontend/blob/main/wallet/src/app/signIn.ts#L309)
 
 Send clicks on `data-app-signin` buttons to `signIn`, and on armed
 `data-app-connect` buttons to `connect`, instead of their href.

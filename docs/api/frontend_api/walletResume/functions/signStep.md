@@ -8,7 +8,7 @@
 
 > **signStep**(`fields`, `now?`): (`session`) => [`SignStep`](../interfaces/SignStep.md) \| `null`
 
-Defined in: [walletResume.ts:204](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L204)
+Defined in: [walletResume.ts:205](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L205)
 
 The step for a sign-in proof in progress.
 

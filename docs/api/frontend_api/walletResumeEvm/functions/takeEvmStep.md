@@ -8,7 +8,7 @@
 
 > **takeEvmStep**(`storage`, `href`, `now`): [`EvmStep`](../type-aliases/EvmStep.md) \| `null`
 
-Defined in: [walletResumeEvm.ts:129](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L129)
+Defined in: [walletResumeEvm.ts:130](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L130)
 
 Take this page's pending EVM step out of storage (before any network call).
 

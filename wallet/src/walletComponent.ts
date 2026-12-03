@@ -1,5 +1,6 @@
 import { newBinding } from "./binding";
 import { notify } from "./notify";
+import { gettext } from "./i18n";
 import { uint8ArrayToBase64 } from "./walletAdapters";
 import { connectStep, signStep, watchStep } from "./walletResume";
 import { BaseWallet, WalletManager } from "@txnlab/use-wallet";
@@ -134,7 +135,7 @@ export class WalletComponent {
         // Was "badge new myteal white-text" -- of which `myteal` was defined
         // nowhere in the codebase and had never rendered anything.
         activeBadge.setAttribute("data-badge", "active");
-        activeBadge.textContent = "Active";
+        activeBadge.textContent = gettext("Active");
         nameHeader.appendChild(activeBadge);
       } else if (!isActive && activeBadge) {
         activeBadge.remove();
@@ -157,7 +158,7 @@ export class WalletComponent {
         });
       } else {
         const option = document.createElement("option");
-        option.textContent = "No accounts";
+        option.textContent = gettext("No accounts");
         option.disabled = true;
         accountSelect.appendChild(option);
       }
@@ -303,7 +304,7 @@ export class WalletComponent {
         stop();
       }
       if (!signedTxs[0]) {
-        throw new Error("No signed transaction returned");
+        throw new Error(gettext("No signed transaction returned"));
       }
 
       /** Base64 of the signed transaction bytes, as the backend expects. */
@@ -324,7 +325,7 @@ export class WalletComponent {
       /** `{ success, redirect_url }` on success, or `{ success:false, error }`. */
       const verifyData = await verifyResponse.json();
       if (!verifyData.success) {
-        throw new Error(verifyData.error || "Verification failed");
+        throw new Error(verifyData.error || gettext("Verification failed"));
       }
 
       /* istanbul ignore next */

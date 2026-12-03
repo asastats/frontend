@@ -8,6 +8,6 @@
 
 > `const` **RESUME\_FOR\_MS**: `number`
 
-Defined in: [walletResume.ts:14](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L14)
+Defined in: [walletResume.ts:15](https://github.com/asastats/frontend/blob/main/wallet/src/walletResume.ts#L15)
 
 How long a pending step may be finished: the server's login NONCE_TTL.

@@ -8,6 +8,6 @@
 
 > `const` **ALIVE\_KEY**: `"asastats.alive"` = `"asastats.alive"`
 
-Defined in: [app/walletHandoff.ts:19](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L19)
+Defined in: [app/walletHandoff.ts:20](https://github.com/asastats/frontend/blob/main/wallet/src/app/walletHandoff.ts#L20)
 
 sessionStorage key: set once this WebView has loaded a page; gone after a restart.

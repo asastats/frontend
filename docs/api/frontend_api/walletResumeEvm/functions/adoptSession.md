@@ -8,7 +8,7 @@
 
 > **adoptSession**(`provider`): [`WcSession`](../interfaces/WcSession.md) \| `undefined`
 
-Defined in: [walletResumeEvm.ts:191](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L191)
+Defined in: [walletResumeEvm.ts:192](https://github.com/asastats/frontend/blob/main/wallet/src/walletResumeEvm.ts#L192)
 
 The newest session the sign client holds, made the provider's own.
 
