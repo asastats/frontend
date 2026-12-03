@@ -159,3 +159,47 @@ class TestAlgorandAddressesForUser:
     @pytest.mark.django_db
     def test_anonymous_returns_empty(self):
         assert algorand_addresses_for_user(AnonymousUser()) == set()
+
+
+class TestLegacyAuthorizedProfileAddress:
+    """A ``Profile.address`` authorized before the registry has no LinkedAddress row."""
+
+    def legacy_user(self, address=ALGO, authorized="ESCROWTXID"):
+        user = make_user()
+        user.profile.address = address
+        user.profile.save()
+        user.profile.authorized = authorized
+        user.profile.save()
+        assert not LinkedAddress.objects.filter(profile=user.profile).exists()
+        return user
+
+    @pytest.mark.django_db
+    def test_authorized_profile_address_is_linked(self):
+        user = self.legacy_user()
+        assert is_linked_to_user(user, ALGO) is True
+        assert linked_addresses_for_user(user, [ALGO, OTHER]) == {ALGO}
+
+    @pytest.mark.django_db
+    def test_unauthorized_profile_address_is_not_linked(self):
+        user = self.legacy_user(authorized="")
+        assert is_linked_to_user(user, ALGO) is False
+        assert algorand_addresses_for_user(user) == set()
+
+    @pytest.mark.django_db
+    def test_authorized_profile_address_counts_for_the_fee_tier(self):
+        user = self.legacy_user()
+        link(user.profile, OTHER, OTHER, primary=False, login=False)
+        assert algorand_addresses_for_user(user) == {ALGO, OTHER}
+
+    @pytest.mark.django_db
+    def test_legacy_evm_profile_address_matches_its_0x_form_only(self):
+        user = self.legacy_user(address=EVM)
+        assert is_linked_to_user(user, EVM.upper()) is True
+        assert algorand_addresses_for_user(user) == set()
+
+    @pytest.mark.django_db
+    def test_other_users_legacy_address_does_not_leak(self):
+        self.legacy_user()
+        stranger = make_user("stranger")
+        assert is_linked_to_user(stranger, ALGO) is False
+        assert algorand_addresses_for_user(stranger) == set()

@@ -8552,3 +8552,25 @@ static pages' `CACHE_TTL` (5,310 s in production) readers would still often get 
 page is unchanged), and `NftMarketView` sets `CACHE_TTL_NFT_MARKET` (900 s). The view only reads one small JSON from
 the engine's internal endpoint, so a short cache costs little. Worst case, the page is about 75 minutes behind the
 purchase files.
+
+## website/walletauth/gating.py - the authorized profile address counts as linked (2026-12-03)
+
+asastats/channel#1404: the Dust Sweep button never showed for a reader whose only address was a primary authorized
+before the wallet registry existed. That address has no `LinkedAddress` row. `walletauth/signals.py` never creates
+one, and `walletauth/linking.py` creates it only when the address goes through the wallet flow. Until then
+`linked_addresses_for_user` found nothing, so the server left `#id-dustsweep` out. The reporter removed the address on
+the profile page and added it again, and the button appeared, which confirms it. Production count on 2026-12-03:
+59 of 82 authorized profiles have no primary row, all with a blank `auth_method` (authorized before that field).
+
+The same check gates the Swap button, the ASA Stats router widget, Folks and liverefresh, and
+`algorand_addresses_for_user` is the router fee tier's address set. So those readers' primary ASASTATS weren't counted
+toward the discount either.
+
+Both functions now also count `Profile.address` when `address` and `authorized` are both set, the same rule as
+`daovoting/panel.py linked_seats` (2026-11-25). An unauthorized address (free text on the profile form) still
+doesn't count. A legacy EVM profile address matches only its `0x` form and adds nothing to the fee tier, because the
+lsig counterpart needs algod and this module must not call it. EVM profiles came through the wallet flow, so they
+have rows anyway.
+
+A data migration that creates the missing rows was rejected for now. `canonical_address` is globally unique, and
+another profile may hold the same address as a secondary, so the migration would have to pick a winner.

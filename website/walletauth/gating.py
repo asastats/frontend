@@ -30,6 +30,21 @@ def _normalized(address):
     return address.lower() if address.lower().startswith("0x") else address
 
 
+def _authorized_profile_address(user):
+    """Return the user's authorized ``Profile.address``, or an empty string.
+
+    Legacy profiles have no LinkedAddress row for it (logbook, 2026-12-03).
+
+    :param user: an authenticated user
+    :type user: django.contrib.auth.models.User
+    :return: str
+    """
+    profile = getattr(user, "profile", None)
+    if profile is not None and profile.address and profile.authorized:
+        return profile.address
+    return ""
+
+
 def linked_addresses_for_user(user, addresses):
     """Return the subset of ``addresses`` connected to ``user`` (self-scoped).
 
@@ -61,6 +76,9 @@ def linked_addresses_for_user(user, addresses):
     ):
         owned.add(stored)
         owned.add(canonical)
+    profile_address = _authorized_profile_address(user)
+    if profile_address:
+        owned.add(_normalized(profile_address))
 
     matched = set()
     for norm, originals in by_norm.items():
@@ -94,13 +112,14 @@ def algorand_addresses_for_user(user):
     if not getattr(user, "is_authenticated", False):
         return set()
 
-    return {
-        canonical
-        for canonical in LinkedAddress.objects.filter(profile__user=user).values_list(
+    addresses = set(
+        LinkedAddress.objects.filter(profile__user=user).values_list(
             "canonical_address", flat=True
         )
-        if canonical and len(canonical) == ALGORAND_ADDRESS_LEN
-    }
+    )
+    # An EVM profile address without its row has no canonical form here (no algod).
+    addresses.add(_authorized_profile_address(user))
+    return {address for address in addresses if len(address) == ALGORAND_ADDRESS_LEN}
 
 
 def is_linked_to_user(user, address):
