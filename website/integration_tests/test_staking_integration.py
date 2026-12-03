@@ -3,6 +3,7 @@
 The engine answers 503 until its hourly index has run once on this machine.
 """
 
+from django.contrib.auth.models import User
 from django.core.cache import cache
 from django.test import TestCase
 
@@ -43,3 +44,11 @@ class StakingIntegrationTest(TestCase):
         self.assertEqual(response["Access-Control-Allow-Origin"], "*")
         for option in response.json()["options"]:
             self.assertEqual(set(option), OPTION_FIELDS)
+
+    def test_staking_integration_idle_farms_follow_the_index(self):
+        body = self._engine(ASASTATS)
+        self.client.force_login(User.objects.create(username="idlefarmsintegration"))
+        response = self.client.get("/staking/idle/", {"lp": str(ASASTATS)})
+        self.assertEqual(response.status_code, 200)
+        expected = [ASASTATS] if body["options"] else []
+        self.assertEqual(response.json()["farmable"], expected)
