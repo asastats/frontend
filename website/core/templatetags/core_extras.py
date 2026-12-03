@@ -6,9 +6,10 @@ from django.conf import settings
 from django.contrib.humanize.templatetags.humanize import intcomma
 from django.template import Library
 from django.template.defaultfilters import floatformat
+from django.utils.formats import number_format
 from django.utils.html import format_html, format_html_join
 from django.utils.safestring import mark_safe
-from django.utils.translation import gettext
+from django.utils.translation import gettext, ngettext
 
 from core.appclient import widget_hidden
 from core.exportpermissions import tier_allows
@@ -1275,9 +1276,15 @@ def nft_counts(collections):
             nfts += amount
             groups += 1
 
-    text = f"{nfts:,} NFT{'' if nfts == 1 else 's'} in {groups:,} collection" + (
-        "" if groups == 1 else "s"
-    )
+    nft_text = ngettext("%(count)s NFT", "%(count)s NFTs", nfts) % {
+        "count": number_format(nfts, force_grouping=True)
+    }
+    groups_text = ngettext("%(count)s collection", "%(count)s collections", groups) % {
+        "count": number_format(groups, force_grouping=True)
+    }
+    text = gettext("%(nfts)s in %(collections)s") % {"nfts": nft_text, "collections": groups_text}
     if nfds:
-        text += f" · {nfds:,} NFD{'' if nfds == 1 else 's'}"
+        text += " · " + ngettext("%(count)s NFD", "%(count)s NFDs", nfds) % {
+            "count": number_format(nfds, force_grouping=True)
+        }
     return text

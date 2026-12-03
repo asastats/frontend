@@ -33,8 +33,8 @@
     few: gettext("Not enough price changes in this range to draw."),
   };
 
-  var NUMBER = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 6 });
-  var PERCENT = new Intl.NumberFormat("en-US", {
+  var NUMBER = Numbers.formatter({ maximumSignificantDigits: 6 });
+  var PERCENT = Numbers.formatter({
     maximumFractionDigits: 2,
     signDisplay: "exceptZero",
   });

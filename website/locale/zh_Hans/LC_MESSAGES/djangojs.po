@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 16:35+0000\n"
+"POT-Creation-Date: 2026-12-03 18:02+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,50 +18,54 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: static/js/address.js:1423
+#: static/js/address.js:1161 static/js/consolidated.js:540
+msgid "%(share)s of %(label)s"
+msgstr ""
+
+#: static/js/address.js:1425
 #, javascript-format
 msgid "%s second"
 msgid_plural "%s seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: static/js/address.js:1426
+#: static/js/address.js:1428
 #, javascript-format
 msgid "%s minute"
 msgid_plural "%s minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: static/js/address.js:1429
+#: static/js/address.js:1431
 #, javascript-format
 msgid "%s hour"
 msgid_plural "%s hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: static/js/address.js:1432
+#: static/js/address.js:1434
 #, javascript-format
 msgid "%s day"
 msgid_plural "%s days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: static/js/address.js:1451
+#: static/js/address.js:1453
 #, javascript-format
 msgid "Ended %s ago on "
 msgstr ""
 
-#: static/js/address.js:1454
+#: static/js/address.js:1456
 #, javascript-format
 msgid "%s to expire on "
 msgstr ""
 
-#: static/js/address.js:1456
+#: static/js/address.js:1458
 #, javascript-format
 msgid "Expired %s ago on "
 msgstr ""
 
-#: static/js/address.js:1485
+#: static/js/address.js:1487
 #, javascript-format
 msgid "%s ago on "
 msgstr ""

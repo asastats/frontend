@@ -21,10 +21,6 @@ SITEMAP_FILES = ("whitepaper.pdf",)
 
 
 class ConfigurationTest(FunctionalTest):
-    def test_auth_privacy_file(self):
-        self.browser.get(self.server_url + "/static/auth_privacy.html")
-        self.assertIn("<h1>Privacy policy</h1>", self.browser.page_source)
-
     def test_old_auth_terms_addresses_go_to_the_terms_page(self):
         # The first is the file nginx serves at the second; Django answers without nginx.
         for path in ("/static/auth_terms.html", "/auth_terms.html"):

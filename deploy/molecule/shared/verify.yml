@@ -111,6 +111,34 @@
         fail_msg: "nginx served /500.html with template tags left in it."
         success_msg: "nginx served the rendered /500.html."
 
+    - name: Fetch the privacy policy with the Croatian language cookie
+      ansible.builtin.uri:
+        url: "http://localhost/auth_privacy.html"
+        headers:
+          Cookie: "django_language=hr"
+        return_content: true
+        status_code: [200]
+      register: verify_privacy_hr
+      changed_when: false
+
+    - name: Fetch the privacy policy for a German browser without the cookie
+      ansible.builtin.uri:
+        url: "http://localhost/auth_privacy.html"
+        headers:
+          Accept-Language: "de-DE,de;q=0.9,en;q=0.8"
+        return_content: true
+        status_code: [200]
+      register: verify_privacy_de
+      changed_when: false
+
+    - name: Ensure nginx picked the language copies
+      ansible.builtin.assert:
+        that:
+          - "'<html lang=\"hr\"' in verify_privacy_hr.content"
+          - "'<html lang=\"de\"' in verify_privacy_de.content"
+        fail_msg: "nginx did not serve the language copy of /auth_privacy.html."
+        success_msg: "nginx served /auth_privacy.html by cookie and by Accept-Language."
+
     - name: Verify a collected static asset is served
       ansible.builtin.uri:
         url: "http://localhost/static/logo.png"

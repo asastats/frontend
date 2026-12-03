@@ -86,7 +86,7 @@
       if (chart.getDataVisibility(index)) sum += value;
     });
     return (
-      sum.toLocaleString("en-US", {
+      Numbers.format(sum, {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
       }) + " ALGO"

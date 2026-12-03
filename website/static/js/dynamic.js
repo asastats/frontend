@@ -207,7 +207,7 @@
   function money(algo) {
     var value = currency() !== "ALGO" ? algo * headline("pricealgo") * Fiat.rate() : algo;
     if (!isFinite(value)) value = 0;
-    return value.toLocaleString("en-US", {
+    return Numbers.format(value, {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
@@ -329,7 +329,7 @@
       });
       var label = svg("title", {});
       label.textContent =
-        part.label + " — " + (fraction * 100).toFixed(1) + "%";
+        part.label + " — " + Numbers.format(fraction * 100, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
       path.appendChild(label);
       ring.appendChild(path);
       at += fraction;

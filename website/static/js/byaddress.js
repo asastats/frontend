@@ -185,7 +185,7 @@
         );
       });
       var total = cell("td", grouped(units(rowTotal(row), row.decimals)), "num text-right");
-      total.title = row.value.toFixed(2) + " ALGO";
+      total.title = Numbers.format(row.value, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ALGO";
       line.appendChild(total);
       body.appendChild(line);
     });

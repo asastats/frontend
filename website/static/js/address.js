@@ -1024,7 +1024,7 @@ function percentDistAsset(context) {
   if (Fiat.isFiatSide(code)) {
     totalNew = algoToFiat(totalNew, price);
   }
-  return (100 * parseFloat(context.raw) / totalNew).toFixed(2) + "%";
+  return Numbers.format(100 * parseFloat(context.raw) / totalNew, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
 };
 
 
@@ -1049,7 +1049,7 @@ function percentDistSection(context) {
   if (Fiat.isFiatSide(code)) {
     totalNew = algoToFiat(totalNew, price);
   }
-  return (100 * parseFloat(context.raw) / totalNew).toFixed(2) + "%";
+  return Numbers.format(100 * parseFloat(context.raw) / totalNew, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
 };
 
 
@@ -1131,6 +1131,7 @@ function populateDistChart() {
   // this is the other half of that.
   if (!canvas) return;
   var ctx = canvas.getContext('2d');
+  if (Chart.defaults) Chart.defaults.locale = Numbers.locale();
   var chart = new Chart(ctx, {
     type: 'bar', data: parseJsonScript(name), options: {
       indexAxis: 'y',
@@ -1157,7 +1158,7 @@ function populateDistChart() {
               return " " + percentDistAsset(context) + " | " + valueDistSection(context);
             },
             footer: function (context) {
-              return percentDistSection(context[0]) + " of " + context[0].dataset.label;
+              return interpolate(gettext("%(share)s of %(label)s"), { share: percentDistSection(context[0]), label: context[0].dataset.label }, true);
             }
           }
         },
@@ -1194,6 +1195,7 @@ function populatePieCharts() {
     var canvas = document.getElementById('id-' + name);
     if (!canvas) return;
     var ctx = canvas.getContext('2d');
+    if (Chart.defaults) Chart.defaults.locale = Numbers.locale();
     var chart = new Chart(ctx, {
       type: 'pie', data: parseJsonScript(name), options: {
         responsive: true,
@@ -1497,9 +1499,9 @@ function fillEpochs(root) {
 function togglePrice(event) {
   var reciprocal = event.target.innerHTML.indexOf("ALGO/") !== -1 ? false : true;
   if (reciprocal) {
-    this.innerHTML = parseFloat(this.dataset.val).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 8 }) + " ALGO/" + this.dataset.unit;
+    this.innerHTML = Numbers.format(parseFloat(this.dataset.val), { minimumFractionDigits: 2, maximumFractionDigits: 8 }) + " ALGO/" + this.dataset.unit;
   } else {
-    this.innerHTML = parseFloat(1.0 / this.dataset.val).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 8 }) + " " + this.dataset.unit + "/ALGO";
+    this.innerHTML = Numbers.format(parseFloat(1.0 / this.dataset.val), { minimumFractionDigits: 2, maximumFractionDigits: 8 }) + " " + this.dataset.unit + "/ALGO";
   }
 }
 
@@ -1524,18 +1526,18 @@ function toggleUnitPrice(event) {
 
   var reciprocal = event.target.innerHTML.indexOf(this.dataset.unit) !== -1 ? false : true;
   if (reciprocal) {
-    this.innerHTML = parseFloat(1.0 / value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 6 }) + " " + this.dataset.unit + "/" + unit;
+    this.innerHTML = Numbers.format(parseFloat(1.0 / value), { minimumFractionDigits: 2, maximumFractionDigits: 6 }) + " " + this.dataset.unit + "/" + unit;
   } else {
-    this.innerHTML = parseFloat(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 6 }) + " " + unit;
+    this.innerHTML = Numbers.format(parseFloat(value), { minimumFractionDigits: 2, maximumFractionDigits: 6 }) + " " + unit;
   }
 }
 
 
-// Same output as toLocaleString("en-US", options), which builds a formatter per call
+// Same output as Numbers.format(value, options), without a lookup per call
 // (see logbook: address.js number formatters).
-var CUR_FORMAT = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-var DEC6_FORMAT = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 6 });
-var VAL6_FORMAT = new Intl.NumberFormat("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 6 });
+var CUR_FORMAT = Numbers.formatter({ minimumFractionDigits: 2, maximumFractionDigits: 2 });
+var DEC6_FORMAT = Numbers.formatter({ minimumFractionDigits: 2, maximumFractionDigits: 6 });
+var VAL6_FORMAT = Numbers.formatter({ minimumFractionDigits: 0, maximumFractionDigits: 6 });
 
 
 /**

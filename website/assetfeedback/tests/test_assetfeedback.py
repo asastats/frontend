@@ -229,7 +229,7 @@ class TestAssetFeedbackPost:
 class TestAssetFeedbackPrivacy:
     def test_website_policy_describes_reports_and_app_policy_does_not(self):
         root = Path(__file__).resolve().parents[2]
-        website = (root / "static/auth_privacy.html").read_text()
+        website = (root / "templates/legal/auth_privacy.html").read_text()
         app = (root / "templates/asm-privacy.html").read_text()
         assert 'id="asset-reports"' in website
         assert "12 months" in website

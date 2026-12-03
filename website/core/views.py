@@ -103,6 +103,7 @@ from utils.constants.core import (
     LIVEREFRESH_HIDDEN_GRACE_SECONDS,
     LIVEREFRESH_POLL_SECONDS,
     MAX_BUNDLE_SIZE,
+    TRANSLATED_FILES,
 )
 from utils.constants.nameservice import NAME_SERVICE_MULTIPLE
 from utils.constants.tax import TAX_CANCEL_FAILED_MESSAGE, TAX_PROCESSING_NOTE
@@ -216,8 +217,11 @@ def service_worker(request):
 def html_file(request, filename):
     """Return the static html file defined by provided `filename`.
 
-    Production's nginx answers these addresses first (docs/logbook.md).
+    Production's nginx answers these addresses first (docs/logbook.md); the
+    privacy policy is a template, rendered here in the reader's language.
     """
+    if filename in TRANSLATED_FILES:
+        return render(request, TRANSLATED_FILES[filename])
     path = finders.find(filename)
     if path is None:
         raise Http404

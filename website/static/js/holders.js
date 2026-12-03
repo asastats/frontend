@@ -30,7 +30,7 @@
   /** Runs stored before the engine's `stakers` flag: escrows get no "Stakers" link. */
   var NO_STAKERS_LINK = ["pact escrow"];
 
-  var NUMBER = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+  var NUMBER = Numbers.formatter({ maximumFractionDigits: 2 });
 
   /** {section, csrf, result}; null until the data endpoint answers. */
   var state = null;
@@ -87,7 +87,7 @@
   function share(amount, circulating) {
     if (!circulating) return "";
     var percent = (amount / circulating) * 100;
-    return percent > 0 && percent < 0.01 ? "<0.01%" : percent.toFixed(2) + "%";
+    return percent > 0 && percent < 0.01 ? "<" + Numbers.format(0.01, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%" : Numbers.format(percent, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
   }
 
   /** @param {number} left - runs of new assets left today. */

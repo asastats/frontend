@@ -236,8 +236,8 @@
     return FIGURE_FORMAT.format(value);
   }
 
-  // Same output as toLocaleString("en-US", options), which builds a formatter per call.
-  var FIGURE_FORMAT = new Intl.NumberFormat("en-US", {
+  // Same output as Numbers.format(value, options), without a lookup per call.
+  var FIGURE_FORMAT = Numbers.formatter({
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
@@ -860,7 +860,7 @@
         " " +
         otherUnit +
         " at " +
-        rate().toLocaleString("en-US", {
+        Numbers.format(rate(), {
           minimumFractionDigits: 6,
           maximumFractionDigits: 6,
         }) +
@@ -882,7 +882,7 @@
    * @returns {string} it, grouped, to two places.
    */
   function plain(value) {
-    return value.toLocaleString("en-US", {
+    return Numbers.format(value, {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
@@ -986,7 +986,7 @@
         if (value && key !== "nft") write(value, totals[key]);
         else if (value) write(value, nft);
         var percent = fig.querySelector(".fig-share");
-        if (percent) percent.textContent = share.toFixed(1) + "%";
+        if (percent) percent.textContent = Numbers.format(share, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
       }
     );
 

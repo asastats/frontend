@@ -78,6 +78,9 @@ CONTENT_TYPES_FOR_EXTENSION = {
 
 INVALID_ADDRESS_TEXT = _("Invalid Algorand address!")
 
+#: Root addresses served from a template, one rendered copy per language for nginx.
+TRANSLATED_FILES = {"auth_privacy.html": "legal/auth_privacy.html"}
+
 BUNDLE_SEPARATION_CHARS = (" ", ",", ";", "_")
 MAX_BUNDLE_SIZE = 5
 

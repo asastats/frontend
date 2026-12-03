@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 16:35+0000\n"
+"POT-Creation-Date: 2026-12-03 18:02+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -207,37 +207,60 @@ msgstr ""
 msgid "%(address)s enqueued for processing!"
 msgstr ""
 
-#: core/templatetags/core_extras.py:543
+#: core/templatetags/core_extras.py:544
 #: templates/snippets/dynamic/livelog.html:18
 #: templates/snippets/dynamic/livelog.html:43
 msgid "an asset"
 msgstr ""
 
-#: core/views.py:1693
+#: core/templatetags/core_extras.py:1279
+#, python-format
+msgid "%(count)s NFT"
+msgid_plural "%(count)s NFTs"
+msgstr[0] ""
+
+#: core/templatetags/core_extras.py:1282
+#, python-format
+msgid "%(count)s collection"
+msgid_plural "%(count)s collections"
+msgstr[0] ""
+
+#: core/templatetags/core_extras.py:1285
+#, python-format
+msgid "%(nfts)s in %(collections)s"
+msgstr ""
+
+#: core/templatetags/core_extras.py:1287
+#, python-format
+msgid "%(count)s NFD"
+msgid_plural "%(count)s NFDs"
+msgstr[0] ""
+
+#: core/views.py:1697
 msgid "Layout preference saved."
 msgstr ""
 
-#: core/views.py:1707
+#: core/views.py:1711
 msgid "Real-time refresh preference saved."
 msgstr ""
 
-#: core/views.py:1720
+#: core/views.py:1724
 msgid "Tooltip preference saved."
 msgstr ""
 
-#: core/views.py:1735
+#: core/views.py:1739
 msgid "Price source preference saved."
 msgstr ""
 
-#: core/views.py:1748
+#: core/views.py:1752
 msgid "Currency preference saved."
 msgstr ""
 
-#: core/views.py:1762
+#: core/views.py:1766
 msgid "Explorer preference saved."
 msgstr ""
 
-#: core/views.py:1773
+#: core/views.py:1777
 msgid "Smart router preference saved."
 msgstr ""
 
@@ -3619,6 +3642,241 @@ msgstr ""
 msgid "Process and show bundle's historic data"
 msgstr ""
 
+#: templates/legal/auth_privacy.html:6
+msgid "Privacy policy - ASA Stats"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:7
+msgid ""
+"ASA Stats website privacy policy: what it collects, why, who else processes "
+"it, and how to delete your account."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:11
+msgid "Privacy policy"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:14
+msgid ""
+"This policy covers the www.asastats.com website. The ASA Stats app for iOS "
+"and Android has its own policy at <a href=\"https://www.asastats.com/asm-"
+"privacy/\">https://www.asastats.com/asm-privacy/</a>."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:18
+msgid "In short"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:20
+msgid ""
+"ASA Stats collects what it needs to show you the addresses you look up and "
+"to give you an account, and nothing more. It shows no ads, contains no "
+"analytics or advertising software, does not track you across websites, and "
+"does not sell or share your data for advertising. ASA Stats never holds your "
+"keys: transactions are signed in your own wallet."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:25
+msgid "What we collect, and why"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:27
+msgid ""
+"<b>Without an account:</b> the Algorand addresses and bundles you look up, "
+"so we can show them."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:28
+msgid ""
+"<b>Your account:</b> an email address and a username, and optionally your "
+"first and last name. We use the email to confirm the account and to reset "
+"your password."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:29
+msgid ""
+"<b>Sign-in with Google, Apple, GitHub, Discord, Reddit or X:</b> the "
+"identifier and the basic profile details that service shares with us, such "
+"as your email address. With Sign in with Apple you can hide your email "
+"address, and we keep the token Apple issues only to revoke it when you "
+"delete your account."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:30
+msgid ""
+"<b>Wallet sign-in and linked addresses:</b> the Algorand and EVM addresses "
+"you prove you own by signing a message in your wallet."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:31
+msgid ""
+"<b>What you save:</b> bundle names and their addresses, settings, alert "
+"rules, and the profit and loss settings and figures you enter."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:32
+msgid ""
+"<b>Browser notifications:</b> if you turn alerts on in a browser, the "
+"subscription your browser gives us (an address at its push service and the "
+"keys to encrypt for it), so alerts reach that browser."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:33
+msgid ""
+"<b>Requests to our server:</b> each one carries your IP address, the page "
+"asked for (which can contain an address) and your browser's name and "
+"version. We use them to answer the request, keep the service running and "
+"stop abuse."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:34
+msgid ""
+"<strong>If you send a report about an asset:</strong> what you write and, "
+"only if you give them, a contact and an Algorand address, so we can evaluate "
+"the asset, ask you about your report, and consider it for community rewards. "
+"We do not store your IP address with a report."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:37
+msgid ""
+"We do not collect your location, contacts, photos, health or financial "
+"account data."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:40
+msgid "Cookies and storage in your browser"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:42
+msgid ""
+"The site sets two cookies: a session cookie that keeps you signed in (for up "
+"to four weeks) and a security cookie that protects forms against cross-site "
+"requests. If you choose a language, a third cookie remembers it for a year, "
+"and when you are signed in your account keeps the choice with your settings. "
+"It keeps your display preferences (theme, typeface, folded sections) and "
+"your wallet connections in your browser's local storage, where only your "
+"browser reads them. There are no advertising or tracking cookies. If you "
+"block cookies, you can still look up addresses but cannot sign in."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:48
+msgid "Who else processes it"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:50
+msgid ""
+"<b>The sign-in service you choose</b> (Google, Apple, GitHub, Discord, "
+"Reddit, X) handles that sign-in under its own policy."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:51
+msgid ""
+"<b>Your wallet</b> (Pera, Defly and others) and the WalletConnect relay it "
+"uses see the address you connect and the messages and transactions you are "
+"asked to sign."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:52
+msgid ""
+"<b>Swaps:</b> your browser asks Folks Router, Haystack and LiquiHog for "
+"quotes and an Algorand node service (Nodely) for network data. They receive "
+"your IP address and the details of the swap you ask about."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:53
+msgid ""
+"<b>Your browser's push service</b> (Apple, Google or Mozilla) delivers alert "
+"notifications to the browsers you turned them on in."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:54
+msgid ""
+"<b>Links to other sites</b> are not ours, and those sites have their own "
+"privacy policies."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:57
+msgid "We share nothing else."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:60
+msgid "How long we keep it"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:62
+msgid ""
+"We keep account data until you delete your account. We delete server logs "
+"after about two weeks and remove expired sign-in sessions every week."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:64
+msgid ""
+"We clear the contact on an asset report when we have resolved it, and after "
+"12 months at the latest, or when you delete your account."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:66
+msgid "Deleting your account"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:68
+msgid ""
+"Go to <b>Profile</b>, then <b>Account</b>, then <b>Delete account</b>. "
+"Alerts stop at once, and the account and all its data are permanently "
+"deleted within 7 days. Details are on the <a href=\"https://www.asastats.com/"
+"account-deletion/\">account deletion page</a>."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:72
+msgid ""
+"Algorand addresses and transactions are public on the blockchain and remain "
+"visible to anyone, with or without an ASA Stats account."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:75
+msgid "Security"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:77
+msgid ""
+"All traffic between your browser and our server is encrypted (HTTPS). "
+"Passwords are stored only as salted hashes, never as the password itself. No "
+"method of transmission or storage is completely secure, and we cannot "
+"guarantee absolute security."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:81
+msgid "Children"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:83
+msgid ""
+"The site is not directed at children under 13, and we do not knowingly "
+"collect their data."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:86
+msgid "Changes to this policy"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:88
+msgid ""
+"We post every change on this page and, for a material change, a notice on "
+"the website. Last updated: 3 December 2026."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:91 templates/terms.html:46
+msgid "Contact us"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:93
+msgid ""
+"Questions or requests about your data: info@asastats.com, or the ASA Stats "
+"community channels (<a href=\"https://discord.gg/Vjx7w7pAC7\">Discord</a>, "
+"<a href=\"https://x.com/asastatscom\">X</a> and <a href=\"https://www.reddit."
+"com/r/asastats\">Reddit</a>)."
+msgstr ""
+
 #: templates/methodology.html:3 templates/methodology.html:9
 msgid "How profit and loss is calculated"
 msgstr ""
@@ -6587,10 +6845,6 @@ msgstr ""
 msgid ""
 "If we make any material changes to these Terms of use, we will notify you by "
 "placing a prominent notice on the website."
-msgstr ""
-
-#: templates/terms.html:46
-msgid "Contact us"
 msgstr ""
 
 #: templates/terms.html:48

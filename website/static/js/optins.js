@@ -23,7 +23,7 @@
    */
   function algo(micro) {
     return (
-      (Number(micro) / 1e6).toLocaleString("en-US", { maximumFractionDigits: 3 }) + " ALGO"
+      Numbers.format(Number(micro) / 1e6, { maximumFractionDigits: 3 }) + " ALGO"
     );
   }
 

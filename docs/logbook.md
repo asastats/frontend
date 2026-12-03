@@ -8796,3 +8796,62 @@ and Python msgids (`django.po`) and 133 script msgids (`djangojs.po`), all untra
 committed beside each `.po`. Excluded from extraction: the widgets, votingdapp and permissiondapp submodules, all
 tests, and the minified and bundled scripts. A copy filled with msgstr = msgid passed `msgfmt -c`, so the
 placeholders are consistent. The exact command is in `asastats_work/translations/HANDOFF.md` of the workspace.
+
+## website/templates/legal/auth_privacy.html, core/management/commands/rendererrorpages.py, deploy nginx - pages nginx serves, one copy per language (2026-12-03)
+
+The website privacy policy was a raw file, `static/auth_privacy.html`, that nginx served at `/auth_privacy.html`.
+It is now the template `templates/legal/auth_privacy.html` (moved with `git mv`, strings marked), and
+`rendererrorpages` renders it beside the four error pages, every page once per language in `settings.LANGUAGES`:
+`404.html` stays the English copy under its old name, the others are `404.hr.html`, `404.zh-hans.html` and so on,
+35 files for seven languages. The deploy already runs the command and its `changed_when` reads the same line.
+
+nginx chooses with two maps in `site_http_block.conf`: `$cookie_django_language` first, and when that is absent or
+unknown the first tag of `Accept-Language`; both give `""` for English or `.<code>`. Each location then does
+`try_files /404$site_lang.html /404.html`, so a missing copy falls back to English. `core/tests/test_commands.py`
+asserts the maps' codes equal the settings' and that every location carries the `try_files`, so adding a language
+fails a test until nginx knows it. The policy location got no `Vary` header: an `add_header` inside a location
+drops every inherited one, here `ssl.conf`'s HSTS, nosniff and CSP. The policy is not given a long `expires`, so a
+cached copy in the wrong language is not a practical worry. The old raw address `/static/auth_privacy.html`
+answers with a 301 to `/auth_privacy.html`.
+
+Known gap: nginx cannot see the profile. A signed-in reader with a saved profile language but no language cookie
+(cookie cleared, new browser) gets the Accept-Language choice on these pages, while Django pages follow the
+profile. Setting the cookie on sign-in would close it; not done.
+
+Without nginx (development, tests) `core.views.html_file` renders the template in the request's language, through
+`utils.constants.core.TRANSLATED_FILES`.
+
+`LANGUAGE_COOKIE_AGE` is now a year: Django's default ends the cookie with the browser session, which would have
+made the nginx choice forget the language on every restart. The policy says so in its cookies paragraph ("If you
+choose a language, a third cookie remembers it for a year..."), and "Last updated" moved to 3 December 2026; that
+wording is new legal text and awaits the user's review. The app policy (`templates/asm-privacy.html`) stays English
+only (asked by the user, agreed 2026-12-03). A translated policy shows the `english_prevails` note.
+
+Update 2026-12-03: the user approved the new cookie sentence and the "Last updated" date.
+
+## website/static/js/numbers.js, daovoting/templatetags/dao_tags.py, core_extras.nft_counts, holdings._pool_algo - numbers in the reader's format (2026-12-03)
+
+Decision D6, answered by the user: visible numbers follow the reader's language. Server side, `micro`, `grouped`
+and `nft_counts` use `django.utils.formats.number_format(..., force_grouping=True)` instead of f-string `:,`, and
+`_pool_algo` returns a number that `subscriptions.html` passes through `integer_comma`. `nft_counts`' text was
+English built by hand and is now three `ngettext` messages plus a joining `gettext`.
+
+Scripts: `numbers.js` loads in `base.html` right after `/jsi18n/` and gives `window.Numbers` (`format`,
+`formatter`, `locale`), which replaced every `"en-US"` `toLocaleString` and `Intl.NumberFormat` and the visible
+`toFixed` percentages. It formats with Intl in the page's `<html lang>` and then swaps Intl's group and decimal
+signs for Django's `THOUSAND_SEPARATOR` and `DECIMAL_SEPARATOR` from the catalogue. That swap answers the worry in
+the area 8 entry above: Intl groups French with U+202F and Ukrainian with U+00A0, Django may differ, and
+`display.js` `shorten`/`mask` parse figures with Django's signs, so a script-made figure must use the same ones as a
+server-made one. Compact notation keeps the language's own suffix ("1,23 mil." in Croatian); `mask` hides the
+figure and leaves the suffix. Chart.js formats its tooltips itself, so `address.js` and `consolidated.js` set
+`Chart.defaults.locale` before each chart. Still English on purpose: the machine numbers in `utils/charts.py` and
+data attributes (entry "machine numbers unlocalized" above), and `byaddress.js`' CSV column (`toFixed(6)`).
+
+`javascript_tests/numbers.test.js` covers English without a catalogue, German and French separators, Django's
+`zh-hans` code and a code Intl refuses. The whole Jest suite (49 files) passed once `node_modules` existed.
+
+## website/javascript_tests/holders.test.js SECTION - translate tags rendered (2026-12-03)
+
+The fixture reads `templates/holders.html` raw. Step 2 area 4 marked its title, so the test saw the literal
+`{% translate "Top holders" %}`; it went unnoticed because Jest could not run on the Pi then. The fixture now
+replaces simple translate tags with their English text, as Django renders them.

@@ -419,11 +419,14 @@ def holding_status(profile, now=None):
 def _pool_algo(tokens):
     """Return the ALGO beside the pool side of `tokens`, to two significant digits.
 
+    A number, not text: the template formats it in the reader's language.
+
     :param tokens: wallet amount in whole tokens
     :type tokens: int
-    :return: str
+    :return: int or float
     """
-    return f"{float(f'{tokens / 2 / REFERENCE_ASASTATS_PER_ALGO:.2g}'):,g}"
+    value = float(f"{tokens / 2 / REFERENCE_ASASTATS_PER_ALGO:.2g}")
+    return int(value) if value.is_integer() else value
 
 
 def holding_terms(now=None):

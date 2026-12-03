@@ -201,6 +201,26 @@ class TestLanguagesLegalPages:
 
 
 @pytest.mark.django_db
+class TestLanguagesPrivacyPolicy:
+    """Without nginx, Django renders the policy in the reader's language."""
+
+    def test_languages_privacy_policy_follows_the_language_cookie(self, client, settings):
+        client.cookies[settings.LANGUAGE_COOKIE_NAME] = "hr"
+        content = client.get("/auth_privacy.html").content.decode()
+        assert '<html lang="hr"' in content
+        assert 'id="id-english-prevails"' in content
+
+    def test_languages_privacy_policy_english_by_default(self, client):
+        content = client.get("/auth_privacy.html").content.decode()
+        assert '<html lang="en"' in content
+        assert "a third cookie remembers it for a year" in content
+
+    def test_languages_cookie_lasts_a_year(self, client, settings):
+        response = client.post(reverse("languages:choose"), {"language": "de", "next": "/faq/"})
+        assert response.cookies[settings.LANGUAGE_COOKIE_NAME]["max-age"] == 60 * 60 * 24 * 365
+
+
+@pytest.mark.django_db
 class TestLanguagesJavaScriptCatalog:
     """The ``/jsi18n/`` catalogue."""
 

@@ -441,7 +441,7 @@ function percentDistAsset(context) {
   if (isFiatSide(code)) {
     totalNew = algoToFiat(totalNew, price);
   }
-  return (100 * parseFloat(context.raw) / totalNew).toFixed(2) + "%";
+  return Numbers.format(100 * parseFloat(context.raw) / totalNew, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
 };
 
 
@@ -465,7 +465,7 @@ function percentDistSection(context) {
   if (isFiatSide(code)) {
     totalNew = algoToFiat(totalNew, price);
   }
-  return (100 * parseFloat(context.raw) / totalNew).toFixed(2) + "%";
+  return Numbers.format(100 * parseFloat(context.raw) / totalNew, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
 };
 
 
@@ -510,6 +510,7 @@ function populateDistChart() {
     return false;
 
   var ctx = canvas.getContext('2d');
+  if (Chart.defaults) Chart.defaults.locale = Numbers.locale();
   var chart = new Chart(ctx, {
     type: 'bar', data: parseJsonScript(name), options: {
       indexAxis: 'y',
@@ -536,7 +537,7 @@ function populateDistChart() {
               return " " + percentDistAsset(context) + " | " + valueDistSection(context);
             },
             footer: function (context) {
-              return percentDistSection(context[0]) + " of " + context[0].dataset.label;
+              return interpolate(gettext("%(share)s of %(label)s"), { share: percentDistSection(context[0]), label: context[0].dataset.label }, true);
             }
           }
         },
@@ -590,6 +591,7 @@ function populatePieCharts() {
       return false;
 
     var ctx = canvas.getContext('2d');
+    if (Chart.defaults) Chart.defaults.locale = Numbers.locale();
     var chart = new Chart(ctx, {
       type: 'pie', data: parseJsonScript(name), options: {
         responsive: true,

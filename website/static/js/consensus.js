@@ -20,11 +20,11 @@
   };
 
   function number(value) {
-    return Number(value).toLocaleString("en-US");
+    return Numbers.format(Number(value));
   }
 
   function share(percent) {
-    return percent < 0.01 ? "<0.01%" : percent.toFixed(2) + "%";
+    return percent < 0.01 ? "<" + Numbers.format(0.01, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%" : Numbers.format(percent, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
   }
 
   /**

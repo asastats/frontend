@@ -496,9 +496,9 @@ class TestHoldingStatusAndTerms:
             "tier": "Intro",
             "wallet": 50_000,
             "pool": 25_000,
-            "pool_algo": "4.2",
+            "pool_algo": 4.2,
         }
-        assert [row["pool_algo"] for row in rows] == ["4.2", "42", "420", "4,200"]
+        assert [row["pool_algo"] for row in rows] == [4.2, 42, 420, 4200]
         assert [row["tier"] for row in rows][-1] == "Cluster"
 
 

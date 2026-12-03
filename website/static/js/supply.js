@@ -15,8 +15,8 @@
     error: gettext("unavailable right now"),
   };
 
-  var AMOUNT = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
-  var SHARE = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+  var AMOUNT = Numbers.formatter({ maximumFractionDigits: 2 });
+  var SHARE = Numbers.formatter({ maximumFractionDigits: 1 });
 
   /**
    * @param {Object} body - the supply endpoint's answer.

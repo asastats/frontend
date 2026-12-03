@@ -102,15 +102,18 @@ class TestRenderErrorPagesCommand:
         return out.getvalue()
 
     def test_rendererrorpages_writes_every_nginx_page_as_plain_html(self, tmp_path, settings):
-        from core.management.commands.rendererrorpages import NGINX_ERROR_PAGES
+        from core.management.commands.rendererrorpages import NGINX_ERROR_PAGES, copy_name
+        from utils.constants.core import TRANSLATED_FILES
 
         settings.WEBSITE_URL = "https://www.example.com"
         output = tmp_path / "errorpages"
+        names = list(NGINX_ERROR_PAGES) + list(TRANSLATED_FILES)
+        expected = sorted(copy_name(name, code) for code, _ in settings.LANGUAGES for name in names)
 
-        assert self._run(output).strip() == f"4 error pages written to {output}"
+        assert self._run(output).strip() == f"{len(expected)} error pages written to {output}"
 
-        assert sorted(p.name for p in output.iterdir()) == sorted(NGINX_ERROR_PAGES)
-        for name in NGINX_ERROR_PAGES:
+        assert sorted(p.name for p in output.iterdir()) == expected
+        for name in expected:
             html = (output / name).read_text()
             assert "{{" not in html and "{%" not in html, name
             assert "<!doctype html>" in html.lower(), name
@@ -119,6 +122,22 @@ class TestRenderErrorPagesCommand:
         assert "--bg" in (output / "500.html").read_text()
         assert "in-app" not in (output / "404.html").read_text()
         assert {oct(p.stat().st_mode & 0o777) for p in output.iterdir()} == {"0o644"}
+
+    def test_rendererrorpages_each_copy_is_in_its_language(self, tmp_path):
+        self._run(tmp_path)
+
+        assert '<html lang="en"' in (tmp_path / "404.html").read_text()
+        assert '<html lang="hr"' in (tmp_path / "404.hr.html").read_text()
+        assert '<html lang="zh-hans"' in (tmp_path / "500.zh-hans.html").read_text()
+        assert '<html lang="de"' in (tmp_path / "auth_privacy.de.html").read_text()
+
+    def test_rendererrorpages_translated_policy_says_english_prevails(self, tmp_path):
+        self._run(tmp_path)
+
+        assert 'id="id-english-prevails"' in (tmp_path / "auth_privacy.hr.html").read_text()
+        english = (tmp_path / "auth_privacy.html").read_text()
+        assert 'id="id-english-prevails"' not in english
+        assert "<h1>Privacy policy</h1>" in english
 
     def test_rendererrorpages_second_run_writes_nothing(self, tmp_path):
         self._run(tmp_path)
@@ -154,3 +173,30 @@ class TestRenderErrorPagesCommand:
         served = set(re.findall(r"location = /(\S+\.html)", conf)) - {"robots.txt"}
 
         assert served == set(NGINX_ERROR_PAGES)
+        for name in NGINX_ERROR_PAGES:
+            stem = name.rsplit(".", 1)[0]
+            assert f"try_files /{stem}$site_lang.html /{name};" in conf, name
+
+    def test_rendererrorpages_policy_location_picks_the_language(self):
+        from utils.constants.core import TRANSLATED_FILES
+
+        conf = (
+            Path(__file__).resolve().parents[3] / "deploy/roles/nginx/templates/favicon.conf"
+        ).read_text()
+        for name in TRANSLATED_FILES:
+            stem = name.rsplit(".", 1)[0]
+            assert f"try_files /{stem}$site_lang.html /{name};" in conf, name
+
+    def test_rendererrorpages_nginx_language_maps_match_the_settings(self, settings):
+        conf = (
+            Path(__file__).resolve().parents[3]
+            / "deploy/roles/nginx/templates/site_http_block.conf"
+        ).read_text()
+        codes = {code for code, _ in settings.LANGUAGES} - {settings.LANGUAGE_CODE}
+        cookie_map = conf[conf.index("map $cookie_django_language"):]
+        cookie_map = cookie_map[: cookie_map.index("}")]
+        accept_map = conf[conf.index("map $http_accept_language"):]
+        accept_map = accept_map[: accept_map.index("}")]
+
+        assert set(re.findall(r'"([a-z-]+)"\s+"\.([a-z-]+)";', cookie_map)) == {(c, c) for c in codes}
+        assert set(re.findall(r'"\.([a-z-]+)";', accept_map)) == codes

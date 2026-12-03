@@ -271,7 +271,7 @@
         <tr>
           <td>{{ row.tier }}</td>
           <td class="text-right">{{ row.wallet|integer_comma }}</td>
-          <td class="text-right">{% blocktranslate trimmed with pool=row.pool|integer_comma pool_algo=row.pool_algo %}{{ pool }} + about {{ pool_algo }}{% endblocktranslate %}</td>
+          <td class="text-right">{% blocktranslate trimmed with pool=row.pool|integer_comma pool_algo=row.pool_algo|integer_comma %}{{ pool }} + about {{ pool_algo }}{% endblocktranslate %}</td>
         </tr>
         {% endfor %}
       </tbody>

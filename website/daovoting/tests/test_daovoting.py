@@ -8,6 +8,7 @@ import pytest
 from algosdk.encoding import decode_address
 from django.contrib.auth import get_user_model
 from django.test import Client, override_settings
+from django.utils import translation
 
 from core.dao_provider import DaoProvider, get_dao_provider
 from daovoting import panel, summary
@@ -204,6 +205,11 @@ class TestDaovotingFilters:
         assert grouped(None) == "-"
         assert grouped(0) == "0"
         assert grouped(7298923) == "7,298,923"
+
+    def test_daovoting_filters_follow_the_language(self):
+        with translation.override("hr"):
+            assert micro(1_234_567_890_000) == "1.234.567,89"
+            assert grouped(7298923) == "7.298.923"
 
     def test_daovoting_filters_markdown(self):
         html = markdown(

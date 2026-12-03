@@ -25,7 +25,9 @@ const SECTION = (() => {
     .replace("{% url 'holders_data' asset_id %}", "/holders/1/data/")
     .replace("{% url 'holders_run' asset_id %}", "/holders/1/run/")
     .replace("{% url 'holders_bundle' asset_id %}", "/holders/1/bundle/")
-    .replace("{{ asset_id }}", "1");
+    .replace("{{ asset_id }}", "1")
+    // Simple translate tags become their English text, as Django renders them.
+    .replace(/{% translate "([^"]*)" %}/g, "$1");
 })();
 
 const READY = {

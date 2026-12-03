@@ -299,6 +299,8 @@ LANGUAGES = [
 ]
 
 LOCALE_PATHS = [BASE_DIR.parent / "locale"]
+#: A year; Django's default ends the language cookie with the browser session.
+LANGUAGE_COOKIE_AGE = 60 * 60 * 24 * 365
 
 TIME_ZONE = "UTC"
 

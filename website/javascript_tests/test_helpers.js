@@ -35,5 +35,7 @@ global.interpolate = (fmt, obj, named) =>
     ? fmt.replace(/%\(\w+\)s/g, (match) => String(obj[match.slice(2, -2)]))
     : fmt.replace(/%s/g, () => String(obj.shift()));
 
+require("../static/js/numbers.js"); // sets window.Numbers, as base.html does before the page scripts
+
 // base.html loads fiat.js before every page script; without `data-fiat` it answers USD.
 require("../static/js/fiat.js"); // sets window.Fiat, which is the global

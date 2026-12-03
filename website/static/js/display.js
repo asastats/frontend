@@ -183,7 +183,7 @@
 
   // -- figures: short, then masked ------------------------------------------
 
-  var COMPACT = new Intl.NumberFormat("en-US", {
+  var COMPACT = Numbers.formatter({
     notation: "compact",
     maximumSignificantDigits: 3,
   });
@@ -406,7 +406,7 @@
   }
 
   function fmt(algo) {
-    return algo.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return Numbers.format(algo, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
   /** ", all under 1 ALGO": why rows the reader never hid by hand are gone. */

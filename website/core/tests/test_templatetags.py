@@ -2,6 +2,7 @@
 
 import pytest
 from django.conf import settings
+from django.utils import translation
 
 from core.templatetags.core_extras import (
     legs_text,
@@ -1067,6 +1068,10 @@ class TestNftCounts:
             {"name": None, "amount": "x"},
         ]
         assert nft_counts(collections) == "1,203 NFTs in 4 collections · 3 NFDs"
+
+    def test_nft_counts_numbers_follow_the_language(self):
+        with translation.override("de"):
+            assert nft_counts([{"name": "A", "amount": 1200}]).startswith("1.200 ")
 
     def test_nft_counts_objects_and_singulars(self):
         class Collection:

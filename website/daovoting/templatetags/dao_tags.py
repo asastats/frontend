@@ -4,6 +4,7 @@ from datetime import UTC, datetime
 from decimal import Decimal
 
 from django import template
+from django.utils.formats import number_format
 from django.utils.safestring import mark_safe
 from markdown_it import MarkdownIt
 
@@ -60,8 +61,9 @@ def micro(value):
     """
     if value is None:
         return "-"
-    text = f"{Decimal(value) / Decimal(1_000_000):,.6f}".rstrip("0").rstrip(".")
-    return text or "0"
+    plain = f"{Decimal(value) / Decimal(1_000_000):.6f}".rstrip("0").rstrip(".")
+    places = len(plain.partition(".")[2])
+    return number_format(Decimal(plain), decimal_pos=places, force_grouping=True)
 
 
 @register.filter
@@ -72,7 +74,7 @@ def grouped(value):
     :type value: int
     :return: str
     """
-    return "-" if value is None else f"{value:,}"
+    return "-" if value is None else number_format(value, force_grouping=True)
 
 
 @register.filter

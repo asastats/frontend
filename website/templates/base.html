@@ -245,6 +245,7 @@
 <script src="{% static 'js/htmx.min.js' %}"></script>
 {# The query keeps each language's catalogue apart in the browser's cache. #}
 <script src="{% url 'javascript-catalog' %}?l={{ html_lang }}"></script>
+<script src="{% static 'js/numbers.js' %}"></script>
 <script src="{% static 'js/site.js' %}"></script>
 <script src="{% static 'js/fiat.js' %}"></script>
 <script src="{% static 'js/theme.js' %}"></script>
