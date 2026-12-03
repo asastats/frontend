@@ -8913,3 +8913,14 @@ historic consumer uses it. `languages/tests/test_pages.py` now renders the seven
 too, for a valid address (an invalid one redirects); its leak check skips single-quoted attributes, which hold JSON
 (`hx-headers`, `hx-config`). The engine's server-to-server calls under `/widgets/alerts/` send no Accept-Language
 and get the default.
+
+## website/core/models.py, core/views.py — `/profile/authorize/` without an address (2026-12-03)
+
+A signed-in profile with no address got a 500 on `/profile/authorize/` (only by typing the URL: the profile page
+shows the Authorize link only when an address is set). The page renders `address_authorization_note`, which hashes
+the address and fails on `int('', 16)`; `/profile/authorize/check/` failed the same way in
+`check_authorization_transaction`. Found by `languages/tests/test_pages.py` work, which signs in with an address.
+`Profile.can_access_authorize` now also requires an address, so both URLs redirect to the profile page.
+`ProfileAuthorizeCheckView` got `CanAccessAuthorizeMixin` (it had no permission check at all) and its work moved
+from `dispatch` to `get_redirect_url`, because an overridden `dispatch` runs before the mixin's test. An already
+authorized profile opening the check URL is now sent to the profile page without a message instead of re-checking.

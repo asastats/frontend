@@ -1806,17 +1806,19 @@ class ProfileAuthorizeView(CanAccessAuthorizeMixin, TemplateView):
 
 
 @method_decorator(login_required(login_url="/accounts/login/"), name="dispatch")
-class ProfileAuthorizeCheckView(RedirectView):
+class ProfileAuthorizeCheckView(CanAccessAuthorizeMixin, RedirectView):
     """View for checking authorization transaction of provided profile address."""
 
     permanent = False
     pattern_name = "profile"
 
-    def dispatch(self, request, *args, **kwargs):
-        """Central method responsible for defining redirect based on URL argument.
+    def get_redirect_url(self, *args, **kwargs):
+        """Check the authorization transaction and redirect by its outcome.
 
-        :var entry: address or addresses separated by space
-        :type entry: str
+        Runs after the mixin's test, so the profile has an address here.
+
+        :var transaction_id: found authorization transaction ID
+        :type transaction_id: str
         """
         transaction_id = check_authorization_transaction(self.request.user.profile)
         if transaction_id:
@@ -1825,7 +1827,7 @@ class ProfileAuthorizeCheckView(RedirectView):
         else:
             self.pattern_name = "profile_authorize"
             messages.error(self.request, AUTHORIZATION_TRANSACTION_ERROR_MESSAGE)
-        return super().dispatch(request, *args, **kwargs)
+        return super().get_redirect_url(*args, **kwargs)
 
 
 @method_decorator(login_required(login_url="/accounts/login/"), name="dispatch")

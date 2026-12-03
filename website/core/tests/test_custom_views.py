@@ -1905,6 +1905,11 @@ class TestDbProfileAuthorizeView(BaseUserCreatedView):
 class TestProfileAuthorizeCheckView:
     """Testing class for :class:`core.views.ProfileAuthorizeCheckView`."""
 
+    def test_core_views_profileauthorizecheckview_is_subclass_of_canaccessauthorizemixin(
+        self,
+    ):
+        assert issubclass(ProfileAuthorizeCheckView, CanAccessAuthorizeMixin)
+
     def test_core_views_profileauthorizecheckview_is_subclass_of_redirectview(self):
         assert issubclass(ProfileAuthorizeCheckView, RedirectView)
 
@@ -1917,6 +1922,11 @@ class TestProfileAuthorizeCheckView:
 
 @pytest.mark.django_db
 class TestDbProfileAuthorizeCheckView(BaseUserCreatedView):
+    def setup_method(self):
+        super().setup_method()
+        self.user.profile.address = TEST_ADDRESS
+        self.user.profile.save()
+
     def test_core_views_profileauthorizecheckview_dispatch_for_successful_authorization(
         self, mocker
     ):
@@ -2303,3 +2313,18 @@ class TestDbDeactivateProfileViewTest(BaseUserCreatedView):
         assert isinstance(response, HttpResponseRedirect)
         assert response.url == "/accounts/inactive/"
         form.deactivate_profile.assert_called_once_with(self.request)
+
+
+@pytest.mark.django_db
+class TestProfileAuthorizeWithoutAddress:
+    """A profile without an address has nothing to authorize (it once got a 500)."""
+
+    @pytest.mark.parametrize("name", ["profile_authorize", "profile_authorize_check"])
+    def test_core_views_profile_authorize_redirects_profile_without_address(
+        self, client, name
+    ):
+        user = user_model.objects.create(username="authorizenoaddress")
+        client.force_login(user)
+        response = client.get(reverse(name))
+        assert response.status_code == 302
+        assert response.url == reverse("profile")

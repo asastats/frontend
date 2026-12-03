@@ -591,11 +591,11 @@ class Profile(models.Model):
         return self.permission >= SUBSCRIPTION_TIER_PERMISSIONS["Asastatser"]
 
     def can_access_authorize(self):
-        """Return True if user is allowed to access authorize page.
+        """Return True if user has an address that is not authorized yet.
 
         :return: Boolean
         """
-        return not self.authorized
+        return bool(self.address) and not self.authorized
 
     def can_add_bundle_name(self):
         """Return True if user is allowed to create another bundle name.

@@ -1148,9 +1148,18 @@ class TestProfileModel:
     @pytest.mark.django_db
     def test_profile_model_can_access_authorize_for_true(self):
         user = user_model.objects.create(username="{}permission.com".format(time.time()))
+        user.profile.address = "A" * 58
         user.profile.authorized = ""
         user.profile.save()
         assert user.profile.can_access_authorize() is True
+
+    @pytest.mark.django_db
+    def test_profile_model_can_access_authorize_for_false_without_address(self):
+        user = user_model.objects.create(username="{}permission.com".format(time.time()))
+        user.profile.address = ""
+        user.profile.authorized = ""
+        user.profile.save()
+        assert user.profile.can_access_authorize() is False
 
     @pytest.mark.django_db
     def test_profile_model_can_access_authorize_for_false(self):
