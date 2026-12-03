@@ -6,8 +6,8 @@
    migration off Materialize was page by page. It is finished: nothing in
    `templates/` or `static/` loads Materialize, and no first-party script
    reads `window.M`.
-{% endcomment %}<!DOCTYPE html>
-<html lang="en"{% if APP_CLIENT %} class="in-app" data-app-platform="{{ APP_CLIENT.platform }}"{% endif %}>{% load static %}{% load i18n %}
+{% endcomment %}{% load static %}{% load i18n %}{% get_current_language as html_lang %}<!DOCTYPE html>
+<html lang="{{ html_lang }}"{% if APP_CLIENT %} class="in-app" data-app-platform="{{ APP_CLIENT.platform }}"{% endif %}>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0{% if APP_CLIENT %}, viewport-fit=cover, maximum-scale=1, user-scalable=no{% endif %}"/>
@@ -216,6 +216,11 @@
       </div>
     </nav>
 
+    <div class="mt-8">{% include "languages/switch.html" %}</div>
+    {% if user.is_authenticated and language_current != "en" %}
+    <p class="mt-3 text-sm"><a class="link link-hover" id="id-report-translation" href="{% url 'languages:report' %}?page={{ request.path|urlencode }}">{% translate "Report a wrong translation" %}</a></p>
+    {% endif %}
+
     {% comment %}
       Empty wherever the header carries the appearance control; `index` blanks
       the header and fills this instead. **A block rather than an include**,
@@ -238,6 +243,8 @@
 {% endcomment %}
 <script src="{% static 'js/jquery-2.2.4.min.js' %}"></script>
 <script src="{% static 'js/htmx.min.js' %}"></script>
+{# The query keeps each language's catalogue apart in the browser's cache. #}
+<script src="{% url 'javascript-catalog' %}?l={{ html_lang }}"></script>
 <script src="{% static 'js/site.js' %}"></script>
 <script src="{% static 'js/fiat.js' %}"></script>
 <script src="{% static 'js/theme.js' %}"></script>

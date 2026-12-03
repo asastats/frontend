@@ -1,4 +1,4 @@
-{% load static %}
+{% load l10n %}{% load static %}
 {% load core_extras %}
 {% comment %} One NFT inside an open collection.
 
@@ -50,7 +50,7 @@
         </small>
       </div>
       <div class="position-val">
-        <span class="amt val" data-val="{{ price }}">{{ price|floatformat:'2g' }}</span>
+        <span class="amt val" data-val="{{ price|unlocalize }}">{{ price|floatformat:'2g' }}</span>
         <span class="u unit">ALGO</span>
         <small class="qualifier">estimated</small>
       </div>
@@ -73,7 +73,7 @@
       </div>
       {% with shown=nft|floor_price %}
       <div class="position-val">
-        <span class="amt val" data-val="{{ shown }}">{{ shown|floatformat:'2g' }}</span>
+        <span class="amt val" data-val="{{ shown|unlocalize }}">{{ shown|floatformat:'2g' }}</span>
         <span class="u unit">ALGO</span>
       </div>
       {% endwith %}
@@ -103,7 +103,7 @@
         <span class="state-chip listed">{% if listing.link|is_escrow_link %}escrowed{% else %}listed{% endif %}</span>&nbsp;<a class="out" href="{% program_url listing.link %}" target="_blank" title="{% if listing.link|is_escrow_link %}Show escrow in {% explorer_name %}{% else %}{{ listing.market.name }} link to NFT{% endif %}">{% if listing.link|is_escrow_link %}escrowed by{% else %}your ask on{% endif %} {{ listing.market.name }}</a>
       </div>
       <div class="position-val">
-        <span class="amt val" data-val="{{ listing.price }}">{{ listing.price|floatformat:'2g' }}</span>
+        <span class="amt val" data-val="{{ listing.price|unlocalize }}">{{ listing.price|floatformat:'2g' }}</span>
         <span class="u unit">ALGO</span>
         <small class="qualifier">{% if listing.link|is_escrow_link %}escrowed at{% else %}asking{% endif %}</small>
       </div>
@@ -115,10 +115,10 @@
     <div class="nft-line">
       <div class="k">
         <a class="out" href="{% program_url nft.last_purchase.link %}" target="_blank" title="Show the purchase transaction">Last purchase on {{ nft.last_purchase.market.name }}</a>
-        <small><span class="epoch" data-epoch="{{ nft.last_purchase.epoch }}"></span></small>
+        <small><span class="epoch" data-epoch="{{ nft.last_purchase.epoch|unlocalize }}"></span></small>
       </div>
       <div class="position-val">
-        <span class="amt val" data-val="{{ nft.last_purchase.price }}">{{ nft.last_purchase.price|floatformat:'2g' }}</span>
+        <span class="amt val" data-val="{{ nft.last_purchase.price|unlocalize }}">{{ nft.last_purchase.price|floatformat:'2g' }}</span>
         <span class="u unit">ALGO</span>
         <small class="qualifier">paid</small>
       </div>
@@ -131,10 +131,10 @@
     <div class="nft-line">
       <div class="k">
         <a class="out" href="{% program_url nft.max_purchase.link %}" target="_blank" title="Show the purchase transaction">Best purchase on {{ nft.max_purchase.market.name }}</a>
-        <small><span class="epoch" data-epoch="{{ nft.max_purchase.epoch }}"></span></small>
+        <small><span class="epoch" data-epoch="{{ nft.max_purchase.epoch|unlocalize }}"></span></small>
       </div>
       <div class="position-val">
-        <span class="amt val" data-val="{{ nft.max_purchase.price }}">{{ nft.max_purchase.price|floatformat:'2g' }}</span>
+        <span class="amt val" data-val="{{ nft.max_purchase.price|unlocalize }}">{{ nft.max_purchase.price|floatformat:'2g' }}</span>
         <span class="u unit">ALGO</span>
         <small class="qualifier">paid</small>
       </div>

@@ -478,6 +478,17 @@ describe("short totals", () => {
     expect(api.mask("(1.5)")).toBe("(••••)");
     expect(api.mask("11.4M ALGO, 2.5K.")).toBe("•••• ALGO, ••••.");
   });
+
+  test("shorten and mask read the page language's separators", () => {
+    mount();
+    const formats = { THOUSAND_SEPARATOR: ".", DECIMAL_SEPARATOR: "," };
+    window.django = { get_format: (name) => formats[name] };
+    const api = load();
+    delete window.django;
+    expect(api.shorten("1.234.567,89 ALGO")).toBe("1.23M ALGO");
+    expect(api.shorten("9.999,99 ALGO")).toBe("9.999,99 ALGO");
+    expect(api.mask("(1,5)")).toBe("(••••)");
+  });
 });
 
 describe("the total in the tab title", () => {

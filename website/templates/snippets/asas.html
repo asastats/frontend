@@ -1,4 +1,4 @@
-{% load static %}{% load partials %}
+{% load l10n %}{% load static %}{% load partials %}
 {% load core_extras %}
 {% comment %}
   One `<details>` per valued asset. **The structure is a contract with
@@ -57,7 +57,7 @@
              renders. Here the unit is inside this span; there it is beside it.
           {% endcomment %}
           {% partialdef classicvalue inline %}
-          <span id="v{{ asset_id }}" {% if oob %}hx-swap-oob="true" {% endif %}class="val tooltip-left itemright font-medium" data-val="{{ value }}">{{ value|floatformat:'2g' }} ALGO</span>
+          <span id="v{{ asset_id }}" {% if oob %}hx-swap-oob="true" {% endif %}class="val tooltip-left itemright font-medium" data-val="{{ value|unlocalize }}">{{ value|floatformat:'2g' }} ALGO</span>
           {% endpartialdef classicvalue %}
         </summary>
 

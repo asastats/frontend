@@ -28,6 +28,8 @@ from django.contrib.sitemaps.views import sitemap
 from django.shortcuts import redirect
 from django.templatetags.static import static
 from django.urls import include, path, re_path
+from django.views.decorators.cache import cache_page
+from django.views.i18n import JavaScriptCatalog
 
 from api import urls as api_urls
 from core import urls as core_urls
@@ -36,6 +38,9 @@ from walletauth import urls as walletauth_urls
 from widgets import urls as widget_urls
 
 from .sitemaps import PrioritizedStaticViewSitemap, StaticViewSitemap
+
+#: Seconds the server keeps each language's JavaScript catalogue.
+JSI18N_CACHE_TTL = 60 * 60
 
 sitemaps = {"statichp": PrioritizedStaticViewSitemap, "static": StaticViewSitemap}
 
@@ -123,6 +128,12 @@ urlpatterns = [
     re_path(r"^asset-feedback/", include("assetfeedback.urls")),
     # daovoting app; ahead of the catch-all.
     re_path(r"^dao/", include("daovoting.urls")),
+    path("language/", include("languages.urls")),
+    path(
+        "jsi18n/",
+        cache_page(JSI18N_CACHE_TTL)(JavaScriptCatalog.as_view()),
+        name="javascript-catalog",
+    ),
     # widgets app namespace
     re_path(r"^widgets/", include(widget_urls)),
     # Root-level browser assets, ahead of the catch-all that would other-

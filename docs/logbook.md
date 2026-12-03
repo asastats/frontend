@@ -8606,3 +8606,92 @@ profile address counts as linked): `AsastatsRouterPageUnlinkedTest`, `DustSweepP
 correctly let them in. The code was right and the tests' premise had become wrong. `create_session_cookie` and
 `create_cookie_and_go_to_index_page_tier` take `profile_address` (default `TESTING_ADDRESS`, so the other callers are
 unchanged), and the unlinked tests pass `OTHER_ADDRESS`, Algorand's zero address.
+
+## website/languages, config/settings/base.py, templates/base.html - the i18n machinery (2026-12-03)
+
+Step 1 of the translation plan (`asastats_work/translations/PLAN.md` in the workspace). Nothing is translated yet;
+this is the plumbing the catalogues will plug into.
+
+**Languages.** `LANGUAGES` holds the first wave agreed with the user on 2026-12-03 (en, hr, de, es, fr, zh-hans,
+uk), chosen from fourteen days of GeoIP counts. `LANGUAGE_CODE` became `en` (it was `en-us`; the formats are
+the same). Catalogues go in `website/locale/` (`LOCALE_PATHS`), which does not exist until the first
+`makemessages`.
+
+**No language prefix in the URLs** (decision D1). `core.urls` ends in a bundle-name catch-all and addresses sit at
+the root, so `/de/` would collide with bundle names and with the app's deep links. The language comes from, in
+order: `Profile.language` (`UserLanguageMiddleware`), the `django_language` cookie the switch sets, then
+`Accept-Language` (`LocaleMiddleware`). `/language/` and `/jsi18n/` are new root paths; `is_system_reserved_url_path`
+reads `config.urls`, so they became reserved bundle names on their own. A bundle already named `language` or
+`jsi18n` would now be shadowed; nobody checked the production table for one.
+
+**`/api/` and `/widgets/` are always English** (`languages.services.ENGLISH_ONLY_PREFIXES`). For the API this is
+decision D8: outside clients never asked for a language, and DRF's own messages would otherwise follow the browser.
+`?lang=` comes later. For the widgets it is temporary: their templates (the widgets repository) have had no
+number audit yet, and they are embedded on other sites, where a German browser would get `1,5` in the attributes
+their scripts read. Plan step 4 lifts it.
+
+**The switch is CSRF-exempt and carries no token.** It sits in the footer of cached pages (`cache_page` on the
+address page and the static pages), and a token rendered into a cached page belongs to whoever filled the cache, so
+the next reader's POST would be refused. What an attacker gains from a forged POST is changing somebody's language,
+and the session cookie is SameSite=Lax, so a cross-site POST cannot reach the profile either. `next` is checked with
+`url_has_allowed_host_and_scheme`, so the switch is no open redirect. `next` is `request.path`, never `get_full_path`: the first
+full suite run caught the app sign-in ticket (`/app/auth/return/?ticket=`) echoed into the page, which
+`test_core_views_appauth_return_neither_echoes_nor_redeems` forbids. A query string is dropped on switching.
+
+**The profile choice is on the settings page, not on appearance.** The plan said appearance, but that page is for
+Asastatser and up, and a language must not be a paid feature. The footer switch is for everyone; the settings
+section stores the choice on the account for other devices. `UserLanguageMiddleware` only looks at the user when
+the session cookie is present, so an anonymous request costs no session read.
+
+**`cache_page` and languages.** `cache_page` keys on `get_language()` when `USE_I18N` is on, so the cached address
+and static pages split per language once the middleware has run. `LocaleMiddleware` adds `Vary: Accept-Language`
+after the view-level `cache_page` has learnt its key (the same reason `Vary: Cookie` plays no part there, see
+`BaseAddressView.dispatch`), so the browsers' many `Accept-Language` strings do not fragment the entries further:
+one entry per language. The low-level `cache.set` uses (notices, capabilities, NFD names, opt-ins, consensus,
+staking, supply, prices, Vestige) all store data, not rendered text, and none needed the language in its key.
+There is no `{% cache %}` fragment anywhere.
+
+**JavaScript catalogue.** `JavaScriptCatalog` at `/jsi18n/`, loaded before `site.js` from our own origin, so the
+CSP's `script-src 'self'` allows it. `cache_page` keeps it an hour on the server and in the browser; the `?l=`
+query is there only so that the browser's cache keeps one copy per language. It also publishes Django's number
+formats (`django.get_format`), which `display.js` now reads.
+
+**Error pages stay `lang="en"`.** `rendererrorpages` renders them once for nginx, with no request language. They get
+per-language copies when their text is marked (step 2).
+
+## website/utils/charts.py, website/templates/snippets - machine numbers unlocalized (2026-12-03)
+
+Django 5 always localizes template output, so under German `data-val="{{ value }}"` renders `1,5` and every
+`parseFloat` in `address.js`, `display.js`, `toolbar.js`, `dynamic.js` and `consolidated.js` reads 1. Found by
+running the whole suite (5,737 tests) with `LANGUAGE_CODE = "de"` and a pytest plugin that recorded every rendered
+template's attributes and inline scripts holding a digit, comma, digit. With no catalogues yet, a German render
+differs from an English one only in number format, so every hit was a localized number.
+
+The rules that came out of it:
+
+- A number a script reads gets `|unlocalize`.
+- `floatformat` ignores `{% localize off %}` and `|unlocalize` (it returns a string): it needs the `u` suffix,
+  `floatformat:"4u"`. The same holds when it is called from Python, which is why `utils/charts.py` passes `"8u"`:
+  the chart JSON is a list of `floatformat` strings that `parseFloat` reads.
+- Integers are safe while `USE_THOUSAND_SEPARATOR` stays off, which is Django's default.
+- Visible figures (`floatformat:"2g"`, tooltips in `data-tip` and `title`) may follow the language (decision D6).
+
+`core/tests/test_unlocalized_numbers.py` renders both address designs under `de` and fails on a decimal comma in any
+`data-*`, `style` or `value` attribute outside a short list of text attributes, or in a JSON script.
+
+## website/static/js/display.js shorten, NUMBER - figures read in the page's language (2026-12-03)
+
+`shorten` and `mask` find figures in visible text with `NUMBER`, which knew only English notation: under German,
+`1.234.567,89` would have been read as 1.234 and the short figure would have been nonsense. The pattern is now built
+from Django's `THOUSAND_SEPARATOR` and `DECIMAL_SEPARATOR` for the page's language, through `django.get_format` from
+`/jsi18n/`. Without the catalogue (the Jest tests), it is the English pattern; for English it is the same pattern
+as before, checked with node against the old one on the test strings. `COMPACT` still formats with `en-US`, like the
+other script-made figures (`toLocaleString("en-US")` in `address.js`, `optins.js`, `consensus.js`). Whether those
+follow the language is a step 2 question.
+
+## website/javascript_tests/index.html - fixture regenerated for the language switch (2026-12-03)
+
+Regenerated with `REGENERATE_JEST_FIXTURE=1` after the footer gained the language switch and `/jsi18n/`. The diff
+also carries changes older than this one (the new slogan, the Explore and Developers footer columns): the guard
+compares structure, not text, so they had not been picked up. The widgets' historic fixture was regenerated in the
+same run (widgets logbook).

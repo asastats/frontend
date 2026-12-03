@@ -62,7 +62,9 @@ class TestAsastatsUrls:
         assert "core.urls" in str(url.urlconf_name)
 
     def test_config_urls_patterns_count(self):
-        """Fifteen since the DAO voting pages under `dao/` (2026-11-22), fourteen
+        """Seventeen since the language switch `language/` and the JavaScript
+        catalogue `jsi18n/` (2026-12-03), fifteen since the DAO voting pages under
+        `dao/` (2026-11-22), fourteen
         since the Vestige-compatible prices under `api/vestige/`
         (2026-11-16), twelve since the app's sign-in under `app/auth/` (2026-10-26), eleven
         since the app's two `.well-known` documents (2026-10-24), nine
@@ -75,7 +77,7 @@ class TestAsastatsUrls:
         number moves with a reason recorded, rather than being edited to make a
         red test green.
         """
-        assert len(urls.urlpatterns) == 15
+        assert len(urls.urlpatterns) == 17
 
     def test_config_urls_defines_custom_handler500(self):
         assert getattr(urls, "handler500") == "core.views.custom_server_error"

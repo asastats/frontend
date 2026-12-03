@@ -67,7 +67,7 @@
      from the engine's payload, whose keys are spelled like `Total`'s fields so
      `band` means the same thing either way. {% endcomment %}
   <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl"
-      data-totalnftfloor="{{ consolidated.nftfloor }}"
+      data-totalnftfloor="{{ consolidated.nftfloor|unlocalize }}"
       data-holdings="{{ live_holdings }}">
     <span class="sr-only">Total value:</span>
     {% partialdef classicband inline %}
@@ -77,9 +77,9 @@
          becoming blank, which costs two figures for one missing key.
       {% endcomment %}
       <span class="pricetip cursor-default" tabindex="0" aria-describedby="id-total-tip"
-          data-price="{{ band.priceusdc }}" data-pricealgo="{{ band.pricealgo }}"
-          data-total="{{ band.totalusdc }}" data-totalwnft="{{ band.total }}"
-          data-totalnft="{{ band.nft }}">{{ band.total|floatformat:"2g" }} ALGO</span>
+          data-price="{{ band.priceusdc|unlocalize }}" data-pricealgo="{{ band.pricealgo|unlocalize }}"
+          data-total="{{ band.totalusdc|unlocalize }}" data-totalwnft="{{ band.total|unlocalize }}"
+          data-totalnft="{{ band.nft|unlocalize }}">{{ band.total|floatformat:"2g" }} ALGO</span>
     </span>
     {% endpartialdef classicband %}
     {% partialdef classictip inline %}
@@ -181,31 +181,31 @@
       <div class="grid grid-cols-2 gap-4 text-center sm:grid-cols-4 xl:grid-cols-7">
         <div class="cons">
           <span class="cons-text block text-xs uppercase tracking-wide opacity-60">Balance</span>
-           <span class="cons-value val font-medium tooltip-bottom" data-band="balance" data-val="{{ consolidated.balance }}">{{ consolidated.balance|floatformat:"2g" }} ALGO</span>
+           <span class="cons-value val font-medium tooltip-bottom" data-band="balance" data-val="{{ consolidated.balance|unlocalize }}">{{ consolidated.balance|floatformat:"2g" }} ALGO</span>
         </div>
         <div class="cons">
           <span class="cons-text block text-xs uppercase tracking-wide opacity-60">Staked</span>
-           <span class="cons-value val font-medium tooltip-bottom" data-band="staked" data-val="{{ consolidated.staked }}">{{ consolidated.staked|floatformat:"2g" }} ALGO</span>
+           <span class="cons-value val font-medium tooltip-bottom" data-band="staked" data-val="{{ consolidated.staked|unlocalize }}">{{ consolidated.staked|floatformat:"2g" }} ALGO</span>
         </div>
         <div class="cons">
           <span class="cons-text block text-xs uppercase tracking-wide opacity-60">Liquidity</span>
-           <span class="cons-value val font-medium tooltip-bottom" data-band="liquidity" data-val="{{ consolidated.liquidity }}">{{ consolidated.liquidity|floatformat:"2g" }} ALGO</span>
+           <span class="cons-value val font-medium tooltip-bottom" data-band="liquidity" data-val="{{ consolidated.liquidity|unlocalize }}">{{ consolidated.liquidity|floatformat:"2g" }} ALGO</span>
         </div>
         <div class="cons">
           <span class="cons-text block text-xs uppercase tracking-wide opacity-60">DeFi</span>
-           <span class="cons-value val font-medium tooltip-bottom" data-band="defi" data-val="{{ consolidated.defi }}">{{ consolidated.defi|floatformat:"2g" }} ALGO</span>
+           <span class="cons-value val font-medium tooltip-bottom" data-band="defi" data-val="{{ consolidated.defi|unlocalize }}">{{ consolidated.defi|floatformat:"2g" }} ALGO</span>
         </div>
         <div class="cons">
           <span class="cons-text block text-xs uppercase tracking-wide opacity-60">Stable &amp; wrapped</span>
-           <span class="cons-value val font-medium tooltip-bottom" data-band="stable" data-val="{{ consolidated.stable }}">{{ consolidated.stable|floatformat:"2g" }} ALGO</span>
+           <span class="cons-value val font-medium tooltip-bottom" data-band="stable" data-val="{{ consolidated.stable|unlocalize }}">{{ consolidated.stable|floatformat:"2g" }} ALGO</span>
         </div>
         <div class="cons">
           <span class="cons-text block text-xs uppercase tracking-wide opacity-60">NFT estimated</span>
-           <span class="cons-value val font-medium tooltip-bottom" data-band="nft" data-val="{{ total.nft }}">{{ total.nft|floatformat:"2g" }} ALGO</span>
+           <span class="cons-value val font-medium tooltip-bottom" data-band="nft" data-val="{{ total.nft|unlocalize }}">{{ total.nft|floatformat:"2g" }} ALGO</span>
         </div>
         <div class="cons">
           <span class="cons-text block text-xs uppercase tracking-wide opacity-60">NFT floor</span>
-           <span class="cons-value val font-medium tooltip-bottom" data-band="nftfloor" data-val="{{ consolidated.nftfloor }}">{{ consolidated.nftfloor|floatformat:"2g" }} ALGO</span>
+           <span class="cons-value val font-medium tooltip-bottom" data-band="nftfloor" data-val="{{ consolidated.nftfloor|unlocalize }}">{{ consolidated.nftfloor|floatformat:"2g" }} ALGO</span>
         </div>
       </div>
       <p class="cons-expand mt-3 text-center text-xs opacity-50 group-open:hidden">Click totals to show charts</p>

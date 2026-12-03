@@ -8,6 +8,17 @@
 {% block profile_title %}User settings{% endblock %}
 {% block profile_content %}
 <div class="space-y-4">
+  <section class="rounded-box border border-base-300 bg-base-100" id="id-section-language">
+    <div class="border-b border-base-300 px-5 py-4">
+      <h2 class="text-base font-medium">{% translate "Language" %}</h2>
+    </div>
+    <div class="space-y-4 px-5 py-5">
+      <p class="max-w-prose text-sm text-base-content/70">{% translate "The language of the site, kept on your account for every device you sign in on." %}</p>
+      {% url 'profile_settings' as settings_url %}
+      {% include "languages/switch.html" with suffix="-settings" align="justify-start" next=settings_url %}
+    </div>
+  </section>
+
   <section class="rounded-box border border-base-300 bg-base-100" id="id-section-smart-router">
     <div class="border-b border-base-300 px-5 py-4">
       <h2 class="text-base font-medium">Smart router</h2>

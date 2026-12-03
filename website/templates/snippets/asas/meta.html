@@ -1,4 +1,4 @@
-{% load static %}
+{% load l10n %}{% load static %}
 {% load core_extras %}
 {% comment %} Per-asset metadata panel, beside the programs in the open entry.
 
@@ -58,7 +58,7 @@
 
     {% if asaitem.price %}
     <dt>Price for unit</dt>
-    <dd><span class="val6 unitprice cursor-pointer text-base-content" data-val="{{ asaitem.price }}" data-unit="{{ asset.unit }}" title="Click to show the reciprocal price">{{ asaitem.price|floatformat:'-6g' }} ALGO</span></dd>
+    <dd><span class="val6 unitprice cursor-pointer text-base-content" data-val="{{ asaitem.price|unlocalize }}" data-unit="{{ asset.unit }}" title="Click to show the reciprocal price">{{ asaitem.price|floatformat:'-6g' }} ALGO</span></dd>
     {% endif %}
 
     {% if asset.url %}

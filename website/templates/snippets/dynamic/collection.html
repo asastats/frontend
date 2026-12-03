@@ -1,4 +1,4 @@
-{% load static %}
+{% load l10n %}{% load static %}
 {% load core_extras %}
 {% comment %} One NFT collection, built as an asset card.
 
@@ -31,7 +31,7 @@
    attribute names. `innerMorph`, not `innerHTML`: it keeps the items already
    on screen (see docs/logbook.md). {% endcomment %}
 <details{% if coll.id %} data-collection-id="{{ coll.id }}" data-collection-name="{{ coll.name }}"{% endif %} id="f{{ slug }}" class="fitem mcard{% if shown and index >= shown %} folded{% endif %}"
-         data-sort-value="{{ coll.value }}"
+         data-sort-value="{{ coll.value|unlocalize }}"
          data-sort-amount="{{ coll.amount|default:0 }}"
          data-sort-name="{{ coll.name|default:''|lower }}"
          data-sort-positions="{{ coll.nfts|length }}"
@@ -80,18 +80,18 @@
            two always fill the bar, and the `0.001` keeps a zero side from
            collapsing the calculation. {% endcomment %}
         <span class="mix" title="Floor {{ floor|floatformat:'2g' }} of an estimated {{ est|floatformat:'2g' }} ALGO">
-          <i class="mix-floor" style="flex: {{ floor|default:0.001 }}"></i>
-          <i class="mix-rest" style="flex: {{ coll|collection_above_floor }}"></i>
+          <i class="mix-floor" style="flex: {{ floor|default:0.001|unlocalize }}"></i>
+          <i class="mix-rest" style="flex: {{ coll|collection_above_floor|unlocalize }}"></i>
         </span>
         {% comment %} "floor 0.00" would claim a floor of nothing, which is not
            the same as no marketplace reporting one. {% endcomment %}
-        {% if floor %}<span class="num">floor <span class="val tooltip-right" data-val="{{ floor }}">{{ floor|floatformat:'2g' }}</span></span>{% else %}<span class="num">no floor reported</span>{% endif %}
+        {% if floor %}<span class="num">floor <span class="val tooltip-right" data-val="{{ floor|unlocalize }}">{{ floor|floatformat:'2g' }}</span></span>{% else %}<span class="num">no floor reported</span>{% endif %}
         <span class="num">{{ coll.nfts|length }} item{{ coll.nfts|length|pluralize }}</span>
       </span>
     </span>
 
     <span class="cval">
-      <span class="v val tooltip-left" data-val="{{ coll.value }}">{{ coll.value|floatformat:'2g' }}</span>
+      <span class="v val tooltip-left" data-val="{{ coll.value|unlocalize }}">{{ coll.value|floatformat:'2g' }}</span>
       <span class="u unit">ALGO</span>
     </span>
 

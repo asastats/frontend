@@ -125,13 +125,13 @@ def _base_chart_data(
     for i, value in enumerate(rows):
         unit = asas.get(value[1]).unit if asas.get(value[1]) else value[1] or "ALGO"
         labels.append(unit)
-        data.append(floatformat(100 * (value[0] / asasum), 8))
+        data.append(floatformat(100 * (value[0] / asasum), "8u"))
         colors.append(distinct_colors[i])
         asa_colors[value[1]] = str(i)
         total += value[0]
         if i < count - 2 and (total > limit or i > PIE_CHART_MAXIMUM_ITEMS - 2):
             labels.append("others")
-            data.append(floatformat(100 * ((asasum - total) / asasum), 8))
+            data.append(floatformat(100 * ((asasum - total) / asasum), "8u"))
             colors.append(ASASTATS_COLOR_OTHERS)
             break
 
@@ -185,13 +185,15 @@ def _base_chart_data_from_assets_data(
     for i, item in enumerate(asset_data):
         unit = item.get("header").label
         labels.append(unit)
-        data.append(floatformat(100 * (item.get("header").total / section_total), 8))
+        data.append(floatformat(100 * (item.get("header").total / section_total), "8u"))
         colors.append(distinct_colors[i])
         asa_colors[item.get("header").label] = str(i)
         total += item.get("header").total
         if i < count - 2 and (total > limit or i > PIE_CHART_MAXIMUM_ITEMS - 2):
             labels.append("others")
-            data.append(floatformat(100 * ((section_total - total) / section_total), 8))
+            data.append(
+                floatformat(100 * ((section_total - total) / section_total), "8u")
+            )
             colors.append(ASASTATS_COLOR_OTHERS)
             break
 
@@ -293,7 +295,7 @@ def _distribution_chart_data(asas, values, consolidated_data):
         labels.append(unit)
         for segment in segments:
             data[segment].append(
-                floatformat(getattr(consolidated_data, segment).get(value[1], 0), 8)
+                floatformat(getattr(consolidated_data, segment).get(value[1], 0), "8u")
             )
         total += value[0]
         if i < count - 2 and (total > limit or i > PIE_CHART_MAXIMUM_ITEMS - 2):
@@ -303,7 +305,7 @@ def _distribution_chart_data(asas, values, consolidated_data):
                     getattr(consolidated_data, segment).get(value[1], 0)
                     for value in rows[i + 1 :]
                 )
-                data[segment].append(floatformat(segment_total, 8))
+                data[segment].append(floatformat(segment_total, "8u"))
             break
 
     return {"labels": labels, "data": data}
@@ -368,7 +370,7 @@ def _distribution_chart_data_from_assets_data(assets_data, consolidated_data):
         for segment in segments:
             data[segment].append(
                 floatformat(
-                    getattr(consolidated_data, segment).get(item.get("info").id, 0), 8
+                    getattr(consolidated_data, segment).get(item.get("info").id, 0), "8u"
                 )
             )
         total += item.get("header").total
@@ -379,7 +381,7 @@ def _distribution_chart_data_from_assets_data(assets_data, consolidated_data):
                     getattr(consolidated_data, segment).get(_item.get("info").id, 0)
                     for _item in rows[i + 1 :]
                 )
-                data[segment].append(floatformat(segment_total, 8))
+                data[segment].append(floatformat(segment_total, "8u"))
             break
 
     return {"labels": labels, "data": data}
@@ -495,7 +497,7 @@ def _ratio_chart_data(total, consolidated_totals):
         else {
             "labels": [typ for typ in DISTRIBUTION_COLORS] + ["NFT"],
             "data": [
-                floatformat(100 * (section / total.total), 8)
+                floatformat(100 * (section / total.total), "8u")
                 for section in [*consolidated_totals[:-1], total.nft]
             ],
             "colors": [color for color in DISTRIBUTION_COLORS.values()]
@@ -618,7 +620,7 @@ def _base_chart_data_from_serialized_data(
         value = float(item.get("value", 0))
         labels.append(unit)
         ids.append(key)
-        data.append(floatformat(100 * (value / asasum), 8))
+        data.append(floatformat(100 * (value / asasum), "8u"))
         colors.append(distinct_colors[i])
         asa_colors[key] = str(i)
         total += value
@@ -626,7 +628,7 @@ def _base_chart_data_from_serialized_data(
         if i < count - 2 and (total > limit or i > PIE_CHART_MAXIMUM_ITEMS - 2):
             labels.append("others")
             ids.append(None)
-            data.append(floatformat(100 * ((asasum - total) / asasum), 8))
+            data.append(floatformat(100 * ((asasum - total) / asasum), "8u"))
             colors.append(ASASTATS_COLOR_OTHERS)
             break
 
@@ -821,7 +823,7 @@ def _distribution_chart_data_from_serialized_data(serialized_data, consolidated_
         ids.append(asset_id)
         for segment in segments:
             data[segment].append(
-                floatformat(getattr(consolidated_data, segment).get(asset_id, 0), 8)
+                floatformat(getattr(consolidated_data, segment).get(asset_id, 0), "8u")
             )
         total += float(item.get("value", 0))
 
@@ -835,7 +837,7 @@ def _distribution_chart_data_from_serialized_data(serialized_data, consolidated_
                     )
                     for row in rows[i + 1 :]
                 )
-                data[segment].append(floatformat(segment_total, 8))
+                data[segment].append(floatformat(segment_total, "8u"))
             break
 
     return {"labels": labels, "data": data, "ids": ids}

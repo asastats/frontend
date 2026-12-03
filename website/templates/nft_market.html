@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load l10n %}
 {% load core_extras %}
 {% block title %}NFT market statistics - {{ WEBSITE_NAME }}{% endblock %}
 {% block description %}The Algorand NFT collections with the most sales volume in the last day, week, month and all time, and the market's monthly volume.{% endblock %}
@@ -54,7 +55,7 @@
           <td class="tabular-nums">{{ row.month }}</td>
           <td class="text-right tabular-nums">{{ row.volume|floatformat:0|integer_comma }}</td>
           <td class="text-right tabular-nums">{{ row.sales|integer_comma }}</td>
-          <td class="min-w-40"><div class="rounded-box bg-primary" style="height: 0.5rem; width: {{ row.share }}%"></div></td>
+          <td class="min-w-40"><div class="rounded-box bg-primary" style="height: 0.5rem; width: {{ row.share|unlocalize }}%"></div></td>
         </tr>
         {% endfor %}
       </tbody>

@@ -1,4 +1,4 @@
-{# The per-reader half of the address page. **Everything here is here because  #}
+{% load l10n %}{# The per-reader half of the address page. **Everything here is here because  #}
 {# `address.html` is cached and that entry is shared**, so a flag about one    #}
 {# reader baked into it is served to the next. htmx executes these scripts     #}
 {# when the partial swaps in.                                                  #}
@@ -18,7 +18,7 @@
       data-router="{{ swap_router }}"
       data-network="{{ swap_network }}"
       data-referrer="{{ swap_referrer }}"
-      data-fee-bps="{{ swap_fee_bps }}"
+      data-fee-bps="{{ swap_fee_bps|unlocalize }}"
       data-api-key="{{ swap_api_key }}"
       data-holdings-tmpl="{{ swap_holdings_tmpl }}"
       {# Only the ASA Stats router carries these, because it quotes in our    #}
@@ -100,8 +100,8 @@
 {% if liverefresh_url %}
 <span id="id-liverefresh"
       data-poll-url="{{ liverefresh_url }}"
-      data-interval="{{ liverefresh_interval }}"
-      data-grace="{{ liverefresh_grace }}"></span>
+      data-interval="{{ liverefresh_interval|unlocalize }}"
+      data-grace="{{ liverefresh_grace|unlocalize }}"></span>
 {% comment %} How much watching is left. Rendered here and relocated by the
    script, so it reads as part of the toolbar without being cached with it -
    a balance in the shared entry would show whoever warmed it to everybody

@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load l10n %}
 {% load dao_tags %}
 {% block title %}{{ WEBSITE_NAME }} - DAO voting{% endblock %}
 {% block description %}ASA Stats DAO voting sessions: proposals, totals, turnout and quorum{% endblock %}
@@ -25,9 +26,9 @@
       {% if s.turnout is None %}<p class="text-sm">{{ s.voters }} seats voted; weights are known after voting ends.</p>
       {% else %}<p class="text-sm">{{ s.voters }} of {{ s.seats }} seats voted; {% if s.provisional %}at most {% endif %}{{ s.turnout|micro }} of {{ s.possible|micro }} possible weight ({{ s.turnout_share }} %).</p>
       {% if s.quorum %}<p class="text-sm">Quorum {{ s.quorum|micro }}: {{ s.quorum_share }} % reached.</p>
-      <progress class="progress progress-primary" value="{{ s.quorum_share }}" max="100"></progress>
+      <progress class="progress progress-primary" value="{{ s.quorum_share|unlocalize }}" max="100"></progress>
       {% else %}<p class="text-sm">No quorum.</p>
-      <progress class="progress progress-primary" value="{{ s.turnout_share }}" max="100"></progress>{% endif %}{% endif %}
+      <progress class="progress progress-primary" value="{{ s.turnout_share|unlocalize }}" max="100"></progress>{% endif %}{% endif %}
       {% if s.phase == "upcoming" and s.to_start %}<p class="text-sm text-base-content/70">Voting starts in {{ s.to_start.rounds }} rounds (about {{ s.to_start.days }} days).</p>
       {% elif s.phase == "voting" and s.to_end %}<p class="text-sm text-base-content/70">Voting ends in {{ s.to_end.rounds }} rounds (about {{ s.to_end.days }} days).</p>
       {% elif s.phase == "weighing" and s.to_seal %}<p class="text-sm text-base-content/70">Weights under review; sealing possible in {{ s.to_seal.rounds }} rounds (about {{ s.to_seal.days }} days).</p>{% endif %}

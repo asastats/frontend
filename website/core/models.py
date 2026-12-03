@@ -88,6 +88,8 @@ class Profile(models.Model):
     direct_prices = models.BooleanField(default=False)
     #: Watched assets as ``[{"id", "unit", "name"}]``; `core.views_watchlist`.
     watchlist = models.JSONField(default=list, blank=True)
+    #: A code from `settings.LANGUAGES`; "" follows the browser. `languages` app.
+    language = models.CharField(max_length=16, blank=True, default="")
 
     #: Tokens issued before this moment are refused. Null means none are.
     #:

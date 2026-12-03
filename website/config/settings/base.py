@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     "walletauth.apps.WalletauthConfig",
     "assetfeedback.apps.AssetfeedbackConfig",
     "daovoting.apps.DaovotingConfig",
+    "languages.apps.LanguagesConfig",
     "daphne",
     "template_partials",
     "django.contrib.auth",
@@ -87,12 +88,14 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "corsheaders.middleware.CorsMiddleware",
+    "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
     "core.middleware.AppClientMiddleware",
     "core.middleware.AppSessionTraceMiddleware",
     "core.middleware.CustomMinifyHtmlMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "languages.middleware.UserLanguageMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "allauth.account.middleware.AccountMiddleware",
     "core.middleware.CustomUserHeaderMiddleware",
@@ -138,6 +141,7 @@ TEMPLATES = [
                 "core.context_processors.profile_navigation",
                 "core.context_processors.walletconnect",
                 "core.context_processors.app_client",
+                "languages.context_processors.languages",
             ],
         },
     },
@@ -281,7 +285,20 @@ SESSION_COOKIE_AGE = 2419200
 # Internationalization
 # https://docs.djangoproject.com/en/3.2/topics/i18n/
 
-LANGUAGE_CODE = "en-us"
+LANGUAGE_CODE = "en"
+
+# Each language's own name comes from Django; see languages.services.offered.
+LANGUAGES = [
+    ("en", "English"),
+    ("hr", "Croatian"),
+    ("de", "German"),
+    ("es", "Spanish"),
+    ("fr", "French"),
+    ("zh-hans", "Simplified Chinese"),
+    ("uk", "Ukrainian"),
+]
+
+LOCALE_PATHS = [BASE_DIR.parent / "locale"]
 
 TIME_ZONE = "UTC"
 

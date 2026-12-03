@@ -1,4 +1,4 @@
-{% load static %}
+{% load l10n %}{% load static %}
 {% load core_extras %}
 {% comment %}
   One NFT inside an open collection: identity and provenance on the left,
@@ -36,7 +36,7 @@
     <div class="space-y-2 text-sm md:text-right">
       <div class="flex flex-wrap items-baseline justify-between gap-x-2">
         <span><span class="badge badge-ghost badge-sm align-middle">BETA</span>&nbsp;<span class="text-xs opacity-60">Estimated value</span></span>
-        <span class="val font-medium" data-val="{{ price }}">{{ price|floatformat:'2g' }} ALGO</span>
+        <span class="val font-medium" data-val="{{ price|unlocalize }}">{{ price|floatformat:'2g' }} ALGO</span>
       </div>
       {% if nft.listings %}
         {% for ls in nft.listings %}
@@ -47,7 +47,7 @@
           {% else %}
           <div class="flex flex-wrap items-baseline justify-between gap-x-2 text-xs">
             <span>{% if ls.link|is_escrow_link %}Escrowed by {% else %}Listed at {% endif %}<a class="link link-hover" href="{% program_url ls.link %}" target="_blank" title="{% if ls.link|is_escrow_link %}Show escrow in {% explorer_name %}{% else %}{{ ls.market.name }} link to NFT{% endif %}">{{ ls.market.name }}</a></span>
-            <span class="val font-medium" data-val="{{ ls.price }}">{{ ls.price|floatformat:'2g' }} ALGO</span>
+            <span class="val font-medium" data-val="{{ ls.price|unlocalize }}">{{ ls.price|floatformat:'2g' }} ALGO</span>
           </div>
           {% endif %}
         {% endfor %}
@@ -56,10 +56,10 @@
         <div class="space-y-0.5 text-xs">
           <div class="flex flex-wrap items-baseline justify-between gap-x-2">
             <span>Last purchase</span>
-            <span class="val font-medium" data-val="{{ nft.last_purchase.price }}">{{ nft.last_purchase.price|floatformat:'2g' }} ALGO</span>
+            <span class="val font-medium" data-val="{{ nft.last_purchase.price|unlocalize }}">{{ nft.last_purchase.price|floatformat:'2g' }} ALGO</span>
           </div>
           <div class="text-right text-base-content/70">
-            <span class="epoch" data-epoch="{{ nft.last_purchase.epoch }}"></span><a class="link link-hover" href="{% program_url nft.last_purchase.link %}" target="_blank" title="Show the purchase transaction">{{ nft.last_purchase.market.name }}</a>
+            <span class="epoch" data-epoch="{{ nft.last_purchase.epoch|unlocalize }}"></span><a class="link link-hover" href="{% program_url nft.last_purchase.link %}" target="_blank" title="Show the purchase transaction">{{ nft.last_purchase.market.name }}</a>
           </div>
         </div>
       {% endif %}
@@ -67,10 +67,10 @@
         <div class="space-y-0.5 text-xs">
           <div class="flex flex-wrap items-baseline justify-between gap-x-2">
             <span>Max purchase</span>
-            <span class="val font-medium" data-val="{{ nft.max_purchase.price }}">{{ nft.max_purchase.price|floatformat:'2g' }} ALGO</span>
+            <span class="val font-medium" data-val="{{ nft.max_purchase.price|unlocalize }}">{{ nft.max_purchase.price|floatformat:'2g' }} ALGO</span>
           </div>
           <div class="text-right text-base-content/70">
-            <span class="epoch" data-epoch="{{ nft.max_purchase.epoch }}"></span><a class="link link-hover" href="{% program_url nft.max_purchase.link %}" target="_blank" title="Show the purchase transaction">{{ nft.max_purchase.market.name }}</a>
+            <span class="epoch" data-epoch="{{ nft.max_purchase.epoch|unlocalize }}"></span><a class="link link-hover" href="{% program_url nft.max_purchase.link %}" target="_blank" title="Show the purchase transaction">{{ nft.max_purchase.market.name }}</a>
           </div>
         </div>
       {% endif %}
@@ -78,7 +78,7 @@
         {% with floor=nft.floor.0 %}
         <div class="flex flex-wrap items-baseline justify-between gap-x-2 text-xs">
           <span>Floor price on <a class="link link-hover" href="{% program_url floor.link %}" target="_blank" title="{{ floor.market.name }} link to NFT">{{ floor.market.name }}</a></span>
-          <span class="val font-medium" data-val="{{ floor.price }}">{{ floor.price|floatformat:'2g' }} ALGO</span>
+          <span class="val font-medium" data-val="{{ floor.price|unlocalize }}">{{ floor.price|floatformat:'2g' }} ALGO</span>
         </div>
         {% endwith %}
       {% endif %}

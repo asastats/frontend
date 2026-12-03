@@ -1,4 +1,4 @@
-{% load core_extras %}
+{% load l10n %}{% load core_extras %}
 {% comment %} "Where the money is": the allocation band, its figures, and the
    charts panel underneath.
 
@@ -43,7 +43,7 @@
       {% if band.share %}
       <button type="button"
             class="cat-{{ band.key }}"
-            style="width: {{ band.share|floatformat:'4' }}%"
+            style="width: {{ band.share|floatformat:'4u' }}%"
             data-band="{{ band.key }}"
             aria-pressed="true"
             title="{{ band.label }}: {{ band.value|floatformat:'2g' }} ALGO">
@@ -57,7 +57,7 @@
     {% for band in bands %}
     <button type="button" class="fig cat-{{ band.key }}" data-band="{{ band.key }}" aria-pressed="true">
       <span class="fig-key"><span class="dot"></span>{{ band.label }}</span>
-      <span class="fig-val num val{% if band.value|is_negative %} neg{% endif %}" data-val="{{ band.value }}">{{ band.value|floatformat:'2g' }} <span class="unit">ALGO</span></span>
+      <span class="fig-val num val{% if band.value|is_negative %} neg{% endif %}" data-val="{{ band.value|unlocalize }}">{{ band.value|floatformat:'2g' }} <span class="unit">ALGO</span></span>
       <span class="fig-share num">{{ band.share|floatformat:'1' }}%</span>
     </button>
     {% endfor %}

@@ -1,4 +1,4 @@
-{% load partials core_extras %}
+{% load l10n %}{% load partials core_extras %}
 {% comment %} One row of the live log, for any event kind the engine publishes.
 
    The same partial renders a row that arrives live (inside the wrapper in
@@ -6,7 +6,7 @@
    the two cannot drift. A row is text carrying its own name, because the list
    it lands in is always there. See docs/logbook.md. {% endcomment %}
 {% partialdef livelogevent inline %}
-<li class="livelog-row"{% if event.id %} data-key="{{ event.id }}"{% endif %}{% if event.basis %} data-basis="{{ event.basis }}"{% endif %}><time class="livelog-time"{% if event.ts %} data-ts="{{ event.ts }}"{% endif %}></time>{% if event.kind == "floor" %}
+<li class="livelog-row"{% if event.id %} data-key="{{ event.id }}"{% endif %}{% if event.basis %} data-basis="{{ event.basis }}"{% endif %}><time class="livelog-time"{% if event.ts %} data-ts="{{ event.ts|unlocalize }}"{% endif %}></time>{% if event.kind == "floor" %}
   <span class="livelog-what">Floor of {{ event.name|default:"a collection you hold" }} from {{ event.old|floatformat:"2g" }} to {{ event.new|floatformat:"2g" }} ALGO</span>
   {% with algo=event.algo usd=event.usd signed=True %}{% partial livelogfigure %}{% endwith %}
   <span class="livelog-held">{{ event.held }} held</span>

@@ -1,4 +1,4 @@
-{% load static %}
+{% load l10n %}{% load static %}
 {% load core_extras %}
 {% load partials %}
 {% comment %} One asset, in the dynamic designs.
@@ -17,7 +17,7 @@
 {% endcomment %}
 {% with asset=asaitem.asset asset_id=asaitem.asset.id value=asaitem.value amount=asaitem.amount decimals=asaitem.asset.decimals %}
 <details id="f{{ asset.id }}" class="fitem mcard{% if shown and index >= shown %} folded{% endif %}"
-         data-sort-value="{{ asaitem.value }}"
+         data-sort-value="{{ asaitem.value|unlocalize }}"
          data-sort-amount="{{ asaitem|holdings_amount }}"
          data-sort-name="{{ asset.unit|default:''|lower }}"
          data-sort-positions="{{ asaitem.programs|length }}"
@@ -81,7 +81,7 @@
          `toolbar.js` sorts on *this* span's `data-val` and falls back to the
          row attribute only when the cell is missing. {% endcomment %}
       {% partialdef assetvalue inline %}
-      <span id="v{{ asset_id }}" {% if oob %}hx-swap-oob="true" {% endif %}class="v val tooltip-left" data-val="{{ value }}">{{ value|floatformat:'2g' }}</span>
+      <span id="v{{ asset_id }}" {% if oob %}hx-swap-oob="true" {% endif %}class="v val tooltip-left" data-val="{{ value|unlocalize }}">{{ value|floatformat:'2g' }}</span>
       {% endpartialdef assetvalue %}
       <span class="u unit">ALGO</span>
     </span>
@@ -177,7 +177,7 @@
               {% if group.positions|length > 1 %}<span class="n">{{ group.positions|length }}</span>{% endif %}
             </span>
             {% if group.positions|length > 1 %}
-            <span class="pgroup-total num val" data-val="{{ group.total }}">{{ group.total|floatformat:'2g' }} <span class="unit">ALGO</span></span>
+            <span class="pgroup-total num val" data-val="{{ group.total|unlocalize }}">{{ group.total|floatformat:'2g' }} <span class="unit">ALGO</span></span>
             {% else %}
             <span></span>
             {% endif %}

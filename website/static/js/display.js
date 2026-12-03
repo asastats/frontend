@@ -22,7 +22,9 @@
   var MAX_FLASH = 100;
   var MASK = "••••";
   /** A number standing on its own: not inside a word, an id like #12 or a path. */
-  var NUMBER = /(^|[^\w#\/.])([+-]?\d(?:[\d,]*\d)?(?:\.\d+)?[KMBT]?)(?![\w\/]|\.\d)/g;
+  /** The page language's separators, from /jsi18n/; English without it. */
+  var SEP = separators();
+  var NUMBER = numberPattern(SEP);
   /** Figures `short` abbreviates: the headline and the band, never the rows. */
   var SHORT_SCOPE =
     ".pricetip, #id-band-usd, .total-sub .num, .dynamic-page .fig-val, .cons-value";
@@ -186,10 +188,29 @@
     maximumSignificantDigits: 3,
   });
 
+  function separators() {
+    var get = window.django && window.django.get_format;
+    return {
+      thousands: (get && get("THOUSAND_SEPARATOR")) || ",",
+      decimal: (get && get("DECIMAL_SEPARATOR")) || ".",
+    };
+  }
+
+  /** A figure such as "1,234.5", "-25K" or, in German, "1.234,5". */
+  function numberPattern(sep) {
+    var t = sep.thousands.replace(/[\\^$.*+?()[\]{}|\/-]/g, "\\$&");
+    var d = sep.decimal.replace(/[\\^$.*+?()[\]{}|\/-]/g, "\\$&");
+    return new RegExp(
+      "(^|[^\\w#\\/" + d + "])([+-]?\\d(?:[\\d" + t + "]*\\d)?(?:" + d +
+        "\\d+)?[KMBT]?)(?![\\w\\/]|" + d + "\\d)",
+      "g"
+    );
+  }
+
   /** "1,234,567.89 ALGO" -> "1.23M ALGO"; under 10,000 stays exact. */
   function shorten(text) {
     return text.replace(NUMBER, function (match, before, figure) {
-      var value = parseFloat(figure.replace(/,/g, ""));
+      var value = parseFloat(figure.split(SEP.thousands).join("").replace(SEP.decimal, "."));
       if (!isFinite(value) || Math.abs(value) < 10000) return match;
       return before + COMPACT.format(value);
     });

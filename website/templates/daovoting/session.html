@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load l10n %}
 {% load dao_tags partials %}
 {% block title %}{{ WEBSITE_NAME }} - DAO voting session {{ s.id }}{% endblock %}
 {% block description %}ASA Stats DAO voting session {{ s.id }}: proposal, options, totals and ballots{% endblock %}
@@ -47,7 +48,7 @@
     {% if s.provisional %}<p class="text-sm" id="id-dao-provisional">At most: these totals use the lowest amounts so far, which can only go down.</p>{% endif %}
     {% if s.phase == "weighing" and s.weighed < s.voters %}<p class="text-sm" id="id-dao-weighing">Final amounts written for {{ s.weighed }} of {{ s.voters }} voters.</p>{% endif %}
     <p>{{ s.voters }} of {{ s.seats }} seats voted; {{ s.turnout|micro }} of {{ s.possible|micro }} possible weight ({{ s.turnout_share }} %).{% if s.quorum %} Quorum {{ s.quorum_share }} % reached.{% else %} No quorum.{% endif %}</p>
-    <progress class="progress progress-primary" value="{% if s.quorum %}{{ s.quorum_share }}{% else %}{{ s.turnout_share }}{% endif %}" max="100"></progress>
+    <progress class="progress progress-primary" value="{% if s.quorum %}{{ s.quorum_share|unlocalize }}{% else %}{{ s.turnout_share|unlocalize }}{% endif %}" max="100"></progress>
     {% endif %}
     <div class="overflow-x-auto">
       <table class="table" id="id-dao-options">

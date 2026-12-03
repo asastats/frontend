@@ -69,7 +69,7 @@
          once a block from the engine's payload, whose keys are spelled like
          `Total`'s fields so `band` means the same thing either way.
       {% endcomment %}
-      <h1 class="total" data-totalnftfloor="{{ consolidated.nftfloor }}"
+      <h1 class="total" data-totalnftfloor="{{ consolidated.nftfloor|unlocalize }}"
           data-holdings="{{ live_holdings }}">
         <span class="sr-only">Total value:</span>
         {% partialdef bandtotal inline %}
@@ -78,9 +78,9 @@
                empty swallows the next attribute as its value rather than
                becoming blank, which costs two figures for one missing key.
             {% endcomment %}
-            data-price="{{ band.priceusdc }}" data-pricealgo="{{ band.pricealgo }}"
-            data-total="{{ band.totalusdc }}" data-totalwnft="{{ band.total }}"
-            data-totalnft="{{ band.nft }}"
+            data-price="{{ band.priceusdc|unlocalize }}" data-pricealgo="{{ band.pricealgo|unlocalize }}"
+            data-total="{{ band.totalusdc|unlocalize }}" data-totalwnft="{{ band.total|unlocalize }}"
+            data-totalnft="{{ band.nft|unlocalize }}"
             data-tip='{% fiat_figure band.totalusdc fiat "2g" %} {{ fiat.code|default:"USD" }} ({% fiat_figure band.pricealgo fiat "2g" %} {{ fiat.code|default:"USD" }}/ALGO)'>{{ band.total|floatformat:"2g" }} ALGO</span>
         {% endpartialdef bandtotal %}
       </h1>

@@ -1,0 +1,10 @@
+{% load i18n %}{% comment %} Ids "id-language-<code>" are clicked by functional tests. No csrf_token: cached pages carry this form, so the view is csrf_exempt. `request.path`, never the query: it can hold a sign-in ticket. {% endcomment %}
+<form method="post" action="{% url 'languages:choose' %}" id="id-language-switch{{ suffix }}">
+  <input type="hidden" name="next" value="{{ next|default:request.path }}">
+  <ul class="flex flex-wrap {{ align|default:'justify-center' }} gap-x-4 gap-y-2 text-sm" aria-label="{% translate 'Language' %}">
+    {% for info in language_choices %}
+    <li><button type="submit" name="language" value="{{ info.code }}" id="id-language{{ suffix }}-{{ info.code }}" lang="{{ info.code }}" title="{{ info.name }}"
+      class="link {% if info.code == language_current %}font-semibold{% else %}link-hover{% endif %}"{% if info.code == language_current %} aria-current="true"{% endif %}>{{ info.name_local|capfirst }}</button></li>
+    {% endfor %}
+  </ul>
+</form>
