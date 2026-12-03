@@ -1,37 +1,38 @@
 {% extends 'base.html' %}
+{% load i18n %}
 {% load l10n %}
 {% load dao_tags %}
-{% block title %}{{ WEBSITE_NAME }} - DAO voting{% endblock %}
-{% block description %}ASA Stats DAO voting sessions: proposals, totals, turnout and quorum{% endblock %}
+{% block title %}{{ WEBSITE_NAME }} - {% translate "DAO voting" %}{% endblock %}
+{% block description %}{% translate "ASA Stats DAO voting sessions: proposals, totals, turnout and quorum" %}{% endblock %}
 {% block keywords %}{{ WEBSITE_SHORT_NAME }},Algorand,DAO,governance,voting,ASASTATS{% endblock %}
 {% block content %}
 <header class="mx-auto mb-10 max-w-3xl text-center">
-  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">DAO voting</h1>
-  <p class="mt-3 text-lg text-base-content/70">Sessions of the {{ WEBSITE_NAME }} DAO, read from the Voting dApp</p>
+  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{% translate "DAO voting" %}</h1>
+  <p class="mt-3 text-lg text-base-content/70">{% blocktranslate trimmed with website_name=WEBSITE_NAME %}Sessions of the {{ website_name }} DAO, read from the Voting dApp{% endblocktranslate %}</p>
 </header>
 <article class="mx-auto max-w-4xl text-left">
   {% if not available %}
-  <p id="id-dao-unavailable">Voting is not available on this site yet.</p>
+  <p id="id-dao-unavailable">{% translate "Voting is not available on this site yet." %}</p>
   {% else %}
-  <p class="text-sm text-base-content/70">Voting dApp {{ app_id }} on {{ network }}{% if current_round %}, round {{ current_round }}{% endif %}. <a href="{% url 'dao_governors' %}" class="link">Governors</a></p>
+  <p class="text-sm text-base-content/70">{% if current_round %}{% blocktranslate %}Voting dApp {{ app_id }} on {{ network }}, round {{ current_round }}.{% endblocktranslate %}{% else %}{% blocktranslate %}Voting dApp {{ app_id }} on {{ network }}.{% endblocktranslate %}{% endif %} <a href="{% url 'dao_governors' %}" class="link">{% translate "Governors" %}</a></p>
   {% if not sessions %}
-  <p id="id-dao-no-sessions" class="mt-6">No voting session has been created yet.</p>
+  <p id="id-dao-no-sessions" class="mt-6">{% translate "No voting session has been created yet." %}</p>
   {% endif %}
   {% for s in sessions %}
   {# data-phase: asserted by the functional tests #}
   <section class="card mt-6 border border-base-300" data-session="{{ s.id }}" data-phase="{{ s.phase }}">
     <div class="card-body">
-      <h2 class="card-title"><a href="{% url 'dao_session' s.id %}" class="link link-hover">Session {{ s.id }}</a>
+      <h2 class="card-title"><a href="{% url 'dao_session' s.id %}" class="link link-hover">{% blocktranslate with id=s.id %}Session {{ id }}{% endblocktranslate %}</a>
         <span class="badge badge-outline">{{ s.phase_label }}</span></h2>
-      {% if s.turnout is None %}<p class="text-sm">{{ s.voters }} seats voted; weights are known after voting ends.</p>
-      {% else %}<p class="text-sm">{{ s.voters }} of {{ s.seats }} seats voted; {% if s.provisional %}at most {% endif %}{{ s.turnout|micro }} of {{ s.possible|micro }} possible weight ({{ s.turnout_share }} %).</p>
-      {% if s.quorum %}<p class="text-sm">Quorum {{ s.quorum|micro }}: {{ s.quorum_share }} % reached.</p>
+      {% if s.turnout is None %}<p class="text-sm">{% blocktranslate trimmed count voters=s.voters|default:0 %}{{ voters }} seat voted; weights are known after voting ends.{% plural %}{{ voters }} seats voted; weights are known after voting ends.{% endblocktranslate %}</p>
+      {% else %}<p class="text-sm">{% if s.provisional %}{% blocktranslate trimmed with voters=s.voters seats=s.seats turnout=s.turnout|micro possible=s.possible|micro share=s.turnout_share %}{{ voters }} of {{ seats }} seats voted; at most {{ turnout }} of {{ possible }} possible weight ({{ share }} %).{% endblocktranslate %}{% else %}{% blocktranslate trimmed with voters=s.voters seats=s.seats turnout=s.turnout|micro possible=s.possible|micro share=s.turnout_share %}{{ voters }} of {{ seats }} seats voted; {{ turnout }} of {{ possible }} possible weight ({{ share }} %).{% endblocktranslate %}{% endif %}</p>
+      {% if s.quorum %}<p class="text-sm">{% blocktranslate trimmed with quorum=s.quorum|micro quorum_share=s.quorum_share %}Quorum {{ quorum }}: {{ quorum_share }} % reached.{% endblocktranslate %}</p>
       <progress class="progress progress-primary" value="{{ s.quorum_share|unlocalize }}" max="100"></progress>
-      {% else %}<p class="text-sm">No quorum.</p>
+      {% else %}<p class="text-sm">{% translate "No quorum." %}</p>
       <progress class="progress progress-primary" value="{{ s.turnout_share|unlocalize }}" max="100"></progress>{% endif %}{% endif %}
-      {% if s.phase == "upcoming" and s.to_start %}<p class="text-sm text-base-content/70">Voting starts in {{ s.to_start.rounds }} rounds (about {{ s.to_start.days }} days).</p>
-      {% elif s.phase == "voting" and s.to_end %}<p class="text-sm text-base-content/70">Voting ends in {{ s.to_end.rounds }} rounds (about {{ s.to_end.days }} days).</p>
-      {% elif s.phase == "weighing" and s.to_seal %}<p class="text-sm text-base-content/70">Weights under review; sealing possible in {{ s.to_seal.rounds }} rounds (about {{ s.to_seal.days }} days).</p>{% endif %}
+      {% if s.phase == "upcoming" and s.to_start %}{% blocktranslate count rounds=s.to_start.rounds|default:0 asvar rounds_text %}{{ rounds }} round{% plural %}{{ rounds }} rounds{% endblocktranslate %}{% blocktranslate with days=s.to_start.days asvar days_text %}about {{ days }} days{% endblocktranslate %}<p class="text-sm text-base-content/70">{% blocktranslate trimmed %}Voting starts in {{ rounds_text }} ({{ days_text }}).{% endblocktranslate %}</p>
+      {% elif s.phase == "voting" and s.to_end %}{% blocktranslate count rounds=s.to_end.rounds|default:0 asvar rounds_text %}{{ rounds }} round{% plural %}{{ rounds }} rounds{% endblocktranslate %}{% blocktranslate with days=s.to_end.days asvar days_text %}about {{ days }} days{% endblocktranslate %}<p class="text-sm text-base-content/70">{% blocktranslate trimmed %}Voting ends in {{ rounds_text }} ({{ days_text }}).{% endblocktranslate %}</p>
+      {% elif s.phase == "weighing" and s.to_seal %}{% blocktranslate count rounds=s.to_seal.rounds|default:0 asvar rounds_text %}{{ rounds }} round{% plural %}{{ rounds }} rounds{% endblocktranslate %}{% blocktranslate with days=s.to_seal.days asvar days_text %}about {{ days }} days{% endblocktranslate %}<p class="text-sm text-base-content/70">{% blocktranslate trimmed %}Weights under review; sealing possible in {{ rounds_text }} ({{ days_text }}).{% endblocktranslate %}</p>{% endif %}
     </div>
   </section>
   {% endfor %}

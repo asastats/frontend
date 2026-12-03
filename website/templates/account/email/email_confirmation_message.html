@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+{% load i18n %}<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; margin: 0 auto; padding: 0; height: 100%; width: 100%;">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="x-apple-disable-message-reformatting">
-    <title>Welcome to {{ WEBSITE_NAME }}!</title>
+    <title>{% blocktranslate trimmed with name=WEBSITE_NAME %}Welcome to {{ name }}!{% endblocktranslate %}</title>
 
     <style>
 @media only screen and (min-device-width: 320px) and (max-device-width: 374px) {
@@ -69,7 +69,7 @@
     <![endif]-->
 
         <div style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; display: none; font-size: 1px; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; mso-hide: all; font-family: sans-serif;">
-            We're glad to have you here. After clicking on the link below, you'll be redirected to your home page on our website.
+            {% translate "We're glad to have you here. After clicking on the link below, you'll be redirected to your home page on our website." %}
         </div>
 
         <div style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; display: none; font-size: 1px; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; mso-hide: all; font-family: sans-serif;">
@@ -94,8 +94,8 @@
                         <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-spacing: 0; border-collapse: collapse; table-layout: fixed; margin: 0 auto;">
                             <tr style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
                                 <td style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; padding: 20px; font-family: sans-serif; font-size: 15px; line-height: 20px; color: #005a34; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-                                    <h1 style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; margin: 0 0 10px 0; font-family: sans-serif; font-size: 25px; line-height: 30px; color: #005a34; font-weight: normal;">Welcome to {{ WEBSITE_NAME }}!</h1>
-                                    <p style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; margin: 0;">We're glad to have you here. After clicking on the link below, you'll be redirected to your home page on our website.</p>
+                                    <h1 style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; margin: 0 0 10px 0; font-family: sans-serif; font-size: 25px; line-height: 30px; color: #005a34; font-weight: normal;">{% blocktranslate trimmed with name=WEBSITE_NAME %}Welcome to {{ name }}!{% endblocktranslate %}</h1>
+                                    <p style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; margin: 0;">{% translate "We're glad to have you here. After clicking on the link below, you'll be redirected to your home page on our website." %}</p>
                                 </td>
                             </tr>
                             <tr style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
@@ -103,7 +103,7 @@
                                     <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-spacing: 0; border-collapse: collapse; table-layout: fixed; margin: 0 auto;">
                                         <tr style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
                                             <td class="button-td button-td-primary" style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; transition: all 75ms ease-in; border-radius: 4px; background: #00c896; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-											     <a class="button-a button-a-primary" href="{{ activate_url }}" style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; transition: all 75ms ease-in; background: #00c896; border: 0; font-family: sans-serif; font-size: 18px; line-height: 18px; text-decoration: none; padding: 13px 17px; color: #FFFFFF; display: block; border-radius: 4px;">&nbsp;&nbsp;START&nbsp;&nbsp;</a>
+											     <a class="button-a button-a-primary" href="{{ activate_url }}" style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; transition: all 75ms ease-in; background: #00c896; border: 0; font-family: sans-serif; font-size: 18px; line-height: 18px; text-decoration: none; padding: 13px 17px; color: #FFFFFF; display: block; border-radius: 4px;">&nbsp;&nbsp;{% translate "START" context "email button" %}&nbsp;&nbsp;</a>
 											</td>
                                         </tr>
                                     </table>
@@ -111,7 +111,7 @@
                             </tr>
                             <tr style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
                                 <td style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; padding: 20px; font-family: sans-serif; font-size: 15px; line-height: 20px; color: #005a34; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-                                    <p style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; margin: 0;">Find us on social media and let your friends, family and colleagues know about {{ WEBSITE_NAME }}.</p>
+                                    <p style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; margin: 0;">{% blocktranslate trimmed with name=WEBSITE_NAME %}Find us on social media and let your friends, family and colleagues know about {{ name }}.{% endblocktranslate %}</p>
                                     <br style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
                                 </td>
                             </tr>
@@ -140,7 +140,7 @@
                                     <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-spacing: 0; border-collapse: collapse; table-layout: fixed; margin: 0 auto;">
                                         <tr style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
                                             <td class="button-td button-td-primary" style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; transition: all 75ms ease-in; border-radius: 4px; background: #00c896; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
-											     <a class="button-a button-a-primary" href="{{ activate_url }}" style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; transition: all 75ms ease-in; background: #00c896; border: 0; font-family: sans-serif; font-size: 18px; line-height: 18px; text-decoration: none; padding: 13px 17px; color: #FFFFFF; display: block; border-radius: 4px;">&nbsp;&nbsp;START&nbsp;&nbsp;</a>
+											     <a class="button-a button-a-primary" href="{{ activate_url }}" style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; transition: all 75ms ease-in; background: #00c896; border: 0; font-family: sans-serif; font-size: 18px; line-height: 18px; text-decoration: none; padding: 13px 17px; color: #FFFFFF; display: block; border-radius: 4px;">&nbsp;&nbsp;{% translate "START" context "email button" %}&nbsp;&nbsp;</a>
 											</td>
                                         </tr>
                                     </table>
@@ -155,7 +155,7 @@
 	        <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-spacing: 0; border-collapse: collapse; table-layout: fixed; margin: 0 auto;">
                 <tr style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
                     <td style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; padding: 20px; font-family: sans-serif; font-size: 12px; line-height: 15px; text-align: center; color: #546E7A; mso-table-lspace: 0pt; mso-table-rspace: 0pt;" align="center">
-						<span class="unstyle-auto-detected-links" style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">This email address is connected with a {{ WEBSITE_URL }} account - please </span> <a href="{{ WEBSITE_URL }}/profile/deactivate/" style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; text-decoration: none; font-family: sans-serif; font-size: 12px; line-height: 15px; color: #005a34;">delete</a> <span class="unstyle-auto-detected-links" style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;"> the account if it has been created without your consent.</span>
+						<span class="unstyle-auto-detected-links" style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">{% blocktranslate trimmed with url=WEBSITE_URL %}This email address is connected with a {{ url }} account - please <a href="{{ url }}/profile/deactivate/" style="-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; text-decoration: none; font-family: sans-serif; font-size: 12px; line-height: 15px; color: #005a34;">delete</a> the account if it has been created without your consent.{% endblocktranslate %}</span>
                     </td>
                 </tr>
             </table>

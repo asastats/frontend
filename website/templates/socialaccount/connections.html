@@ -1,8 +1,8 @@
 {% extends 'socialaccount/base.html' %}
 {% load i18n %}
 {% load core_extras %}
-{% block title %}{{ WEBSITE_NAME }} - connections{% endblock %}
-{% block page_header %}Social account connections{% endblock %}
+{% block title %}{{ WEBSITE_NAME }} - {% translate "connections" %}{% endblock %}
+{% block page_header %}{% translate "Social account connections" %}{% endblock %}
 
 {% block socialaccount_middle %}
 {% if form.accounts %}
@@ -23,17 +23,17 @@
         {% if form.non_field_errors %}<p class="mt-3 text-sm text-error">{{ form.non_field_errors }}</p>{% endif %}
         {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />{% endif %}
         <div class="mt-5 text-center">
-            <button class="primaryAction btn btn-error" type="submit">Remove</button>
+            <button class="primaryAction btn btn-error" type="submit">{% translate "Remove" %}</button>
         </div>
     </form>
 {% else %}
-    <p>You currently have no social network accounts connected to this account.</p>
+    <p>{% translate "You currently have no social network accounts connected to this account." %}</p>
 {% endif %}
 {% endblock %}
 
 {% block socialaccount_bottom %}
 <div class="divider my-8"></div>
-<h2 class="text-center text-xl font-semibold">Add a 3rd party account</h2>
+<h2 class="text-center text-xl font-semibold">{% translate "Add a 3rd party account" %}</h2>
 <div class="socialaccount_providers mt-5">
     {% include "socialaccount/snippets/provider_list.html" with process="connect" %}
 </div>
@@ -42,5 +42,5 @@
 {% endblock %}
 
 {% block breadcrumbs %}
-<a href="{% url 'home' %}">Home</a> &raquo; <a href="{% url 'profile' %}">Profile</a> &raquo; Social
+<a href="{% url 'home' %}">{% translate "Home" %}</a> &raquo; <a href="{% url 'profile' %}">{% translate "Profile" %}</a> &raquo; {% translate "Social" %}
 {% endblock %}

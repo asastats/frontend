@@ -8,6 +8,7 @@ from algosdk.error import (
     AlgodResponseError,
     AtomicTransactionComposerError,
 )
+from django.utils.translation import gettext_lazy as _
 
 ALGORAND_BLOCK_SPEED = 3.7
 
@@ -75,7 +76,7 @@ CONTENT_TYPES_FOR_EXTENSION = {
     ".svg": "image/svg+xml",
 }
 
-INVALID_ADDRESS_TEXT = "Invalid Algorand address!"
+INVALID_ADDRESS_TEXT = _("Invalid Algorand address!")
 
 BUNDLE_SEPARATION_CHARS = (" ", ",", ";", "_")
 MAX_BUNDLE_SIZE = 5

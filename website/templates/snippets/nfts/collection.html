@@ -1,4 +1,4 @@
-{% load l10n %}{% load static %}
+{% load i18n %}{% load l10n %}{% load static %}
 {% load core_extras %}
 {% comment %}
   One <details> per NFT collection. Same contract as the asset entries:
@@ -33,7 +33,7 @@
     {% endcomment %}
     <div class="itemrow">
       <div class="nftleft itemleft">
-        <span>{{ coll.amount|floatformat:'-4g' }} from </span><span class="unit font-medium">{{ coll.name }}</span>
+        <span>{% blocktranslate with amount=coll.amount|floatformat:'-4g' %}{{ amount }} from{% endblocktranslate %} </span><span class="unit font-medium">{{ coll.name }}</span>
       </div>
       <div class="nftmid itemmid">
         {% for row in coll.nfts %}
@@ -63,7 +63,7 @@
      chose, and an empty one is a real collection: the NFTs belonging to none.
     {% endcomment %}
      <div class="space-y-3" id="items-{{ coll.name|slugify }}">
-      {% if defer %}<p class="py-2 text-sm text-base-content/60">Loading items&hellip;</p>{% else %}{% for row in coll.nfts %}{% include "snippets/nfts/item.html" with row=row %}{% endfor %}{% endif %}
+      {% if defer %}<p class="py-2 text-sm text-base-content/60">{% translate "Loading items&hellip;" %}</p>{% else %}{% for row in coll.nfts %}{% include "snippets/nfts/item.html" with row=row %}{% endfor %}{% endif %}
     </div>
   </div>
 </details>

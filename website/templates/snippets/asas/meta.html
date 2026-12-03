@@ -1,4 +1,4 @@
-{% load l10n %}{% load static %}
+{% load i18n %}{% load l10n %}{% load static %}
 {% load core_extras %}
 {% comment %} Per-asset metadata panel, beside the programs in the open entry.
 
@@ -18,52 +18,52 @@
      because a term and its value are one line of text.
   {% endcomment %}
   <dl class="mt-1 grid grid-cols-[auto_1fr] items-baseline gap-x-2 gap-y-1 text-xs text-base-content/70">
-    <dt class="sr-only">{% if asset.id != 0 %}Asset id{% else %}Explorer{% endif %}</dt>
+    <dt class="sr-only">{% if asset.id != 0 %}{% translate "Asset id" %}{% else %}{% translate "Explorer" %}{% endif %}</dt>
     <dd class="col-span-2">
       {% comment %} `.copy` copies the element immediately before it (`$(this).prev()` in
          site.js): no wrapper may come between them.
       {% endcomment %}
-      <a class="link link-hover" href="{% if asset.id != 0 %}{% explorer_url 'asset' asset.id %}{% else %}{% explorer_base %}{% endif %}" target="_blank" title="Show in {% explorer_name %}">{% if asset.id != 0 %}{{ asset.id }}{% else %}{% explorer_name %}{% endif %}</a>{% if asset.id != 0 %}<span class="copy cursor-pointer" title="Copy asset id">&nbsp;&#128203;</span>{% endif %}
+      <a class="link link-hover" href="{% if asset.id != 0 %}{% explorer_url 'asset' asset.id %}{% else %}{% explorer_base %}{% endif %}" target="_blank" title="{% explorer_name as explorer %}{% blocktranslate %}Show in {{ explorer }}{% endblocktranslate %}">{% if asset.id != 0 %}{{ asset.id }}{% else %}{% explorer_name %}{% endif %}</a>{% if asset.id != 0 %}<span class="copy cursor-pointer" title="{% translate 'Copy asset id' %}">&nbsp;&#128203;</span>{% endif %}
     </dd>
 
-    <dt>Unit name</dt>
+    <dt>{% translate "Unit name" %}</dt>
     <dd class="text-base-content">{{ asset.unit }}</dd>
 
-    <dt>Total supply</dt>
+    <dt>{% translate "Total supply" %}</dt>
     <dd class="text-base-content tabular-nums">{{ asset.total|floatformat:'g' }}</dd>
 
     {% if asset.id != 0 %}
     {# `supply.js` fills `data-supply-asset` on the row's first open. #}
-    <dt>Circulating supply</dt>
+    <dt>{% translate "Circulating supply" %}</dt>
     <dd class="text-base-content tabular-nums" data-supply-asset="{{ asset.id }}">&hellip;</dd>
-    <dt>Holders</dt>
-    <dd><a class="link link-hover" href="{% url 'holders' asset.id %}">Top holders</a></dd>
+    <dt>{% translate "Holders" %}</dt>
+    <dd><a class="link link-hover" href="{% url 'holders' asset.id %}">{% translate "Top holders" %}</a></dd>
     {% endif %}
 
     {# `staking.js` fills `data-staking-asset` on the row's first open; 0 is ALGO. #}
-    <dt>Staking</dt>
+    <dt>{% translate "Staking" %}</dt>
     <dd class="text-base-content" data-staking-asset="{{ asset.id }}">&hellip;</dd>
     {# Outside the filled cell; opens assetfeedback/_modal.html in #id-asset-feedback-slot. #}
-    <dt class="sr-only">Report</dt>
-    <dd class="col-span-2"><button type="button" class="btn btn-xs btn-outline" hx-get="{% url 'asset_feedback' asset.id %}?topic=staking&amp;name={{ asset.name|urlencode }}" hx-target="#id-asset-feedback-slot" hx-swap="innerHTML">Missing a pool?</button></dd>
+    <dt class="sr-only">{% translate "Report" %}</dt>
+    <dd class="col-span-2"><button type="button" class="btn btn-xs btn-outline" hx-get="{% url 'asset_feedback' asset.id %}?topic=staking&amp;name={{ asset.name|urlencode }}" hx-target="#id-asset-feedback-slot" hx-swap="innerHTML">{% translate "Missing a pool?" %}</button></dd>
 
     {% if asset.id == 0 %}{% if is_bundle %}{% url 'consensus' bundle|bundle_hash as consensus_url %}{% elif address %}{% url 'consensus' address.0 as consensus_url %}{% endif %}{% if consensus_url %}
     {# `consensus.js` fills `data-consensus-url` on the ALGO row's first open. #}
-    <dt>Consensus</dt>
+    <dt>{% translate "Consensus" %}</dt>
     <dd class="text-base-content" data-consensus-url="{{ consensus_url }}">&hellip;</dd>
     {% endif %}{% endif %}
 
-    <dt>Decimals</dt>
+    <dt>{% translate "Decimals" %}</dt>
     <dd class="text-base-content tabular-nums">{{ asset.decimals }}</dd>
 
     {% if asaitem.price %}
-    <dt>Price for unit</dt>
-    <dd><span class="val6 unitprice cursor-pointer text-base-content" data-val="{{ asaitem.price|unlocalize }}" data-unit="{{ asset.unit }}" title="Click to show the reciprocal price">{{ asaitem.price|floatformat:'-6g' }} ALGO</span></dd>
+    <dt>{% translate "Price for unit" %}</dt>
+    <dd><span class="val6 unitprice cursor-pointer text-base-content" data-val="{{ asaitem.price|unlocalize }}" data-unit="{{ asset.unit }}" title="{% translate 'Click to show the reciprocal price' %}">{{ asaitem.price|floatformat:'-6g' }} ALGO</span></dd>
     {% endif %}
 
     {% if asset.url %}
     <dt>URL</dt>
-    <dd class="min-w-0 truncate"><a class="link link-hover" href="{% if asset.url|slice:':4' != 'http' %}https://{% endif %}{{ asset.url }}" target="_blank" rel="noopener" title="Official URL">{{ asset.url }}</a></dd>
+    <dd class="min-w-0 truncate"><a class="link link-hover" href="{% if asset.url|slice:':4' != 'http' %}https://{% endif %}{{ asset.url }}" target="_blank" rel="noopener" title="{% translate 'Official URL' %}">{{ asset.url }}</a></dd>
     {% endif %}
   </dl>
 </div>

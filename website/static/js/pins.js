@@ -593,7 +593,7 @@
     remove.type = "button";
     remove.className = "pin-x";
     remove.setAttribute("data-unpin-position", pin.pid);
-    remove.setAttribute("aria-label", "Unpin " + label.textContent);
+    remove.setAttribute("aria-label", interpolate(gettext("Unpin %s"), [label.textContent]));
     remove.textContent = "×";
 
     card.appendChild(label);
@@ -721,7 +721,7 @@
     var of = peers.length;
     var base = grip.getAttribute("data-label") || grip.getAttribute("aria-label");
     if (!grip.getAttribute("data-label")) grip.setAttribute("data-label", base);
-    grip.setAttribute("aria-label", base + " Now " + at + " of " + of + ".");
+    grip.setAttribute("aria-label", base + " " + interpolate(gettext("Now %(at)s of %(of)s."), { at: at, of: of }, true));
   }
 
   /**

@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+{% load i18n %}{% get_current_language as html_lang %}<html lang="{{ html_lang }}">
 <head>
     <meta charset="utf-8">
-    <title>Cache is loading</title>
+    <title>{% translate "Cache is loading" %}</title>
     <meta name="description" content="Server error page">
     <meta name="keywords" content="error,server error">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,13 +13,13 @@
 <body>
     <main class="panel">
         <a class="brand" href="/"><img src="/logo400.png" width="400" height="241" alt="Go to the website's index page"></a>
-        <h1>Server is busy loading cache</h1>
+        <h1>{% translate "Server is busy loading cache" %}</h1>
         {# `role="status"` so a screen reader is told the page is about to      #}
         {# reload rather than being surprised by it. reload-delayed.js does the #}
         {# reloading and is the one external file these pages load: this page   #}
         {# is served while Redis warms, when static files are still being       #}
         {# served, and without it the reader has to refresh by hand.            #}
-        <p role="status">Sorry for the inconvenience - the requested page will refresh in a minute.</p>
+        <p role="status">{% translate "Sorry for the inconvenience - the requested page will refresh in a minute." %}</p>
     </main>
     <script src="/static/js/reload-delayed.js"></script>
 </body>

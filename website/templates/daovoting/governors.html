@@ -1,31 +1,32 @@
 {% extends 'base.html' %}
+{% load i18n %}
 {% load dao_tags %}
-{% block title %}{{ WEBSITE_NAME }} - DAO governors{% endblock %}
-{% block description %}ASA Stats DAO governor seats: votes and participation{% endblock %}
+{% block title %}{{ WEBSITE_NAME }} - {% translate "DAO governors" %}{% endblock %}
+{% block description %}{% translate "ASA Stats DAO governor seats: votes and participation" %}{% endblock %}
 {% block keywords %}{{ WEBSITE_SHORT_NAME }},Algorand,DAO,governance,governors,ASASTATS{% endblock %}
 {% block content %}
 <header class="mx-auto mb-10 max-w-3xl text-center">
-  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">DAO governors</h1>
-  <p class="mt-3 text-lg text-base-content/70">Every seat with votes in the Permission dApp</p>
+  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{% translate "DAO governors" %}</h1>
+  <p class="mt-3 text-lg text-base-content/70">{% translate "Every seat with votes in the Permission dApp" %}</p>
 </header>
 <article class="mx-auto max-w-4xl text-left">
-  <p class="text-sm"><a href="{% url 'dao_index' %}" class="link">All sessions</a></p>
+  <p class="text-sm"><a href="{% url 'dao_index' %}" class="link">{% translate "All sessions" %}</a></p>
   {% if not available %}
-  <p id="id-dao-unavailable">Voting is not available on this site yet.</p>
+  <p id="id-dao-unavailable">{% translate "Voting is not available on this site yet." %}</p>
   {% else %}
-  <p class="text-sm text-base-content/70">{{ rows|length }} seats, {{ session_count }} sessions.</p>
+  <p class="text-sm text-base-content/70">{% blocktranslate count n=rows|length asvar seats_text %}{{ n }} seat{% plural %}{{ n }} seats{% endblocktranslate %}{% blocktranslate count n=session_count|default:0 asvar sessions_text %}{{ n }} session{% plural %}{{ n }} sessions{% endblocktranslate %}{% blocktranslate %}{{ seats_text }}, {{ sessions_text }}.{% endblocktranslate %}</p>
   <div class="overflow-x-auto">
     <table class="table" id="id-dao-governors">
-      <thead><tr><th>Seat</th><th class="text-right">Votes</th><th>Voted in</th></tr></thead>
+      <thead><tr><th>{% translate "Seat" %}</th><th class="text-right">{% translate "Votes" %}</th><th>{% translate "Voted in" %}</th></tr></thead>
       <tbody>
         {% for row in rows %}
         <tr data-seat="{{ row.address }}">
           <td class="whitespace-nowrap">{% if network == "mainnet" %}<a href="{% url 'address' row.address %}" class="link link-hover" title="{{ row.address }}">{{ row.address|short_address }}</a>{% else %}<span title="{{ row.address }}">{{ row.address|short_address }}</span>{% endif %}</td>
           <td class="text-right tabular-nums">{{ row.votes }}</td>
-          <td>{% if row.voted %}{{ row.voted|length }} of {{ session_count }}{% for sid in row.voted %} <a href="{% url 'dao_session' sid %}" class="link">#{{ sid }}</a>{% endfor %}{% else %}<span class="text-base-content/60">not voted yet</span>{% endif %}</td>
+          <td>{% if row.voted %}{% blocktranslate with voted=row.voted|length total=session_count %}{{ voted }} of {{ total }}{% endblocktranslate %}{% for sid in row.voted %} <a href="{% url 'dao_session' sid %}" class="link">#{{ sid }}</a>{% endfor %}{% else %}<span class="text-base-content/60">{% translate "not voted yet" %}</span>{% endif %}</td>
         </tr>
         {% empty %}
-        <tr><td colspan="3">No seat has votes.</td></tr>
+        <tr><td colspan="3">{% translate "No seat has votes." %}</td></tr>
         {% endfor %}
       </tbody>
     </table>

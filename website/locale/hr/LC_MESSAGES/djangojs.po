@@ -1,0 +1,626 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 16:35+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+
+#: static/js/address.js:1423
+#, javascript-format
+msgid "%s second"
+msgid_plural "%s seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: static/js/address.js:1426
+#, javascript-format
+msgid "%s minute"
+msgid_plural "%s minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: static/js/address.js:1429
+#, javascript-format
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: static/js/address.js:1432
+#, javascript-format
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: static/js/address.js:1451
+#, javascript-format
+msgid "Ended %s ago on "
+msgstr ""
+
+#: static/js/address.js:1454
+#, javascript-format
+msgid "%s to expire on "
+msgstr ""
+
+#: static/js/address.js:1456
+#, javascript-format
+msgid "Expired %s ago on "
+msgstr ""
+
+#: static/js/address.js:1485
+#, javascript-format
+msgid "%s ago on "
+msgstr ""
+
+#: static/js/byaddress.js:14
+msgid ""
+"The By address table is part of the Asastatser, Professional and Cluster "
+"subscriptions."
+msgstr ""
+
+#: static/js/byaddress.js:15 static/js/bywallet.js:16 static/js/holders.js:24
+#: static/js/watchlist.js:17
+msgid "Too many requests; try again in a minute."
+msgstr ""
+
+#: static/js/byaddress.js:16
+msgid "Some addresses could not be valued; their columns are empty."
+msgstr ""
+
+#: static/js/byaddress.js:164
+msgid "Asset"
+msgstr ""
+
+#: static/js/byaddress.js:170
+msgid "Total"
+msgstr ""
+
+#: static/js/byaddress.js:235
+msgid "Loading…"
+msgstr ""
+
+#: static/js/byaddress.js:264 static/js/optins.js:149
+msgid "The first %(count)s addresses of %(total)s."
+msgstr ""
+
+#: static/js/bywallet.js:12
+msgid "By wallet"
+msgstr ""
+
+#: static/js/bywallet.js:15
+msgid ""
+"By wallet is part of the Asastatser, Professional and Cluster subscriptions."
+msgstr ""
+
+#: static/js/bywallet.js:17
+msgid "Wallet values are unavailable right now."
+msgstr ""
+
+#: static/js/bywallet.js:21
+msgid ""
+"Each wallet is valued on its own, so together they can differ slightly from "
+"the bundle total."
+msgstr ""
+
+#: static/js/bywallet.js:204
+msgid "Valuing the first wallet…"
+msgstr ""
+
+#: static/js/bywallet.js:213
+#, javascript-format
+msgid "%s could not be valued."
+msgid_plural "%s could not be valued."
+msgstr[0] ""
+msgstr[1] ""
+
+#: static/js/bywallet.js:215
+msgid "The first %(count)s of %(total)s addresses."
+msgstr ""
+
+#: static/js/bywallet.js:228
+msgid "See subscriptions."
+msgstr ""
+
+#: static/js/bywallet.js:246
+msgid "Valued %(done)s of %(count)s wallets…"
+msgstr ""
+
+#: static/js/consensus.js:16
+msgid "not participating"
+msgstr ""
+
+#: static/js/consensus.js:17
+msgid "unavailable for this page"
+msgstr ""
+
+#: static/js/consensus.js:18 static/js/staking.js:15 static/js/supply.js:14
+msgid "too many requests, try again in a minute"
+msgstr ""
+
+#: static/js/consensus.js:19 static/js/staking.js:16 static/js/supply.js:15
+msgid "unavailable right now"
+msgstr ""
+
+#: static/js/consensus.js:35
+msgid "no participation key"
+msgstr ""
+
+#: static/js/consensus.js:36
+msgid "key expired"
+msgstr ""
+
+#: static/js/consensus.js:39
+msgid "key valid ~%(days)s day (to round %(round)s)"
+msgid_plural "key valid ~%(days)s days (to round %(round)s)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: static/js/consensus.js:51
+msgid "sign in to see blocks proposed"
+msgstr ""
+
+#: static/js/consensus.js:53
+msgid "blocks proposed unavailable"
+msgstr ""
+
+#: static/js/consensus.js:56
+msgid "%(count)s blocks proposed in %(days)s day"
+msgid_plural "%(count)s blocks proposed in %(days)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: static/js/consensus.js:68
+msgid "online, earns rewards"
+msgstr ""
+
+#: static/js/consensus.js:68
+msgid "online, not eligible for rewards"
+msgstr ""
+
+#: static/js/consensus.js:70
+#, javascript-format
+msgid "%s of online stake"
+msgstr ""
+
+#: static/js/consensus.js:71
+#, javascript-format
+msgid "last proposed round %s"
+msgstr ""
+
+#: static/js/display.js:416
+msgid ", %(under)s of them under %(below)s ALGO"
+msgstr ""
+
+#: static/js/display.js:419
+#, javascript-format
+msgid ", under %s ALGO"
+msgstr ""
+
+#: static/js/display.js:420
+#, javascript-format
+msgid ", all under %s ALGO"
+msgstr ""
+
+#: static/js/display.js:444
+msgid "Unhide asset"
+msgstr ""
+
+#: static/js/display.js:444
+msgid "Hide asset"
+msgstr ""
+
+#: static/js/display.js:455
+msgid "%(count)s asset hidden (%(value)s ALGO)"
+msgid_plural "%(count)s assets hidden (%(value)s ALGO)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: static/js/display.js:466
+msgid "Hide them again"
+msgstr ""
+
+#: static/js/display.js:466
+msgid "Show"
+msgstr ""
+
+#: static/js/display.js:506
+msgid "Nothing borrowed here"
+msgstr ""
+
+#: static/js/display.js:509
+msgid "Without borrows: %(rest)s ALGO (%(borrowed)s ALGO borrowed)"
+msgstr ""
+
+#: static/js/display.js:513
+#, javascript-format
+msgid "%s ALGO borrowed"
+msgstr ""
+
+#: static/js/dynamic.js:46 static/js/dynamic.js:527 static/js/dynamic.js:534
+msgid "Allocation"
+msgstr ""
+
+#: static/js/dynamic.js:47
+msgid "Top assets"
+msgstr ""
+
+#: static/js/dynamic.js:48
+msgid "Assets by value"
+msgstr ""
+
+#: static/js/dynamic.js:49
+msgid "NFT collections"
+msgstr ""
+
+#: static/js/dynamic.js:50
+msgid "NFT floor value"
+msgstr ""
+
+#: static/js/dynamic.js:377
+#, javascript-format
+msgid "Include %s"
+msgstr ""
+
+#: static/js/dynamic.js:377
+#, javascript-format
+msgid "Exclude %s"
+msgstr ""
+
+#: static/js/dynamic.js:492
+msgid "Nothing to chart for this address yet."
+msgstr ""
+
+#: static/js/emails.js:41
+msgid "Are you sure you want to remove the selected email address?"
+msgstr ""
+
+#: static/js/emails.js:42
+msgid "Are you sure you want to re-send a verification email?"
+msgstr ""
+
+#: static/js/holders.js:16
+msgid ""
+"Sign in with a Professional or Cluster subscription to see the top holders."
+msgstr ""
+
+#: static/js/holders.js:17
+msgid "Top holders come with the Professional and Cluster subscriptions."
+msgstr ""
+
+#: static/js/holders.js:18
+msgid "Nobody has looked up this asset's top holders this week."
+msgstr ""
+
+#: static/js/holders.js:19
+msgid ""
+"Finding the top holders. It can take a few minutes; this page updates by "
+"itself."
+msgstr ""
+
+#: static/js/holders.js:20
+msgid ""
+"You have looked up as many new assets as your subscription allows today."
+msgstr ""
+
+#: static/js/holders.js:21
+msgid "All your bundle slots are taken; delete a bundle to create this one."
+msgstr ""
+
+#: static/js/holders.js:22
+msgid "The top holders are not ready yet."
+msgstr ""
+
+#: static/js/holders.js:23
+msgid "Top holders are for assets, not ALGO."
+msgstr ""
+
+#: static/js/holders.js:25
+msgid "Top holders are unavailable right now."
+msgstr ""
+
+#: static/js/holders.js:27
+msgid ""
+"The accounts with the most staked in this app, as each account's page shows "
+"it. Share is of the total these accounts stake."
+msgstr ""
+
+#: static/js/holders.js:96
+#, javascript-format
+msgid "%s new asset left today"
+msgid_plural "%s new assets left today"
+msgstr[0] ""
+msgstr[1] ""
+
+#: static/js/holders.js:127
+msgid "the asset's reserve, not in circulation"
+msgstr ""
+
+#: static/js/holders.js:129
+msgid "(only part of its accounts read)"
+msgstr ""
+
+#: static/js/holders.js:132
+msgid "pool"
+msgstr ""
+
+#: static/js/holders.js:132
+msgid "(only part of its holders read)"
+msgstr ""
+
+#: static/js/holders.js:180
+msgid "Top stakers"
+msgstr ""
+
+#: static/js/holders.js:184
+msgid "Staked"
+msgstr ""
+
+#: static/js/holders.js:193
+#, javascript-format
+msgid "%s could not be read"
+msgstr ""
+
+#: static/js/holders.js:214
+msgid "No stakers found."
+msgstr ""
+
+#: static/js/holders.js:214
+msgid "No holders found."
+msgstr ""
+
+#: static/js/index.js:227
+#, javascript-format
+msgid "Bundle of %s"
+msgstr ""
+
+#: static/js/index.js:321
+#, javascript-format
+msgid "Forget %s"
+msgstr ""
+
+#: static/js/nfdnames.js:23
+msgid "Copied"
+msgstr ""
+
+#: static/js/nfdnames.js:46
+#, javascript-format
+msgid "Copy %s"
+msgstr ""
+
+#: static/js/notices.js:68
+msgid "More"
+msgstr ""
+
+#: static/js/notices.js:74
+msgid "Dismiss notice"
+msgstr ""
+
+#: static/js/optins.js:13
+msgid "Sign in to see the apps and the ALGO their opt-ins lock."
+msgstr ""
+
+#: static/js/optins.js:14
+msgid "No app opt-ins."
+msgstr ""
+
+#: static/js/optins.js:15
+msgid "Unavailable for this page."
+msgstr ""
+
+#: static/js/optins.js:16
+msgid "Too many requests, try again in a minute."
+msgstr ""
+
+#: static/js/optins.js:17
+msgid "Unavailable right now, try again later."
+msgstr ""
+
+#: static/js/optins.js:44
+msgid "Deleted app"
+msgstr ""
+
+#: static/js/optins.js:44
+msgid "Unknown app"
+msgstr ""
+
+#: static/js/optins.js:68
+msgid "%(apps)s app, %(minimum)s locked"
+msgid_plural "%(apps)s apps, %(minimum)s locked"
+msgstr[0] ""
+msgstr[1] ""
+
+#: static/js/optins.js:72
+#, javascript-format
+msgid "%s can be recovered"
+msgstr ""
+
+#: static/js/pins.js:596
+#, javascript-format
+msgid "Unpin %s"
+msgstr ""
+
+#: static/js/pins.js:724
+msgid "Now %(at)s of %(of)s."
+msgstr ""
+
+#: static/js/pricechart.js:30
+msgid "No price history for this asset yet."
+msgstr ""
+
+#: static/js/pricechart.js:31
+msgid "Too many chart requests; try again in a minute."
+msgstr ""
+
+#: static/js/pricechart.js:32
+msgid "Price history is unavailable right now."
+msgstr ""
+
+#: static/js/pricechart.js:33
+msgid "Not enough price changes in this range to draw."
+msgstr ""
+
+#: static/js/pricechart.js:229
+msgid ""
+"Thin market: the price changed in %(count)s of the last %(buckets)s hours."
+msgstr ""
+
+#: static/js/pricechart.js:230
+msgid ""
+"Thin market: the price changed in %(count)s of the last %(buckets)s days."
+msgstr ""
+
+#: static/js/showmore.js:115 static/js/toolbar.js:715
+#, javascript-format
+msgid "Show %s more collection"
+msgid_plural "Show %s more collections"
+msgstr[0] ""
+msgstr[1] ""
+
+#: static/js/showmore.js:117 static/js/toolbar.js:716
+#, javascript-format
+msgid "Show %s more asset"
+msgid_plural "Show %s more assets"
+msgstr[0] ""
+msgstr[1] ""
+
+#: static/js/showmore.js:118
+#, javascript-format
+msgid "Show %s more row"
+msgid_plural "Show %s more rows"
+msgstr[0] ""
+msgstr[1] ""
+
+#: static/js/site.js:134
+msgid "You can only swap from an address linked to your account."
+msgstr ""
+
+#: static/js/site.js:139
+msgid "Swap is not available."
+msgstr ""
+
+#: static/js/staking.js:13
+msgid "none known"
+msgstr ""
+
+#: static/js/staking.js:14
+msgid "none"
+msgstr ""
+
+#: static/js/staking.js:21
+msgid ""
+"Some of this LP token is in the wallet, earning nothing, and a farm below "
+"takes it"
+msgstr ""
+
+#: static/js/staking.js:23
+msgid "This farm no longer pays: no open farm of its name takes this LP token"
+msgstr ""
+
+#: static/js/staking.js:38
+msgid "liquidity token farm"
+msgstr ""
+
+#: static/js/staking.js:39
+msgid "liquid staking"
+msgstr ""
+
+#: static/js/staking.js:40
+msgid "staking"
+msgstr ""
+
+#: static/js/staking.js:52
+msgid "%(provider)s, %(kind)s, app %(app)s"
+msgstr ""
+
+#: static/js/supply.js:13
+msgid "unknown"
+msgstr ""
+
+#: static/js/supply.js:27
+msgid "From the asset's ARC-62 circulating supply app."
+msgstr ""
+
+#: static/js/supply.js:30
+msgid ""
+"Total supply minus the reserve address' balance (%(reserve)s) and burned "
+"tokens (%(burned)s), as ARC-62 defines it."
+msgstr ""
+
+#: static/js/toolbar.js:349
+msgid "Could not load the collections' items; press to try again"
+msgstr ""
+
+#: static/js/toolbar.js:875
+msgid "Everything this address holds, except the NFTs."
+msgstr ""
+
+#: static/js/toolbar.js:876
+msgid "Everything this address holds."
+msgstr ""
+
+#: static/js/toolbar.js:921
+msgid "Showing %(shown)s %(currency)s of %(whole)s %(currency)s"
+msgstr ""
+
+#: static/js/toolbar.js:1194
+msgid "Venues"
+msgstr ""
+
+#: static/js/toolbar.js:1257
+msgid "↓ Desc"
+msgstr ""
+
+#: static/js/toolbar.js:1257
+msgid "↑ Asc"
+msgstr ""
+
+#: static/js/toolbar.js:1275
+msgid "Showing %(shown)s of %(total)s venue."
+msgid_plural "Showing %(shown)s of %(total)s venues."
+msgstr[0] ""
+msgstr[1] ""
+
+#: static/js/toolbar.js:1276
+msgid "Showing %(shown)s of %(total)s asset."
+msgid_plural "Showing %(shown)s of %(total)s assets."
+msgstr[0] ""
+msgstr[1] ""
+
+#: static/js/watchlist.js:14
+msgid "Nothing watched yet. Add an asset by its name, unit or asset ID."
+msgstr ""
+
+#: static/js/watchlist.js:15
+msgid "Your watchlist is full; remove an asset to add another."
+msgstr ""
+
+#: static/js/watchlist.js:16
+msgid "No such asset."
+msgstr ""
+
+#: static/js/watchlist.js:18
+msgid "The watchlist is unavailable right now."
+msgstr ""
+
+#: static/js/watchlist.js:19
+msgid "no price"
+msgstr ""
+
+#: static/js/watchlist.js:96
+msgid "Change over 24 hours"
+msgstr ""

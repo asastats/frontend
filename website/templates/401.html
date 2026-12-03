@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+{% load i18n %}{% get_current_language as html_lang %}<html lang="{{ html_lang }}">
 <head>
     <meta charset="utf-8">
-    <title>Authorization Required</title>
+    <title>{% translate "Authorization Required" %}</title>
     <meta name="description" content="{{ WEBSITE_URL }} error page">
     <meta name="keywords" content="error">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -53,7 +53,7 @@
 </head>
 
 <body>
-    <h1>Authorization Required</h1>
+    <h1>{% translate "Authorization Required" %}</h1>
 </body>
 
 </html>

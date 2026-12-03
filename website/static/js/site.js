@@ -131,12 +131,12 @@ function showSwapErrorToast() {
   var code = params.get('swap_error');
   if (code) {
     var messages = {
-      unlinked: 'You can only swap from an address linked to your account.'
+      unlinked: gettext('You can only swap from an address linked to your account.')
     };
     var notice = document.createElement('div');
     notice.className = 'alert alert-error fixed bottom-4 left-1/2 z-50 w-max max-w-[90vw] -translate-x-1/2';
     notice.setAttribute('role', 'alert');
-    notice.textContent = messages[code] || 'Swap is not available.';
+    notice.textContent = messages[code] || gettext('Swap is not available.');
     document.body.appendChild(notice);
     setTimeout(function () { notice.remove(); }, 6000);
 

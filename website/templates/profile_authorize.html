@@ -14,27 +14,27 @@
   Contracts: `id_check`, used by `functional_tests/test_profile_authorize.py`,
   and `#wallet-connect` with `data-api-base`, which the wallet bundle finds by
   id. {% endcomment %}
-{% block title %}Authorize user address - {{ WEBSITE_NAME }}{% endblock %}
-{% block description %}Authorize your public Algorand address by connecting your wallet, or with a manual 0 ALGO transaction, to receive your permission value from the ASA Stats Permission dApp.{% endblock %}
+{% block title %}{% translate "Authorize user address" %} - {{ WEBSITE_NAME }}{% endblock %}
+{% block description %}{% translate "Authorize your public Algorand address by connecting your wallet, or with a manual 0 ALGO transaction, to receive your permission value from the ASA Stats Permission dApp." %}{% endblock %}
 {% block keywords %}account,authorization,wallet,connect,public,Algorand address,permission,Permission dApp{% endblock %}
-{% block profile_title %}Algorand/EVM address authorization{% endblock %}
+{% block profile_title %}{% translate "Algorand/EVM address authorization" %}{% endblock %}
 {% block profile_content %}
 <div class="space-y-4">
 
   {% comment %} ---- what is being authorized ---- {% endcomment %}
   <section class="rounded-box border border-base-300 bg-base-100">
     <div class="border-b border-base-300 px-5 py-4">
-      <h2 class="text-base font-medium">Address to authorize</h2>
+      <h2 class="text-base font-medium">{% translate "Address to authorize" %}</h2>
     </div>
     <div class="px-5 py-5">
       <div class="flex items-start gap-2">
-        <code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">{{ user.profile.address }}</code><button type="button" class="copy btn btn-ghost btn-sm" title="Copy address" aria-label="Copy address">&#128203;</button>
+        <code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">{{ user.profile.address }}</code><button type="button" class="copy btn btn-ghost btn-sm" title="{% translate 'Copy address' %}" aria-label="{% translate 'Copy address' %}">&#128203;</button>
       </div>
       <p class="mt-3 max-w-prose text-sm text-base-content/60">
-        Authorizing proves the address is yours. Once it is, the ASA Stats
-        Permission dApp reads your token holding and sets your tier. Connect the
-        wallet below, or use the manual transaction if your wallet cannot
-        connect here.
+        {% blocktranslate trimmed %}Authorizing proves the address is yours. Once it is, the ASA Stats
+Permission dApp reads your token holding and sets your tier. Connect the
+wallet below, or use the manual transaction if your wallet cannot
+connect here.{% endblocktranslate %}
       </p>
     </div>
   </section>
@@ -44,7 +44,7 @@
   {% comment %} ---- route one: connect ---- {% endcomment %}
   <section class="rounded-box border border-base-300 bg-base-100">
     <div class="border-b border-base-300 px-5 py-4">
-      <h2 class="text-base font-medium">Connect a wallet</h2>
+      <h2 class="text-base font-medium">{% translate "Connect a wallet" %}</h2>
     </div>
     <div class="space-y-5 px-5 py-5">
       <div id="wallet-connect" data-api-base="/api/v2/wallet">
@@ -60,26 +60,26 @@
      page. {% endcomment %}
   <details class="rounded-box border border-base-300 bg-base-100">
     <summary class="cursor-pointer px-5 py-4 text-base font-medium">
-      Authorize with a manual transaction instead
+      {% translate "Authorize with a manual transaction instead" %}
     </summary>
     <div class="space-y-4 border-t border-base-300 px-5 py-5">
       <div>
         <p class="max-w-prose text-sm text-base-content/70">
-          Send a 0 ALGO transaction from your address to the ASA Stats
-          Administration pool address:
+          {% blocktranslate trimmed %}Send a 0 ALGO transaction from your address to the ASA Stats
+Administration pool address:{% endblocktranslate %}
         </p>
         <div class="mt-2 flex items-start gap-2">
-          <code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">E7TR4BUASOGSHRRE2IBUHTHSNZGKU2DQDU5UF77L7VBITNVQGW5SCMS7OI</code><button type="button" class="copy btn btn-ghost btn-sm" title="Copy pool address" aria-label="Copy Administration pool address">&#128203;</button>
+          <code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">E7TR4BUASOGSHRRE2IBUHTHSNZGKU2DQDU5UF77L7VBITNVQGW5SCMS7OI</code><button type="button" class="copy btn btn-ghost btn-sm" title="{% translate 'Copy pool address' %}" aria-label="{% translate 'Copy Administration pool address' %}">&#128203;</button>
         </div>
       </div>
 
       <div>
         <p class="max-w-prose text-sm text-base-content/70">
-          So we can identify you, put this text in the transaction's
-          <strong>note</strong> field:
+          {% blocktranslate trimmed %}So we can identify you, put this text in the transaction's
+          <strong>note</strong> field:{% endblocktranslate %}
         </p>
         <div class="mt-2 flex items-start gap-2">
-          <code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">{{ user.profile.address_authorization_note|lower }}</code><button type="button" class="copy btn btn-ghost btn-sm" title="Copy note" aria-label="Copy the transaction note">&#128203;</button>
+          <code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">{{ user.profile.address_authorization_note|lower }}</code><button type="button" class="copy btn btn-ghost btn-sm" title="{% translate 'Copy note' %}" aria-label="{% translate 'Copy the transaction note' %}">&#128203;</button>
         </div>
       </div>
 
@@ -90,22 +90,22 @@
       <div>
         <img class="h-auto w-full max-w-[220px] rounded-box border border-base-300 bg-base-100 p-2"
              src="{% static 'img/admpool-qrcode.png' %}"
-             alt="QR code of the ASA Stats Administration pool address">
+             alt="{% translate 'QR code of the ASA Stats Administration pool address' %}">
       </div>
 
       <div class="flex flex-wrap items-center gap-3">
-        <a class="btn btn-primary" href="{% url 'profile_authorize_check' %}" id="id_check">Check transaction</a>
-        <p class="text-xs text-base-content/60">Click once the transaction is confirmed on the blockchain.</p>
+        <a class="btn btn-primary" href="{% url 'profile_authorize_check' %}" id="id_check">{% translate "Check transaction" %}</a>
+        <p class="text-xs text-base-content/60">{% translate "Click once the transaction is confirmed on the blockchain." %}</p>
       </div>
     </div>
   </details>
 
   <div>
-    <a class="btn btn-ghost" href="{% url 'profile' %}">Back</a>
+    <a class="btn btn-ghost" href="{% url 'profile' %}">{% translate "Back" %}</a>
   </div>
 </div>
 {% endblock %}
-{% block breadcrumbs %}<a class="link link-hover" href="{% url 'home' %}">Home</a> &rsaquo; <a class="link link-hover" href="{% url 'profile' %}">Profile</a> &rsaquo; Authorize&nbsp;address{% endblock %}
+{% block breadcrumbs %}<a class="link link-hover" href="{% url 'home' %}">{% translate "Home" %}</a> &rsaquo; <a class="link link-hover" href="{% url 'profile' %}">{% translate "Profile" %}</a> &rsaquo; {% translate "Authorize&nbsp;address" %}{% endblock %}
 {% block otherfooter %}
   <span id="id-wallet-flags" data-wallet-test="{% if wallet_test_mode %}1{% endif %}" hidden></span>
   <script src="{% static 'js/profile-authorize.js' %}"></script>

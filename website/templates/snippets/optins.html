@@ -1,13 +1,13 @@
-{% load core_extras %}
+{% load i18n %}{% load core_extras %}
 {% comment %} `optins.js` loads it on first open (signed-in readers; the endpoint
    checks) and clones the templates; it swaps the URL's trailing `0/` for each
    address index. Classes here, where Tailwind scans. {% endcomment %}
 {% if is_bundle %}{% url 'optins' bundle|bundle_hash 0 as optins_url %}{% elif address %}{% url 'optins' address.0 0 as optins_url %}{% endif %}
 {% if optins_url %}
 <details id="optins" class="mt-6 rounded-box border border-base-300 bg-base-100" data-optins="{{ optins_url }}">
-  <summary class="cursor-pointer px-5 py-4 text-base font-medium">Applications <span class="text-sm text-base-content/60" data-optins-total></span></summary>
+  <summary class="cursor-pointer px-5 py-4 text-base font-medium">{% translate "Applications" %} <span class="text-sm text-base-content/60" data-optins-total></span></summary>
   <div class="px-5 pb-4">
-    <p class="text-sm text-base-content/60" data-optins-note>Apps {% if is_bundle %}these addresses have{% else %}this address has{% endif %} opted in to, and the ALGO each opt-in locks.</p>
+    <p class="text-sm text-base-content/60" data-optins-note>{% if is_bundle %}{% translate "Apps these addresses have opted in to, and the ALGO each opt-in locks." %}{% else %}{% translate "Apps this address has opted in to, and the ALGO each opt-in locks." %}{% endif %}</p>
     <div data-optins-rows></div>
   </div>
   <template id="optins-address">

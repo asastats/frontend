@@ -1,4 +1,5 @@
 {% extends 'base.html' %}{% load static %}{% load core_extras %}{% load partials %}{% load l10n %}
+{% load i18n %}
 {% comment %}
   The address page, design 1.
 
@@ -69,7 +70,7 @@
   <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl"
       data-totalnftfloor="{{ consolidated.nftfloor|unlocalize }}"
       data-holdings="{{ live_holdings }}">
-    <span class="sr-only">Total value:</span>
+    <span class="sr-only">{% translate "Total value:" %}</span>
     {% partialdef classicband inline %}
     <span id="id-band-classic" {% if oob %}hx-swap-oob="true" {% endif %}class="tooltip" data-tip='{% fiat_figure band.totalusdc fiat "2g" %} {{ fiat.code|default:"USD" }} ({% fiat_figure band.pricealgo fiat "2g" %} {{ fiat.code|default:"USD" }}/ALGO)'>
       {% comment %} **Quoted, every one of them.** An unquoted attribute whose
@@ -98,11 +99,11 @@
   {% comment %} `nfdnames.js` puts a name after each `data-nfd-address` element. {% endcomment %}
   {% if is_bundle %}
     <div class="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-sm" data-nfd-url="{% url 'nfd_names' bundle|bundle_hash %}" data-nfd-class="link link-hover opacity-70">
-    {% for addr in bundle %}<a class="link link-hover" href="{% url 'address' addr %}" target="_blank" title="Open address {{ addr }}" data-nfd-address="{{ addr }}">{{ addr|short_address }}</a>{% endfor %}
+    {% for addr in bundle %}<a class="link link-hover" href="{% url 'address' addr %}" target="_blank" title="{% blocktranslate with address=addr %}Open address {{ address }}{% endblocktranslate %}" data-nfd-address="{{ addr }}">{{ addr|short_address }}</a>{% endfor %}
     </div>
   {% else %}
     <p class="mt-3 truncate text-sm" data-nfd-url="{% url 'nfd_names' address.0 %}" data-nfd-class="link link-hover opacity-70 ml-2">
-      <a class="link link-hover" href="{% explorer_url 'address' address.0 %}" target="_blank" title="Open address in {% explorer_name %}" data-nfd-address="{{ address.0 }}">{{ address.0 }}</a>
+      <a class="link link-hover" href="{% explorer_url 'address' address.0 %}" target="_blank" title="{% explorer_name as explorer %}{% blocktranslate %}Open address in {{ explorer }}{% endblocktranslate %}" data-nfd-address="{{ address.0 }}">{{ address.0 }}</a>
     </p>
   {% endif %}
 
@@ -115,32 +116,32 @@
       {% with historic=bundle|historic_data %}
       {% if deployment_capabilities.permission|export_capability:historic.1 %}
         {% if user.profile|historic_access:historic.1 and request|widget_shown:'historic' %}
-        <a class="btn btn-outline btn-sm" href="{% url 'historic' historic.0 %}" target="_blank" title="Process and show historic data for address(es)">Historic data</a>
+        <a class="btn btn-outline btn-sm" href="{% url 'historic' historic.0 %}" target="_blank" title="{% translate 'Process and show historic data for address(es)' %}">{% translate "Historic data" %}</a>
         {% endif %}
         {% if user.profile|pnl_access:historic.1 and request|widget_shown:'pnl' %}
-        <a class="btn btn-sm {% if pnl_ready %}btn-primary{% else %}btn-outline{% endif %}" href="{% url 'pnl' historic.0 %}" target="_blank" title="{% if pnl_ready %}Profit and loss report is ready{% elif processing_pnl %}Your profit and loss report is being processed{% else %}Profit and loss for address(es){% endif %}">{% if pnl_ready %}Profit and loss ready{% elif processing_pnl %}Profit and loss: processing{% else %}Profit and loss{% endif %}</a>
+        <a class="btn btn-sm {% if pnl_ready %}btn-primary{% else %}btn-outline{% endif %}" href="{% url 'pnl' historic.0 %}" target="_blank" title="{% if pnl_ready %}Profit and loss report is ready{% elif processing_pnl %}Your profit and loss report is being processed{% else %}Profit and loss for address(es){% endif %}">{% if pnl_ready %}{% translate "Profit and loss ready" %}{% elif processing_pnl %}{% translate "Profit and loss: processing" %}{% else %}{% translate "Profit and loss" %}{% endif %}</a>
         {% endif %}
         {% if user.profile|export_access:historic.1 %}
         <a class="btn btn-sm {% if report_available and not report_downloaded %}btn-primary{% else %}btn-outline{% endif %}"
           href="{% url 'export_bundle' bundle|bundle_hash %}"
           title="{% if report_available %}Download CSV file{% else %}Create and download CSV file{% endif %}">
-          {% if report_available %}Download processed CSV files{% else %}CSV export{% endif %}</a>
+          {% if report_available %}{% translate "Download processed CSV files" %}{% else %}{% translate "CSV export" %}{% endif %}</a>
         {% endif %}
       {% endif %}
       {% endwith %}
     {% else %}
       {% if deployment_capabilities.permission|export_capability:1 %}
         {% if user.profile|historic_access:1 and request|widget_shown:'historic' %}
-        <a class="btn btn-outline btn-sm" href="{% url 'historic' address.0 %}" target="_blank" title="Process and show historic data for address(es)">Historic data</a>
+        <a class="btn btn-outline btn-sm" href="{% url 'historic' address.0 %}" target="_blank" title="{% translate 'Process and show historic data for address(es)' %}">{% translate "Historic data" %}</a>
         {% endif %}
         {% if user.profile|pnl_access:1 and request|widget_shown:'pnl' %}
-        <a class="btn btn-sm {% if pnl_ready %}btn-primary{% else %}btn-outline{% endif %}" href="{% url 'pnl' address.0 %}" target="_blank" title="{% if pnl_ready %}Profit and loss report is ready{% elif processing_pnl %}Your profit and loss report is being processed{% else %}Profit and loss for address(es){% endif %}">{% if pnl_ready %}Profit and loss ready{% elif processing_pnl %}Profit and loss: processing{% else %}Profit and loss{% endif %}</a>
+        <a class="btn btn-sm {% if pnl_ready %}btn-primary{% else %}btn-outline{% endif %}" href="{% url 'pnl' address.0 %}" target="_blank" title="{% if pnl_ready %}Profit and loss report is ready{% elif processing_pnl %}Your profit and loss report is being processed{% else %}Profit and loss for address(es){% endif %}">{% if pnl_ready %}{% translate "Profit and loss ready" %}{% elif processing_pnl %}{% translate "Profit and loss: processing" %}{% else %}{% translate "Profit and loss" %}{% endif %}</a>
         {% endif %}
         {% if user.profile|export_access:1 %}
         <a class="btn btn-sm {% if report_available and not report_downloaded %}btn-primary{% else %}btn-outline{% endif %}"
           href="{% url 'export_address' address.0 %}"
           title="{% if report_available %}Download CSV file{% else %}Create and download CSV file{% endif %}">
-          {% if report_available %}Download processed CSV file{% else %}CSV export{% endif %}</a>
+          {% if report_available %}{% translate "Download processed CSV file" %}{% else %}{% translate "CSV export" %}{% endif %}</a>
         {% endif %}
       {% endif %}
     {% endif %}
@@ -149,7 +150,7 @@
       cache entry is not, and it keeps its own styling: like Swap it opens a
       modal rather than going anywhere. {% endcomment %}
     <span id="id-dustsweep-slot"></span>
-    {% if account_info.online %}<span class="badge badge-success badge-outline" title="{% if is_bundle %}One or more addresses are{% else %}Address is{% endif %} participating in Algorand consensus">Online</span>{% endif %}
+    {% if account_info.online %}<span class="badge badge-success badge-outline" title="{% if is_bundle %}One or more addresses are{% else %}Address is{% endif %} participating in Algorand consensus">{% translate "Online" %}</span>{% endif %}
   </div>
 
   {% comment %} `status` rather than `alert`: worth announcing once the reader
@@ -161,7 +162,7 @@
   {% endif %}
   {# The cache key carries `direct_prices`. #}
   {% if direct_prices %}
-    <p class="mt-2 text-sm text-base-content/70">Priced from direct ALGO pools only. <a class="link" href="{% url 'profile_settings' %}#id-section-directprices">Change</a></p>
+    <p class="mt-2 text-sm text-base-content/70">{% translate "Priced from direct ALGO pools only." %} <a class="link" href="{% url 'profile_settings' %}#id-section-directprices">{% translate "Change" %}</a></p>
   {% endif %}
   {# Filled by `display.js` when the reader leaves borrows out. #}
   <p class="borrow-note mt-2 text-sm text-base-content/70" hidden></p>
@@ -180,35 +181,35 @@
       data-stable={{ consolidated.stable }}>
       <div class="grid grid-cols-2 gap-4 text-center sm:grid-cols-4 xl:grid-cols-7">
         <div class="cons">
-          <span class="cons-text block text-xs uppercase tracking-wide opacity-60">Balance</span>
+          <span class="cons-text block text-xs uppercase tracking-wide opacity-60">{% translate "Balance" %}</span>
            <span class="cons-value val font-medium tooltip-bottom" data-band="balance" data-val="{{ consolidated.balance|unlocalize }}">{{ consolidated.balance|floatformat:"2g" }} ALGO</span>
         </div>
         <div class="cons">
-          <span class="cons-text block text-xs uppercase tracking-wide opacity-60">Staked</span>
+          <span class="cons-text block text-xs uppercase tracking-wide opacity-60">{% translate "Staked" %}</span>
            <span class="cons-value val font-medium tooltip-bottom" data-band="staked" data-val="{{ consolidated.staked|unlocalize }}">{{ consolidated.staked|floatformat:"2g" }} ALGO</span>
         </div>
         <div class="cons">
-          <span class="cons-text block text-xs uppercase tracking-wide opacity-60">Liquidity</span>
+          <span class="cons-text block text-xs uppercase tracking-wide opacity-60">{% translate "Liquidity" %}</span>
            <span class="cons-value val font-medium tooltip-bottom" data-band="liquidity" data-val="{{ consolidated.liquidity|unlocalize }}">{{ consolidated.liquidity|floatformat:"2g" }} ALGO</span>
         </div>
         <div class="cons">
-          <span class="cons-text block text-xs uppercase tracking-wide opacity-60">DeFi</span>
+          <span class="cons-text block text-xs uppercase tracking-wide opacity-60">{% translate "DeFi" %}</span>
            <span class="cons-value val font-medium tooltip-bottom" data-band="defi" data-val="{{ consolidated.defi|unlocalize }}">{{ consolidated.defi|floatformat:"2g" }} ALGO</span>
         </div>
         <div class="cons">
-          <span class="cons-text block text-xs uppercase tracking-wide opacity-60">Stable &amp; wrapped</span>
+          <span class="cons-text block text-xs uppercase tracking-wide opacity-60">{% translate "Stable &amp; wrapped" %}</span>
            <span class="cons-value val font-medium tooltip-bottom" data-band="stable" data-val="{{ consolidated.stable|unlocalize }}">{{ consolidated.stable|floatformat:"2g" }} ALGO</span>
         </div>
         <div class="cons">
-          <span class="cons-text block text-xs uppercase tracking-wide opacity-60">NFT estimated</span>
+          <span class="cons-text block text-xs uppercase tracking-wide opacity-60">{% translate "NFT estimated" %}</span>
            <span class="cons-value val font-medium tooltip-bottom" data-band="nft" data-val="{{ total.nft|unlocalize }}">{{ total.nft|floatformat:"2g" }} ALGO</span>
         </div>
         <div class="cons">
-          <span class="cons-text block text-xs uppercase tracking-wide opacity-60">NFT floor</span>
+          <span class="cons-text block text-xs uppercase tracking-wide opacity-60">{% translate "NFT floor" %}</span>
            <span class="cons-value val font-medium tooltip-bottom" data-band="nftfloor" data-val="{{ consolidated.nftfloor|unlocalize }}">{{ consolidated.nftfloor|floatformat:"2g" }} ALGO</span>
         </div>
       </div>
-      <p class="cons-expand mt-3 text-center text-xs opacity-50 group-open:hidden">Click totals to show charts</p>
+      <p class="cons-expand mt-3 text-center text-xs opacity-50 group-open:hidden">{% translate "Click totals to show charts" %}</p>
     </summary>
 
     <div id="id-cons-body" class="item-body consolidated border-t border-base-300 p-4">
@@ -241,22 +242,22 @@
       {% if is_bundle %}
   <div class="bywallet mt-4" data-bywallet-url="{% url 'bundle_wallet' bundle|bundle_hash 0 %}" data-bywallet-layout="classic" data-subscriptions-url="{% url 'subscriptions' %}">
     {% comment %} `bywallet.js` binds to these classes; the URL ends in index 0, trimmed by the script. {% endcomment %}
-    <button type="button" class="bywallet-load btn btn-sm btn-outline">By wallet</button>
+    <button type="button" class="bywallet-load btn btn-sm btn-outline">{% translate "By wallet" %}</button>
     <div class="grid gap-6 md:grid-cols-2"><div class="bywallet-chart chart-container"></div></div>
     <p class="bywallet-note mt-2 text-xs opacity-60"></p>
   </div>
   <div class="byaddress mt-4" data-byaddress-url="{% url 'bundle_wallet' bundle|bundle_hash 0 %}">
     {% comment %} `byaddress.js` binds to these classes; the URL ends in index 0, trimmed by the script. {% endcomment %}
-    <button type="button" class="byaddress-load btn btn-sm btn-outline">By address</button>
-    <button type="button" class="byaddress-csv btn btn-sm btn-outline" hidden>Download CSV</button>
+    <button type="button" class="byaddress-load btn btn-sm btn-outline">{% translate "By address" %}</button>
+    <button type="button" class="byaddress-csv btn btn-sm btn-outline" hidden>{% translate "Download CSV" %}</button>
     <div class="byaddress-table mt-2 overflow-x-auto"></div>
     <p class="byaddress-note mt-2 text-xs opacity-60"></p>
   </div>
   {% endif %}
       <div class="floor mt-4 text-right">
-        <label class="inline-flex cursor-pointer items-center gap-2 text-sm" title="Show NFT floor values pie chart">
+        <label class="inline-flex cursor-pointer items-center gap-2 text-sm" title="{% translate 'Show NFT floor values pie chart' %}">
           <input class="checkbox checkbox-sm" type="checkbox">
-          <span>NFT floor chart</span>
+          <span>{% translate "NFT floor chart" %}</span>
         </label>
       </div>
     </div>
@@ -269,19 +270,19 @@
 {% endcomment %}
 <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-box border border-base-300 bg-base-100 p-3">
   <div class="filter">
-    <input class="input input-sm w-full max-w-xs" placeholder="Filter" id="filter" type="text">
+    <input class="input input-sm w-full max-w-xs" placeholder="{% translate 'Filter' %}" id="filter" type="text">
   </div>
   <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
     <div class="totalnonft flex items-center">
-      <label class="inline-flex cursor-pointer items-center gap-2" title="Show total value without NFTs">
+      <label class="inline-flex cursor-pointer items-center gap-2" title="{% translate 'Show total value without NFTs' %}">
         <input class="checkbox checkbox-sm" type="checkbox">
-        <span>Total without NFTs</span>
+        <span>{% translate "Total without NFTs" %}</span>
       </label>
     </div>
     <div class="refresh flex items-center gap-2">
-      <label class="inline-flex cursor-pointer items-center gap-2" title="Reload this page about once a minute, waiting for a pause if you are reading">
+      <label class="inline-flex cursor-pointer items-center gap-2" title="{% translate 'Reload this page about once a minute, waiting for a pause if you are reading' %}">
         <input class="checkbox checkbox-sm" type="checkbox">
-        <span>Auto-refresh</span>
+        <span>{% translate "Auto-refresh" %}</span>
       </label>
     </div>
     <div class="switch flex items-center">
@@ -296,29 +297,29 @@
      (and the live refresh badge it receives) stays one line. `display.js`
      binds the `dc-` ids and sets their state on load. {% endcomment %}
   <div class="flex w-full flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-    <label class="inline-flex cursor-pointer items-center gap-2" title="Replace every figure on this page with dots">
+    <label class="inline-flex cursor-pointer items-center gap-2" title="{% translate 'Replace every figure on this page with dots' %}">
       <input class="checkbox checkbox-sm" type="checkbox" id="dc-mask">
-      <span>Mask values</span>
+      <span>{% translate "Mask values" %}</span>
     </label>
-    <label class="inline-flex cursor-pointer items-center gap-2" title="Abbreviate large totals, such as 11.4M">
+    <label class="inline-flex cursor-pointer items-center gap-2" title="{% translate 'Abbreviate large totals, such as 11.4M' %}">
       <input class="checkbox checkbox-sm" type="checkbox" id="dc-short">
-      <span>Short totals</span>
+      <span>{% translate "Short totals" %}</span>
     </label>
-    <label class="inline-flex cursor-pointer items-center gap-2" title="Show the total in the browser tab">
+    <label class="inline-flex cursor-pointer items-center gap-2" title="{% translate 'Show the total in the browser tab' %}">
       <input class="checkbox checkbox-sm" type="checkbox" id="dc-title">
-      <span>Total in tab</span>
+      <span>{% translate "Total in tab" %}</span>
     </label>
-    <label class="inline-flex cursor-pointer items-center gap-2" title="Also show the total without borrowed positions">
+    <label class="inline-flex cursor-pointer items-center gap-2" title="{% translate 'Also show the total without borrowed positions' %}">
       <input class="checkbox checkbox-sm" type="checkbox" id="dc-noborrow">
-      <span>Without borrows</span>
+      <span>{% translate "Without borrows" %}</span>
     </label>
-    <label class="inline-flex items-center gap-2" title="Hide assets worth less than this, in ALGO">
-      <span>Hide under</span>
+    <label class="inline-flex items-center gap-2" title="{% translate 'Hide assets worth less than this, in ALGO' %}">
+      <span>{% translate "Hide under" %}</span>
       <input class="input input-sm w-24" type="number" min="0" step="any" inputmode="decimal" id="dc-below" placeholder="0">
       <span>ALGO</span>
     </label>
-    <label class="inline-flex items-center gap-2" title="With live refresh, flash a row whose value moves more than this; 0 turns it off">
-      <span>Flash moves over</span>
+    <label class="inline-flex items-center gap-2" title="{% translate 'With live refresh, flash a row whose value moves more than this; 0 turns it off' %}">
+      <span>{% translate "Flash moves over" %}</span>
       <input class="input input-sm w-24" type="number" min="0" max="100" step="any" inputmode="decimal" id="dc-flash" placeholder="2">
       <span>%</span>
     </label>
@@ -331,7 +332,7 @@
 {% if account.nftcollections %}{% include "snippets/nfts.html" with nftcollections=account.nftcollections nft_colors=nft_colors %}{% endif %}
 {% include "snippets/nonval.html" with notevals=account.notevals %}
 
-<a id="scroll-to-top" class="btn btn-circle btn-primary fixed bottom-6 right-6 z-20 opacity-0 transition-opacity [&.visible]:opacity-100" aria-label="Scroll to top" role="button">
+<a id="scroll-to-top" class="btn btn-circle btn-primary fixed bottom-6 right-6 z-20 opacity-0 transition-opacity [&.visible]:opacity-100" aria-label="{% translate 'Scroll to top' %}" role="button">
   <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M12 19V5M5 12l7-7 7 7"/>
   </svg>

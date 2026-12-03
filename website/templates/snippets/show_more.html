@@ -1,4 +1,4 @@
-{% comment %} Reveals the rows the load-more rule folded away.
+{% load i18n %}{% comment %} Reveals the rows the load-more rule folded away.
    
    Context: hidden (how many rows the next press reveals), noun (what they
    are, plural).
@@ -24,7 +24,7 @@
 <div class="mt-3 text-center"{% if hide %} hidden{% endif %}>
   <button type="button" class="btn btn-ghost btn-sm show-more" data-show-more
           data-noun="{{ noun }}" aria-expanded="false">
-    <span class="show-more-open">Show {{ hidden }} more {{ noun }}</span>
-    <span class="show-more-close">Show fewer {{ noun }}</span>
+    <span class="show-more-open">{% if noun == "collections" %}{% blocktranslate count counter=hidden|default:0 %}Show {{ counter }} more collection{% plural %}Show {{ counter }} more collections{% endblocktranslate %}{% else %}{% blocktranslate count counter=hidden|default:0 %}Show {{ counter }} more asset{% plural %}Show {{ counter }} more assets{% endblocktranslate %}{% endif %}</span>
+    <span class="show-more-close">{% if noun == "collections" %}{% translate "Show fewer collections" %}{% else %}{% translate "Show fewer assets" %}{% endif %}</span>
   </button>
 </div>

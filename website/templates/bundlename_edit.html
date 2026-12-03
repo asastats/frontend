@@ -2,7 +2,7 @@
 {% load i18n %}
 {% load core_extras %}
 {% block title %}{{ bundlename.name }} - {{ WEBSITE_NAME }}{% endblock %}
-{% block description %}{{ bundlename.name }} - edit bundle name and related addresses.{% endblock %}
+{% block description %}{% blocktranslate with bundle=bundlename.name %}{{ bundle }} - edit bundle name and related addresses.{% endblocktranslate %}{% endblock %}
 {% block keywords %}bundle name,edit bundle name,input{% endblock %}
 {% block page_header %}{{ bundlename.name }}{% endblock %}
 
@@ -14,11 +14,11 @@
 <section class="mt-4 rounded-box border border-base-300 bg-base-100">
   <div class="flex flex-wrap gap-x-8 gap-y-2 px-5 py-4 text-sm">
     <div>
-      <span class="text-base-content/60">Created</span>
+      <span class="text-base-content/60">{% translate "Created" %}</span>
       <div id="id_created">{{ bundlename.short_created }}</div>
     </div>
     <div>
-      <span class="text-base-content/60">Modified</span>
+      <span class="text-base-content/60">{% translate "Modified" %}</span>
       <div id="id_modified">{{ bundlename.short_modified }}</div>
     </div>
   </div>
@@ -27,15 +27,15 @@
 <section class="mt-4 rounded-box border border-error/30 bg-base-100">
   <div class="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
     <p class="max-w-prose text-sm text-base-content/60">
-      Deleting a bundle removes the name and the grouping. The addresses stay on
-      the chain and can be looked up without it.
+      {% blocktranslate trimmed %}Deleting a bundle removes the name and the grouping. The addresses stay on
+the chain and can be looked up without it.{% endblocktranslate %}
     </p>
-    <a class="btn btn-outline btn-error btn-sm" href="{% url 'bundlename_delete' bundlename.name %}" id="id_delete">Delete bundle</a>
+    <a class="btn btn-outline btn-error btn-sm" href="{% url 'bundlename_delete' bundlename.name %}" id="id_delete">{% translate "Delete bundle" %}</a>
   </div>
 </section>
 {% endblock %}
-{% block bundlename_submit_text %}Update{% endblock %}
+{% block bundlename_submit_text %}{% translate "Update" %}{% endblock %}
 
 {% block active_link %}{% if element == bundlename %}aria-current="page"{% endif %}{% endblock %}
 
-{% block breadcrumbs %}<a class="link link-hover" href="{% url 'home' %}">Home</a> &rsaquo; {{ bundlename.name }}{% endblock %}
+{% block breadcrumbs %}<a class="link link-hover" href="{% url 'home' %}">{% translate "Home" %}</a> &rsaquo; {{ bundlename.name }}{% endblock %}

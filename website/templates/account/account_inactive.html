@@ -1,22 +1,22 @@
 {% extends 'account/base.html' %}
 {% load i18n %}
 {% load core_extras %}
-{% block title %}Inactive account - {{ WEBSITE_NAME }}{% endblock %}
-{% block description %}Your {{ WEBSITE_URL }} account is inactive.{% endblock %}
+{% block title %}{% translate "Inactive account" %} - {{ WEBSITE_NAME }}{% endblock %}
+{% block description %}{% blocktranslate with url=WEBSITE_URL %}Your {{ url }} account is inactive.{% endblocktranslate %}{% endblock %}
 {% block keywords %}inactive account,account,authentication{% endblock %}
-{% block page_header %}Account inactive{% endblock %}
+{% block page_header %}{% translate "Account inactive" %}{% endblock %}
 
 {% block account_already %}{% endblock %}
 
 {% block account_middle %}
 {% if user.is_active %}
-    <p>This account is active.</p>
+    <p>{% translate "This account is active." %}</p>
 {% else %}
-    <p>This account has been closed and will be permanently deleted within 7 days.</p>
+    <p>{% translate "This account has been closed and will be permanently deleted within 7 days." %}</p>
 {% endif %}
 {% include "account/snippets/bottom_buttons.html" %}
 {% endblock %}
 
 {% block breadcrumbs %}
-<a href="{% url 'home' %}">Home</a> &raquo; <a href="{% url 'profile' %}">Profile</a> &raquo; Inactive
+<a href="{% url 'home' %}">{% translate "Home" %}</a> &raquo; <a href="{% url 'profile' %}">{% translate "Profile" %}</a> &raquo; {% translate "Inactive" %}
 {% endblock %}

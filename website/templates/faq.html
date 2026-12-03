@@ -1,110 +1,111 @@
 {% extends 'base.html' %}
-{% block title %}ASA Stats - FAQ page{% endblock %}
-{% block description %}Frequently asked questions about ASA Stats project and ASASTATS token.{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "ASA Stats - FAQ page" %}{% endblock %}
+{% block description %}{% translate "Frequently asked questions about ASA Stats project and ASASTATS token." %}{% endblock %}
 {% block keywords %}{{ WEBSITE_SHORT_NAME }},Algorand,ASA,project,token,questions,answers,features,inquiries,requests{% endblock %}
 {% block content %}
 <header class="mx-auto mb-10 max-w-3xl text-center">
-  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Frequently Asked Questions</h1>
+  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{% translate "Frequently Asked Questions" %}</h1>
 </header>
 <article class="mx-auto max-w-3xl text-left">
    <div class="mt-3 space-y-4 text-base-content/80">
-    <h2 class="text-left">General Users</h2>
+    <h2 class="text-left">{% translate "General Users" %}</h2>
     <ul class="mt-4 divide-y divide-base-300 rounded-box border border-base-300 bg-base-100">
       <li class="p-4">
-      <p><strong>What is ASA Stats?</strong></p>
-      <p class="mt-2">ASA Stats is a <strong>real-time portfolio tracker</strong> for all Algorand Standard Assets (ASAs) and NFTs. It calculates live valuations, tracks assets across wallets, DeFi platforms, and smart contracts, and supports analytics via API and mobile apps.</p>
+      <p><strong>{% translate "What is ASA Stats?" %}</strong></p>
+      <p class="mt-2">{% blocktranslate trimmed %}ASA Stats is a <strong>real-time portfolio tracker</strong> for all Algorand Standard Assets (ASAs) and NFTs. It calculates live valuations, tracks assets across wallets, DeFi platforms, and smart contracts, and supports analytics via API and mobile apps.{% endblocktranslate %}</p>
       </li>
       <li class="p-4">
-      <p><strong>Is ASA Stats free?</strong></p>
-      <p class="mt-2">Yes. Basic portfolio tracking is always free — no login or wallet connection is required. Premium features are available via <strong>subscription</strong>.</p>
+      <p><strong>{% translate "Is ASA Stats free?" %}</strong></p>
+      <p class="mt-2">{% blocktranslate trimmed %}Yes. Basic portfolio tracking is always free — no login or wallet connection is required. Premium features are available via <strong>subscription</strong>.{% endblocktranslate %}</p>
       </li>
       <li class="p-4">
-      <p><strong>Do I need to connect my wallet?</strong></p>
-      <p class="mt-2">No. Simply enter any Algorand address or .algo domain to start tracking. Wallet connection is required for {% if not PURCHASE_HIDDEN %}<strong>subscription payments</strong>, <strong>governance</strong>, and{% else %}<strong>governance</strong> and{% endif %} <strong>accessing advanced user functionalities</strong>.</p>
+      <p><strong>{% translate "Do I need to connect my wallet?" %}</strong></p>
+      <p class="mt-2">{% if not PURCHASE_HIDDEN %}{% blocktranslate trimmed %}No. Simply enter any Algorand address or .algo domain to start tracking. Wallet connection is required for <strong>subscription payments</strong>, <strong>governance</strong>, and <strong>accessing advanced user functionalities</strong>.{% endblocktranslate %}{% else %}{% blocktranslate trimmed %}No. Simply enter any Algorand address or .algo domain to start tracking. Wallet connection is required for <strong>governance</strong> and <strong>accessing advanced user functionalities</strong>.{% endblocktranslate %}{% endif %}</p>
       </li>
       <li class="p-4">
-      <p><strong>What are “bundles”?</strong></p>
-      <p class="mt-2">Bundles let you <strong>group multiple addresses</strong> into one portfolio view. You can create and name bundles (e.g. “My Wallets”, “NFT Treasury”) and track them as one unit. Bundle limits depend on your subscription tier.</p>
+      <p><strong>{% translate "What are “bundles”?" %}</strong></p>
+      <p class="mt-2">{% blocktranslate trimmed %}Bundles let you <strong>group multiple addresses</strong> into one portfolio view. You can create and name bundles (e.g. “My Wallets”, “NFT Treasury”) and track them as one unit. Bundle limits depend on your subscription tier.{% endblocktranslate %}</p>
       </li>
     </ul>
    </div>
    <div class="mt-3 space-y-4 text-base-content/80">
-    <h2 class="text-left">Token Holders</h2>
+    <h2 class="text-left">{% translate "Token Holders" %}</h2>
     <ul class="mt-4 divide-y divide-base-300 rounded-box border border-base-300 bg-base-100">
       <li class="p-4">
-        <p><strong>What is the ASASTATS token used for?</strong></p>
-        <p>ASASTATS (Asset ID: 393537671) is the platform’s utility token. It’s used to:</p>
+        <p><strong>{% translate "What is the ASASTATS token used for?" %}</strong></p>
+        <p>{% translate "ASASTATS (Asset ID: 393537671) is the platform’s utility token. It’s used to:" %}</p>
         <ul class="list-disc space-y-1 pl-5">
-          {% if not PURCHASE_HIDDEN %}<li>Pay for subscriptions</li>{% endif %}
-          <li>Unlock premium features and API access</li>
-          <li>Stake for DAO governance (note: DAO access is currently closed)</li>
-          <li>Earn in the community rewards program</li>
+          {% if not PURCHASE_HIDDEN %}<li>{% translate "Pay for subscriptions" %}</li>{% endif %}
+          <li>{% translate "Unlock premium features and API access" %}</li>
+          <li>{% translate "Stake for DAO governance (note: DAO access is currently closed)" %}</li>
+          <li>{% translate "Earn in the community rewards program" %}</li>
         </ul>
       </li>
       <li class="p-4">
-        <p><strong>Is the DAO live?</strong></p>
-      <p class="mt-2">Yes. The ASA Stats DAO is active and manages treasury access and permissions. <strong>DAO membership is currently closed</strong> — it was issued to those who staked 500,000 ASASTATS over a 10-month period.</p>
+        <p><strong>{% translate "Is the DAO live?" %}</strong></p>
+      <p class="mt-2">{% blocktranslate trimmed %}Yes. The ASA Stats DAO is active and manages treasury access and permissions. <strong>DAO membership is currently closed</strong> — it was issued to those who staked 500,000 ASASTATS over a 10-month period.{% endblocktranslate %}</p>
       </li>
       <li class="p-4">
-        <p><strong>Can I still become a governor?</strong></p>
-      <p class="mt-2">Not currently. Per the <a href="https://medium.com/@asastats/dao-subscription-and-governance-staking-updates-c2d3244f4c03" target="_blank" rel="noopener" title="Read the Medium article">New DAO Seat Model</a>, new seats can only be created via DAO vote. You can still access full functionality by subscribing to the <strong>Cluster tier</strong>.</p>
+        <p><strong>{% translate "Can I still become a governor?" %}</strong></p>
+      <p class="mt-2">{% blocktranslate trimmed %}Not currently. Per the <a href="https://medium.com/@asastats/dao-subscription-and-governance-staking-updates-c2d3244f4c03" target="_blank" rel="noopener" title="Read the Medium article">New DAO Seat Model</a>, new seats can only be created via DAO vote. You can still access full functionality by subscribing to the <strong>Cluster tier</strong>.{% endblocktranslate %}</p>
       </li>
       {% if not PURCHASE_HIDDEN %}
       <li class="p-4">
-        <p><strong>Where can I buy ASASTATS?</strong></p>
-      <p class="mt-2">You can swap for ASASTATS on Algorand DEXs like <a href="https://app.pact.fi/swap?pair=ALGO:0/ASA+STATS+TOKEN:393537671" target="_blank" rel="noopener" title="Buy ASASTATS on Pact">Pact</a> or <a href="https://app.tinyman.org/swap?asset_in=0&asset_out=393537671" target="_blank" rel="noopener" title="Buy ASASTATS on Tinyman">Tinyman</a>.</p>
+        <p><strong>{% translate "Where can I buy ASASTATS?" %}</strong></p>
+      <p class="mt-2">{% blocktranslate trimmed %}You can swap for ASASTATS on Algorand DEXs like <a href="https://app.pact.fi/swap?pair=ALGO:0/ASA+STATS+TOKEN:393537671" target="_blank" rel="noopener" title="Buy ASASTATS on Pact">Pact</a> or <a href="https://app.tinyman.org/swap?asset_in=0&asset_out=393537671" target="_blank" rel="noopener" title="Buy ASASTATS on Tinyman">Tinyman</a>.{% endblocktranslate %}</p>
       </li>
       {% endif %}
     </ul>      
    </div>
   <div class="mt-3 space-y-4 text-base-content/80">
-    <h2 class="text-left">Developers</h2>
+    <h2 class="text-left">{% translate "Developers" %}</h2>
     <ul class="mt-4 divide-y divide-base-300 rounded-box border border-base-300 bg-base-100">
       <li class="p-4">
-        <p><strong>Is there an API?</strong></p>
-      <p class="mt-2">Yes. ASA Stats provides a robust v2 <strong>API</strong> for querying ASA/NFT valuations, wallet holdings, and bundle data.</p>
-      <p class="mt-2">📘 Explore → <a href="{{ WEBSITE_URL }}/api/v2/schema/swagger-ui/" target="_blank" rel="noopener" title="Visit Swagger UI index page of the ASA Stats API">Swagger UI</a> → <a href="{{ WEBSITE_URL }}/api/v2/schema/redoc/" target="_blank" rel="noopener" title="Visit Redoc index page of the ASA Stats API">Redoc</a></p>
+        <p><strong>{% translate "Is there an API?" %}</strong></p>
+      <p class="mt-2">{% blocktranslate trimmed %}Yes. ASA Stats provides a robust v2 <strong>API</strong> for querying ASA/NFT valuations, wallet holdings, and bundle data.{% endblocktranslate %}</p>
+      <p class="mt-2">{% blocktranslate trimmed with website_url=WEBSITE_URL %}📘 Explore → <a href="{{ website_url }}/api/v2/schema/swagger-ui/" target="_blank" rel="noopener" title="Visit Swagger UI index page of the ASA Stats API">Swagger UI</a> → <a href="{{ website_url }}/api/v2/schema/redoc/" target="_blank" rel="noopener" title="Visit Redoc index page of the ASA Stats API">Redoc</a>{% endblocktranslate %}</p>
       </li>
       <li class="p-4">
-        <p><strong>Can I build a desk price display?</strong></p>
-      <p class="mt-2">Yes. A small wifi screen can show an asset's price from our <strong>free price endpoints</strong>, with no key. Community member @dragmz has already built firmware for one. See the <a href="{% url 'desk_display' %}" title="How to build a desk price display">desk price display how-to</a>.</p>
+        <p><strong>{% translate "Can I build a desk price display?" %}</strong></p>
+      {% url 'desk_display' as url1 %}<p class="mt-2">{% blocktranslate trimmed %}Yes. A small wifi screen can show an asset's price from our <strong>free price endpoints</strong>, with no key. Community member @dragmz has already built firmware for one. See the <a href="{{ url1 }}" title="How to build a desk price display">desk price display how-to</a>.{% endblocktranslate %}</p>
       </li>
       <li class="p-4">
-        <p><strong>How do I get an API key?</strong></p>
-      <p class="mt-2">Subscribe at the <strong>Asastatser tier</strong> or higher, or become a DAO governor.</p>
-      <p class="mt-2">Once subscribed, log in and your <strong>API key is auto-generated</strong> based on your wallet’s permissions.</p>
+        <p><strong>{% translate "How do I get an API key?" %}</strong></p>
+      <p class="mt-2">{% blocktranslate trimmed %}Subscribe at the <strong>Asastatser tier</strong> or higher, or become a DAO governor.{% endblocktranslate %}</p>
+      <p class="mt-2">{% blocktranslate trimmed %}Once subscribed, log in and your <strong>API key is auto-generated</strong> based on your wallet’s permissions.{% endblocktranslate %}</p>
       </li>
       <li class="p-4">
-        <p><strong>Can I publish widgets or apps?</strong></p>
-      <p class="mt-2">Yes. <strong>Professional</strong> and <strong>Cluster</strong> tier users can create and submit custom widgets to integrate into ASA Stats. Approved widgets may be listed and rewarded via DAO grants or community incentives.</p>        
+        <p><strong>{% translate "Can I publish widgets or apps?" %}</strong></p>
+      <p class="mt-2">{% blocktranslate trimmed %}Yes. <strong>Professional</strong> and <strong>Cluster</strong> tier users can create and submit custom widgets to integrate into ASA Stats. Approved widgets may be listed and rewarded via DAO grants or community incentives.{% endblocktranslate %}</p>        
       </li>
     </ul>
   </div>
   <div class="mt-3 space-y-4 text-base-content/80">
-    <h2 class="text-left">Subscriptions & Access</h2>
+    <h2 class="text-left">{% translate "Subscriptions & Access" %}</h2>
     <ul class="mt-4 divide-y divide-base-300 rounded-box border border-base-300 bg-base-100">
       <li class="p-4">
-      <p><strong>How are subscriptions handled?</strong></p>
+      <p><strong>{% translate "How are subscriptions handled?" %}</strong></p>
       {% if PURCHASE_HIDDEN %}
-      <p class="mt-2">Subscriptions are managed through <strong>Subtopia smart contracts</strong> on-chain, and your wallet’s permission level is updated automatically.</p>
+      <p class="mt-2">{% blocktranslate trimmed %}Subscriptions are managed through <strong>Subtopia smart contracts</strong> on-chain, and your wallet’s permission level is updated automatically.{% endblocktranslate %}</p>
       {% else %}
-      <p class="mt-2">Subscriptions are powered by <strong>ASASTATS tokens</strong> and managed through <strong>Subtopia smart contracts</strong> on-chain.</p>
-      <p class="mt-2">Once you pay for a tier, your wallet’s permission level is automatically updated.</p>
+      <p class="mt-2">{% blocktranslate trimmed %}Subscriptions are powered by <strong>ASASTATS tokens</strong> and managed through <strong>Subtopia smart contracts</strong> on-chain.{% endblocktranslate %}</p>
+      <p class="mt-2">{% translate "Once you pay for a tier, your wallet’s permission level is automatically updated." %}</p>
       {% endif %}
-      {% if not PURCHASE_HIDDEN %}<p class="mt-2">📘 View <a href="{{ WEBSITE_URL }}/subscriptions/" target="_blank" rel="noopener" title="Visit ASA Stats subscriptions page">Subscription Plans</a></p>{% endif %}      
+      {% if not PURCHASE_HIDDEN %}<p class="mt-2">{% blocktranslate trimmed with website_url=WEBSITE_URL %}📘 View <a href="{{ website_url }}/subscriptions/" target="_blank" rel="noopener" title="Visit ASA Stats subscriptions page">Subscription Plans</a>{% endblocktranslate %}</p>{% endif %}      
       </li>
       {% if not PURCHASE_HIDDEN %}
       <li class="p-4">
-      <p><strong>Can I upgrade or cancel my subscription?</strong></p>
-      <p class="mt-2">Yes. Subscriptions are month-to-month. Cancel or upgrade anytime by stopping payment or selecting a higher tier.</p>      
+      <p><strong>{% translate "Can I upgrade or cancel my subscription?" %}</strong></p>
+      <p class="mt-2">{% translate "Yes. Subscriptions are month-to-month. Cancel or upgrade anytime by stopping payment or selecting a higher tier." %}</p>      
       </li>
       {% endif %}
       <li class="p-4">
-      <p><strong>I’m stuck or found a bug. What should I do?</strong></p>
+      <p><strong>{% translate "I’m stuck or found a bug. What should I do?" %}</strong></p>
       <ul class="list-disc space-y-1 pl-5">
-        <li>First, check <a href="https://github.com/asastats/channel/issues" target="_blank" rel="noopener" title="Visit issues section in our GitHub">GitHub Issues</a> to see if it’s known</li>
-        <li>If not, create a new issue or ask in our <a href="https://discord.gg/Vjx7w7pAC7" target="_blank" rel="noopener" title="Open ASA Stats Discord channel">Discord</a>, <a href="https://www.reddit.com/r/{{ SUBREDDIT_NAME }}" target="_blank" rel="noopener" title="Visit {{ WEBSITE_NAME }} subreddit">Reddit</a>, or <a href="https://x.com/{{ X_HANDLE }}" target="_blank" rel="noopener" title="Go to the {{ WEBSITE_NAME }} X profile page">ping us on X</a>.</li>
-        <li>Verified bugs and helpful contributions may earn <strong>token rewards</strong> from the community pool</li>
+        <li>{% blocktranslate trimmed %}First, check <a href="https://github.com/asastats/channel/issues" target="_blank" rel="noopener" title="Visit issues section in our GitHub">GitHub Issues</a> to see if it’s known{% endblocktranslate %}</li>
+        <li>{% blocktranslate trimmed with subreddit_name=SUBREDDIT_NAME website_name=WEBSITE_NAME x_handle=X_HANDLE %}If not, create a new issue or ask in our <a href="https://discord.gg/Vjx7w7pAC7" target="_blank" rel="noopener" title="Open ASA Stats Discord channel">Discord</a>, <a href="https://www.reddit.com/r/{{ subreddit_name }}" target="_blank" rel="noopener" title="Visit {{ website_name }} subreddit">Reddit</a>, or <a href="https://x.com/{{ x_handle }}" target="_blank" rel="noopener" title="Go to the {{ website_name }} X profile page">ping us on X</a>.{% endblocktranslate %}</li>
+        <li>{% blocktranslate trimmed %}Verified bugs and helpful contributions may earn <strong>token rewards</strong> from the community pool{% endblocktranslate %}</li>
       </ul>      
       </li>
     </ul>

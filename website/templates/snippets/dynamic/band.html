@@ -1,4 +1,4 @@
-{% load l10n %}{% load core_extras %}
+{% load i18n %}{% load l10n %}{% load core_extras %}
 {% comment %} "Where the money is": the allocation band, its figures, and the
    charts panel underneath.
 
@@ -28,8 +28,8 @@
 <section class="band">
   <div class="band-head">
     <div>
-      <h2 class="eyebrow">Where the money is</h2>
-      <p class="band-note">Every position this address holds, by what it is doing.</p>
+      <h2 class="eyebrow">{% translate "Where the money is" %}</h2>
+      <p class="band-note">{% translate "Every position this address holds, by what it is doing." %}</p>
     </div>
     <p class="band-note num" id="band-readout"></p>
   </div>
@@ -67,8 +67,8 @@
   <details class="chart-panel" id="charts">
     <summary>
       <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-      <span>Charts</span>
-      <span class="charts-hint">the same numbers, drawn &mdash; cross a legend entry out to take it off the total</span>
+      <span>{% translate "Charts" %}</span>
+      <span class="charts-hint">{% translate "the same numbers, drawn &mdash; cross a legend entry out to take it off the total" %}</span>
     </summary>
     {% comment %} Filled by `dynamic.js` on first open. Empty in the markup on
        purpose: an SVG for six charts is a great deal of bytes to ship to every
@@ -78,13 +78,13 @@
     {% if is_bundle %}
     <div class="bywallet" data-bywallet-url="{% url 'bundle_wallet' bundle|bundle_hash 0 %}" data-bywallet-layout="dynamic" data-subscriptions-url="{% url 'subscriptions' %}">
       {% comment %} `bywallet.js` binds to these classes and draws into `#charts-grid`; the URL ends in index 0, trimmed by the script. {% endcomment %}
-      <button type="button" class="bywallet-load ghost">By wallet</button>
+      <button type="button" class="bywallet-load ghost">{% translate "By wallet" %}</button>
       <p class="bywallet-note band-note"></p>
     </div>
     <div class="byaddress" data-byaddress-url="{% url 'bundle_wallet' bundle|bundle_hash 0 %}">
       {% comment %} `byaddress.js` binds to these classes; the URL ends in index 0, trimmed by the script. {% endcomment %}
-      <button type="button" class="byaddress-load ghost">By address</button>
-      <button type="button" class="byaddress-csv ghost" hidden>Download CSV</button>
+      <button type="button" class="byaddress-load ghost">{% translate "By address" %}</button>
+      <button type="button" class="byaddress-csv ghost" hidden>{% translate "Download CSV" %}</button>
       <div class="byaddress-table"></div>
       <p class="byaddress-note band-note"></p>
     </div>

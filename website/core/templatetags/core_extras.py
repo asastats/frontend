@@ -8,6 +8,7 @@ from django.template import Library
 from django.template.defaultfilters import floatformat
 from django.utils.html import format_html, format_html_join
 from django.utils.safestring import mark_safe
+from django.utils.translation import gettext
 
 from core.appclient import widget_hidden
 from core.exportpermissions import tier_allows
@@ -521,6 +522,26 @@ def abs_value(value):
 
     except (TypeError, ValueError):
         return 0
+
+
+@register.filter
+def legs_text(legs):
+    """Return a live log event's legs as one phrase, such as "1.5 ALGO, 20 USDC".
+
+    :param legs: the event's legs, each with ``amount``, ``name`` and ``decimals``
+    :type legs: list
+    :var parts: each leg's text
+    :type parts: list
+    :return: str
+    """
+    parts = []
+    for leg in legs or []:
+        if leg.get("name") and leg.get("decimals") is not None:
+            amount = amount_repr(abs_value(leg.get("amount")), leg["decimals"])
+            parts.append(f"{amount} {leg['name']}")
+        else:
+            parts.append(gettext("an asset"))
+    return ", ".join(parts)
 
 
 @register.simple_tag

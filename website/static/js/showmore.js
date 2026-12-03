@@ -110,7 +110,13 @@
     if (label) {
       var noun = button.getAttribute("data-noun") || "rows";
       var next = Math.min(folded, batch);
-      label.textContent = "Show " + next + " more " + noun;
+      var phrase =
+        noun === "collections"
+          ? ngettext("Show %s more collection", "Show %s more collections", next)
+          : noun === "assets"
+            ? ngettext("Show %s more asset", "Show %s more assets", next)
+            : ngettext("Show %s more row", "Show %s more rows", next);
+      label.textContent = interpolate(phrase, [next]);
     }
     // Everything is showing, so the only thing left to offer is putting it back.
     button.setAttribute("aria-expanded", folded ? "false" : "true");

@@ -1,13 +1,13 @@
-{% comment %} Swapped into #id-asset-feedback-slot. site.js opens #id-asset-feedback-dialog after the swap. {% endcomment %}
+{% load i18n %}{% comment %} Swapped into #id-asset-feedback-slot. site.js opens #id-asset-feedback-dialog after the swap. {% endcomment %}
 <dialog id="id-asset-feedback-dialog" class="w-full max-w-md rounded-box border-0 bg-base-100 p-0 text-base-content">
   <form method="post" action="{% url 'asset_feedback' asset_id %}" hx-post="{% url 'asset_feedback' asset_id %}" hx-target="#id-asset-feedback-slot" hx-swap="innerHTML" class="space-y-3 p-6 text-left text-sm">
     {% csrf_token %}
     {% if topic == "staking" %}
-    <h3 class="text-lg font-semibold">Where else can {% if name %}{{ name }}{% else %}this asset{% endif %} be staked?</h3>
-    <p class="text-base-content/70">Asset {{ asset_id }}. If a pool or farm is missing from the Staking line, send us its link, and we will review it.</p>
+    <h3 class="text-lg font-semibold">{% if name %}{% blocktranslate %}Where else can {{ name }} be staked?{% endblocktranslate %}{% else %}{% translate "Where else can this asset be staked?" %}{% endif %}</h3>
+    <p class="text-base-content/70">{% blocktranslate trimmed %}Asset {{ asset_id }}. If a pool or farm is missing from the Staking line, send us its link, and we will review it.{% endblocktranslate %}</p>
     {% else %}
-    <h3 class="text-lg font-semibold">Help evaluate {% if name %}{{ name }}{% else %}this asset{% endif %}</h3>
-    <p class="text-base-content/70">Asset {{ asset_id }}. Tell us what you know, and we will review it.</p>
+    <h3 class="text-lg font-semibold">{% if name %}{% blocktranslate %}Help evaluate {{ name }}{% endblocktranslate %}{% else %}{% translate "Help evaluate this asset" %}{% endif %}</h3>
+    <p class="text-base-content/70">{% blocktranslate trimmed %}Asset {{ asset_id }}. Tell us what you know, and we will review it.{% endblocktranslate %}</p>
     {% endif %}
     {{ form.non_field_errors }}
     {% for field in form.visible_fields %}{% if field.name != "website" %}
@@ -17,14 +17,14 @@
       {% for error in field.errors %}<p class="mt-1 text-error">{{ error }}</p>{% endfor %}
     </div>
     {% endif %}{% endfor %}
-    {% if show_personal %}<p class="text-xs text-base-content/70">Leave an Algorand address to be considered for community rewards if your report helps us {% if topic == "staking" %}list a staking option{% else %}evaluate this asset{% endif %}. See our <a class="link" href="{% url 'html_file' 'auth_privacy.html' %}#asset-reports" target="_blank" rel="noopener">privacy policy</a>.</p>{% endif %}
-    <div class="hidden" aria-hidden="true"><label for="{{ form.website.id_for_label }}">Leave this empty</label>{{ form.website }}</div>
+    {% if show_personal %}<p class="text-xs text-base-content/70">{% url 'html_file' 'auth_privacy.html' as privacy_url %}{% if topic == "staking" %}{% blocktranslate trimmed %}Leave an Algorand address to be considered for community rewards if your report helps us list a staking option. See our <a class="link" href="{{ privacy_url }}#asset-reports" target="_blank" rel="noopener">privacy policy</a>.{% endblocktranslate %}{% else %}{% blocktranslate trimmed %}Leave an Algorand address to be considered for community rewards if your report helps us evaluate this asset. See our <a class="link" href="{{ privacy_url }}#asset-reports" target="_blank" rel="noopener">privacy policy</a>.{% endblocktranslate %}{% endif %}</p>{% endif %}
+    <div class="hidden" aria-hidden="true"><label for="{{ form.website.id_for_label }}">{% translate "Leave this empty" %}</label>{{ form.website }}</div>
     {{ form.started }}
     <input type="hidden" name="name" value="{{ name }}">
     <input type="hidden" name="topic" value="{{ topic }}">
     <div class="flex justify-end gap-2 pt-2">
-      <button type="button" class="btn btn-ghost btn-sm" data-asset-feedback-close>Close</button>
-      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-asset-feedback-close>{% translate "Close" %}</button>
+      <button type="submit" class="btn btn-primary btn-sm">{% translate "Send" %}</button>
     </div>
   </form>
 </dialog>

@@ -9,18 +9,18 @@
    
    `id_obtain` is kept: it is the handle for obtaining a pair.
 {% endcomment %}
-{% block title %}API token data - ASA Stats{% endblock %}
-{% block description %}This is the page where you can see and refresh your API token.{% endblock %}
+{% block title %}{% translate "API token data - ASA Stats" %}{% endblock %}
+{% block description %}{% translate "This is the page where you can see and refresh your API token." %}{% endblock %}
 {% block keywords %}account,API,API token,API token refresh,API token access{% endblock %}
-{% block profile_title %}ASA Stats API token{% endblock %}
+{% block profile_title %}{% translate "ASA Stats API token" %}{% endblock %}
 {% block profile_content %}
 <div class="space-y-4">
 
   <section class="rounded-box border border-base-300 bg-base-100">
     <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-base-300 px-5 py-4">
-      <h2 class="text-base font-medium">API tokens</h2>
+      <h2 class="text-base font-medium">{% translate "API tokens" %}</h2>
       <dl class="flex items-baseline gap-2 text-sm">
-        <dt class="text-base-content/60">Active tier</dt>
+        <dt class="text-base-content/60">{% translate "Active tier" %}</dt>
         <dd class="font-medium text-primary">{{ user.profile.tier_name|upper }}</dd>
       </dl>
     </div>
@@ -36,21 +36,21 @@
         {% endcomment %}
         {% if refresh %}
         <div>
-          <p class="mb-1 text-sm text-base-content/60" id="id_refresh_label">Refresh token</p>
+          <p class="mb-1 text-sm text-base-content/60" id="id_refresh_label">{% translate "Refresh token" %}</p>
           <div class="flex items-start gap-2">
-            <code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs" aria-labelledby="id_refresh_label">{{ refresh }}</code><button type="button" class="copy btn btn-ghost btn-sm" title="Copy refresh token" aria-label="Copy refresh token">&#128203;</button>
+            <code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs" aria-labelledby="id_refresh_label">{{ refresh }}</code><button type="button" class="copy btn btn-ghost btn-sm" title="{% translate 'Copy refresh token' %}" aria-label="{% translate 'Copy refresh token' %}">&#128203;</button>
           </div>
-          <p class="mt-1 text-xs text-base-content/60">Use this one to obtain a new access token when the current one expires.</p>
+          <p class="mt-1 text-xs text-base-content/60">{% translate "Use this one to obtain a new access token when the current one expires." %}</p>
         </div>
         {% endif %}
 
         {% if access %}
         <div>
-          <p class="mb-1 text-sm text-base-content/60" id="id_access_label">Access token</p>
+          <p class="mb-1 text-sm text-base-content/60" id="id_access_label">{% translate "Access token" %}</p>
           <div class="flex items-start gap-2">
-            <code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs" aria-labelledby="id_access_label">{{ access }}</code><button type="button" class="copy btn btn-ghost btn-sm" title="Copy access token" aria-label="Copy access token">&#128203;</button>
+            <code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs" aria-labelledby="id_access_label">{{ access }}</code><button type="button" class="copy btn btn-ghost btn-sm" title="{% translate 'Copy access token' %}" aria-label="{% translate 'Copy access token' %}">&#128203;</button>
           </div>
-          <p class="mt-1 text-xs text-base-content/60">Send this one as the <code class="text-xs">Authorization</code> header on API requests.</p>
+          <p class="mt-1 text-xs text-base-content/60">{% blocktranslate trimmed %}Send this one as the <code class="text-xs">Authorization</code> header on API requests.{% endblocktranslate %}</p>
         </div>
         {% endif %}
       {% else %}
@@ -58,17 +58,17 @@
            button.
         {% endcomment %}
         <p class="text-sm text-base-content/60">
-          You have no tokens yet. Obtaining a pair gives you a refresh token and
-          an access token for the ASA Stats API.
+          {% blocktranslate trimmed %}You have no tokens yet. Obtaining a pair gives you a refresh token and
+an access token for the ASA Stats API.{% endblocktranslate %}
         </p>
       {% endif %}
 
       <div class="flex flex-wrap items-center gap-3">
         <a class="btn btn-primary" href="{% url 'profile_api' %}?refresh=yes" id="id_obtain">
-          {% if refresh or access %}Obtain a new pair{% else %}Obtain token pair{% endif %}
+          {% if refresh or access %}{% translate "Obtain a new pair" %}{% else %}{% translate "Obtain token pair" %}{% endif %}
         </a>
         {% if refresh or access %}
-        <p class="text-xs text-base-content/60">Obtaining a new pair invalidates the tokens above.</p>
+        <p class="text-xs text-base-content/60">{% translate "Obtaining a new pair invalidates the tokens above." %}</p>
         {% endif %}
       </div>
     </div>
@@ -79,26 +79,26 @@
   {% endcomment %}
   <section class="rounded-box border border-base-300 bg-base-100" id="server-keys">
     <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-base-300 px-5 py-4">
-      <h2 class="text-base font-medium">Server keys</h2>
+      <h2 class="text-base font-medium">{% translate "Server keys" %}</h2>
       {% if server_keys_limit %}
-      <p class="text-sm text-base-content/60" id="id_server_keys_count">{{ server_keys|length }} of {{ server_keys_limit }}</p>
+      <p class="text-sm text-base-content/60" id="id_server_keys_count">{% blocktranslate trimmed with count=server_keys|length limit=server_keys_limit %}{{ count }} of {{ limit }}{% endblocktranslate %}</p>
       {% endif %}
     </div>
 
     <div class="space-y-5 px-5 py-5">
       <p class="text-sm text-base-content/60">
-        A server key does not expire. Send it as
+        {% blocktranslate trimmed %}A server key does not expire. Send it as
         <code class="text-xs">Authorization: Api-Key &lt;key&gt;</code>
-        and revoke it here when you no longer need it.
+        and revoke it here when you no longer need it.{% endblocktranslate %}
       </p>
 
       {% if new_secret %}
       <div>
-        <p class="mb-1 text-sm text-base-content/60" id="id_new_key_label">New key: {{ new_key.name }}</p>
+        <p class="mb-1 text-sm text-base-content/60" id="id_new_key_label">{% blocktranslate trimmed with name=new_key.name %}New key: {{ name }}{% endblocktranslate %}</p>
         <div class="flex items-start gap-2">
-          <code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs" aria-labelledby="id_new_key_label" id="id_new_key">{{ new_secret }}</code><button type="button" class="copy btn btn-ghost btn-sm" title="Copy server key" aria-label="Copy server key">&#128203;</button>
+          <code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs" aria-labelledby="id_new_key_label" id="id_new_key">{{ new_secret }}</code><button type="button" class="copy btn btn-ghost btn-sm" title="{% translate 'Copy server key' %}" aria-label="{% translate 'Copy server key' %}">&#128203;</button>
         </div>
-        <p class="mt-1 text-xs font-medium text-error">Copy it now. We keep only a hash, so it can't be shown again.</p>
+        <p class="mt-1 text-xs font-medium text-error">{% translate "Copy it now. We keep only a hash, so it can't be shown again." %}</p>
       </div>
       {% endif %}
 
@@ -110,13 +110,13 @@
             <p class="text-sm font-medium break-all">{{ key.name }}</p>
             <p class="text-xs text-base-content/60">
               <code class="text-xs">{{ key.shown }}&hellip;</code>
-              &middot; created {{ key.created|date:"Y-m-d" }}
-              &middot; last used {% if key.last_used %}{{ key.last_used|date:"Y-m-d" }}{% else %}never{% endif %}
+              &middot; {% blocktranslate with date=key.created|date:"Y-m-d" %}created {{ date }}{% endblocktranslate %}
+              &middot; {% if key.last_used %}{% blocktranslate with date=key.last_used|date:"Y-m-d" %}last used {{ date }}{% endblocktranslate %}{% else %}{% translate "never used" %}{% endif %}
             </p>
           </div>
           <form method="post" action="{% url 'profile_api_key_revoke' key.pk %}">
             {% csrf_token %}
-            <button type="submit" class="btn btn-ghost btn-sm" aria-label="Revoke {{ key.name }}">Revoke</button>
+            <button type="submit" class="btn btn-ghost btn-sm" aria-label="{% blocktranslate with name=key.name %}Revoke {{ name }}{% endblocktranslate %}">{% translate "Revoke" %}</button>
           </form>
         </li>
         {% endfor %}
@@ -127,26 +127,26 @@
         {% if server_keys|length < server_keys_limit %}
         <form method="post" action="{% url 'profile_api' %}" class="flex flex-wrap items-center gap-3" id="id_server_key_form">
           {% csrf_token %}
-          <label class="sr-only" for="id_server_key_name">Key name</label>
-          <input type="text" name="name" id="id_server_key_name" maxlength="{{ server_key_name_len }}" required placeholder="Key name, e.g. price bot" class="input input-sm w-full max-w-xs">
-          <button type="submit" class="btn btn-primary btn-sm">Create key</button>
+          <label class="sr-only" for="id_server_key_name">{% translate "Key name" %}</label>
+          <input type="text" name="name" id="id_server_key_name" maxlength="{{ server_key_name_len }}" required placeholder="{% translate 'Key name, e.g. price bot' %}" class="input input-sm w-full max-w-xs">
+          <button type="submit" class="btn btn-primary btn-sm">{% translate "Create key" %}</button>
         </form>
         {% else %}
-        <p class="text-xs text-base-content/60">You hold all {{ server_keys_limit }} keys your subscription allows. Revoke one to create another.</p>
+        <p class="text-xs text-base-content/60">{% blocktranslate trimmed count limit=server_keys_limit|default:0 %}You hold the {{ limit }} key your subscription allows. Revoke it to create another.{% plural %}You hold all {{ limit }} keys your subscription allows. Revoke one to create another.{% endblocktranslate %}</p>
         {% endif %}
       {% else %}
-      <p class="text-sm text-base-content/60">
-        Server keys come with
-        <a class="link" href="{% url 'subscriptions' %}">Professional and Cluster</a>
-        subscriptions.
+      {% url 'subscriptions' as url1 %}<p class="text-sm text-base-content/60">
+        {% blocktranslate trimmed %}Server keys come with
+        <a class="link" href="{{ url1 }}">Professional and Cluster</a>
+        subscriptions.{% endblocktranslate %}
       </p>
       {% endif %}
     </div>
   </section>
 
   <div>
-    <a class="btn btn-ghost" href="{% url 'profile' %}">Back</a>
+    <a class="btn btn-ghost" href="{% url 'profile' %}">{% translate "Back" %}</a>
   </div>
 </div>
 {% endblock %}
-{% block breadcrumbs %}<a class="link link-hover" href="{% url 'home' %}">Home</a> &rsaquo; <a class="link link-hover" href="{% url 'profile' %}">Profile</a> &rsaquo; API&nbsp;token{% endblock %}
+{% block breadcrumbs %}<a class="link link-hover" href="{% url 'home' %}">{% translate "Home" %}</a> &rsaquo; <a class="link link-hover" href="{% url 'profile' %}">{% translate "Profile" %}</a> &rsaquo; {% translate "API&nbsp;token" %}{% endblock %}

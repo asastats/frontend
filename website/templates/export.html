@@ -1,4 +1,5 @@
 {% extends 'base.html' %}{% load static %}{% load core_extras %}
+{% load i18n %}
 {% comment %} The CSV export page. Three states, one shell: prepare, processing,
    finished.
    
@@ -18,14 +19,14 @@
 <div class="mx-auto max-w-3xl">
   {# mb-10 is load-bearing: test_page_headers finds the page header by it. #}
   <header class="mx-auto mb-10 max-w-3xl text-center">
-    <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Export to CSV</h1>
+    <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{% translate "Export to CSV" %}</h1>
     {% if bundle %}
       <div class="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-lg">
-        {% for addr in bundle %}<a class="link link-hover" href="{% url 'export_address' addr %}" target="_blank" title="CSV report for address {{ addr }}">{{ addr|short_address }}</a>{% endfor %}
+        {% for addr in bundle %}<a class="link link-hover" href="{% url 'export_address' addr %}" target="_blank" title="{% blocktranslate %}CSV report for address {{ addr }}{% endblocktranslate %}">{{ addr|short_address }}</a>{% endfor %}
       </div>
     {% else %}
       <p class="mt-3 truncate text-lg">
-        <a class="link link-hover" href="{% explorer_url 'address' url_value %}" target="_blank" title="Open address in {% explorer_name %}">{{ address.0 }}</a>
+        <a class="link link-hover" href="{% explorer_url 'address' url_value %}" target="_blank" title="{% explorer_name as explorer %}{% blocktranslate %}Open address in {{ explorer }}{% endblocktranslate %}">{{ address.0 }}</a>
       </p>
     {% endif %}
   </header>

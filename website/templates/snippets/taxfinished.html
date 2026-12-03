@@ -1,4 +1,4 @@
-{% load core_extras %}
+{% load i18n %}{% load core_extras %}
 {% comment %} The end of the CSV export flow: what the engine found, the agreement, and
    the download.
    
@@ -14,13 +14,14 @@
 
   <div class="mt-4 space-y-1 text-center text-sm">
     {% if analysis_tax %}
-      {% if analysis_tax.non_eligible %}<p class="text-error">{{ analysis_tax.non_eligible|length }} of the specified addresses {{ analysis_tax.non_eligible|length|pluralize:"is,are" }} not eligible for processing in our engine.</p>{% endif %}
-      {% if analysis_tax.locked %}<p class="text-error">{{ analysis_tax.locked|length }} of the specified addresses {{ analysis_tax.locked|length|pluralize:"is,are" }} currently locked by another process.</p>{% endif %}
+      {% if analysis_tax.non_eligible %}<p class="text-error">{% blocktranslate count counter=analysis_tax.non_eligible|length %}{{ counter }} of the specified addresses is not eligible for processing in our engine.{% plural %}{{ counter }} of the specified addresses are not eligible for processing in our engine.{% endblocktranslate %}</p>{% endif %}
+      {% if analysis_tax.locked %}<p class="text-error">{% blocktranslate count counter=analysis_tax.locked|length %}{{ counter }} of the specified addresses is currently locked by another process.{% plural %}{{ counter }} of the specified addresses are currently locked by another process.{% endblocktranslate %}</p>{% endif %}
       {% if analysis_tax.errors or analysis_tax.unprocessed %}
-        <p class="text-error">The engine has {% if analysis_tax.errors %}thrown {{ analysis_tax.errors }} error{{ analysis_tax.errors|pluralize:"s" }}{% endif %}{% if analysis_tax.unprocessed %}{% if analysis_tax.errors %} and {% endif %}failed to process {{ analysis_tax.unprocessed }} transaction{{ analysis_tax.unprocessed|pluralize:"s" }}.{% else %}.{% endif %}</p>
+        {% if analysis_tax.errors %}<p class="text-error">{% blocktranslate count counter=analysis_tax.errors|default:0 %}The engine has thrown {{ counter }} error.{% plural %}The engine has thrown {{ counter }} errors.{% endblocktranslate %}</p>{% endif %}
+        {% if analysis_tax.unprocessed %}<p class="text-error">{% blocktranslate count counter=analysis_tax.unprocessed|default:0 %}The engine has failed to process {{ counter }} transaction.{% plural %}The engine has failed to process {{ counter }} transactions.{% endblocktranslate %}</p>{% endif %}
       {% endif %}
-      {% if analysis_tax.file_error %}<p class="text-error">{{ analysis_tax.file_error|length }} of the specified addresses resulted with the file error.</p>{% endif %}
-      {% if analysis_tax.errors or analysis_tax.unprocessed or file_error %}<p class="text-success">Our team is looking into the issue(s).</p>{% endif %}
+      {% if analysis_tax.file_error %}<p class="text-error">{% blocktranslate count counter=analysis_tax.file_error|length %}{{ counter }} of the specified addresses resulted with the file error.{% plural %}{{ counter }} of the specified addresses resulted with the file error.{% endblocktranslate %}</p>{% endif %}
+      {% if analysis_tax.errors or analysis_tax.unprocessed or file_error %}<p class="text-success">{% translate "Our team is looking into the issue(s)." %}</p>{% endif %}
     {% else %}
       <p class="text-success">No issues encountered during the process!</p>
     {% endif %}

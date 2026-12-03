@@ -1,82 +1,83 @@
 {% extends 'base.html' %}
+{% load i18n %}
 {% load l10n %}
 {% load dao_tags partials %}
-{% block title %}{{ WEBSITE_NAME }} - DAO voting session {{ s.id }}{% endblock %}
-{% block description %}ASA Stats DAO voting session {{ s.id }}: proposal, options, totals and ballots{% endblock %}
+{% block title %}{% blocktranslate with name=WEBSITE_NAME id=s.id %}{{ name }} - DAO voting session {{ id }}{% endblocktranslate %}{% endblock %}
+{% block description %}{% blocktranslate with id=s.id %}ASA Stats DAO voting session {{ id }}: proposal, options, totals and ballots{% endblocktranslate %}{% endblock %}
 {% block keywords %}{{ WEBSITE_SHORT_NAME }},Algorand,DAO,governance,voting,ASASTATS{% endblock %}
 {% block content %}
 <header class="mx-auto mb-10 max-w-3xl text-center">
-  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Session {{ s.id }}</h1>
+  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{% blocktranslate trimmed with id=s.id %}Session {{ id }}{% endblocktranslate %}</h1>
   <p class="mt-3 text-lg text-base-content/70"><span class="badge badge-outline" data-phase="{{ s.phase }}">{{ s.phase_label }}</span></p>
 </header>
 <article class="mx-auto max-w-4xl text-left">
-  <p class="text-sm"><a href="{% url 'dao_index' %}" class="link">All sessions</a> · <a href="{% url 'dao_governors' %}" class="link">Governors</a></p>
+  <p class="text-sm"><a href="{% url 'dao_index' %}" class="link">{% translate "All sessions" %}</a> · <a href="{% url 'dao_governors' %}" class="link">{% translate "Governors" %}</a></p>
 
-  <h2 id="rounds">Rounds</h2>
-  <p>Voting from round {{ s.session.start_round }} to round {{ s.session.end_round }}; the weights can be sealed from round {{ s.session.seal_round }}{% if current_round %}; now round {{ current_round }}{% endif %}.</p>
-  {% if s.phase == "upcoming" and s.to_start %}<p>Voting starts in {{ s.to_start.rounds }} rounds (about {{ s.to_start.days }} days).</p>
-  {% elif s.phase == "voting" and s.to_end %}<p>Voting ends in {{ s.to_end.rounds }} rounds (about {{ s.to_end.days }} days).</p>
-  {% elif s.phase == "weighing" and s.to_seal %}<p>Review of the weights: sealing possible in {{ s.to_seal.rounds }} rounds (about {{ s.to_seal.days }} days).</p>{% endif %}
+  <h2 id="rounds">{% translate "Rounds" %}</h2>
+  <p>{% if current_round %}{% blocktranslate trimmed with start=s.session.start_round end=s.session.end_round seal=s.session.seal_round %}Voting from round {{ start }} to round {{ end }}; the weights can be sealed from round {{ seal }}; now round {{ current_round }}.{% endblocktranslate %}{% else %}{% blocktranslate trimmed with start=s.session.start_round end=s.session.end_round seal=s.session.seal_round %}Voting from round {{ start }} to round {{ end }}; the weights can be sealed from round {{ seal }}.{% endblocktranslate %}{% endif %}</p>
+  {% if s.phase == "upcoming" and s.to_start %}{% blocktranslate count rounds=s.to_start.rounds|default:0 asvar rounds_text %}{{ rounds }} round{% plural %}{{ rounds }} rounds{% endblocktranslate %}{% blocktranslate with days=s.to_start.days asvar days_text %}about {{ days }} days{% endblocktranslate %}<p>{% blocktranslate trimmed %}Voting starts in {{ rounds_text }} ({{ days_text }}).{% endblocktranslate %}</p>
+  {% elif s.phase == "voting" and s.to_end %}{% blocktranslate count rounds=s.to_end.rounds|default:0 asvar rounds_text %}{{ rounds }} round{% plural %}{{ rounds }} rounds{% endblocktranslate %}{% blocktranslate with days=s.to_end.days asvar days_text %}about {{ days }} days{% endblocktranslate %}<p>{% blocktranslate trimmed %}Voting ends in {{ rounds_text }} ({{ days_text }}).{% endblocktranslate %}</p>
+  {% elif s.phase == "weighing" and s.to_seal %}{% blocktranslate count rounds=s.to_seal.rounds|default:0 asvar rounds_text %}{{ rounds }} round{% plural %}{{ rounds }} rounds{% endblocktranslate %}{% blocktranslate with days=s.to_seal.days asvar days_text %}about {{ days }} days{% endblocktranslate %}<p>{% blocktranslate trimmed %}Review of the weights: sealing possible in {{ rounds_text }} ({{ days_text }}).{% endblocktranslate %}</p>{% endif %}
 
-  <h2 id="proposal">Proposal</h2>
+  <h2 id="proposal">{% translate "Proposal" %}</h2>
   {% include "daovoting/_hash_badge.html" with check=proposal_check id="id-proposal-check" %}
-  <p class="text-xs break-all text-base-content/60">sha256 on chain: {{ s.session.proposal_hash }}</p>
+  <p class="text-xs break-all text-base-content/60">{% blocktranslate trimmed with proposal_hash=s.session.proposal_hash %}sha256 on chain: {{ proposal_hash }}{% endblocktranslate %}</p>
   {% if proposal_text %}
   <div class="mt-4" id="id-proposal-text">{{ proposal_text|markdown }}</div>
-  <p class="text-sm"><a href="{% url 'dao_document' s.id 'proposal.md' %}" class="link">The proposal file as published</a></p>
+  <p class="text-sm"><a href="{% url 'dao_document' s.id 'proposal.md' %}" class="link">{% translate "The proposal file as published" %}</a></p>
   {% endif %}
 
-  <h2 id="weights">How weights are counted</h2>
-  <p>A seat's weight is the smaller of its votes × 1 ASASTATS and the lowest ASASTATS it held on the seat address while voting was open{% if network != "mainnet" %} (mainnet holdings, at the same times as this session's rounds){% endif %}. Buying during voting adds nothing; selling or moving ASASTATS off the seat address lowers the weight. The weights are written after voting ends, reviewed, and then sealed.</p>
-  <p class="text-sm">{% if s.quorum %}Quorum {{ s.quorum|micro }}{% else %}No quorum{% endif %}; an option wins with more than {{ s.threshold }} of the votes cast{% if s.has_abstain %} for options other than Abstain. Option {{ s.session.abstain }} (Abstain) counts toward the turnout{% if s.quorum %} and the quorum{% endif %} but cannot win{% endif %}.</p>
-  <h3 id="final">Final weights</h3>
+  <h2 id="weights">{% translate "How weights are counted" %}</h2>
+  <p>{% if network != "mainnet" %}{% blocktranslate trimmed %}A seat's weight is the smaller of its votes × 1 ASASTATS and the lowest ASASTATS it held on the seat address while voting was open (mainnet holdings, at the same times as this session's rounds).{% endblocktranslate %}{% else %}{% blocktranslate trimmed %}A seat's weight is the smaller of its votes × 1 ASASTATS and the lowest ASASTATS it held on the seat address while voting was open.{% endblocktranslate %}{% endif %} {% blocktranslate trimmed %}Buying during voting adds nothing; selling or moving ASASTATS off the seat address lowers the weight. The weights are written after voting ends, reviewed, and then sealed.{% endblocktranslate %}</p>
+  <p class="text-sm">{% if s.quorum %}{% blocktranslate with quorum=s.quorum|micro %}Quorum {{ quorum }}{% endblocktranslate %}{% else %}{% translate "No quorum" %}{% endif %}; {% if not s.has_abstain %}{% blocktranslate with threshold=s.threshold %}an option wins with more than {{ threshold }} of the votes cast.{% endblocktranslate %}{% elif s.quorum %}{% blocktranslate trimmed with threshold=s.threshold abstain=s.session.abstain %}an option wins with more than {{ threshold }} of the votes cast for options other than Abstain. Option {{ abstain }} (Abstain) counts toward the turnout and the quorum but cannot win.{% endblocktranslate %}{% else %}{% blocktranslate trimmed with threshold=s.threshold abstain=s.session.abstain %}an option wins with more than {{ threshold }} of the votes cast for options other than Abstain. Option {{ abstain }} (Abstain) counts toward the turnout but cannot win.{% endblocktranslate %}{% endif %}</p>
+  <h3 id="final">{% translate "Final weights" %}</h3>
   {% include "daovoting/_hash_badge.html" with check=final_check id="id-final-check" %}
-  {% if s.session.final_hash != "0000000000000000000000000000000000000000000000000000000000000000" %}<p class="text-xs break-all text-base-content/60">sha256 on chain: {{ s.session.final_hash }}</p>{% endif %}
-  {% if final_published %}<p class="text-sm"><a href="{% url 'dao_document' s.id 'final.json' %}" class="link">The final file as published</a></p>{% endif %}
-  {% if s.sofar_round %}<p class="text-sm" id="id-dao-sofar">Weights so far: lowest amounts up to mainnet round {{ s.sofar_round }}{% if s.sofar_timestamp %} ({{ s.sofar_timestamp|utc_time }}){% endif %}. They can only go down until voting ends. <a href="{% url 'dao_document' s.id 'sofar.json' %}" class="link">The file</a></p>{% endif %}
+  {% if s.session.final_hash != "0000000000000000000000000000000000000000000000000000000000000000" %}<p class="text-xs break-all text-base-content/60">{% blocktranslate trimmed with final_hash=s.session.final_hash %}sha256 on chain: {{ final_hash }}{% endblocktranslate %}</p>{% endif %}
+  {% if final_published %}<p class="text-sm"><a href="{% url 'dao_document' s.id 'final.json' %}" class="link">{% translate "The final file as published" %}</a></p>{% endif %}
+  {% if s.sofar_round %}<p class="text-sm" id="id-dao-sofar">{% if s.sofar_timestamp %}{% blocktranslate trimmed with round=s.sofar_round time=s.sofar_timestamp|utc_time %}Weights so far: lowest amounts up to mainnet round {{ round }} ({{ time }}). They can only go down until voting ends.{% endblocktranslate %}{% else %}{% blocktranslate trimmed with round=s.sofar_round %}Weights so far: lowest amounts up to mainnet round {{ round }}. They can only go down until voting ends.{% endblocktranslate %}{% endif %} <a href="{% url 'dao_document' s.id 'sofar.json' %}" class="link">{% translate "The file" %}</a></p>{% endif %}
 
   {% if vote_panel %}{% include "daovoting/_vote_panel.html" %}
-  {% elif s.phase == "voting" and not user.is_authenticated %}<p class="text-sm" id="id-dao-sign-in">Governors: sign in to vote here with a linked seat. Any wallet can also call the Voting dApp directly; that vote counts the same.</p>{% endif %}
+  {% elif s.phase == "voting" and not user.is_authenticated %}<p class="text-sm" id="id-dao-sign-in">{% translate "Governors: sign in to vote here with a linked seat. Any wallet can also call the Voting dApp directly; that vote counts the same." %}</p>{% endif %}
 
   {% partialdef live inline %}
   {# id-dao-live: polled every 30 s and replaced whole (outerHTML) #}
   <div id="id-dao-live"{% if s.phase == "voting" %} hx-get="{% url 'dao_session' s.id %}?live=1" hx-trigger="every 30s" hx-swap="outerHTML"{% endif %}>
-    <h2 id="totals">Totals</h2>
+    <h2 id="totals">{% translate "Totals" %}</h2>
     {% if s.turnout is None %}
-    <p id="id-dao-no-totals">{{ s.voters }} seats voted. Weights are known after voting ends{% if s.phase == "voting" %}, or once weights so far are published{% endif %}.</p>
+    <p id="id-dao-no-totals">{% if s.phase == "voting" %}{% blocktranslate trimmed count voters=s.voters|default:0 %}{{ voters }} seat voted. Weights are known after voting ends, or once weights so far are published.{% plural %}{{ voters }} seats voted. Weights are known after voting ends, or once weights so far are published.{% endblocktranslate %}{% else %}{% blocktranslate trimmed count voters=s.voters|default:0 %}{{ voters }} seat voted. Weights are known after voting ends.{% plural %}{{ voters }} seats voted. Weights are known after voting ends.{% endblocktranslate %}{% endif %}</p>
     {% else %}
-    {% if s.provisional %}<p class="text-sm" id="id-dao-provisional">At most: these totals use the lowest amounts so far, which can only go down.</p>{% endif %}
-    {% if s.phase == "weighing" and s.weighed < s.voters %}<p class="text-sm" id="id-dao-weighing">Final amounts written for {{ s.weighed }} of {{ s.voters }} voters.</p>{% endif %}
-    <p>{{ s.voters }} of {{ s.seats }} seats voted; {{ s.turnout|micro }} of {{ s.possible|micro }} possible weight ({{ s.turnout_share }} %).{% if s.quorum %} Quorum {{ s.quorum_share }} % reached.{% else %} No quorum.{% endif %}</p>
+    {% if s.provisional %}<p class="text-sm" id="id-dao-provisional">{% translate "At most: these totals use the lowest amounts so far, which can only go down." %}</p>{% endif %}
+    {% if s.phase == "weighing" and s.weighed < s.voters %}<p class="text-sm" id="id-dao-weighing">{% blocktranslate trimmed count voters=s.voters|default:0 with weighed=s.weighed %}Final amounts written for {{ weighed }} of {{ voters }} voter.{% plural %}Final amounts written for {{ weighed }} of {{ voters }} voters.{% endblocktranslate %}</p>{% endif %}
+    <p>{% blocktranslate trimmed with voters=s.voters seats=s.seats turnout=s.turnout|micro possible=s.possible|micro share=s.turnout_share %}{{ voters }} of {{ seats }} seats voted; {{ turnout }} of {{ possible }} possible weight ({{ share }} %).{% endblocktranslate %}{% if s.quorum %} {% blocktranslate with share=s.quorum_share %}Quorum {{ share }} % reached.{% endblocktranslate %}{% else %} {% translate "No quorum." %}{% endif %}</p>
     <progress class="progress progress-primary" value="{% if s.quorum %}{{ s.quorum_share|unlocalize }}{% else %}{{ s.turnout_share|unlocalize }}{% endif %}" max="100"></progress>
     {% endif %}
     <div class="overflow-x-auto">
       <table class="table" id="id-dao-options">
-        <thead><tr><th>Option</th><th class="text-right">Weight</th><th class="text-right">Share</th></tr></thead>
+        <thead><tr><th>{% translate "Option" %}</th><th class="text-right">{% translate "Weight" %}</th><th class="text-right">{% translate "Share" %}</th></tr></thead>
         <tbody>
           {% for o in s.options %}
-          <tr data-option="{{ o.index }}"><td>Option {{ o.index }}{% if o.abstain %} (Abstain){% endif %}{% if o.winner %} <span class="badge badge-success">winner</span>{% endif %}</td><td class="text-right tabular-nums">{{ o.total|micro }}</td><td class="text-right tabular-nums">{% if o.total is None %}-{% else %}{{ o.share }} %{% endif %}</td></tr>
+          <tr data-option="{{ o.index }}"><td>{% blocktranslate with option=o.index %}Option {{ option }}{% endblocktranslate %}{% if o.abstain %} {% translate "(Abstain)" %}{% endif %}{% if o.winner %} <span class="badge badge-success">{% translate "winner" %}</span>{% endif %}</td><td class="text-right tabular-nums">{{ o.total|micro }}</td><td class="text-right tabular-nums">{% if o.total is None %}-{% else %}{{ o.share }} %{% endif %}</td></tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
 
-    <h2 id="ballots">Ballots</h2>
-    <p class="text-sm text-base-content/70">Weight is min(votes × 1,000,000, lowest ASASTATS). Until a seat's final amount is written it uses the lowest amount so far, as an upper bound; for a seat that has not voted it is the weight it would have.</p>
+    <h2 id="ballots">{% translate "Ballots" %}</h2>
+    <p class="text-sm text-base-content/70">{% translate "Weight is min(votes × 1,000,000, lowest ASASTATS). Until a seat's final amount is written it uses the lowest amount so far, as an upper bound; for a seat that has not voted it is the weight it would have." %}</p>
     <div class="overflow-x-auto">
       <table class="table" id="id-dao-ballots">
-        <thead><tr><th>Seat</th><th class="text-right">Votes</th><th>Option</th><th class="text-right">Lowest ASASTATS</th><th class="text-right">Weight</th></tr></thead>
+        <thead><tr><th>{% translate "Seat" %}</th><th class="text-right">{% translate "Votes" %}</th><th>{% translate "Option" %}</th><th class="text-right">{% translate "Lowest ASASTATS" %}</th><th class="text-right">{% translate "Weight" %}</th></tr></thead>
         <tbody>
           {% for row in s.rows %}
           <tr data-seat="{{ row.address }}"{% if row.final %} data-final{% endif %}>
             <td class="whitespace-nowrap">{% if network == "mainnet" %}<a href="{% url 'address' row.address %}" class="link link-hover" title="{{ row.address }}">{{ row.address|short_address }}</a>{% else %}<span title="{{ row.address }}">{{ row.address|short_address }}</span>{% endif %}</td>
             <td class="text-right tabular-nums">{{ row.max_votes }}</td>
-            <td>{% if row.voted %}Option {{ row.option }}{% else %}<span class="text-base-content/60">not voted</span>{% endif %}</td>
+            <td>{% if row.voted %}{% blocktranslate with option=row.option %}Option {{ option }}{% endblocktranslate %}{% else %}<span class="text-base-content/60">{% translate "not voted" %}</span>{% endif %}</td>
             <td class="text-right tabular-nums">{{ row.amount|micro }}</td>
-            <td class="text-right tabular-nums">{% if row.weight is not None and not row.final %}<span class="text-base-content/60">at most</span> {% endif %}{{ row.weight|micro }}</td>
+            <td class="text-right tabular-nums">{% if row.weight is not None and not row.final %}<span class="text-base-content/60">{% translate "at most" %}</span> {% endif %}{{ row.weight|micro }}</td>
           </tr>
           {% empty %}
-          <tr><td colspan="5">No seat has votes.</td></tr>
+          <tr><td colspan="5">{% translate "No seat has votes." %}</td></tr>
           {% endfor %}
         </tbody>
       </table>

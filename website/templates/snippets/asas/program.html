@@ -1,4 +1,4 @@
-{% load l10n %}{% load static %}
+{% load i18n %}{% load l10n %}{% load static %}
 {% load core_extras %}
 {% load partials %}
 {% comment %} **`decimals` is bound here rather than read inline, and that is
@@ -35,12 +35,12 @@
     <div class="flex flex-wrap items-baseline justify-end gap-x-2">
       {% comment %} `text-primary` and not `text-success`: every one of the 57
          themes defines primary, and a balance is not a success. {% endcomment %}
-      <a class="link link-hover" href="{% explorer_base %}{% if not is_bundle %}account{{ request.path }}{% endif %}" target="_blank" title="Go to {% explorer_name %}"><span class="balance text-primary">Balance:</span></a>
+      <a class="link link-hover" href="{% explorer_base %}{% if not is_bundle %}account{{ request.path }}{% endif %}" target="_blank" title="{% explorer_name as explorer %}{% blocktranslate %}Go to {{ explorer }}{% endblocktranslate %}"><span class="balance text-primary">{% translate "Balance:" %}</span></a>
        {% with pid=prog.pid asset_id=asset.id pvalue=prog.value pband=prog|position_band %}{% partial classicprogramvalue %}{% endwith %}
     </div>
     {% for ld in prog.linked %}
       {% if ld.text == "Available" %}
-        <div class="text-sm text-base-content/70">Available: {{ ld.value|floatformat:'2g' }} ALGO</div>
+        <div class="text-sm text-base-content/70">{% blocktranslate with value=ld.value|floatformat:'2g' %}Available: {{ value }} ALGO{% endblocktranslate %}</div>
       {% endif %}
     {% endfor %}
     <div><span class="val pricealgo text-xs opacity-70" data-val="{{ pricealgo|unlocalize }}">{% fiat_figure pricealgo fiat '6g' %} {{ fiat.code|default:"USD" }}/ALGO</span></div>
@@ -99,8 +99,8 @@
           {% endfor %}
           {% for ld in prog.linked %}{% if ld.text == "Source LP token" and ld.id %}
             {# `staking.js` fills `[data-farms-list]` on the row's first open and badges an ended `[data-farm-line]`; `data-farms-idle`: some of the LP token is in the wallet. #}
-            <div class="text-sm text-base-content/70" data-farms-lp="{{ ld.id }}"{% if ld.balance %} data-farms-idle{% endif %}>Open farms: <span data-farms-list>&hellip;</span></div>
-            <div class="text-sm text-base-content/70"><a class="link link-hover" href="{% url 'holders' ld.id %}" data-holders-lp="{{ ld.id }}">Top holders of this pool</a></div>
+            <div class="text-sm text-base-content/70" data-farms-lp="{{ ld.id }}"{% if ld.balance %} data-farms-idle{% endif %}>{% translate "Open farms:" %} <span data-farms-list>&hellip;</span></div>
+            <div class="text-sm text-base-content/70"><a class="link link-hover" href="{% url 'holders' ld.id %}" data-holders-lp="{{ ld.id }}">{% translate "Top holders of this pool" %}</a></div>
           {% endif %}{% endfor %}
 
           {% comment %} The amount line: an accented label for Balance, "Type:
@@ -108,7 +108,7 @@
           {% endcomment %}
           {% if asset.id != 0 and prog.amount %}
             {% if program.type == "Balance" %}
-            <div><span class="balance text-primary">Balance:</span> {{ prog.amount|amount_repr:decimals }} {{ asset.unit }}</div>
+            <div><span class="balance text-primary">{% translate "Balance:" %}</span> {{ prog.amount|amount_repr:decimals }} {{ asset.unit }}</div>
               {% dist_price prog decimals as prog_price %}
               {% if prog_price %}<div><span class="price cursor-pointer text-xs opacity-70" data-unit="{{ asset.unit }}" data-val="{{ prog_price|unlocalize }}">{{ prog_price|floatformat:'-8g' }} ALGO/{{ asset.unit }}</span></div>{% endif %}
             {% elif prog.amount|is_negative %}

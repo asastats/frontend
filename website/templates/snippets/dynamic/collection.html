@@ -1,4 +1,4 @@
-{% load l10n %}{% load static %}
+{% load i18n %}{% load l10n %}{% load static %}
 {% load core_extras %}
 {% comment %} One NFT collection, built as an asset card.
 
@@ -49,8 +49,8 @@
     <button type="button"
             class="grip"
             data-drag="f{{ slug }}"
-            title="Drag to reorder, or use the arrow keys"
-            aria-label="Reorder {{ coll.name }}. Press the up or down arrow to move it.">
+            title="{% translate 'Drag to reorder, or use the arrow keys' %}"
+            aria-label="{% blocktranslate with unit=coll.name %}Reorder {{ unit }}. Press the up or down arrow to move it.{% endblocktranslate %}">
       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
         <path fill="currentColor" d="M6 3a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm0 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm0 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm6-10a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm0 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm0 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
       </svg>
@@ -72,21 +72,21 @@
     <span class="cid">
       <span class="cid-top">
         <span class="cid-name">{{ coll.name }}</span>
-        <span class="cid-amt num">{{ coll.amount|floatformat:'-4g' }} held</span>
-        {% if not floor %}<span class="state-chip quiet">no floor</span>{% endif %}
+        <span class="cid-amt num">{% blocktranslate with amount=coll.amount|floatformat:'-4g' %}{{ amount }} held{% endblocktranslate %}</span>
+        {% if not floor %}<span class="state-chip quiet">{% translate "no floor" %}</span>{% endif %}
       </span>
       <span class="cid-meta">
         {% comment %} Floor against estimate. `flex` rather than a width so the
            two always fill the bar, and the `0.001` keeps a zero side from
            collapsing the calculation. {% endcomment %}
-        <span class="mix" title="Floor {{ floor|floatformat:'2g' }} of an estimated {{ est|floatformat:'2g' }} ALGO">
+        <span class="mix" title="{% blocktranslate with floor=floor|floatformat:'2g' estimate=est|floatformat:'2g' %}Floor {{ floor }} of an estimated {{ estimate }} ALGO{% endblocktranslate %}">
           <i class="mix-floor" style="flex: {{ floor|default:0.001|unlocalize }}"></i>
           <i class="mix-rest" style="flex: {{ coll|collection_above_floor|unlocalize }}"></i>
         </span>
         {% comment %} "floor 0.00" would claim a floor of nothing, which is not
            the same as no marketplace reporting one. {% endcomment %}
-        {% if floor %}<span class="num">floor <span class="val tooltip-right" data-val="{{ floor|unlocalize }}">{{ floor|floatformat:'2g' }}</span></span>{% else %}<span class="num">no floor reported</span>{% endif %}
-        <span class="num">{{ coll.nfts|length }} item{{ coll.nfts|length|pluralize }}</span>
+        {% if floor %}<span class="num">{% translate "floor" context "NFT collection, before its floor price" %} <span class="val tooltip-right" data-val="{{ floor|unlocalize }}">{{ floor|floatformat:'2g' }}</span></span>{% else %}<span class="num">{% translate "no floor reported" %}</span>{% endif %}
+        <span class="num">{% blocktranslate count counter=coll.nfts|length %}{{ counter }} item{% plural %}{{ counter }} items{% endblocktranslate %}</span>
       </span>
     </span>
 
@@ -119,7 +119,7 @@
          would have to be declared in `input.css` or listed as intentional in
          `test_dynamic_design_classes`. {% endcomment %}
       <div id="items-{{ slug }}">
-        {% if defer %}<p>Loading items&hellip;</p>{% else %}{% for row in coll.nfts %}{% include "snippets/dynamic/nft.html" with row=row %}{% endfor %}{% endif %}
+        {% if defer %}<p>{% translate "Loading items&hellip;" %}</p>{% else %}{% for row in coll.nfts %}{% include "snippets/dynamic/nft.html" with row=row %}{% endfor %}{% endif %}
       </div>
     </div>
   </div>

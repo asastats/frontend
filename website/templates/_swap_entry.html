@@ -1,4 +1,4 @@
-{% load l10n %}{# The per-reader half of the address page. **Everything here is here because  #}
+{% load i18n %}{% load l10n %}{# The per-reader half of the address page. **Everything here is here because  #}
 {# `address.html` is cached and that entry is shared**, so a flag about one    #}
 {# reader baked into it is served to the next. htmx executes these scripts     #}
 {# when the partial swaps in.                                                  #}
@@ -57,7 +57,7 @@
      data-plan-url="{{ dustsweep_plan_url }}"
      data-addresses="{{ dustsweep_addresses|join:' ' }}">
   <button type="button" class="dustsweep-open id-dustsweep-open" data-address="">
-    Sweep dust{% if dustsweep_addresses|length > 1 %}
+    {% translate "Sweep dust" %}{% if dustsweep_addresses|length > 1 %}
     {# Several of the reader's accounts are on this page, so the button says #}
     {# which one it will sweep; `dustsweep.js` fills it in.                  #}
     <span class="dustsweep-open-address"></span>
@@ -108,7 +108,7 @@
    else. {% endcomment %}
 <span id="id-liverefresh-left"
       class="badge badge-sm badge-ghost align-middle"
-      title="Real-time refresh left on this address" hidden></span>
+      title="{% translate 'Real-time refresh left on this address' %}" hidden></span>
 {% comment %} Revealed by `liverefresh.js` when the free watching is spent, and
    rendered hidden rather than inserted so a reader with no JavaScript is not
    shown a notice about a feature that needs it.
@@ -119,14 +119,17 @@
    {% endcomment %}
 <div id="id-liverefresh-spent" class="alert alert-info mx-auto mt-4 max-w-2xl" role="status" hidden>
   <div>
-    <p class="font-semibold">Real-time refresh used up for this address</p>
-    <p class="text-sm">This page keeps updating on the slower sixty-second
+    <p class="font-semibold">{% translate "Real-time refresh used up for this address" %}</p>
+    <p class="text-sm">{% blocktranslate trimmed count minutes=liverefresh_weekly_minutes|default:15 %}This page keeps updating on the slower sixty-second
       timer. Your free allowance tops up by
-      <span class="whitespace-nowrap">{{ liverefresh_weekly_minutes|default:"15" }} minutes</span>
-      each week.</p>
+      <span class="whitespace-nowrap">{{ minutes }} minute</span>
+      each week.{% plural %}This page keeps updating on the slower sixty-second
+      timer. Your free allowance tops up by
+      <span class="whitespace-nowrap">{{ minutes }} minutes</span>
+      each week.{% endblocktranslate %}</p>
     {% if not PURCHASE_HIDDEN %}
     <p class="mt-2">
-      <a href="{% url 'subscriptions' %}" class="btn btn-primary btn-sm">Subscribe for unlimited</a>
+      <a href="{% url 'subscriptions' %}" class="btn btn-primary btn-sm">{% translate "Subscribe for unlimited" %}</a>
     </p>
     {% endif %}
   </div>
@@ -136,14 +139,14 @@
 <details id="id-livelog" class="livelog"{% if livelog_seq is not None %} data-log-seq="{{ livelog_seq }}"{% endif %} hidden>
   <summary>
     <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-    <span class="livelog-title">Live log</span>
+    <span class="livelog-title">{% translate "Live log" %}</span>
     <span id="id-livelog-unread" class="badge badge-sm" hidden></span>
-    <span class="charts-hint">what changed on this address while it is watched</span>
+    <span class="charts-hint">{% translate "what changed on this address while it is watched" %}</span>
     {# not `.copy`: site.js binds that class to copy the previous element #}
-    <button type="button" id="id-livelog-copy" class="livelog-copy" title="Copy the log as CSV" aria-label="Copy the log as CSV">&#128203;</button>
+    <button type="button" id="id-livelog-copy" class="livelog-copy" title="{% translate 'Copy the log as CSV' %}" aria-label="{% translate 'Copy the log as CSV' %}">&#128203;</button>
   </summary>
   <ol id="id-livelog-list" class="livelog-list">{% for event in livelog_events %}{% include "snippets/dynamic/livelog.html#livelogevent" with event=event %}{% endfor %}</ol>
-  <p class="livelog-empty">Nothing has changed since you started watching.</p>
+  <p class="livelog-empty">{% translate "Nothing has changed since you started watching." %}</p>
 </details>
 <script src="{% static 'liverefresh/liverefresh.js' %}"></script>
 {% endif %}

@@ -1,4 +1,4 @@
-{% comment %} One collection's items, in full, swapped into the card a reader opened.
+{% load i18n %}{% comment %} One collection's items, in full, swapped into the card a reader opened.
    
    The page already renders these from the light payload; this replaces them
    with the same items carrying their listings and purchase history. A
@@ -28,6 +28,6 @@
      by closing and opening, since the trigger fires once per element.
   {% endcomment %}
   <p class="nft-items-unavailable text-xs opacity-70">
-    {% if coll %}This collection holds no items.{% else %}The details for this collection could not be loaded. Close and open it again to retry.{% endif %}
+    {% if coll %}{% translate "This collection holds no items." %}{% else %}{% translate "The details for this collection could not be loaded. Close and open it again to retry." %}{% endif %}
   </p>
 {% endfor %}

@@ -9,11 +9,11 @@
 <div class="text-center">
 {% if user.is_authenticated %}
     {% if where == 'back' %}
-        <a class="btn btn-ghost" id="id_back" role="button" href="{% url 'profile' %}">Back</a>
+        <a class="btn btn-ghost" id="id_back" role="button" href="{% url 'profile' %}">{% translate "Back" %}</a>
     {% else %}
-        <a class="btn btn-ghost" id="id_home" role="button" href="{% url 'home' %}">Home</a>
+        <a class="btn btn-ghost" id="id_home" role="button" href="{% url 'home' %}">{% translate "Home" %}</a>
     {% endif %}
 {% else %}
-    <a class="btn btn-primary" id="id_start" role="button" href="{% url 'account_login' %}">Log in</a>
+    <a class="btn btn-primary" id="id_start" role="button" href="{% url 'account_login' %}">{% translate "Log in" %}</a>
 {% endif %}
 </div>

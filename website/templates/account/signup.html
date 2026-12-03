@@ -1,25 +1,26 @@
 {% extends 'account/base_auth.html' %}
 {% load i18n %}{% load static %}
-{% block title %}Signup page - {{ WEBSITE_NAME }}{% endblock %}
-{% block description %}Sign up for a {{ WEBSITE_NAME }} account by an email and password or by connecting a social media provider.{% endblock %}
+{% block title %}{% translate "Signup page" %} - {{ WEBSITE_NAME }}{% endblock %}
+{% block description %}{% blocktranslate with name=WEBSITE_NAME %}Sign up for a {{ name }} account by an email and password or by connecting a social media provider.{% endblocktranslate %}{% endblock %}
 {% block keywords %}authentication,user,sign,signup,sign up,email,password,social media{% endblock %}
-{% block main_header_text %}Signup for {{ WEBSITE_NAME }} account{% endblock %}
+{% block main_header_text %}{% blocktranslate with name=WEBSITE_NAME %}Signup for {{ name }} account{% endblocktranslate %}{% endblock %}
 {% block signup_tab %}href="#" aria-current="page"{% endblock %}
 
-{% block header_text %}Sign up{% endblock %}
+{% block header_text %}{% translate "Sign up" %}{% endblock %}
 
 {% block form_header %}<form class="signup" id="signup_form" method="POST" action="{% url 'account_signup' %}">
     {% endblock %}
 
     {% block secondary_action %}
     <a class="secondaryAction link link-hover"
-        href="{% url 'account_login' %}">Already have an account?</a>
+        href="{% url 'account_login' %}">{% translate "Already have an account?" %}</a>
     <p class="mt-4 text-sm text-base-content/70">
-        By clicking Sign up button on this page, you agree to the <a href="{% url 'terms' %}"{% if not APP_CLIENT %} target="_blank" rel="noopener"{% endif %} title="{{ WEBSITE_NAME }} Terms of Use">Terms of use</a> and that you have read the {{ WEBSITE_NAME }}
-        {% if APP_CLIENT %}<a href="{% url 'asm_privacy' %}" title="{{ WEBSITE_NAME }} app privacy policy">Privacy Policy</a>{% else %}<a href="{{ WEBSITE_URL }}/auth_privacy.html" target="_blank" rel="noopener" title="{{ WEBSITE_NAME }} Privacy Policy">Privacy Policy</a>{% endif %}, including use of cookies.</p>
+        {% url 'terms' as terms_url %}{% if APP_CLIENT %}{% url 'asm_privacy' as privacy_url %}{% blocktranslate trimmed with name=WEBSITE_NAME %}By clicking Sign up button on this page, you agree to the <a href="{{ terms_url }}" title="{{ name }} Terms of Use">Terms of use</a> and that you have read the {{ name }}
+        <a href="{{ privacy_url }}" title="{{ name }} app privacy policy">Privacy Policy</a>, including use of cookies.{% endblocktranslate %}{% else %}{% blocktranslate trimmed with name=WEBSITE_NAME url=WEBSITE_URL %}By clicking Sign up button on this page, you agree to the <a href="{{ terms_url }}" target="_blank" rel="noopener" title="{{ name }} Terms of Use">Terms of use</a> and that you have read the {{ name }}
+        <a href="{{ url }}/auth_privacy.html" target="_blank" rel="noopener" title="{{ name }} Privacy Policy">Privacy Policy</a>, including use of cookies.{% endblocktranslate %}{% endif %}</p>
     {% endblock %}
 
-    {% block submit_text %}Sign up{% endblock %}
+    {% block submit_text %}{% translate "Sign up" %}{% endblock %}
 
 {% block otherfooter %}
 <script type="application/ld+json">{% include "jsonld/account/signup.jsonld" %}</script>

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load static %}
 {% load core_extras %}
 {% load partials %}
@@ -51,7 +52,7 @@
 <header class="head">
   <div class="head-grid">
     <div class="total-block">
-      <div class="eyebrow">Portfolio value</div>
+      <div class="eyebrow">{% translate "Portfolio value" %}</div>
       {% comment %} **The two attributes belong on the h1, not on `.pricetip`.**
          The live refresh replaces that span whole every block, so an attribute
          inside it is gone after the first update. `data-totalnftfloor` would
@@ -71,7 +72,7 @@
       {% endcomment %}
       <h1 class="total" data-totalnftfloor="{{ consolidated.nftfloor|unlocalize }}"
           data-holdings="{{ live_holdings }}">
-        <span class="sr-only">Total value:</span>
+        <span class="sr-only">{% translate "Total value:" %}</span>
         {% partialdef bandtotal inline %}
         <span id="id-band-total" {% if oob %}hx-swap-oob="true" {% endif %}class="pricetip num cursor-default"
             {% comment %} **Quoted.** An unquoted attribute whose value renders
@@ -86,18 +87,18 @@
       </h1>
       <div class="total-sub">
         {% partialdef bandusd inline %}
-        <span id="id-band-usd" {% if oob %}hx-swap-oob="true" {% endif %}class="num">{% fiat_figure band.totalusdc fiat "2g" %} {{ fiat.code|default:"USD" }} at {% fiat_figure band.pricealgo fiat "6g" %} {{ fiat.code|default:"USD" }}/ALGO</span>
+        <span id="id-band-usd" {% if oob %}hx-swap-oob="true" {% endif %}class="num">{% fiat_figure band.totalusdc fiat "2g" as total %}{% fiat_figure band.pricealgo fiat "6g" as price %}{% blocktranslate with code=fiat.code|default:"USD" %}{{ total }} {{ code }} at {{ price }} {{ code }}/ALGO{% endblocktranslate %}</span>
         {% endpartialdef bandusd %}
       </div>
-      <p class="total-note">Everything this address holds.</p>
+      <p class="total-note">{% translate "Everything this address holds." %}</p>
       {% comment %} `nfdnames.js` puts a name after each `data-nfd-address` element. {% endcomment %}
       <div class="total-sub" data-nfd-url="{% if is_bundle %}{% url 'nfd_names' bundle|bundle_hash %}{% else %}{% url 'nfd_names' address.0 %}{% endif %}" data-nfd-class="ghost">
         {% if is_bundle %}
-          {% for addr in bundle %}<a class="addr" href="{% url 'address' addr %}" title="Open address {{ addr }}" data-nfd-address="{{ addr }}">{{ addr|short_address }}</a>{% endfor %}
+          {% for addr in bundle %}<a class="addr" href="{% url 'address' addr %}" title="{% blocktranslate with address=addr %}Open address {{ address }}{% endblocktranslate %}" data-nfd-address="{{ addr }}">{{ addr|short_address }}</a>{% endfor %}
         {% else %}
-          {% for addr in address %}<a class="addr" href="{% explorer_base %}account/{{ addr }}" target="_blank" title="Open {{ addr }} in the explorer" data-nfd-address="{{ addr }}">{{ addr|short_address }}</a>{% endfor %}
+          {% for addr in address %}<a class="addr" href="{% explorer_base %}account/{{ addr }}" target="_blank" title="{% blocktranslate with address=addr %}Open {{ address }} in the explorer{% endblocktranslate %}" data-nfd-address="{{ addr }}">{{ addr|short_address }}</a>{% endfor %}
         {% endif %}
-        {% if account_info.online %}<span class="state-chip">Online</span>{% endif %}
+        {% if account_info.online %}<span class="state-chip">{% translate "Online" %}</span>{% endif %}
       </div>
     </div>
     <div class="head-actions">
@@ -115,32 +116,32 @@
         {% with historic=bundle|historic_data %}
         {% if deployment_capabilities.permission|export_capability:historic.1 %}
           {% if user.profile|historic_access:historic.1 and request|widget_shown:'historic' %}
-          <a class="btn btn-outline btn-sm" href="{% url 'historic' historic.0 %}" target="_blank" title="Process and show historic data for address(es)">Historic data</a>
+          <a class="btn btn-outline btn-sm" href="{% url 'historic' historic.0 %}" target="_blank" title="{% translate 'Process and show historic data for address(es)' %}">{% translate "Historic data" %}</a>
           {% endif %}
           {% if user.profile|pnl_access:historic.1 and request|widget_shown:'pnl' %}
-          <a class="btn btn-sm {% if pnl_ready %}btn-primary{% else %}btn-outline{% endif %}" href="{% url 'pnl' historic.0 %}" target="_blank" title="{% if pnl_ready %}Profit and loss report is ready{% elif processing_pnl %}Your profit and loss report is being processed{% else %}Profit and loss for address(es){% endif %}">{% if pnl_ready %}Profit and loss ready{% elif processing_pnl %}Profit and loss: processing{% else %}Profit and loss{% endif %}</a>
+          <a class="btn btn-sm {% if pnl_ready %}btn-primary{% else %}btn-outline{% endif %}" href="{% url 'pnl' historic.0 %}" target="_blank" title="{% if pnl_ready %}Profit and loss report is ready{% elif processing_pnl %}Your profit and loss report is being processed{% else %}Profit and loss for address(es){% endif %}">{% if pnl_ready %}{% translate "Profit and loss ready" %}{% elif processing_pnl %}{% translate "Profit and loss: processing" %}{% else %}{% translate "Profit and loss" %}{% endif %}</a>
           {% endif %}
           {% if user.profile|export_access:historic.1 %}
           <a class="btn btn-sm {% if report_available and not report_downloaded %}btn-primary{% else %}btn-outline{% endif %}"
             href="{% url 'export_bundle' bundle|bundle_hash %}"
             title="{% if report_available %}Download CSV file{% else %}Create and download CSV file{% endif %}">
-            {% if report_available %}Download processed CSV files{% else %}CSV export{% endif %}</a>
+            {% if report_available %}{% translate "Download processed CSV files" %}{% else %}{% translate "CSV export" %}{% endif %}</a>
           {% endif %}
         {% endif %}
         {% endwith %}
       {% else %}
         {% if deployment_capabilities.permission|export_capability:1 %}
           {% if user.profile|historic_access:1 and request|widget_shown:'historic' %}
-          <a class="btn btn-outline btn-sm" href="{% url 'historic' address.0 %}" target="_blank" title="Process and show historic data for address(es)">Historic data</a>
+          <a class="btn btn-outline btn-sm" href="{% url 'historic' address.0 %}" target="_blank" title="{% translate 'Process and show historic data for address(es)' %}">{% translate "Historic data" %}</a>
           {% endif %}
           {% if user.profile|pnl_access:1 and request|widget_shown:'pnl' %}
-          <a class="btn btn-sm {% if pnl_ready %}btn-primary{% else %}btn-outline{% endif %}" href="{% url 'pnl' address.0 %}" target="_blank" title="{% if pnl_ready %}Profit and loss report is ready{% elif processing_pnl %}Your profit and loss report is being processed{% else %}Profit and loss for address(es){% endif %}">{% if pnl_ready %}Profit and loss ready{% elif processing_pnl %}Profit and loss: processing{% else %}Profit and loss{% endif %}</a>
+          <a class="btn btn-sm {% if pnl_ready %}btn-primary{% else %}btn-outline{% endif %}" href="{% url 'pnl' address.0 %}" target="_blank" title="{% if pnl_ready %}Profit and loss report is ready{% elif processing_pnl %}Your profit and loss report is being processed{% else %}Profit and loss for address(es){% endif %}">{% if pnl_ready %}{% translate "Profit and loss ready" %}{% elif processing_pnl %}{% translate "Profit and loss: processing" %}{% else %}{% translate "Profit and loss" %}{% endif %}</a>
           {% endif %}
           {% if user.profile|export_access:1 %}
           <a class="btn btn-sm {% if report_available and not report_downloaded %}btn-primary{% else %}btn-outline{% endif %}"
             href="{% url 'export_address' address.0 %}"
             title="{% if report_available %}Download CSV file{% else %}Create and download CSV file{% endif %}">
-            {% if report_available %}Download processed CSV file{% else %}CSV export{% endif %}</a>
+            {% if report_available %}{% translate "Download processed CSV file" %}{% else %}{% translate "CSV export" %}{% endif %}</a>
           {% endif %}
         {% endif %}
       {% endif %}
@@ -160,12 +161,12 @@
 {% endif %}
 {# The cache key carries `direct_prices`. #}
 {% if direct_prices %}
-<p class="band-note">Priced from direct ALGO pools only. <a href="{% url 'profile_settings' %}#id-section-directprices">Change</a></p>
+<p class="band-note">{% translate "Priced from direct ALGO pools only." %} <a href="{% url 'profile_settings' %}#id-section-directprices">{% translate "Change" %}</a></p>
 {% endif %}
 {# Filled by `display.js` when the reader leaves borrows out. #}
 <p class="band-note borrow-note" hidden></p>
 {% if processing_tax %}
-<p class="band-note" role="status">Your tax report is being processed.</p>
+<p class="band-note" role="status">{% translate "Your tax report is being processed." %}</p>
 {% endif %}
 
 {% include "snippets/dynamic/band.html" with consolidated=consolidated total=total %}
@@ -176,11 +177,11 @@
    from `localStorage`: this page's cache entry is shared. {% endcomment %}
 <section class="section pinned" id="pinned-section" hidden>
   <div class="section-head">
-    <h2 class="eyebrow">Pinned</h2>
+    <h2 class="eyebrow">{% translate "Pinned" %}</h2>
     <span class="count num" id="pin-count"></span>
   </div>
   <div class="pin-grid" id="pin-grid"></div>
-  <p class="band-note">Drag to reorder. A pin remembers the position, not the number.</p>
+  <p class="band-note">{% translate "Drag to reorder. A pin remembers the position, not the number." %}</p>
 </section>
 
 {% comment %} `data-initial` is how many rows show before "Show more" and how
@@ -188,15 +189,15 @@
    `toolbar.js` makes afterwards are one rule. {% endcomment %}
 <section class="section asasec" id="asa-section" data-initial="{{ ADDRESS_INITIAL_ASSETS }}">
   <div class="section-head">
-    <h2 class="eyebrow">Assets</h2>
+    <h2 class="eyebrow">{% translate "Assets" %}</h2>
     <span class="count num">{{ account.asaitems|length }}</span>
   </div>
   {% comment %} The two link idioms, named once above the list that uses them
      two hundred times. {% endcomment %}
   <p class="idioms">
-    <span><b>A venue name</b> leaves the site.</span>
-    <span><b>A dotted figure</b> opens what it is made of, here on the page.</span>
-    <span>A plain figure is just the figure.</span>
+    <span>{% blocktranslate trimmed %}<b>A venue name</b> leaves the site.{% endblocktranslate %}</span>
+    <span>{% blocktranslate trimmed %}<b>A dotted figure</b> opens what it is made of, here on the page.{% endblocktranslate %}</span>
+    <span>{% translate "A plain figure is just the figure." %}</span>
   </p>
   {% with shown=ADDRESS_INITIAL_ASSETS %}
   <div class="rows{% if compact %} cards{% endif %}" id="asset-list" data-folding>
@@ -236,7 +237,7 @@
 {% endif %}
 {% include "snippets/nonval.html" with notevals=account.notevals %}
 
-<a id="scroll-to-top" class="btn btn-circle btn-primary fixed bottom-6 right-6 z-20 opacity-0 transition-opacity [&.visible]:opacity-100" aria-label="Scroll to top" role="button">
+<a id="scroll-to-top" class="btn btn-circle btn-primary fixed bottom-6 right-6 z-20 opacity-0 transition-opacity [&.visible]:opacity-100" aria-label="{% translate 'Scroll to top' %}" role="button">
   <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M12 19V5M5 12l7-7 7 7"/>
   </svg>

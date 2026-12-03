@@ -1417,16 +1417,21 @@ function scrollToView(element, duration) {
  */
 function timeEntry(interval) {
   var prefix;
+  var count;
   if (interval < 91) {
-    prefix = Math.round(interval) + " seconds";
+    count = Math.round(interval);
+    prefix = ngettext("%s second", "%s seconds", count);
   } else if (interval < 5460) {
-    prefix = Math.round(interval / 60) + " minutes";
+    count = Math.round(interval / 60);
+    prefix = ngettext("%s minute", "%s minutes", count);
   } else if (interval < 133200) {
-    prefix = Math.round(interval / 3600) + " hours";
+    count = Math.round(interval / 3600);
+    prefix = ngettext("%s hour", "%s hours", count);
   } else {
-    prefix = Math.round(interval / 86400) + " days";
+    count = Math.round(interval / 86400);
+    prefix = ngettext("%s day", "%s days", count);
   }
-  return prefix;
+  return interpolate(prefix, [count]);
 }
 
 
@@ -1443,12 +1448,12 @@ function showExpiry(elem) {
     interval = parseInt(this.dataset.epoch) - now / 1000;
     isEnded = parseInt(this.dataset.epoch) - now / 1000;
     if (this.dataset.ended) {
-      this.innerHTML = "Ended " + timeEntry(Math.abs(interval)) + " ago on ";
+      this.innerHTML = interpolate(gettext("Ended %s ago on "), [timeEntry(Math.abs(interval))]);
     } else {
       if (interval > 0)
-        this.innerHTML = timeEntry(interval) + " to expire on ";
+        this.innerHTML = interpolate(gettext("%s to expire on "), [timeEntry(interval)]);
       else
-        this.innerHTML = "Expired " + timeEntry(Math.abs(interval)) + " ago on ";
+        this.innerHTML = interpolate(gettext("Expired %s ago on "), [timeEntry(Math.abs(interval))]);
     }
   });
 }
@@ -1477,7 +1482,7 @@ function fillEpochs(root) {
   var now = Date.now();
   root.find("span.epoch").each(function () {
     interval = now / 1000 - parseInt(this.dataset.epoch);
-    this.innerHTML = timeEntry(interval) + " ago on ";
+    this.innerHTML = interpolate(gettext("%s ago on "), [timeEntry(interval)]);
   });
 }
 

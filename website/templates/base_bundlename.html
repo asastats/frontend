@@ -42,7 +42,7 @@
        act on, the primary one first. {% endcomment %}
     <div class="flex flex-wrap items-center gap-3 border-t border-base-300 px-5 py-4">
       <button class="primaryAction btn submit btn-sm {% block bundlename_submit_color %}btn-primary{% endblock %}" id="id_submit" type="submit">{% block bundlename_submit_text %}{% endblock %}</button>
-      {% block back_button %}<a class="btn btn-ghost btn-sm" href="{% url 'home' %}">Back</a>{% endblock %}
+      {% block back_button %}<a class="btn btn-ghost btn-sm" href="{% url 'home' %}">{% translate "Back" %}</a>{% endblock %}
     </div>
   </section>
 
@@ -61,7 +61,7 @@
 {% if object.profile.bundlenames|length > 1 or not bundlename %}
 <section class="rounded-box border border-base-300 bg-base-100">
   <div class="border-b border-base-300 px-5 py-4">
-    <h2 class="text-base font-medium">Your bundles</h2>
+    <h2 class="text-base font-medium">{% translate "Your bundles" %}</h2>
   </div>
   <div class="divide-y divide-base-300">
   {% for element in object.profile.bundlenames %}

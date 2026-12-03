@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
+{% load i18n %}
 {% load static %}
-{% block title %}Top holders of asset {{ asset_id }} - {{ WEBSITE_NAME }}{% endblock %}
-{% block description %}The largest holders of an Algorand asset, counting what each holds in pools, farms, staking and lending.{% endblock %}
+{% block title %}{% blocktranslate with asset_id=asset_id name=WEBSITE_NAME %}Top holders of asset {{ asset_id }} - {{ name }}{% endblocktranslate %}{% endblock %}
+{% block description %}{% translate "The largest holders of an Algorand asset, counting what each holds in pools, farms, staking and lending." %}{% endblock %}
 {% block keywords %}top holders,holders,distribution,ASA,Algorand{% endblock %}
 {% block content %}
 {% comment %} The same for every reader; `holders.js` fills `#holders` from
@@ -12,37 +13,37 @@
          data-holders-run="{% url 'holders_run' asset_id %}"
          data-holders-bundle="{% url 'holders_bundle' asset_id %}">
   <header class="mb-6">
-    <h1 class="text-2xl font-semibold"><span data-holders-title>Top holders</span> <span class="text-base-content/60" data-holders-asset>#{{ asset_id }}</span></h1>
-    <p class="mt-2 text-sm text-base-content/70" data-holders-intro>Each holder's amount is their wallet balance plus what they have in pools, farms, staking and lending. Pools, apps and the reserve are never ranked. Their tokens count for the accounts behind them, and they are listed under "Contracts and the reserve".</p>
+    <h1 class="text-2xl font-semibold"><span data-holders-title>{% translate "Top holders" %}</span> <span class="text-base-content/60" data-holders-asset>#{{ asset_id }}</span></h1>
+    <p class="mt-2 text-sm text-base-content/70" data-holders-intro>{% blocktranslate trimmed %}Each holder's amount is their wallet balance plus what they have in pools, farms, staking and lending. Pools, apps and the reserve are never ranked. Their tokens count for the accounts behind them, and they are listed under "Contracts and the reserve".{% endblocktranslate %}</p>
   </header>
 
-  <p class="text-sm text-base-content/70" data-holders-note>Loading&hellip;</p>
+  <p class="text-sm text-base-content/70" data-holders-note>{% translate "Loading&hellip;" %}</p>
   <div class="mt-4 flex flex-wrap items-center gap-2">
-    <button type="button" class="btn btn-sm btn-primary" hidden data-holders-run-button>Find the top holders</button>
-    <button type="button" class="btn btn-sm btn-outline" hidden data-holders-bundle-button>Create a bundle from the top holders</button>
+    <button type="button" class="btn btn-sm btn-primary" hidden data-holders-run-button>{% translate "Find the top holders" %}</button>
+    <button type="button" class="btn btn-sm btn-outline" hidden data-holders-bundle-button>{% translate "Create a bundle from the top holders" %}</button>
     <span class="text-sm text-base-content/60" data-holders-runs-left></span>
   </div>
 
   <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:grid-cols-4" hidden data-holders-summary>
-    <dt class="text-base-content/60" data-holders-circulating-label>Circulating supply</dt><dd class="tabular-nums" data-holders-circulating></dd>
-    <dt class="text-base-content/60">Found in holders</dt><dd class="tabular-nums" data-holders-resolved></dd>
-    <dt class="text-base-content/60">Accounts valued</dt><dd class="tabular-nums" data-holders-candidates></dd>
-    <dt class="text-base-content/60">Updated</dt><dd data-holders-updated></dd>
+    <dt class="text-base-content/60" data-holders-circulating-label>{% translate "Circulating supply" %}</dt><dd class="tabular-nums" data-holders-circulating></dd>
+    <dt class="text-base-content/60">{% translate "Found in holders" %}</dt><dd class="tabular-nums" data-holders-resolved></dd>
+    <dt class="text-base-content/60">{% translate "Accounts valued" %}</dt><dd class="tabular-nums" data-holders-candidates></dd>
+    <dt class="text-base-content/60">{% translate "Updated" %}</dt><dd data-holders-updated></dd>
   </dl>
 
   <div class="mt-6 overflow-x-auto" hidden data-holders-table>
     <table class="table">
       <thead>
-        <tr><th>#</th><th>Account</th><th class="text-right">Amount</th><th class="text-right">Share</th><th class="text-right">Wallet</th><th class="text-right">Liquidity</th><th class="text-right">Other</th></tr>
+        <tr><th>#</th><th>{% translate "Account" %}</th><th class="text-right">{% translate "Amount" %}</th><th class="text-right">{% translate "Share" %}</th><th class="text-right">{% translate "Wallet" %}</th><th class="text-right">{% translate "Liquidity" %}</th><th class="text-right">{% translate "Other" %}</th></tr>
       </thead>
       <tbody data-holders-rows></tbody>
     </table>
   </div>
 
   <details class="mt-6 rounded-box border border-base-300 bg-base-100" hidden data-holders-contracts>
-    <summary class="cursor-pointer px-5 py-3 font-medium">Contracts and the reserve <span class="text-sm text-base-content/60" data-holders-contracts-count></span></summary>
+    <summary class="cursor-pointer px-5 py-3 font-medium">{% translate "Contracts and the reserve" %} <span class="text-sm text-base-content/60" data-holders-contracts-count></span></summary>
     <div class="px-5 pb-4">
-      <p class="text-sm text-base-content/60">These accounts are not ranked. What they hold counts for the accounts behind them, in the table above. The reserve is the asset's own and is not in circulation.</p>
+      <p class="text-sm text-base-content/60">{% translate "These accounts are not ranked. What they hold counts for the accounts behind them, in the table above. The reserve is the asset's own and is not in circulation." %}</p>
       <ul class="mt-2 space-y-1 text-sm" data-holders-contract-rows></ul>
     </div>
   </details>
@@ -59,7 +60,7 @@
     </tr>
   </template>
   <template id="holders-contract">
-    <li class="flex flex-wrap gap-x-3"><a class="link link-hover break-all" data-contract-address></a><span data-contract-kind></span><span class="tabular-nums text-base-content/70" data-contract-amount></span><a class="link link-hover" hidden data-contract-stakers>Stakers</a></li>
+    <li class="flex flex-wrap gap-x-3"><a class="link link-hover break-all" data-contract-address></a><span data-contract-kind></span><span class="tabular-nums text-base-content/70" data-contract-amount></span><a class="link link-hover" hidden data-contract-stakers>{% translate "Stakers" %}</a></li>
   </template>
 </section>
 {% endblock %}

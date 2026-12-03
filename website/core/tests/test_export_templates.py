@@ -211,7 +211,7 @@ def test_export_taxprocessing_shows_the_note_and_the_options():
             "export_options": [("Format", "Koinly")],
         },
     )
-    assert TAX_PROCESSING_NOTE in rendered
+    assert str(TAX_PROCESSING_NOTE) in rendered
     assert "Format: Koinly" in rendered
     assert 'id="back"' in rendered
 

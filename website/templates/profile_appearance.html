@@ -1,4 +1,5 @@
 {% extends 'base_profile.html' %}
+{% load i18n %}
 {% load static %}
 {% comment %}
   Appearance: pick a theme by seeing it rather than reading its name. Each
@@ -9,18 +10,18 @@
   whichever tab holds the active theme, so the page opens where the reader
   already is.
 {% endcomment %}
-{% block title %}Appearance - {{ WEBSITE_NAME }}{% endblock %}
-{% block description %}Choose the theme and typeface used across {{ WEBSITE_URL }}.{% endblock %}
+{% block title %}{% translate "Appearance" %} - {{ WEBSITE_NAME }}{% endblock %}
+{% block description %}{% blocktranslate with url=WEBSITE_URL %}Choose the theme and typeface used across {{ url }}.{% endblocktranslate %}{% endblock %}
 {% block keywords %}appearance,theme,font,typeface,dark mode,light mode,customize{% endblock %}
-{% block profile_title %}Appearance{% endblock %}
-{% block breadcrumbs %}<a class="link link-hover" href="{% url 'home' %}">Home</a> &rsaquo; <a class="link link-hover" href="{% url 'profile' %}">Profile</a> &rsaquo; Appearance{% endblock %}
+{% block profile_title %}{% translate "Appearance" %}{% endblock %}
+{% block breadcrumbs %}<a class="link link-hover" href="{% url 'home' %}">{% translate "Home" %}</a> &rsaquo; <a class="link link-hover" href="{% url 'profile' %}">{% translate "Profile" %}</a> &rsaquo; {% translate "Appearance" %}{% endblock %}
 
 {% block profile_content %}
 <section class="rounded-box border border-base-300 bg-base-100">
   <div class="border-b border-base-300 px-5 py-4">
-    <h2 class="text-base font-medium">Themes</h2>
+    <h2 class="text-base font-medium">{% translate "Themes" %}</h2>
     <p class="mt-1 text-sm text-base-content/60">
-      Applies to this browser only, and takes effect as you choose.
+      {% translate "Applies to this browser only, and takes effect as you choose." %}
     </p>
   </div>
 
@@ -50,7 +51,7 @@
     <input type="radio" name="appearance-tab" role="tab" id="id-tab-light"
            class="tab flex-1 cursor-pointer rounded-field py-2 text-center text-sm font-medium
                   checked:bg-base-100 checked:shadow-sm"
-           aria-label="Light" data-tab-scheme="Light" checked>
+           aria-label="{% translate 'Light' %}" data-tab-scheme="Light" checked>
     <div role="tabpanel" class="tab-content -mx-1 -mb-1 mt-1 w-full rounded-box bg-base-100 p-5">
       {% include "snippets/theme_swatches.html" with themes=AVAILABLE_THEMES_BY_SCHEME.Light %}
     </div>
@@ -58,7 +59,7 @@
     <input type="radio" name="appearance-tab" role="tab" id="id-tab-dark"
            class="tab flex-1 cursor-pointer rounded-field py-2 text-center text-sm font-medium
                   checked:bg-base-100 checked:shadow-sm"
-           aria-label="Dark" data-tab-scheme="Dark">
+           aria-label="{% translate 'Dark' %}" data-tab-scheme="Dark">
     <div role="tabpanel" class="tab-content -mx-1 -mb-1 mt-1 w-full rounded-box bg-base-100 p-5">
       {% include "snippets/theme_swatches.html" with themes=AVAILABLE_THEMES_BY_SCHEME.Dark %}
     </div>
@@ -79,19 +80,19 @@
     <input type="radio" name="appearance-tab" role="tab" id="id-tab-fonts"
            class="tab flex-1 cursor-pointer rounded-field py-2 text-center text-sm font-medium
                   checked:bg-base-100 checked:shadow-sm"
-           aria-label="Fonts">
+           aria-label="{% translate 'Fonts' %}">
     <div role="tabpanel" class="tab-content -mx-1 -mb-1 mt-1 w-full rounded-box bg-base-100 p-5"
          id="id-section-typeface">
       <p class="mb-4 text-sm text-base-content/60">
-        Every theme brings its own pair. Borrow another theme's if you prefer.
+        {% translate "Every theme brings its own pair. Borrow another theme's if you prefer." %}
       </p>
       <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <label class="cursor-pointer">
           <input type="radio" name="typeface-choice" value="" class="peer sr-only">
           <span class="flex h-full flex-col justify-center rounded-box border border-base-300 p-3
                        transition peer-checked:border-primary peer-checked:ring-2 peer-checked:ring-primary">
-            <span class="text-sm font-medium">Theme default</span>
-            <span class="text-xs text-base-content/60">Whatever the theme brings</span>
+            <span class="text-sm font-medium">{% translate "Theme default" %}</span>
+            <span class="text-xs text-base-content/60">{% translate "Whatever the theme brings" %}</span>
           </span>
         </label>
         {% for name, faces in typefaces.items %}
@@ -102,8 +103,8 @@
             <span class="truncate text-base font-medium"
                   style="font-family: var(--typeface-display), sans-serif;">{{ faces.display }}</span>
             <span class="truncate text-sm text-base-content/70"
-                  style="font-family: var(--typeface-body), sans-serif;">{{ faces.sans }} — the quick brown fox</span>
-            <span class="mt-1 truncate text-xs text-base-content/50">from {{ name }}</span>
+                  style="font-family: var(--typeface-body), sans-serif;">{{ faces.sans }} — {% translate "the quick brown fox" %}</span>
+            <span class="mt-1 truncate text-xs text-base-content/50">{% blocktranslate with theme=name %}from {{ theme }}{% endblocktranslate %}</span>
           </span>
         </label>
         {% endfor %}
@@ -114,15 +115,15 @@
     <span role="tab" id="id-tab-fonts" aria-disabled="true"
        class="tab flex-1 rounded-field py-2 text-center text-sm font-medium text-base-content/50"
        title="{{ PURCHASE_HIDDEN_TEXT }}">
-      Fonts
-      <span class="badge badge-outline badge-xs ml-2">Professional</span>
+      {% translate "Fonts" %}
+      <span class="badge badge-outline badge-xs ml-2">{% translate "Professional" %}</span>
     </span>
     {% else %}
     <a role="tab" id="id-tab-fonts" href="{% url 'subscriptions' %}"
        class="tab flex-1 cursor-pointer rounded-field py-2 text-center text-sm font-medium"
-       title="Choosing a typeface is available from the Professional tier">
-      Fonts
-      <span class="badge badge-outline badge-xs ml-2">Professional</span>
+       title="{% translate 'Choosing a typeface is available from the Professional tier' %}">
+      {% translate "Fonts" %}
+      <span class="badge badge-outline badge-xs ml-2">{% translate "Professional" %}</span>
     </a>
     {% endif %}
     {% endif %}
@@ -131,16 +132,16 @@
 
   {% if THEME_ATTRIBUTION.themes %}
   <div class="mt-5 border-t border-base-300 px-5 py-4 text-xs text-base-content/60">
-    These themes are by
-    <a class="link" href="{{ THEME_ATTRIBUTION.author_url }}" target="_blank" rel="noopener">{{ THEME_ATTRIBUTION.author }}</a>
+    {% blocktranslate trimmed with author_url=THEME_ATTRIBUTION.author_url author=THEME_ATTRIBUTION.author license_url=THEME_ATTRIBUTION.license_url license=THEME_ATTRIBUTION.license themes=THEME_ATTRIBUTION.themes|join:", " %}These themes are by
+    <a class="link" href="{{ author_url }}" target="_blank" rel="noopener">{{ author }}</a>
     and used under
-    <a class="link" href="{{ THEME_ATTRIBUTION.license_url }}" target="_blank" rel="noopener">{{ THEME_ATTRIBUTION.license }}</a>:
-    {{ THEME_ATTRIBUTION.themes|join:", " }}.
+    <a class="link" href="{{ license_url }}" target="_blank" rel="noopener">{{ license }}</a>:
+    {{ themes }}.{% endblocktranslate %}
   </div>
   {% endif %}
 </section>
 
 <div>
-  <a class="btn btn-ghost" href="{% url 'profile' %}">Back</a>
+  <a class="btn btn-ghost" href="{% url 'profile' %}">{% translate "Back" %}</a>
 </div>
 {% endblock %}

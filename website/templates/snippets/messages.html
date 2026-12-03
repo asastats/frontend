@@ -1,4 +1,4 @@
-{% comment %}
+{% load i18n %}{% comment %}
   Every Django message, rendered once for the whole site.
 
   **Errors stay on the page; everything else is a dismissable toast.** An error
@@ -38,7 +38,7 @@
        role="status" data-message-toast>
     <span>{{ message }}</span>
     <button type="button" class="btn btn-ghost btn-xs btn-circle"
-            data-dismiss-toast aria-label="Dismiss this message">&#10005;</button>
+            data-dismiss-toast aria-label="{% translate 'Dismiss this message' %}">&#10005;</button>
   </div>
   {% endif %}{% endfor %}
 </div>

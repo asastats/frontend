@@ -9,16 +9,16 @@
   /** Guards a second execution against binding a second handler. */
   var BOUND_ATTR = "data-bywallet-bound";
 
-  var TITLE = "By wallet";
+  var TITLE = gettext("By wallet");
 
   var MESSAGES = {
-    403: "By wallet is part of the Asastatser, Professional and Cluster subscriptions.",
-    429: "Too many requests; try again in a minute.",
-    error: "Wallet values are unavailable right now.",
+    403: gettext("By wallet is part of the Asastatser, Professional and Cluster subscriptions."),
+    429: gettext("Too many requests; try again in a minute."),
+    error: gettext("Wallet values are unavailable right now."),
   };
 
   var NOTE =
-    "Each wallet is valued on its own, so together they can differ slightly from the bundle total.";
+    gettext("Each wallet is valued on its own, so together they can differ slightly from the bundle total.");
 
   /**
    * Return the colour of the `index`th wallet, spread round the wheel.
@@ -201,7 +201,7 @@
     var failed = 0;
 
     button.disabled = true;
-    note.textContent = "Valuing the first wallet…";
+    note.textContent = gettext("Valuing the first wallet…");
 
     var draw = function () {
       (dynamic ? drawDynamic : drawClassic)(target, parts(wallets));
@@ -210,9 +210,9 @@
     var step = function (index, count, totalAddresses) {
       if (index >= count) {
         var text = NOTE;
-        if (failed) text += " " + failed + " could not be valued.";
+        if (failed) text += " " + interpolate(ngettext("%s could not be valued.", "%s could not be valued.", failed), [failed]);
         if (totalAddresses > count) {
-          text += " The first " + count + " of " + totalAddresses + " addresses.";
+          text += " " + interpolate(gettext("The first %(count)s of %(total)s addresses."), { count: count, total: totalAddresses }, true);
         }
         note.textContent = text;
         button.hidden = true;
@@ -225,7 +225,7 @@
             var link = document.createElement("a");
             link.href = box.getAttribute("data-subscriptions-url");
             link.className = "link";
-            link.textContent = " See subscriptions.";
+            link.textContent = " " + gettext("See subscriptions.");
             note.appendChild(link);
           }
           button.disabled = result.status === 403;
@@ -243,7 +243,7 @@
         } else {
           failed += 1;
         }
-        note.textContent = "Valued " + (index + 1) + " of " + count + " wallets…";
+        note.textContent = interpolate(gettext("Valued %(done)s of %(count)s wallets…"), { done: index + 1, count: count }, true);
         return step(index + 1, count, totalAddresses);
       });
     };

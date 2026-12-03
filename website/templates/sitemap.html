@@ -1,50 +1,51 @@
 {% extends 'base.html' %}
-{% block title %}{{ WEBSITE_NAME }} sitemap{% endblock %}
-{% block description %}Lists available pages on the {{ WEBSITE_NAME }} website.{% endblock %}
+{% load i18n %}
+{% block title %}{% blocktranslate with name=WEBSITE_NAME %}{{ name }} sitemap{% endblocktranslate %}{% endblock %}
+{% block description %}{% blocktranslate with name=WEBSITE_NAME %}Lists available pages on the {{ name }} website.{% endblocktranslate %}{% endblock %}
 {% block keywords %}{{ WEBSITE_SHORT_NAME }},Algorand,about,tokenomuics,faq,features,subscriptions,disclaimer{% endblock %}
 
 {% block content %}
 <div class="mx-auto max-w-5xl">
-<h1 class="text-center text-3xl font-semibold">Sitemap</h1>
+<h1 class="text-center text-3xl font-semibold">{% translate "Sitemap" %}</h1>
 
 <div class="mt-8 grid gap-8 md:grid-cols-2">
   <section>
-    <h2 class="text-xl font-semibold">Public pages</h2>
+    <h2 class="text-xl font-semibold">{% translate "Public pages" %}</h2>
     <ul class="mt-3 space-y-1">
 {% for url in urlset %}
     {% if url.item.1|length > 0 %}
         {% if url.item.0 == "assets_file" %}
             <li><a class="link link-hover" href="{{ url.location }}">{{ url.item.1.0 }}</a></li>
         {% elif url.item.0 == "html_file" %}
-            <li><a class="link link-hover" href="{{ url.location }}">Privacy Policy </a></li>
+            <li><a class="link link-hover" href="{{ url.location }}">{% translate "Privacy Policy" %} </a></li>
         {% endif %}
     {% else %}
         {% if url.item.0 == "about" %}
-            <li><a class="link link-hover" href="{{ url.location }}">About</a></li>
+            <li><a class="link link-hover" href="{{ url.location }}">{% translate "About" %}</a></li>
         {% elif url.item.0 == "tokenomics" %}
-            <li><a class="link link-hover" href="{{ url.location }}">Tokenomics</a></li>
+            <li><a class="link link-hover" href="{{ url.location }}">{% translate "Tokenomics" %}</a></li>
         {% elif url.item.0 == "subscriptions" %}
-            {% if not PURCHASE_HIDDEN %}<li><a class="link link-hover" href="{{ url.location }}">Subscriptions page</a></li>{% endif %}
+            {% if not PURCHASE_HIDDEN %}<li><a class="link link-hover" href="{{ url.location }}">{% translate "Subscriptions page" %}</a></li>{% endif %}
         {% elif url.item.0 == "faq" %}
-            <li><a class="link link-hover" href="{{ url.location }}">FAQ page</a></li>
+            <li><a class="link link-hover" href="{{ url.location }}">{% translate "FAQ page" %}</a></li>
         {% elif url.item.0 == "features" %}
-            <li><a class="link link-hover" href="{{ url.location }}">Features page</a></li>
+            <li><a class="link link-hover" href="{{ url.location }}">{% translate "Features page" %}</a></li>
         {% elif url.item.0 == "methodology" %}
-            <li><a class="link link-hover" href="{{ url.location }}">P&amp;L methodology</a></li>
+            <li><a class="link link-hover" href="{{ url.location }}">{% translate "P&amp;L methodology" %}</a></li>
         {% elif url.item.0 == "nft_market" %}
-            <li><a class="link link-hover" href="{{ url.location }}">NFT market statistics</a></li>
+            <li><a class="link link-hover" href="{{ url.location }}">{% translate "NFT market statistics" %}</a></li>
         {% elif url.item.0 == "desk_display" %}
-            <li><a class="link link-hover" href="{{ url.location }}">Desk price display how-to</a></li>
+            <li><a class="link link-hover" href="{{ url.location }}">{% translate "Desk price display how-to" %}</a></li>
         {% elif url.item.0 == "disclaimer" %}
-            <li><a class="link link-hover" href="{{ url.location }}">Disclaimer</a></li>
+            <li><a class="link link-hover" href="{{ url.location }}">{% translate "Disclaimer" %}</a></li>
         {% elif url.item.0 == "terms" %}
-            <li><a class="link link-hover" href="{{ url.location }}">Terms of Use</a></li>
+            <li><a class="link link-hover" href="{{ url.location }}">{% translate "Terms of Use" %}</a></li>
         {% elif url.item.0 == "account_deletion" %}
-            <li><a class="link link-hover" href="{{ url.location }}">Delete your account</a></li>
+            <li><a class="link link-hover" href="{{ url.location }}">{% translate "Delete your account" %}</a></li>
         {% elif url.item.0 == "asm_privacy" %}
-            <li><a class="link link-hover" href="{{ url.location }}">{{ WEBSITE_NAME }} app privacy policy</a></li>
+            <li>{% blocktranslate trimmed with location=url.location website_name=WEBSITE_NAME %}<a class="link link-hover" href="{{ location }}">{{ website_name }} app privacy policy</a>{% endblocktranslate %}</li>
         {% elif url.item.0 == "index" %}
-            <li><a class="link link-hover" href="{{ url.location }}">Index page</a></li>
+            <li><a class="link link-hover" href="{{ url.location }}">{% translate "Index page" %}</a></li>
         {% endif %}
     {% endif %}
 {% endfor %}
@@ -52,18 +53,18 @@
   </section>
 
   <section>
-    <h2 class="text-xl font-semibold">Private pages</h2>
+    <h2 class="text-xl font-semibold">{% translate "Private pages" %}</h2>
     <ul class="mt-3 space-y-1">
-    <li><a class="link link-hover" href="{% url 'account_reset_password' %}">Reset your password</a></li>
-    <li><a class="link link-hover" href="{% url 'account_signup' %}">User signup</a></li>
-    <li><a class="link link-hover" href="{% url 'account_login' %}">User login</a></li>
+    <li><a class="link link-hover" href="{% url 'account_reset_password' %}">{% translate "Reset your password" %}</a></li>
+    <li><a class="link link-hover" href="{% url 'account_signup' %}">{% translate "User signup" %}</a></li>
+    <li><a class="link link-hover" href="{% url 'account_login' %}">{% translate "User login" %}</a></li>
     {% if user.is_authenticated %}
-    <li><a class="link link-hover" href="{% url 'account_change_password' %}">Change your password</a></li>
-    <li><a class="link link-hover" href="{% url 'home' %}">Home page</a></li>
-    <li><a class="link link-hover" href="{% url 'profile' %}">Profile page</a></li>
-    <li><a class="link link-hover" href="{% url 'account_email' %}">Your emails</a></li>
-    <li><a class="link link-hover" href="{% url 'socialaccount_connections' %}">Your social accounts</a></li>
-    <li><a class="link link-hover" href="{% url 'bundlename_add' %}">Add bundle name</a></li>
+    <li><a class="link link-hover" href="{% url 'account_change_password' %}">{% translate "Change your password" %}</a></li>
+    <li><a class="link link-hover" href="{% url 'home' %}">{% translate "Home page" %}</a></li>
+    <li><a class="link link-hover" href="{% url 'profile' %}">{% translate "Profile page" %}</a></li>
+    <li><a class="link link-hover" href="{% url 'account_email' %}">{% translate "Your emails" %}</a></li>
+    <li><a class="link link-hover" href="{% url 'socialaccount_connections' %}">{% translate "Your social accounts" %}</a></li>
+    <li><a class="link link-hover" href="{% url 'bundlename_add' %}">{% translate "Add bundle name" %}</a></li>
     {% endif %}
     </ul>
   </section>

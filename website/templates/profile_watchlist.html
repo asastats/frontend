@@ -1,13 +1,14 @@
 {% extends 'base_profile.html' %}
+{% load i18n %}
 {% load static %}
-{% block title %}Watchlist - {{ WEBSITE_NAME }}{% endblock %}
-{% block description %}Assets you follow on {{ WEBSITE_URL }} without holding them.{% endblock %}
+{% block title %}{% translate "Watchlist" %} - {{ WEBSITE_NAME }}{% endblock %}
+{% block description %}{% blocktranslate with url=WEBSITE_URL %}Assets you follow on {{ url }} without holding them.{% endblocktranslate %}{% endblock %}
 {% block keywords %}watchlist,prices,assets,ASA,Algorand{% endblock %}
-{% block profile_title %}Watchlist{% endblock %}
-{% block breadcrumbs %}<a class="link link-hover" href="{% url 'home' %}">Home</a> &rsaquo; <a class="link link-hover" href="{% url 'profile' %}">Profile</a> &rsaquo; Watchlist{% endblock %}
+{% block profile_title %}{% translate "Watchlist" %}{% endblock %}
+{% block breadcrumbs %}<a class="link link-hover" href="{% url 'home' %}">{% translate "Home" %}</a> &rsaquo; <a class="link link-hover" href="{% url 'profile' %}">{% translate "Profile" %}</a> &rsaquo; {% translate "Watchlist" %}{% endblock %}
 
 {% block profile_content %}
-<p class="text-sm text-base-content/60">Prices of the assets you follow, also shown under the assets on every address and bundle page.</p>
+<p class="text-sm text-base-content/60">{% translate "Prices of the assets you follow, also shown under the assets on every address and bundle page." %}</p>
 {% include "snippets/watchlist.html" with always=True %}
 {% endblock %}
 

@@ -1,4 +1,4 @@
-{% load l10n %}{% load static %}
+{% load i18n %}{% load l10n %}{% load static %}
 {% load core_extras %}
 {% comment %}
   One NFT inside an open collection: identity and provenance on the left,
@@ -20,33 +20,33 @@
       <div class="text-xs opacity-60">{% if nft.unit %}{{ nft.unit }} {% endif %}{{ amount }}/{{ nft.total }}</div>
       <div class="title font-medium">{{ nft.name }}</div>
       <div class="mt-1 text-xs text-base-content/70">
-        <a class="link link-hover" href="{% explorer_url 'asset' nft.id %}" target="_blank" title="Show in {% explorer_name %}">{{ nft.id }}</a><span class="copy cursor-pointer" title="Copy asset id">&nbsp;&#128203;</span>
+        <a class="link link-hover" href="{% explorer_url 'asset' nft.id %}" target="_blank" title="{% explorer_name as explorer %}{% blocktranslate %}Show in {{ explorer }}{% endblocktranslate %}">{{ nft.id }}</a><span class="copy cursor-pointer" title="{% translate 'Copy asset id' %}">&nbsp;&#128203;</span>
       </div>
-      {% if nft.title %}<div class="mt-1 text-xs text-base-content/70">Title: {{ nft.title }}</div>{% endif %}
-      {% if nft.rarity %}<div class="text-xs text-base-content/70">Rarity: {{ nft.rarity }}</div>{% endif %}
+      {% if nft.title %}<div class="mt-1 text-xs text-base-content/70">{% blocktranslate with title=nft.title %}Title: {{ title }}{% endblocktranslate %}</div>{% endif %}
+      {% if nft.rarity %}<div class="text-xs text-base-content/70">{% blocktranslate with rarity=nft.rarity %}Rarity: {{ rarity }}{% endblocktranslate %}</div>{% endif %}
     </div>
 
     <div class="order-first md:order-none">
       {% with primary_url=nft.urls.0 secondary_url=nft.urls.1 %}
-      <a href="{% if primary_url.typ == 'Vault' or primary_url.typ == 'Locked' %}{{ secondary_url.url }}{% else %}{{ primary_url.url }}{% endif %}" target="_blank" rel="noopener" title="View original NFT through an IPFS gateway"><img src="{% if fetched %}{{ BASE_CDN_URL }}{{ nft.image }}{% else %}{% static 'nft.png' %}{% endif %}" data-src="{{ BASE_CDN_URL }}{{ nft.image }}" alt="{{ nft.name }} link" class="nft mx-auto h-auto max-w-full rounded-box transition hover:shadow-md" /></a>
+      <a href="{% if primary_url.typ == 'Vault' or primary_url.typ == 'Locked' %}{{ secondary_url.url }}{% else %}{{ primary_url.url }}{% endif %}" target="_blank" rel="noopener" title="{% translate 'View original NFT through an IPFS gateway' %}"><img src="{% if fetched %}{{ BASE_CDN_URL }}{{ nft.image }}{% else %}{% static 'nft.png' %}{% endif %}" data-src="{{ BASE_CDN_URL }}{{ nft.image }}" alt="{{ nft.name }} link" class="nft mx-auto h-auto max-w-full rounded-box transition hover:shadow-md" /></a>
       {% endwith %}
     </div>
 
     {% comment %} Label/value rows: flex gap, not inter-tag whitespace, separates them (the minifier strips that). {% endcomment %}
     <div class="space-y-2 text-sm md:text-right">
       <div class="flex flex-wrap items-baseline justify-between gap-x-2">
-        <span><span class="badge badge-ghost badge-sm align-middle">BETA</span>&nbsp;<span class="text-xs opacity-60">Estimated value</span></span>
+        <span><span class="badge badge-ghost badge-sm align-middle">BETA</span>&nbsp;<span class="text-xs opacity-60">{% translate "Estimated value" %}</span></span>
         <span class="val font-medium" data-val="{{ price|unlocalize }}">{{ price|floatformat:'2g' }} ALGO</span>
       </div>
       {% if nft.listings %}
         {% for ls in nft.listings %}
           {% if ls.link|is_claim_link %}
           <div class="text-xs">
-            <a class="link link-hover" href="{{ ls.link }}" target="_blank" title="Claim the NFT from your {{ ls.market.name }} offer wallet">Claim on {{ ls.market.name }}</a>
+            <a class="link link-hover" href="{{ ls.link }}" target="_blank" title="{% blocktranslate with market=ls.market.name %}Claim the NFT from your {{ market }} offer wallet{% endblocktranslate %}">{% blocktranslate with market=ls.market.name %}Claim on {{ market }}{% endblocktranslate %}</a>
           </div>
           {% else %}
           <div class="flex flex-wrap items-baseline justify-between gap-x-2 text-xs">
-            <span>{% if ls.link|is_escrow_link %}Escrowed by {% else %}Listed at {% endif %}<a class="link link-hover" href="{% program_url ls.link %}" target="_blank" title="{% if ls.link|is_escrow_link %}Show escrow in {% explorer_name %}{% else %}{{ ls.market.name }} link to NFT{% endif %}">{{ ls.market.name }}</a></span>
+            <span>{% if ls.link|is_escrow_link %}{% translate "Escrowed by" %} {% else %}{% translate "Listed at" %} {% endif %}<a class="link link-hover" href="{% program_url ls.link %}" target="_blank" title="{% if ls.link|is_escrow_link %}Show escrow in {% explorer_name %}{% else %}{{ ls.market.name }} link to NFT{% endif %}">{{ ls.market.name }}</a></span>
             <span class="val font-medium" data-val="{{ ls.price|unlocalize }}">{{ ls.price|floatformat:'2g' }} ALGO</span>
           </div>
           {% endif %}
@@ -55,29 +55,29 @@
       {% if nft.last_purchase %}
         <div class="space-y-0.5 text-xs">
           <div class="flex flex-wrap items-baseline justify-between gap-x-2">
-            <span>Last purchase</span>
+            <span>{% translate "Last purchase" %}</span>
             <span class="val font-medium" data-val="{{ nft.last_purchase.price|unlocalize }}">{{ nft.last_purchase.price|floatformat:'2g' }} ALGO</span>
           </div>
           <div class="text-right text-base-content/70">
-            <span class="epoch" data-epoch="{{ nft.last_purchase.epoch|unlocalize }}"></span><a class="link link-hover" href="{% program_url nft.last_purchase.link %}" target="_blank" title="Show the purchase transaction">{{ nft.last_purchase.market.name }}</a>
+            <span class="epoch" data-epoch="{{ nft.last_purchase.epoch|unlocalize }}"></span><a class="link link-hover" href="{% program_url nft.last_purchase.link %}" target="_blank" title="{% translate 'Show the purchase transaction' %}">{{ nft.last_purchase.market.name }}</a>
           </div>
         </div>
       {% endif %}
       {% if nft.max_purchase and nft.max_purchase.price > nft.last_purchase.price %}
         <div class="space-y-0.5 text-xs">
           <div class="flex flex-wrap items-baseline justify-between gap-x-2">
-            <span>Max purchase</span>
+            <span>{% translate "Max purchase" %}</span>
             <span class="val font-medium" data-val="{{ nft.max_purchase.price|unlocalize }}">{{ nft.max_purchase.price|floatformat:'2g' }} ALGO</span>
           </div>
           <div class="text-right text-base-content/70">
-            <span class="epoch" data-epoch="{{ nft.max_purchase.epoch|unlocalize }}"></span><a class="link link-hover" href="{% program_url nft.max_purchase.link %}" target="_blank" title="Show the purchase transaction">{{ nft.max_purchase.market.name }}</a>
+            <span class="epoch" data-epoch="{{ nft.max_purchase.epoch|unlocalize }}"></span><a class="link link-hover" href="{% program_url nft.max_purchase.link %}" target="_blank" title="{% translate 'Show the purchase transaction' %}">{{ nft.max_purchase.market.name }}</a>
           </div>
         </div>
       {% endif %}
       {% if nft.floor %}
         {% with floor=nft.floor.0 %}
         <div class="flex flex-wrap items-baseline justify-between gap-x-2 text-xs">
-          <span>Floor price on <a class="link link-hover" href="{% program_url floor.link %}" target="_blank" title="{{ floor.market.name }} link to NFT">{{ floor.market.name }}</a></span>
+          <span>{% translate "Floor price on" %} <a class="link link-hover" href="{% program_url floor.link %}" target="_blank" title="{{ floor.market.name }} link to NFT">{{ floor.market.name }}</a></span>
           <span class="val font-medium" data-val="{{ floor.price|unlocalize }}">{{ floor.price|floatformat:'2g' }} ALGO</span>
         </div>
         {% endwith %}
@@ -94,11 +94,11 @@
   {% endif %}
 
   {% for url in nft.urls %}
-    <div class="mt-1 truncate text-xs text-base-content/70">{{ url.typ }}: <a class="link link-hover" href="{% if not url.url|slice:':4' in 'http,ipfs' %}https://{% endif %}{{ url.url }}" target="_blank" title="Visit additional NFT's URL">{{ url.url }}</a></div>
+    <div class="mt-1 truncate text-xs text-base-content/70">{{ url.typ }}: <a class="link link-hover" href="{% if not url.url|slice:':4' in 'http,ipfs' %}https://{% endif %}{{ url.url }}" target="_blank" title="{% translate "Visit additional NFT's URL" %}">{{ url.url }}</a></div>
   {% endfor %}
 
   {% if nft.description %}
-    <p class="mt-2 text-xs text-base-content/70">Description: {{ nft.description }}</p>
+    <p class="mt-2 text-xs text-base-content/70">{% blocktranslate with description=nft.description %}Description: {{ description }}{% endblocktranslate %}</p>
   {% endif %}
 </div>
 {% endwith %}

@@ -1,4 +1,4 @@
-{% load static %}
+{% load i18n %}{% load static %}
 {% load core_extras %}
 {% comment %}
   Container for the NFT collections. `.nftsec` is what address.js reopens a
@@ -12,7 +12,7 @@
     labelling an empty gap.
   {% endcomment %}
   <h2 class="mb-3 text-xs font-semibold uppercase tracking-wide text-base-content/50">
-    NFT collections <span class="ml-1 font-normal tabular-nums opacity-70" data-nft-counts>{{ nftcollections|nft_counts }}</span>
+    {% translate "NFT collections" %} <span class="ml-1 font-normal tabular-nums opacity-70" data-nft-counts>{{ nftcollections|nft_counts }}</span>
   </h2>
   {% comment %} The same load-more rule the assets use -- the first
      `ADDRESS_INITIAL_COLLECTIONS`, then that many more per press. See the note

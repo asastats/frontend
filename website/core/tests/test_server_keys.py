@@ -157,7 +157,7 @@ class TestProfileApiPageServerKeys:
     def test_core_server_keys_create_needs_a_name(self, client):
         user = self._page(client)
         response = client.post(reverse("profile_api"), {"name": "   "}, follow=True)
-        assert SERVER_KEY_NAME_ERROR in response.content.decode()
+        assert str(SERVER_KEY_NAME_ERROR) in response.content.decode()
         assert not ApiKey.objects.filter(profile=user.profile).exists()
 
     def test_core_server_keys_create_stops_at_the_limit(self, client):
@@ -169,7 +169,7 @@ class TestProfileApiPageServerKeys:
         assert "You hold all 2 keys" in page
 
         response = client.post(reverse("profile_api"), {"name": "c"}, follow=True)
-        assert SERVER_KEY_COUNT_ERROR.format(limit=2) in response.content.decode()
+        assert SERVER_KEY_COUNT_ERROR % {"limit": 2} in response.content.decode()
         assert ApiKey.objects.filter(profile=user.profile).count() == 2
 
     def test_core_server_keys_cluster_holds_five(self, client):
@@ -181,7 +181,7 @@ class TestProfileApiPageServerKeys:
     def test_core_server_keys_create_refused_below_professional(self, client):
         user = self._page(client, tier="Asastatser")
         response = client.post(reverse("profile_api"), {"name": "bot"}, follow=True)
-        assert SERVER_KEY_TIER_ERROR in response.content.decode()
+        assert str(SERVER_KEY_TIER_ERROR) in response.content.decode()
         assert not ApiKey.objects.filter(profile=user.profile).exists()
 
     def test_core_server_keys_create_redirects_below_asastatser(self, client):
@@ -197,7 +197,7 @@ class TestProfileApiPageServerKeys:
         response = client.post(
             reverse("profile_api_key_revoke", args=[key.pk]), follow=True
         )
-        assert SERVER_KEY_REVOKED_MESSAGE in response.content.decode()
+        assert str(SERVER_KEY_REVOKED_MESSAGE) in response.content.decode()
         assert list(ApiKey.objects.filter(profile=user.profile)) == [other]
 
     def test_core_server_keys_revoke_leaves_other_accounts_keys(self, client):
@@ -207,7 +207,7 @@ class TestProfileApiPageServerKeys:
         response = client.post(
             reverse("profile_api_key_revoke", args=[key.pk]), follow=True
         )
-        assert SERVER_KEY_NOT_FOUND_ERROR in response.content.decode()
+        assert str(SERVER_KEY_NOT_FOUND_ERROR) in response.content.decode()
         assert ApiKey.objects.filter(pk=key.pk).exists()
 
     def test_core_server_keys_revoke_is_post_only(self, client):

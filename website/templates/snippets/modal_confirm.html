@@ -9,11 +9,11 @@
 {% endcomment %}
 <dialog id="id_modalconfirm" class="w-full max-w-md rounded-box border-0 bg-base-100 p-0 text-base-content backdrop:bg-black/50">
   <div id="id_confirmcontent" class="p-6 text-center">
-    <h3 class="text-xl font-semibold">Please confirm</h3>
+    <h3 class="text-xl font-semibold">{% translate "Please confirm" %}</h3>
     <p id="id_pconfirm" class="mt-3"></p>
   </div>
   <div class="flex justify-end gap-2 px-6 pb-6">
-    <button type="button" class="btn btn-ghost btn-sm" id="id_cclose">Close</button>
-    <button type="button" class="primaryAction btn btn-primary btn-sm" id="id_confirm" name="confirm">Yes</button>
+    <button type="button" class="btn btn-ghost btn-sm" id="id_cclose">{% translate "Close" %}</button>
+    <button type="button" class="primaryAction btn btn-primary btn-sm" id="id_confirm" name="confirm">{% translate "Yes" %}</button>
   </div>
 </dialog>

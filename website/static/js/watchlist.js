@@ -11,12 +11,12 @@
   var BOUND_ATTR = "data-watchlist-bound";
 
   var MESSAGES = {
-    empty: "Nothing watched yet. Add an asset by its name, unit or asset ID.",
-    limit: "Your watchlist is full; remove an asset to add another.",
-    unknown: "No such asset.",
-    429: "Too many requests; try again in a minute.",
-    error: "The watchlist is unavailable right now.",
-    noprice: "no price",
+    empty: gettext("Nothing watched yet. Add an asset by its name, unit or asset ID."),
+    limit: gettext("Your watchlist is full; remove an asset to add another."),
+    unknown: gettext("No such asset."),
+    429: gettext("Too many requests; try again in a minute."),
+    error: gettext("The watchlist is unavailable right now."),
+    noprice: gettext("no price"),
   };
 
   var NUMBER = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 6 });
@@ -93,7 +93,7 @@
     if (asset.change != null) {
       change.textContent = PERCENT.format(asset.change) + "%";
       if (asset.change) change.classList.add(asset.change > 0 ? "text-success" : "text-error");
-      change.title = "Change over 24 hours";
+      change.title = gettext("Change over 24 hours");
     }
     var chart = node.querySelector("[data-watch-chart]");
     if (asset.price == null) chart.remove();

@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static %}{% load i18n %}
 {% comment %}
   Shell for the profile section: profile, account, API token, addresses and
   settings. One frame, because a reader moves between them.
@@ -15,7 +15,7 @@
 {% block content %}
 <div class="mx-auto w-full max-w-3xl">
 
-  <nav class="text-xs text-base-content/60" aria-label="Breadcrumb">
+  <nav class="text-xs text-base-content/60" aria-label="{% translate 'Breadcrumb' %}">
     {% block breadcrumbs %}{% endblock %}
   </nav>
 
@@ -29,7 +29,7 @@
     child.** A child-declared marker fails silently: copy a page, forget to
     change its marker, and two tabs light up.
   {% endcomment %}
-  <nav class="mt-6 flex flex-wrap gap-1 rounded-field bg-base-200 p-1" aria-label="Profile sections">
+  <nav class="mt-6 flex flex-wrap gap-1 rounded-field bg-base-200 p-1" aria-label="{% translate 'Profile sections' %}">
     {% comment %}
       Appearance is skipped below the Asastatser tier: the view redirects a
       reader who cannot open it, so the tab would be a control whose only

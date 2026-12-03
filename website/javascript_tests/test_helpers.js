@@ -26,5 +26,14 @@ global.getEvents = (element) => {
   return elemEvents;
 }
 
+// Stand-ins for Django's /jsi18n/ catalogue (base.html loads it before the page scripts):
+// English in, English out, with the same plural and interpolation rules.
+global.gettext = (msgid) => msgid;
+global.ngettext = (singular, plural, count) => (count == 1 ? singular : plural);
+global.interpolate = (fmt, obj, named) =>
+  named
+    ? fmt.replace(/%\(\w+\)s/g, (match) => String(obj[match.slice(2, -2)]))
+    : fmt.replace(/%s/g, () => String(obj.shift()));
+
 // base.html loads fiat.js before every page script; without `data-fiat` it answers USD.
 require("../static/js/fiat.js"); // sets window.Fiat, which is the global

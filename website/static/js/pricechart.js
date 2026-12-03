@@ -27,10 +27,10 @@
   var SVG_NS = "http://www.w3.org/2000/svg";
 
   var MESSAGES = {
-    404: "No price history for this asset yet.",
-    429: "Too many chart requests; try again in a minute.",
-    error: "Price history is unavailable right now.",
-    few: "Not enough price changes in this range to draw.",
+    404: gettext("No price history for this asset yet."),
+    429: gettext("Too many chart requests; try again in a minute."),
+    error: gettext("Price history is unavailable right now."),
+    few: gettext("Not enough price changes in this range to draw."),
   };
 
   var NUMBER = new Intl.NumberFormat("en-US", { maximumSignificantDigits: 6 });
@@ -224,8 +224,13 @@
         element(
           "p",
           "text-xs text-base-content/60",
-          "Thin market: the price changed in " + drawing.count + " of the last " +
-            RANGES[range].buckets + " " + RANGES[range].noun + "."
+          interpolate(
+            RANGES[range].noun === "hours"
+              ? gettext("Thin market: the price changed in %(count)s of the last %(buckets)s hours.")
+              : gettext("Thin market: the price changed in %(count)s of the last %(buckets)s days."),
+            { count: drawing.count, buckets: RANGES[range].buckets },
+            true
+          )
         )
       );
     }

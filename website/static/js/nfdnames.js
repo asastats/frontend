@@ -20,7 +20,7 @@
   function copy(button, name) {
     if (!navigator.clipboard) return;
     navigator.clipboard.writeText(name);
-    button.textContent = "Copied";
+    button.textContent = gettext("Copied");
     setTimeout(function () {
       button.textContent = name;
     }, COPIED_MS);
@@ -43,7 +43,7 @@
         button.type = "button";
         button.className = "nfd-name " + classes;
         button.textContent = name;
-        button.title = "Copy " + name;
+        button.title = interpolate(gettext("Copy %s"), [name]);
         button.addEventListener("click", function () {
           copy(button, name);
         });

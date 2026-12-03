@@ -8695,3 +8695,104 @@ Regenerated with `REGENERATE_JEST_FIXTURE=1` after the footer gained the languag
 also carries changes older than this one (the new slogan, the Explore and Developers footer columns): the guard
 compares structure, not text, so they had not been picked up. The widgets' historic fixture was regenerated in the
 same run (widgets logbook).
+
+## website/templates - strings marked for translation, area 1: layout, navigation, footer, error pages (2026-12-03)
+
+Plan step 2, first area: `base.html` and its shells (`base_profile`, `base_home`, `base_bundlename`), the login
+modal, wallet sign-in, theme picker, the message toasts, and the error pages. The navigation labels in
+`core/context_processors.py` are `gettext_lazy`, so they are translated per request rather than at import.
+
+Conventions used here and in the areas that follow:
+
+- A sentence is one msgid. Variables go in with `{% blocktranslate with x=... %}`; template tags that output a value
+  (`explorer_name`, `fiat_figure`) are called with `as` first, since `blocktranslate` cannot hold a tag.
+- Plurals use `{% blocktranslate count %}`, never `|pluralize`, which only knows English.
+- Brand, wallet and dapp names, tickers (ALGO, ASA, NFT) and "API" are left as they are.
+- Shared shapes share msgids: "%(name)s logo", "Sign in with %(provider)s", "Show in %(explorer)s".
+
+**Error pages.** The six templates carry `<html lang>` from the active language and their text is marked. 404, the
+CSRF 403 and 500 are also rendered by Django, so those follow the reader. The copies `rendererrorpages` writes for
+nginx are rendered once, without a request, so they stay English. Per-language copies would need nginx to choose a
+file by cookie or `Accept-Language`: a deploy change, not done.
+
+## website/templates/address*.html, snippets - strings marked for translation, area 2: the address page (2026-12-03)
+
+Plan step 2, second area: both address designs, the swap entry, the NFT collection items and the address snippets.
+
+- **Live log.** `dynamic/livelog.html` builds each row as whole sentences ("Exchanged %(outs)s for %(ins)s",
+  "Floor of %(name)s from %(old)s to %(new)s ALGO") instead of a verb plus a separate legs partial, which no other
+  language could reorder. The legs come from the new `legs_text` filter (`core_extras`): "1.5000 ALGO, 20 USDC",
+  with "an asset" for a leg that has no name or decimals. The `livelogleg` partial is gone.
+- **Plurals** are `blocktranslate count` throughout (assets, collections, the live log's gap row, the minutes in
+  the swap entry, `show_more` by noun).
+- **Tax export.** `taxfinished.html` became separate sentences for each count, and `taxprepare.html` has two whole
+  sentence variants; the wording an integration test asserts ("Worth amounts in USD. Your currency is set in your
+  profile.") is unchanged.
+- **Kept as a label beside a link or a counter**, because the link text stands alone: "Listed at", "Escrowed by",
+  "Floor price on", "Priced from direct ALGO pools only.", and the section titles before their count badges.
+- `data-venue` and `data-noun` stay English keys; scripts read them.
+
+## website/templates - strings marked for translation, areas 3 to 6 (2026-12-03)
+
+Plan step 2, areas 3 (profile, bundle names, subscriptions, API keys), 4 (account and social sign-in pages, app
+sign-in, DAO voting, export, top holders, NFT market, desk display, asset reports), 5 (index, FAQ, features,
+methodology, about, tokenomics, sitemap page) and 6 (terms, disclaimer). Same conventions as area 1; one
+`blocktranslate` per paragraph or list item, never one per page. A paragraph whose wording changes with a flag
+(`PURCHASE_HIDDEN`, `APP_CLIENT`, a provisional DAO total) became whole-sentence variants under `{% if %}`.
+
+- **Counts with two numbers** ("2 seats, 4 sessions", "5 hours of real-time refresh, topping up by 30 minutes")
+  build each counted phrase with `blocktranslate count ... asvar` and put the phrases into one sentence.
+- **DAO countdown days** stay without a plural form: `summary.py` rounds them to one decimal, and gettext's
+  plural rule wants an integer.
+- **Fixed in passing:** the sign-in link on `socialaccount/login_cancelled.html` was `href="url 'account_login'"`,
+  a literal string, so it pointed at a relative path that does not exist; and "databnase" in the bundle-delete
+  description.
+- **Legal pages** (decision D4): `snippets/english_prevails.html` adds "This is a translation. If it differs from
+  the English version, the English version prevails." under the heading of `terms.html` and `disclaimer.html`
+  whenever the page language is not English (`languages/tests/test_views.py::TestLanguagesLegalPages`).
+- **Not done here:** the website privacy policy is `static/auth_privacy.html`, served by nginx before Django, so
+  translating it needs either a template or per-language static copies chosen by nginx; left English until the
+  user decides. `asm-privacy.html` (the app's policy) is also still English. Keywords blocks stay English.
+
+## website/utils/constants, core/forms.py, core/views.py, assetfeedback - Python messages marked (2026-12-03)
+
+Plan step 2, area 7. Message, help-text and error constants in `utils/constants/users.py`, `tax.py`, `core.py`
+(`INVALID_ADDRESS_TEXT`) and `core/appclient.py` are `gettext_lazy`, so each is translated when it is shown, in the
+reader's language, not once at import. `.format()` on a lazy string works and returns a plain string.
+`SERVER_KEY_COUNT_ERROR` is `ngettext_lazy(..., "limit")` and is filled with `% {"limit": n}`: 2 and 5 keys take
+different plural forms in Croatian and Ukrainian. Form labels, the asset report's kinds (`AssetFeedback.Kind`) and
+the settings page's "preference saved" messages are marked; the tax export's option summary uses `gettext` at
+call time.
+
+The account emails (confirmation, password reset: HTML, text and subjects) are marked; allauth sends them inside
+the request, so they go out in the reader's language. The text emails use `WEBSITE_NAME|default:"ASA Stats"`
+because nobody checked whether allauth's mail context carries the context processors' names. The HTML sources in
+`templates/account/email/template/` are not loaded by anything and were left alone.
+
+**JSON-LD stays English.** The URLs carry no language and crawlers send no `Accept-Language`, so search engines only
+ever see the English page; translated structured data would never be indexed, and a quote in a translation would
+break the JSON.
+
+Not marked: the Django admin's labels and validation messages (`core/models.py` notices), the engine's own text
+(decision D3, later), and the chart category labels that scripts use as keys (`RATIO_KEYS`, `BAND_LABELS`).
+
+## website/static/js - visible strings through gettext (2026-12-03)
+
+Plan step 2, area 8. Scripts call `gettext`, `ngettext` and `interpolate` from the `/jsi18n/` catalogue directly.
+Every page script loads in `otherfooter`, after the catalogue, so a call at load time (the `MESSAGES` tables) is
+safe; `preferences.js` and `csp-safe-handlers.js` load in the head, before it, and hold no visible text. Sentences
+built by `+` became `interpolate` with named placeholders; "1 seconds" and "Show 1 more collections" are gone.
+`javascript_tests/test_helpers.js` defines English stand-ins with Django's own rules.
+
+`data-venue`, `data-noun` and the chart labels stay English keys. Script-made numbers still format with `en-US`
+(`toLocaleString`, `Intl.NumberFormat`): whether they follow the language (decision D6) needs `shorten`/`mask`
+checked against each language's separators first, since French and Ukrainian group with different spaces in Intl
+and in Django.
+
+## website/locale - catalogues for the first wave (2026-12-03)
+
+Created by `makemessages` for hr, de, es, fr, zh_Hans and uk after plan step 2 marked the strings: 1,395 template
+and Python msgids (`django.po`) and 133 script msgids (`djangojs.po`), all untranslated, with `.mo` compiled and
+committed beside each `.po`. Excluded from extraction: the widgets, votingdapp and permissiondapp submodules, all
+tests, and the minified and bundled scripts. A copy filled with msgstr = msgid passed `msgfmt -c`, so the
+placeholders are consistent. The exact command is in `asastats_work/translations/HANDOFF.md` of the workspace.

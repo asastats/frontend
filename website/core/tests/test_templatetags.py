@@ -4,6 +4,7 @@ import pytest
 from django.conf import settings
 
 from core.templatetags.core_extras import (
+    legs_text,
     nft_counts,
     abs_value,
     amount_repr,
@@ -607,6 +608,23 @@ class TestFiltersAbsValue:
         # the parentheses in the template carry the "borrowed" meaning.
         assert result == "10.0930"
         assert "-" not in result
+
+
+class TestFiltersLegsText:
+    """The live log's legs as one phrase."""
+
+    def test_legs_text_amounts_and_names_without_sign(self):
+        legs = [
+            {"name": "ALGO", "amount": -1500000, "decimals": 6},
+            {"name": "USDC", "amount": 20000000, "decimals": 6},
+        ]
+        assert legs_text(legs) == "1.5000 ALGO, 20 USDC"
+
+    def test_legs_text_unknown_leg_is_an_asset(self):
+        assert legs_text([{"name": "", "amount": 5, "decimals": None}]) == "an asset"
+
+    def test_legs_text_nothing(self):
+        assert legs_text(None) == ""
 
 
 class TestFiltersDistPrice:

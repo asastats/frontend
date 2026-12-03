@@ -6,6 +6,7 @@ from pathlib import Path
 
 from django.conf import settings
 from django.core.cache import cache
+from django.utils.translation import gettext_lazy as _
 
 from api.client import BackendError, fetch_capabilities
 from core import appclient
@@ -34,26 +35,26 @@ _CACHE_TTL = 300  # seconds; tier changes take effect within this window
 #: Everything not here is still reachable from the footer, which is the full
 #: map. This row is the short list, not the sitemap.
 MAIN_NAVIGATION_AUTHENTICATED = [
-    ("home", "Home"),
+    ("home", _("Home")),
     ("swagger-ui", "API"),
-    ("account_logout", "Log out"),
+    ("account_logout", _("Log out")),
 ]
 
 MAIN_NAVIGATION_ANONYMOUS = [
     ("swagger-ui", "API"),
-    ("subscriptions", "Subscriptions"),
+    ("subscriptions", _("Subscriptions")),
 ]
 
 #: The profile section's sub-navigation, in the order it is shown. Rendered by
 #: base_profile.html, so adding a page there is a change here and nowhere else.
 PROFILE_SECTIONS = [
-    ("profile", "Profile"),
-    ("profile_account", "Account"),
-    ("profile_api", "API token"),
-    ("profile_addresses", "Addresses"),
-    ("profile_settings", "Settings"),
-    ("profile_watchlist", "Watchlist"),
-    ("profile_appearance", "Appearance"),
+    ("profile", _("Profile")),
+    ("profile_account", _("Account")),
+    ("profile_api", _("API token")),
+    ("profile_addresses", _("Addresses")),
+    ("profile_settings", _("Settings")),
+    ("profile_watchlist", _("Watchlist")),
+    ("profile_appearance", _("Appearance")),
 ]
 
 

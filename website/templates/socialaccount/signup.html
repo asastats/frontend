@@ -1,11 +1,11 @@
 {% extends 'socialaccount/base.html' %}
 {% load i18n %}
 {% load core_extras %}
-{% block title %}{{ WEBSITE_NAME }} - sign up{% endblock %}
-{% block page_header %}Sign up{% endblock %}
+{% block title %}{{ WEBSITE_NAME }} - {% translate "sign up" %}{% endblock %}
+{% block page_header %}{% translate "Sign up" %}{% endblock %}
 
 {% block socialaccount_top %}
-<p>You are about to use your social media account to login to {{ WEBSITE_URL }}. As a final step, please complete the following form:</p>
+<p>{% blocktranslate trimmed with website_url=WEBSITE_URL %}You are about to use your social media account to login to {{ website_url }}. As a final step, please complete the following form:{% endblocktranslate %}</p>
 {% endblock %}
 
 {% block socialaccount_middle %}
@@ -25,7 +25,7 @@
     {% if form.non_field_errors %}<p class="mt-3 text-sm text-error">{{ form.non_field_errors }}</p>{% endif %}
     {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />{% endif %}
     <div class="mt-5 text-center">
-        <button class="primaryAction btn btn-primary" type="submit">Sign up</button>
+        <button class="primaryAction btn btn-primary" type="submit">{% translate "Sign up" %}</button>
     </div>
 </form>
 {% endblock %}

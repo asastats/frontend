@@ -1,10 +1,10 @@
-{% load i18n %}{% autoescape off %}Welcome to ASA Stats!
+{% load i18n %}{% autoescape off %}{% blocktranslate with name=WEBSITE_NAME|default:"ASA Stats" %}Welcome to {{ name }}!{% endblocktranslate %}
 
-We're glad to have you here. After clicking on the link below, you'll be redirected to your home page on our website.
+{% translate "We're glad to have you here. After clicking on the link below, you'll be redirected to your home page on our website." %}
 
 {{ activate_url }}
 
-Find us on social media and let your friends, family and colleagues know about ASA Stats.
+{% blocktranslate with name=WEBSITE_NAME|default:"ASA Stats" %}Find us on social media and let your friends, family and colleagues know about {{ name }}.{% endblocktranslate %}
 
 {{ activate_url }}
 

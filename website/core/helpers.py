@@ -7,6 +7,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.http import Http404
+from django.utils.translation import gettext
 
 from api.client import BackendError, export_status, pnl_state
 from api.client import cancel_export as _cancel_export
@@ -205,7 +206,9 @@ def _send_enqueued_messages(request, addresses):
     """
     for address in addresses.split(" "):
         shorten = short_address(address)
-        messages.success(request, f"{shorten} enqueued for processing!")
+        messages.success(
+            request, gettext("%(address)s enqueued for processing!") % {"address": shorten}
+        )
 
 
 def check_export_status(url_value):

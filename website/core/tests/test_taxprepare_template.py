@@ -39,7 +39,7 @@ class TestCoreTaxprepareTemplate:
         form = ExportForm()
 
         for field in ("use_mve", "non_zero"):
-            help_text = form[field].help_text
+            help_text = str(form[field].help_text)
             assert help_text, f"{field} has no help text to render"
             assert help_text in rendered, f"{field}'s help text is not on the page"
 
@@ -82,7 +82,7 @@ class TestCoreTaxprepareTemplate:
         assert rendered.count('data-tip="Not implemented yet"') == len(unimplemented)
 
     def test_core_taxprepare_says_how_to_import_into_cointracking(self, rendered):
-        assert ExportForm.cointracking_help_text in rendered
+        assert str(ExportForm.cointracking_help_text) in rendered
 
     def test_core_taxprepare_tells_available_from_unavailable(self, rendered):
         """Not-implemented providers carry a visible "Not implemented yet" and a

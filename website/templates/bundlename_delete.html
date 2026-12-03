@@ -1,23 +1,23 @@
 {% extends 'base_bundlename.html' %}
 {% load i18n %}
 {% load core_extras %}
-{% block title %}Delete bundle name - {{ WEBSITE_NAME }}{% endblock %}
-{% block description %}{{ bundlename.name }} - delete bundle name from databnase.{% endblock %}
+{% block title %}{% translate "Delete bundle name" %} - {{ WEBSITE_NAME }}{% endblock %}
+{% block description %}{% blocktranslate with bundle=bundlename.name %}{{ bundle }} - delete bundle name from database.{% endblocktranslate %}{% endblock %}
 {% block keywords %}bundle name,delete,remove{% endblock %}
 {% block page_header %}{{ bundlename.name }}{% endblock %}
 {% block bundlename_top %}
 {% comment %} `role="alert"` because this is the one page on the site whose whole
    purpose is to stop and ask. {% endcomment %}
 <div class="alert alert-error" role="alert">
-  <span>Delete <strong>{{ bundlename.name }}</strong>? This cannot be undone.</span>
+  <span>{% blocktranslate with bundle=bundlename.name %}Delete <strong>{{ bundle }}</strong>? This cannot be undone.{% endblocktranslate %}</span>
 </div>
 <p class="text-sm text-base-content/70">
-  The addresses stay on the chain and can be looked up without this bundle. What
-  goes is the name, the grouping, and any historic data processed for it.
+  {% blocktranslate trimmed %}The addresses stay on the chain and can be looked up without this bundle. What
+goes is the name, the grouping, and any historic data processed for it.{% endblocktranslate %}
 </p>
 {% endblock %}
-{% block bundlename_submit_text %}Delete{% endblock %}
+{% block bundlename_submit_text %}{% translate "Delete" %}{% endblock %}
 {% block bundlename_submit_color %}btn-error{% endblock %}
-{% block back_button %}<a class="btn btn-ghost" href="{% url 'bundlename_edit' bundlename.name %}">Back</a>{% endblock %}
+{% block back_button %}<a class="btn btn-ghost" href="{% url 'bundlename_edit' bundlename.name %}">{% translate "Back" %}</a>{% endblock %}
 {% block active_link %}{% if element == bundlename %}aria-current="page"{% endif %}{% endblock %}
-{% block breadcrumbs %}<a class="link link-hover" href="{% url 'home' %}">Home</a> &rsaquo; <a class="link link-hover" href="{% url 'bundlename_edit' bundlename.name %}">{{ bundlename.name }}</a> &rsaquo; Delete{% endblock %}
+{% block breadcrumbs %}<a class="link link-hover" href="{% url 'home' %}">{% translate "Home" %}</a> &rsaquo; <a class="link link-hover" href="{% url 'bundlename_edit' bundlename.name %}">{{ bundlename.name }}</a> &rsaquo; {% translate "Delete" %}{% endblock %}

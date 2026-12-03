@@ -412,8 +412,12 @@
   /** ", all under 1 ALGO": why rows the reader never hid by hand are gone. */
   function belowNote(under, count) {
     if (!under) return "";
-    var who = under === count ? (count === 1 ? "" : "all ") : under + " of them ";
-    return ", " + who + "under " + state.below + " ALGO";
+    if (under !== count) {
+      return interpolate(gettext(", %(under)s of them under %(below)s ALGO"), { under: under, below: state.below }, true);
+    }
+    return count === 1
+      ? interpolate(gettext(", under %s ALGO"), [state.below])
+      : interpolate(gettext(", all under %s ALGO"), [state.below]);
   }
 
   function paintRows() {
@@ -437,7 +441,7 @@
       if (byHand) byHandHere += 1;
       var button = row.querySelector("[data-hide-asset]");
       if (button) {
-        button.textContent = byHand ? "Unhide asset" : "Hide asset";
+        button.textContent = byHand ? gettext("Unhide asset") : gettext("Hide asset");
         button.setAttribute("aria-pressed", byHand ? "true" : "false");
       }
     });
@@ -447,8 +451,11 @@
       var text = note.querySelector(".hidden-count");
       if (text) {
         text.textContent =
-          count + " asset" + (count === 1 ? "" : "s") + " hidden (" + fmt(value) + " ALGO)" +
-          belowNote(underLimit, count);
+          interpolate(
+            ngettext("%(count)s asset hidden (%(value)s ALGO)", "%(count)s assets hidden (%(value)s ALGO)", count),
+            { count: count, value: fmt(value) },
+            true
+          ) + belowNote(underLimit, count);
       }
       var clear = note.querySelector(".hidden-below-clear");
       if (clear) clear.hidden = underLimit === 0;
@@ -456,7 +463,7 @@
       if (unhide) unhide.hidden = byHandHere === 0;
       var toggle = note.querySelector(".hidden-reveal");
       if (toggle) {
-        toggle.textContent = reveal ? "Hide them again" : "Show";
+        toggle.textContent = reveal ? gettext("Hide them again") : gettext("Show");
         toggle.setAttribute("aria-expanded", reveal ? "true" : "false");
       }
     });
@@ -496,10 +503,14 @@
       note.hidden = !state.noborrow;
       if (!state.noborrow) return;
       var text = !count
-        ? "Nothing borrowed here"
+        ? gettext("Nothing borrowed here")
         : isFinite(total)
-          ? "Without borrows: " + fmt(total - sum) + " ALGO (" + fmt(Math.abs(sum)) + " ALGO borrowed)"
-          : fmt(Math.abs(sum)) + " ALGO borrowed";
+          ? interpolate(
+              gettext("Without borrows: %(rest)s ALGO (%(borrowed)s ALGO borrowed)"),
+              { rest: fmt(total - sum), borrowed: fmt(Math.abs(sum)) },
+              true
+            )
+          : interpolate(gettext("%s ALGO borrowed"), [fmt(Math.abs(sum))]);
       if (note.textContent !== text) note.textContent = text;
     });
   }

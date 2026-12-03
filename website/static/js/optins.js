@@ -10,11 +10,11 @@
   var BOUND_ATTR = "data-optins-bound";
 
   var MESSAGES = {
-    signin: "Sign in to see the apps and the ALGO their opt-ins lock.",
-    none: "No app opt-ins.",
-    404: "Unavailable for this page.",
-    429: "Too many requests, try again in a minute.",
-    error: "Unavailable right now, try again later.",
+    signin: gettext("Sign in to see the apps and the ALGO their opt-ins lock."),
+    none: gettext("No app opt-ins."),
+    404: gettext("Unavailable for this page."),
+    429: gettext("Too many requests, try again in a minute."),
+    error: gettext("Unavailable right now, try again later."),
   };
 
   /**
@@ -41,7 +41,7 @@
    */
   function label(app) {
     if (app.name) return app.name;
-    return app.deleted ? "Deleted app" : "Unknown app";
+    return app.deleted ? gettext("Deleted app") : gettext("Unknown app");
   }
 
   /**
@@ -64,9 +64,12 @@
    * @param {Object} totals - running `{apps, minimum, recoverable}`.
    */
   function total(section, totals) {
-    var text =
-      totals.apps + (totals.apps === 1 ? " app, " : " apps, ") + algo(totals.minimum) + " locked";
-    if (totals.recoverable) text += ", " + algo(totals.recoverable) + " can be recovered";
+    var text = interpolate(
+      ngettext("%(apps)s app, %(minimum)s locked", "%(apps)s apps, %(minimum)s locked", totals.apps),
+      { apps: totals.apps, minimum: algo(totals.minimum) },
+      true
+    );
+    if (totals.recoverable) text += ", " + interpolate(gettext("%s can be recovered"), [algo(totals.recoverable)]);
     section.querySelector("[data-optins-total]").textContent = "(" + text + ")";
   }
 
@@ -143,7 +146,7 @@
           fill(section, body, totals);
           if (index + 1 < body.count) return next(index + 1);
           if (body.total_addresses > body.count) {
-            note(section, "The first " + body.count + " addresses of " + body.total_addresses + ".");
+            note(section, interpolate(gettext("The first %(count)s addresses of %(total)s."), { count: body.count, total: body.total_addresses }, true));
           }
           section.setAttribute("data-optins-state", "done");
           return null;

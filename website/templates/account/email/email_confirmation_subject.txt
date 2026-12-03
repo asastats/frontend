@@ -1,4 +1,4 @@
 {% load i18n %}
 {% autoescape off %}
-Welcome to ASA Stats!
+{% blocktranslate with name=WEBSITE_NAME|default:"ASA Stats" %}Welcome to {{ name }}!{% endblocktranslate %}
 {% endautoescape %}

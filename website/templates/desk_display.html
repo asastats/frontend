@@ -1,52 +1,53 @@
 {% extends 'base.html' %}
-{% block title %}A desk price display - {{ WEBSITE_NAME }}{% endblock %}
-{% block description %}Build a small wifi display that shows an Algorand asset's price from ASA Stats' free price endpoints.{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "A desk price display" %} - {{ WEBSITE_NAME }}{% endblock %}
+{% block description %}{% translate "Build a small wifi display that shows an Algorand asset's price from ASA Stats' free price endpoints." %}{% endblock %}
 {% block keywords %}{{ WEBSITE_SHORT_NAME }},Algorand,price display,ESP32,ticker,API{% endblock %}
 {% block content %}
 <header class="mx-auto mb-10 max-w-3xl text-center">
-  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">A desk price display</h1>
-  <p class="mt-3 text-base-content/70">A small screen on your desk or shelf that shows one asset's price, powered by ASA Stats.</p>
+  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{% translate "A desk price display" %}</h1>
+  <p class="mt-3 text-base-content/70">{% translate "A small screen on your desk or shelf that shows one asset's price, powered by ASA Stats." %}</p>
 </header>
 <div id="firmware" class="alert alert-info mx-auto mb-10 max-w-3xl" role="note">
   <div class="text-left">
-    <p class="font-semibold">Ready-made firmware already exists</p>
-    <p class="mt-1">Our community member <strong>@dragmz</strong> has built firmware for such a display. Before you write your own, ask about it in the <a class="link font-medium" href="https://discord.com/channels/906917846754418770/1327626448290316371" target="_blank" rel="noopener">#gadgets channel</a> of our Discord (not a member yet? <a class="link" href="https://discord.gg/{{ DISCORD_INVITE }}" target="_blank" rel="noopener">join here</a> first).</p>
+    <p class="font-semibold">{% translate "Ready-made firmware already exists" %}</p>
+    <p class="mt-1">{% blocktranslate trimmed with discord_invite=DISCORD_INVITE %}Our community member <strong>@dragmz</strong> has built firmware for such a display. Before you write your own, ask about it in the <a class="link font-medium" href="https://discord.com/channels/906917846754418770/1327626448290316371" target="_blank" rel="noopener">#gadgets channel</a> of our Discord (not a member yet? <a class="link" href="https://discord.gg/{{ discord_invite }}" target="_blank" rel="noopener">join here</a> first).{% endblocktranslate %}</p>
   </div>
 </div>
 <article class="mx-auto max-w-3xl text-left">
-  <h2 id="hardware">What you need</h2>
+  <h2 id="hardware">{% translate "What you need" %}</h2>
   <div class="mt-3 space-y-4 text-base-content/80">
-    <p>Any board that can join a wifi network, make an HTTPS request and drive a small screen. ESP32 boards with a built-in TFT or e-paper display are the common choice and cost little. A Raspberry Pi with a small display works too.</p>
-    <p>ASA Stats does not sell hardware. Builders help each other in #gadgets; this page lists the two addresses your display reads and the limits that apply.</p>
+    <p>{% translate "Any board that can join a wifi network, make an HTTPS request and drive a small screen. ESP32 boards with a built-in TFT or e-paper display are the common choice and cost little. A Raspberry Pi with a small display works too." %}</p>
+    <p>{% translate "ASA Stats does not sell hardware. Builders help each other in #gadgets; this page lists the two addresses your display reads and the limits that apply." %}</p>
   </div>
 
-  <h2 id="price">The current price</h2>
+  <h2 id="price">{% translate "The current price" %}</h2>
   <div class="mt-3 space-y-4 text-base-content/80">
-    <p>No key and no account are needed. Ask for one asset, or for up to 100 separated by commas, in ALGO (<code>0</code>) or in USDC (<code>31566704</code>):</p>
-    <p><code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">https://www.asastats.com/api/vestige/assets/price?asset_ids=393537671&amp;denominating_asset_id=31566704</code></p>
-    <p>The answer is a list with one object per asset. Read <code>price</code> from it:</p>
-    <p><code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">[{"network_id": 0, "asset_id": 393537671, "denominating_asset_id": 31566704, "price": 0.0123, "confidence": 1.0, "total_lockup": 123456.7}]</code></p>
-    <p>An asset with no price answers <code>0</code> for both <code>price</code> and <code>confidence</code>; show a dash rather than zero.</p>
+    <p>{% blocktranslate trimmed %}No key and no account are needed. Ask for one asset, or for up to 100 separated by commas, in ALGO (<code>0</code>) or in USDC (<code>31566704</code>):{% endblocktranslate %}</p>
+    <p><code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">{% translate "https://www.asastats.com/api/vestige/assets/price?asset_ids=393537671&amp;denominating_asset_id=31566704" %}</code></p>
+    <p>{% blocktranslate trimmed %}The answer is a list with one object per asset. Read <code>price</code> from it:{% endblocktranslate %}</p>
+    <p><code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">{% translate '[{"network_id": 0, "asset_id": 393537671, "denominating_asset_id": 31566704, "price": 0.0123, "confidence": 1.0, "total_lockup": 123456.7}]' %}</code></p>
+    <p>{% blocktranslate trimmed %}An asset with no price answers <code>0</code> for both <code>price</code> and <code>confidence</code>; show a dash rather than zero.{% endblocktranslate %}</p>
   </div>
 
-  <h2 id="chart">A small chart</h2>
+  <h2 id="chart">{% translate "A small chart" %}</h2>
   <div class="mt-3 space-y-4 text-base-content/80">
-    <p>The daily candles of the last 30 days, also free, for a sparkline or the 24 hour change. Use <code>quote=usd</code>, <code>algo</code> or <code>eur</code>:</p>
-    <p><code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">https://www.asastats.com/api/v2/prices/393537671/daily/?quote=usd</code></p>
+    <p>{% blocktranslate trimmed %}The daily candles of the last 30 days, also free, for a sparkline or the 24 hour change. Use <code>quote=usd</code>, <code>algo</code> or <code>eur</code>:{% endblocktranslate %}</p>
+    <p><code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">{% translate "https://www.asastats.com/api/v2/prices/393537671/daily/?quote=usd" %}</code></p>
   </div>
 
-  <h2 id="limits">How often to ask</h2>
+  <h2 id="limits">{% translate "How often to ask" %}</h2>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>Each address allows 60 requests a minute from one IP address. A display that asks once a minute uses one of them.</li>
-      <li>Prices change every few seconds at most, so once a minute, or every 5 or 10 minutes, is plenty. Ask for the daily candles once an hour.</li>
-      <li>When an answer is not 200, keep showing the last price with its time, and try again at the next interval.</li>
+      <li>{% translate "Each address allows 60 requests a minute from one IP address. A display that asks once a minute uses one of them." %}</li>
+      <li>{% translate "Prices change every few seconds at most, so once a minute, or every 5 or 10 minutes, is plenty. Ask for the daily candles once an hour." %}</li>
+      <li>{% translate "When an answer is not 200, keep showing the last price with its time, and try again at the next interval." %}</li>
     </ul>
   </div>
 
-  <h2 id="credit">Credit</h2>
+  <h2 id="credit">{% translate "Credit" %}</h2>
   <div class="mt-3 space-y-4 text-base-content/80">
-    <p>Show "Powered by ASA Stats" somewhere on the screen or the case. If you build one, show it in <a class="link" href="https://discord.com/channels/906917846754418770/1327626448290316371" target="_blank" rel="noopener">#gadgets</a>: we would like to see it.</p>
+    <p>{% blocktranslate trimmed %}Show "Powered by ASA Stats" somewhere on the screen or the case. If you build one, show it in <a class="link" href="https://discord.com/channels/906917846754418770/1327626448290316371" target="_blank" rel="noopener">#gadgets</a>: we would like to see it.{% endblocktranslate %}</p>
   </div>
 </article>
 {% endblock %}

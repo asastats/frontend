@@ -38,8 +38,8 @@ $(mainEmails);
 function mainEmails() {
   CONSTANTS = {
     "m": {
-      "rme": "Are you sure you want to remove the selected email address?",
-      "rve": "Are you sure you want to re-send a verification email?"
+      "rme": gettext("Are you sure you want to remove the selected email address?"),
+      "rve": gettext("Are you sure you want to re-send a verification email?")
     }
   };
   $("button[name='action_remove']").on("click", openModalConfirmRemoveEmail);

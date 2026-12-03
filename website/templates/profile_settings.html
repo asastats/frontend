@@ -2,10 +2,10 @@
 {% load static %}
 {% load i18n %}
 {% load core_extras %}
-{% block title %}User settings - {{ WEBSITE_NAME }}{% endblock %}
-{% block description %}Manage your {{ WEBSITE_NAME }} settings.{% endblock %}
+{% block title %}{% translate "User settings" %} - {{ WEBSITE_NAME }}{% endblock %}
+{% block description %}{% blocktranslate with name=WEBSITE_NAME %}Manage your {{ name }} settings.{% endblocktranslate %}{% endblock %}
 {% block keywords %}settings,preferences,smart router,swap,router preference,currency,explorer,tooltips,address page layout{% endblock %}
-{% block profile_title %}User settings{% endblock %}
+{% block profile_title %}{% translate "User settings" %}{% endblock %}
 {% block profile_content %}
 <div class="space-y-4">
   <section class="rounded-box border border-base-300 bg-base-100" id="id-section-language">
@@ -21,10 +21,10 @@
 
   <section class="rounded-box border border-base-300 bg-base-100" id="id-section-smart-router">
     <div class="border-b border-base-300 px-5 py-4">
-      <h2 class="text-base font-medium">Smart router</h2>
+      <h2 class="text-base font-medium">{% translate "Smart router" %}</h2>
     </div>
     <div class="space-y-4 px-5 py-5">
-      <p class="max-w-prose text-sm text-base-content/70">The smart router used when you swap tokens from an address you own.</p>
+      <p class="max-w-prose text-sm text-base-content/70">{% translate "The smart router used when you swap tokens from an address you own." %}</p>
     <form method="post" action="{% url 'profile_settings' %}"
       hx-post="{% url 'profile_settings' %}"
       hx-target="#id-section-smart-router"
@@ -33,14 +33,14 @@
       {% csrf_token %}
       <input type="hidden" name="section" value="router">
       <div class="max-w-sm">
-        <label class="mb-1 block text-sm" for="{{ form.preferred_router.id_for_label }}">Smart router</label>
+        <label class="mb-1 block text-sm" for="{{ form.preferred_router.id_for_label }}">{% translate "Smart router" %}</label>
         {{ form.preferred_router }}
         {% if form.preferred_router.errors %}
         <p class="mt-1 text-sm text-error">{{ form.preferred_router.errors|join:", " }}</p>
         {% endif %}
       </div>
       <div class="mt-4">
-        <button type="submit" class="btn btn-primary" id="id_save_router">Save</button>
+        <button type="submit" class="btn btn-primary" id="id_save_router">{% translate "Save" %}</button>
       </div>
       {% comment %} Inside the swapped section on purpose: `hx-select` drops
          base.html's toast container, so a confirmation rendered there would be
@@ -52,10 +52,10 @@
 
   <section class="rounded-box border border-base-300 bg-base-100" id="id-section-fiat">
     <div class="border-b border-base-300 px-5 py-4">
-      <h2 class="text-base font-medium">Currency</h2>
+      <h2 class="text-base font-medium">{% translate "Currency" %}</h2>
     </div>
     <div class="space-y-4 px-5 py-5">
-      <p class="max-w-prose text-sm text-base-content/70">The currency shown beside ALGO across the site. Other currencies are converted from USD at the European Central Bank's daily rate.</p>
+      <p class="max-w-prose text-sm text-base-content/70">{% translate "The currency shown beside ALGO across the site. Other currencies are converted from USD at the European Central Bank's daily rate." %}</p>
     <form method="post" action="{% url 'profile_settings' %}"
       hx-post="{% url 'profile_settings' %}"
       hx-target="#id-section-fiat"
@@ -64,14 +64,14 @@
       {% csrf_token %}
       <input type="hidden" name="section" value="fiat">
       <div class="max-w-sm">
-        <label class="mb-1 block text-sm" for="{{ fiat_form.fiat.id_for_label }}">Currency</label>
+        <label class="mb-1 block text-sm" for="{{ fiat_form.fiat.id_for_label }}">{% translate "Currency" %}</label>
         {{ fiat_form.fiat }}
         {% if fiat_form.fiat.errors %}
         <p class="mt-1 text-sm text-error">{{ fiat_form.fiat.errors|join:", " }}</p>
         {% endif %}
       </div>
       <div class="mt-4">
-        <button type="submit" class="btn btn-primary" id="id_save_fiat">Save</button>
+        <button type="submit" class="btn btn-primary" id="id_save_fiat">{% translate "Save" %}</button>
       </div>
       {% include "snippets/messages_section.html" with section="fiat" %}
     </form>
@@ -80,10 +80,10 @@
 
   <section class="rounded-box border border-base-300 bg-base-100" id="id-section-tooltips">
     <div class="border-b border-base-300 px-5 py-4">
-      <h2 class="text-base font-medium">Tooltips</h2>
+      <h2 class="text-base font-medium">{% translate "Tooltips" %}</h2>
     </div>
     <div class="space-y-4 px-5 py-5">
-      <p class="max-w-prose text-sm text-base-content/70">On an address page, show each figure in the other currency when you hover over it or tap it.</p>
+      <p class="max-w-prose text-sm text-base-content/70">{% translate "On an address page, show each figure in the other currency when you hover over it or tap it." %}</p>
     <form method="post" action="{% url 'profile_settings' %}"
       hx-post="{% url 'profile_settings' %}"
       hx-target="#id-section-tooltips"
@@ -93,10 +93,10 @@
       <input type="hidden" name="section" value="tooltips">
       <label class="flex cursor-pointer items-center gap-3">
         {{ tooltips_form.show_tooltips }}
-        <span class="text-sm">Show tooltips</span>
+        <span class="text-sm">{% translate "Show tooltips" %}</span>
       </label>
       <div class="mt-4">
-        <button type="submit" class="btn btn-primary" id="id_save_tooltips">Save</button>
+        <button type="submit" class="btn btn-primary" id="id_save_tooltips">{% translate "Save" %}</button>
       </div>
       {% include "snippets/messages_section.html" with section="tooltips" %}
     </form>
@@ -105,10 +105,10 @@
 
   <section class="rounded-box border border-base-300 bg-base-100" id="id-section-directprices">
     <div class="border-b border-base-300 px-5 py-4">
-      <h2 class="text-base font-medium">Price source</h2>
+      <h2 class="text-base font-medium">{% translate "Price source" %}</h2>
     </div>
     <div class="space-y-4 px-5 py-5">
-      <p class="max-w-prose text-sm text-base-content/70">Price assets on an address page only from their direct ALGO pools, never through another asset's pool. Limit orders still count. An asset with no direct ALGO pool shows as having no direct price. Price charts and Historic stay as they are.</p>
+      <p class="max-w-prose text-sm text-base-content/70">{% translate "Price assets on an address page only from their direct ALGO pools, never through another asset's pool. Limit orders still count. An asset with no direct ALGO pool shows as having no direct price. Price charts and Historic stay as they are." %}</p>
     {% if can_access_directprices %}
     <form method="post" action="{% url 'profile_settings' %}"
       hx-post="{% url 'profile_settings' %}"
@@ -119,21 +119,21 @@
       <input type="hidden" name="section" value="directprices">
       <label class="flex cursor-pointer items-center gap-3">
         {{ directprices_form.direct_prices }}
-        <span class="text-sm">Direct ALGO pools only</span>
+        <span class="text-sm">{% translate "Direct ALGO pools only" %}</span>
       </label>
       <div class="mt-4">
-        <button type="submit" class="btn btn-primary" id="id_save_directprices">Save</button>
+        <button type="submit" class="btn btn-primary" id="id_save_directprices">{% translate "Save" %}</button>
       </div>
       {% include "snippets/messages_section.html" with section="directprices" %}
     </form>
     {% else %}
-    {% if PURCHASE_HIDDEN %}<div title="Available from the Asastatser tier">{% else %}<a href="{% url 'subscriptions' %}" class="link link-hover" title="Available from the Asastatser tier — open subscriptions">{% endif %}
+    {% if PURCHASE_HIDDEN %}<div title="{% translate 'Available from the Asastatser tier' %}">{% else %}<a href="{% url 'subscriptions' %}" class="link link-hover" title="{% translate 'Available from the Asastatser tier — open subscriptions' %}">{% endif %}
       <div>
         <label class="flex items-center gap-3">
           <input type="checkbox" class="checkbox" disabled aria-disabled="true">
-          <span class="text-sm">Direct ALGO pools only</span>
+          <span class="text-sm">{% translate "Direct ALGO pools only" %}</span>
         </label>
-        <span class="mt-1 block text-xs text-base-content/60">Choosing the price source is available from the <span class="text-primary">Asastatser</span> tier.{% if not PURCHASE_HIDDEN %} Tap to upgrade.{% endif %}</span>
+        <span class="mt-1 block text-xs text-base-content/60">{% translate "Asastatser" as tier %}{% blocktranslate %}Choosing the price source is available from the <span class="text-primary">{{ tier }}</span> tier.{% endblocktranslate %}{% if not PURCHASE_HIDDEN %} {% translate "Tap to upgrade." %}{% endif %}</span>
       </div>
     {% if PURCHASE_HIDDEN %}</div>{% else %}</a>{% endif %}
     {% endif %}
@@ -142,10 +142,10 @@
 
   <section class="rounded-box border border-base-300 bg-base-100" id="id-section-explorer">
     <div class="border-b border-base-300 px-5 py-4">
-      <h2 class="text-base font-medium">Explorer</h2>
+      <h2 class="text-base font-medium">{% translate "Explorer" %}</h2>
     </div>
     <div class="space-y-4 px-5 py-5">
-      <p class="max-w-prose text-sm text-base-content/70">The blockchain explorer used for address, asset, and transaction links.</p>
+      <p class="max-w-prose text-sm text-base-content/70">{% translate "The blockchain explorer used for address, asset, and transaction links." %}</p>
     {% if can_access_explorer %}
     <form method="post" action="{% url 'profile_settings' %}"
       hx-post="{% url 'profile_settings' %}"
@@ -155,14 +155,14 @@
       {% csrf_token %}
       <input type="hidden" name="section" value="explorer">
       <div class="max-w-sm">
-        <label class="mb-1 block text-sm" for="{{ explorer_form.preferred_explorer.id_for_label }}">Explorer</label>
+        <label class="mb-1 block text-sm" for="{{ explorer_form.preferred_explorer.id_for_label }}">{% translate "Explorer" %}</label>
         {{ explorer_form.preferred_explorer }}
         {% if explorer_form.preferred_explorer.errors %}
         <p class="mt-1 text-sm text-error">{{ explorer_form.preferred_explorer.errors|join:", " }}</p>
         {% endif %}
       </div>
       <div class="mt-4">
-        <button type="submit" class="btn btn-primary" id="id_save_explorer">Save</button>
+        <button type="submit" class="btn btn-primary" id="id_save_explorer">{% translate "Save" %}</button>
       </div>
       {% comment %} Inside the swapped section on purpose: `hx-select` drops
          base.html's toast container, so a confirmation rendered there would be
@@ -170,12 +170,12 @@
       {% include "snippets/messages_section.html" with section="explorer" %}
     </form>
     {% else %}
-    {% if PURCHASE_HIDDEN %}<div title="Available from the Intro tier">{% else %}<a href="{% url 'subscriptions' %}" class="link link-hover" title="Available from the Intro tier — open subscriptions">{% endif %}
+    {% if PURCHASE_HIDDEN %}<div title="{% translate 'Available from the Intro tier' %}">{% else %}<a href="{% url 'subscriptions' %}" class="link link-hover" title="{% translate 'Available from the Intro tier — open subscriptions' %}">{% endif %}
       <div>
         <select class="select" disabled aria-disabled="true">
-          <option>Allo</option>
+          <option>{% translate "Allo" %}</option>
         </select>
-        <span class="mt-1 block text-xs text-base-content/60">Choosing an explorer is available from the <span class="text-primary">Intro</span> tier.{% if not PURCHASE_HIDDEN %} Tap to upgrade.{% endif %}</span>
+        <span class="mt-1 block text-xs text-base-content/60">{% translate "Intro" as tier %}{% blocktranslate %}Choosing an explorer is available from the <span class="text-primary">{{ tier }}</span> tier.{% endblocktranslate %}{% if not PURCHASE_HIDDEN %} {% translate "Tap to upgrade." %}{% endif %}</span>
       </div>
     {% if PURCHASE_HIDDEN %}</div>{% else %}</a>{% endif %}
     {% endif %}
@@ -184,7 +184,7 @@
 
   <section class="rounded-box border border-base-300 bg-base-100" id="id-section-liverefresh">
     <div class="border-b border-base-300 px-5 py-4">
-      <h2 class="text-base font-medium">Real-time refresh</h2>
+      <h2 class="text-base font-medium">{% translate "Real-time refresh" %}</h2>
     </div>
     <div class="space-y-4 px-5 py-5">
       {% comment %} **The second sentence differs by tier**, off `linked_only` -
@@ -192,8 +192,8 @@
          the same flag the allowance enforces rather than a second definition
          of "free". {% endcomment %}
       <p class="max-w-prose text-sm text-base-content/70">
-        Update an address page as each block arrives, instead of reloading it every minute.{% if liverefresh_terms.linked_only %}
-        Only an address connected to your account can be tracked in real time.{% endif %}
+        {% translate "Update an address page as each block arrives, instead of reloading it every minute." %}{% if liverefresh_terms.linked_only %}
+        {% translate "Only an address connected to your account can be tracked in real time." %}{% endif %}
       </p>
     {% if can_access_liverefresh %}
     <form method="post" action="{% url 'profile_settings' %}"
@@ -205,7 +205,7 @@
       <input type="hidden" name="section" value="liverefresh">
       <label class="flex cursor-pointer items-center gap-3">
         {{ liverefresh_form.live_refresh }}
-        <span class="text-sm">Refresh on every block</span>
+        <span class="text-sm">{% translate "Refresh on every block" %}</span>
       </label>
       {% comment %} Off by default even for a reader entitled to it: the tier
          buys the choice, not the behaviour. {% endcomment %}
@@ -215,15 +215,18 @@
          one. `liverefresh_terms` is None for the tiers with no limit. {% endcomment %}
       {% if liverefresh_terms %}
       <span class="mt-1 block text-xs text-base-content/60">
-        Your plan includes
-        <span class="text-primary">{{ liverefresh_terms.hours }} hours</span> of real-time refresh{% if liverefresh_terms.linked_only %}
-        per connected address{% endif %}, topping up by
-        {{ liverefresh_terms.weekly_minutes }} minutes a week.
-        {% if not PURCHASE_HIDDEN %}<a href="{% url 'subscriptions' %}" class="link">Subscribe</a> to remove the limit.{% endif %}
+        {% blocktranslate trimmed count hours=liverefresh_terms.hours|default:0 asvar hours_text %}{{ hours }} hour{% plural %}{{ hours }} hours{% endblocktranslate %}
+        {% blocktranslate trimmed count minutes=liverefresh_terms.weekly_minutes|default:0 asvar minutes_text %}{{ minutes }} minute{% plural %}{{ minutes }} minutes{% endblocktranslate %}
+        {% if liverefresh_terms.linked_only %}{% blocktranslate trimmed %}Your plan includes
+        <span class="text-primary">{{ hours_text }}</span> of real-time refresh per connected address, topping up by
+        {{ minutes_text }} a week.{% endblocktranslate %}{% else %}{% blocktranslate trimmed %}Your plan includes
+        <span class="text-primary">{{ hours_text }}</span> of real-time refresh, topping up by
+        {{ minutes_text }} a week.{% endblocktranslate %}{% endif %}
+        {% if not PURCHASE_HIDDEN %}{% url 'subscriptions' as subscriptions_url %}{% blocktranslate trimmed %}<a href="{{ subscriptions_url }}" class="link">Subscribe</a> to remove the limit.{% endblocktranslate %}{% endif %}
       </span>
       {% endif %}
       <div class="mt-4">
-        <button type="submit" class="btn btn-primary" id="id_save_liverefresh">Save</button>
+        <button type="submit" class="btn btn-primary" id="id_save_liverefresh">{% translate "Save" %}</button>
       </div>
       {% include "snippets/messages_section.html" with section="liverefresh" %}
     </form>
@@ -231,13 +234,13 @@
     {% comment %} Unreachable on this deployment, because the widget's free band
        admits every authenticated reader. Kept because the bands live in
        `widget.toml` and a fork that removes the free one needs this branch. {% endcomment %}
-    {% if PURCHASE_HIDDEN %}<div title="Available from the Asastatser tier">{% else %}<a href="{% url 'subscriptions' %}" class="link link-hover" title="Available from the Asastatser tier — open subscriptions">{% endif %}
+    {% if PURCHASE_HIDDEN %}<div title="{% translate 'Available from the Asastatser tier' %}">{% else %}<a href="{% url 'subscriptions' %}" class="link link-hover" title="{% translate 'Available from the Asastatser tier — open subscriptions' %}">{% endif %}
       <div>
         <label class="flex items-center gap-3">
           <input type="checkbox" class="checkbox" disabled aria-disabled="true">
-          <span class="text-sm text-base-content/60">Refresh on every block</span>
+          <span class="text-sm text-base-content/60">{% translate "Refresh on every block" %}</span>
         </label>
-        <span class="mt-1 block text-xs text-base-content/60">Real-time refresh is available from the <span class="text-primary">Asastatser</span> tier.{% if not PURCHASE_HIDDEN %} Tap to upgrade.{% endif %}</span>
+        <span class="mt-1 block text-xs text-base-content/60">{% translate "Asastatser" as tier %}{% blocktranslate %}Real-time refresh is available from the <span class="text-primary">{{ tier }}</span> tier.{% endblocktranslate %}{% if not PURCHASE_HIDDEN %} {% translate "Tap to upgrade." %}{% endif %}</span>
       </div>
     {% if PURCHASE_HIDDEN %}</div>{% else %}</a>{% endif %}
     {% endif %}
@@ -246,10 +249,10 @@
 
   <section class="rounded-box border border-base-300 bg-base-100" id="id-section-layout">
     <div class="border-b border-base-300 px-5 py-4">
-      <h2 class="text-base font-medium">Address page layout</h2>
+      <h2 class="text-base font-medium">{% translate "Address page layout" %}</h2>
     </div>
     <div class="space-y-4 px-5 py-5">
-      <p class="max-w-prose text-sm text-base-content/70">How an address page arranges what it shows you.</p>
+      <p class="max-w-prose text-sm text-base-content/70">{% translate "How an address page arranges what it shows you." %}</p>
     {% if can_access_layout %}
     <form method="post" action="{% url 'profile_settings' %}"
       hx-post="{% url 'profile_settings' %}"
@@ -259,14 +262,14 @@
       {% csrf_token %}
       <input type="hidden" name="section" value="layout">
       <div class="max-w-sm">
-        <label class="mb-1 block text-sm" for="{{ layout_form.preferred_layout.id_for_label }}">Address page layout</label>
+        <label class="mb-1 block text-sm" for="{{ layout_form.preferred_layout.id_for_label }}">{% translate "Address page layout" %}</label>
         {{ layout_form.preferred_layout }}
         {% if layout_form.preferred_layout.errors %}
         <p class="mt-1 text-sm text-error">{{ layout_form.preferred_layout.errors|join:", " }}</p>
         {% endif %}
       </div>
       <div class="mt-4">
-        <button type="submit" class="btn btn-primary" id="id_save_layout">Save</button>
+        <button type="submit" class="btn btn-primary" id="id_save_layout">{% translate "Save" %}</button>
       </div>
       {% comment %} Inside the swapped section on purpose: `hx-select` drops
          base.html's toast container, so a confirmation rendered there would be
@@ -281,19 +284,19 @@
     <ul class="mt-4 space-y-1">
       {% for layout in locked %}
       <li class="text-xs text-base-content/60">
-        {% if PURCHASE_HIDDEN %}{{ layout.name }} &mdash; from the <span class="text-primary">{{ layout.tier }}</span> tier{% else %}<a href="{% url 'subscriptions' %}" class="link link-hover" title="Available from the {{ layout.tier }} tier — open subscriptions">{{ layout.name }} &mdash; from the <span class="text-primary">{{ layout.tier }}</span> tier</a>{% endif %}
+        {% blocktranslate trimmed with name=layout.name tier=layout.tier asvar layout_text %}{{ name }} &mdash; from the <span class="text-primary">{{ tier }}</span> tier{% endblocktranslate %}{% if PURCHASE_HIDDEN %}{{ layout_text }}{% else %}<a href="{% url 'subscriptions' %}" class="link link-hover" title="{% blocktranslate with tier=layout.tier %}Available from the {{ tier }} tier — open subscriptions{% endblocktranslate %}">{{ layout_text }}</a>{% endif %}
       </li>
       {% endfor %}
     </ul>
     {% endif %}
     {% endwith %}
     {% else %}
-    {% if PURCHASE_HIDDEN %}<div title="Available from the Intro tier">{% else %}<a href="{% url 'subscriptions' %}" class="link link-hover" title="Available from the Intro tier — open subscriptions">{% endif %}
+    {% if PURCHASE_HIDDEN %}<div title="{% translate 'Available from the Intro tier' %}">{% else %}<a href="{% url 'subscriptions' %}" class="link link-hover" title="{% translate 'Available from the Intro tier — open subscriptions' %}">{% endif %}
       <div>
         <select class="select" disabled aria-disabled="true">
-          <option>Classic</option>
+          <option>{% translate "Classic" %}</option>
         </select>
-        <span class="mt-1 block text-xs text-base-content/60">Choosing a layout is available from the <span class="text-primary">Intro</span> tier.{% if not PURCHASE_HIDDEN %} Tap to upgrade.{% endif %}</span>
+        <span class="mt-1 block text-xs text-base-content/60">{% translate "Intro" as tier %}{% blocktranslate %}Choosing a layout is available from the <span class="text-primary">{{ tier }}</span> tier.{% endblocktranslate %}{% if not PURCHASE_HIDDEN %} {% translate "Tap to upgrade." %}{% endif %}</span>
       </div>
     {% if PURCHASE_HIDDEN %}</div>{% else %}</a>{% endif %}
     {% endif %}
@@ -313,12 +316,12 @@
   {% endcomment %}
   <section class="rounded-box border border-base-300 bg-base-100" id="id-section-fold">
     <div class="border-b border-base-300 px-5 py-4">
-      <h2 class="text-base font-medium">Rows shown</h2>
+      <h2 class="text-base font-medium">{% translate "Rows shown" %}</h2>
     </div>
     <div class="space-y-4 px-5 py-5">
       <p class="max-w-prose text-sm text-base-content/70">
-        How much of an address page opens at once. Applies to this browser only,
-        and takes effect as you choose &mdash; there is nothing to save.
+        {% blocktranslate trimmed %}How much of an address page opens at once. Applies to this browser only,
+and takes effect as you choose &mdash; there is nothing to save.{% endblocktranslate %}
       </p>
     {% if can_access_fold %}
       {% for group in fold_groups %}
@@ -332,7 +335,7 @@
                    class="peer sr-only"{% if choice == group.default %} checked{% endif %}>
             <span class="flex items-center rounded-field border border-base-300 px-3 py-1.5 text-sm
                          transition peer-checked:border-primary peer-checked:ring-2 peer-checked:ring-primary">
-              {% if choice == "all" %}All{% else %}{{ choice }}{% endif %}
+              {% if choice == "all" %}{% translate "All" %}{% else %}{{ choice }}{% endif %}
             </span>
           </label>
           {% endfor %}
@@ -346,21 +349,21 @@
       <div class="mt-5 flex items-center gap-3 border-t border-base-300 pt-4">
         <button type="button" id="id-fold-reset" class="btn btn-ghost btn-xs"
                 data-fold-reset>
-          Reset to defaults
+          {% translate "Reset to defaults" %}
         </button>
         <span class="text-xs text-base-content/50">
           {% for group in fold_groups %}{% if not forloop.first %}, {% endif %}{{ group.default }} {{ group.label|lower }}{% endfor %}
         </span>
       </div>
       <p class="mt-4 text-xs text-base-content/50">
-        Showing everything is slower on very large accounts &mdash; the page has
-        to lay out every row before it will scroll.
+        {% blocktranslate trimmed %}Showing everything is slower on very large accounts &mdash; the page has
+to lay out every row before it will scroll.{% endblocktranslate %}
       </p>
     {% else %}
-    {% if PURCHASE_HIDDEN %}<div title="Choosing how many rows a page shows is available from the Asastatser tier">{% else %}<a href="{% url 'subscriptions' %}" class="link link-hover" title="Choosing how many rows a page shows is available from the Asastatser tier">{% endif %}
+    {% if PURCHASE_HIDDEN %}<div title="{% translate 'Choosing how many rows a page shows is available from the Asastatser tier' %}">{% else %}<a href="{% url 'subscriptions' %}" class="link link-hover" title="{% translate 'Choosing how many rows a page shows is available from the Asastatser tier' %}">{% endif %}
       <div>
-        <span class="text-sm text-base-content/60">Choose how many rows open at once</span>
-        <span class="mt-1 block text-xs text-base-content/60">Available from the <span class="text-primary">Asastatser</span> tier.{% if not PURCHASE_HIDDEN %} Tap to upgrade.{% endif %}</span>
+        <span class="text-sm text-base-content/60">{% translate "Choose how many rows open at once" %}</span>
+        <span class="mt-1 block text-xs text-base-content/60">{% translate "Asastatser" as tier %}{% blocktranslate %}Available from the <span class="text-primary">{{ tier }}</span> tier.{% endblocktranslate %}{% if not PURCHASE_HIDDEN %} {% translate "Tap to upgrade." %}{% endif %}</span>
       </div>
     {% if PURCHASE_HIDDEN %}</div>{% else %}</a>{% endif %}
     {% endif %}
@@ -368,12 +371,12 @@
   </section>
 
   <div class="flex flex-wrap items-center justify-between gap-4">
-    <a class="btn btn-ghost" href="{% url 'profile' %}">Back</a>
+    <a class="btn btn-ghost" href="{% url 'profile' %}">{% translate "Back" %}</a>
     <dl class="flex items-baseline gap-2 text-sm">
-      <dt class="text-base-content/60">Active tier</dt>
+      <dt class="text-base-content/60">{% translate "Active tier" %}</dt>
       <dd class="font-medium text-primary">{{ user.profile.tier_name|upper }}</dd>
     </dl>
   </div>
 </div>
 {% endblock %}
-{% block breadcrumbs %}<a class="link link-hover" href="{% url 'home' %}">Home</a> &rsaquo; <a class="link link-hover" href="{% url 'profile' %}">Profile</a> &rsaquo; Settings{% endblock %}
+{% block breadcrumbs %}<a class="link link-hover" href="{% url 'home' %}">{% translate "Home" %}</a> &rsaquo; <a class="link link-hover" href="{% url 'profile' %}">{% translate "Profile" %}</a> &rsaquo; {% translate "Settings" %}{% endblock %}

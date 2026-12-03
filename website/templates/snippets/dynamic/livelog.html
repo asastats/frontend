@@ -1,4 +1,4 @@
-{% load l10n %}{% load partials core_extras %}
+{% load l10n %}{% load i18n %}{% load partials core_extras %}
 {% comment %} One row of the live log, for any event kind the engine publishes.
 
    The same partial renders a row that arrives live (inside the wrapper in
@@ -7,39 +7,39 @@
    it lands in is always there. See docs/logbook.md. {% endcomment %}
 {% partialdef livelogevent inline %}
 <li class="livelog-row"{% if event.id %} data-key="{{ event.id }}"{% endif %}{% if event.basis %} data-basis="{{ event.basis }}"{% endif %}><time class="livelog-time"{% if event.ts %} data-ts="{{ event.ts|unlocalize }}"{% endif %}></time>{% if event.kind == "floor" %}
-  <span class="livelog-what">Floor of {{ event.name|default:"a collection you hold" }} from {{ event.old|floatformat:"2g" }} to {{ event.new|floatformat:"2g" }} ALGO</span>
+  <span class="livelog-what">{% blocktranslate with name=event.name|default:_("a collection you hold") old=event.old|floatformat:"2g" new=event.new|floatformat:"2g" %}Floor of {{ name }} from {{ old }} to {{ new }} ALGO{% endblocktranslate %}</span>
   {% with algo=event.algo usd=event.usd signed=True %}{% partial livelogfigure %}{% endwith %}
-  <span class="livelog-held">{{ event.held }} held</span>
+  <span class="livelog-held">{% blocktranslate with held=event.held %}{{ held }} held{% endblocktranslate %}</span>
 {% elif event.kind == "position_open" or event.kind == "position_close" %}
-  <span class="livelog-what">{% if event.kind == "position_open" %}Opened{% else %}Closed{% endif %} {{ event.name|default:"a position" }}{% if event.pool %}, {{ event.pool }}{% elif event.provider %} on {{ event.provider }}{% endif %}{% if event.count > 1 %} ×{{ event.count }}{% endif %}</span>
+  <span class="livelog-what">{% with name=event.name|default:_("a position") pool=event.pool provider=event.provider %}{% if event.kind == "position_open" %}{% if pool %}{% blocktranslate %}Opened {{ name }}, {{ pool }}{% endblocktranslate %}{% elif provider %}{% blocktranslate %}Opened {{ name }} on {{ provider }}{% endblocktranslate %}{% else %}{% blocktranslate %}Opened {{ name }}{% endblocktranslate %}{% endif %}{% else %}{% if pool %}{% blocktranslate %}Closed {{ name }}, {{ pool }}{% endblocktranslate %}{% elif provider %}{% blocktranslate %}Closed {{ name }} on {{ provider }}{% endblocktranslate %}{% else %}{% blocktranslate %}Closed {{ name }}{% endblocktranslate %}{% endif %}{% endif %}{% endwith %}{% if event.count > 1 %} ×{{ event.count }}{% endif %}</span>
   {% if event.kind == "position_open" %}{% with algo=event.value usd=event.usd signed=True %}{% partial livelogfigure %}{% endwith %}{% endif %}
 {% elif event.kind == "asset_in" or event.kind == "asset_out" %}
-  <span class="livelog-what">{% if event.kind == "asset_in" %}Bought{% else %}Sold{% endif %} {{ event.name|default:"an asset" }}</span>
+  <span class="livelog-what">{% with name=event.name|default:_("an asset") %}{% if event.kind == "asset_in" %}{% blocktranslate %}Bought {{ name }}{% endblocktranslate %}{% else %}{% blocktranslate %}Sold {{ name }}{% endblocktranslate %}{% endif %}{% endwith %}</span>
   {% if event.kind == "asset_in" %}{% with algo=event.value usd=event.usd signed=False %}{% partial livelogfigure %}{% endwith %}{% endif %}
 {% elif event.kind == "nft_in" or event.kind == "nft_out" %}
-  <span class="livelog-what">{% if event.kind == "nft_in" %}Bought{% else %}Sold{% endif %} an NFT from {{ event.name|default:"a collection" }}</span>
+  <span class="livelog-what">{% with name=event.name|default:_("a collection") %}{% if event.kind == "nft_in" %}{% blocktranslate %}Bought an NFT from {{ name }}{% endblocktranslate %}{% else %}{% blocktranslate %}Sold an NFT from {{ name }}{% endblocktranslate %}{% endif %}{% endwith %}</span>
 {% elif event.kind == "price" %}
-  <span class="livelog-what">ALGO price {% fiat_figure event.old fiat "4" %} to {% fiat_figure event.new fiat "4" %} {{ fiat.code|default:"USD" }}</span>
+  <span class="livelog-what">{% fiat_figure event.old fiat "4" as old %}{% fiat_figure event.new fiat "4" as new %}{% blocktranslate with code=fiat.code|default:"USD" %}ALGO price {{ old }} to {{ new }} {{ code }}{% endblocktranslate %}</span>
   <span class="livelog-value num{% if event.pct < 0 %} neg{% endif %}">{% if event.pct > 0 %}+{% endif %}{{ event.pct|floatformat:"1" }}%</span>
-  {% if event.held %}<span class="livelog-held livelog-usd">{% if event.impact > 0 %}+{% endif %}{% fiat_figure event.impact fiat "2g" %} {{ fiat.code|default:"USD" }} on {{ event.held|floatformat:"2g" }} ALGO held</span>{% endif %}
+  {% if event.held %}<span class="livelog-held livelog-usd">{% if event.impact > 0 %}+{% endif %}{% fiat_figure event.impact fiat "2g" as impact %}{% blocktranslate with code=fiat.code|default:"USD" held=event.held|floatformat:"2g" %}{{ impact }} {{ code }} on {{ held }} ALGO held{% endblocktranslate %}</span>{% endif %}
 {% elif event.kind == "asset_price" %}
-  <span class="livelog-what">{{ event.name|default:"An asset" }} price {% if event.basis == "usd" %}{% fiat_figure event.old fiat "-8g" %} to {% fiat_figure event.new fiat "-8g" %} {{ fiat.code|default:"USD" }}{% else %}{{ event.old|floatformat:"-8g" }} to {{ event.new|floatformat:"-8g" }} ALGO{% endif %}</span>
+  <span class="livelog-what">{% with name=event.name|default:_("An asset") %}{% if event.basis == "usd" %}{% fiat_figure event.old fiat "-8g" as old %}{% fiat_figure event.new fiat "-8g" as new %}{% blocktranslate with code=fiat.code|default:"USD" %}{{ name }} price {{ old }} to {{ new }} {{ code }}{% endblocktranslate %}{% else %}{% blocktranslate with old=event.old|floatformat:"-8g" new=event.new|floatformat:"-8g" %}{{ name }} price {{ old }} to {{ new }} ALGO{% endblocktranslate %}{% endif %}{% endwith %}</span>
   <span class="livelog-value num{% if event.pct < 0 %} neg{% endif %}">{% if event.pct > 0 %}+{% endif %}{{ event.pct|floatformat:"1" }}%</span>
-  <span class="livelog-held">{% if event.impact > 0 %}+{% endif %}{% if event.basis == "usd" %}{% fiat_figure event.impact fiat "2g" %} {{ fiat.code|default:"USD" }}{% else %}{{ event.impact|floatformat:"2g" }} ALGO{% endif %} on {{ event.amount|amount_repr:event.decimals }} held</span>
+  <span class="livelog-held">{% if event.impact > 0 %}+{% endif %}{% if event.basis == "usd" %}{% fiat_figure event.impact fiat "2g" as impact %}{% blocktranslate with code=fiat.code|default:"USD" amount=event.amount|amount_repr:event.decimals %}{{ impact }} {{ code }} on {{ amount }} held{% endblocktranslate %}{% else %}{% blocktranslate with impact=event.impact|floatformat:"2g" amount=event.amount|amount_repr:event.decimals %}{{ impact }} ALGO on {{ amount }} held{% endblocktranslate %}{% endif %}</span>
 {% elif event.kind == "online" %}
-  <span class="livelog-what">Account went online</span>
+  <span class="livelog-what">{% translate "Account went online" %}</span>
 {% elif event.kind == "offline" %}
-  <span class="livelog-what">Account went offline</span>
+  <span class="livelog-what">{% translate "Account went offline" %}</span>
 {% elif event.kind == "exchange" %}
-  <span class="livelog-what">{% if event.outs and event.ins %}Exchanged {% for leg in event.outs %}{% partial livelogleg %}{% if not forloop.last %}, {% endif %}{% endfor %} for {% for leg in event.ins %}{% partial livelogleg %}{% if not forloop.last %}, {% endif %}{% endfor %}{% elif event.ins %}Received {% for leg in event.ins %}{% partial livelogleg %}{% if not forloop.last %}, {% endif %}{% endfor %}{% else %}Sent {% for leg in event.outs %}{% partial livelogleg %}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}</span>
+  <span class="livelog-what">{% if event.outs and event.ins %}{% blocktranslate with outs=event.outs|legs_text ins=event.ins|legs_text %}Exchanged {{ outs }} for {{ ins }}{% endblocktranslate %}{% elif event.ins %}{% blocktranslate with ins=event.ins|legs_text %}Received {{ ins }}{% endblocktranslate %}{% else %}{% blocktranslate with outs=event.outs|legs_text %}Sent {{ outs }}{% endblocktranslate %}{% endif %}</span>
   {% if event.algo is not None %}{% with algo=event.algo usd=event.usd signed=True %}{% partial livelogfigure %}{% endwith %}{% endif %}
   {% if event.address %}<span class="livelog-held">{{ event.address|slice:":5" }}…{{ event.address|slice:"-5:" }}</span>{% endif %}
 {% elif event.kind == "liquidity" %}
-  <span class="livelog-what">{% if event.action == "added" %}Added{% else %}Removed{% endif %} liquidity, {{ event.pool|default:"a pool" }}: {% for leg in event.legs %}{% partial livelogleg %}{% if not forloop.last %}, {% endif %}{% endfor %}</span>
+  <span class="livelog-what">{% with pool=event.pool|default:_("a pool") legs=event.legs|legs_text %}{% if event.action == "added" %}{% blocktranslate %}Added liquidity, {{ pool }}: {{ legs }}{% endblocktranslate %}{% else %}{% blocktranslate %}Removed liquidity, {{ pool }}: {{ legs }}{% endblocktranslate %}{% endif %}{% endwith %}</span>
   {% if event.algo is not None %}{% with algo=event.algo usd=event.usd signed=False %}{% partial livelogfigure %}{% endwith %}{% endif %}
   {% if event.address %}<span class="livelog-held">{{ event.address|slice:":5" }}…{{ event.address|slice:"-5:" }}</span>{% endif %}
 {% elif event.kind == "transfer" %}
-  <span class="livelog-what">{% if event.amount < 0 %}Sent{% else %}Received{% endif %} {% if event.name and event.decimals is not None %}{{ event.amount|abs_value|amount_repr:event.decimals }} {% endif %}{{ event.name|default:"an asset" }}</span>
+  <span class="livelog-what">{% with name=event.name|default:_("an asset") %}{% if event.name and event.decimals is not None %}{% with amount=event.amount|abs_value|amount_repr:event.decimals %}{% if event.amount < 0 %}{% blocktranslate %}Sent {{ amount }} {{ name }}{% endblocktranslate %}{% else %}{% blocktranslate %}Received {{ amount }} {{ name }}{% endblocktranslate %}{% endif %}{% endwith %}{% elif event.amount < 0 %}{% blocktranslate %}Sent {{ name }}{% endblocktranslate %}{% else %}{% blocktranslate %}Received {{ name }}{% endblocktranslate %}{% endif %}{% endwith %}</span>
   {% if event.algo is not None %}{% with algo=event.algo usd=event.usd signed=True %}{% partial livelogfigure %}{% endwith %}{% endif %}
   {% if event.address %}<span class="livelog-held">{{ event.address|slice:":5" }}…{{ event.address|slice:"-5:" }}</span>{% endif %}
 {% endif %}
@@ -51,9 +51,6 @@
    so `livelog-algo` is set only when a USD twin exists. A missing `usd` arrives
    as "", hence `usd or usd == 0`, not `is not None`. {% endcomment %}
 {% partialdef livelogfigure %}<span class="livelog-value num{% if algo < 0 %} neg{% endif %}{% if usd or usd == 0 %} livelog-algo{% endif %}">{% if signed and algo > 0 %}+{% endif %}{{ algo|floatformat:"2g" }} ALGO</span>{% if usd or usd == 0 %}<span class="livelog-value num{% if usd < 0 %} neg{% endif %} livelog-usd">{% if signed and usd > 0 %}+{% endif %}{% fiat_figure usd fiat "2g" %} {{ fiat.code|default:"USD" }}</span>{% endif %}{% endpartialdef livelogfigure %}
-{% comment %} One leg of a transaction: the amount without its sign, which the
-   verb carries. Without a name or decimals the base units would mislead. {% endcomment %}
-{% partialdef livelogleg %}{% if leg.name and leg.decimals is not None %}{{ leg.amount|abs_value|amount_repr:leg.decimals }} {{ leg.name }}{% else %}an asset{% endif %}{% endpartialdef livelogleg %}
 {% partialdef livelogegap inline %}
-<li class="livelog-row livelog-gap"><time class="livelog-time"></time><span class="livelog-what">{{ count }} update{{ count|pluralize }} not received</span></li>
+<li class="livelog-row livelog-gap"><time class="livelog-time"></time><span class="livelog-what">{% blocktranslate count counter=count|default:0 %}{{ counter }} update not received{% plural %}{{ counter }} updates not received{% endblocktranslate %}</span></li>
 {% endpartialdef livelogegap %}

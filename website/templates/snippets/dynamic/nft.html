@@ -1,4 +1,4 @@
-{% load l10n %}{% load static %}
+{% load i18n %}{% load l10n %}{% load static %}
 {% load core_extras %}
 {% comment %} One NFT inside an open collection.
 
@@ -31,7 +31,7 @@
   <a class="nft-art"
      href="{% if primary.typ == 'Vault' or primary.typ == 'Locked' %}{{ secondary.url }}{% else %}{{ primary.url }}{% endif %}"
      target="_blank" rel="noopener"
-     title="View the original through an IPFS gateway">
+     title="{% translate 'View the original through an IPFS gateway' %}">
     <img src="{% if fetched %}{{ BASE_CDN_URL }}{{ nft.image }}{% else %}{% static 'nft.png' %}{% endif %}" data-src="{{ BASE_CDN_URL }}{{ nft.image }}"
          data-fallback="{{ BASE_CDN_URL }}/thumbnails/nft.png"
          alt="{{ nft.name }}" class="nft" />
@@ -44,15 +44,15 @@
       <div class="k">
         <b>{{ nft.name }}</b>
         <small>
-          {% if nft.unit %}{{ nft.unit }} · {% endif %}{{ amount }} of {{ nft.total }} ·
-          <a class="out" href="{% explorer_url 'asset' nft.id %}" target="_blank" title="Show in {% explorer_name %}">{{ nft.id }}</a><button type="button" class="copy" title="Copy asset id" aria-label="Copy asset id">&#128203;</button>
-          {% if nft.rarity %} · rarity {{ nft.rarity }}{% endif %}
+          {% if nft.unit %}{{ nft.unit }} · {% endif %}{% blocktranslate with total=nft.total %}{{ amount }} of {{ total }}{% endblocktranslate %} ·
+          <a class="out" href="{% explorer_url 'asset' nft.id %}" target="_blank" title="{% explorer_name as explorer %}{% blocktranslate %}Show in {{ explorer }}{% endblocktranslate %}">{{ nft.id }}</a><button type="button" class="copy" title="{% translate 'Copy asset id' %}" aria-label="{% translate 'Copy asset id' %}">&#128203;</button>
+          {% if nft.rarity %} · {% blocktranslate with rarity=nft.rarity %}rarity {{ rarity }}{% endblocktranslate %}{% endif %}
         </small>
       </div>
       <div class="position-val">
         <span class="amt val" data-val="{{ price|unlocalize }}">{{ price|floatformat:'2g' }}</span>
         <span class="u unit">ALGO</span>
-        <small class="qualifier">estimated</small>
+        <small class="qualifier">{% translate "estimated" %}</small>
       </div>
     </div>
 
@@ -68,8 +68,8 @@
     {% if floor or nft.floor_price %}
     <div class="nft-line">
       <div class="k">
-        {% if floor %}<a class="out" href="{% program_url floor.link %}" target="_blank" title="Go to {{ floor.market.name }}">Floor on {{ floor.market.name }}</a>{% else %}Floor{% endif %}
-        <small>{% if row|clears_floor %}the estimate sits above it{% else %}the estimate does not clear it{% endif %}</small>
+        {% if floor %}<a class="out" href="{% program_url floor.link %}" target="_blank" title="{% blocktranslate with market=floor.market.name %}Go to {{ market }}{% endblocktranslate %}">{% blocktranslate with market=floor.market.name %}Floor on {{ market }}{% endblocktranslate %}</a>{% else %}{% translate "Floor" %}{% endif %}
+        <small>{% if row|clears_floor %}{% translate "the estimate sits above it" %}{% else %}{% translate "the estimate does not clear it" %}{% endif %}</small>
       </div>
       {% with shown=nft|floor_price %}
       <div class="position-val">
@@ -80,7 +80,7 @@
     </div>
     {% else %}
     <div class="nft-line">
-      <div class="k">Floor<small>no marketplace reports one</small></div>
+      <div class="k">{% translate "Floor" %}<small>{% translate "no marketplace reports one" %}</small></div>
       <div class="position-val"><span class="amt none">&mdash;</span></div>
     </div>
     {% endif %}
@@ -89,10 +89,10 @@
     {% if listing.link|is_claim_link %}
     <div class="nft-line">
       <div class="k">
-        <span class="state-chip listed">claim</span>&nbsp;<a class="out" href="{{ listing.link }}" target="_blank" title="Claim the NFT from your {{ listing.market.name }} offer wallet">claim on {{ listing.market.name }}</a>
+        <span class="state-chip listed">{% translate "claim" %}</span>&nbsp;<a class="out" href="{{ listing.link }}" target="_blank" title="{% blocktranslate with market=listing.market.name %}Claim the NFT from your {{ market }} offer wallet{% endblocktranslate %}">{% blocktranslate with market=listing.market.name %}claim on {{ market }}{% endblocktranslate %}</a>
       </div>
       <div class="position-val">
-        <small class="qualifier">accepted offer</small>
+        <small class="qualifier">{% translate "accepted offer" %}</small>
       </div>
     </div>
     {% endif %}
@@ -100,12 +100,12 @@
     <div class="nft-line">
       <div class="k">
         {# &nbsp;: minify-html drops a plain space between two tags #}
-        <span class="state-chip listed">{% if listing.link|is_escrow_link %}escrowed{% else %}listed{% endif %}</span>&nbsp;<a class="out" href="{% program_url listing.link %}" target="_blank" title="{% if listing.link|is_escrow_link %}Show escrow in {% explorer_name %}{% else %}{{ listing.market.name }} link to NFT{% endif %}">{% if listing.link|is_escrow_link %}escrowed by{% else %}your ask on{% endif %} {{ listing.market.name }}</a>
+        <span class="state-chip listed">{% if listing.link|is_escrow_link %}{% translate "escrowed" %}{% else %}{% translate "listed" %}{% endif %}</span>&nbsp;<a class="out" href="{% program_url listing.link %}" target="_blank" title="{% if listing.link|is_escrow_link %}{% explorer_name as explorer %}{% blocktranslate %}Show escrow in {{ explorer }}{% endblocktranslate %}{% else %}{% blocktranslate with market=listing.market.name %}{{ market }} link to NFT{% endblocktranslate %}{% endif %}">{% if listing.link|is_escrow_link %}{% blocktranslate with market=listing.market.name %}escrowed by {{ market }}{% endblocktranslate %}{% else %}{% blocktranslate with market=listing.market.name %}your ask on {{ market }}{% endblocktranslate %}{% endif %}</a>
       </div>
       <div class="position-val">
         <span class="amt val" data-val="{{ listing.price|unlocalize }}">{{ listing.price|floatformat:'2g' }}</span>
         <span class="u unit">ALGO</span>
-        <small class="qualifier">{% if listing.link|is_escrow_link %}escrowed at{% else %}asking{% endif %}</small>
+        <small class="qualifier">{% if listing.link|is_escrow_link %}{% translate "escrowed at" %}{% else %}{% translate "asking" %}{% endif %}</small>
       </div>
     </div>
     {% endif %}
@@ -114,13 +114,13 @@
     {% if nft.last_purchase %}
     <div class="nft-line">
       <div class="k">
-        <a class="out" href="{% program_url nft.last_purchase.link %}" target="_blank" title="Show the purchase transaction">Last purchase on {{ nft.last_purchase.market.name }}</a>
+        <a class="out" href="{% program_url nft.last_purchase.link %}" target="_blank" title="{% translate 'Show the purchase transaction' %}">{% blocktranslate with market=nft.last_purchase.market.name %}Last purchase on {{ market }}{% endblocktranslate %}</a>
         <small><span class="epoch" data-epoch="{{ nft.last_purchase.epoch|unlocalize }}"></span></small>
       </div>
       <div class="position-val">
         <span class="amt val" data-val="{{ nft.last_purchase.price|unlocalize }}">{{ nft.last_purchase.price|floatformat:'2g' }}</span>
         <span class="u unit">ALGO</span>
-        <small class="qualifier">paid</small>
+        <small class="qualifier">{% translate "paid" %}</small>
       </div>
     </div>
     {% endif %}
@@ -130,13 +130,13 @@
     {% if nft|beats_last_purchase %}
     <div class="nft-line">
       <div class="k">
-        <a class="out" href="{% program_url nft.max_purchase.link %}" target="_blank" title="Show the purchase transaction">Best purchase on {{ nft.max_purchase.market.name }}</a>
+        <a class="out" href="{% program_url nft.max_purchase.link %}" target="_blank" title="{% translate 'Show the purchase transaction' %}">{% blocktranslate with market=nft.max_purchase.market.name %}Best purchase on {{ market }}{% endblocktranslate %}</a>
         <small><span class="epoch" data-epoch="{{ nft.max_purchase.epoch|unlocalize }}"></span></small>
       </div>
       <div class="position-val">
         <span class="amt val" data-val="{{ nft.max_purchase.price|unlocalize }}">{{ nft.max_purchase.price|floatformat:'2g' }}</span>
         <span class="u unit">ALGO</span>
-        <small class="qualifier">paid</small>
+        <small class="qualifier">{% translate "paid" %}</small>
       </div>
     </div>
     {% endif %}

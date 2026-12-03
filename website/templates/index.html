@@ -1,4 +1,5 @@
 {% extends 'base.html' %}{% load static %}{% load core_extras %}
+{% load i18n %}
 {% block otherheader %}
     <meta property="og:type" content="website" />
     <meta property="og:title" content="{{ WEBSITE_NAME }}" />
@@ -47,8 +48,8 @@
            it, which swaps the single-address input for a textarea and hides this
            icon. Dropping the class removes the only way into multi-address entry.
         {% endcomment %}
-        <img class="prefix h-5 w-5 flex-none cursor-pointer opacity-60" src="{% static 'img/expand.png' %}" alt="Click to expand" title="Enter several addresses">
-        <input class="input input-ghost w-full focus:outline-none" id="id_address"{% if form.bundle.errors %} value="{{ form.bundle.errors.0|escape }}"{% endif %} name="address" maxlength="58"{% if not APP_CLIENT %} autofocus="autofocus"{% endif %} placeholder="Enter Algorand address" type="text">
+        <img class="prefix h-5 w-5 flex-none cursor-pointer opacity-60" src="{% static 'img/expand.png' %}" alt="{% translate 'Click to expand' %}" title="{% translate 'Enter several addresses' %}">
+        <input class="input input-ghost w-full focus:outline-none" id="id_address"{% if form.bundle.errors %} value="{{ form.bundle.errors.0|escape }}"{% endif %} name="address" maxlength="58"{% if not APP_CLIENT %} autofocus="autofocus"{% endif %} placeholder="{% translate 'Enter Algorand address' %}" type="text">
         {% if form.address.errors %}<span class="text-error">{{ form.address.errors|escape }}</span>{% endif %}
         {{ form.bundle.as_hidden }}
         {% comment %} Provider icons come from the CDN through the `provider_icon` filter every
@@ -61,7 +62,7 @@
           <p>
             <label>
               <input id="ans" class="ns radio radio-primary radio-sm" name="ns" type="radio"  />
-              <img class="h-6 w-6 cursor-pointer" src="{{ 'ans'|provider_icon }}" alt="Algorand name service">
+              <img class="h-6 w-6 cursor-pointer" src="{{ 'ans'|provider_icon }}" alt="{% translate 'Algorand name service' %}">
             </label>
           </p>
           </div>
@@ -69,7 +70,7 @@
           <p>
             <label>
               <input id="nfd" class="ns radio radio-primary radio-sm" name="ns" type="radio" />
-              <img class="h-6 w-6 cursor-pointer" src="{{ 'nfd'|provider_icon }}" alt="NF Domains">
+              <img class="h-6 w-6 cursor-pointer" src="{{ 'nfd'|provider_icon }}" alt="{% translate 'NF Domains' %}">
             </label>
           </p>
           </div>
@@ -81,7 +82,7 @@
         <div class="indeterminate"></div>
       </div>
       <div class="mt-5 text-center">
-        <button class="btn btn-primary" id="track" type="submit">Track</button>
+        <button class="btn btn-primary" id="track" type="submit">{% translate "Track" %}</button>
       </div>
       {% if banner %}
       <div class="mt-6 text-center">
@@ -96,15 +97,15 @@
       {% for bundlename in user.profile.bundlenames %}
       <div>
         <div class="rounded-box border border-base-300 bg-base-100 p-3 transition hover:shadow-md">
-          <a href="{% url 'bundle_name' bundlename.name %}" target="_blank" title="Evaluate bundle">
+          <a href="{% url 'bundle_name' bundlename.name %}" target="_blank" title="{% translate 'Evaluate bundle' %}">
             <h5 class="mt-2 text-center text-sm font-medium">{{ bundlename.name }}</h5>
           </a>
         </div>
         {% if bundlename.public or bundlename.can_access_historic_widget %}
         <div class="flex items-center justify-center gap-2 text-sm">
-          {% if bundlename.public %}<svg class="h-4 w-4 flex-none opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" role="img" aria-label="Public bundle"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18"/></svg>{% endif %}
+          {% if bundlename.public %}<svg class="h-4 w-4 flex-none opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" role="img" aria-label="{% translate 'Public bundle' %}"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18"/></svg>{% endif %}
           {% if bundlename.can_access_historic_widget and request|widget_shown:'historic' %}
-          <a class="link link-hover" href="{% url 'historic' bundlename.bundle %}" target="_blank" title="Process and show bundle's historic data">Historic data</a>
+          <a class="link link-hover" href="{% url 'historic' bundlename.bundle %}" target="_blank" title="{% translate "Process and show bundle's historic data" %}">{% translate "Historic data" %}</a>
           {% endif %}
         </div>
         {% endif %}

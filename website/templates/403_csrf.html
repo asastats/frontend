@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+{% load i18n %}{% get_current_language as html_lang %}<html lang="{{ html_lang }}">
 <head>
     <meta charset="utf-8">
-    <title>Forbidden</title>
+    <title>{% translate "Forbidden" %}</title>
     <meta name="description" content="{{ WEBSITE_URL }} error page">
     <meta name="keywords" content="error">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -56,8 +56,8 @@
     <a href="{{ WEBSITE_URL }}"><img src="/logo400.png" border="0" height="241" width="400" alt="Go to {{ WEBSITE_URL }} index page"></a>
     <br>
     <br>
-    <h1>Forbidden</h1>
-    <p>Verification failed.</p>
+    <h1>{% translate "Forbidden" %}</h1>
+    <p>{% translate "Verification failed." %}</p>
 </body>
 
 </html>

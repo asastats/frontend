@@ -4,6 +4,7 @@ from algosdk.encoding import is_valid_address
 from captcha.fields import CaptchaField
 from django import forms
 from django.core.validators import URLValidator
+from django.utils.translation import gettext_lazy as _
 
 from assetfeedback.models import AssetFeedback
 
@@ -16,12 +17,12 @@ class AssetFeedbackForm(forms.Form):
     """Report about an asset; `show_personal` and `require_captcha` remove fields."""
 
     kind = forms.ChoiceField(
-        label="What can you tell us?",
+        label=_("What can you tell us?"),
         choices=AssetFeedback.Kind.choices,
         widget=forms.Select(attrs={"class": "select select-sm w-full"}),
     )
     link = forms.URLField(
-        label="Link (market, pool or announcement)",
+        label=_("Link (market, pool or announcement)"),
         required=False,
         max_length=500,
         assume_scheme="https",
@@ -29,19 +30,19 @@ class AssetFeedbackForm(forms.Form):
         widget=forms.URLInput(attrs={"class": FIELD_CLASS}),
     )
     details = forms.CharField(
-        label="Details",
+        label=_("Details"),
         required=False,
         max_length=MAX_DETAILS,
         widget=forms.Textarea(attrs={"class": "textarea w-full", "rows": 3}),
     )
     contact = forms.CharField(
-        label="Contact (Discord, X or email, optional)",
+        label=_("Contact (Discord, X or email, optional)"),
         required=False,
         max_length=MAX_CONTACT,
         widget=forms.TextInput(attrs={"class": FIELD_CLASS}),
     )
     reporter_address = forms.CharField(
-        label="Your Algorand address (optional)",
+        label=_("Your Algorand address (optional)"),
         required=False,
         max_length=58,
         widget=forms.TextInput(attrs={"class": FIELD_CLASS}),
@@ -69,7 +70,7 @@ class AssetFeedbackForm(forms.Form):
         """
         address = self.cleaned_data["reporter_address"].strip()
         if address and not is_valid_address(address):
-            raise forms.ValidationError("Enter a valid Algorand address.")
+            raise forms.ValidationError(_("Enter a valid Algorand address."))
         return address
 
     def clean(self):

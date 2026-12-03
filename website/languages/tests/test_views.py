@@ -185,6 +185,22 @@ class TestLanguagesBaseTemplate:
 
 
 @pytest.mark.django_db
+class TestLanguagesLegalPages:
+    """Translated legal pages say that the English version prevails (decision D4)."""
+
+    @pytest.mark.parametrize("page", ["terms", "disclaimer"])
+    def test_languages_legal_page_translated_says_english_prevails(self, client, page):
+        content = client.get(
+            reverse(page), headers={"accept-language": "hr"}
+        ).content.decode()
+        assert 'id="id-english-prevails"' in content
+
+    @pytest.mark.parametrize("page", ["terms", "disclaimer"])
+    def test_languages_legal_page_english_has_no_notice(self, client, page):
+        assert 'id="id-english-prevails"' not in client.get(reverse(page)).content.decode()
+
+
+@pytest.mark.django_db
 class TestLanguagesJavaScriptCatalog:
     """The ``/jsi18n/`` catalogue."""
 

@@ -3,17 +3,17 @@
 {% load core_extras %}
 
 {% block title %}
-{{ WEBSITE_NAME }} - {% if process == "connect" %}{{ provider.name }} connect{% else %}{{ provider.name }} sign in{% endif %}
+{{ WEBSITE_NAME }} - {% if process == "connect" %}{% blocktranslate with name=provider.name %}{{ name }} connect{% endblocktranslate %}{% else %}{% blocktranslate with name=provider.name %}{{ name }} sign in{% endblocktranslate %}{% endif %}
 {% endblock %}
 {% block page_header %}
-{% if process == "connect" %}Connect {{ provider.name }}{% else %}Sign in via {{ provider.name }}{% endif %}
+{% if process == "connect" %}{% blocktranslate with name=provider.name %}Connect {{ name }}{% endblocktranslate %}{% else %}{% blocktranslate with name=provider.name %}Sign in via {{ name }}{% endblocktranslate %}{% endif %}
 {% endblock %}
 
 {% block socialaccount_top %}
 {% if process == "connect" %}
-<p>You are about to connect a new third-party account from {{ provider.name }}.</p>
+<p>{% blocktranslate trimmed with name=provider.name %}You are about to connect a new third-party account from {{ name }}.{% endblocktranslate %}</p>
 {% else %}
-<p>You are about to sign in using a third-party account from {{ provider.name }}.</p>
+<p>{% blocktranslate trimmed with name=provider.name %}You are about to sign in using a third-party account from {{ name }}.{% endblocktranslate %}</p>
 {% endif %}
 {% endblock %}
 
@@ -22,13 +22,13 @@
 <form class="connect" id="id_connect" method="POST" action="{{ attrs.action }}">
     {% csrf_token %}
     <div class="mt-5 text-center">
-        <button class="primaryAction btn btn-primary" type="submit">Continue</button>
+        <button class="primaryAction btn btn-primary" type="submit">{% translate "Continue" %}</button>
     </div>
 </form>
 {% endblock %}
 
 {% if process == "connect" %}
 {% block breadcrumbs %}
-<a href="{% url 'home' %}">Home</a> &raquo; <a href="{% url 'profile' %}">Profile</a> &raquo; <a href="{% url 'socialaccount_connections' %}">Social</a> &raquo; Connect
+<a href="{% url 'home' %}">{% translate "Home" %}</a> &raquo; <a href="{% url 'profile' %}">{% translate "Profile" %}</a> &raquo; <a href="{% url 'socialaccount_connections' %}">{% translate "Social" %}</a> &raquo; {% translate "Connect" %}
 {% endblock %}
 {% endif %}

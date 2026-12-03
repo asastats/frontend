@@ -1,71 +1,72 @@
 {% extends 'base.html' %}{% load static %}
-{% block title %}ASA Stats - About us{% endblock %}
-{% block description %}Real-Time Asset Tracking. Community-Governed. Built for the Algorand Ecosystem.{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "ASA Stats - About us" %}{% endblock %}
+{% block description %}{% translate "Real-Time Asset Tracking. Community-Governed. Built for the Algorand Ecosystem." %}{% endblock %}
 {% block keywords %}{{ WEBSITE_SHORT_NAME }},Algorand,ASA,NFT,mission,goals,values,beliefs,people,team,DAO{% endblock %}
 {% block content %}
 <header class="mx-auto mb-10 max-w-3xl text-center">
-  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">About us</h1>
-  <p class="mt-3 text-lg text-base-content/70">Real-Time Asset Tracking. Community-Governed. Built for the Algorand Ecosystem.</p>
+  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{% translate "About us" %}</h1>
+  <p class="mt-3 text-lg text-base-content/70">{% translate "Real-Time Asset Tracking. Community-Governed. Built for the Algorand Ecosystem." %}</p>
 </header>
 <article class="mx-auto max-w-3xl text-left">
-  <h2 id="mission">Our Mission</h2>
+  <h2 id="mission">{% translate "Our Mission" %}</h2>
   <div class="mt-3 space-y-4 text-base-content/80">
-    <p>To deliver real-time valuations and complete asset visibility for every ASA and NFT on Algorand — empowering users, developers, and investors to manage portfolios with confidence, transparency, and full data sovereignty.</p>
+    <p>{% translate "To deliver real-time valuations and complete asset visibility for every ASA and NFT on Algorand — empowering users, developers, and investors to manage portfolios with confidence, transparency, and full data sovereignty." %}</p>
   </div>
-  <h2 id="offer">What We Offer</h2>
+  <h2 id="offer">{% translate "What We Offer" %}</h2>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="space-y-1">
-      <li>✅ Real-time ASA & NFT valuations from all major Algorand DEXs</li>
-      <li>✅ Comprehensive portfolio tracking across wallets, DeFi protocols, and smart contracts</li>
-      <li>✅ Bundle management — group and label multiple addresses with custom names</li>
-      <li>✅ Mobile apps for iOS and Android</li>
-      <li>✅ Developer API (v2) — fetch valuations, bundle data, NFT pricing, and more</li>
-      <li>✅ DAO-backed governance — limited-access, decentralized structure with no central owner</li>
+      <li>{% translate "✅ Real-time ASA & NFT valuations from all major Algorand DEXs" %}</li>
+      <li>{% translate "✅ Comprehensive portfolio tracking across wallets, DeFi protocols, and smart contracts" %}</li>
+      <li>{% translate "✅ Bundle management — group and label multiple addresses with custom names" %}</li>
+      <li>{% translate "✅ Mobile apps for iOS and Android" %}</li>
+      <li>{% translate "✅ Developer API (v2) — fetch valuations, bundle data, NFT pricing, and more" %}</li>
+      <li>{% translate "✅ DAO-backed governance — limited-access, decentralized structure with no central owner" %}</li>
     </ul>
   </div>
-  <h2 id="dao">DAO Governance (2026)</h2>
+  <h2 id="dao">{% translate "DAO Governance (2026)" %}</h2>
   <div class="mt-3 space-y-4 text-base-content/80">
-    <p>The ASA Stats DAO is live, with core infrastructure and treasury now operating under a limited-governor model.</p>
-    <h4>Current State</h4>
+    <p>{% translate "The ASA Stats DAO is live, with core infrastructure and treasury now operating under a limited-governor model." %}</p>
+    <h4>{% translate "Current State" %}</h4>
     <ul class="list-disc space-y-1 pl-5">
-      <li>DAO governance was established through long-term staking of ≥500,000 ASASTATS over 10 months.</li>
-      <li>The initial governor cohort is fixed; no new seats are currently being added.</li>
-      <li>DAO privileges are active via on-chain smart contracts (Permission, Subtopia).</li>
-      <li>On-chain proposal voting is in development and planned for release in a future update.</li>
+      <li>{% translate "DAO governance was established through long-term staking of ≥500,000 ASASTATS over 10 months." %}</li>
+      <li>{% translate "The initial governor cohort is fixed; no new seats are currently being added." %}</li>
+      <li>{% translate "DAO privileges are active via on-chain smart contracts (Permission, Subtopia)." %}</li>
+      <li>{% translate "On-chain proposal voting is in development and planned for release in a future update." %}</li>
     </ul>
-    <h4>Why Access Is Limited</h4>
-    <p>“The DAO is intended to remain stable. New seats will be added only under specific proposals, voted on by existing governors. Membership is intentionally exclusive, transparent, and locked unless expanded through formal on-chain governance.” — <a href="https://medium.com/@asastats/dao-subscription-and-governance-staking-updates-c2d3244f4c03" target="_blank" rel="noopener" title="Read the full article on Medium">ASA Stats Medium: New DAO Seat Model</a>
-      <a href="https://github.com/asastats/dao-discussion/discussions" target="_blank" rel="noopener" title="Visit discussions section in our GitHub">DAO Governance discussions</a> are all publicly available on GitHub.</p>
+    <h4>{% translate "Why Access Is Limited" %}</h4>
+    <p>{% blocktranslate trimmed %}“The DAO is intended to remain stable. New seats will be added only under specific proposals, voted on by existing governors. Membership is intentionally exclusive, transparent, and locked unless expanded through formal on-chain governance.” — <a href="https://medium.com/@asastats/dao-subscription-and-governance-staking-updates-c2d3244f4c03" target="_blank" rel="noopener" title="Read the full article on Medium">ASA Stats Medium: New DAO Seat Model</a>
+      <a href="https://github.com/asastats/dao-discussion/discussions" target="_blank" rel="noopener" title="Visit discussions section in our GitHub">DAO Governance discussions</a> are all publicly available on GitHub.{% endblocktranslate %}</p>
   </div>
-  <h2 id="principles">Infrastructure & Design Principles</h2>
+  <h2 id="principles">{% translate "Infrastructure & Design Principles" %}</h2>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>Near real-time block sync</li>
-      <li>Direct-chain data reads (not reliant on third-party APIs)</li>
-      <li>Planned custom Kubernetes scaling for high uptime and user traffic surges</li>
+      <li>{% translate "Near real-time block sync" %}</li>
+      <li>{% translate "Direct-chain data reads (not reliant on third-party APIs)" %}</li>
+      <li>{% translate "Planned custom Kubernetes scaling for high uptime and user traffic surges" %}</li>
     </ul>
-    <p>Everything shown in the platform’s UI is powered by the same API available to developers and advanced users.</p>
+    <p>{% translate "Everything shown in the platform’s UI is powered by the same API available to developers and advanced users." %}</p>
   </div>
-  <h2 id="team">Team & Funding</h2>
+  <h2 id="team">{% translate "Team & Funding" %}</h2>
   <div class="mt-3 space-y-4 text-base-content/80">
-    <p>Founded by Ivica Paleka, a senior software engineer with 25+ years of experience. ASA Stats is now transitioning into its second phase of decentralized development.</p>
+    <p>{% translate "Founded by Ivica Paleka, a senior software engineer with 25+ years of experience. ASA Stats is now transitioning into its second phase of decentralized development." %}</p>
     <ul class="list-disc space-y-1 pl-5">
-      <li>Received two grants from the Algorand Foundation</li>
-      <li>Completed a presale to fund core infrastructure and DAO formation</li>
-      <li>Delivered its Phase 1 roadmap, with DAO infrastructure online and on-chain access models implemented</li>
-      <li>DAO voting and treasury expansion are part of the next development phase</li>
+      <li>{% translate "Received two grants from the Algorand Foundation" %}</li>
+      <li>{% translate "Completed a presale to fund core infrastructure and DAO formation" %}</li>
+      <li>{% translate "Delivered its Phase 1 roadmap, with DAO infrastructure online and on-chain access models implemented" %}</li>
+      <li>{% translate "DAO voting and treasury expansion are part of the next development phase" %}</li>
     </ul>
-    <blockquote class="border-l-4 border-base-300 pl-4 italic">“ASA Stats no longer belongs to one person — it belongs to its governors and users.”</blockquote>
+    <blockquote class="border-l-4 border-base-300 pl-4 italic">{% translate "“ASA Stats no longer belongs to one person — it belongs to its governors and users.”" %}</blockquote>
   </div>
-  <h2 id="driven">Community-Driven, Feature-Led</h2>
+  <h2 id="driven">{% translate "Community-Driven, Feature-Led" %}</h2>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>Most features originate from public GitHub discussions</li>
-      <li>ASASTATS token rewards are granted for valid feature requests, bug reports, and contributions</li>
-      <li>Feature rollouts follow a transparent, milestone-driven roadmap</li>
-      <li>Community developers can build and publish custom widgets and tools via the ASA Stats API and platform extensions</li>
+      <li>{% translate "Most features originate from public GitHub discussions" %}</li>
+      <li>{% translate "ASASTATS token rewards are granted for valid feature requests, bug reports, and contributions" %}</li>
+      <li>{% translate "Feature rollouts follow a transparent, milestone-driven roadmap" %}</li>
+      <li>{% translate "Community developers can build and publish custom widgets and tools via the ASA Stats API and platform extensions" %}</li>
     </ul>
-    <p>View the Full Roadmap on GitHub → <a class="break-all" href="https://github.com/asastats/docs/blob/main/roadmap.md" target="_blank" rel="noopener" title="Read the roadmap page in our GitHub">https://github.com/asastats/docs/blob/main/roadmap.md</a></p>
+    <p>{% blocktranslate trimmed %}View the Full Roadmap on GitHub → <a class="break-all" href="https://github.com/asastats/docs/blob/main/roadmap.md" target="_blank" rel="noopener" title="Read the roadmap page in our GitHub">https://github.com/asastats/docs/blob/main/roadmap.md</a>{% endblocktranslate %}</p>
   </div>  
 </article>
 {% endblock %}

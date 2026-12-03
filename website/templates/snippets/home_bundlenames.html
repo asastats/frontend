@@ -1,4 +1,4 @@
-{% load l10n %}{% load core_extras %}
+{% load i18n %}{% load l10n %}{% load core_extras %}
 {% comment %} One row per bundle.
 
   The name is the row's one link - evaluate, which is what a reader came for -
@@ -27,10 +27,10 @@
     <div class="min-w-0 flex-1">
       <div class="flex flex-wrap items-baseline gap-2">
         <a class="link link-hover font-medium" href="{% url 'bundle_name' bundlename.name %}" target="_blank"
-           title="Evaluate {{ bundlename.name }}">{{ bundlename.name }}</a>
+           title="{% blocktranslate with name=bundlename.name %}Evaluate {{ name }}{% endblocktranslate %}">{{ bundlename.name }}</a>
         {% comment %} The count, said rather than shown: a bare number in a badge
            reads as an index or a notification. {% endcomment %}
-        <span class="text-xs tabular-nums text-base-content/60">{{ bundlename.size }} address{{ bundlename.size|pluralize:"es" }}</span>
+        <span class="text-xs tabular-nums text-base-content/60">{% blocktranslate count counter=bundlename.size|default:0 %}{{ counter }} address{% plural %}{{ counter }} addresses{% endblocktranslate %}</span>
       </div>
       <p class="mt-1 break-words text-sm text-base-content/60">{{ bundlename.addresses|short_addresses }}</p>
       {% if bundlename.description %}
@@ -43,10 +43,10 @@
     <div class="flex flex-none flex-wrap items-center gap-1">
       {% if bundlename.can_access_historic_widget and request|widget_shown:'historic' %}
       <a class="btn btn-ghost btn-xs" href="{% url 'historic' bundlename.bundle %}" target="_blank"
-         title="Process and show historic data for {{ bundlename.name }}">Historic</a>
+         title="{% blocktranslate with name=bundlename.name %}Process and show historic data for {{ name }}{% endblocktranslate %}">{% translate "Historic" %}</a>
       {% endif %}
       <a class="btn btn-ghost btn-xs" href="{% url 'bundlename_edit' bundlename.name %}"
-         title="Edit {{ bundlename.name }}">Edit</a>
+         title="{% blocktranslate with name=bundlename.name %}Edit {{ name }}{% endblocktranslate %}">{% translate "Edit" %}</a>
     </div>
   </div>
 </div>
@@ -55,9 +55,9 @@
    meet a heading, a gap and a button.
 {% endcomment %}
 <div class="px-5 py-8 text-center">
-  <p class="text-sm text-base-content/60">No bundles yet.</p>
+  <p class="text-sm text-base-content/60">{% translate "No bundles yet." %}</p>
   <p class="mt-1 text-xs text-base-content/50">
-    A bundle is a group of addresses evaluated together as one portfolio.
+    {% translate "A bundle is a group of addresses evaluated together as one portfolio." %}
   </p>
 </div>
 {% endfor %}

@@ -10,9 +10,9 @@
   var BOUND_ATTR = "data-supply-bound";
 
   var MESSAGES = {
-    404: "unknown",
-    429: "too many requests, try again in a minute",
-    error: "unavailable right now",
+    404: gettext("unknown"),
+    429: gettext("too many requests, try again in a minute"),
+    error: gettext("unavailable right now"),
   };
 
   var AMOUNT = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
@@ -24,14 +24,12 @@
    */
   function explain(body) {
     if (body.method === "arc62") {
-      return "From the asset's ARC-62 circulating supply app.";
+      return gettext("From the asset's ARC-62 circulating supply app.");
     }
-    return (
-      "Total supply minus the reserve address' balance (" +
-      AMOUNT.format(Number(body.reserve)) +
-      ") and burned tokens (" +
-      AMOUNT.format(Number(body.burned)) +
-      "), as ARC-62 defines it."
+    return interpolate(
+      gettext("Total supply minus the reserve address' balance (%(reserve)s) and burned tokens (%(burned)s), as ARC-62 defines it."),
+      { reserve: AMOUNT.format(Number(body.reserve)), burned: AMOUNT.format(Number(body.burned)) },
+      true
     );
   }
 

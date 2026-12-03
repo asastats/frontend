@@ -1,4 +1,4 @@
-{% load l10n %}{% load static %}{% load partials %}
+{% load i18n %}{% load l10n %}{% load static %}{% load partials %}
 {% load core_extras %}
 {% comment %}
   One `<details>` per valued asset. **The structure is a contract with
@@ -19,7 +19,7 @@
     that whole container, so the heading travels with its rows rather than
     labelling an empty gap. {% endcomment %}
   <h2 class="mb-3 text-xs font-semibold uppercase tracking-wide text-base-content/50">
-    Assets <span class="ml-1 font-normal tabular-nums opacity-70">{{ asaitems|length }}</span>
+    {% translate "Assets" %} <span class="ml-1 font-normal tabular-nums opacity-70">{{ asaitems|length }}</span>
   </h2>
   {% comment %} The first `ADDRESS_INITIAL_ASSETS` rows, then that many more
      per press. Every row is rendered either way - the tail is marked, not
@@ -73,7 +73,7 @@
                       href="{% url 'swap_source' url_value asset.id %}"
                       data-from="{{ asset.id }}"
                       data-label-show="Swap" data-label-hide="Hide">
-                      <span class="swap-label">Swap</span>
+                      <span class="swap-label">{% translate "Swap" %}</span>
                     </a>
                   </div>
                   <div id="swap-panel-{{ asset.id }}" class="order-1 hidden flex-1 text-right">
@@ -89,7 +89,7 @@
               </div>
               {% include "snippets/asas/links.html" with asset=asset %}
               {# `display.js` binds `data-hide-asset` and relabels it. #}
-              <button type="button" class="btn btn-outline btn-sm mt-3" data-hide-asset="{{ asset.id }}" aria-pressed="false">Hide asset</button>
+              <button type="button" class="btn btn-outline btn-sm mt-3" data-hide-asset="{{ asset.id }}" aria-pressed="false">{% translate "Hide asset" %}</button>
             </div>
           </div>
           {% comment %} `pricechart.js` fills `.pricechart` on the row's first open, keyed on `data-asset`. {% endcomment %}

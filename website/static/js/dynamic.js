@@ -43,11 +43,11 @@
    * none of them were money. `distchart` is the exception and says so.
    */
   var CHARTS = [
-    { id: "ratiochart", title: "Allocation", total: "everything" },
-    { id: "distchart", title: "Top assets", absolute: true },
-    { id: "asachart", title: "Assets by value", total: "assets" },
-    { id: "nftchart", title: "NFT collections", total: "nft" },
-    { id: "nftfloorchart", title: "NFT floor value", total: "nftfloor" },
+    { id: "ratiochart", title: gettext("Allocation"), total: "everything" },
+    { id: "distchart", title: gettext("Top assets"), absolute: true },
+    { id: "asachart", title: gettext("Assets by value"), total: "assets" },
+    { id: "nftchart", title: gettext("NFT collections"), total: "nft" },
+    { id: "nftfloorchart", title: gettext("NFT floor value"), total: "nftfloor" },
   ];
 
   /**
@@ -374,7 +374,7 @@
       key.setAttribute("aria-pressed", off ? "false" : "true");
       key.setAttribute(
         "aria-label",
-        (off ? "Include " : "Exclude ") + part.label
+        interpolate(off ? gettext("Include %s") : gettext("Exclude %s"), [part.label])
       );
       key.setAttribute("data-key", part.label);
 
@@ -489,7 +489,7 @@
 
     var note = document.getElementById("charts-note");
     if (note && !drawn) {
-      note.textContent = "Nothing to chart for this address yet.";
+      note.textContent = gettext("Nothing to chart for this address yet.");
     }
   }
 
@@ -524,14 +524,14 @@
       });
 
     // Scale 1: the toolbar hands over amounts, not shares.
-    var replacement = summed ? chart("Allocation", parts, 1) : null;
+    var replacement = summed ? chart(gettext("Allocation"), parts, 1) : null;
     if (!replacement) {
       // Everything filtered out. The chart is emptied rather than removed, so
       // the panel keeps its shape and the chart comes back when the filter
       // does.
       existing.textContent = "";
       var note = document.createElement("h4");
-      note.textContent = "Allocation";
+      note.textContent = gettext("Allocation");
       existing.appendChild(note);
       return;
     }

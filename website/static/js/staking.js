@@ -10,17 +10,17 @@
   var BOUND_ATTR = "data-staking-bound";
 
   var MESSAGES = {
-    empty: "none known",
-    noFarm: "none",
-    429: "too many requests, try again in a minute",
-    error: "unavailable right now",
+    empty: gettext("none known"),
+    noFarm: gettext("none"),
+    429: gettext("too many requests, try again in a minute"),
+    error: gettext("unavailable right now"),
   };
 
   /** Signed-in readers only; it answers which LP tokens have an open farm. */
   var IDLE_URL = "/staking/idle/";
-  var IDLE_TITLE = "Some of this LP token is in the wallet, earning nothing, and a farm below takes it";
+  var IDLE_TITLE = gettext("Some of this LP token is in the wallet, earning nothing, and a farm below takes it");
 
-  var ENDED_TITLE = "This farm no longer pays: no open farm of its name takes this LP token";
+  var ENDED_TITLE = gettext("This farm no longer pays: no open farm of its name takes this LP token");
 
   /**
    * Farm names the staking index covers in full, so a missing one has ended.
@@ -35,9 +35,9 @@
   var signedIn = true;
 
   var KINDS = {
-    farm: "liquidity token farm",
-    liquid: "liquid staking",
-    stake: "staking",
+    farm: gettext("liquidity token farm"),
+    liquid: gettext("liquid staking"),
+    stake: gettext("staking"),
   };
 
   /**
@@ -48,7 +48,11 @@
     var safe = /^https:\/\//.test(option.url || "");
     var element = document.createElement(safe ? "a" : "span");
     element.textContent = option.name;
-    element.title = option.provider + ", " + (KINDS[option.kind] || option.kind) + ", app " + option.app_id;
+    element.title = interpolate(
+      gettext("%(provider)s, %(kind)s, app %(app)s"),
+      { provider: option.provider, kind: KINDS[option.kind] || option.kind, app: option.app_id },
+      true
+    );
     if (safe) {
       element.href = option.url;
       element.target = "_blank";

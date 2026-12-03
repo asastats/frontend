@@ -3,18 +3,18 @@
 {% load account %}
 {% load i18n %}
 {% load static %}
-{% block title %}Confirm email - {{ WEBSITE_NAME }}{% endblock %}
-{% block description %}Confirm email and associate it to your {{ WEBSITE_URL }} account.{% endblock %}
+{% block title %}{% translate "Confirm email" %} - {{ WEBSITE_NAME }}{% endblock %}
+{% block description %}{% blocktranslate with url=WEBSITE_URL %}Confirm email and associate it to your {{ url }} account.{% endblocktranslate %}{% endblock %}
 {% block keywords %}email,user,confirmation,confirm email{% endblock %}
 
-{% block page_header %}Confirm email address{% endblock %}
+{% block page_header %}{% translate "Confirm email address" %}{% endblock %}
 
 {% block account_already %}{% endblock %}
 
 {% block account_top %}
 {% if confirmation %}
     {% user_display confirmation.email_address.user as user_display %}
-    <p>{% with confirmation.email_address.email as email %}Please confirm that <a href="mailto:{{ email }}">{{ email }}</a> is an email address for user {{ user_display }}.{% endwith %}</p>
+    <p>{% blocktranslate trimmed with email=confirmation.email_address.email %}Please confirm that <a href="mailto:{{ email }}">{{ email }}</a> is an email address for user {{ user_display }}.{% endblocktranslate %}</p>
 {% endif %}
 {% endblock %}
 
@@ -24,12 +24,12 @@
     <form id="email_confirm" method="POST" action="{% url 'account_confirm_email' confirmation.key %}">
         {% csrf_token %}
         <div class="mt-5 text-center">
-            <button id="id_confirm_email" class="primaryAction btn btn-primary" type="submit">Confirm</button>
+            <button id="id_confirm_email" class="primaryAction btn btn-primary" type="submit">{% translate "Confirm" %}</button>
         </div>
     </form>
 {% else %}
     {% url 'account_email' as email_url %}
-    <p>This email confirmation link expired or is invalid. <a href="{{ email_url }}">Please issue a new email confirmation request</a>.</p>
+    <p>{% blocktranslate trimmed %}This email confirmation link expired or is invalid. <a href="{{ email_url }}">Please issue a new email confirmation request</a>.{% endblocktranslate %}</p>
 {% endif %}
 {% include "account/snippets/bottom_buttons.html" %}
 {% endblock %}

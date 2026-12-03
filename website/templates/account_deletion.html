@@ -1,57 +1,58 @@
 {% extends 'base.html' %}
-{% block title %}{{ WEBSITE_NAME }} - Delete your account{% endblock %}
-{% block description %}How to delete your {{ WEBSITE_NAME }} account and its data, and when it is gone.{% endblock %}
+{% load i18n %}
+{% block title %}{% blocktranslate with name=WEBSITE_NAME %}{{ name }} - Delete your account{% endblocktranslate %}{% endblock %}
+{% block description %}{% blocktranslate with name=WEBSITE_NAME %}How to delete your {{ name }} account and its data, and when it is gone.{% endblocktranslate %}{% endblock %}
 {% block keywords %}{{ WEBSITE_SHORT_NAME }},account,delete account,account deletion,data deletion,privacy{% endblock %}
 {% block content %}
 <header class="mx-auto mb-10 max-w-3xl text-center">
-  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Delete your account</h1>
-  <p class="mt-3 text-lg text-base-content/70">On the website and in the {{ WEBSITE_NAME }} app, the same way.</p>
+  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{% translate "Delete your account" %}</h1>
+  <p class="mt-3 text-lg text-base-content/70">{% blocktranslate trimmed with website_name=WEBSITE_NAME %}On the website and in the {{ website_name }} app, the same way.{% endblocktranslate %}</p>
 </header>
 <article class="mx-auto max-w-3xl">
   <section>
-    <h2 id="how">How to delete it</h2>
+    <h2 id="how">{% translate "How to delete it" %}</h2>
     <div class="mt-3 space-y-4 text-base-content/80">
       <ol class="list-decimal space-y-1 pl-5">
-        <li>Sign in.</li>
-        <li>Open <strong>Profile</strong>, then <strong>Account</strong>.</li>
-        <li>Choose <strong>Delete account</strong>, enter the characters from the image and confirm.</li>
+        <li>{% translate "Sign in." %}</li>
+        <li>{% blocktranslate trimmed %}Open <strong>Profile</strong>, then <strong>Account</strong>.{% endblocktranslate %}</li>
+        <li>{% blocktranslate trimmed %}Choose <strong>Delete account</strong>, enter the characters from the image and confirm.{% endblocktranslate %}</li>
       </ol>
-      <p>You are signed out at once, and the account can no longer be used to sign in.</p>
+      <p>{% translate "You are signed out at once, and the account can no longer be used to sign in." %}</p>
     </div>
   </section>
 
   <section>
-    <h2 id="when">When it is deleted</h2>
+    <h2 id="when">{% translate "When it is deleted" %}</h2>
     <div class="mt-3 space-y-4 text-base-content/80">
-      <p>The account and all its data are <strong>permanently deleted within 7 days</strong>. It cannot be restored. Alert notifications stop immediately.</p>
+      <p>{% blocktranslate trimmed %}The account and all its data are <strong>permanently deleted within 7 days</strong>. It cannot be restored. Alert notifications stop immediately.{% endblocktranslate %}</p>
     </div>
   </section>
 
   <section>
-    <h2 id="what">What is deleted</h2>
+    <h2 id="what">{% translate "What is deleted" %}</h2>
     <div class="mt-3 space-y-4 text-base-content/80">
       <ul class="list-disc space-y-1 pl-5">
-        <li>Your account: username, email address and name.</li>
-        <li>The sign-in methods connected to it: email, social accounts and wallet sign-in.</li>
-        <li>Your profile, settings and API token.</li>
-        <li>Your bundle names and linked addresses.</li>
-        <li>Your alerts and the browsers or devices registered to receive them.</li>
-        <li>Your profit and loss settings and the figures you entered.</li>
+        <li>{% translate "Your account: username, email address and name." %}</li>
+        <li>{% translate "The sign-in methods connected to it: email, social accounts and wallet sign-in." %}</li>
+        <li>{% translate "Your profile, settings and API token." %}</li>
+        <li>{% translate "Your bundle names and linked addresses." %}</li>
+        <li>{% translate "Your alerts and the browsers or devices registered to receive them." %}</li>
+        <li>{% translate "Your profit and loss settings and the figures you entered." %}</li>
       </ul>
     </div>
   </section>
 
   <section>
-    <h2 id="kept">What is not deleted</h2>
+    <h2 id="kept">{% translate "What is not deleted" %}</h2>
     <div class="mt-3 space-y-4 text-base-content/80">
-      <p>Algorand addresses and transactions are public on the blockchain. Anyone can still look them up on {{ WEBSITE_NAME }} without an account. Routine server logs are kept for a limited time as part of normal operation.</p>
+      <p>{% blocktranslate trimmed with website_name=WEBSITE_NAME %}Algorand addresses and transactions are public on the blockchain. Anyone can still look them up on {{ website_name }} without an account. Routine server logs are kept for a limited time as part of normal operation.{% endblocktranslate %}</p>
     </div>
   </section>
 
   <section>
-    <h2 id="contact">Questions</h2>
+    <h2 id="contact">{% translate "Questions" %}</h2>
     <div class="mt-3 space-y-4 text-base-content/80">
-      <p>If you cannot sign in any more and want your account deleted, contact us at info@{{ WEBSITE_BASE_DOMAIN }}.</p>
+      <p>{% blocktranslate trimmed with website_base_domain=WEBSITE_BASE_DOMAIN %}If you cannot sign in any more and want your account deleted, contact us at info@{{ website_base_domain }}.{% endblocktranslate %}</p>
     </div>
   </section>
 </article>

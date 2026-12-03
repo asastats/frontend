@@ -13,18 +13,18 @@
   var POLL_SECONDS = 15;
 
   var MESSAGES = {
-    signedOut: "Sign in with a Professional or Cluster subscription to see the top holders.",
-    tier: "Top holders come with the Professional and Cluster subscriptions.",
-    none: "Nobody has looked up this asset's top holders this week.",
-    running: "Finding the top holders. It can take a few minutes; this page updates by itself.",
-    quota: "You have looked up as many new assets as your subscription allows today.",
-    slots: "All your bundle slots are taken; delete a bundle to create this one.",
-    notReady: "The top holders are not ready yet.",
-    unknown: "Top holders are for assets, not ALGO.",
-    throttled: "Too many requests; try again in a minute.",
-    error: "Top holders are unavailable right now.",
+    signedOut: gettext("Sign in with a Professional or Cluster subscription to see the top holders."),
+    tier: gettext("Top holders come with the Professional and Cluster subscriptions."),
+    none: gettext("Nobody has looked up this asset's top holders this week."),
+    running: gettext("Finding the top holders. It can take a few minutes; this page updates by itself."),
+    quota: gettext("You have looked up as many new assets as your subscription allows today."),
+    slots: gettext("All your bundle slots are taken; delete a bundle to create this one."),
+    notReady: gettext("The top holders are not ready yet."),
+    unknown: gettext("Top holders are for assets, not ALGO."),
+    throttled: gettext("Too many requests; try again in a minute."),
+    error: gettext("Top holders are unavailable right now."),
     stakersIntro:
-      "The accounts with the most staked in this app, as each account's page shows it. Share is of the total these accounts stake.",
+      gettext("The accounts with the most staked in this app, as each account's page shows it. Share is of the total these accounts stake."),
   };
 
   /** Runs stored before the engine's `stakers` flag: escrows get no "Stakers" link. */
@@ -93,7 +93,7 @@
   /** @param {number} left - runs of new assets left today. */
   function showRunsLeft(left) {
     part("holders-runs-left").textContent =
-      typeof left === "number" ? left + " new asset" + (left === 1 ? "" : "s") + " left today" : "";
+      typeof left === "number" ? interpolate(ngettext("%s new asset left today", "%s new assets left today", left), [left]) : "";
   }
 
   /**
@@ -124,12 +124,12 @@
    * @returns {string} what the account is.
    */
   function contractKind(contract) {
-    if (contract.kind === "reserve") return "the asset's reserve, not in circulation";
+    if (contract.kind === "reserve") return gettext("the asset's reserve, not in circulation");
     if (contract.kind === "app") {
-      return (contract.provider || "app") + " app " + contract.app + (contract.cut ? " (only part of its accounts read)" : "");
+      return (contract.provider || "app") + " app " + contract.app + (contract.cut ? " " + gettext("(only part of its accounts read)") : "");
     }
     var lp = (contract.lp_tokens || []).join(", ");
-    return "pool" + (lp ? ", LP " + lp : "") + (contract.cut ? " (only part of its holders read)" : "");
+    return gettext("pool") + (lp ? ", LP " + lp : "") + (contract.cut ? " " + gettext("(only part of its holders read)") : "");
   }
 
   /**
@@ -177,11 +177,11 @@
       part("holders-asset").textContent = (label ? label + " " : "") + "#" + result.asset_id;
       return;
     }
-    part("holders-title").textContent = "Top stakers";
+    part("holders-title").textContent = gettext("Top stakers");
     part("holders-asset").textContent =
       (app.provider ? app.provider + " " : "") + "app " + app.id + (label ? " · " + label : "");
     part("holders-intro").textContent = MESSAGES.stakersIntro;
-    part("holders-circulating-label").textContent = "Staked";
+    part("holders-circulating-label").textContent = gettext("Staked");
   }
 
   /** @param {Object} result - a "ready" answer. */
@@ -190,7 +190,7 @@
     part("holders-circulating").textContent = tokens(result.circulating, result.decimals);
     part("holders-resolved").textContent = share(result.resolved, result.circulating);
     part("holders-candidates").textContent =
-      NUMBER.format(result.candidates) + (result.unread ? " (" + result.unread + " could not be read)" : "");
+      NUMBER.format(result.candidates) + (result.unread ? " (" + interpolate(gettext("%s could not be read"), [result.unread]) + ")" : "");
     part("holders-updated").textContent = new Date(result.run_at * 1000).toISOString().slice(0, 10);
     part("holders-summary").hidden = false;
 
@@ -211,7 +211,7 @@
     part("holders-contracts-count").textContent = contracts.length ? "(" + contracts.length + ")" : "";
     part("holders-contracts").hidden = contracts.length === 0;
 
-    note((result.holders || []).length ? "" : result.app ? "No stakers found." : "No holders found.");
+    note((result.holders || []).length ? "" : result.app ? gettext("No stakers found.") : gettext("No holders found."));
     part("holders-bundle-button").hidden = !(result.holders || []).length;
     part("holders-run-button").hidden = true;
   }

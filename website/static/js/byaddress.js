@@ -11,9 +11,9 @@
   var BOUND_ATTR = "data-byaddress-bound";
 
   var MESSAGES = {
-    403: "The By address table is part of the Asastatser, Professional and Cluster subscriptions.",
-    429: "Too many requests; try again in a minute.",
-    error: "Some addresses could not be valued; their columns are empty.",
+    403: gettext("The By address table is part of the Asastatser, Professional and Cluster subscriptions."),
+    429: gettext("Too many requests; try again in a minute."),
+    error: gettext("Some addresses could not be valued; their columns are empty."),
   };
 
   /**
@@ -161,13 +161,13 @@
     var table = document.createElement("table");
     table.className = "table";
     var head = document.createElement("tr");
-    head.appendChild(cell("th", "Asset"));
+    head.appendChild(cell("th", gettext("Asset")));
     present.forEach(function (wallet) {
       var th = cell("th", label(wallet.address), "text-right");
       th.title = wallet.address;
       head.appendChild(th);
     });
-    head.appendChild(cell("th", "Total", "text-right"));
+    head.appendChild(cell("th", gettext("Total"), "text-right"));
     var thead = document.createElement("thead");
     thead.appendChild(head);
     table.appendChild(thead);
@@ -232,7 +232,7 @@
     var wallets = [];
     var failed = false;
     button.disabled = true;
-    note.textContent = "Loading…";
+    note.textContent = gettext("Loading…");
 
     var step = function (index) {
       return fetchAddress(url, index).then(function (result) {
@@ -260,7 +260,9 @@
         var notes = [];
         if (failed) notes.push(MESSAGES.error);
         if (body && body.total_addresses > body.count) {
-          notes.push("The first " + body.count + " addresses of " + body.total_addresses + ".");
+          notes.push(
+            interpolate(gettext("The first %(count)s addresses of %(total)s."), { count: body.count, total: body.total_addresses }, true)
+          );
         }
         note.textContent = notes.join(" ");
         download.hidden = false;

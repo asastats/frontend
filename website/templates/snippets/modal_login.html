@@ -11,13 +11,13 @@
 {% endcomment %}
 <dialog id="modalLogin" class="w-full max-w-2xl rounded-box border-0 bg-base-100 p-0 text-base-content backdrop:bg-black/50">
   <div class="p-6">
-    <h3 class="text-center text-2xl font-semibold">Log in to {{ WEBSITE_NAME }}</h3>
+    <h3 class="text-center text-2xl font-semibold">{% blocktranslate with name=WEBSITE_NAME %}Log in to {{ name }}{% endblocktranslate %}</h3>
 
     {% comment %} Three tabs; regular login is the default active panel. {% endcomment %}
     <div role="tablist" class="mt-5 grid grid-cols-3 gap-1 rounded-field bg-base-200 p-1">
-      <a role="tab" aria-selected="true" class="is-active cursor-pointer rounded-field py-2 text-center text-sm font-medium aria-selected:bg-base-100 aria-selected:shadow-sm" href="#modal-tab-login">Log in</a>
-      <a role="tab" aria-selected="false" class="cursor-pointer rounded-field py-2 text-center text-sm font-medium aria-selected:bg-base-100 aria-selected:shadow-sm" href="#modal-tab-social">Social</a>
-      <a role="tab" aria-selected="false" class="cursor-pointer rounded-field py-2 text-center text-sm font-medium aria-selected:bg-base-100 aria-selected:shadow-sm" href="#modal-tab-wallet">Wallet</a>
+      <a role="tab" aria-selected="true" class="is-active cursor-pointer rounded-field py-2 text-center text-sm font-medium aria-selected:bg-base-100 aria-selected:shadow-sm" href="#modal-tab-login">{% translate "Log in" %}</a>
+      <a role="tab" aria-selected="false" class="cursor-pointer rounded-field py-2 text-center text-sm font-medium aria-selected:bg-base-100 aria-selected:shadow-sm" href="#modal-tab-social">{% translate "Social" %}</a>
+      <a role="tab" aria-selected="false" class="cursor-pointer rounded-field py-2 text-center text-sm font-medium aria-selected:bg-base-100 aria-selected:shadow-sm" href="#modal-tab-wallet">{% translate "Wallet" %}</a>
     </div>
 
     <div class="mt-5">
@@ -27,23 +27,23 @@
           {% csrf_token %}
           <input type="hidden" name="next" value="" id="id_modal_login_next" />
           <label class="block">
-            <span class="mb-1 block text-sm">Login:</span>
+            <span class="mb-1 block text-sm">{% translate "Login:" %}</span>
             <input class="input w-full" autofocus="autofocus" id="id_login_modal"
-                   name="login" placeholder="Username or email" type="text" required />
+                   name="login" placeholder="{% translate 'Username or email' %}" type="text" required />
           </label>
           <label class="mt-4 block">
-            <span class="mb-1 block text-sm">Password:</span>
+            <span class="mb-1 block text-sm">{% translate "Password:" %}</span>
             <input class="input w-full" id="id_password_modal" name="password"
-                   autocomplete="off" placeholder="Password" type="password" required />
+                   autocomplete="off" placeholder="{% translate 'Password' %}" type="password" required />
           </label>
           {% if not APP_CLIENT %}
-          <label class="mt-4 flex items-center gap-2 text-sm" title="Remember me on this computer">
+          <label class="mt-4 flex items-center gap-2 text-sm" title="{% translate 'Remember me on this computer' %}">
             <input class="checkbox checkbox-sm" name="remember" type="checkbox">
-            <span>Remember me</span>
+            <span>{% translate "Remember me" %}</span>
           </label>
           {% endif %}
           <div class="mt-5 text-center">
-            <button class="btn btn-primary" id="id_cta_modal" type="submit">Log in</button>
+            <button class="btn btn-primary" id="id_cta_modal" type="submit">{% translate "Log in" %}</button>
           </div>
         </form>
       </div>
@@ -52,11 +52,11 @@
       <div id="modal-tab-social" class="modal-tab-panel" hidden>
         <div class="mx-auto flex max-w-sm flex-col gap-2">
           {% include "socialaccount/snippets/apple_button.html" %}
-          <a class="btn btn-outline justify-start gap-3" role="button" href="/accounts/discord/login/" data-app-signin="discord"><img class="h-5 w-5" src="{% static 'img/social/discord.png' %}" alt="{% trans 'Discord logo' %}" />Sign in with Discord</a>
-          <a class="btn btn-outline justify-start gap-3" role="button" href="/accounts/twitter/login/" data-app-signin="twitter_oauth2"><img class="h-5 w-5" src="{% static 'img/social/twitter.png' %}" alt="{% trans 'X logo' %}" />Sign in with X</a>
-          <a class="btn btn-outline justify-start gap-3" role="button" href="/accounts/reddit/login/" data-app-signin="reddit"><img class="h-5 w-5" src="{% static 'img/social/reddit.png' %}" alt="{% trans 'Reddit logo' %}" />Sign in with Reddit</a>
-          <a class="btn btn-outline justify-start gap-3" role="button" href="/accounts/github/login/" data-app-signin="github"><img class="h-5 w-5" src="{% static 'img/social/github.png' %}" alt="{% trans 'GitHub logo' %}" />Sign in with GitHub</a>
-          <a class="btn btn-outline justify-start gap-3" role="button" href="/accounts/google/login/" data-app-signin="google"><img class="h-5 w-5" src="{% static 'img/social/google.png' %}" alt="{% trans 'Google logo' %}" />Sign in with Google</a>
+          <a class="btn btn-outline justify-start gap-3" role="button" href="/accounts/discord/login/" data-app-signin="discord"><img class="h-5 w-5" src="{% static 'img/social/discord.png' %}" alt="{% blocktranslate with name="Discord" %}{{ name }} logo{% endblocktranslate %}" />{% blocktranslate with provider="Discord" %}Sign in with {{ provider }}{% endblocktranslate %}</a>
+          <a class="btn btn-outline justify-start gap-3" role="button" href="/accounts/twitter/login/" data-app-signin="twitter_oauth2"><img class="h-5 w-5" src="{% static 'img/social/twitter.png' %}" alt="{% blocktranslate with name="X" %}{{ name }} logo{% endblocktranslate %}" />{% blocktranslate with provider="X" %}Sign in with {{ provider }}{% endblocktranslate %}</a>
+          <a class="btn btn-outline justify-start gap-3" role="button" href="/accounts/reddit/login/" data-app-signin="reddit"><img class="h-5 w-5" src="{% static 'img/social/reddit.png' %}" alt="{% blocktranslate with name="Reddit" %}{{ name }} logo{% endblocktranslate %}" />{% blocktranslate with provider="Reddit" %}Sign in with {{ provider }}{% endblocktranslate %}</a>
+          <a class="btn btn-outline justify-start gap-3" role="button" href="/accounts/github/login/" data-app-signin="github"><img class="h-5 w-5" src="{% static 'img/social/github.png' %}" alt="{% blocktranslate with name="GitHub" %}{{ name }} logo{% endblocktranslate %}" />{% blocktranslate with provider="GitHub" %}Sign in with {{ provider }}{% endblocktranslate %}</a>
+          <a class="btn btn-outline justify-start gap-3" role="button" href="/accounts/google/login/" data-app-signin="google"><img class="h-5 w-5" src="{% static 'img/social/google.png' %}" alt="{% blocktranslate with name="Google" %}{{ name }} logo{% endblocktranslate %}" />{% blocktranslate with provider="Google" %}Sign in with {{ provider }}{% endblocktranslate %}</a>
         </div>
       </div>
 
@@ -68,11 +68,11 @@
 
     <div class="divider my-5"></div>
     <div class="flex flex-wrap items-center justify-center gap-4 text-sm">
-      <a class="secondaryAction link link-hover" href="{% url 'account_reset_password' %}">Forgot password?</a>
-      <a class="secondaryAction link link-hover" href="{% url 'account_signup' %}">Don't have an account?</a>
+      <a class="secondaryAction link link-hover" href="{% url 'account_reset_password' %}">{% translate "Forgot password?" %}</a>
+      <a class="secondaryAction link link-hover" href="{% url 'account_signup' %}">{% translate "Don't have an account?" %}</a>
     </div>
     <div class="mt-5 text-right">
-      <button type="button" class="btn btn-ghost btn-sm id-modal-close" id="id_cancel">Cancel</button>
+      <button type="button" class="btn btn-ghost btn-sm id-modal-close" id="id_cancel">{% translate "Cancel" %}</button>
     </div>
   </div>
 </dialog>

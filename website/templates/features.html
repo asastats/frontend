@@ -1,231 +1,232 @@
 {% extends 'base.html' %}
-{% block title %}{{ WEBSITE_NAME }} - Features{% endblock %}
-{% block description %}Tools for Tracking, Evaluating, and Acting on Your Algorand Portfolio{% endblock %}
+{% load i18n %}
+{% block title %}{{ WEBSITE_NAME }} - {% translate "Features" %}{% endblock %}
+{% block description %}{% translate "Tools for Tracking, Evaluating, and Acting on Your Algorand Portfolio" %}{% endblock %}
 {% block keywords %}{{ WEBSITE_SHORT_NAME }},Algorand,features,data integration,NFT pricing,AI,deep network,bundles,user widgets,feature-driven development,API,governance,DAO,Kubernetes{% endblock %}
 {% block content %}
 <header class="mx-auto mb-10 max-w-3xl text-center">
-  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{{ WEBSITE_NAME }} Features</h1>
-  <p class="mt-3 text-lg text-base-content/70">Tools for Tracking, Evaluating, and Acting on Your Algorand Portfolio</p>
+  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{% blocktranslate trimmed with website_name=WEBSITE_NAME %}{{ website_name }} Features{% endblocktranslate %}</h1>
+  <p class="mt-3 text-lg text-base-content/70">{% translate "Tools for Tracking, Evaluating, and Acting on Your Algorand Portfolio" %}</p>
 </header>
 <article class="mx-auto max-w-3xl text-left">
-  <p>{{ WEBSITE_NAME }} tracks and values ASA and NFT holdings on Algorand: wallet balances, liquidity pools, staking, lending and other DeFi positions. Charts, exports, trading widgets and an API are built on the same figures.</p>
-  <h2>Live Features</h2>
-  <p>These work today. Some need a subscription tier, named in each section.</p>
-  <h4 id="tracker">Portfolio Tracker</h4>
+  <p>{% blocktranslate trimmed with website_name=WEBSITE_NAME %}{{ website_name }} tracks and values ASA and NFT holdings on Algorand: wallet balances, liquidity pools, staking, lending and other DeFi positions. Charts, exports, trading widgets and an API are built on the same figures.{% endblocktranslate %}</p>
+  <h2>{% translate "Live Features" %}</h2>
+  <p>{% translate "These work today. Some need a subscription tier, named in each section." %}</p>
+  <h4 id="tracker">{% translate "Portfolio Tracker" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>View full ASA & NFT holdings for any <strong>Algorand address</strong></li>
-      <li>Track values in <strong>ALGO, USD or EUR</strong>: choose your currency in your profile, and the address pages, history, profit and loss, alerts and CSV export all follow it (EUR at the European Central Bank's daily rate)</li>
-      <li><strong>Wallets, liquidity pools, staked funds</strong> and other positions on one page</li>
+      <li>{% blocktranslate trimmed %}View full ASA & NFT holdings for any <strong>Algorand address</strong>{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}Track values in <strong>ALGO, USD or EUR</strong>: choose your currency in your profile, and the address pages, history, profit and loss, alerts and CSV export all follow it (EUR at the European Central Bank's daily rate){% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}<strong>Wallets, liquidity pools, staked funds</strong> and other positions on one page{% endblocktranslate %}</li>
     </ul>
   </div>
-  <h4 id="user-bundles">User Bundles</h4>
+  <h4 id="user-bundles">{% translate "User Bundles" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>Combine multiple addresses (or .algo names) into one <strong>portfolio view</strong></li>
-      <li>Up to 38 bundles on the Cluster tier; free users always get 3</li>
+      <li>{% blocktranslate trimmed %}Combine multiple addresses (or .algo names) into one <strong>portfolio view</strong>{% endblocktranslate %}</li>
+      <li>{% translate "Up to 38 bundles on the Cluster tier; free users always get 3" %}</li>
     </ul>
   </div>
-  <h4 id="valuation">Real-Time ASA & NFT Valuation</h4>
+  <h4 id="valuation">{% translate "Real-Time ASA & NFT Valuation" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>Live prices from <strong>DEXs such as Tinyman, Pact and Humble</strong></li>
-      <li>Swaps, vaults and liquidity pools counted in the same portfolio</li>
-      <li><strong>NFTs grouped by collection</strong>, with floor and estimated value</li>
+      <li>{% blocktranslate trimmed %}Live prices from <strong>DEXs such as Tinyman, Pact and Humble</strong>{% endblocktranslate %}</li>
+      <li>{% translate "Swaps, vaults and liquidity pools counted in the same portfolio" %}</li>
+      <li>{% blocktranslate trimmed %}<strong>NFTs grouped by collection</strong>, with floor and estimated value{% endblocktranslate %}</li>
     </ul>
   </div>
-  <h4 id="price-history">Price History</h4>
+  <h4 id="price-history">{% translate "Price History" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>A <strong>price chart in every asset row</strong> of an address page: the last 7 days hourly or the last year daily, in your currency</li>
-      <li>Free for everyone, with no account needed</li>
-      <li><strong>Free price history API</strong>: daily candles for the last 30 days, no key, 60 calls a minute</li>
-      <li>Build a <strong>desk price display</strong> from the free endpoints: see the <a class="link" href="{% url 'desk_display' %}">how-to</a></li>
-      <li>Any interval from 5 minutes to a week, over any range, with an API key: <strong>Asastatser</strong> 30 calls a minute, <strong>Professional</strong> 120, <strong>Cluster</strong> 1,000</li>
+      <li>{% blocktranslate trimmed %}A <strong>price chart in every asset row</strong> of an address page: the last 7 days hourly or the last year daily, in your currency{% endblocktranslate %}</li>
+      <li>{% translate "Free for everyone, with no account needed" %}</li>
+      <li>{% blocktranslate trimmed %}<strong>Free price history API</strong>: daily candles for the last 30 days, no key, 60 calls a minute{% endblocktranslate %}</li>
+      {% url 'desk_display' as url1 %}<li>{% blocktranslate trimmed %}Build a <strong>desk price display</strong> from the free endpoints: see the <a class="link" href="{{ url1 }}">how-to</a>{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}Any interval from 5 minutes to a week, over any range, with an API key: <strong>Asastatser</strong> 30 calls a minute, <strong>Professional</strong> 120, <strong>Cluster</strong> 1,000{% endblocktranslate %}</li>
     </ul>
   </div>
-  <h4 id="circulating-supply">Circulating Supply</h4>
+  <h4 id="circulating-supply">{% translate "Circulating Supply" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li><strong>Circulating supply in every asset row</strong>, as a number and a share of the total supply; hover over it to see how it was worked out</li>
-      <li>Worked out the ARC-62 way: from the asset's ARC-62 app if it has one, otherwise total supply minus the reserve address and burned tokens</li>
-      <li>Free for everyone, also in the <strong>free API</strong>: <code>/api/v2/asas/{id}/supply/</code>, no key, 60 calls a minute</li>
+      <li>{% blocktranslate trimmed %}<strong>Circulating supply in every asset row</strong>, as a number and a share of the total supply; hover over it to see how it was worked out{% endblocktranslate %}</li>
+      <li>{% translate "Worked out the ARC-62 way: from the asset's ARC-62 app if it has one, otherwise total supply minus the reserve address and burned tokens" %}</li>
+      <li>{% blocktranslate trimmed %}Free for everyone, also in the <strong>free API</strong>: <code>/api/v2/asas/{id}/supply/</code>, no key, 60 calls a minute{% endblocktranslate %}</li>
     </ul>
   </div>
-  <h4 id="staking-options">Staking Options</h4>
+  <h4 id="staking-options">{% translate "Staking Options" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li><strong>Where to stake each asset</strong>, in its row: open pools and farms from Pact, Alpha Arcade, CompX, CyberSkulls, Haystack, Reti, Tinyman and Folks, each with a link</li>
-      <li><strong>Farms for your LP tokens</strong>, under each liquidity position, with a link</li>
-      <li>An <strong>idle</strong> badge marks an LP token left in the wallet while a farm for it is open. You need to be signed in; a free account is enough</li>
-      <li>An <strong>ended</strong> badge marks a Pact, Alpha Arcade or CyberSkulls farm that has stopped paying while your LP tokens are still in it</li>
-      <li>Listed by provider; nobody pays to be listed, and ended pools are left out</li>
-      <li>If we miss a pool, press <strong>Missing a pool?</strong> in the asset row and tell us; accepted reports are eligible for community rewards</li>
-      <li>Free for everyone, also in the <strong>free API</strong>: <code>/api/v2/asas/{id}/staking/</code>, no key, 60 calls a minute</li>
+      <li>{% blocktranslate trimmed %}<strong>Where to stake each asset</strong>, in its row: open pools and farms from Pact, Alpha Arcade, CompX, CyberSkulls, Haystack, Reti, Tinyman and Folks, each with a link{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}<strong>Farms for your LP tokens</strong>, under each liquidity position, with a link{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}An <strong>idle</strong> badge marks an LP token left in the wallet while a farm for it is open. You need to be signed in; a free account is enough{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}An <strong>ended</strong> badge marks a Pact, Alpha Arcade or CyberSkulls farm that has stopped paying while your LP tokens are still in it{% endblocktranslate %}</li>
+      <li>{% translate "Listed by provider; nobody pays to be listed, and ended pools are left out" %}</li>
+      <li>{% blocktranslate trimmed %}If we miss a pool, press <strong>Missing a pool?</strong> in the asset row and tell us; accepted reports are eligible for community rewards{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}Free for everyone, also in the <strong>free API</strong>: <code>/api/v2/asas/{id}/staking/</code>, no key, 60 calls a minute{% endblocktranslate %}</li>
     </ul>
   </div>
-  <h4 id="consensus-participation">Consensus Participation</h4>
+  <h4 id="consensus-participation">{% translate "Consensus Participation" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li><strong>Your node's status</strong> in the ALGO row: for each online address, whether it earns rewards, how long its participation key is valid, its share of online stake and the last round it proposed</li>
-      <li>Signed in, the <strong>blocks proposed</strong> in the last 30 days too; a free account is enough</li>
-      <li>Votes aren't shown, because Algorand does not record them on chain</li>
+      <li>{% blocktranslate trimmed %}<strong>Your node's status</strong> in the ALGO row: for each online address, whether it earns rewards, how long its participation key is valid, its share of online stake and the last round it proposed{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}Signed in, the <strong>blocks proposed</strong> in the last 30 days too; a free account is enough{% endblocktranslate %}</li>
+      <li>{% translate "Votes aren't shown, because Algorand does not record them on chain" %}</li>
     </ul>
   </div>
-  <h4 id="watchlist">Watchlist</h4>
+  <h4 id="watchlist">{% translate "Watchlist" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li><strong>Assets you don't hold yet</strong>, each with its price in your currency, the 24-hour change and the price chart</li>
-      <li>On your profile's <strong>Watchlist</strong> tab, and under the assets on every address and bundle page</li>
-      <li>On an address page, <strong>Alert me</strong> sets a price alert for the asset</li>
-      <li>Signed in only: 10 assets with a free account, 25 with Intro, 50 with Asastatser, 100 with Professional and 200 with Cluster</li>
+      <li>{% blocktranslate trimmed %}<strong>Assets you don't hold yet</strong>, each with its price in your currency, the 24-hour change and the price chart{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}On your profile's <strong>Watchlist</strong> tab, and under the assets on every address and bundle page{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}On an address page, <strong>Alert me</strong> sets a price alert for the asset{% endblocktranslate %}</li>
+      <li>{% translate "Signed in only: 10 assets with a free account, 25 with Intro, 50 with Asastatser, 100 with Professional and 200 with Cluster" %}</li>
     </ul>
   </div>
-  <h4 id="app-opt-ins">App Opt-ins</h4>
+  <h4 id="app-opt-ins">{% translate "App Opt-ins" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>Under the watchlist on address and bundle pages: <strong>every app each address is opted in to</strong>, with the ALGO its opt-in locks</li>
-      <li>Apps with nothing staked or owed, and deleted apps, are marked; <strong>Dust Sweep</strong> can leave them and return that ALGO</li>
-      <li>Free; sign in to see it</li>
+      <li>{% blocktranslate trimmed %}Under the watchlist on address and bundle pages: <strong>every app each address is opted in to</strong>, with the ALGO its opt-in locks{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}Apps with nothing staked or owed, and deleted apps, are marked; <strong>Dust Sweep</strong> can leave them and return that ALGO{% endblocktranslate %}</li>
+      <li>{% translate "Free; sign in to see it" %}</li>
     </ul>
   </div>
-  <h4 id="top-holders">Top Holders</h4>
+  <h4 id="top-holders">{% translate "Top Holders" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li><strong>The top 100 holders of any asset</strong>, from the <strong>Top holders</strong> link in its row. Each holder's amount is their wallet balance plus what they have in pools, farms, staking and lending</li>
-      <li>Pools, apps and the reserve aren't ranked; what they hold counts for the accounts behind them, and they are listed under the table</li>
-      <li>An LP token's page ranks the pool's <strong>liquidity providers</strong>, farmed LP included</li>
-      <li>The <strong>Stakers</strong> link beside a staking app in that list ranks the accounts staking in it</li>
-      <li><strong>Create a bundle from the top holders</strong> in one click, up to your bundle size</li>
-      <li>3 new assets or apps a day with <strong>Professional</strong> and 20 with <strong>Cluster</strong>; each result is kept for a week</li>
+      <li>{% blocktranslate trimmed %}<strong>The top 100 holders of any asset</strong>, from the <strong>Top holders</strong> link in its row. Each holder's amount is their wallet balance plus what they have in pools, farms, staking and lending{% endblocktranslate %}</li>
+      <li>{% translate "Pools, apps and the reserve aren't ranked; what they hold counts for the accounts behind them, and they are listed under the table" %}</li>
+      <li>{% blocktranslate trimmed %}An LP token's page ranks the pool's <strong>liquidity providers</strong>, farmed LP included{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}The <strong>Stakers</strong> link beside a staking app in that list ranks the accounts staking in it{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}<strong>Create a bundle from the top holders</strong> in one click, up to your bundle size{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}3 new assets or apps a day with <strong>Professional</strong> and 20 with <strong>Cluster</strong>; each result is kept for a week{% endblocktranslate %}</li>
     </ul>
   </div>
-  <h4 id="dust-sweep">Dust Sweep</h4>
+  <h4 id="dust-sweep">{% translate "Dust Sweep" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li><strong>Closes the asset holdings and app opt-ins you no longer want</strong> on one address, and returns the ALGO they lock: 0.1 ALGO per asset, more per app</li>
-      <li>Empty holdings are closed; dust worth less than the 0.1 ALGO it locks goes back to the asset's creator; dust worth more is converted to ASASTATS with no router fee</li>
-      <li>You choose what counts as dust, from 0.1 to 10 ALGO (1 by default)</li>
-      <li>Staked, lent and pooled tokens and NFTs are never touched; an asset without a price is left alone unless you tick it, and you can untick any line to keep it</li>
-      <li>Your wallet signs one group at a time, and your browser checks each group against what it says it does before the wallet sees it</li>
-      <li>For addresses linked to your account, with your wallet connected; a free account is enough</li>
+      <li>{% blocktranslate trimmed %}<strong>Closes the asset holdings and app opt-ins you no longer want</strong> on one address, and returns the ALGO they lock: 0.1 ALGO per asset, more per app{% endblocktranslate %}</li>
+      <li>{% translate "Empty holdings are closed; dust worth less than the 0.1 ALGO it locks goes back to the asset's creator; dust worth more is converted to ASASTATS with no router fee" %}</li>
+      <li>{% translate "You choose what counts as dust, from 0.1 to 10 ALGO (1 by default)" %}</li>
+      <li>{% translate "Staked, lent and pooled tokens and NFTs are never touched; an asset without a price is left alone unless you tick it, and you can untick any line to keep it" %}</li>
+      <li>{% translate "Your wallet signs one group at a time, and your browser checks each group against what it says it does before the wallet sees it" %}</li>
+      <li>{% translate "For addresses linked to your account, with your wallet connected; a free account is enough" %}</li>
     </ul>
   </div>
-  <h4 id="display-choices">Display Choices</h4>
+  <h4 id="display-choices">{% translate "Display Choices" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li><strong>Hide an asset</strong> once and it stays hidden on every address and bundle; hidden assets still count in the total and the charts</li>
-      <li><strong>Hide everything under a value</strong> you choose, to clear out dust</li>
-      <li><strong>Mask values</strong> before you share a screenshot</li>
-      <li><strong>Short totals</strong> (1.23M instead of 1,234,567) and the <strong>total in the browser tab</strong></li>
-      <li><strong>Without borrows</strong>: the total without borrowed positions, beside the real one</li>
-      <li><strong>Stablecoins and wrapped assets</strong> (USDC, goBTC, ...) are their own category in the allocation band and the classic totals</li>
-      <li>Free for everyone, remembered in your browser. From <strong>Intro</strong> up, they are saved to your account and follow you to other devices</li>
+      <li>{% blocktranslate trimmed %}<strong>Hide an asset</strong> once and it stays hidden on every address and bundle; hidden assets still count in the total and the charts{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}<strong>Hide everything under a value</strong> you choose, to clear out dust{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}<strong>Mask values</strong> before you share a screenshot{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}<strong>Short totals</strong> (1.23M instead of 1,234,567) and the <strong>total in the browser tab</strong>{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}<strong>Without borrows</strong>: the total without borrowed positions, beside the real one{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}<strong>Stablecoins and wrapped assets</strong> (USDC, goBTC, ...) are their own category in the allocation band and the classic totals{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}Free for everyone, remembered in your browser. From <strong>Intro</strong> up, they are saved to your account and follow you to other devices{% endblocktranslate %}</li>
     </ul>
   </div>
-  <h4 id="direct-prices">Direct ALGO Pool Prices</h4>
+  <h4 id="direct-prices">{% translate "Direct ALGO Pool Prices" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>Value assets only from pools that pair them <strong>directly with ALGO</strong>, with no routing through other tokens</li>
-      <li>Assets without a direct ALGO pool show "no direct price" instead of a routed figure; limit orders still count</li>
-      <li>Applies to the address page; price charts, Historic and profit and loss keep the usual prices</li>
-      <li>Available to <strong>Asastatser+ tiers</strong>, switched on under Price source in your settings</li>
+      <li>{% blocktranslate trimmed %}Value assets only from pools that pair them <strong>directly with ALGO</strong>, with no routing through other tokens{% endblocktranslate %}</li>
+      <li>{% translate 'Assets without a direct ALGO pool show "no direct price" instead of a routed figure; limit orders still count' %}</li>
+      <li>{% translate "Applies to the address page; price charts, Historic and profit and loss keep the usual prices" %}</li>
+      <li>{% blocktranslate trimmed %}Available to <strong>Asastatser+ tiers</strong>, switched on under Price source in your settings{% endblocktranslate %}</li>
     </ul>
   </div>
-  <h4 id="by-wallet">By Wallet</h4>
+  <h4 id="by-wallet">{% translate "By Wallet" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>On a bundle, a <strong>donut of each wallet's value</strong>, beside the other charts; cross a wallet out to take it off the total</li>
-      <li>Each wallet is valued on its own</li>
-      <li><strong>By address</strong> opens a table with one row per asset, one column per address and a total; download it as a CSV file</li>
-      <li>Available to <strong>Asastatser+ tiers</strong></li>
+      <li>{% blocktranslate trimmed %}On a bundle, a <strong>donut of each wallet's value</strong>, beside the other charts; cross a wallet out to take it off the total{% endblocktranslate %}</li>
+      <li>{% translate "Each wallet is valued on its own" %}</li>
+      <li>{% blocktranslate trimmed %}<strong>By address</strong> opens a table with one row per asset, one column per address and a total; download it as a CSV file{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}Available to <strong>Asastatser+ tiers</strong>{% endblocktranslate %}</li>
     </ul>
   </div>
-  <h4 id="nfd-names">NFD Names</h4>
+  <h4 id="nfd-names">{% translate "NFD Names" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>Each address's <strong>primary NFD</strong> beside it, on address and bundle pages; press a name to copy it</li>
-      <li>Only NFDs the address is verified for are shown</li>
-      <li>Available to <strong>Asastatser+ tiers</strong></li>
+      <li>{% blocktranslate trimmed %}Each address's <strong>primary NFD</strong> beside it, on address and bundle pages; press a name to copy it{% endblocktranslate %}</li>
+      <li>{% translate "Only NFDs the address is verified for are shown" %}</li>
+      <li>{% blocktranslate trimmed %}Available to <strong>Asastatser+ tiers</strong>{% endblocktranslate %}</li>
     </ul>
   </div>
-  <h4 id="liverefresh">Live Refresh</h4>
+  <h4 id="liverefresh">{% translate "Live Refresh" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
-    <p>On every Algorand block, about once every 2.7 seconds, the figures on an
-      address page are re-priced and the ones that changed are swapped in place.
-      Your scroll position, open rows and filters stay as they were. Without it,
-      the page reloads itself every minute and you lose your place.</p>
+    <p>{% blocktranslate trimmed %}On every Algorand block, about once every 2.7 seconds, the figures on an
+address page are re-priced and the ones that changed are swapped in place.
+Your scroll position, open rows and filters stay as they were. Without it,
+the page reloads itself every minute and you lose your place.{% endblocktranslate %}</p>
     <ul class="list-disc space-y-1 pl-5">
-      <li>Totals and per-asset values update on <strong>every block</strong></li>
-      <li>Buying, selling or staking is picked up in the <strong>next block</strong></li>
-      <li>DeFi positions (staked, deposited, supplied, borrowed) are re-priced with wallet balances</li>
-      <li>A row whose value moves more than <strong>2%</strong> between two updates flashes green or red, so you can find the asset that moved the total; set another percent, or 0 to turn it off, in the display choices</li>
-      <li>Switch it off at any time; the allowance only counts time you are actually watching</li>
+      <li>{% blocktranslate trimmed %}Totals and per-asset values update on <strong>every block</strong>{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}Buying, selling or staking is picked up in the <strong>next block</strong>{% endblocktranslate %}</li>
+      <li>{% translate "DeFi positions (staked, deposited, supplied, borrowed) are re-priced with wallet balances" %}</li>
+      <li>{% blocktranslate trimmed %}A row whose value moves more than <strong>2%</strong> between two updates flashes green or red, so you can find the asset that moved the total; set another percent, or 0 to turn it off, in the display choices{% endblocktranslate %}</li>
+      <li>{% translate "Switch it off at any time; the allowance only counts time you are actually watching" %}</li>
     </ul>
-    <p>Free accounts get <strong>2 hours on each address they have connected</strong>,
+    <p>{% blocktranslate trimmed %}Free accounts get <strong>2 hours on each address they have connected</strong>,
       topping up by 15 minutes a week. Intro raises that to
       <strong>4 hours on any address</strong>, plus 30 minutes a week.
       <strong>Asastatser and above are unlimited</strong>, across 1, 5 or 20
-      addresses depending on tier.</p>
+      addresses depending on tier.{% endblocktranslate %}</p>
   </div>
-  <h4 id="notices">Notices</h4>
+  <h4 id="notices">{% translate "Notices" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>ASA Stats announcements and governor actions in a <strong>bar under the header</strong> on every page</li>
-      <li>Notices meant for governors or for a tier show only to them</li>
-      <li>Dismiss a notice and it stays gone in that browser</li>
-      <li>Some notices are also sent as a notification to readers who have switched on alerts</li>
+      <li>{% blocktranslate trimmed %}ASA Stats announcements and governor actions in a <strong>bar under the header</strong> on every page{% endblocktranslate %}</li>
+      <li>{% translate "Notices meant for governors or for a tier show only to them" %}</li>
+      <li>{% translate "Dismiss a notice and it stays gone in that browser" %}</li>
+      <li>{% translate "Some notices are also sent as a notification to readers who have switched on alerts" %}</li>
     </ul>
   </div>
-  <h4 id="api">API v2 Access</h4>
+  <h4 id="api">{% translate "API v2 Access" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>The same valuation engine the website uses</li>
-      <li>Query bundles, addresses, and NFTs via REST API (JSON/XML/YAML), with values in ALGO, USD or EUR</li>
-      <li>Server keys that don't expire, for scripts and servers: name a key, copy it once, revoke each one on its own. <strong>Professional</strong> 2 keys, <strong>Cluster</strong> 5</li>
-      <li>WebSocket API: follow an address or bundle and get each change as it is valued, block by block. <strong>Professional</strong> 3 connections, <strong>Cluster</strong> 20</li>
-      <li>Available to <strong>Asastatser+ tiers</strong> and all DAO governors</li>
+      <li>{% translate "The same valuation engine the website uses" %}</li>
+      <li>{% translate "Query bundles, addresses, and NFTs via REST API (JSON/XML/YAML), with values in ALGO, USD or EUR" %}</li>
+      <li>{% blocktranslate trimmed %}Server keys that don't expire, for scripts and servers: name a key, copy it once, revoke each one on its own. <strong>Professional</strong> 2 keys, <strong>Cluster</strong> 5{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}WebSocket API: follow an address or bundle and get each change as it is valued, block by block. <strong>Professional</strong> 3 connections, <strong>Cluster</strong> 20{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}Available to <strong>Asastatser+ tiers</strong> and all DAO governors{% endblocktranslate %}</li>
     </ul>
   </div>
-  <h4 id="csv">CSV Export</h4>
+  <h4 id="csv">{% translate "CSV Export" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>Export transactions by address, wallet group, or bundle</li>
-      <li>Filter by asset type, protocol, or value threshold</li>
-      <li>Tax report CSV formats are in development</li>
+      <li>{% translate "Export transactions by address, wallet group, or bundle" %}</li>
+      <li>{% translate "Filter by asset type, protocol, or value threshold" %}</li>
+      <li>{% translate "Tax report CSV formats are in development" %}</li>
     </ul>
   </div>
-  <h2>In Beta / Preview Mode</h2>
-  <h4 id="historical">Historical Portfolio Charts</h4>
+  <h2>{% translate "In Beta / Preview Mode" %}</h2>
+  <h4 id="historical">{% translate "Historical Portfolio Charts" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>Portfolio value over time</li>
-      <li>Rolling out as the <strong>“Historic Data” widget</strong></li>
+      <li>{% translate "Portfolio value over time" %}</li>
+      <li>{% blocktranslate trimmed %}Rolling out as the <strong>“Historic Data” widget</strong>{% endblocktranslate %}</li>
     </ul>
   </div>
-  <h4 id="nft-pricing">NFT Pricing Model (AI-assisted)</h4>
+  <h4 id="nft-pricing">{% translate "NFT Pricing Model (AI-assisted)" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>A beta model trained on market sales and metadata rarity</li>
-      <li>Retrained as new listings and sales come in</li>
+      <li>{% translate "A beta model trained on market sales and metadata rarity" %}</li>
+      <li>{% translate "Retrained as new listings and sales come in" %}</li>
     </ul>
   </div>
-  <h4 id="public-bundles">Bundle Sharing (Public URLs)</h4>
+  <h4 id="public-bundles">{% translate "Bundle Sharing (Public URLs)" %}</h4>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>Reserve public URLs for bundles</li>
-      <li>A public view shows live value, allocation and asset labels</li>
-      <li>Coming in a later release</li>
+      <li>{% translate "Reserve public URLs for bundles" %}</li>
+      <li>{% translate "A public view shows live value, allocation and asset labels" %}</li>
+      <li>{% translate "Coming in a later release" %}</li>
     </ul>
   </div>
-  <h2>Feature Requests & Community Input</h2>
-  <p>Most new {{ WEBSITE_NAME }} features start as requests from users:</p>
+  <h2>{% translate "Feature Requests & Community Input" %}</h2>
+  <p>{% blocktranslate trimmed with website_name=WEBSITE_NAME %}Most new {{ website_name }} features start as requests from users:{% endblocktranslate %}</p>
   <ul class="list-disc space-y-1 pl-5">
-    <li>GitHub issues</li>
-    <li>Community proposals</li>
-    <li>Rewarded contributions (via ASASTATS tokens)</li>
+    <li>{% translate "GitHub issues" %}</li>
+    <li>{% translate "Community proposals" %}</li>
+    <li>{% translate "Rewarded contributions (via ASASTATS tokens)" %}</li>
   </ul>
-  <p>To ask for a feature or an improvement, open a <a href="https://github.com/asastats/channel/issues" target="_blank" rel="noopener" title="Visit issues section of our GitHub">GitHub Issue</a>.</p>
+  <p>{% blocktranslate trimmed %}To ask for a feature or an improvement, open a <a href="https://github.com/asastats/channel/issues" target="_blank" rel="noopener" title="Visit issues section of our GitHub">GitHub Issue</a>.{% endblocktranslate %}</p>
   
 </article>
 {% endblock %}

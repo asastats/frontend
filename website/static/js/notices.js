@@ -65,13 +65,13 @@
       var link = document.createElement("a");
       link.className = "link";
       link.href = notice.link;
-      link.textContent = "More";
+      link.textContent = gettext("More");
       element.appendChild(link);
     }
     var close = document.createElement("button");
     close.type = "button";
     close.className = "btn btn-ghost btn-xs";
-    close.setAttribute("aria-label", "Dismiss notice");
+    close.setAttribute("aria-label", gettext("Dismiss notice"));
     close.textContent = "✕";
     close.addEventListener("click", function () {
       remember(dismissed().concat([notice.id]));

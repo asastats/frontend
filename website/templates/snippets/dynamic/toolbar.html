@@ -1,4 +1,4 @@
-{% load core_extras %}
+{% load i18n %}{% load core_extras %}
 {% comment %} The dynamic toolbar for designs 2 and 3.
 
   Everything here acts on the page already in the browser: the sort keys and
@@ -18,40 +18,40 @@
   <div class="tb-wrap">
     <label class="field" role="search">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <span class="sr-only" id="tb-q-label">Filter assets, venues and positions</span>
+      <span class="sr-only" id="tb-q-label">{% translate "Filter assets, venues and positions" %}</span>
       <input id="tb-q" type="search" autocomplete="off" aria-labelledby="tb-q-label"
-             placeholder="Filter assets, venues, pairs…">
+             placeholder="{% translate 'Filter assets, venues, pairs…' %}">
     </label>
     {% if account.nftcollections|defer_items %}
     {# `toolbar.js` binds `#tb-allnft` and fetches `data-url` on the first press #}
     <button class="ghost tb-toggle" id="tb-allnft" type="button" aria-pressed="false"
             data-url="{% url 'nft_search_index' url_value %}"
-            title="Also search the NFTs inside collections that are not open">All collections</button>
+            title="{% translate 'Also search the NFTs inside collections that are not open' %}">{% translate "All collections" %}</button>
     {% endif %}
 
-    <span class="tb-label" id="tb-group-label">Group</span>
+    <span class="tb-label" id="tb-group-label">{% translate "Group" %}</span>
     <div class="seg" id="tb-group" role="group" aria-labelledby="tb-group-label">
-      <button type="button" data-group="asset" aria-pressed="true">By asset</button>
-      <button type="button" data-group="venue" aria-pressed="false">By venue</button>
+      <button type="button" data-group="asset" aria-pressed="true">{% translate "By asset" %}</button>
+      <button type="button" data-group="venue" aria-pressed="false">{% translate "By venue" %}</button>
     </div>
 
-    <span class="tb-label" id="tb-sort-label">Sort</span>
+    <span class="tb-label" id="tb-sort-label">{% translate "Sort" %}</span>
     <div class="seg" id="tb-sort" role="group" aria-labelledby="tb-sort-label">
-      <button type="button" data-sort="value" aria-pressed="true">Value</button>
-      <button type="button" data-sort="amount" aria-pressed="false">Holdings</button>
-      <button type="button" data-sort="name" aria-pressed="false">Name</button>
-      <button type="button" data-sort="positions" aria-pressed="false">Positions</button>
+      <button type="button" data-sort="value" aria-pressed="true">{% translate "Value" %}</button>
+      <button type="button" data-sort="amount" aria-pressed="false">{% translate "Holdings" %}</button>
+      <button type="button" data-sort="name" aria-pressed="false">{% translate "Name" %}</button>
+      <button type="button" data-sort="positions" aria-pressed="false">{% translate "Positions" %}</button>
     </div>
     {% comment %} Not a segmented pair: descending and ascending are one
        reversible choice. The label says which way it currently is, because an
        arrow alone reads as "sort" rather than as a state. {% endcomment %}
     <button class="ghost" id="tb-dir" type="button" aria-pressed="false"
-            title="Reverse the sort direction">↓ Desc</button>
+            title="{% translate 'Reverse the sort direction' %}">{% translate "↓ Desc" %}</button>
 
     {% comment %} No spacer between the two halves: with a dozen controls the
        row wraps on any realistic width, and packed left a wrapped row reads as
        one block. {% endcomment %}
-    <div class="seg" id="tb-ccy" role="group" aria-label="Currency">
+    <div class="seg" id="tb-ccy" role="group" aria-label="{% translate 'Currency' %}">
       <button type="button" data-ccy="ALGO" aria-pressed="true">ALGO</button>
       <button type="button" data-ccy="{{ fiat.code|default:'USD' }}" aria-pressed="false">{{ fiat.code|default:"USD" }}</button>
     </div>
@@ -65,38 +65,38 @@
        `aria-pressed` too, and there it means *ascending* rather than *on*.
     {% endcomment %}
     <button class="ghost tb-toggle" id="tb-nonft" type="button" aria-pressed="false"
-            title="Leave NFTs out of the total">Without NFTs</button>
+            title="{% translate 'Leave NFTs out of the total' %}">{% translate "Without NFTs" %}</button>
     {% comment %} The title has to match what the timer does, and the timer is
       shared with design 1, whose label says the same thing. *About once a
       minute*: the clock is fixed and only the firing waits for a pause. This
       is the only place the page explains why a promised refresh has not
       happened yet. {% endcomment %}
     <button class="ghost tb-toggle" id="tb-refresh" type="button" aria-pressed="false"
-            title="Reload this page about once a minute, waiting for a pause if you are reading">Auto-refresh</button>
+            title="{% translate 'Reload this page about once a minute, waiting for a pause if you are reading' %}">{% translate "Auto-refresh" %}</button>
 
     {% comment %} The reader's display choices, every page and both designs:
        `display.js` binds the `dc-` ids and sets their state on load. "Reset
        view" leaves them alone, as it leaves the currency. {% endcomment %}
     <button class="ghost tb-toggle" id="dc-mask" type="button" aria-pressed="false"
-            title="Replace every figure on this page with dots">Mask values</button>
+            title="{% translate 'Replace every figure on this page with dots' %}">{% translate "Mask values" %}</button>
     <button class="ghost tb-toggle" id="dc-short" type="button" aria-pressed="false"
-            title="Abbreviate large totals, such as 11.4M">Short totals</button>
+            title="{% translate 'Abbreviate large totals, such as 11.4M' %}">{% translate "Short totals" %}</button>
     <button class="ghost tb-toggle" id="dc-title" type="button" aria-pressed="false"
-            title="Show the total in the browser tab">Total in tab</button>
+            title="{% translate 'Show the total in the browser tab' %}">{% translate "Total in tab" %}</button>
     <button class="ghost tb-toggle" id="dc-noborrow" type="button" aria-pressed="false"
-            title="Also show the total without borrowed positions">Without borrows</button>
-    <label class="field" title="Hide assets worth less than this, in ALGO">
-      <span class="tb-label">Hide under</span>
+            title="{% translate 'Also show the total without borrowed positions' %}">{% translate "Without borrows" %}</button>
+    <label class="field" title="{% translate 'Hide assets worth less than this, in ALGO' %}">
+      <span class="tb-label">{% translate "Hide under" %}</span>
       <input id="dc-below" type="number" min="0" step="any" inputmode="decimal" placeholder="0 ALGO"
-             aria-label="Hide assets worth less than this many ALGO">
+             aria-label="{% translate 'Hide assets worth less than this many ALGO' %}">
     </label>
-    <label class="field" title="With live refresh, flash a row whose value moves more than this; 0 turns it off">
-      <span class="tb-label">Flash over</span>
+    <label class="field" title="{% translate 'With live refresh, flash a row whose value moves more than this; 0 turns it off' %}">
+      <span class="tb-label">{% translate "Flash over" %}</span>
       <input id="dc-flash" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="2 %"
-             aria-label="With live refresh, flash a row whose value moves more than this many percent; 0 turns it off">
+             aria-label="{% translate 'With live refresh, flash a row whose value moves more than this many percent; 0 turns it off' %}">
     </label>
 
-    <button class="ghost" id="tb-reset" type="button" disabled>Reset view</button>
+    <button class="ghost" id="tb-reset" type="button" disabled>{% translate "Reset view" %}</button>
   </div>
   {% comment %} One live region for the whole toolbar: filtering changes the
      page without moving focus, which a screen reader is otherwise never told

@@ -14,7 +14,7 @@
     {# Synchronous, in <head>: the reader's stored theme, typeface and folds must be stamped before paint. #}
     <script src="{% static 'js/preferences.js' %}"></script>
     <title>{% block title %}{{ WEBSITE_NAME }}{% endblock %}</title>
-    <meta name="description" content="{% block description %}{{ WEBSITE_NAME }} evaluates and presents ASA and NFT price information on the Algorand blockchain. Portfolio Tracker, API and Feature-Driven Development. Check it out.{% endblock %}">
+    <meta name="description" content="{% block description %}{% blocktranslate trimmed with name=WEBSITE_NAME %}{{ name }} evaluates and presents ASA and NFT price information on the Algorand blockchain. Portfolio Tracker, API and Feature-Driven Development. Check it out.{% endblocktranslate %}{% endblock %}">
     <meta name="keywords" content="{% block keywords %}{{ WEBSITE_SHORT_NAME }},Algorand,ASA,token,portfolio,coin,evaluate,calculate,value,price,NFT,API,balance,account,address,amount{% endblock %}">
     {% block otherheader %}{% endblock %}
     {% comment %}
@@ -55,7 +55,7 @@
 <header class="border-b border-base-300 bg-base-100">
   <div class="mx-auto flex h-14 w-full max-w-6xl items-center gap-3 px-4">
     {% block navigation %}
-    <a href="/" class="flex-none" aria-label="{{ WEBSITE_NAME }} home">
+    <a href="/" class="flex-none" aria-label="{% blocktranslate with name=WEBSITE_NAME %}{{ name }} home{% endblocktranslate %}">
       {% comment %}
         `{% templatetag openblock %} static %}` and not a name pasted onto
         `{% templatetag openblock %} get_static_prefix %}`: under
@@ -63,7 +63,7 @@
         only the `static` tag can look up, so a concatenated path 404s in
         production while working in development.
       {% endcomment %}
-      <img class="h-10 w-auto" src="{% static WEBSITE_SHORT_NAME|add:'.png' %}" alt="{{ WEBSITE_NAME }} logo">
+      <img class="h-10 w-auto" src="{% static WEBSITE_SHORT_NAME|add:'.png' %}" alt="{% blocktranslate with name=WEBSITE_NAME %}{{ name }} logo{% endblocktranslate %}">
     </a>
 
     {% comment %}
@@ -78,7 +78,7 @@
         {% if not user.is_authenticated %}
         <a class="rounded-field px-3 py-2 text-sm font-medium text-base-content/70 transition
                   hover:bg-base-200 hover:text-base-content"
-           href="#modalLogin">Log in</a>
+           href="#modalLogin">{% translate "Log in" %}</a>
         {% endif %}
         {% for url_name, label in main_navigation %}
         <a class="rounded-field px-3 py-2 text-sm font-medium text-base-content/70 transition
@@ -90,7 +90,7 @@
 
       {% comment %} Narrow screens: the same links, in a disclosure. {% endcomment %}
       <details class="dropdown dropdown-end md:hidden">
-        <summary class="btn btn-ghost btn-sm" aria-label="Menu">
+        <summary class="btn btn-ghost btn-sm" aria-label="{% translate 'Menu' %}">
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16"/>
@@ -98,7 +98,7 @@
         </summary>
         <ul class="menu dropdown-content z-10 mt-2 w-56 rounded-box bg-base-100 p-2 shadow">
           {% if not user.is_authenticated %}
-          <li><a href="#modalLogin">Log in</a></li>
+          <li><a href="#modalLogin">{% translate "Log in" %}</a></li>
           {% endif %}
           {% for url_name, label in main_navigation %}
           <li><a href="{% url url_name %}">{{ label }}</a></li>
@@ -129,7 +129,7 @@
     <p class="text-sm text-base-content/60">
       &copy;&nbsp;2026&nbsp;{{ WEBSITE_NAME }}
       <span class="mx-1.5 opacity-40" aria-hidden="true">&middot;</span>
-      Portfolio tracking and analytics for the Algorand blockchain.
+      {% translate "Portfolio tracking and analytics for the Algorand blockchain." %}
     </p>
 
     {% comment %}
@@ -137,57 +137,57 @@
       the text is merely centred inside four wide cells, which reads as four
       separate centrings.
     {% endcomment %}
-    <nav class="mt-8" aria-label="Footer">
+    <nav class="mt-8" aria-label="{% translate 'Footer' %}">
       <div class="mx-auto grid w-fit max-w-full grid-cols-2 gap-x-10 gap-y-8 sm:grid-cols-3 sm:gap-x-14">
 
         <div>
-          <h2 class="text-xs font-semibold uppercase tracking-wide text-base-content/50">Product</h2>
+          <h2 class="text-xs font-semibold uppercase tracking-wide text-base-content/50">{% translate "Product" %}</h2>
           <ul class="mt-3 space-y-2 text-sm">
-            <li><a class="link link-hover" href="{% url 'features' %}">Features</a></li>
-            {% if not PURCHASE_HIDDEN %}<li><a class="link link-hover" href="{% url 'subscriptions' %}">Subscriptions</a></li>{% endif %}
+            <li><a class="link link-hover" href="{% url 'features' %}">{% translate "Features" %}</a></li>
+            {% if not PURCHASE_HIDDEN %}<li><a class="link link-hover" href="{% url 'subscriptions' %}">{% translate "Subscriptions" %}</a></li>{% endif %}
             {% if not APP_CLIENT %}
             <li><a class="link link-hover" href="https://apps.apple.com/us/app/{{ IOS_APP }}" target="_blank" rel="noopener">App&nbsp;Store</a></li>
             <li><a class="link link-hover" href="https://play.google.com/store/apps/details?id={{ ANDROID_APP }}" target="_blank" rel="noopener">Play&nbsp;Store</a></li>
             {% else %}
             {% comment %} app.js (appLock.ts) unhides it when the shell has the AppLock plugin. {% endcomment %}
-            <li data-app-lock-settings hidden><button type="button" class="link link-hover">App lock</button></li>
+            <li data-app-lock-settings hidden><button type="button" class="link link-hover">{% translate "App lock" %}</button></li>
             {% endif %}
           </ul>
         </div>
 
         <div>
-          <h2 class="text-xs font-semibold uppercase tracking-wide text-base-content/50">Explore</h2>
+          <h2 class="text-xs font-semibold uppercase tracking-wide text-base-content/50">{% translate "Explore" %}</h2>
           <ul class="mt-3 space-y-2 text-sm">
-            <li><a class="link link-hover" href="{% url 'nft_market' %}">NFT market statistics</a></li>
-            <li><a class="link link-hover" href="{% url 'methodology' %}">P&L methodology</a></li>
-            <li><a class="link link-hover" href="{% url 'faq' %}">FAQ</a></li>
-            <li><a class="link link-hover" href="{% url 'sitemap' %}">Sitemap</a></li>
+            <li><a class="link link-hover" href="{% url 'nft_market' %}">{% translate "NFT market statistics" %}</a></li>
+            <li><a class="link link-hover" href="{% url 'methodology' %}">{% translate "P&L methodology" %}</a></li>
+            <li><a class="link link-hover" href="{% url 'faq' %}">{% translate "FAQ" %}</a></li>
+            <li><a class="link link-hover" href="{% url 'sitemap' %}">{% translate "Sitemap" %}</a></li>
           </ul>
         </div>
 
         <div>
-          <h2 class="text-xs font-semibold uppercase tracking-wide text-base-content/50">Developers</h2>
+          <h2 class="text-xs font-semibold uppercase tracking-wide text-base-content/50">{% translate "Developers" %}</h2>
           <ul class="mt-3 space-y-2 text-sm">
             <li><a class="link link-hover" href="{% url 'swagger-ui' %}">API</a></li>
-            <li><a class="link link-hover" href="{% url 'desk_display' %}">Desk price display</a></li>
+            <li><a class="link link-hover" href="{% url 'desk_display' %}">{% translate "Desk price display" %}</a></li>
             <li><a class="link link-hover" href="https://github.com/{{ GITHUB_ORGANIZATION }}" target="_blank" rel="noopener">GitHub</a></li>
           </ul>
         </div>
 
         <div>
-          <h2 class="text-xs font-semibold uppercase tracking-wide text-base-content/50">Token</h2>
+          <h2 class="text-xs font-semibold uppercase tracking-wide text-base-content/50">{% translate "Token" %}</h2>
           <ul class="mt-3 space-y-2 text-sm">
-            {% if not PURCHASE_HIDDEN %}<li><a class="link link-hover" href="https://app.pact.fi/swap?pair=ALGO:0/ASA+STATS+TOKEN:393537671" target="_blank" rel="noopener">Buy ASASTATS</a></li>{% endif %}
-            <li><a class="link link-hover" href="{% url 'tokenomics' %}">Tokenomics</a></li>
+            {% if not PURCHASE_HIDDEN %}<li><a class="link link-hover" href="https://app.pact.fi/swap?pair=ALGO:0/ASA+STATS+TOKEN:393537671" target="_blank" rel="noopener">{% translate "Buy ASASTATS" %}</a></li>{% endif %}
+            <li><a class="link link-hover" href="{% url 'tokenomics' %}">{% translate "Tokenomics" %}</a></li>
             {% if not PURCHASE_HIDDEN %}
-            <li><a class="link link-hover" href="https://app.pact.fi/pool/2757667443" target="_blank" rel="noopener">Pact liquidity</a></li>
-            <li><a class="link link-hover" href="https://app.tinyman.org/pool/UXOJX6NJDGLJ3KALT3JYGGGXFPXJIKMWJZTXSLB2KAVY5O7WJHPA2B3HJE/add-liquidity" target="_blank" rel="noopener">Tinyman liquidity</a></li>
+            <li><a class="link link-hover" href="https://app.pact.fi/pool/2757667443" target="_blank" rel="noopener">{% translate "Pact liquidity" %}</a></li>
+            <li><a class="link link-hover" href="https://app.tinyman.org/pool/UXOJX6NJDGLJ3KALT3JYGGGXFPXJIKMWJZTXSLB2KAVY5O7WJHPA2B3HJE/add-liquidity" target="_blank" rel="noopener">{% translate "Tinyman liquidity" %}</a></li>
             {% endif %}
           </ul>
         </div>
 
         <div>
-          <h2 class="text-xs font-semibold uppercase tracking-wide text-base-content/50">Community</h2>
+          <h2 class="text-xs font-semibold uppercase tracking-wide text-base-content/50">{% translate "Community" %}</h2>
           <ul class="mt-3 space-y-2 text-sm">
             <li><a class="link link-hover" href="https://x.com/{{ X_HANDLE }}" target="_blank" rel="noopener">X</a></li>
             <li><a class="link link-hover" href="https://discord.gg/{{ DISCORD_INVITE }}" target="_blank" rel="noopener">Discord</a></li>
@@ -197,18 +197,18 @@
         </div>
 
         <div>
-          <h2 class="text-xs font-semibold uppercase tracking-wide text-base-content/50">About</h2>
+          <h2 class="text-xs font-semibold uppercase tracking-wide text-base-content/50">{% translate "About" %}</h2>
           <ul class="mt-3 space-y-2 text-sm">
             {% if user.is_authenticated %}
-            <li><a class="link link-hover" href="{% url 'account_logout' %}">Log out</a></li>
+            <li><a class="link link-hover" href="{% url 'account_logout' %}">{% translate "Log out" %}</a></li>
             {% else %}
-            <li><a class="link link-hover" href="#modalLogin">Log in</a></li>
+            <li><a class="link link-hover" href="#modalLogin">{% translate "Log in" %}</a></li>
             {% endif %}
-            <li><a class="link link-hover" href="{% url 'about' %}">About</a></li>
-            <li>{% if APP_CLIENT %}<a class="link link-hover" href="{% url 'asm_privacy' %}">{% trans "Privacy" %}</a>{% else %}<a class="link link-hover" href="{{ WEBSITE_URL }}/auth_privacy.html" target="_blank" rel="noopener">{% trans "Privacy" %}</a>{% endif %}</li>
-            <li><a class="link link-hover" href="{% url 'disclaimer' %}">Disclaimer</a></li>
+            <li><a class="link link-hover" href="{% url 'about' %}">{% translate "About" %}</a></li>
+            <li>{% if APP_CLIENT %}<a class="link link-hover" href="{% url 'asm_privacy' %}">{% translate "Privacy" %}</a>{% else %}<a class="link link-hover" href="{{ WEBSITE_URL }}/auth_privacy.html" target="_blank" rel="noopener">{% translate "Privacy" %}</a>{% endif %}</li>
+            <li><a class="link link-hover" href="{% url 'disclaimer' %}">{% translate "Disclaimer" %}</a></li>
             {% if user.is_authenticated %}
-            <li><a class="link link-hover" href="{% url 'home' %}">Home</a></li>
+            <li><a class="link link-hover" href="{% url 'home' %}">{% translate "Home" %}</a></li>
             {% endif %}
           </ul>
         </div>

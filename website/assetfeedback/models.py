@@ -2,17 +2,18 @@
 
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class AssetFeedback(models.Model):
     """One reader's report about one asset. No IP address is stored."""
 
     class Kind(models.TextChoices):
-        MARKET = "market", "Where it can be sold"
-        ABOUT = "about", "What this asset is"
-        NO_MARKET = "no_market", "I know of no market for it"
-        STAKING = "staking", "Where it can be staked or farmed"
-        OTHER = "other", "Other"
+        MARKET = "market", _("Where it can be sold")
+        ABOUT = "about", _("What this asset is")
+        NO_MARKET = "no_market", _("I know of no market for it")
+        STAKING = "staking", _("Where it can be staked or farmed")
+        OTHER = "other", _("Other")
 
     class Source(models.TextChoices):
         WEB = "web", "Web"

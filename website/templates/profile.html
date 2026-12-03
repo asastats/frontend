@@ -8,11 +8,11 @@
    
    One primary action per card: Update is what this page is for.
 {% endcomment %}
-{% block title %}Profile page - {{ WEBSITE_NAME }}{% endblock %}
-{% block description %}This is your profile page where you can change your profile data.{% endblock %}
+{% block title %}{% translate "Profile page" %} - {{ WEBSITE_NAME }}{% endblock %}
+{% block description %}{% translate "This is your profile page where you can change your profile data." %}{% endblock %}
 {% block keywords %}profile,user,edit profile,profile data{% endblock %}
-{% block profile_title %}Profile{% endblock %}
-{% block breadcrumbs %}<a class="link link-hover" href="{% url 'home' %}">Home</a> &rsaquo; Profile{% endblock %}
+{% block profile_title %}{% translate "Profile" %}{% endblock %}
+{% block breadcrumbs %}<a class="link link-hover" href="{% url 'home' %}">{% translate "Home" %}</a> &rsaquo; {% translate "Profile" %}{% endblock %}
 
 {% block profile_content %}
 <form method="POST" enctype="multipart/form-data" action="." id="id_form" class="form-fields space-y-4">
@@ -21,7 +21,7 @@
   {% comment %} ---- who you are ---- {% endcomment %}
   <section class="rounded-box border border-base-300 bg-base-100">
     <div class="border-b border-base-300 px-5 py-4">
-      <h2 class="text-base font-medium">Your details</h2>
+      <h2 class="text-base font-medium">{% translate "Your details" %}</h2>
     </div>
     <div class="grid gap-4 px-5 py-5 sm:grid-cols-2">
       {% for field in form.visible_fields %}
@@ -41,7 +41,7 @@
   <fieldset class="profile rounded-box border border-base-300 bg-base-100">
     {{ profile_form.management_form }}
     <div class="border-b border-base-300 px-5 py-4">
-      <h2 class="text-base font-medium">Subscription address</h2>
+      <h2 class="text-base font-medium">{% translate "Subscription address" %}</h2>
     </div>
     {% for form in profile_form %}
     <div class="space-y-4 px-5 py-5">
@@ -64,35 +64,35 @@
           {% if form.instance.profile.authorized %}
             {% explorer_url 'address' form.instance.profile.address as profile_address_url %}
             <span class="inline-flex items-center gap-1.5">
-              <span class="badge badge-success badge-sm">Authorized</span>
-              <a class="link link-hover text-xs" href="{{ profile_address_url }}" target="_blank" rel="noopener" title="Address authorization transaction in {% explorer_name %}">view transaction</a>
+              <span class="badge badge-success badge-sm">{% translate "Authorized" %}</span>
+              <a class="link link-hover text-xs" href="{{ profile_address_url }}" target="_blank" rel="noopener" title="{% explorer_name as explorer %}{% blocktranslate %}Address authorization transaction in {{ explorer }}{% endblocktranslate %}">{% translate "view transaction" %}</a>
             </span>
           {% else %}
             <span class="inline-flex items-center gap-2">
-              <span class="badge badge-error badge-sm">Not authorized</span>
-              <a class="btn btn-outline btn-xs" href="{% url 'profile_authorize' %}">Authorize</a>
+              <span class="badge badge-error badge-sm">{% translate "Not authorized" %}</span>
+              <a class="btn btn-outline btn-xs" href="{% url 'profile_authorize' %}">{% translate "Authorize" %}</a>
             </span>
           {% endif %}
         {% endif %}
 
-        <span class="text-base-content/70">Permission
+        <span class="text-base-content/70">{% translate "Permission" %}
           <span class="font-medium text-base-content">{{ form.instance.profile.permission|integer_comma }}</span>
         </span>
 
         {% if holding_status and not PURCHASE_HIDDEN %}
-        <span id="holding-status" class="text-base-content/70">Holding
-          <span class="font-medium text-base-content">{{ holding_status.held|integer_comma }} ASASTATS</span>{% if holding_status.tier %} gives {{ holding_status.tier }}{% endif %}{% if holding_status.next_tier %}, {{ holding_status.next_tier }} from {{ holding_status.next_date|date:"F j, Y" }}{% endif %}
+        <span id="holding-status" class="text-base-content/70">{% translate "Holding" %}
+          <span class="font-medium text-base-content">{{ holding_status.held|integer_comma }} ASASTATS</span>{% if holding_status.tier %} {% blocktranslate with tier=holding_status.tier %}gives {{ tier }}{% endblocktranslate %}{% endif %}{% if holding_status.next_tier %}, {% blocktranslate with tier=holding_status.next_tier date=holding_status.next_date|date:"F j, Y" %}{{ tier }} from {{ date }}{% endblocktranslate %}{% endif %}
         </span>
         {% endif %}
 
         {% if form.instance.profile.votes %}
-        <span class="text-base-content/70">DAO votes
+        <span class="text-base-content/70">{% translate "DAO votes" %}
           <span class="font-medium text-base-content">{{ form.instance.profile.votes|integer_comma }}</span>
         </span>
         {% endif %}
 
         {% if form.instance.profile.authorized %}
-        <a class="btn btn-ghost btn-xs" href="{% url 'profile_permission_fetch' %}">Refetch</a>
+        <a class="btn btn-ghost btn-xs" href="{% url 'profile_permission_fetch' %}">{% translate "Refetch" %}</a>
         {% endif %}
       </div>
     </div>
@@ -104,7 +104,7 @@
   {% if subscriptions %}
   <section class="rounded-box border border-base-300 bg-base-100">
     <div class="border-b border-base-300 px-5 py-4">
-      <h2 class="text-base font-medium">Subscription</h2>
+      <h2 class="text-base font-medium">{% translate "Subscription" %}</h2>
     </div>
     <dl class="divide-y divide-base-300">
       {% for link, text in subscriptions.items %}
@@ -122,13 +122,13 @@
   {% endcomment %}
   <div class="flex flex-wrap items-center justify-between gap-4 rounded-box border border-base-300 bg-base-100 px-5 py-4">
     <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-      <a class="link link-hover" {% if user.has_usable_password %}href="{% url 'account_change_password' %}" id="id_changepassword"{% else %}href="{% url 'account_set_password' %}" id="id_setpassword"{% endif %}>Password</a>
-      <a class="link link-hover" href="{% url 'account_email' %}" id="id_emails">Emails</a>
-      <a class="link link-hover" href="{% url 'socialaccount_connections' %}" id="id_connections">Social accounts</a>
+      <a class="link link-hover" {% if user.has_usable_password %}href="{% url 'account_change_password' %}" id="id_changepassword"{% else %}href="{% url 'account_set_password' %}" id="id_setpassword"{% endif %}>{% translate "Password" %}</a>
+      <a class="link link-hover" href="{% url 'account_email' %}" id="id_emails">{% translate "Emails" %}</a>
+      <a class="link link-hover" href="{% url 'socialaccount_connections' %}" id="id_connections">{% translate "Social accounts" %}</a>
     </div>
     <div class="flex items-center gap-2">
-      <a class="btn btn-ghost btn-sm" href="{% url 'home' %}">Back</a>
-      <button class="primaryAction btn btn-primary btn-sm submit" id="id_submit" type="submit">Update</button>
+      <a class="btn btn-ghost btn-sm" href="{% url 'home' %}">{% translate "Back" %}</a>
+      <button class="primaryAction btn btn-primary btn-sm submit" id="id_submit" type="submit">{% translate "Update" %}</button>
     </div>
   </div>
 </form>

@@ -19,6 +19,8 @@ from django.forms import (
 )
 from django.forms.models import ModelForm, inlineformset_factory
 from django.forms.widgets import TextInput
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
 
 from core.helpers import addresses_from_raw, format_addresses_limit_help_text
 from core.models import BundleName, Profile
@@ -135,17 +137,17 @@ class ExportForm(Form):
     )
     use_mve = BooleanField(
         required=False,
-        label="Use maximum value engine",
+        label=_("Use maximum value engine"),
         help_text=TAX_FORM_USE_MVE_HELP_TEXT,
     )
     non_zero = BooleanField(
         required=False,
-        label="Include CSV file with non-zero values",
+        label=_("Include CSV file with non-zero values"),
         help_text=TAX_FORM_NON_ZERO_HELP_TEXT,
     )
     group = ChoiceField(
         required=False,
-        label="Group small rows",
+        label=_("Group small rows"),
         choices=TAX_FORM_GROUP_CHOICES,
         initial="none",
         # no daisyUI classes: `.form-fields select` (input.css) sizes it like the inputs
@@ -164,13 +166,13 @@ class ExportForm(Form):
             return []
 
         provider = options.get("provider", "")
-        pairs = [("Format", dict(TAX_FORM_PROVIDERS).get(provider, provider))]
+        pairs = [(gettext("Format"), dict(TAX_FORM_PROVIDERS).get(provider, provider))]
         for name in ("use_mve", "non_zero"):
             pairs.append(
-                (cls.base_fields[name].label, "Yes" if options.get(name) else "No")
+                (cls.base_fields[name].label, gettext("Yes") if options.get(name) else gettext("No"))
             )
         if options.get("fiat"):
-            pairs.append(("Worth amounts in", options["fiat"]))
+            pairs.append((gettext("Worth amounts in"), options["fiat"]))
         if options.get("group") in ("week", "month"):
             pairs.append(
                 (
@@ -239,14 +241,14 @@ class BaseBundleNameForm(ModelForm):
                 # twenty rows meant a bundle of one address got a box taller
                 # than the rest of the form put together.
                 "rows": 3,
-                "placeholder": "Enter Algorand addresses and/or .algo names",
+                "placeholder": _("Enter Algorand addresses and/or .algo names"),
             }
         ),
     )
     public = BooleanField(
         required=False,
         widget=CheckboxInput(attrs={"class": "checkbox checkbox-sm"}),
-        label="Public URL",
+        label=_("Public URL"),
         help_text=BUNDLENAME_PUBLIC_HELP_TEXT,
     )
 
@@ -408,7 +410,7 @@ class ProfileRouterForm(ModelForm):
         self.fields["preferred_router"] = ChoiceField(
             choices=swap_routers(),
             required=True,
-            label="Smart router",
+            label=_("Smart router"),
             widget=Select(attrs={"class": "select"}),
         )
 
@@ -433,7 +435,7 @@ class ProfileExplorerForm(ModelForm):
         self.fields["preferred_explorer"] = ChoiceField(
             choices=explorer_choices(),
             required=True,
-            label="Explorer",
+            label=_("Explorer"),
             widget=Select(attrs={"class": "select"}),
         )
 
@@ -481,7 +483,7 @@ class ProfileFiatForm(ModelForm):
         self.fields["fiat"] = ChoiceField(
             choices=[(code, code) for code in settings.FIAT_CURRENCIES],
             required=True,
-            label="Currency",
+            label=_("Currency"),
             widget=Select(attrs={"class": "select"}),
         )
 
@@ -521,7 +523,7 @@ class ProfileLayoutForm(ModelForm):
         self.fields["preferred_layout"] = ChoiceField(
             choices=profile.layout_choices(),
             required=True,
-            label="Address page layout",
+            label=_("Address page layout"),
             widget=Select(attrs={"class": "select"}),
         )
         # Show the layout actually in force, not the stored key: unset is "",

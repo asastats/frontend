@@ -1,15 +1,16 @@
 {% extends 'base.html' %}
+{% load i18n %}
 {% load static %}
-{% block title %}{{ WEBSITE_NAME }} - Sign in with {{ provider_name }}{% endblock %}
+{% block title %}{% blocktranslate with name=WEBSITE_NAME provider_name=provider_name %}{{ name }} - Sign in with {{ provider_name }}{% endblocktranslate %}{% endblock %}
 {% block content %}
 <article class="mx-auto max-w-md text-center">
-  <h1 class="text-2xl font-semibold">Sign in to the {{ WEBSITE_NAME }} app</h1>
+  <h1 class="text-2xl font-semibold">{% blocktranslate trimmed with website_name=WEBSITE_NAME %}Sign in to the {{ website_name }} app{% endblocktranslate %}</h1>
   {# id_app_auth_start: submitted by js/appauth-start.js and by the functional test. #}
   <form id="id_app_auth_start" method="POST" action="{{ action }}" class="mt-6">
     {% csrf_token %}
     <input type="hidden" name="process" value="login">
     <input type="hidden" name="next" value="{{ complete }}">
-    <button class="btn btn-primary" type="submit">Continue with {{ provider_name }}</button>
+    <button class="btn btn-primary" type="submit">{% blocktranslate trimmed %}Continue with {{ provider_name }}{% endblocktranslate %}</button>
   </form>
 </article>
 <script src="{% static 'js/appauth-start.js' %}"></script>

@@ -1,4 +1,4 @@
-{% comment %} Hidden for everyone; `watchlist.js` shows it when `data-watchlist`
+{% load i18n %}{% comment %} Hidden for everyone; `watchlist.js` shows it when `data-watchlist`
    answers and clones `#watchlist-row` (classes here, where Tailwind scans).
    `details.witem` is what `pricechart.js` opens. {% endcomment %}
 <section id="watchlist" class="mt-6 rounded-box border border-base-300 bg-base-100" hidden
@@ -6,10 +6,10 @@
          data-watchlist-remove="{% url 'watchlist_remove' %}"
          data-watchlist-search="{% url 'watchlist_search' %}"{% if always %} data-watchlist-page{% endif %}>
   <div class="flex flex-wrap items-center justify-between gap-2 border-b border-base-300 px-5 py-4">
-    <h2 class="text-base font-medium">Watchlist <span class="text-sm text-base-content/60" data-watchlist-count></span></h2>
+    <h2 class="text-base font-medium">{% translate "Watchlist" %} <span class="text-sm text-base-content/60" data-watchlist-count></span></h2>
     <label class="relative w-full max-w-xs">
-      <span class="sr-only">Add an asset</span>
-      <input type="search" class="input input-sm w-full" placeholder="Add: name, unit or asset ID" autocomplete="off" data-watchlist-query>
+      <span class="sr-only">{% translate "Add an asset" %}</span>
+      <input type="search" class="input input-sm w-full" placeholder="{% translate 'Add: name, unit or asset ID' %}" autocomplete="off" data-watchlist-query>
       <ul class="menu absolute z-20 mt-1 w-full rounded-box border border-base-300 bg-base-100 shadow" hidden data-watchlist-matches></ul>
     </label>
   </div>
@@ -25,8 +25,8 @@
       </summary>
       <div class="pricechart mt-2" data-watch-chart></div>
       <div class="mt-2 flex flex-wrap gap-2">
-        <button type="button" class="btn btn-xs btn-outline" hidden data-watch-alert>Alert me</button>
-        <button type="button" class="btn btn-xs btn-ghost" data-watch-remove>Remove</button>
+        <button type="button" class="btn btn-xs btn-outline" hidden data-watch-alert>{% translate "Alert me" %}</button>
+        <button type="button" class="btn btn-xs btn-ghost" data-watch-remove>{% translate "Remove" %}</button>
       </div>
     </details>
   </template>

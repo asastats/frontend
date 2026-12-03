@@ -1,4 +1,4 @@
-{% comment %} One grid of theme swatches, included once per scheme so the Dark and
+{% load i18n %}{% comment %} One grid of theme swatches, included once per scheme so the Dark and
    Light tabs cannot drift apart. Takes `themes`, a list of theme names.
    
    `data-theme` on the label makes each swatch render in the theme it
@@ -22,7 +22,7 @@
       </span>
       <span class="min-w-0 flex-1">
         <span class="block truncate text-sm font-medium text-base-content">{{ theme }}</span>
-        <span class="block truncate text-xs text-base-content/60">The quick brown fox</span>
+        <span class="block truncate text-xs text-base-content/60">{% translate "The quick brown fox" %}</span>
       </span>
     </span>
   </label>

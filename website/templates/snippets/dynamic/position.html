@@ -1,4 +1,4 @@
-{% load l10n %}{% load core_extras %}
+{% load i18n %}{% load l10n %}{% load core_extras %}
 {% load partials %}
 {% comment %} One position - one program under one asset - in the dynamic
    designs.
@@ -93,8 +93,8 @@
       {% endfor %}
       {% for ld in prog.linked %}{% if ld.text == "Source LP token" and ld.id %}
         {# `staking.js` fills `[data-farms-list]` on the row's first open and badges an ended `[data-farm-line]`; `data-farms-idle`: some of the LP token is in the wallet. #}
-        <span data-farms-lp="{{ ld.id }}"{% if ld.balance %} data-farms-idle{% endif %}>Open farms: <span data-farms-list>&hellip;</span></span>
-        <span><a href="{% url 'holders' ld.id %}" data-holders-lp="{{ ld.id }}">Top holders of this pool</a></span>
+        <span data-farms-lp="{{ ld.id }}"{% if ld.balance %} data-farms-idle{% endif %}>{% translate "Open farms:" %} <span data-farms-list>&hellip;</span></span>
+        <span><a href="{% url 'holders' ld.id %}" data-holders-lp="{{ ld.id }}">{% translate "Top holders of this pool" %}</a></span>
       {% endif %}{% endfor %}
     </div>
   </div>
@@ -120,7 +120,7 @@
               data-distid="dist-{{ passet }}-{{ pdistkey }}"
               data-val="{{ pvalue|unlocalize }}"
               aria-expanded="false"
-              title="What this figure is made of">{% if pvalue|is_negative %}({{ pvalue|abs_value|floatformat:'2g' }}){% else %}{{ pvalue|floatformat:'2g' }}{% endif %}</button>
+              title="{% translate 'What this figure is made of' %}">{% if pvalue|is_negative %}({{ pvalue|abs_value|floatformat:'2g' }}){% else %}{{ pvalue|floatformat:'2g' }}{% endif %}</button>
     {% else %}
       <span {% if pid and not pambig %}id="pv-{{ pid }}" {% endif %}{% if oob %}hx-swap-oob="true" {% endif %}class="amt val{% if pvalue|is_negative %} neg{% endif %}" data-val="{{ pvalue|unlocalize }}">{% if pvalue|is_negative %}({{ pvalue|abs_value|floatformat:'2g' }}){% else %}{{ pvalue|floatformat:'2g' }}{% endif %}</span>
     {% endif %}{% endpartialdef positionvalue %}
@@ -136,8 +136,8 @@
           data-pin-position="{{ prog.pid }}"
           data-amount="{{ prog.amount|default_if_none:''|unlocalize }}"
           aria-pressed="false"
-          title="Pin this position to the top of the page"
-          aria-label="Pin {{ program.name|default:asset.unit }} {{ program.type|default:'' }} to the top of the page">
+          title="{% translate 'Pin this position to the top of the page' %}"
+          aria-label="{% blocktranslate with name=program.name|default:asset.unit type=program.type|default:'' %}Pin {{ name }} {{ type }} to the top of the page{% endblocktranslate %}">
     <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false">
       <path fill="currentColor" d="M9.5 1a.5.5 0 0 0-.5.5v.6L6.8 4.3a3.3 3.3 0 0 0-2 .9.5.5 0 0 0 0 .7l2.6 2.6-3.9 4.6a.4.4 0 0 0 .6.6l4.6-3.9 2.6 2.6a.5.5 0 0 0 .7 0 3.3 3.3 0 0 0 .9-2l2.2-2.2h.6a.5.5 0 0 0 0-1h-.8a.5.5 0 0 0-.35.15L11.9 9.6a.5.5 0 0 0-.15.35 2.3 2.3 0 0 1-.3 1.15L4.9 4.55A2.3 2.3 0 0 1 6.05 4.25a.5.5 0 0 0 .35-.15L9 1.5A.5.5 0 0 0 9.15 1z"/>
     </svg>
@@ -151,7 +151,7 @@
    it, so the breakdown keeps the money column's alignment. {% endcomment %}
 {% if has_breakdown %}
 <div id="dist-{{ asset.id }}-{{ pdistkey }}" class="dist" hidden>
-  <p class="dist-note">What the {{ prog.value|floatformat:'2g' }} ALGO above is made of.</p>
+  <p class="dist-note">{% blocktranslate with value=prog.value|floatformat:'2g' %}What the {{ value }} ALGO above is made of.{% endblocktranslate %}</p>
   {% for d in dist %}
     {% with dlink=d.link %}
     <div class="position-row">

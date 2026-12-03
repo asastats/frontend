@@ -27,6 +27,7 @@ from django.template.defaultfilters import slugify
 from django.urls import reverse, reverse_lazy
 from django.utils.cache import patch_cache_control
 from django.utils.decorators import method_decorator
+from django.utils.translation import gettext
 from django.views import View
 from django.views.decorators.cache import cache_page, never_cache
 from django.views.decorators.csrf import csrf_protect
@@ -1505,7 +1506,7 @@ class ProfileApiView(CanAccessApiMixin, TemplateView):
             messages.error(request, SERVER_KEY_TIER_ERROR)
             return redirect("profile_api")
         if ApiKey.objects.filter(profile=profile).count() >= limit:
-            messages.error(request, SERVER_KEY_COUNT_ERROR.format(limit=limit))
+            messages.error(request, SERVER_KEY_COUNT_ERROR % {"limit": limit})
             return redirect("profile_api")
         if not name:
             messages.error(request, SERVER_KEY_NAME_ERROR)
@@ -1689,7 +1690,7 @@ class ProfileSettingsView(View):
             form = ProfileLayoutForm(data=request.POST, instance=profile)
             if form.is_valid():
                 form.save()
-                messages.success(request, "Layout preference saved.", extra_tags="layout")
+                messages.success(request, gettext("Layout preference saved."), extra_tags="layout")
                 return redirect("profile_settings")
             context = self._context(request)
             context["layout_form"] = form
@@ -1703,7 +1704,7 @@ class ProfileSettingsView(View):
                 form.save()
                 messages.success(
                     request,
-                    "Real-time refresh preference saved.",
+                    gettext("Real-time refresh preference saved."),
                     extra_tags="liverefresh",
                 )
                 return redirect("profile_settings")
@@ -1715,7 +1716,9 @@ class ProfileSettingsView(View):
             form = ProfileTooltipsForm(data=request.POST, instance=profile)
             if form.is_valid():
                 form.save()
-                messages.success(request, "Tooltip preference saved.", extra_tags="tooltips")
+                messages.success(
+                    request, gettext("Tooltip preference saved."), extra_tags="tooltips"
+                )
                 return redirect("profile_settings")
             context = self._context(request)
             context["tooltips_form"] = form
@@ -1728,7 +1731,9 @@ class ProfileSettingsView(View):
             if form.is_valid():
                 form.save()
                 messages.success(
-                    request, "Price source preference saved.", extra_tags="directprices"
+                    request,
+                    gettext("Price source preference saved."),
+                    extra_tags="directprices",
                 )
                 return redirect("profile_settings")
             context = self._context(request)
@@ -1739,7 +1744,9 @@ class ProfileSettingsView(View):
             form = ProfileFiatForm(data=request.POST, instance=profile)
             if form.is_valid():
                 form.save()
-                messages.success(request, "Currency preference saved.", extra_tags="fiat")
+                messages.success(
+                    request, gettext("Currency preference saved."), extra_tags="fiat"
+                )
                 return redirect("profile_settings")
             context = self._context(request)
             context["fiat_form"] = form
@@ -1752,7 +1759,7 @@ class ProfileSettingsView(View):
             if form.is_valid():
                 form.save()
                 messages.success(
-                    request, "Explorer preference saved.", extra_tags="explorer"
+                    request, gettext("Explorer preference saved."), extra_tags="explorer"
                 )
                 return redirect("profile_settings")
             context = self._context(request)
@@ -1763,7 +1770,7 @@ class ProfileSettingsView(View):
         if form.is_valid():
             form.save()
             messages.success(
-                request, "Smart router preference saved.", extra_tags="router"
+                request, gettext("Smart router preference saved."), extra_tags="router"
             )
             return redirect("profile_settings")
         context = self._context(request)

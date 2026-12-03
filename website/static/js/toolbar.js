@@ -346,7 +346,7 @@
         render();
       })
       .catch(function () {
-        button.title = "Could not load the collections' items; press to try again";
+        button.title = gettext("Could not load the collections' items; press to try again");
       })
       .then(function () {
         button.removeAttribute("aria-busy");
@@ -710,8 +710,11 @@
         // control that revealed twenty.
         var batch = batchFor(section, key);
         var next = Math.min(hidden, batch === Infinity ? hidden : batch);
-        label.textContent =
-          "Show " + next + " more " + noun + (next === 1 ? "" : "s");
+        var phrase =
+          noun === "collection"
+            ? ngettext("Show %s more collection", "Show %s more collections", next)
+            : ngettext("Show %s more asset", "Show %s more assets", next);
+        label.textContent = interpolate(phrase, [next]);
       }
       // Nothing folded means nothing to reveal. Left in the document rather
       // than removed, because the next keystroke may fold rows again.
@@ -869,8 +872,8 @@
     var note = document.querySelector(".dynamic-page .total-note");
     if (note) {
       note.textContent = state.nonft
-        ? "Everything this address holds, except the NFTs."
-        : "Everything this address holds.";
+        ? gettext("Everything this address holds, except the NFTs.")
+        : gettext("Everything this address holds.");
     }
   }
 
@@ -914,15 +917,11 @@
       readout.textContent = "";
       return;
     }
-    readout.textContent =
-      "Showing " +
-      fmt(shown) +
-      " " +
-      state.ccy +
-      " of " +
-      fmt(whole) +
-      " " +
-      state.ccy;
+    readout.textContent = interpolate(
+      gettext("Showing %(shown)s %(currency)s of %(whole)s %(currency)s"),
+      { shown: fmt(shown), whole: fmt(whole), currency: state.ccy },
+      true
+    );
   }
 
   /**
@@ -1192,7 +1191,7 @@
       count._asastatsServed = count.textContent;
     }
     if (state.group === "venue") {
-      heading.textContent = "Venues";
+      heading.textContent = gettext("Venues");
       count.textContent = String(venueList.childElementCount);
     } else {
       heading.textContent = heading._asastatsServed;
@@ -1255,7 +1254,7 @@
 
     var direction = document.getElementById("tb-dir");
     if (direction) {
-      direction.textContent = state.dir === -1 ? "↓ Desc" : "↑ Asc";
+      direction.textContent = state.dir === -1 ? gettext("↓ Desc") : gettext("↑ Asc");
       direction.setAttribute("aria-pressed", state.dir === 1 ? "true" : "false");
     }
 
@@ -1270,11 +1269,12 @@
       // Counts what the reader is actually looking at. In venue mode the asset
       // list is not on screen, so reporting a number of assets would be
       // describing a page they cannot see.
-      var noun = state.group === "venue" ? "venues" : "assets";
       var shown = state.group === "venue" ? venueCounts() : counts;
-      status.textContent = isDefault()
-        ? ""
-        : "Showing " + shown.shown + " of " + shown.total + " " + noun + ".";
+      var phrase =
+        state.group === "venue"
+          ? ngettext("Showing %(shown)s of %(total)s venue.", "Showing %(shown)s of %(total)s venues.", shown.total)
+          : ngettext("Showing %(shown)s of %(total)s asset.", "Showing %(shown)s of %(total)s assets.", shown.total);
+      status.textContent = isDefault() ? "" : interpolate(phrase, { shown: shown.shown, total: shown.total }, true);
     }
   }
 

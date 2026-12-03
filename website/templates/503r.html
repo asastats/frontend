@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+{% load i18n %}{% get_current_language as html_lang %}<html lang="{{ html_lang }}">
 <head>
     <meta charset="utf-8">
-    <title>Too many requests</title>
+    <title>{% translate "Too many requests" %}</title>
     <meta name="description" content="Too many requests error page">
     <meta name="keywords" content="error,server error,too many requests">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -56,8 +56,8 @@
     <a href="/"><img src="/logo400.png" border="0" height="120" width="200" alt="Go to the website's index page"></a>
     <br>
     <br>
-    <h1>Too many requests</h1>
-    <br><p>Our free website allows only one request per minute. The requested page will refresh in a minute.</p>
+    <h1>{% translate "Too many requests" %}</h1>
+    <br><p>{% translate "Our free website allows only one request per minute. The requested page will refresh in a minute." %}</p>
     <script src="/static/js/reload-delayed.js"></script>
 </body>
 </html>

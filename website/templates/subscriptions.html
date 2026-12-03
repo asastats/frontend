@@ -1,268 +1,269 @@
 {% extends 'base.html' %}{% load static %}{% load core_extras %}
-{% block title %}ASA Stats - Subscription Plans{% endblock %}
-{% block description %}ASA Stats Subscription Plans - subscribe to one of our tiers to use the ASA Stats advanced features.{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "ASA Stats - Subscription Plans" %}{% endblock %}
+{% block description %}{% translate "ASA Stats Subscription Plans - subscribe to one of our tiers to use the ASA Stats advanced features." %}{% endblock %}
 {% block keywords %}{{ WEBSITE_SHORT_NAME }},Algorand,subscription plans,subscription tiers,subscribe{% endblock %}
 {% block content %}
 <header class="mx-auto mb-10 max-w-6xl text-center">
-  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Subscription Plans</h1>
-  <p class="mt-3 text-lg text-base-content/70">What Each ASA Stats Tier Includes</p>
+  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{% translate "Subscription Plans" %}</h1>
+  <p class="mt-3 text-lg text-base-content/70">{% translate "What Each ASA Stats Tier Includes" %}</p>
 </header>
 <article class="mx-auto max-w-6xl">
-  <p>The ASA Stats portfolio tracker is free, with live valuations. Paid tiers add more bundles, address layouts, user widgets and API access. Subscriptions are {% if not PURCHASE_HIDDEN %}paid in <strong>ASASTATS tokens</strong> and {% endif %}run through Subtopia's <strong>on-chain smart contracts</strong>.</p>
-  <h3 id="free">Always Free for Everyone</h3>
+  <p>{% if not PURCHASE_HIDDEN %}{% blocktranslate trimmed %}The ASA Stats portfolio tracker is free, with live valuations. Paid tiers add more bundles, address layouts, user widgets and API access. Subscriptions are paid in <strong>ASASTATS tokens</strong> and run through Subtopia's <strong>on-chain smart contracts</strong>.{% endblocktranslate %}{% else %}{% blocktranslate trimmed %}The ASA Stats portfolio tracker is free, with live valuations. Paid tiers add more bundles, address layouts, user widgets and API access. Subscriptions are run through Subtopia's <strong>on-chain smart contracts</strong>.{% endblocktranslate %}{% endif %}</p>
+  <h3 id="free">{% translate "Always Free for Everyone" %}</h3>
   <div class="mt-3 space-y-4 text-base-content/80">
-    <p>You can use ASA Stats without logging in or paying anything.</p>
+    <p>{% translate "You can use ASA Stats without logging in or paying anything." %}</p>
     <ul class="space-y-1">
-      <li>✅ Real-time valuations for any Algorand address</li>
-      <li>✅ Live refresh: 2 hours per connected address, topping up 15 minutes a week</li>
-      <li>✅ View up to 5 addresses combined</li>
-      <li>✅ Consolidated portfolio view of assets across wallets, DeFi protocols, and smart contracts</li>
-      <li>✅ CSV Export transactions up to 5 addresses</li>
-      <li>✅ NFT collection summaries</li>
-      <li>✅ Price charts in every asset row: 7 days hourly, 1 year daily</li>
-      <li>✅ Display choices: hide assets, hide small values, mask values, short totals, total in the browser tab, total without borrows, flash on big moves</li>
-      <li>✅ Free price history API: daily candles for the last 30 days, no key</li>
-      <li>✅ Circulating supply of every asset, in the page and the free API</li>
-      <li>✅ Staking options for every asset, in the page and the free API</li>
-      <li>✅ Idle badge on LP tokens left unfarmed in the wallet (signed in)</li>
-      <li>✅ Watchlist of 10 assets (signed in)</li>
-      <li>✅ Consensus participation in the ALGO row; blocks proposed when signed in</li>
-      <li>✅ App opt-ins and the ALGO they lock (signed in)</li>
-      <li>❌ No API key, no advanced user widgets</li>
+      <li>{% translate "✅ Real-time valuations for any Algorand address" %}</li>
+      <li>{% translate "✅ Live refresh: 2 hours per connected address, topping up 15 minutes a week" %}</li>
+      <li>{% translate "✅ View up to 5 addresses combined" %}</li>
+      <li>{% translate "✅ Consolidated portfolio view of assets across wallets, DeFi protocols, and smart contracts" %}</li>
+      <li>{% translate "✅ CSV Export transactions up to 5 addresses" %}</li>
+      <li>{% translate "✅ NFT collection summaries" %}</li>
+      <li>{% translate "✅ Price charts in every asset row: 7 days hourly, 1 year daily" %}</li>
+      <li>{% translate "✅ Display choices: hide assets, hide small values, mask values, short totals, total in the browser tab, total without borrows, flash on big moves" %}</li>
+      <li>{% translate "✅ Free price history API: daily candles for the last 30 days, no key" %}</li>
+      <li>{% translate "✅ Circulating supply of every asset, in the page and the free API" %}</li>
+      <li>{% translate "✅ Staking options for every asset, in the page and the free API" %}</li>
+      <li>{% translate "✅ Idle badge on LP tokens left unfarmed in the wallet (signed in)" %}</li>
+      <li>{% translate "✅ Watchlist of 10 assets (signed in)" %}</li>
+      <li>{% translate "✅ Consensus participation in the ALGO row; blocks proposed when signed in" %}</li>
+      <li>{% translate "✅ App opt-ins and the ALGO they lock (signed in)" %}</li>
+      <li>{% translate "❌ No API key, no advanced user widgets" %}</li>
     </ul>
-    <p>Try it now → <a href="{{ WEBSITE_URL }}" target="_blank" rel="noopener" title="Go to the ASA Stats index page">Launch Dashboard</a></p>
+    <p>{% blocktranslate trimmed with website_url=WEBSITE_URL %}Try it now → <a href="{{ website_url }}" target="_blank" rel="noopener" title="Go to the ASA Stats index page">Launch Dashboard</a>{% endblocktranslate %}</p>
   </div>
-  <h3 id="tiers">Subscription Tiers</h3>
+  <h3 id="tiers">{% translate "Subscription Tiers" %}</h3>
   <div class="mt-3 space-y-4 text-base-content/80">
-    <p>{% if not PURCHASE_HIDDEN %}All subscription payments are made in ASASTATS (token ID: 393537671) and processed via <strong>Subtopia smart contracts</strong>. {% endif %}Your subscription is recorded <strong>on chain</strong>, and it sets which features you can use.</p>
+    <p>{% if not PURCHASE_HIDDEN %}{% blocktranslate trimmed %}All subscription payments are made in ASASTATS (token ID: 393537671) and processed via <strong>Subtopia smart contracts</strong>.{% endblocktranslate %} {% endif %}{% blocktranslate trimmed %}Your subscription is recorded <strong>on chain</strong>, and it sets which features you can use.{% endblocktranslate %}</p>
   </div>
-  <h3 id="how-it-works">How Subscriptions Work (Under the Hood)</h3>
+  <h3 id="how-it-works">{% translate "How Subscriptions Work (Under the Hood)" %}</h3>
   <div class="mt-3 space-y-4 text-base-content/80">
-    <p>ASA Stats uses:</p>
+    <p>{% translate "ASA Stats uses:" %}</p>
     <ul class="list-disc space-y-1 pl-5">
-      <li><strong>Subtopia smart contracts</strong> (per tier) for subscription validation</li>
-      <li>The <strong>Permission dApp</strong> to map wallets to access levels</li>
-      <li>Automatic <strong>refresh of your tier</strong> based on your wallet state</li>
+      <li>{% blocktranslate trimmed %}<strong>Subtopia smart contracts</strong> (per tier) for subscription validation{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}The <strong>Permission dApp</strong> to map wallets to access levels{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}Automatic <strong>refresh of your tier</strong> based on your wallet state{% endblocktranslate %}</li>
     </ul>
-    <p>All verification is on-chain and permissionless.</p>
+    <p>{% translate "All verification is on-chain and permissionless." %}</p>
   </div>
   {% if not PURCHASE_HIDDEN %}
-  <h3 id="howto">How to Subscribe</h3>
+  <h3 id="howto">{% translate "How to Subscribe" %}</h3>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ol class="list-decimal space-y-1 pl-5">
-      <li>Hold enough ASASTATS in your wallet</li>
-      <li>Select your tier from the Subscription Model below and confirm payment via WalletConnect</li>
-      <li>Your permission level updates automatically</li>
+      <li>{% translate "Hold enough ASASTATS in your wallet" %}</li>
+      <li>{% translate "Select your tier from the Subscription Model below and confirm payment via WalletConnect" %}</li>
+      <li>{% translate "Your permission level updates automatically" %}</li>
     </ol>
-    <p>You can view or manage your tier at any time through the dashboard.</p>
+    <p>{% translate "You can view or manage your tier at any time through the dashboard." %}</p>
   </div>
   {% endif %}
-  <h3 id="models">Subscription Models</h3>
+  <h3 id="models">{% translate "Subscription Models" %}</h3>
   <div id="user" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
     <div class="card row-span-3 grid grid-rows-subgrid gap-0 bg-base-100 shadow-sm border border-base-300">
         <div class="card-body items-center gap-2 text-center">
-          <h5 class="text-lg font-semibold">Intro</h5>
-          <p class="text-sm text-base-content/70">The entry tier, with a few extras over the free plan</p>
+          <h5 class="text-lg font-semibold">{% translate "Intro" %}</h5>
+          <p class="text-sm text-base-content/70">{% translate "The entry tier, with a few extras over the free plan" %}</p>
         </div>
         {% if not PURCHASE_HIDDEN %}
         <div class="card-actions flex-col items-center gap-3 border-t border-base-300 p-5">
-          <strong>2,500 ASASTATS / Month</strong>
-          <a class="btn btn-primary" href="https://subtopia.io/subscription/2685642641" target="_blank" rel="noopener" title="Subscribe to Intro tier on Subtopia.io">SUBSCRIBE</a>
+          <strong>{% translate "2,500 ASASTATS / Month" %}</strong>
+          <a class="btn btn-primary" href="https://subtopia.io/subscription/2685642641" target="_blank" rel="noopener" title="{% translate 'Subscribe to Intro tier on Subtopia.io' %}">SUBSCRIBE</a>
         </div>
         {% endif %}
       <div class="border-t border-base-300 p-5">
         <ul class="checks space-y-2 text-sm">
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Live refresh: 4 hours, +30 min a week, any address</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Selling Price Optimisation</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>NFT Pricing Model</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>User Bundles: 3</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Bundled Addresses: up to 8</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Bundle Naming</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Bundle URL: Private</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Address layout: Dynamic</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Explorer selection</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Display choices saved to your account</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Theme picker: 12 themes</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">Bundles sorting/filtering</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">User Widgets</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">Historic widget</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Profit and loss widget: single address</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Watchlist of 25 assets</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">API Access</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">API Endpoints</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">Publish ASA Stats User Widgets</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">Custom Domain Name</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">Dedicated Kubernetes Cluster</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">Order Development of a user widget</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Live refresh: 4 hours, +30 min a week, any address" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Selling Price Optimisation" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "NFT Pricing Model" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "User Bundles: 3" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Bundled Addresses: up to 8" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Bundle Naming" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Bundle URL: Private" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Address layout: Dynamic" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Explorer selection" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Display choices saved to your account" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Theme picker: 12 themes" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">{% translate "Bundles sorting/filtering" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">{% translate "User Widgets" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">{% translate "Historic widget" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Profit and loss widget: single address" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Watchlist of 25 assets" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">{% translate "API Access" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">{% translate "API Endpoints" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">{% translate "Publish ASA Stats User Widgets" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">{% translate "Custom Domain Name" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">{% translate "Dedicated Kubernetes Cluster" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">{% translate "Order Development of a user widget" %}</span></li>
         </ul>
       </div>
     </div>
     <div class="card row-span-3 grid grid-rows-subgrid gap-0 bg-base-100 shadow-sm border border-base-300">
         <div class="card-body items-center gap-2 text-center">
-          <h5 class="text-lg font-semibold">Asastatser</h5>
-          <p class="text-sm text-base-content/70">For early adopters and Algorand enthusiasts</p>
+          <h5 class="text-lg font-semibold">{% translate "Asastatser" %}</h5>
+          <p class="text-sm text-base-content/70">{% translate "For early adopters and Algorand enthusiasts" %}</p>
         </div>
         {% if not PURCHASE_HIDDEN %}
         <div class="card-actions flex-col items-center gap-3 border-t border-base-300 p-5">
-          <strong>18,000 ASASTATS / Month</strong>
-          <a class="btn btn-primary" href="https://subtopia.io/subscription/2685654686" target="_blank" rel="noopener" title="Subscribe to Asastatser tier on Subtopia.io">SUBSCRIBE</a>
+          <strong>{% translate "18,000 ASASTATS / Month" %}</strong>
+          <a class="btn btn-primary" href="https://subtopia.io/subscription/2685654686" target="_blank" rel="noopener" title="{% translate 'Subscribe to Asastatser tier on Subtopia.io' %}">SUBSCRIBE</a>
         </div>
         {% endif %}
       <div class="border-t border-base-300 p-5">
         <ul class="checks space-y-2 text-sm">
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Selling Price Optimisation</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>NFT Pricing Model</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Live refresh: unlimited, 1 address</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>User Bundles: 8</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Bundled Addresses: up to 15</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Bundle Naming</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Bundle URL: Public</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Address layouts: Dynamic and Dynamic compact</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Price source: direct ALGO pools only</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>By wallet chart for bundles</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>By address table for bundles, with a CSV download</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>NFD names beside addresses</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Explorer selection</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Display choices saved to your account</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Website themes: All themes and appearance page</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>User Widgets: Initial Set</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Historic widget: single address</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Profit and loss widget: single address, periods, ALGO view, drill-down, winners and losers</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>API token management</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>API Access: Rate-Limited</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>API Endpoints: Restricted</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Price history API: 30 calls a minute</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Watchlist of 50 assets</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">Bundles sorting/filtering</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">Publish ASA Stats User Widgets</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">Custom Domain Name</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">Dedicated Kubernetes Cluster</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">Order Development of a user widget</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Selling Price Optimisation" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "NFT Pricing Model" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Live refresh: unlimited, 1 address" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "User Bundles: 8" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Bundled Addresses: up to 15" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Bundle Naming" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Bundle URL: Public" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Address layouts: Dynamic and Dynamic compact" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Price source: direct ALGO pools only" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "By wallet chart for bundles" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "By address table for bundles, with a CSV download" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "NFD names beside addresses" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Explorer selection" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Display choices saved to your account" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Website themes: All themes and appearance page" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "User Widgets: Initial Set" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Historic widget: single address" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Profit and loss widget: single address, periods, ALGO view, drill-down, winners and losers" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "API token management" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "API Access: Rate-Limited" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "API Endpoints: Restricted" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Price history API: 30 calls a minute" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Watchlist of 50 assets" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">{% translate "Bundles sorting/filtering" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">{% translate "Publish ASA Stats User Widgets" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">{% translate "Custom Domain Name" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">{% translate "Dedicated Kubernetes Cluster" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">{% translate "Order Development of a user widget" %}</span></li>
         </ul>
       </div>
     </div>
     <div class="card row-span-3 grid grid-rows-subgrid gap-0 bg-base-100 shadow-sm border border-base-300">
         <div class="card-body items-center gap-2 text-center">
-          <h5 class="text-lg font-semibold">Professional</h5>
-          <p class="text-sm text-base-content/70">For traders, with specialized user widgets for trading ASAs in real time</p>
+          <h5 class="text-lg font-semibold">{% translate "Professional" %}</h5>
+          <p class="text-sm text-base-content/70">{% translate "For traders, with specialized user widgets for trading ASAs in real time" %}</p>
         </div>
         {% if not PURCHASE_HIDDEN %}
         <div class="card-actions flex-col items-center gap-3 border-t border-base-300 p-5">
-          <strong>38,000 ASASTATS / Month</strong>
-          <a class="btn btn-primary" href="https://subtopia.io/subscription/2685656754" target="_blank" rel="noopener" title="Subscribe to Professional tier on Subtopia.io">SUBSCRIBE</a>
+          <strong>{% translate "38,000 ASASTATS / Month" %}</strong>
+          <a class="btn btn-primary" href="https://subtopia.io/subscription/2685656754" target="_blank" rel="noopener" title="{% translate 'Subscribe to Professional tier on Subtopia.io' %}">SUBSCRIBE</a>
         </div>
         {% endif %}
       <div class="border-t border-base-300 p-5">
         <ul class="checks space-y-2 text-sm">
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Selling Price Optimisation</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>NFT Pricing Model</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Live refresh: unlimited, 5 addresses</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>User Bundles: 18</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Bundled Addresses: up to 35</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Bundle Naming</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Bundle URL: Public</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Bundles sorting/filtering</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Address layouts: Dynamic and Dynamic compact</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Price source: direct ALGO pools only</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>By wallet chart for bundles</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>By address table for bundles, with a CSV download</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>NFD names beside addresses</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Explorer selection</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Display choices saved to your account</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Website themes: All themes and appearance page</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Custom typefaces</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>User Widgets: Specialized</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Historic widget: up to 5 addresses in bundle</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Profit and loss widget: up to 5 addresses, MVE, chart, LP analytics, NFTs in or out of the totals, drawdown and concentration</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>API token management</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Server API keys that don't expire: 2</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>WebSocket API: 3 connections</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Top holders and stakers: 3 new assets or apps a day</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>API Access: Rate-Limited</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>API Endpoints: Comprehensive</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Price history API: 120 calls a minute</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Publish ASA Stats User Widgets*</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Watchlist of 100 assets</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">Custom Domain Name</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">Dedicated Kubernetes Cluster</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">Order Development of a user widget</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Selling Price Optimisation" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "NFT Pricing Model" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Live refresh: unlimited, 5 addresses" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "User Bundles: 18" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Bundled Addresses: up to 35" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Bundle Naming" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Bundle URL: Public" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Bundles sorting/filtering" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Address layouts: Dynamic and Dynamic compact" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Price source: direct ALGO pools only" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "By wallet chart for bundles" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "By address table for bundles, with a CSV download" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "NFD names beside addresses" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Explorer selection" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Display choices saved to your account" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Website themes: All themes and appearance page" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Custom typefaces" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "User Widgets: Specialized" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Historic widget: up to 5 addresses in bundle" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Profit and loss widget: up to 5 addresses, MVE, chart, LP analytics, NFTs in or out of the totals, drawdown and concentration" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "API token management" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Server API keys that don't expire: 2" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "WebSocket API: 3 connections" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Top holders and stakers: 3 new assets or apps a day" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "API Access: Rate-Limited" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "API Endpoints: Comprehensive" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Price history API: 120 calls a minute" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Publish ASA Stats User Widgets*" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Watchlist of 100 assets" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">{% translate "Custom Domain Name" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">{% translate "Dedicated Kubernetes Cluster" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-base-content/35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span class="text-base-content/45">{% translate "Order Development of a user widget" %}</span></li>
         </ul>
-        <p class="mt-3 text-xs text-base-content/60">* Conditional</p>
+        <p class="mt-3 text-xs text-base-content/60">{% translate "* Conditional" %}</p>
       </div>
     </div>
     <div class="card row-span-3 grid grid-rows-subgrid gap-0 bg-base-100 shadow-sm border border-base-300">
         <div class="card-body items-center gap-2 text-center">
-          <h5 class="text-lg font-semibold">Cluster</h5>
-          <p class="text-sm text-base-content/70">For developers and companies building software on the ASA Stats API and resources</p>
+          <h5 class="text-lg font-semibold">{% translate "Cluster" %}</h5>
+          <p class="text-sm text-base-content/70">{% translate "For developers and companies building software on the ASA Stats API and resources" %}</p>
         </div>
         {% if not PURCHASE_HIDDEN %}
         <div class="card-actions flex-col items-center gap-3 border-t border-base-300 p-5">
-          <strong>500,000 ASASTATS / Month</strong>
-          <a class="btn btn-primary" href="https://subtopia.io/subscription/2685660411" target="_blank" rel="noopener" title="Subscribe to Cluster tier on Subtopia.io">SUBSCRIBE</a>
+          <strong>{% translate "500,000 ASASTATS / Month" %}</strong>
+          <a class="btn btn-primary" href="https://subtopia.io/subscription/2685660411" target="_blank" rel="noopener" title="{% translate 'Subscribe to Cluster tier on Subtopia.io' %}">SUBSCRIBE</a>
         </div>
         {% endif %}
       <div class="border-t border-base-300 p-5">
         <ul class="checks space-y-2 text-sm">
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Selling Price Optimisation</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>NFT Pricing Model</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Live refresh: unlimited, 20 addresses</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>User Bundles: 38</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Bundled Addresses: up to 100</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Bundle Naming</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Bundle URL: Public</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Bundles sorting/filtering</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Address layouts: Dynamic and Dynamic compact</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Price source: direct ALGO pools only</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>By wallet chart for bundles</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>By address table for bundles, with a CSV download</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>NFD names beside addresses</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Explorer selection</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Display choices saved to your account</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Website themes: All themes and appearance page</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Custom typefaces</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>User Widgets: Specialized</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Historic widget: up to 20 addresses in bundle</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Profit and loss widget: up to 20 addresses, CSV export, FIFO, LIFO and HIFO</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>API token management</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Server API keys that don't expire: 5</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>WebSocket API: 20 connections</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Top holders and stakers: 20 new assets or apps a day</span></li>
-           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>API Access: Unlimited</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>API Endpoints: Comprehensive</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Price history API: 1,000 calls a minute</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Publish ASA Stats User Widgets*</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Custom Domain Name</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Dedicated Kubernetes Cluster</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Order Development of a user widget</span></li>
-          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>Watchlist of 200 assets</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Selling Price Optimisation" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "NFT Pricing Model" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Live refresh: unlimited, 20 addresses" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "User Bundles: 38" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Bundled Addresses: up to 100" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Bundle Naming" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Bundle URL: Public" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Bundles sorting/filtering" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Address layouts: Dynamic and Dynamic compact" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Price source: direct ALGO pools only" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "By wallet chart for bundles" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "By address table for bundles, with a CSV download" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "NFD names beside addresses" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Explorer selection" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Display choices saved to your account" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Website themes: All themes and appearance page" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Custom typefaces" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "User Widgets: Specialized" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Historic widget: up to 20 addresses in bundle" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Profit and loss widget: up to 20 addresses, CSV export, FIFO, LIFO and HIFO" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "API token management" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Server API keys that don't expire: 5" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "WebSocket API: 20 connections" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Top holders and stakers: 20 new assets or apps a day" %}</span></li>
+           <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "API Access: Unlimited" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "API Endpoints: Comprehensive" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Price history API: 1,000 calls a minute" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Publish ASA Stats User Widgets*" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Custom Domain Name" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Dedicated Kubernetes Cluster" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Order Development of a user widget" %}</span></li>
+          <li class="flex items-start gap-2"><svg class="mt-0.5 h-4 w-4 flex-none text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><span>{% translate "Watchlist of 200 assets" %}</span></li>
         </ul>
-        <p class="mt-3 text-xs text-base-content/60">* Conditional</p>
+        <p class="mt-3 text-xs text-base-content/60">{% translate "* Conditional" %}</p>
       </div>
     </div>
   </div>
 <div id="free-plan" class="mx-auto mt-10 max-w-sm">
     <div class="card bg-base-100 shadow-sm border border-base-300">
         <div class="card-body items-center gap-2 text-center">
-          <h5 class="text-lg font-semibold">Free</h5>
-          <p class="text-sm text-base-content/70">The basic ASA Stats features stay free for everyone.</p>
+          <h5 class="text-lg font-semibold">{% translate "Free" %}</h5>
+          <p class="text-sm text-base-content/70">{% translate "The basic ASA Stats features stay free for everyone." %}</p>
         </div>
         <div class="card-actions flex-col items-center gap-3 border-t border-base-300 p-5">
-          {% if not PURCHASE_HIDDEN %}<strong>0 ASASTATS / Month</strong>{% endif %}
-          <a class="btn btn-primary" href="/" title="Start using ASA Stats">START</a>
+          {% if not PURCHASE_HIDDEN %}<strong>{% translate "0 ASASTATS / Month" %}</strong>{% endif %}
+          <a class="btn btn-primary" href="/" title="{% translate 'Start using ASA Stats' %}">START</a>
         </div>
     </div>
   </div>
 {% if holding_terms %}
 <section id="holding" class="mx-auto mt-10 max-w-3xl">
-  <h2 class="text-lg font-semibold">Holding instead of subscribing</h2>
-  <p class="mt-2 text-sm text-base-content/70">From {{ holding_terms.start|date:"F j, Y" }}, an address you have authorized on your profile gets the same permission as a subscription while it holds the amounts below. Nothing is locked.</p>
+  <h2 class="text-lg font-semibold">{% translate "Holding instead of subscribing" %}</h2>
+  <p class="mt-2 text-sm text-base-content/70">{% blocktranslate trimmed with start=holding_terms.start|date:"F j, Y" %}From {{ start }}, an address you have authorized on your profile gets the same permission as a subscription while it holds the amounts below. Nothing is locked.{% endblocktranslate %}</p>
   <div class="mt-4 overflow-x-auto">
     <table class="table">
       <thead>
         <tr>
-          <th>Permission equal to</th>
-          <th class="text-right">ASASTATS in your wallet</th>
-          <th class="text-right">ASASTATS + ALGO in a liquidity pool</th>
+          <th>{% translate "Permission equal to" %}</th>
+          <th class="text-right">{% translate "ASASTATS in your wallet" %}</th>
+          <th class="text-right">{% translate "ASASTATS + ALGO in a liquidity pool" %}</th>
         </tr>
       </thead>
       <tbody>
@@ -270,21 +271,21 @@
         <tr>
           <td>{{ row.tier }}</td>
           <td class="text-right">{{ row.wallet|integer_comma }}</td>
-          <td class="text-right">{{ row.pool|integer_comma }} + about {{ row.pool_algo }}</td>
+          <td class="text-right">{% blocktranslate trimmed with pool=row.pool|integer_comma pool_algo=row.pool_algo %}{{ pool }} + about {{ pool_algo }}{% endblocktranslate %}</td>
         </tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
   <ul class="mt-4 list-disc pl-5 text-sm text-base-content/70">
-    <li><strong>No wait in the first week.</strong> A holding that already exists, or that starts by {{ holding_terms.last_no_wait_day|date:"F j, Y" }} (UTC), counts immediately.</li>
-    <li><strong>{{ holding_terms.waiting_days }} days after that.</strong> A holding that starts later gives its permission after {{ holding_terms.waiting_days }} days without falling below the amount.</li>
-    <li><strong>Falling below the amount</strong> ends the permission and restarts the wait.</li>
-    <li><strong>Pools that count</strong> are the ALGO/ASASTATS pools on Pact and Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP tokens in a Tinyman farm or another contract do not count.</li>
-    <li><strong>Pool amounts</strong> use a rate of {{ holding_terms.reference_price|integer_comma }} ASASTATS per ALGO. The rate does not follow the market, and we will not lower it for a position you already hold. Your pool screen may show fewer tokens after a price rise, and that does not change what we count. If the pool price has moved when you deposit, the ASASTATS and ALGO you need will differ from the table.</li>
-    <li><strong>All your verified addresses</strong> on one account are added together, and each address counts for one account only.</li>
-    <li>A subscription and a holding do not add together. You get the higher of the two.</li>
-    <li>We may change these amounts for a valid reason, with at least 90 days' notice. Holding ASASTATS gives access to this service and nothing else.</li>
+    <li>{% blocktranslate trimmed with last_no_wait_day=holding_terms.last_no_wait_day|date:"F j, Y" %}<strong>No wait in the first week.</strong> A holding that already exists, or that starts by {{ last_no_wait_day }} (UTC), counts immediately.{% endblocktranslate %}</li>
+    <li>{% blocktranslate trimmed count waiting_days=holding_terms.waiting_days|default:0 %}<strong>{{ waiting_days }} day after that.</strong> A holding that starts later gives its permission after {{ waiting_days }} day without falling below the amount.{% plural %}<strong>{{ waiting_days }} days after that.</strong> A holding that starts later gives its permission after {{ waiting_days }} days without falling below the amount.{% endblocktranslate %}</li>
+    <li>{% blocktranslate trimmed %}<strong>Falling below the amount</strong> ends the permission and restarts the wait.{% endblocktranslate %}</li>
+    <li>{% blocktranslate trimmed %}<strong>Pools that count</strong> are the ALGO/ASASTATS pools on Pact and Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP tokens in a Tinyman farm or another contract do not count.{% endblocktranslate %}</li>
+    <li>{% blocktranslate trimmed with reference_price=holding_terms.reference_price|integer_comma %}<strong>Pool amounts</strong> use a rate of {{ reference_price }} ASASTATS per ALGO. The rate does not follow the market, and we will not lower it for a position you already hold. Your pool screen may show fewer tokens after a price rise, and that does not change what we count. If the pool price has moved when you deposit, the ASASTATS and ALGO you need will differ from the table.{% endblocktranslate %}</li>
+    <li>{% blocktranslate trimmed %}<strong>All your verified addresses</strong> on one account are added together, and each address counts for one account only.{% endblocktranslate %}</li>
+    <li>{% translate "A subscription and a holding do not add together. You get the higher of the two." %}</li>
+    <li>{% translate "We may change these amounts for a valid reason, with at least 90 days' notice. Holding ASASTATS gives access to this service and nothing else." %}</li>
   </ul>
 </section>
 {% endif %}

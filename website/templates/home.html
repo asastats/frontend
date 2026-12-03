@@ -15,11 +15,11 @@
                         ids are read as the field name - `this.id.slice(3)`
     `#id_desc` `#id_filter` `#id_add` `#id_profile`
 {% endcomment %}
-{% block title %}Home page - {{ WEBSITE_NAME }}{% endblock %}
-{% block description %}This is your home page of the {{ WEBSITE_URL }} website and all of your bundle names are listed here.{% endblock %}
+{% block title %}{% translate "Home page" %} - {{ WEBSITE_NAME }}{% endblock %}
+{% block description %}{% blocktranslate with url=WEBSITE_URL %}This is your home page of the {{ url }} website and all of your bundle names are listed here.{% endblocktranslate %}{% endblock %}
 {% block keywords %}home,home page,homepage,bundle names{% endblock %}
-{% block page_header %}Your bundles{% endblock %}
-{% block breadcrumbs %}Home{% endblock %}
+{% block page_header %}{% translate "Your bundles" %}{% endblock %}
+{% block breadcrumbs %}{% translate "Home" %}{% endblock %}
 
 {% block middle_section %}
 {% comment %} The account chip. `profile.name` rather than the email, because
@@ -44,20 +44,20 @@
       <span class="block truncate text-xs text-base-content/60">{{ user.email }}</span>
       {% endif %}
     </span>
-    <span class="ml-1 whitespace-nowrap text-xs text-base-content/60 group-hover:text-primary">Open profile →</span>
+    <span class="ml-1 whitespace-nowrap text-xs text-base-content/60 group-hover:text-primary">{% translate "Open profile →" %}</span>
   </a>
 </p>
 
 {% if user.profile.address == "" %}
 <div class="alert alert-warning" role="status">
-  <span>To use the rest of the site, add and authorise your subscription address on the
-    <a class="link" href="{% url 'profile' %}">profile page</a>.</span>
+  {% url 'profile' as profile_url %}<span>{% blocktranslate trimmed %}To use the rest of the site, add and authorise your subscription address on the
+    <a class="link" href="{{ profile_url }}">profile page</a>.{% endblocktranslate %}</span>
 </div>
 {% endif %}
 
 <section class="rounded-box border border-base-300 bg-base-100">
   <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-base-300 px-5 py-4">
-    <h2 class="text-base font-medium">Bundles</h2>
+    <h2 class="text-base font-medium">{% translate "Bundles" %}</h2>
     <span class="text-sm tabular-nums text-base-content/60">{{ profile.bundlenames|length }}</span>
   </div>
 
@@ -72,33 +72,33 @@
        refuses to go below its content, which is what made `flex-1` do nothing.
     {% endcomment %}
     <div class="flex items-center gap-3">
-      <span class="text-xs font-semibold uppercase tracking-wide text-base-content/50" id="sort-label">Sort</span>
+      <span class="text-xs font-semibold uppercase tracking-wide text-base-content/50" id="sort-label">{% translate "Sort" %}</span>
       <div class="flex min-w-0 flex-1 gap-1 rounded-field bg-base-200 p-1" role="group" aria-labelledby="sort-label">
         {% comment %} Written out rather than looped: the id *is* the contract,
            and a loop building it hides these four names from a grep.
         {% endcomment %}
         <label class="min-w-0 flex-1 cursor-pointer truncate rounded-field px-2 py-1.5 text-center text-sm font-medium has-[:checked]:bg-base-100 has-[:checked]:shadow-sm">
-          <input class="sr-only" type="radio" name="sort" id="id_name" checked><span>Name</span>
+          <input class="sr-only" type="radio" name="sort" id="id_name" checked><span>{% translate "Name" %}</span>
         </label>
         <label class="min-w-0 flex-1 cursor-pointer truncate rounded-field px-2 py-1.5 text-center text-sm font-medium has-[:checked]:bg-base-100 has-[:checked]:shadow-sm">
-          <input class="sr-only" type="radio" name="sort" id="id_size"><span>Size</span>
+          <input class="sr-only" type="radio" name="sort" id="id_size"><span>{% translate "Size" %}</span>
         </label>
         <label class="min-w-0 flex-1 cursor-pointer truncate rounded-field px-2 py-1.5 text-center text-sm font-medium has-[:checked]:bg-base-100 has-[:checked]:shadow-sm">
-          <input class="sr-only" type="radio" name="sort" id="id_created"><span>Created</span>
+          <input class="sr-only" type="radio" name="sort" id="id_created"><span>{% translate "Created" %}</span>
         </label>
         <label class="min-w-0 flex-1 cursor-pointer truncate rounded-field px-2 py-1.5 text-center text-sm font-medium has-[:checked]:bg-base-100 has-[:checked]:shadow-sm">
-          <input class="sr-only" type="radio" name="sort" id="id_modified"><span>Modified</span>
+          <input class="sr-only" type="radio" name="sort" id="id_modified"><span>{% translate "Modified" %}</span>
         </label>
       </div>
     </div>
     <div class="flex flex-wrap items-center gap-2">
       <label class="min-w-40 flex-1">
-        <span class="sr-only">Filter bundles by name or address</span>
-        <input class="input input-sm w-full" placeholder="Filter by name or address" id="id_filter" type="text">
+        <span class="sr-only">{% translate "Filter bundles by name or address" %}</span>
+        <input class="input input-sm w-full" placeholder="{% translate 'Filter by name or address' %}" id="id_filter" type="text">
       </label>
       <label class="flex flex-none cursor-pointer items-center gap-2 rounded-field px-3 py-1.5 text-sm whitespace-nowrap ring-1 ring-base-300 has-[:checked]:bg-base-200 has-[:checked]:ring-base-content/30">
         <input class="sr-only" type="checkbox" id="id_desc">
-        <span>Descending</span>
+        <span>{% translate "Descending" %}</span>
       </label>
     </div>
   </div>
@@ -111,7 +111,7 @@
   </div>
 
   <div class="border-t border-base-300 px-5 py-4">
-    <a class="btn btn-primary btn-sm" id="id_add" role="button" href="{% url 'bundlename_add' %}">Add bundle name</a>
+    <a class="btn btn-primary btn-sm" id="id_add" role="button" href="{% url 'bundlename_add' %}">{% translate "Add bundle name" %}</a>
   </div>
 </section>
 {% endblock %}

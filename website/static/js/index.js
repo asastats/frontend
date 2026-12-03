@@ -224,7 +224,7 @@ function entryLabel(entry) {
   var parts = entryParts(entry);
   if (parts.length === 1)
     return entry;
-  return 'Bundle of ' + parts.length + ': ' + parts.map(function (part) {
+  return interpolate(gettext('Bundle of %s'), [parts.length]) + ': ' + parts.map(function (part) {
     return ADDRESS_PATTERN.test(part) ? part.slice(0, 4) + '\u2026' + part.slice(-4) : part;
   }).join(', ');
 }
@@ -318,7 +318,7 @@ function renderRecentEntries() {
     row.append($('<button type="button" class="recent-entry min-w-0 flex-1 truncate px-3 py-2 text-left text-sm"></button>')
       .attr('data-entry', entry).toggleClass('font-semibold', label !== entry).text(label));
     row.append($('<button type="button" class="recent-forget btn btn-ghost btn-xs btn-circle">&#x2715;</button>')
-      .attr({'data-entry': entry, 'aria-label': 'Forget ' + label}));
+      .attr({'data-entry': entry, 'aria-label': interpolate(gettext('Forget %s'), [label])}));
     list.append(row);
   });
   list.removeClass('hidden');

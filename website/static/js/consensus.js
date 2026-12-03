@@ -13,10 +13,10 @@
   var ROUND_SECONDS = 2.8;
 
   var MESSAGES = {
-    offline: "not participating",
-    404: "unavailable for this page",
-    429: "too many requests, try again in a minute",
-    error: "unavailable right now",
+    offline: gettext("not participating"),
+    404: gettext("unavailable for this page"),
+    429: gettext("too many requests, try again in a minute"),
+    error: gettext("unavailable right now"),
   };
 
   function number(value) {
@@ -32,10 +32,14 @@
    * @returns {string} what the key's range says now.
    */
   function key(account) {
-    if (!account.last_valid) return "no participation key";
-    if (account.round && account.last_valid <= account.round) return "key expired";
+    if (!account.last_valid) return gettext("no participation key");
+    if (account.round && account.last_valid <= account.round) return gettext("key expired");
     var days = Math.floor(((account.last_valid - (account.round || 0)) * ROUND_SECONDS) / 86400);
-    return "key valid ~" + days + (days === 1 ? " day" : " days") + " (to round " + number(account.last_valid) + ")";
+    return interpolate(
+      ngettext("key valid ~%(days)s day (to round %(round)s)", "key valid ~%(days)s days (to round %(round)s)", days),
+      { days: days, round: number(account.last_valid) },
+      true
+    );
   }
 
   /**
@@ -44,11 +48,15 @@
    * @returns {string} the blocks proposed part.
    */
   function proposed(account, signedIn) {
-    if (!signedIn) return "sign in to see blocks proposed";
+    if (!signedIn) return gettext("sign in to see blocks proposed");
     var counted = account.proposals;
-    if (!counted) return "blocks proposed unavailable";
+    if (!counted) return gettext("blocks proposed unavailable");
     var count = counted.capped ? number(counted.count) + "+" : number(counted.count);
-    return count + " blocks proposed in " + counted.days + " days";
+    return interpolate(
+      ngettext("%(count)s blocks proposed in %(days)s day", "%(count)s blocks proposed in %(days)s days", counted.days),
+      { count: count, days: counted.days },
+      true
+    );
   }
 
   /**
@@ -57,10 +65,10 @@
    * @returns {string} one line for the account.
    */
   function describe(account, signedIn) {
-    var parts = [account.eligible ? "online, earns rewards" : "online, not eligible for rewards"];
+    var parts = [account.eligible ? gettext("online, earns rewards") : gettext("online, not eligible for rewards")];
     parts.push(key(account));
-    if (account.stake_share) parts.push(share(account.stake_share) + " of online stake");
-    if (account.last_proposed) parts.push("last proposed round " + number(account.last_proposed));
+    if (account.stake_share) parts.push(interpolate(gettext("%s of online stake"), [share(account.stake_share)]));
+    if (account.last_proposed) parts.push(interpolate(gettext("last proposed round %s"), [number(account.last_proposed)]));
     parts.push(proposed(account, signedIn));
     return parts.join(", ");
   }

@@ -1,4 +1,4 @@
-{% load core_extras %}
+{% load i18n %}{% load core_extras %}
 {% comment %} The NFT section, in the dynamic designs.
 
   Context: nftcollections (account.nftcollections), nft_colors (collection name
@@ -18,7 +18,7 @@
 {% endcomment %}
 <section class="section nftsec section-list" id="nft-section" data-initial="{{ ADDRESS_INITIAL_COLLECTIONS }}">
   <div class="section-head">
-    <h2 class="eyebrow">NFT collections</h2>
+    <h2 class="eyebrow">{% translate "NFT collections" %}</h2>
     <span class="count num" data-nft-counts>{{ nftcollections|nft_counts }}</span>
   </div>
   {% with shown=ADDRESS_INITIAL_COLLECTIONS %}
