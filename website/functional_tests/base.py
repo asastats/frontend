@@ -93,6 +93,8 @@ HEADLESS_BACKEND = "xvfb"
 COOKIE_SEED_URL = "/404.html"
 
 TESTING_ADDRESS = "2EVGZ4BGOSL3J64UYDE2BUGTNTBZZZLI54VUQQNZZLYCDODLY33UGXNSIU"
+#: Not TESTING_ADDRESS: an authorized profile address counts as linked (unlinked tests).
+OTHER_ADDRESS = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY5HFKQ"
 
 
 @contextmanager
@@ -597,14 +599,16 @@ class FunctionalTest(Setup):
         with self.wait_for_page_load(timeout=5):
             self.find_elem_by_id("id_password2").send_keys("{}\n".format(password))
 
-    def create_session_cookie(self, username, password, permission=100):
+    def create_session_cookie(
+        self, username, password, permission=100, profile_address=TESTING_ADDRESS
+    ):
         # First, create a new test user
         user_model = get_user_model()
         user_model.objects.filter(username=username).delete()
         user = user_model.objects.create_user(username=username, password=password)
         if permission != 0:
             user.profile.permission = permission
-            user.profile.address = TESTING_ADDRESS
+            user.profile.address = profile_address
             user.profile.authorized = (
                 "H5G2PTZSXGRSWLMEAWE24DGJTIBSTHND3ANAVGEVROWOVBMCXULQ"
             )
@@ -626,9 +630,14 @@ class FunctionalTest(Setup):
         }
         return cookie
 
-    def create_cookie_and_go_to_index_page_tier(self, email, permission=0):
+    def create_cookie_and_go_to_index_page_tier(
+        self, email, permission=0, profile_address=TESTING_ADDRESS
+    ):
         session_cookie = self.create_session_cookie(
-            username=email, password="top_secret", permission=permission
+            username=email,
+            password="top_secret",
+            permission=permission,
+            profile_address=profile_address,
         )
 
         # A document to hang the cookie on -- see COOKIE_SEED_URL.

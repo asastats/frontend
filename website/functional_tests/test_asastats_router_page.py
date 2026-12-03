@@ -23,7 +23,7 @@ from selenium.webdriver.common.by import By
 
 from walletauth.models import LinkedAddress
 
-from .base import COOKIE_SEED_URL, FunctionalTest
+from .base import COOKIE_SEED_URL, OTHER_ADDRESS, FunctionalTest
 
 ADDRESS = "2EVGZ4BGOSL3J64UYDE2BUGTNTBZZZLI54VUQQNZZLYCDODLY33UGXNSIU"
 
@@ -165,6 +165,7 @@ class AsastatsRouterPageUnlinkedTest(FunctionalTest):
             username="asastats-unlinked@example.com",
             password="top_secret",
             permission=100,
+            profile_address=OTHER_ADDRESS,
         )
         self.browser.get(self.server_url + COOKIE_SEED_URL)
         self.browser.add_cookie(session_cookie)

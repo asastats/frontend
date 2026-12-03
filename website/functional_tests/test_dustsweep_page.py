@@ -35,7 +35,7 @@ from selenium.webdriver.common.by import By
 
 from walletauth.models import LinkedAddress
 
-from .base import COOKIE_SEED_URL, FunctionalTest
+from .base import COOKIE_SEED_URL, OTHER_ADDRESS, FunctionalTest
 
 #: The serialized account the address page renders from, as
 #: `test_swap_widget.py` uses it. These tests care about the sweep entry rather
@@ -629,6 +629,7 @@ class DustSweepPageUnlinkedTest(FunctionalTest):
             username="dustsweep-unlinked@example.com",
             password="top_secret",
             permission=100,
+            profile_address=OTHER_ADDRESS,
         )
         self.browser.get(self.server_url + COOKIE_SEED_URL)
         self.browser.add_cookie(session_cookie)
@@ -878,6 +879,7 @@ class DustSweepAddressPageEntryTest(AddressPageEngineMixin, FunctionalTest):
             username="dustsweep-nolink@example.com",
             password="top_secret",
             permission=100,
+            profile_address=OTHER_ADDRESS,
         )
         self.browser.get(self.server_url + COOKIE_SEED_URL)
         self.browser.add_cookie(session_cookie)

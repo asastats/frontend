@@ -8595,3 +8595,14 @@ neighbouring Features sections. The pools-and-apps bullet now says where the con
 table"). LP pages and Stakers links are two bullets, and the limit names the tiers first. The Subscriptions lines say
 "Top holders and stakers: N new assets or apps a day", since the daily limit counts apps too.
 
+
+## website/functional_tests/base.py create_session_cookie profile_address - unlinked tests use another address (2026-12-03)
+
+Four functional tests of an "unlinked" reader failed after the walletauth gating fix (b5977d9, an authorized
+profile address counts as linked): `AsastatsRouterPageUnlinkedTest`, `DustSweepPageUnlinkedTest`,
+`DustSweepAddressPageEntryTest.test_an_unlinked_reader_is_offered_nothing` and
+`SwapModalUnlinkedTest`. `create_session_cookie` gave every user an authorized profile address equal to
+`TESTING_ADDRESS`, which is the address those tests open, so their reader owned it as a legacy profile and the gate
+correctly let them in. The code was right and the tests' premise had become wrong. `create_session_cookie` and
+`create_cookie_and_go_to_index_page_tier` take `profile_address` (default `TESTING_ADDRESS`, so the other callers are
+unchanged), and the unlinked tests pass `OTHER_ADDRESS`, Algorand's zero address.

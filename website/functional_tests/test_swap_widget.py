@@ -20,7 +20,7 @@ from selenium.webdriver.common.by import By
 
 from walletauth.models import LinkedAddress
 
-from .base import COOKIE_SEED_URL, FunctionalTest
+from .base import COOKIE_SEED_URL, OTHER_ADDRESS, FunctionalTest
 
 SAMPLE_PATH = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -896,7 +896,7 @@ class SwapModalUnlinkedTest(FunctionalTest):
         mocked_capabilities.return_value = {"permission": 100}
 
         self.create_cookie_and_go_to_index_page_tier(
-            "stranger@example.com", permission=100
+            "stranger@example.com", permission=100, profile_address=OTHER_ADDRESS
         )
         self.browser.get(f"{self.server_url}/{ADDRESS}")
 
