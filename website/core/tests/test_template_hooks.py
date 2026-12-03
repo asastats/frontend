@@ -46,6 +46,9 @@ NOT_IN_TEMPLATES = {
     "farms-ended": "built by staking.js on a staked farm line no open farm names",
 }
 
+#: Django's two comment forms, stripped before the markup is searched.
+COMMENTS = re.compile(r"{%\s*comment\s*%}.*?{%\s*endcomment\s*%}|\{#.*?#\}", re.S)
+
 
 def _script_paths():
     for directory in settings.STATICFILES_DIRS:
@@ -68,10 +71,6 @@ def _selected_classes():
         found |= set(re.findall(r"""querySelector(?:All)?\(["']\.([\w-]+)""", source))
         found |= set(re.findall(r"""closest\(["']\.([\w-]+)""", source))
     return found - set(NOT_IN_TEMPLATES)
-
-
-#: Django's two comment forms, stripped before the markup is searched.
-COMMENTS = re.compile(r"{%\s*comment\s*%}.*?{%\s*endcomment\s*%}|\{#.*?#\}", re.S)
 
 
 def _template_markup():

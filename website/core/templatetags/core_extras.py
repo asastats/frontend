@@ -23,6 +23,33 @@ register = Library()
 #: claimed (engine's `DOWNBAD_CLAIM_URL`); keep the two in step
 CLAIM_LINKS = ("https://www.downbad.farm/me?tab=offers",)
 
+#: The most decimal places an amount is ever *shown* with.
+#:
+#: An ASA may declare up to 19, and printing them all makes a holdings list
+#: unreadable: the figure that matters is the size of the holding, and six
+#: places of a token worth a fraction of a cent is noise that pushes the unit
+#: name out of the row. Four is what the Materialize design showed and what the
+#: rebuild is expected to keep.
+#:
+#: This caps the *display* only. The division below still uses the asset's own
+#: decimals, because that is what turns base units into a quantity - capping it
+#: there would report the wrong number rather than a shorter one.
+MAX_AMOUNT_DECIMALS = 4
+#: The grid is five wide and mirrored, so three columns decide a whole icon.
+IDENTICON_GRID = 5
+IDENTICON_COLUMNS = (IDENTICON_GRID + 1) // 2
+#: The allocation categories, in the order the band draws them. The keys match
+#: the ``--c-*`` custom properties and the ``.cat-*`` classes in ``input.css``,
+#: and the order matches ``utils.structs.Consolidated`` so the two cannot drift.
+ALLOCATION_BANDS = (
+    ("balance", "Balance"),
+    ("staked", "Staked"),
+    ("liquidity", "Liquidity"),
+    ("defi", "DeFi"),
+    ("stable", "Stable & wrapped"),
+    ("nft", "NFT"),
+)
+
 
 @register.filter
 def widget_shown(request, name):
@@ -235,20 +262,6 @@ def list_item(collection, index):
     return collection[index] if index < len(collection) else ""
 
 
-#: The most decimal places an amount is ever *shown* with.
-#:
-#: An ASA may declare up to 19, and printing them all makes a holdings list
-#: unreadable: the figure that matters is the size of the holding, and six
-#: places of a token worth a fraction of a cent is noise that pushes the unit
-#: name out of the row. Four is what the Materialize design showed and what the
-#: rebuild is expected to keep.
-#:
-#: This caps the *display* only. The division below still uses the asset's own
-#: decimals, because that is what turns base units into a quantity - capping it
-#: there would report the wrong number rather than a shorter one.
-MAX_AMOUNT_DECIMALS = 4
-
-
 @register.filter
 def amount_repr(amount, decimals):
     """Return amount divided with ten on provided decimals.
@@ -326,11 +339,6 @@ def short_addresses(addresses):
     return "\n".join(
         address[:5] + "..." + address[-5:] for address in addresses.split(" ")
     )
-
-
-#: The grid is five wide and mirrored, so three columns decide a whole icon.
-IDENTICON_GRID = 5
-IDENTICON_COLUMNS = (IDENTICON_GRID + 1) // 2
 
 
 @register.filter
@@ -1081,19 +1089,6 @@ def position_band(program, category=None):
     if kind == "Added" and name == "Liquidity":
         return "liquidity"
     return "defi"
-
-
-#: The allocation categories, in the order the band draws them. The keys match
-#: the ``--c-*`` custom properties and the ``.cat-*`` classes in ``input.css``,
-#: and the order matches ``utils.structs.Consolidated`` so the two cannot drift.
-ALLOCATION_BANDS = (
-    ("balance", "Balance"),
-    ("staked", "Staked"),
-    ("liquidity", "Liquidity"),
-    ("defi", "DeFi"),
-    ("stable", "Stable & wrapped"),
-    ("nft", "NFT"),
-)
 
 
 @register.filter

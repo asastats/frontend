@@ -14,6 +14,8 @@ SCRIPT_TAG = re.compile(r"<script\b([^>]*)>", re.IGNORECASE)
 TYPE_ATTR = re.compile(r"""\btype\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
 HANDLER = re.compile(r"""\son[a-z]+\s*=\s*["']""", re.IGNORECASE)
 
+APP_USER_AGENT = "Mozilla/5.0 ASAStatsApp/1.1.0 (ios)"
+
 
 def templates():
     for folder in TEMPLATE_DIRS:
@@ -58,9 +60,6 @@ def test_swagger_ui_loads_its_config_as_a_script_file():
     script = Client().get("/api/v2/schema/swagger-ui/?script=")
     assert script.status_code == 200
     assert "SwaggerUIBundle" in script.content.decode()
-
-
-APP_USER_AGENT = "Mozilla/5.0 ASAStatsApp/1.1.0 (ios)"
 
 
 @pytest.mark.django_db

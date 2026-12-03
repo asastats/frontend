@@ -35,6 +35,14 @@ document.body.appendChild(form);
 form.submit();
 """
 
+#: The token form app.js posts after a native sheet (`signIn.ts:nativeSignIn`).
+NATIVE_SCRIPT = """
+var done = arguments[arguments.length - 1];
+fetch(arguments[0], {method: "POST", credentials: "same-origin",
+  headers: {"X-CSRFToken": document.cookie.match(/csrftoken=([^;]+)/)[1]}})
+  .then(function (r) { return r.json(); }).then(done);
+"""
+
 
 class AppSignInButtonsTest(FunctionalTest):
     """In the app, every social button names its provider for app.js."""
@@ -126,15 +134,6 @@ class AppSignInFlowTest(FunctionalTest):
             EC.presence_of_element_located((By.ID, "id_app_auth_message"))
         )
         self.assertEqual(message.get_attribute("data-kind"), "expired")
-
-
-#: The token form app.js posts after a native sheet (`signIn.ts:nativeSignIn`).
-NATIVE_SCRIPT = """
-var done = arguments[arguments.length - 1];
-fetch(arguments[0], {method: "POST", credentials: "same-origin",
-  headers: {"X-CSRFToken": document.cookie.match(/csrftoken=([^;]+)/)[1]}})
-  .then(function (r) { return r.json(); }).then(done);
-"""
 
 
 class AppNativeSignInTest(FunctionalTest):

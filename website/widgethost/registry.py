@@ -17,6 +17,8 @@ from widgethost.manifest import load_manifest
 
 WIDGETS_PACKAGE = "widgets"
 
+_manifests_by_id = None
+
 
 def _widgets_root():
     """Return the filesystem directory of the widgets package.
@@ -65,9 +67,6 @@ def discover_widgets():
         else:
             thirdparty.append(manifest.id)
     return inhouse, thirdparty
-
-
-_manifests_by_id = None
 
 
 def manifests_by_id(refresh=False):

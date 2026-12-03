@@ -150,6 +150,16 @@ logger = logging.getLogger(__name__)
 
 CACHE_TTL = getattr(settings, "CACHE_TTL", 60 * 90)
 
+#: Which item template each address-page layout renders an opened NFT with.
+#:
+#: Keyed on the layout rather than on its template: the two dynamic layouts
+#: share one page and differ only by a compact flag.
+NFT_ITEM_TEMPLATES = {
+    "classic": "snippets/nfts/item.html",
+    "dynamic": "snippets/dynamic/nft.html",
+    "dynamic-compact": "snippets/dynamic/nft.html",
+}
+
 
 @cache_page(CACHE_TTL)
 def assets_file(request, suffix):
@@ -2029,17 +2039,6 @@ def preferred_linked_address(user, linked):
             return one
 
     return ordered[0]
-
-
-#: Which item template each address-page layout renders an opened NFT with.
-#:
-#: Keyed on the layout rather than on its template: the two dynamic layouts
-#: share one page and differ only by a compact flag.
-NFT_ITEM_TEMPLATES = {
-    "classic": "snippets/nfts/item.html",
-    "dynamic": "snippets/dynamic/nft.html",
-    "dynamic-compact": "snippets/dynamic/nft.html",
-}
 
 
 class NftCollectionItemsView(TemplateView):

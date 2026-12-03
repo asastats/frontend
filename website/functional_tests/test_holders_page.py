@@ -44,6 +44,62 @@ READY = {
 #: One in-memory quota store per test, so a day's count never leaks between runs.
 _QUOTA = {}
 
+COMETA = 1200689207
+VAULT = 3656084807
+ESCROW = 3700000001
+STAKER = "DZJR7GV6Q74AFL4LOOL6ZCPH3DCHN23KY7K3ISWU2NDMYNNLOQ2D7QISZ4"
+CONTRACTS = [
+    # the engine's flag decides; runs stored before it carry none
+    {
+        "address": "C" * 58,
+        "kind": "app",
+        "app": COMETA,
+        "provider": "cometa",
+        "amount": 500,
+        "stakers": True,
+    },
+    {
+        "address": "V" * 58,
+        "kind": "app",
+        "app": VAULT,
+        "provider": "pact vault",
+        "amount": 400,
+        "stakers": False,
+    },
+    {
+        "address": "E" * 58,
+        "kind": "app",
+        "app": ESCROW,
+        "provider": "pact escrow",
+        "amount": 30,
+    },
+    {
+        "address": "O" * 58,
+        "kind": "app",
+        "app": 751347943,
+        "provider": "yieldly",
+        "amount": 20,
+    },
+    {"address": "P" * 58, "kind": "pool", "lp_tokens": [3684485531], "amount": 10},
+]
+STAKERS = {
+    **READY,
+    "asset_id": ASSET,
+    "circulating": 4291999,
+    "resolved": 4291999,
+    "candidates": 209,
+    "app": {"id": COMETA, "provider": "cometa", "cut": False},
+    "holders": [
+        {
+            "address": STAKER,
+            "amount": 2085088,
+            "wallet": 0,
+            "liquidity": 0,
+            "other": 2085088,
+        }
+    ],
+}
+
 
 def _quota():
     return _QUOTA.setdefault("store", FakeRedis())
@@ -123,63 +179,6 @@ class HoldersPageTest(MoneyPageMixin, FunctionalTest):
             lambda: self.browser.current_url.endswith(f"/{bundlename.bundle}"), 10
         )
         self.assertEqual(self.javascript_errors(), [])
-
-
-COMETA = 1200689207
-VAULT = 3656084807
-ESCROW = 3700000001
-STAKER = "DZJR7GV6Q74AFL4LOOL6ZCPH3DCHN23KY7K3ISWU2NDMYNNLOQ2D7QISZ4"
-CONTRACTS = [
-    # the engine's flag decides; runs stored before it carry none
-    {
-        "address": "C" * 58,
-        "kind": "app",
-        "app": COMETA,
-        "provider": "cometa",
-        "amount": 500,
-        "stakers": True,
-    },
-    {
-        "address": "V" * 58,
-        "kind": "app",
-        "app": VAULT,
-        "provider": "pact vault",
-        "amount": 400,
-        "stakers": False,
-    },
-    {
-        "address": "E" * 58,
-        "kind": "app",
-        "app": ESCROW,
-        "provider": "pact escrow",
-        "amount": 30,
-    },
-    {
-        "address": "O" * 58,
-        "kind": "app",
-        "app": 751347943,
-        "provider": "yieldly",
-        "amount": 20,
-    },
-    {"address": "P" * 58, "kind": "pool", "lp_tokens": [3684485531], "amount": 10},
-]
-STAKERS = {
-    **READY,
-    "asset_id": ASSET,
-    "circulating": 4291999,
-    "resolved": 4291999,
-    "candidates": 209,
-    "app": {"id": COMETA, "provider": "cometa", "cut": False},
-    "holders": [
-        {
-            "address": STAKER,
-            "amount": 2085088,
-            "wallet": 0,
-            "liquidity": 0,
-            "other": 2085088,
-        }
-    ],
-}
 
 
 @mock.patch(f"{VIEWS}.redis_instance", side_effect=_quota)

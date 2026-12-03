@@ -41,6 +41,9 @@ logger = logging.getLogger(__name__)
 #: EVM verifier exists. Algorand uses algosdk's checksum-aware validator.
 _EVM_ADDRESS_RE = re.compile(r"^0x[0-9a-fA-F]{40}$")
 
+#: The page's binding secret: 32 random bytes in hex (docs/logbook.md).
+BINDING_RE = re.compile(r"^[0-9a-f]{64}$")
+
 
 def is_valid_chain_address(chain, address):
     """Return whether ``address`` is well-formed for ``chain``.
@@ -56,10 +59,6 @@ def is_valid_chain_address(chain, address):
     if chain == "evm":
         return bool(_EVM_ADDRESS_RE.match(address))
     return False
-
-
-#: The page's binding secret: 32 random bytes in hex (docs/logbook.md).
-BINDING_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
 def _binding_hash(value):

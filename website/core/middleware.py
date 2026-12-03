@@ -11,6 +11,9 @@ from core.appclient import parse_app_client, widget_hidden
 from core.sessions import key_digest, trace_logger
 from utils.constants.users import SUBSCRIPTION_TIER_PERMISSIONS
 
+#: Every view of a widget is mounted under its name (widgets/urls.py).
+WIDGET_PATH_REGEX = re.compile(r"^/widgets/(?P<name>[\w-]+)/")
+
 
 class CustomMinifyHtmlMiddleware(MinifyHtmlMiddleware):
     """Custom configuration for django-minify-html middleware."""
@@ -42,10 +45,6 @@ class CustomUserHeaderMiddleware:
 
         response["X-User-Header"] = header
         return response
-
-
-#: Every view of a widget is mounted under its name (widgets/urls.py).
-WIDGET_PATH_REGEX = re.compile(r"^/widgets/(?P<name>[\w-]+)/")
 
 
 class AppClientMiddleware:

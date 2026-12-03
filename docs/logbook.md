@@ -8574,3 +8574,16 @@ have rows anyway.
 
 A data migration that creates the missing rows was rejected for now. `canonical_address` is globally unique, and
 another profile may hold the same address as a secondary, so the migration would have to pick a winner.
+
+## Repository-wide - module constants just below the imports (2026-12-03)
+
+User policy, from the start of the translation work: module-level constants and variables go just below the
+imports, never between functions or classes. Applied in fe14f32 and in the commit carrying this entry, with
+`asastats_work/translations/check_constants_top.py` (it lists offenders) and `move_constants_top.py` (it moves them,
+keeping comments and order) in the workspace.
+
+Exceptions that stay where they are: a value built from a function or class of the same module (`urlpatterns` built
+by a helper, `ACCOUNT_RESOLVERS`, `VERIFIERS`, `ProfileFormSet`) is "pinned" just after what it needs. Settings
+modules consist entirely of assignments and are not touched. Enum, `NamedTuple` and `TypedDict` classes count as
+constant declarations, not code. `core/tests/test_sign_in_with_apple.py` had a second import block halfway down; it
+was merged into the first so that `_KEY` could move.

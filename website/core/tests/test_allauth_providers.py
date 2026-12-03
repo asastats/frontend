@@ -59,6 +59,11 @@ AUTHORIZE_URLS = {
 #: OAuth 1.0a returns the user with `oauth_callback`, OAuth 2.0 with `redirect_uri`.
 CALLBACK_PARAMS = {"twitter": "oauth_callback"}
 
+#: `<a id="id_..." href="...">` as `base_auth.html` writes it.
+PROVIDER_LINK = re.compile(r'id="id_(\w+)"\s+href="(/accounts/[^"]+)"')
+#: `href="/accounts/<id>/login/" data-app-signin="<id>"` as the templates write it.
+APP_SIGNIN_LINK = re.compile(r'href="/accounts/(\w+)/login/" data-app-signin="(\w+)"')
+
 
 @pytest.fixture(autouse=True)
 def _no_request_token_call():
@@ -68,9 +73,6 @@ def _no_request_token_call():
         return_value={"oauth_token": "token"},
     ):
         yield
-
-#: `<a id="id_..." href="...">` as `base_auth.html` writes it.
-PROVIDER_LINK = re.compile(r'id="id_(\w+)"\s+href="(/accounts/[^"]+)"')
 
 
 def _installed_providers():
@@ -238,10 +240,6 @@ class TestCoreAllauthCallbackFailures:
 
         assert "socialaccount/base.html" in names
         assert response.content
-
-
-#: `href="/accounts/<id>/login/" data-app-signin="<id>"` as the templates write it.
-APP_SIGNIN_LINK = re.compile(r'href="/accounts/(\w+)/login/" data-app-signin="(\w+)"')
 
 
 @pytest.mark.django_db

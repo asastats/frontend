@@ -37,6 +37,12 @@ VOID_TAGS = frozenset(
 #: Elements whose content is text, not markup, and must not be descended into.
 RAW_TEXT_TAGS = frozenset({"script", "style"})
 
+#: One token inside a compound selector.
+_TOKEN = r"[.#][\w-]+|\[[\w-]+(?:=(?:\"[^\"]*\"|'[^']*'|[\w-]+))?\]"
+#: One simple selector: optional tag, any number of .classes, one #id,
+#: any number of [attributes].
+_STEP = re.compile(r"^(?P<tag>[a-zA-Z][\w-]*)?(?P<rest>(?:" + _TOKEN + r")*)$")
+
 
 class Element:
     """One node in the parsed tree.
@@ -229,14 +235,6 @@ class Element:
     def __repr__(self):
         bits = "".join(f' {k}="{v}"' for k, v in list(self.attrs.items())[:3])
         return f"<{self.tag}{bits}>"
-
-
-#: One token inside a compound selector.
-_TOKEN = r"[.#][\w-]+|\[[\w-]+(?:=(?:\"[^\"]*\"|'[^']*'|[\w-]+))?\]"
-
-#: One simple selector: optional tag, any number of .classes, one #id,
-#: any number of [attributes].
-_STEP = re.compile(r"^(?P<tag>[a-zA-Z][\w-]*)?(?P<rest>(?:" + _TOKEN + r")*)$")
 
 
 def _compile(step):

@@ -1,9 +1,46 @@
 """Sign in with Apple (F5): provider configuration and the button."""
 
+from types import SimpleNamespace
+
+import jwt
 import pytest
+import requests
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import ec
 from django.conf import settings
 from django.test import Client, override_settings
 from django.urls import reverse
+
+from core.apple import (
+    APPLE_AUDIENCE,
+    APPLE_REVOKE_URL,
+    APPLE_TOKEN_URL,
+    apple_client_secret,
+    exchange_apple_code,
+    revoke_apple_token,
+    revoke_for_user,
+)
+from core.models import AppleSignInToken
+from core.signals import (
+    keep_apple_token,
+    keep_apple_token_on_login,
+    keep_apple_token_on_signup,
+    user_deactivated,
+)
+
+_KEY = ec.generate_private_key(ec.SECP256R1())
+_PEM = _KEY.private_bytes(
+    serialization.Encoding.PEM,
+    serialization.PrivateFormat.PKCS8,
+    serialization.NoEncryption(),
+).decode()
+APPLE_CONFIGURED = override_settings(
+    APPLE_CLIENT_ID="com.asastats.web",
+    APPLE_KEY_ID="KEY1234567",
+    APPLE_TEAM_ID="DF2V3954Z7",
+    APPLE_PRIVATE_KEY=_PEM,
+    APPLE_SIGN_IN_ENABLED=True,
+)
 
 
 class TestSignInWithAppleConfiguration:
@@ -74,46 +111,6 @@ class TestSignInWithAppleButton:
 
         assert "/accounts/apple/login/" not in html
         assert "/accounts/github/login/" in html
-
-
-from types import SimpleNamespace
-
-import jwt
-import requests
-from cryptography.hazmat.primitives import serialization
-from cryptography.hazmat.primitives.asymmetric import ec
-
-from core.apple import (
-    APPLE_AUDIENCE,
-    APPLE_REVOKE_URL,
-    APPLE_TOKEN_URL,
-    apple_client_secret,
-    exchange_apple_code,
-    revoke_apple_token,
-    revoke_for_user,
-)
-from core.models import AppleSignInToken
-from core.signals import (
-    keep_apple_token,
-    keep_apple_token_on_login,
-    keep_apple_token_on_signup,
-    user_deactivated,
-)
-
-_KEY = ec.generate_private_key(ec.SECP256R1())
-_PEM = _KEY.private_bytes(
-    serialization.Encoding.PEM,
-    serialization.PrivateFormat.PKCS8,
-    serialization.NoEncryption(),
-).decode()
-
-APPLE_CONFIGURED = override_settings(
-    APPLE_CLIENT_ID="com.asastats.web",
-    APPLE_KEY_ID="KEY1234567",
-    APPLE_TEAM_ID="DF2V3954Z7",
-    APPLE_PRIVATE_KEY=_PEM,
-    APPLE_SIGN_IN_ENABLED=True,
-)
 
 
 def _sociallogin(user, provider="apple", secret="r.refresh", state=None):

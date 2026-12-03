@@ -74,6 +74,19 @@ SUBSCRIPTION_SECONDS = 90
 #: A real address, so the URL pattern matches and the page key is the raw one.
 ADDRESS = "2EVGZ4BGOSL3J64UYDE2BUGTNTBZZZLI54VUQQNZZLYCDODLY33UGXNSIU"
 
+#: A floor move on one collection the account holds, as the engine's
+#: `_floor_events` makes it for the block that carries it.
+FLOOR_MOVE = {
+    "kind": "floor",
+    "round": 41234567,
+    "collection": "coll-a",
+    "name": "Pixel",
+    "old": 2.0,
+    "new": 2.5,
+    "held": 3,
+    "algo": 1.5,
+}
+
 
 def _client():
     """Return a client on the database these tests own."""
@@ -310,20 +323,6 @@ class LiveRefreshRedisContractTest(TestCase):
         response = self._poll(user)
 
         assert response.status_code == 204
-
-
-#: A floor move on one collection the account holds, as the engine's
-#: `_floor_events` makes it for the block that carries it.
-FLOOR_MOVE = {
-    "kind": "floor",
-    "round": 41234567,
-    "collection": "coll-a",
-    "name": "Pixel",
-    "old": 2.0,
-    "new": 2.5,
-    "held": 3,
-    "algo": 1.5,
-}
 
 
 def _dynamic_reader(email):

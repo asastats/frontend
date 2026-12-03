@@ -53,6 +53,8 @@ EVENT = {
     "realized": None,
 }
 
+WALLET = "LXJ3Q6RZ2TJ6VCJDFMSM4ZVNYYYE4KVSL3N2TYR23PLNCJCIXBM3NYTBYE"
+
 
 class PnlOverridesTest(FunctionalTest):
     """A reader sets a deposit's cost and an unpriced asset's value."""
@@ -191,9 +193,6 @@ class PnlOverridesTest(FunctionalTest):
         self.find_elem_by_css(".pnl-more-cell button").click()
         self.find_elem_by_css(".pnl-table tbody tr.pnl-closed, .pnl-table tbody tr")
         self.assertFalse(self.browser.find_elements(By.CSS_SELECTOR, ".pnl-override"))
-
-
-WALLET = "LXJ3Q6RZ2TJ6VCJDFMSM4ZVNYYYE4KVSL3N2TYR23PLNCJCIXBM3NYTBYE"
 
 
 class PnlWalletsTest(PnlOverridesTest):

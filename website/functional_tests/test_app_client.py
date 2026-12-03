@@ -15,6 +15,11 @@ APP_USER_AGENT = (
     "ASAStatsApp/1.1.0 (android)"
 )
 
+PURCHASE_LINKS = (
+    "a[href*='/subscriptions/'], a[href*='subtopia.io'], "
+    "a[href*='app.pact.fi'], a[href*='app.tinyman.org']"
+)
+
 
 def _store_links(browser):
     return browser.find_elements(
@@ -168,12 +173,6 @@ class BrowserPagesTest(FunctionalTest):
 
         self.assertFalse(_app_js_requested(self.browser))
         self.assertIsNone(self.browser.execute_script("return window.ASAStatsApp;"))
-
-
-PURCHASE_LINKS = (
-    "a[href*='/subscriptions/'], a[href*='subtopia.io'], "
-    "a[href*='app.pact.fi'], a[href*='app.tinyman.org']"
-)
 
 
 class AppPurchaseLinksTest(FunctionalTest):

@@ -39,16 +39,6 @@ from utils.helpers import check_bundle_addresses
 
 logger = logging.getLogger(__name__)
 
-
-def off_thread(function):
-    """Run `function` in a worker thread; only for Redis and engine calls.
-
-    The default thread-sensitive executor is one thread per process, so an
-    engine call there would stall every other connection.
-    """
-    return sync_to_async(function, thread_sensitive=False)
-
-
 #: The route, matched before the site's origin-checked WebSocket stack.
 STREAM_PATH = "/api/v2/live/"
 #: Open connections per account: `wsc:<user pk>`, members scored by heartbeat.
@@ -67,12 +57,20 @@ SUBSCRIBES_PER_MINUTE = 10
 MAX_FRAME = 1_000_000
 #: Subscribe options passed on to `processed_account`, as REST query params.
 OPTIONS = ("fiat", "usd", "headers", "limit")
-
 #: Close codes: 4000 plus the HTTP status the condition would be over REST.
 CLOSE_UNAUTHENTICATED = 4401
 CLOSE_FORBIDDEN = 4403
 CLOSE_TOO_MANY = 4429
 CLOSE_UNAVAILABLE = 4503
+
+
+def off_thread(function):
+    """Run `function` in a worker thread; only for Redis and engine calls.
+
+    The default thread-sensitive executor is one thread per process, so an
+    engine call there would stall every other connection.
+    """
+    return sync_to_async(function, thread_sensitive=False)
 
 
 # # documents

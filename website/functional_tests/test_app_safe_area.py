@@ -22,6 +22,20 @@ return {position: style.position, height: parseFloat(style.height),
 RECT = "return document.querySelector(arguments[0]).getBoundingClientRect().toJSON();"
 LONG_PAGE = "document.body.style.minHeight = '9000px';"
 
+#: Stands in for the native side, before the page's scripts run: Capacitor then
+#: believes it is on Android and records what would reach the status bar plugin.
+FAKE_NATIVE_BRIDGE = """
+window.statusBarStyles = [];
+window.androidBridge = {postMessage: function () {}};
+window.Capacitor = {
+  PluginHeaders: [{name: "StatusBar", methods: [{name: "setStyle", rtype: "promise"}]}],
+  nativePromise: function (plugin, method, options) {
+    if (plugin === "StatusBar") window.statusBarStyles.push(options.style);
+    return Promise.resolve({});
+  },
+};
+"""
+
 
 class SafeAreaTestCase(FunctionalTest):
     def setUp(self):
@@ -371,21 +385,6 @@ class AppApiBackLinkTest(ApiBackLinkMixin, SafeAreaTestCase):
             TOP // 2,
         )
         self.assertEqual(hit, "BODY")
-
-
-#: Stands in for the native side, before the page's scripts run: Capacitor then
-#: believes it is on Android and records what would reach the status bar plugin.
-FAKE_NATIVE_BRIDGE = """
-window.statusBarStyles = [];
-window.androidBridge = {postMessage: function () {}};
-window.Capacitor = {
-  PluginHeaders: [{name: "StatusBar", methods: [{name: "setStyle", rtype: "promise"}]}],
-  nativePromise: function (plugin, method, options) {
-    if (plugin === "StatusBar") window.statusBarStyles.push(options.style);
-    return Promise.resolve({});
-  },
-};
-"""
 
 
 class AppStatusBarAfterApiPageTest(ApiBackLinkMixin, SafeAreaTestCase):

@@ -63,6 +63,8 @@ ROOT_ASSETS = (
     "android-chrome-256x256.png",
 )
 
+handler500 = "core.views.custom_server_error"
+
 
 def root_asset(request, asset):
     """Redirect a root-level asset request to where the file actually is.
@@ -132,8 +134,6 @@ urlpatterns = [
     # core app namespace
     re_path(r"^", include(core_urls)),
 ]
-
-handler500 = "core.views.custom_server_error"
 
 # if settings.DEBUG:  # pragma: no cover
 #     from debug_toolbar.toolbar import debug_toolbar_urls

@@ -25,6 +25,13 @@ DECLARED_SCOPES = {
 #: The widget's default evaluate request, as `evaluate_payload` builds it.
 EVALUATE = {"currency": "usd", "valuation": "spot", "method": "average"}
 
+#: The reader's own figures, as `PnlAccessMixin.overrides` sends them.
+OVERRIDES = {
+    "basis": [{"id": "A" * 52, "asset": "0", "amount": "50.5", "currency": "usd"}],
+    "values": [{"asset": "31566704", "amount": "1", "currency": "algo"}],
+    "own": ["2EVGZ4BGOSL3J64UYDE2BUGTNTBZZZLI54VUQQNZZLYCDODLY33UGXNSIU"],
+}
+
 
 def _pnl(scope, method, suffix="", **kwargs):
     """Call the engine's P&L endpoint for the unknown bundle the way the widget does."""
@@ -115,14 +122,6 @@ class PnlUnprocessedBundleTest(TestCase):
         with self.assertRaises(BackendError) as raised:
             _pnl("pnl:process", "POST", "process/", json={"addresses": "NOTANADDRESS"})
         self.assertEqual(raised.exception.status_code, 400)
-
-
-#: The reader's own figures, as `PnlAccessMixin.overrides` sends them.
-OVERRIDES = {
-    "basis": [{"id": "A" * 52, "asset": "0", "amount": "50.5", "currency": "usd"}],
-    "values": [{"asset": "31566704", "amount": "1", "currency": "algo"}],
-    "own": ["2EVGZ4BGOSL3J64UYDE2BUGTNTBZZZLI54VUQQNZZLYCDODLY33UGXNSIU"],
-}
 
 
 class PnlOverridesTest(TestCase):

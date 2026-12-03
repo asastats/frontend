@@ -150,6 +150,21 @@ SHARED_WITH_DESIGN_ONE = frozenset(
     }
 )
 
+#: Design 1's templates. A class used by both designs is either a deliberate
+#: contract (see `SHARED_WITH_DESIGN_ONE`) or a collision, and the difference
+#: matters: design 1's rules are unscoped, so they reach the money page.
+DESIGN_ONE_TEMPLATES = (
+    TEMPLATES / "address.html",
+    TEMPLATES / "snippets/asas.html",
+    TEMPLATES / "snippets/asas/program.html",
+    TEMPLATES / "snippets/asas/links.html",
+    TEMPLATES / "snippets/asas/meta.html",
+    TEMPLATES / "snippets/nfts.html",
+    TEMPLATES / "snippets/nfts/collection.html",
+    TEMPLATES / "snippets/nfts/item.html",
+    TEMPLATES / "snippets/nonval.html",
+)
+
 
 def _declared_in_input_css():
     """Return every class name ``input.css`` declares a rule for.
@@ -236,22 +251,6 @@ def test_dynamic_design_avoids_the_two_known_daisyui_collisions():
 
         assert "card" not in used, f"{template.name} uses DaisyUI's .card"
         assert "stack" not in used, f"{template.name} uses DaisyUI's .stack"
-
-
-#: Design 1's templates. A class used by both designs is either a deliberate
-#: contract (see `SHARED_WITH_DESIGN_ONE`) or a collision, and the difference
-#: matters: design 1's rules are unscoped, so they reach the money page.
-DESIGN_ONE_TEMPLATES = (
-    TEMPLATES / "address.html",
-    TEMPLATES / "snippets/asas.html",
-    TEMPLATES / "snippets/asas/program.html",
-    TEMPLATES / "snippets/asas/links.html",
-    TEMPLATES / "snippets/asas/meta.html",
-    TEMPLATES / "snippets/nfts.html",
-    TEMPLATES / "snippets/nfts/collection.html",
-    TEMPLATES / "snippets/nfts/item.html",
-    TEMPLATES / "snippets/nonval.html",
-)
 
 
 def test_dynamic_design_shares_no_class_with_design_one_by_accident():

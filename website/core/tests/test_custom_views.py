@@ -106,6 +106,22 @@ from .test_views import get_user_edit_fake_post_data
 
 user_model = get_user_model()
 
+STATS = {
+    "generated": 1_800_000_000,
+    "max_sales_a_day": 3,
+    "windows": {
+        "24h": {
+            "collections": [
+                {"collection": "Al Goanna", "volume": 1234.5, "sales": 3, "average": 411.5, "highest": 900.25}
+            ],
+            "totals": {"volume": 1500.0, "sales": 4},
+            "nfd": {"volume": 50.0, "sales": 1},
+        },
+        "7d": {"collections": [], "totals": {"volume": 0.0, "sales": 0}, "nfd": {"volume": 0.0, "sales": 0}},
+    },
+    "monthly": [{"month": "2026-10", "volume": 500.0, "sales": 2}, {"month": "2026-11", "volume": 1000.0, "sales": 5}],
+}
+
 
 class TestCustomErrorHandlers:
     # custom_server_error
@@ -798,23 +814,6 @@ class TestDeskDisplayView:
         assert content.count(
             "https://discord.com/channels/906917846754418770/1327626448290316371"
         ) == 2
-
-
-STATS = {
-    "generated": 1_800_000_000,
-    "max_sales_a_day": 3,
-    "windows": {
-        "24h": {
-            "collections": [
-                {"collection": "Al Goanna", "volume": 1234.5, "sales": 3, "average": 411.5, "highest": 900.25}
-            ],
-            "totals": {"volume": 1500.0, "sales": 4},
-            "nfd": {"volume": 50.0, "sales": 1},
-        },
-        "7d": {"collections": [], "totals": {"volume": 0.0, "sales": 0}, "nfd": {"volume": 0.0, "sales": 0}},
-    },
-    "monthly": [{"month": "2026-10", "volume": 500.0, "sales": 2}, {"month": "2026-11", "volume": 1000.0, "sales": 5}],
-}
 
 
 class TestNftMarketView:

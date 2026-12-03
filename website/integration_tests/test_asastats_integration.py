@@ -52,6 +52,24 @@ LINKED_ADDRESS = "OGRUNXPSMO7Z7EGOGONA7BVEIN7YIJZZB372GZGJIAPB363C6KB42CEN2M"
 ALGO_ID = 0
 USDC_ID = 31566704
 
+#: What the engine says when it cannot reach the standalone quote signer.
+#: `engine/core/quote_signer.py` raises `QuoteSignerUnavailable` with this
+#: prefix, and `group()` turns it into the view's 503.
+SIGNER_UNREACHABLE = "quote signer service is unreachable"
+#: And what it says when no signer is configured at all. Since S8's option B
+#: the engine refuses to sign mainnet locally, so an engine with no
+#: `ROUTER_QUOTE_SIGNER_URL` cannot build a group either.
+#:
+#: **Two messages, one situation as far as these tests are concerned**: there is
+#: no signer here. A development machine has neither the URL nor the service
+#: more often than it has one without the other, and this test failed for a day
+#: because it knew about only the second of them.
+SIGNER_ABSENT = "requires the standalone quote signer"
+#: Both of the above. Deliberately *not* every refusal naming the signer: "the
+#: quote signer service signed as somebody else" also names it and is a real
+#: fault that must fail rather than skip.
+NO_SIGNER_HERE = (SIGNER_UNREACHABLE, SIGNER_ABSENT)
+
 
 def _make_linked_user(email="asastats-integration@example.com", permission=100):
     """Return a user with `LINKED_ADDRESS` connected to their profile.
@@ -233,27 +251,6 @@ class AsastatsQuoteViewTest(TestCase):
         )
         assert response.status_code == 400
         assert "no-store" in response.headers.get("Cache-Control", "")
-
-
-#: What the engine says when it cannot reach the standalone quote signer.
-#: `engine/core/quote_signer.py` raises `QuoteSignerUnavailable` with this
-#: prefix, and `group()` turns it into the view's 503.
-SIGNER_UNREACHABLE = "quote signer service is unreachable"
-
-#: And what it says when no signer is configured at all. Since S8's option B
-#: the engine refuses to sign mainnet locally, so an engine with no
-#: `ROUTER_QUOTE_SIGNER_URL` cannot build a group either.
-#:
-#: **Two messages, one situation as far as these tests are concerned**: there is
-#: no signer here. A development machine has neither the URL nor the service
-#: more often than it has one without the other, and this test failed for a day
-#: because it knew about only the second of them.
-SIGNER_ABSENT = "requires the standalone quote signer"
-
-#: Both of the above. Deliberately *not* every refusal naming the signer: "the
-#: quote signer service signed as somebody else" also names it and is a real
-#: fault that must fail rather than skip.
-NO_SIGNER_HERE = (SIGNER_UNREACHABLE, SIGNER_ABSENT)
 
 
 class AsastatsGroupViewTest(TestCase):

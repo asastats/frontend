@@ -33,6 +33,12 @@ MAX_SIGNED_TXN_B64_LENGTH = 16384
 #: Cap with slack to bound work and reject junk before recovery.
 MAX_EVM_SIGNATURE_LENGTH = 256
 
+#: auth_method recorded on the profile, keyed by request chain.
+AUTH_METHOD_BY_CHAIN = {
+    "algorand": "algorand_wallet",
+    "evm": "evm_xchain",
+}
+
 
 class NotSupported(Exception):
     """Raised when a verifier for a recognized chain is not yet enabled."""
@@ -399,12 +405,6 @@ class EvmXChainVerifier(WalletProofVerifier):
 VERIFIERS = {
     "algorand": AlgorandSignedTxnVerifier(),
     "evm": EvmXChainVerifier(),
-}
-
-#: auth_method recorded on the profile, keyed by request chain.
-AUTH_METHOD_BY_CHAIN = {
-    "algorand": "algorand_wallet",
-    "evm": "evm_xchain",
 }
 
 

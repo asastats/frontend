@@ -27,6 +27,9 @@ ROW = re.compile(
     re.MULTILINE,
 )
 
+#: One row of the published price table: tier, calls per minute.
+PRICE_ROW = re.compile(r"^\| (Asastatser|Professional|Cluster) \| (\d+) \|$", re.MULTILINE)
+
 
 def published_rows():
     """Return the table as the API documentation actually renders it."""
@@ -98,10 +101,6 @@ class TestPublishedTierTable:
         """The whole point of the section: without it, a customer paying for
         block-time data will reasonably assume they should poll every block."""
         assert "polling every 10 to 60 seconds" in SPECTACULAR_DESCRIPTION
-
-
-#: One row of the published price table: tier, calls per minute.
-PRICE_ROW = re.compile(r"^\| (Asastatser|Professional|Cluster) \| (\d+) \|$", re.MULTILINE)
 
 
 class TestPublishedPriceTable:

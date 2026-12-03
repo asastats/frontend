@@ -47,6 +47,20 @@ SNAPSHOT_PREFIX = "lvn"
 #: `CACHE_KEY_LIVE_SNAPSHOT_HOLDINGS`.
 SNAPSHOT_HOLDINGS_PREFIX = "lvnh"
 
+#: Pages the pass re-prices, and the pages among them that also want a full
+#: snapshot. Written as the widget writes `lvx`: member scored by the unix time
+#: it was last asked for, aged out by the engine's 90-second read window, so a
+#: caller that stops asking stops costing without anything having to notice.
+SUBSCRIBED_KEY = "lvx"
+API_WARM_KEY = "lva"
+#: Where the engine publishes a serialized account for an `lva` page.
+SNAPSHOT_PREFIX = "lvn"
+#: The fingerprint that snapshot describes, beside it rather than inside it -
+#: this process serves `lvn:` to API callers, so its shape is a contract an
+#: engine deploy must not be able to change. See the engine's
+#: `CACHE_KEY_LIVE_SNAPSHOT_HOLDINGS`.
+SNAPSHOT_HOLDINGS_PREFIX = "lvnh"
+
 
 def _warm_set():
     """Return the widget's warm-set module and manifest, or `(None, None)`.
@@ -65,21 +79,6 @@ def _warm_set():
         logger.warning("api live warm set unavailable: %s", error)
         return None, None
     return warmset, MANIFEST
-
-
-#: Pages the pass re-prices, and the pages among them that also want a full
-#: snapshot. Written as the widget writes `lvx`: member scored by the unix time
-#: it was last asked for, aged out by the engine's 90-second read window, so a
-#: caller that stops asking stops costing without anything having to notice.
-SUBSCRIBED_KEY = "lvx"
-API_WARM_KEY = "lva"
-#: Where the engine publishes a serialized account for an `lva` page.
-SNAPSHOT_PREFIX = "lvn"
-#: The fingerprint that snapshot describes, beside it rather than inside it -
-#: this process serves `lvn:` to API callers, so its shape is a contract an
-#: engine deploy must not be able to change. See the engine's
-#: `CACHE_KEY_LIVE_SNAPSHOT_HOLDINGS`.
-SNAPSHOT_HOLDINGS_PREFIX = "lvnh"
 
 
 def subscribing_enabled():

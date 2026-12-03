@@ -42,6 +42,11 @@ EXPECTED = {
 #: that reads as a missing route rather than a malformed argument.
 ADDRESS = "2EVGZ4BGOSL3J64UYDE2BUGTNTBZZZLI54VUQQNZZLYCDODLY33UGXNSIU"
 
+#: Tailwind's preflight resets headings to inherit their size and weight, so a
+#: heading here is only a heading if it says so. These are the classes that make
+#: the difference between a section title and a line of body text.
+SIZING = ("text-xs", "text-sm", "text-base", "text-lg", "text-xl", "text-2xl")
+
 
 @pytest.fixture
 def rendered():
@@ -95,12 +100,6 @@ def test_export_taxfinished_external_links_are_safe(rendered):
     ]
 
     assert not unsafe, f"external links missing target/rel: {unsafe}"
-
-
-#: Tailwind's preflight resets headings to inherit their size and weight, so a
-#: heading here is only a heading if it says so. These are the classes that make
-#: the difference between a section title and a line of body text.
-SIZING = ("text-xs", "text-sm", "text-base", "text-lg", "text-xl", "text-2xl")
 
 
 def test_export_taxfinished_headings_are_styled_as_headings(rendered):

@@ -15,6 +15,18 @@ from rest_framework_simplejwt.views import (
 from api import prices, staking, supply, value
 from api import views as api_views
 
+schema_view = SpectacularAPIView.as_view()
+# The split view serves its config script as a file: the CSP allows no inline script.
+swagger_view = SpectacularSwaggerSplitView.as_view(
+    url_name="api_schema", template_name="api/swagger_ui.html"
+)
+redoc_view = SpectacularRedocView.as_view(
+    url_name="api_schema", template_name="api/redoc.html"
+)
+schema_view = no_html_minification(schema_view)
+swagger_view = no_html_minification(swagger_view)
+redoc_view = no_html_minification(redoc_view)
+
 
 def _nested_account_patterns(type):
     """Return collection of URL resolvers for provided account type.
@@ -69,18 +81,6 @@ def _nested_account_patterns(type):
         ),
     ]
 
-
-schema_view = SpectacularAPIView.as_view()
-# The split view serves its config script as a file: the CSP allows no inline script.
-swagger_view = SpectacularSwaggerSplitView.as_view(
-    url_name="api_schema", template_name="api/swagger_ui.html"
-)
-redoc_view = SpectacularRedocView.as_view(
-    url_name="api_schema", template_name="api/redoc.html"
-)
-schema_view = no_html_minification(schema_view)
-swagger_view = no_html_minification(swagger_view)
-redoc_view = no_html_minification(redoc_view)
 
 urlpatterns = [
     ## Prices and asset facts; first, so no account pattern ever takes them

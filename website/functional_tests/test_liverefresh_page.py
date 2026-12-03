@@ -81,12 +81,6 @@ STRUCK_FINGERPRINT = "8:abc123def456"
 #: just arrived, which is the one case that still has to rebuild the page.
 MOVED_FINGERPRINT = "8:0ff113579bdf"
 
-
-def _sample_payload():
-    with open(SAMPLE_PATH) as sample_file:
-        return json.load(sample_file)
-
-
 #: A floor move on a collection the sample account holds.
 FLOOR_MOVE = {
     "kind": "floor",
@@ -98,10 +92,13 @@ FLOOR_MOVE = {
     "held": 3,
     "algo": 1.5,
 }
-
-
 #: An ALGO price move past the threshold, as the engine publishes it.
 PRICE_MOVE = {"kind": "price", "round": 64595872, "old": 0.214, "new": 0.2215, "pct": 3.5}
+
+
+def _sample_payload():
+    with open(SAMPLE_PATH) as sample_file:
+        return json.load(sample_file)
 
 
 class LiveRefreshTest(FunctionalTest):

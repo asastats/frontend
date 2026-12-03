@@ -37,6 +37,15 @@ BROWSER_UA = (
     "(KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"
 )
 
+PURCHASE_LINK_MARKERS = (
+    "/subscriptions/",
+    "subtopia.io",
+    "app.pact.fi",
+    "app.tinyman.org",
+)
+ADDRESS = "A" * 58
+IOS_HIDES = {"ios": frozenset({"historic", "swapcore"}), "android": frozenset()}
+
 
 def _request(user_agent=None):
     """Return a request that went through :class:`AppClientMiddleware`.
@@ -304,14 +313,6 @@ class TestCoreAppClientBaseTemplate:
         assert 'data-app-platform="android"' in self._faq(ANDROID_UA)
 
 
-PURCHASE_LINK_MARKERS = (
-    "/subscriptions/",
-    "subtopia.io",
-    "app.pact.fi",
-    "app.tinyman.org",
-)
-
-
 def _purchase_links(html):
     """Return the hrefs in `html` that lead towards buying."""
     import re
@@ -513,10 +514,6 @@ class TestCoreAppClientPurchaseHiddenProfile:
 
         assert _purchase_links(html)
         assert "Tap to upgrade" in html
-
-
-ADDRESS = "A" * 58
-IOS_HIDES = {"ios": frozenset({"historic", "swapcore"}), "android": frozenset()}
 
 
 class TestCoreAppClientHiddenWidgets:
