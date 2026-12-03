@@ -1,6 +1,15 @@
 """Testing module for :py:mod:`languages.services` module."""
 
-from languages.services import is_english_only, language_info, offered, offered_codes
+import pytest
+from django.contrib.auth.models import AnonymousUser, User
+
+from languages.services import (
+    is_english_only,
+    language_from_scope,
+    language_info,
+    offered,
+    offered_codes,
+)
 
 
 class TestLanguagesServices:
@@ -26,10 +35,53 @@ class TestLanguagesServices:
         assert offered_codes() == {"en", "hr", "de", "es", "fr", "zh-hans", "uk"}
 
     # # is_english_only
-    def test_languages_services_is_english_only_api_and_widgets(self):
+    def test_languages_services_is_english_only_api(self):
         assert is_english_only("/api/v2/asas/1/")
-        assert is_english_only("/widgets/price/")
+
+    def test_languages_services_is_english_only_not_widgets(self):
+        assert not is_english_only("/widgets/pnl/x/")
 
     def test_languages_services_is_english_only_not_site_pages(self):
         assert not is_english_only("/faq/")
         assert not is_english_only("/apiary/")
+
+
+def _scope(user=None, cookie=None, header=None):
+    scope = {"user": user or AnonymousUser(), "cookies": {}, "headers": []}
+    if cookie:
+        scope["cookies"]["django_language"] = cookie
+    if header:
+        scope["headers"].append((b"accept-language", header.encode()))
+    return scope
+
+
+@pytest.mark.django_db
+class TestLanguagesServicesLanguageFromScope:
+    """Testing class for :py:func:`languages.services.language_from_scope`."""
+
+    def _user(self, language):
+        user = User.objects.create(username="languagesscope")
+        user.profile.language = language
+        user.profile.save()
+        return user
+
+    def test_languages_services_language_from_scope_saved_language_first(self):
+        scope = _scope(self._user("hr"), cookie="de", header="fr")
+        assert language_from_scope(scope) == "hr"
+
+    def test_languages_services_language_from_scope_unoffered_saved_falls_through(self):
+        assert language_from_scope(_scope(self._user("xx"), cookie="de")) == "de"
+
+    def test_languages_services_language_from_scope_cookie_over_header(self):
+        assert language_from_scope(_scope(cookie="uk", header="fr")) == "uk"
+
+    def test_languages_services_language_from_scope_unoffered_cookie_falls_through(self):
+        assert language_from_scope(_scope(cookie="xx", header="es")) == "es"
+
+    def test_languages_services_language_from_scope_header_in_order(self):
+        assert language_from_scope(_scope(header="xx, *;q=0.9, de-AT;q=0.8, fr;q=0.5")) == "de"
+
+    def test_languages_services_language_from_scope_default(self, settings):
+        assert language_from_scope({}) == settings.LANGUAGE_CODE
+        assert language_from_scope(_scope(header="xx")) == settings.LANGUAGE_CODE
+

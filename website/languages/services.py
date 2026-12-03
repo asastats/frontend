@@ -1,10 +1,11 @@
 """Module containing the languages the site offers."""
 
 from django.conf import settings
-from django.utils.translation import get_language_info
+from django.utils.translation import get_language_info, get_supported_language_variant
+from django.utils.translation.trans_real import parse_accept_lang_header
 
 #: Paths always served in the default language; see docs/logbook.md.
-ENGLISH_ONLY_PREFIXES = ("/api/", "/widgets/")
+ENGLISH_ONLY_PREFIXES = ("/api/",)
 
 
 def language_info(code):
@@ -54,3 +55,44 @@ def is_english_only(path):
     :return: bool
     """
     return path.startswith(ENGLISH_ONLY_PREFIXES)
+
+
+def _supported(code):
+    """Return the offered variant of `code`, or None."""
+    try:
+        return get_supported_language_variant(code)
+    except LookupError:
+        return None
+
+
+def language_from_scope(scope):
+    """Return a websocket reader's language, in the middlewares' order.
+
+    The saved profile language, then the language cookie, then Accept-Language, then the default.
+    Touches the profile row, so call it from a sync context.
+
+    :param scope: a Channels connection scope (after AuthMiddlewareStack)
+    :type scope: dict
+    :var user: the scope's user
+    :type user: :class:`django.contrib.auth.models.User`
+    :var saved: the profile's language
+    :type saved: str
+    :var cookie: the language cookie's value
+    :type cookie: str
+    :var header: the Accept-Language header
+    :type header: str
+    :return: str
+    """
+    user = scope.get("user")
+    if user is not None and user.is_authenticated:
+        saved = getattr(getattr(user, "profile", None), "language", "")
+        if saved in offered_codes():
+            return saved
+    cookie = (scope.get("cookies") or {}).get(settings.LANGUAGE_COOKIE_NAME, "")
+    if cookie and _supported(cookie):
+        return _supported(cookie)
+    header = dict(scope.get("headers") or []).get(b"accept-language", b"").decode("latin-1")
+    for code, _ in parse_accept_lang_header(header):
+        if code != "*" and _supported(code):
+            return _supported(code)
+    return settings.LANGUAGE_CODE

@@ -8890,3 +8890,26 @@ every `djangojs` regeneration, or the 50 wallet msgids go obsolete and `--no-obs
 Tests: `i18n.test.ts` covers the fallback, a loaded catalogue, placeholders and a non-function global;
 `voteBootstrap.test.ts` checks one translated card. The other tests run without a catalogue and still assert the
 English text. Coverage stays at 100%.
+
+## website/languages/tests/test_pages.py - every main page in every language (2026-12-03)
+
+Plan §8. 16 public pages and 8 signed-in ones (the signed-in reader has the Cluster tier and an unauthorized
+address, so no page redirects) are fetched with the language cookie set to each of the seven languages: status
+200, `<html lang>` matching, and no template or msgstr syntax in the HTML outside `<script>` (`{%`, `{{`, `{#`,
+their closers, `%(name)s`). Checked on 2026-12-03 by planting a Croatian msgstr "Pitanja %(oops)s" for the footer's
+"FAQ": the hr run failed on it and de passed. The address and bundle pages are left out because they call the API.
+
+Found while writing it, not fixed: `/profile/authorize/` returns 500 for a signed-in reader whose profile has no
+address (`Profile.address_authorization_note` → `truncated_timestamp_and_address("")`). The page is only linked
+when there is an address, so only a typed URL reaches it.
+
+### website/languages - `/widgets/` follows the reader's language (2026-12-03)
+
+Correction to "`/api/` and `/widgets/` are always English" above: the user wants the widgets translated. Plan step 4
+is done in the widgets repository (numbers unlocalized and tested, every widget marked, its own `locale/`), so
+`ENGLISH_ONLY_PREFIXES` is `("/api/",)`. New `languages.services.language_from_scope(scope)` gives a websocket the
+language the middlewares would pick (saved profile language, language cookie, Accept-Language, default); the
+historic consumer uses it. `languages/tests/test_pages.py` now renders the seven widget pages in every language
+too, for a valid address (an invalid one redirects); its leak check skips single-quoted attributes, which hold JSON
+(`hx-headers`, `hx-config`). The engine's server-to-server calls under `/widgets/alerts/` send no Accept-Language
+and get the default.

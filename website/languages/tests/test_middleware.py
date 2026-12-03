@@ -68,14 +68,16 @@ class TestLanguagesMiddlewareUserLanguageMiddleware:
         with translation.override("de"):
             assert UserLanguageMiddleware(respond)(request).content == b"de"
 
-    @pytest.mark.parametrize("path", ["/api/v2/asas/1/", "/widgets/price/"])
-    def test_languages_middleware_api_and_widgets_are_english(
-        self, rf, settings, path
-    ):
-        request = _request(rf, settings, path=path, user=self._user("hr"))
+    def test_languages_middleware_api_is_english(self, rf, settings):
+        request = _request(rf, settings, path="/api/v2/asas/1/", user=self._user("hr"))
         with translation.override("de"):
             assert UserLanguageMiddleware(respond)(request).content == b"en"
         assert request.LANGUAGE_CODE == "en"
+
+    def test_languages_middleware_widgets_follow_the_reader(self, rf, settings):
+        request = _request(rf, settings, path="/widgets/pnl/x/", user=self._user("hr"))
+        with translation.override("de"):
+            assert UserLanguageMiddleware(respond)(request).content == b"hr"
 
 
 @pytest.mark.django_db
