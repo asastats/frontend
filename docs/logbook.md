@@ -8966,3 +8966,21 @@ Translations plan step 3, decision D3 (`asastats_work/translations/BACKEND-PLAN.
   fuzzy header too, lost the charset and stripped every non-ASCII letter, so never use it on these files.
 - `program_url_title` ("Go to %(name)s application") is now translated; it was missed in step 2.
 - Cached payloads from before the engine deploy have no phrase fields; the filters show the English text.
+
+## website/templates/address_dynamic.html — `as total` hid the NFT holding from the band (2026-12-04)
+
+The i18n step 2 commit (df3e4da5) rewrote the band's USD line as
+`{% fiat_figure ... as total %}{% fiat_figure ... as price %}{% blocktranslate %}{{ total }} ... {{ price }}`.
+A simple tag's `as` writes into the current context scope, which here is the
+`{% with total=account.total %}` at the top of the page. From that line on
+`total` was the formatted USD string, so `snippets/dynamic/band.html` (included
+further down with `total=total`) read `nft` off a string, `allocation_bands`
+got 0, and the NFT category vanished from the band: the bug
+`integration_tests/test_address_dynamic_integration.py::test_integration_the_allocation_band_reports_the_nft_holding`
+was written for, back by a different route. Fixed by naming the figures
+`usd_total`/`usd_price` and passing them in with
+`blocktranslate with total=usd_total price=usd_price`, so the msgid
+(`%(total)s %(code)s at %(price)s %(code)s/ALGO`) and every catalogue stay as
+they are. `core/tests/test_dynamic_design_contract.py::TestTheAllocationBand`
+now catches it offline. Rule: never give a `{% ... as name %}` a name the
+surrounding template already uses.

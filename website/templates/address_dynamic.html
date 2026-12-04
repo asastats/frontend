@@ -87,7 +87,7 @@
       </h1>
       <div class="total-sub">
         {% partialdef bandusd inline %}
-        <span id="id-band-usd" {% if oob %}hx-swap-oob="true" {% endif %}class="num">{% fiat_figure band.totalusdc fiat "2g" as total %}{% fiat_figure band.pricealgo fiat "6g" as price %}{% blocktranslate with code=fiat.code|default:"USD" %}{{ total }} {{ code }} at {{ price }} {{ code }}/ALGO{% endblocktranslate %}</span>
+        <span id="id-band-usd" {% if oob %}hx-swap-oob="true" {% endif %}class="num">{% fiat_figure band.totalusdc fiat "2g" as usd_total %}{% fiat_figure band.pricealgo fiat "6g" as usd_price %}{% blocktranslate with code=fiat.code|default:"USD" total=usd_total price=usd_price %}{{ total }} {{ code }} at {{ price }} {{ code }}/ALGO{% endblocktranslate %}</span>
         {% endpartialdef bandusd %}
       </div>
       <p class="total-note">{% translate "Everything this address holds." %}</p>

@@ -537,3 +537,14 @@ class TestTheAssetFacts:
         ]
         assert len(reports) == len(ids)
         assert len(page.select("#id-asset-feedback-slot")) == 1
+
+
+class TestTheAllocationBand:
+    """The band reads `account.total` (docs/logbook.md, 2026-12-04)."""
+
+    def test_the_nft_figure_is_the_accounts_nft_total(self, page, sample_payload):  # noqa: F811
+        held = float(sample_payload["total"]["nft"])
+        assert held, "the sample payload holds no valued NFTs"
+        figures = page.select('.figs button[data-band="nft"] .fig-val')
+        assert len(figures) == 1
+        assert float(figures[0]["data-val"]) == pytest.approx(held)
