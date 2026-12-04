@@ -22,4 +22,5 @@ class TestLanguagesContextProcessors:
             "zh-hans",
             "uk",
             "nl",
+            "pl",
         }

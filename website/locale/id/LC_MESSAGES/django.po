@@ -1,0 +1,7222 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 06:30+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: assetfeedback/forms.py:20
+msgid "What can you tell us?"
+msgstr ""
+
+#: assetfeedback/forms.py:25
+msgid "Link (market, pool or announcement)"
+msgstr ""
+
+#: assetfeedback/forms.py:33
+msgid "Details"
+msgstr ""
+
+#: assetfeedback/forms.py:39
+msgid "Contact (Discord, X or email, optional)"
+msgstr ""
+
+#: assetfeedback/forms.py:45
+msgid "Your Algorand address (optional)"
+msgstr ""
+
+#: assetfeedback/forms.py:73
+msgid "Enter a valid Algorand address."
+msgstr ""
+
+#: assetfeedback/models.py:12
+msgid "Where it can be sold"
+msgstr ""
+
+#: assetfeedback/models.py:13
+msgid "What this asset is"
+msgstr ""
+
+#: assetfeedback/models.py:14
+msgid "I know of no market for it"
+msgstr ""
+
+#: assetfeedback/models.py:15
+msgid "Where it can be staked or farmed"
+msgstr ""
+
+#: assetfeedback/models.py:16 templates/holders.html:38
+msgid "Other"
+msgstr ""
+
+#: core/appclient.py:13
+msgid "Not included in your current plan."
+msgstr ""
+
+#: core/context_processors.py:38 templates/account/account_inactive.html:21
+#: templates/account/email.html:80 templates/account/password_change.html:36
+#: templates/account/password_reset.html:39
+#: templates/account/password_reset_done.html:15
+#: templates/account/password_reset_from_key.html:45
+#: templates/account/password_reset_from_key_done.html:15
+#: templates/account/password_set.html:36
+#: templates/account/snippets/bottom_buttons.html:14 templates/base.html:219
+#: templates/bundlename_add.html:9 templates/bundlename_delete.html:24
+#: templates/bundlename_edit.html:41 templates/deactivate_profile.html:34
+#: templates/home.html:22 templates/profile.html:15
+#: templates/profile_account.html:68 templates/profile_addresses.html:124
+#: templates/profile_api.html:155 templates/profile_appearance.html:17
+#: templates/profile_authorize.html:113 templates/profile_link_address.html:69
+#: templates/profile_settings.html:392 templates/profile_watchlist.html:8
+#: templates/socialaccount/authentication_error.html:18
+#: templates/socialaccount/connections.html:45
+#: templates/socialaccount/login.html:32
+#: templates/socialaccount/login_cancelled.html:16
+msgid "Home"
+msgstr ""
+
+#: core/context_processors.py:40 templates/account/logout.html:6
+#: templates/base.html:211
+msgid "Log out"
+msgstr ""
+
+#: core/context_processors.py:45 templates/base.html:154
+msgid "Subscriptions"
+msgstr ""
+
+#: core/context_processors.py:51 templates/account/account_inactive.html:21
+#: templates/account/email.html:80 templates/account/password_change.html:36
+#: templates/account/password_reset.html:39
+#: templates/account/password_reset_done.html:15
+#: templates/account/password_reset_from_key.html:45
+#: templates/account/password_reset_from_key_done.html:15
+#: templates/account/password_set.html:36 templates/deactivate_profile.html:34
+#: templates/profile.html:14 templates/profile.html:15
+#: templates/profile_account.html:68 templates/profile_addresses.html:124
+#: templates/profile_api.html:155 templates/profile_appearance.html:17
+#: templates/profile_authorize.html:113 templates/profile_link_address.html:69
+#: templates/profile_settings.html:392 templates/profile_watchlist.html:8
+#: templates/socialaccount/authentication_error.html:18
+#: templates/socialaccount/connections.html:45
+#: templates/socialaccount/login.html:32
+#: templates/socialaccount/login_cancelled.html:16
+msgid "Profile"
+msgstr ""
+
+#: core/context_processors.py:52 templates/holders.html:38
+#: templates/profile_account.html:68
+msgid "Account"
+msgstr ""
+
+#: core/context_processors.py:53
+msgid "API token"
+msgstr ""
+
+#: core/context_processors.py:54 templates/profile_link_address.html:69
+msgid "Addresses"
+msgstr ""
+
+#: core/context_processors.py:55 templates/profile_settings.html:392
+msgid "Settings"
+msgstr ""
+
+#: core/context_processors.py:56 templates/features.html:76
+#: templates/profile_watchlist.html:4 templates/profile_watchlist.html:7
+#: templates/profile_watchlist.html:8 templates/snippets/watchlist.html:10
+msgid "Watchlist"
+msgstr ""
+
+#: core/context_processors.py:57 templates/profile_appearance.html:13
+#: templates/profile_appearance.html:16 templates/profile_appearance.html:17
+#: templates/snippets/theme_picker.html:26
+msgid "Appearance"
+msgstr ""
+
+#: core/forms.py:140
+msgid "Use maximum value engine"
+msgstr ""
+
+#: core/forms.py:145
+msgid "Include CSV file with non-zero values"
+msgstr ""
+
+#: core/forms.py:150
+msgid "Group small rows"
+msgstr ""
+
+#: core/forms.py:169 templates/snippets/taxprepare.html:16
+msgid "Format"
+msgstr ""
+
+#: core/forms.py:172 templates/snippets/modal_confirm.html:17
+msgid "Yes"
+msgstr ""
+
+#: core/forms.py:172
+msgid "No"
+msgstr ""
+
+#: core/forms.py:175
+msgid "Worth amounts in"
+msgstr ""
+
+#: core/forms.py:244
+msgid "Enter Algorand addresses and/or .algo names"
+msgstr ""
+
+#: core/forms.py:251
+msgid "Public URL"
+msgstr ""
+
+#: core/forms.py:413 templates/profile_settings.html:24
+#: templates/profile_settings.html:36
+msgid "Smart router"
+msgstr ""
+
+#: core/forms.py:438 templates/profile_settings.html:146
+#: templates/profile_settings.html:159 templates/snippets/asas/meta.html:22
+msgid "Explorer"
+msgstr ""
+
+#: core/forms.py:486 templates/profile_settings.html:56
+#: templates/profile_settings.html:68
+#: templates/snippets/dynamic/toolbar.html:56
+msgid "Currency"
+msgstr ""
+
+#: core/forms.py:526 templates/profile_settings.html:258
+#: templates/profile_settings.html:271
+msgid "Address page layout"
+msgstr ""
+
+#: core/helpers.py:210
+#, python-format
+msgid "%(address)s enqueued for processing!"
+msgstr ""
+
+#: core/templatetags/core_extras.py:544
+#: templates/snippets/dynamic/livelog.html:18
+#: templates/snippets/dynamic/livelog.html:43
+msgid "an asset"
+msgstr ""
+
+#: core/templatetags/core_extras.py:1279
+#, python-format
+msgid "%(count)s NFT"
+msgid_plural "%(count)s NFTs"
+msgstr[0] ""
+msgstr[1] ""
+
+#: core/templatetags/core_extras.py:1282
+#, python-format
+msgid "%(count)s collection"
+msgid_plural "%(count)s collections"
+msgstr[0] ""
+msgstr[1] ""
+
+#: core/templatetags/core_extras.py:1285
+#, python-format
+msgid "%(nfts)s in %(collections)s"
+msgstr ""
+
+#: core/templatetags/core_extras.py:1287
+#, python-format
+msgid "%(count)s NFD"
+msgid_plural "%(count)s NFDs"
+msgstr[0] ""
+msgstr[1] ""
+
+#: core/views.py:1697
+msgid "Layout preference saved."
+msgstr ""
+
+#: core/views.py:1711
+msgid "Real-time refresh preference saved."
+msgstr ""
+
+#: core/views.py:1724
+msgid "Tooltip preference saved."
+msgstr ""
+
+#: core/views.py:1739
+msgid "Price source preference saved."
+msgstr ""
+
+#: core/views.py:1752
+msgid "Currency preference saved."
+msgstr ""
+
+#: core/views.py:1766
+msgid "Explorer preference saved."
+msgstr ""
+
+#: core/views.py:1777
+msgid "Smart router preference saved."
+msgstr ""
+
+#: languages/forms.py:26
+msgid "This language is not offered."
+msgstr ""
+
+#: languages/forms.py:42
+msgid "What is wrong, and what should it say?"
+msgstr ""
+
+#: languages/templates/languages/report.html:3
+#: languages/templates/languages/report.html:6 templates/base.html:229
+msgid "Report a wrong translation"
+msgstr ""
+
+#: languages/templates/languages/report.html:7
+msgid "Only your note, the page and the language are sent."
+msgstr ""
+
+#: languages/templates/languages/report.html:15
+#: templates/assetfeedback/_modal.html:28
+msgid "Send"
+msgstr ""
+
+#: languages/templates/languages/report.html:16
+#: templates/snippets/modal_login.html:79
+#: templates/snippets/taxprocessing.html:12
+#: templates/socialaccount/login_cancelled.html:16
+msgid "Cancel"
+msgstr ""
+
+#: languages/templates/languages/switch.html:5
+#: templates/profile_settings.html:13
+msgid "Language"
+msgstr ""
+
+#: languages/views.py:95
+msgid "Thank you. The report was sent."
+msgstr ""
+
+#: templates/401.html:5 templates/401.html:56
+msgid "Authorization Required"
+msgstr ""
+
+#: templates/403_csrf.html:5 templates/403_csrf.html:59
+msgid "Forbidden"
+msgstr ""
+
+#: templates/403_csrf.html:60
+msgid "Verification failed."
+msgstr ""
+
+#: templates/404.html:5 templates/404.html:19
+msgid "Page not found"
+msgstr ""
+
+#: templates/404.html:20
+msgid "Sorry, but the page you were trying to view does not exist."
+msgstr ""
+
+#: templates/404.html:21 templates/500.html:18
+msgid "Go to the home page"
+msgstr ""
+
+#: templates/500.html:5 templates/500.html:16
+msgid "Internal server error"
+msgstr ""
+
+#: templates/500.html:17
+msgid ""
+"We're sorry, but something went wrong. The development team has been "
+"informed and the problem will be resolved as soon as possible."
+msgstr ""
+
+#: templates/500r.html:5
+msgid "Cache is loading"
+msgstr ""
+
+#: templates/500r.html:16
+msgid "Server is busy loading cache"
+msgstr ""
+
+#: templates/500r.html:22
+msgid ""
+"Sorry for the inconvenience - the requested page will refresh in a minute."
+msgstr ""
+
+#: templates/503r.html:5 templates/503r.html:59
+msgid "Too many requests"
+msgstr ""
+
+#: templates/503r.html:60
+msgid ""
+"Our free website allows only one request per minute. The requested page will "
+"refresh in a minute."
+msgstr ""
+
+#: templates/_nft_collection_items.html:32
+msgid "This collection holds no items."
+msgstr ""
+
+#: templates/_nft_collection_items.html:32
+msgid ""
+"The details for this collection could not be loaded. Close and open it again "
+"to retry."
+msgstr ""
+
+#: templates/_swap_entry.html:60
+msgid "Sweep dust"
+msgstr ""
+
+#: templates/_swap_entry.html:112
+msgid "Real-time refresh left on this address"
+msgstr ""
+
+#: templates/_swap_entry.html:124
+msgid "Real-time refresh used up for this address"
+msgstr ""
+
+#: templates/_swap_entry.html:125
+#, python-format
+msgid ""
+"This page keeps updating on the slower sixty-second timer. Your free "
+"allowance tops up by <span class=\"whitespace-nowrap\">%(minutes)s minute</"
+"span> each week."
+msgid_plural ""
+"This page keeps updating on the slower sixty-second timer. Your free "
+"allowance tops up by <span class=\"whitespace-nowrap\">%(minutes)s minutes</"
+"span> each week."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/_swap_entry.html:134
+msgid "Subscribe for unlimited"
+msgstr ""
+
+#: templates/_swap_entry.html:145
+msgid "Live log"
+msgstr ""
+
+#: templates/_swap_entry.html:147
+msgid "what changed on this address while it is watched"
+msgstr ""
+
+#: templates/_swap_entry.html:149
+msgid "Copy the log as CSV"
+msgstr ""
+
+#: templates/_swap_entry.html:152
+msgid "Nothing has changed since you started watching."
+msgstr ""
+
+#: templates/about.html:3
+msgid "ASA Stats - About us"
+msgstr ""
+
+#: templates/about.html:4 templates/about.html:9
+msgid ""
+"Real-Time Asset Tracking. Community-Governed. Built for the Algorand "
+"Ecosystem."
+msgstr ""
+
+#: templates/about.html:8
+msgid "About us"
+msgstr ""
+
+#: templates/about.html:12
+msgid "Our Mission"
+msgstr ""
+
+#: templates/about.html:14
+msgid ""
+"To deliver real-time valuations and complete asset visibility for every ASA "
+"and NFT on Algorand — empowering users, developers, and investors to manage "
+"portfolios with confidence, transparency, and full data sovereignty."
+msgstr ""
+
+#: templates/about.html:16
+msgid "What We Offer"
+msgstr ""
+
+#: templates/about.html:19
+msgid "✅ Real-time ASA & NFT valuations from all major Algorand DEXs"
+msgstr ""
+
+#: templates/about.html:20
+msgid ""
+"✅ Comprehensive portfolio tracking across wallets, DeFi protocols, and "
+"smart contracts"
+msgstr ""
+
+#: templates/about.html:21
+msgid ""
+"✅ Bundle management — group and label multiple addresses with custom names"
+msgstr ""
+
+#: templates/about.html:22
+msgid "✅ Mobile apps for iOS and Android"
+msgstr ""
+
+#: templates/about.html:23
+msgid ""
+"✅ Developer API (v2) — fetch valuations, bundle data, NFT pricing, and more"
+msgstr ""
+
+#: templates/about.html:24
+msgid ""
+"✅ DAO-backed governance — limited-access, decentralized structure with no "
+"central owner"
+msgstr ""
+
+#: templates/about.html:27
+msgid "DAO Governance (2026)"
+msgstr ""
+
+#: templates/about.html:29
+msgid ""
+"The ASA Stats DAO is live, with core infrastructure and treasury now "
+"operating under a limited-governor model."
+msgstr ""
+
+#: templates/about.html:30
+msgid "Current State"
+msgstr ""
+
+#: templates/about.html:32
+msgid ""
+"DAO governance was established through long-term staking of ≥500,000 "
+"ASASTATS over 10 months."
+msgstr ""
+
+#: templates/about.html:33
+msgid ""
+"The initial governor cohort is fixed; no new seats are currently being added."
+msgstr ""
+
+#: templates/about.html:34
+msgid ""
+"DAO privileges are active via on-chain smart contracts (Permission, "
+"Subtopia)."
+msgstr ""
+
+#: templates/about.html:35
+msgid ""
+"On-chain proposal voting is in development and planned for release in a "
+"future update."
+msgstr ""
+
+#: templates/about.html:37
+msgid "Why Access Is Limited"
+msgstr ""
+
+#: templates/about.html:38
+msgid ""
+"“The DAO is intended to remain stable. New seats will be added only under "
+"specific proposals, voted on by existing governors. Membership is "
+"intentionally exclusive, transparent, and locked unless expanded through "
+"formal on-chain governance.” — <a href=\"https://medium.com/@asastats/dao-"
+"subscription-and-governance-staking-updates-c2d3244f4c03\" target=\"_blank\" "
+"rel=\"noopener\" title=\"Read the full article on Medium\">ASA Stats Medium: "
+"New DAO Seat Model</a> <a href=\"https://github.com/asastats/dao-discussion/"
+"discussions\" target=\"_blank\" rel=\"noopener\" title=\"Visit discussions "
+"section in our GitHub\">DAO Governance discussions</a> are all publicly "
+"available on GitHub."
+msgstr ""
+
+#: templates/about.html:41
+msgid "Infrastructure & Design Principles"
+msgstr ""
+
+#: templates/about.html:44
+msgid "Near real-time block sync"
+msgstr ""
+
+#: templates/about.html:45
+msgid "Direct-chain data reads (not reliant on third-party APIs)"
+msgstr ""
+
+#: templates/about.html:46
+msgid ""
+"Planned custom Kubernetes scaling for high uptime and user traffic surges"
+msgstr ""
+
+#: templates/about.html:48
+msgid ""
+"Everything shown in the platform’s UI is powered by the same API available "
+"to developers and advanced users."
+msgstr ""
+
+#: templates/about.html:50
+msgid "Team & Funding"
+msgstr ""
+
+#: templates/about.html:52
+msgid ""
+"Founded by Ivica Paleka, a senior software engineer with 25+ years of "
+"experience. ASA Stats is now transitioning into its second phase of "
+"decentralized development."
+msgstr ""
+
+#: templates/about.html:54
+msgid "Received two grants from the Algorand Foundation"
+msgstr ""
+
+#: templates/about.html:55
+msgid "Completed a presale to fund core infrastructure and DAO formation"
+msgstr ""
+
+#: templates/about.html:56
+msgid ""
+"Delivered its Phase 1 roadmap, with DAO infrastructure online and on-chain "
+"access models implemented"
+msgstr ""
+
+#: templates/about.html:57
+msgid ""
+"DAO voting and treasury expansion are part of the next development phase"
+msgstr ""
+
+#: templates/about.html:59
+msgid ""
+"“ASA Stats no longer belongs to one person — it belongs to its governors and "
+"users.”"
+msgstr ""
+
+#: templates/about.html:61
+msgid "Community-Driven, Feature-Led"
+msgstr ""
+
+#: templates/about.html:64
+msgid "Most features originate from public GitHub discussions"
+msgstr ""
+
+#: templates/about.html:65
+msgid ""
+"ASASTATS token rewards are granted for valid feature requests, bug reports, "
+"and contributions"
+msgstr ""
+
+#: templates/about.html:66
+msgid "Feature rollouts follow a transparent, milestone-driven roadmap"
+msgstr ""
+
+#: templates/about.html:67
+msgid ""
+"Community developers can build and publish custom widgets and tools via the "
+"ASA Stats API and platform extensions"
+msgstr ""
+
+#: templates/about.html:69
+msgid ""
+"View the Full Roadmap on GitHub → <a class=\"break-all\" href=\"https://"
+"github.com/asastats/docs/blob/main/roadmap.md\" target=\"_blank\" "
+"rel=\"noopener\" title=\"Read the roadmap page in our GitHub\">https://"
+"github.com/asastats/docs/blob/main/roadmap.md</a>"
+msgstr ""
+
+#: templates/account/account_inactive.html:4
+msgid "Inactive account"
+msgstr ""
+
+#: templates/account/account_inactive.html:5
+#, python-format
+msgid "Your %(url)s account is inactive."
+msgstr ""
+
+#: templates/account/account_inactive.html:7
+msgid "Account inactive"
+msgstr ""
+
+#: templates/account/account_inactive.html:13
+msgid "This account is active."
+msgstr ""
+
+#: templates/account/account_inactive.html:15
+msgid ""
+"This account has been closed and will be permanently deleted within 7 days."
+msgstr ""
+
+#: templates/account/account_inactive.html:21
+msgid "Inactive"
+msgstr ""
+
+#: templates/account/base_auth.html:24 templates/account/signup.html:9
+#: templates/account/signup.html:23 templates/socialaccount/signup.html:5
+#: templates/socialaccount/signup.html:28
+msgid "Sign up"
+msgstr ""
+
+#: templates/account/base_auth.html:26 templates/account/login.html:25
+#: templates/account/snippets/bottom_buttons.html:17 templates/base.html:85
+#: templates/base.html:106 templates/base.html:213
+#: templates/snippets/modal_login.html:19
+#: templates/snippets/modal_login.html:48
+msgid "Log in"
+msgstr ""
+
+#: templates/account/base_auth.html:46 templates/snippets/modal_login.html:42
+msgid "Remember me on this computer"
+msgstr ""
+
+#: templates/account/base_auth.html:48 templates/snippets/modal_login.html:44
+msgid "Remember me"
+msgstr ""
+
+#: templates/account/base_auth.html:59
+msgid "Use social media"
+msgstr ""
+
+#: templates/account/base_auth.html:62
+msgid "Discord logo"
+msgstr ""
+
+#: templates/account/base_auth.html:62 templates/account/base_auth.html:63
+#: templates/account/base_auth.html:64 templates/account/base_auth.html:65
+#: templates/account/base_auth.html:66 templates/snippets/modal_login.html:58
+#: templates/snippets/modal_login.html:59
+#: templates/snippets/modal_login.html:60
+#: templates/snippets/modal_login.html:61
+#: templates/snippets/modal_login.html:62
+#: templates/socialaccount/snippets/apple_button.html:8
+#, python-format
+msgid "Sign in with %(provider)s"
+msgstr ""
+
+#: templates/account/base_auth.html:63
+msgid "X logo"
+msgstr ""
+
+#: templates/account/base_auth.html:64
+msgid "Reddit logo"
+msgstr ""
+
+#: templates/account/base_auth.html:65
+msgid "GitHub logo"
+msgstr ""
+
+#: templates/account/base_auth.html:66
+msgid "Google logo"
+msgstr ""
+
+#: templates/account/email.html:6
+msgid "Add or change email"
+msgstr ""
+
+#: templates/account/email.html:7
+#, python-format
+msgid ""
+"Here on this page you can add, change or delete emails associated with your "
+"%(url)s account."
+msgstr ""
+
+#: templates/account/email.html:10
+msgid "Profile email addresses"
+msgstr ""
+
+#: templates/account/email.html:16
+msgid "The following email addresses are associated with your account:"
+msgstr ""
+
+#: templates/account/email.html:31
+msgid "Verified"
+msgstr ""
+
+#: templates/account/email.html:33
+msgid "Unverified"
+msgstr ""
+
+#: templates/account/email.html:36
+msgid "Primary"
+msgstr ""
+
+#: templates/account/email.html:42 templates/profile_addresses.html:76
+msgid "Make primary"
+msgstr ""
+
+#: templates/account/email.html:43
+msgid "Re-send verification"
+msgstr ""
+
+#: templates/account/email.html:44 templates/profile_addresses.html:100
+#: templates/snippets/watchlist.html:30
+#: templates/socialaccount/connections.html:26
+msgid "Remove"
+msgstr ""
+
+#: templates/account/email.html:48
+msgid ""
+"<strong>Warning:</strong> You currently do not have any email address set "
+"up. You should add an email address so you can receive notifications, reset "
+"your password, etc."
+msgstr ""
+
+#: templates/account/email.html:69
+msgid "Add email"
+msgstr ""
+
+#: templates/account/email.html:80 templates/profile.html:130
+msgid "Emails"
+msgstr ""
+
+#: templates/account/email/email_confirmation_message.html:8
+#: templates/account/email/email_confirmation_message.html:97
+#: templates/account/email/email_confirmation_message.txt:1
+#: templates/account/email/email_confirmation_subject.txt:3
+#, python-format
+msgid "Welcome to %(name)s!"
+msgstr ""
+
+#: templates/account/email/email_confirmation_message.html:72
+#: templates/account/email/email_confirmation_message.html:98
+#: templates/account/email/email_confirmation_message.txt:3
+msgid ""
+"We're glad to have you here. After clicking on the link below, you'll be "
+"redirected to your home page on our website."
+msgstr ""
+
+#: templates/account/email/email_confirmation_message.html:106
+#: templates/account/email/email_confirmation_message.html:143
+msgctxt "email button"
+msgid "START"
+msgstr ""
+
+#: templates/account/email/email_confirmation_message.html:114
+#: templates/account/email/email_confirmation_message.txt:7
+#, python-format
+msgid ""
+"Find us on social media and let your friends, family and colleagues know "
+"about %(name)s."
+msgstr ""
+
+#: templates/account/email/email_confirmation_message.html:158
+#, python-format
+msgid ""
+"This email address is connected with a %(url)s account - please <a "
+"href=\"%(url)s/profile/deactivate/\" style=\"-ms-text-size-adjust: 100%%; -"
+"webkit-text-size-adjust: 100%%; text-decoration: none; font-family: sans-"
+"serif; font-size: 12px; line-height: 15px; color: #005a34;\">delete</a> the "
+"account if it has been created without your consent."
+msgstr ""
+
+#: templates/account/email/password_reset_key_message.html:9
+#: templates/account/email/password_reset_key_subject.txt:3
+#, python-format
+msgid "Choose a new password for %(url)s"
+msgstr ""
+
+#: templates/account/email/password_reset_key_message.html:70
+#: templates/account/email/password_reset_key_message.html:95
+#: templates/account/email/password_reset_key_message.txt:3
+msgid ""
+"We've received a request to reset your password. No changes have been made "
+"to your account yet."
+msgstr ""
+
+#: templates/account/email/password_reset_key_message.html:94
+#: templates/account/email/password_reset_key_message.txt:1
+#, python-format
+msgid "Hi %(user_display)s!"
+msgstr ""
+
+#: templates/account/email/password_reset_key_message.html:97
+#: templates/account/email/password_reset_key_message.txt:5
+msgid "You can reset your password by clicking the link below:"
+msgstr ""
+
+#: templates/account/email/password_reset_key_message.html:105
+msgid "RESET YOUR PASSWORD"
+msgstr ""
+
+#: templates/account/email/password_reset_key_message.html:113
+#: templates/account/email/password_reset_key_message.txt:9
+msgid "If you didn't request this, you can ignore this email or let us know."
+msgstr ""
+
+#: templates/account/email/password_reset_key_message.html:145
+#, python-format
+msgid "This email address is connected with a %(url)s account - please"
+msgstr ""
+
+#: templates/account/email/password_reset_key_message.html:145
+msgid "delete"
+msgstr ""
+
+#: templates/account/email/password_reset_key_message.html:145
+msgid "the account if it has been created without your consent."
+msgstr ""
+
+#: templates/account/email_confirm.html:6
+msgid "Confirm email"
+msgstr ""
+
+#: templates/account/email_confirm.html:7
+#, python-format
+msgid "Confirm email and associate it to your %(url)s account."
+msgstr ""
+
+#: templates/account/email_confirm.html:10
+msgid "Confirm email address"
+msgstr ""
+
+#: templates/account/email_confirm.html:17
+#, python-format
+msgid ""
+"Please confirm that <a href=\"mailto:%(email)s\">%(email)s</a> is an email "
+"address for user %(user_display)s."
+msgstr ""
+
+#: templates/account/email_confirm.html:27
+msgid "Confirm"
+msgstr ""
+
+#: templates/account/email_confirm.html:32
+#, python-format
+msgid ""
+"This email confirmation link expired or is invalid. <a "
+"href=\"%(email_url)s\">Please issue a new email confirmation request</a>."
+msgstr ""
+
+#: templates/account/login.html:3
+msgid "Login page"
+msgstr ""
+
+#: templates/account/login.html:4
+#, python-format
+msgid ""
+"Here you can log in to your %(name)s account either with your email and "
+"password or by a connected social media provider."
+msgstr ""
+
+#: templates/account/login.html:6
+#, python-format
+msgid "Login to your %(name)s account"
+msgstr ""
+
+#: templates/account/login.html:9
+msgid "Login"
+msgstr ""
+
+#: templates/account/login.html:15 templates/snippets/modal_login.html:76
+msgid "Don't have an account?"
+msgstr ""
+
+#: templates/account/login.html:16 templates/snippets/modal_login.html:75
+msgid "Forgot password?"
+msgstr ""
+
+#: templates/account/login.html:18
+#, python-format
+msgid ""
+"Login to your %(website_name)s account in order to reach your home page and "
+"browse your other private pages on this website."
+msgstr ""
+
+#: templates/account/logout.html:7
+msgid "Are you sure you want to log out?"
+msgstr ""
+
+#: templates/account/logout.html:15
+msgid "Logout"
+msgstr ""
+
+#: templates/account/password_change.html:4
+#: templates/account/password_change.html:8
+#: templates/account/password_change.html:28
+#: templates/account/password_reset_from_key.html:8
+#: templates/account/password_reset_from_key.html:31
+msgid "Change password"
+msgstr ""
+
+#: templates/account/password_change.html:5
+msgid "Here on this page you can initiate your password change."
+msgstr ""
+
+#: templates/account/password_change.html:36
+#: templates/account/password_set.html:36 templates/profile.html:129
+#: templates/snippets/modal_login.html:39
+msgid "Password"
+msgstr ""
+
+#: templates/account/password_reset.html:4
+msgid "Reset password"
+msgstr ""
+
+#: templates/account/password_reset.html:5
+msgid "Here on this page you can initiate your account password reset."
+msgstr ""
+
+#: templates/account/password_reset.html:8
+msgid "Forgotten your password?"
+msgstr ""
+
+#: templates/account/password_reset.html:26
+msgid "Reset my password"
+msgstr ""
+
+#: templates/account/password_reset.html:33
+#, python-format
+msgid ""
+"Enter your email in the field above if your %(website_name)s password is "
+"forgotten. Ask for help in our community channels if you have any trouble "
+"resetting your password."
+msgstr ""
+
+#: templates/account/password_reset.html:39
+#: templates/account/password_reset_done.html:15
+#: templates/account/password_reset_from_key.html:45
+#: templates/account/password_reset_from_key_done.html:15
+msgid "Reset"
+msgstr ""
+
+#: templates/account/password_reset_done.html:4
+msgid "Password change was successful"
+msgstr ""
+
+#: templates/account/password_reset_done.html:5
+msgid "Your password change was successful."
+msgstr ""
+
+#: templates/account/password_reset_done.html:7
+msgid "Password reset done"
+msgstr ""
+
+#: templates/account/password_reset_done.html:10
+msgid ""
+"We have sent you an email. Please contact us if you do not receive it within "
+"a few minutes."
+msgstr ""
+
+#: templates/account/password_reset_from_key.html:4
+#: templates/account/password_reset_from_key_done.html:7
+msgid "Password changed"
+msgstr ""
+
+#: templates/account/password_reset_from_key.html:5
+msgid ""
+"This is the page where you'll be notified whether your password change was "
+"successful or not."
+msgstr ""
+
+#: templates/account/password_reset_from_key.html:8
+msgid "Bad token"
+msgstr ""
+
+#: templates/account/password_reset_from_key.html:13
+#, python-format
+msgid ""
+"The password reset link was invalid, possibly because it has already been "
+"used.  Please request a <a href=\"%(passwd_reset_url)s\">new password reset</"
+"a>."
+msgstr ""
+
+#: templates/account/password_reset_from_key.html:35
+#: templates/account/password_reset_from_key_done.html:10
+msgid "Your password is now changed."
+msgstr ""
+
+#: templates/account/password_reset_from_key_done.html:4
+msgid "Password change done"
+msgstr ""
+
+#: templates/account/password_reset_from_key_done.html:5
+msgid ""
+"This is the page where you'll be notified that your password change was "
+"successful."
+msgstr ""
+
+#: templates/account/password_set.html:4 templates/account/password_set.html:8
+#: templates/account/password_set.html:28
+msgid "Set password"
+msgstr ""
+
+#: templates/account/password_set.html:5
+msgid "Here on this page you can set your password."
+msgstr ""
+
+#: templates/account/signup.html:3
+msgid "Signup page"
+msgstr ""
+
+#: templates/account/signup.html:4
+#, python-format
+msgid ""
+"Sign up for a %(name)s account by an email and password or by connecting a "
+"social media provider."
+msgstr ""
+
+#: templates/account/signup.html:6
+#, python-format
+msgid "Signup for %(name)s account"
+msgstr ""
+
+#: templates/account/signup.html:16
+msgid "Already have an account?"
+msgstr ""
+
+#: templates/account/signup.html:18
+#, python-format
+msgid ""
+"By clicking Sign up button on this page, you agree to the <a "
+"href=\"%(terms_url)s\" title=\"%(name)s Terms of Use\">Terms of use</a> and "
+"that you have read the %(name)s <a href=\"%(privacy_url)s\" title=\"%(name)s "
+"app privacy policy\">Privacy Policy</a>, including use of cookies."
+msgstr ""
+
+#: templates/account/signup.html:19
+#, python-format
+msgid ""
+"By clicking Sign up button on this page, you agree to the <a "
+"href=\"%(terms_url)s\" target=\"_blank\" rel=\"noopener\" title=\"%(name)s "
+"Terms of Use\">Terms of use</a> and that you have read the %(name)s <a "
+"href=\"%(url)s/auth_privacy.html\" target=\"_blank\" rel=\"noopener\" "
+"title=\"%(name)s Privacy Policy\">Privacy Policy</a>, including use of "
+"cookies."
+msgstr ""
+
+#: templates/account/snippets/already_logged_in.html:5
+#, python-format
+msgid "<strong>Note:</strong> You are already logged in as %(user_display)s."
+msgstr ""
+
+#: templates/account/snippets/bottom_buttons.html:12
+#: templates/base_bundlename.html:46 templates/bundlename_delete.html:22
+#: templates/deactivate_profile.html:29 templates/profile.html:134
+#: templates/profile_account.html:64 templates/profile_addresses.html:120
+#: templates/profile_api.html:151 templates/profile_appearance.html:147
+#: templates/profile_authorize.html:109 templates/profile_link_address.html:65
+#: templates/profile_settings.html:384 templates/snippets/taxprocessing.html:15
+#: templates/snippets/taxprocessing.html:17
+msgid "Back"
+msgstr ""
+
+#: templates/account/verification_sent.html:4
+msgid "Verification sent"
+msgstr ""
+
+#: templates/account/verification_sent.html:5
+msgid "We have sent an email to you for verification."
+msgstr ""
+
+#: templates/account/verification_sent.html:8
+msgid "Verify your email address"
+msgstr ""
+
+#: templates/account/verification_sent.html:11
+msgid ""
+"We have sent an email to you for verification. Follow the link provided to "
+"finalize the signup process. Please contact us if you do not receive it "
+"within a few minutes."
+msgstr ""
+
+#: templates/account_deletion.html:3
+#, python-format
+msgid "%(name)s - Delete your account"
+msgstr ""
+
+#: templates/account_deletion.html:4
+#, python-format
+msgid "How to delete your %(name)s account and its data, and when it is gone."
+msgstr ""
+
+#: templates/account_deletion.html:8 templates/sitemap.html:44
+msgid "Delete your account"
+msgstr ""
+
+#: templates/account_deletion.html:9
+#, python-format
+msgid "On the website and in the %(website_name)s app, the same way."
+msgstr ""
+
+#: templates/account_deletion.html:13
+msgid "How to delete it"
+msgstr ""
+
+#: templates/account_deletion.html:16
+msgid "Sign in."
+msgstr ""
+
+#: templates/account_deletion.html:17
+msgid "Open <strong>Profile</strong>, then <strong>Account</strong>."
+msgstr ""
+
+#: templates/account_deletion.html:18
+msgid ""
+"Choose <strong>Delete account</strong>, enter the characters from the image "
+"and confirm."
+msgstr ""
+
+#: templates/account_deletion.html:20
+msgid ""
+"You are signed out at once, and the account can no longer be used to sign in."
+msgstr ""
+
+#: templates/account_deletion.html:25
+msgid "When it is deleted"
+msgstr ""
+
+#: templates/account_deletion.html:27
+msgid ""
+"The account and all its data are <strong>permanently deleted within 7 days</"
+"strong>. It cannot be restored. Alert notifications stop immediately."
+msgstr ""
+
+#: templates/account_deletion.html:32
+msgid "What is deleted"
+msgstr ""
+
+#: templates/account_deletion.html:35
+msgid "Your account: username, email address and name."
+msgstr ""
+
+#: templates/account_deletion.html:36
+msgid ""
+"The sign-in methods connected to it: email, social accounts and wallet sign-"
+"in."
+msgstr ""
+
+#: templates/account_deletion.html:37
+msgid "Your profile, settings and API token."
+msgstr ""
+
+#: templates/account_deletion.html:38
+msgid "Your bundle names and linked addresses."
+msgstr ""
+
+#: templates/account_deletion.html:39
+msgid "Your alerts and the browsers or devices registered to receive them."
+msgstr ""
+
+#: templates/account_deletion.html:40
+msgid "Your profit and loss settings and the figures you entered."
+msgstr ""
+
+#: templates/account_deletion.html:46
+msgid "What is not deleted"
+msgstr ""
+
+#: templates/account_deletion.html:48
+#, python-format
+msgid ""
+"Algorand addresses and transactions are public on the blockchain. Anyone can "
+"still look them up on %(website_name)s without an account. Routine server "
+"logs are kept for a limited time as part of normal operation."
+msgstr ""
+
+#: templates/account_deletion.html:53
+msgid "Questions"
+msgstr ""
+
+#: templates/account_deletion.html:55
+#, python-format
+msgid ""
+"If you cannot sign in any more and want your account deleted, contact us at "
+"info@%(website_base_domain)s."
+msgstr ""
+
+#: templates/address.html:77 templates/address_dynamic.html:80
+msgid "Total value:"
+msgstr ""
+
+#: templates/address.html:109 templates/address_dynamic.html:104
+#, python-format
+msgid "Open address %(address)s"
+msgstr ""
+
+#: templates/address.html:113 templates/export.html:29
+#, python-format
+msgid "Open address in %(explorer)s"
+msgstr ""
+
+#: templates/address.html:127 templates/address.html:143
+#: templates/address_dynamic.html:127 templates/address_dynamic.html:143
+msgid "Process and show historic data for address(es)"
+msgstr ""
+
+#: templates/address.html:127 templates/address.html:143
+#: templates/address_dynamic.html:127 templates/address_dynamic.html:143
+#: templates/index.html:110
+msgid "Historic data"
+msgstr ""
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Profit and loss ready"
+msgstr ""
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Profit and loss: processing"
+msgstr ""
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Profit and loss"
+msgstr ""
+
+#: templates/address.html:136 templates/address_dynamic.html:136
+msgid "Download processed CSV files"
+msgstr ""
+
+#: templates/address.html:136 templates/address.html:152
+#: templates/address_dynamic.html:136 templates/address_dynamic.html:152
+msgid "CSV export"
+msgstr ""
+
+#: templates/address.html:152 templates/address_dynamic.html:152
+msgid "Download processed CSV file"
+msgstr ""
+
+#: templates/address.html:162 templates/address_dynamic.html:108
+msgid "Online"
+msgstr ""
+
+#: templates/address.html:175 templates/address_dynamic.html:173
+msgid "Priced from direct ALGO pools only."
+msgstr ""
+
+#: templates/address.html:175 templates/address_dynamic.html:173
+msgid "Change"
+msgstr ""
+
+#: templates/address.html:194
+msgid "Balance"
+msgstr ""
+
+#: templates/address.html:198
+msgid "Staked"
+msgstr ""
+
+#: templates/address.html:202 templates/holders.html:38
+msgid "Liquidity"
+msgstr ""
+
+#: templates/address.html:206
+msgid "DeFi"
+msgstr ""
+
+#: templates/address.html:210
+msgid "Stable &amp; wrapped"
+msgstr ""
+
+#: templates/address.html:214
+msgid "NFT estimated"
+msgstr ""
+
+#: templates/address.html:218
+msgid "NFT floor"
+msgstr ""
+
+#: templates/address.html:222
+msgid "Click totals to show charts"
+msgstr ""
+
+#: templates/address.html:256 templates/snippets/dynamic/band.html:84
+msgid "By wallet"
+msgstr ""
+
+#: templates/address.html:263 templates/snippets/dynamic/band.html:90
+msgid "By address"
+msgstr ""
+
+#: templates/address.html:264 templates/snippets/dynamic/band.html:91
+msgid "Download CSV"
+msgstr ""
+
+#: templates/address.html:270
+msgid "Show NFT floor values pie chart"
+msgstr ""
+
+#: templates/address.html:272
+msgid "NFT floor chart"
+msgstr ""
+
+#: templates/address.html:285
+msgid "Filter"
+msgstr ""
+
+#: templates/address.html:289
+msgid "Show total value without NFTs"
+msgstr ""
+
+#: templates/address.html:291
+msgid "Total without NFTs"
+msgstr ""
+
+#: templates/address.html:295 templates/snippets/dynamic/toolbar.html:79
+msgid ""
+"Reload this page about once a minute, waiting for a pause if you are reading"
+msgstr ""
+
+#: templates/address.html:297 templates/snippets/dynamic/toolbar.html:79
+msgid "Auto-refresh"
+msgstr ""
+
+#: templates/address.html:313 templates/snippets/dynamic/toolbar.html:86
+msgid "Replace every figure on this page with dots"
+msgstr ""
+
+#: templates/address.html:315 templates/snippets/dynamic/toolbar.html:86
+msgid "Mask values"
+msgstr ""
+
+#: templates/address.html:317 templates/snippets/dynamic/toolbar.html:88
+msgid "Abbreviate large totals, such as 11.4M"
+msgstr ""
+
+#: templates/address.html:319 templates/snippets/dynamic/toolbar.html:88
+msgid "Short totals"
+msgstr ""
+
+#: templates/address.html:321 templates/snippets/dynamic/toolbar.html:90
+msgid "Show the total in the browser tab"
+msgstr ""
+
+#: templates/address.html:323 templates/snippets/dynamic/toolbar.html:90
+msgid "Total in tab"
+msgstr ""
+
+#: templates/address.html:325 templates/snippets/dynamic/toolbar.html:92
+msgid "Also show the total without borrowed positions"
+msgstr ""
+
+#: templates/address.html:327 templates/snippets/dynamic/toolbar.html:92
+msgid "Without borrows"
+msgstr ""
+
+#: templates/address.html:329 templates/snippets/dynamic/toolbar.html:93
+msgid "Hide assets worth less than this, in ALGO"
+msgstr ""
+
+#: templates/address.html:330 templates/snippets/dynamic/toolbar.html:94
+msgid "Hide under"
+msgstr ""
+
+#: templates/address.html:334 templates/snippets/dynamic/toolbar.html:98
+msgid ""
+"With live refresh, flash a row whose value moves more than this; 0 turns it "
+"off"
+msgstr ""
+
+#: templates/address.html:335
+msgid "Flash moves over"
+msgstr ""
+
+#: templates/address.html:348 templates/address_dynamic.html:255
+msgid "Scroll to top"
+msgstr ""
+
+#: templates/address_dynamic.html:59
+msgid "Portfolio value"
+msgstr ""
+
+#: templates/address_dynamic.html:96
+#, python-format
+msgid "%(total)s %(code)s at %(price)s %(code)s/ALGO"
+msgstr ""
+
+#: templates/address_dynamic.html:99
+msgid "Everything this address holds."
+msgstr ""
+
+#: templates/address_dynamic.html:106
+#, python-format
+msgid "Open %(address)s in the explorer"
+msgstr ""
+
+#: templates/address_dynamic.html:178
+msgid "Your tax report is being processed."
+msgstr ""
+
+#: templates/address_dynamic.html:190
+msgid "Pinned"
+msgstr ""
+
+#: templates/address_dynamic.html:194
+msgid "Drag to reorder. A pin remembers the position, not the number."
+msgstr ""
+
+#: templates/address_dynamic.html:203 templates/snippets/asas.html:23
+msgid "Assets"
+msgstr ""
+
+#: templates/address_dynamic.html:210
+msgid "<b>A venue name</b> leaves the site."
+msgstr ""
+
+#: templates/address_dynamic.html:211
+msgid "<b>A dotted figure</b> opens what it is made of, here on the page."
+msgstr ""
+
+#: templates/address_dynamic.html:212
+msgid "A plain figure is just the figure."
+msgstr ""
+
+#: templates/api/_back_link.html:2
+msgid "&lsaquo; Back"
+msgstr ""
+
+#: templates/appauth/message.html:3
+msgid "App sign-in"
+msgstr ""
+
+#: templates/appauth/message.html:8
+#, python-format
+msgid "Return to the %(website_name)s app"
+msgstr ""
+
+#: templates/appauth/message.html:9
+#, python-format
+msgid ""
+"This page finishes a sign-in inside the %(website_name)s app. Open the app "
+"to continue."
+msgstr ""
+
+#: templates/appauth/message.html:11
+msgid "Too many attempts"
+msgstr ""
+
+#: templates/appauth/message.html:12
+msgid "Wait a minute, then sign in again from the app."
+msgstr ""
+
+#: templates/appauth/message.html:14
+msgid "Sign-in expired"
+msgstr ""
+
+#: templates/appauth/message.html:15
+msgid "Tap the sign-in button again."
+msgstr ""
+
+#: templates/appauth/message.html:17
+msgid "Sign-in did not finish"
+msgstr ""
+
+#: templates/appauth/message.html:18
+#, python-format
+msgid "Go back to the %(website_name)s app and try again."
+msgstr ""
+
+#: templates/appauth/start.html:4
+#, python-format
+msgid "%(name)s - Sign in with %(provider_name)s"
+msgstr ""
+
+#: templates/appauth/start.html:7
+#, python-format
+msgid "Sign in to the %(website_name)s app"
+msgstr ""
+
+#: templates/appauth/start.html:13
+#, python-format
+msgid "Continue with %(provider_name)s"
+msgstr ""
+
+#: templates/assetfeedback/_modal.html:7
+#, python-format
+msgid "Where else can %(name)s be staked?"
+msgstr ""
+
+#: templates/assetfeedback/_modal.html:7
+msgid "Where else can this asset be staked?"
+msgstr ""
+
+#: templates/assetfeedback/_modal.html:8
+#, python-format
+msgid ""
+"Asset %(asset_id)s. If a pool or farm is missing from the Staking line, send "
+"us its link, and we will review it."
+msgstr ""
+
+#: templates/assetfeedback/_modal.html:10
+#, python-format
+msgid "Help evaluate %(name)s"
+msgstr ""
+
+#: templates/assetfeedback/_modal.html:10 templates/snippets/nonval.html:50
+msgid "Help evaluate this asset"
+msgstr ""
+
+#: templates/assetfeedback/_modal.html:11
+#, python-format
+msgid "Asset %(asset_id)s. Tell us what you know, and we will review it."
+msgstr ""
+
+#: templates/assetfeedback/_modal.html:21
+#, python-format
+msgid ""
+"Leave an Algorand address to be considered for community rewards if your "
+"report helps us list a staking option. See our <a class=\"link\" "
+"href=\"%(privacy_url)s#asset-reports\" target=\"_blank\" "
+"rel=\"noopener\">privacy policy</a>."
+msgstr ""
+
+#: templates/assetfeedback/_modal.html:21
+#, python-format
+msgid ""
+"Leave an Algorand address to be considered for community rewards if your "
+"report helps us evaluate this asset. See our <a class=\"link\" "
+"href=\"%(privacy_url)s#asset-reports\" target=\"_blank\" "
+"rel=\"noopener\">privacy policy</a>."
+msgstr ""
+
+#: templates/assetfeedback/_modal.html:22
+msgid "Leave this empty"
+msgstr ""
+
+#: templates/assetfeedback/_modal.html:27
+#: templates/assetfeedback/_thanks.html:7
+#: templates/snippets/modal_confirm.html:16
+msgid "Close"
+msgstr ""
+
+#: templates/assetfeedback/_thanks.html:5
+msgid "Thank you"
+msgstr ""
+
+#: templates/assetfeedback/_thanks.html:6
+msgid "We have your report and will review it."
+msgstr ""
+
+#: templates/base.html:17
+#, python-format
+msgid ""
+"%(name)s evaluates and presents ASA and NFT price information on the "
+"Algorand blockchain. Portfolio Tracker, API and Feature-Driven Development. "
+"Check it out."
+msgstr ""
+
+#: templates/base.html:60
+#, python-format
+msgid "%(name)s home"
+msgstr ""
+
+#: templates/base.html:69 templates/snippets/modal_login.html:58
+#: templates/snippets/modal_login.html:59
+#: templates/snippets/modal_login.html:60
+#: templates/snippets/modal_login.html:61
+#: templates/snippets/modal_login.html:62
+#, python-format
+msgid "%(name)s logo"
+msgstr ""
+
+#: templates/base.html:98
+msgid "Menu"
+msgstr ""
+
+#: templates/base.html:138
+msgid "Portfolio tracking and analytics for the Algorand blockchain."
+msgstr ""
+
+#: templates/base.html:147
+msgid "Footer"
+msgstr ""
+
+#: templates/base.html:151
+msgid "Product"
+msgstr ""
+
+#: templates/base.html:153 templates/features.html:3
+msgid "Features"
+msgstr ""
+
+#: templates/base.html:161
+msgid "App lock"
+msgstr ""
+
+#: templates/base.html:167
+msgid "Explore"
+msgstr ""
+
+#: templates/base.html:169 templates/nft_market.html:5
+#: templates/nft_market.html:11 templates/sitemap.html:36
+msgid "NFT market statistics"
+msgstr ""
+
+#: templates/base.html:170
+msgid "P&L methodology"
+msgstr ""
+
+#: templates/base.html:171
+msgid "FAQ"
+msgstr ""
+
+#: templates/base.html:172 templates/sitemap.html:9
+msgid "Sitemap"
+msgstr ""
+
+#: templates/base.html:177 templates/faq.html:62
+msgid "Developers"
+msgstr ""
+
+#: templates/base.html:180
+msgid "Desk price display"
+msgstr ""
+
+#: templates/base.html:186
+msgid "Token"
+msgstr ""
+
+#: templates/base.html:188
+msgid "Buy ASASTATS"
+msgstr ""
+
+#: templates/base.html:189 templates/sitemap.html:26
+#: templates/tokenomics.html:13
+msgid "Tokenomics"
+msgstr ""
+
+#: templates/base.html:191
+msgid "Pact liquidity"
+msgstr ""
+
+#: templates/base.html:192
+msgid "Tinyman liquidity"
+msgstr ""
+
+#: templates/base.html:198
+msgid "Community"
+msgstr ""
+
+#: templates/base.html:208 templates/base.html:215 templates/sitemap.html:24
+msgid "About"
+msgstr ""
+
+#: templates/base.html:216
+msgid "Privacy"
+msgstr ""
+
+#: templates/base.html:217 templates/disclaimer.html:3
+#: templates/disclaimer.html:8 templates/sitemap.html:40
+#: templates/terms.html:18
+msgid "Disclaimer"
+msgstr ""
+
+#: templates/base_bundlename.html:66 templates/home.html:21
+msgid "Your bundles"
+msgstr ""
+
+#: templates/base_home.html:24 templates/base_profile.html:18
+msgid "Breadcrumb"
+msgstr ""
+
+#: templates/base_profile.html:33
+msgid "Profile sections"
+msgstr ""
+
+#: templates/bundlename_add.html:3 templates/bundlename_add.html:6
+msgid "Add new bundle name"
+msgstr ""
+
+#: templates/bundlename_add.html:4
+msgid "Add new bundle name to your profile."
+msgstr ""
+
+#: templates/bundlename_add.html:7 templates/profile_settings.html:43
+#: templates/profile_settings.html:75 templates/profile_settings.html:100
+#: templates/profile_settings.html:126 templates/profile_settings.html:166
+#: templates/profile_settings.html:234 templates/profile_settings.html:278
+msgid "Save"
+msgstr ""
+
+#: templates/bundlename_add.html:9
+msgid "Add bundle"
+msgstr ""
+
+#: templates/bundlename_delete.html:4
+msgid "Delete bundle name"
+msgstr ""
+
+#: templates/bundlename_delete.html:5
+#, python-format
+msgid "%(bundle)s - delete bundle name from database."
+msgstr ""
+
+#: templates/bundlename_delete.html:13
+#, python-format
+msgid "Delete <strong>%(bundle)s</strong>? This cannot be undone."
+msgstr ""
+
+#: templates/bundlename_delete.html:16
+msgid ""
+"The addresses stay on the chain and can be looked up without this bundle. "
+"What goes is the name, the grouping, and any historic data processed for it."
+msgstr ""
+
+#: templates/bundlename_delete.html:20 templates/bundlename_delete.html:24
+msgid "Delete"
+msgstr ""
+
+#: templates/bundlename_edit.html:5
+#, python-format
+msgid "%(bundle)s - edit bundle name and related addresses."
+msgstr ""
+
+#: templates/bundlename_edit.html:17 templates/home.html:91
+msgid "Created"
+msgstr ""
+
+#: templates/bundlename_edit.html:21 templates/home.html:94
+msgid "Modified"
+msgstr ""
+
+#: templates/bundlename_edit.html:30
+msgid ""
+"Deleting a bundle removes the name and the grouping. The addresses stay on "
+"the chain and can be looked up without it."
+msgstr ""
+
+#: templates/bundlename_edit.html:33
+msgid "Delete bundle"
+msgstr ""
+
+#: templates/bundlename_edit.html:37 templates/profile.html:135
+msgid "Update"
+msgstr ""
+
+#: templates/daovoting/_hash_badge.html:2
+msgid "matches the hash on chain"
+msgstr ""
+
+#: templates/daovoting/_hash_badge.html:2
+msgid "differs from the hash on chain"
+msgstr ""
+
+#: templates/daovoting/_hash_badge.html:2
+msgid "file not published on this site"
+msgstr ""
+
+#: templates/daovoting/_hash_badge.html:2
+msgid "no hash on chain yet"
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:3
+msgid "Your seat"
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:6
+#, python-format
+msgid ""
+"None of the Algorand addresses linked to your profile holds a governor seat. "
+"<a href=\"%(url1)s\" class=\"link\">Your linked addresses</a>"
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:9
+msgid ""
+"Weight is min(votes × 1 ASASTATS, the lowest ASASTATS on the seat address "
+"while voting is open), known after voting ends. The vote is an application "
+"call signed by the seat's own account. Connect the wallet that holds it, "
+"then pick an option. You can change your vote until voting ends."
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:11
+msgid ""
+"This session runs on TestNet. Switch your wallet app to TestNet before you "
+"connect (Pera: Settings → Developer Settings → Node Settings → TestNet; "
+"Defly: More → Preferences → Advanced → Developer mode Enabled), otherwise it "
+"refuses to sign with \"invalid testnet genesis\". If it still refuses, click "
+"Disconnect and connect again."
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:22
+#: templates/daovoting/governors.html:20 templates/daovoting/session.html:69
+msgid "Votes"
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:23 templates/daovoting/session.html:69
+msgid "Lowest ASASTATS"
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:23
+msgid "Lowest ASASTATS so far"
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:23
+msgid "not measured yet"
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:24 templates/daovoting/session.html:56
+#: templates/daovoting/session.html:69
+msgid "Weight"
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:24
+msgid "known after voting ends"
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:24
+#, python-format
+msgid "at most %(weight)s"
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:25
+msgid "Your vote"
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:25 templates/daovoting/session.html:59
+#: templates/daovoting/session.html:75
+#, python-format
+msgid "Option %(option)s"
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:25 templates/daovoting/session.html:75
+msgid "not voted"
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:27
+msgid ""
+"The lowest amount is below what this seat's votes allow, so its weight is "
+"that amount. Keep the ASASTATS on the seat address until voting ends."
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:27
+msgid ""
+"The lowest amount so far is below what this seat's votes allow, so its "
+"weight is that amount. Keep the ASASTATS on the seat address until voting "
+"ends."
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:30
+msgid "Where the lowest amount was found"
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:30
+msgid "(so far)"
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:38
+#, python-format
+msgid "Option %(index)s (your vote)"
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:38
+#, python-format
+msgid "Change to Option %(index)s"
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:38
+#, python-format
+msgid "Vote Option %(index)s"
+msgstr ""
+
+#: templates/daovoting/_vote_panel.html:42
+msgid "Voting has not started yet."
+msgstr ""
+
+#: templates/daovoting/governors.html:4 templates/daovoting/governors.html:9
+msgid "DAO governors"
+msgstr ""
+
+#: templates/daovoting/governors.html:5
+msgid "ASA Stats DAO governor seats: votes and participation"
+msgstr ""
+
+#: templates/daovoting/governors.html:10
+msgid "Every seat with votes in the Permission dApp"
+msgstr ""
+
+#: templates/daovoting/governors.html:13 templates/daovoting/session.html:14
+msgid "All sessions"
+msgstr ""
+
+#: templates/daovoting/governors.html:15 templates/daovoting/index.html:15
+msgid "Voting is not available on this site yet."
+msgstr ""
+
+#: templates/daovoting/governors.html:17
+#, python-format
+msgid "%(n)s seat"
+msgid_plural "%(n)s seats"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/daovoting/governors.html:17
+#, python-format
+msgid "%(n)s session"
+msgid_plural "%(n)s sessions"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/daovoting/governors.html:17
+#, python-format
+msgid "%(seats_text)s, %(sessions_text)s."
+msgstr ""
+
+#: templates/daovoting/governors.html:20 templates/daovoting/session.html:69
+msgid "Seat"
+msgstr ""
+
+#: templates/daovoting/governors.html:20
+msgid "Voted in"
+msgstr ""
+
+#: templates/daovoting/governors.html:26
+#, python-format
+msgid "%(voted)s of %(total)s"
+msgstr ""
+
+#: templates/daovoting/governors.html:26
+msgid "not voted yet"
+msgstr ""
+
+#: templates/daovoting/governors.html:29 templates/daovoting/session.html:80
+msgid "No seat has votes."
+msgstr ""
+
+#: templates/daovoting/index.html:5 templates/daovoting/index.html:10
+msgid "DAO voting"
+msgstr ""
+
+#: templates/daovoting/index.html:6
+msgid "ASA Stats DAO voting sessions: proposals, totals, turnout and quorum"
+msgstr ""
+
+#: templates/daovoting/index.html:11
+#, python-format
+msgid "Sessions of the %(website_name)s DAO, read from the Voting dApp"
+msgstr ""
+
+#: templates/daovoting/index.html:17
+#, python-format
+msgid "Voting dApp %(app_id)s on %(network)s, round %(current_round)s."
+msgstr ""
+
+#: templates/daovoting/index.html:17
+#, python-format
+msgid "Voting dApp %(app_id)s on %(network)s."
+msgstr ""
+
+#: templates/daovoting/index.html:17 templates/daovoting/session.html:14
+msgid "Governors"
+msgstr ""
+
+#: templates/daovoting/index.html:19
+msgid "No voting session has been created yet."
+msgstr ""
+
+#: templates/daovoting/index.html:25 templates/daovoting/session.html:10
+#, python-format
+msgid "Session %(id)s"
+msgstr ""
+
+#: templates/daovoting/index.html:27
+#, python-format
+msgid "%(voters)s seat voted; weights are known after voting ends."
+msgid_plural "%(voters)s seats voted; weights are known after voting ends."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/daovoting/index.html:28
+#, python-format
+msgid ""
+"%(voters)s of %(seats)s seats voted; at most %(turnout)s of %(possible)s "
+"possible weight (%(share)s %%)."
+msgstr ""
+
+#: templates/daovoting/index.html:28 templates/daovoting/session.html:51
+#, python-format
+msgid ""
+"%(voters)s of %(seats)s seats voted; %(turnout)s of %(possible)s possible "
+"weight (%(share)s %%)."
+msgstr ""
+
+#: templates/daovoting/index.html:29
+#, python-format
+msgid "Quorum %(quorum)s: %(quorum_share)s %% reached."
+msgstr ""
+
+#: templates/daovoting/index.html:31 templates/daovoting/session.html:51
+msgid "No quorum."
+msgstr ""
+
+#: templates/daovoting/index.html:33 templates/daovoting/index.html:34
+#: templates/daovoting/index.html:35 templates/daovoting/session.html:18
+#: templates/daovoting/session.html:19 templates/daovoting/session.html:20
+#, python-format
+msgid "%(rounds)s round"
+msgid_plural "%(rounds)s rounds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/daovoting/index.html:33 templates/daovoting/index.html:34
+#: templates/daovoting/index.html:35 templates/daovoting/session.html:18
+#: templates/daovoting/session.html:19 templates/daovoting/session.html:20
+#, python-format
+msgid "about %(days)s days"
+msgstr ""
+
+#: templates/daovoting/index.html:33 templates/daovoting/session.html:18
+#, python-format
+msgid "Voting starts in %(rounds_text)s (%(days_text)s)."
+msgstr ""
+
+#: templates/daovoting/index.html:34 templates/daovoting/session.html:19
+#, python-format
+msgid "Voting ends in %(rounds_text)s (%(days_text)s)."
+msgstr ""
+
+#: templates/daovoting/index.html:35
+#, python-format
+msgid ""
+"Weights under review; sealing possible in %(rounds_text)s (%(days_text)s)."
+msgstr ""
+
+#: templates/daovoting/session.html:5
+#, python-format
+msgid "%(name)s - DAO voting session %(id)s"
+msgstr ""
+
+#: templates/daovoting/session.html:6
+#, python-format
+msgid ""
+"ASA Stats DAO voting session %(id)s: proposal, options, totals and ballots"
+msgstr ""
+
+#: templates/daovoting/session.html:16
+msgid "Rounds"
+msgstr ""
+
+#: templates/daovoting/session.html:17
+#, python-format
+msgid ""
+"Voting from round %(start)s to round %(end)s; the weights can be sealed from "
+"round %(seal)s; now round %(current_round)s."
+msgstr ""
+
+#: templates/daovoting/session.html:17
+#, python-format
+msgid ""
+"Voting from round %(start)s to round %(end)s; the weights can be sealed from "
+"round %(seal)s."
+msgstr ""
+
+#: templates/daovoting/session.html:20
+#, python-format
+msgid ""
+"Review of the weights: sealing possible in %(rounds_text)s (%(days_text)s)."
+msgstr ""
+
+#: templates/daovoting/session.html:22
+msgid "Proposal"
+msgstr ""
+
+#: templates/daovoting/session.html:24
+#, python-format
+msgid "sha256 on chain: %(proposal_hash)s"
+msgstr ""
+
+#: templates/daovoting/session.html:27
+msgid "The proposal file as published"
+msgstr ""
+
+#: templates/daovoting/session.html:30
+msgid "How weights are counted"
+msgstr ""
+
+#: templates/daovoting/session.html:31
+msgid ""
+"A seat's weight is the smaller of its votes × 1 ASASTATS and the lowest "
+"ASASTATS it held on the seat address while voting was open (mainnet "
+"holdings, at the same times as this session's rounds)."
+msgstr ""
+
+#: templates/daovoting/session.html:31
+msgid ""
+"A seat's weight is the smaller of its votes × 1 ASASTATS and the lowest "
+"ASASTATS it held on the seat address while voting was open."
+msgstr ""
+
+#: templates/daovoting/session.html:31
+msgid ""
+"Buying during voting adds nothing; selling or moving ASASTATS off the seat "
+"address lowers the weight. The weights are written after voting ends, "
+"reviewed, and then sealed."
+msgstr ""
+
+#: templates/daovoting/session.html:32
+#, python-format
+msgid "Quorum %(quorum)s"
+msgstr ""
+
+#: templates/daovoting/session.html:32
+msgid "No quorum"
+msgstr ""
+
+#: templates/daovoting/session.html:32
+#, python-format
+msgid "an option wins with more than %(threshold)s of the votes cast."
+msgstr ""
+
+#: templates/daovoting/session.html:32
+#, python-format
+msgid ""
+"an option wins with more than %(threshold)s of the votes cast for options "
+"other than Abstain. Option %(abstain)s (Abstain) counts toward the turnout "
+"and the quorum but cannot win."
+msgstr ""
+
+#: templates/daovoting/session.html:32
+#, python-format
+msgid ""
+"an option wins with more than %(threshold)s of the votes cast for options "
+"other than Abstain. Option %(abstain)s (Abstain) counts toward the turnout "
+"but cannot win."
+msgstr ""
+
+#: templates/daovoting/session.html:33
+msgid "Final weights"
+msgstr ""
+
+#: templates/daovoting/session.html:35
+#, python-format
+msgid "sha256 on chain: %(final_hash)s"
+msgstr ""
+
+#: templates/daovoting/session.html:36
+msgid "The final file as published"
+msgstr ""
+
+#: templates/daovoting/session.html:37
+#, python-format
+msgid ""
+"Weights so far: lowest amounts up to mainnet round %(round)s (%(time)s). "
+"They can only go down until voting ends."
+msgstr ""
+
+#: templates/daovoting/session.html:37
+#, python-format
+msgid ""
+"Weights so far: lowest amounts up to mainnet round %(round)s. They can only "
+"go down until voting ends."
+msgstr ""
+
+#: templates/daovoting/session.html:37
+msgid "The file"
+msgstr ""
+
+#: templates/daovoting/session.html:40
+msgid ""
+"Governors: sign in to vote here with a linked seat. Any wallet can also call "
+"the Voting dApp directly; that vote counts the same."
+msgstr ""
+
+#: templates/daovoting/session.html:45
+msgid "Totals"
+msgstr ""
+
+#: templates/daovoting/session.html:47
+#, python-format
+msgid ""
+"%(voters)s seat voted. Weights are known after voting ends, or once weights "
+"so far are published."
+msgid_plural ""
+"%(voters)s seats voted. Weights are known after voting ends, or once weights "
+"so far are published."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/daovoting/session.html:47
+#, python-format
+msgid "%(voters)s seat voted. Weights are known after voting ends."
+msgid_plural "%(voters)s seats voted. Weights are known after voting ends."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/daovoting/session.html:49
+msgid ""
+"At most: these totals use the lowest amounts so far, which can only go down."
+msgstr ""
+
+#: templates/daovoting/session.html:50
+#, python-format
+msgid "Final amounts written for %(weighed)s of %(voters)s voter."
+msgid_plural "Final amounts written for %(weighed)s of %(voters)s voters."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/daovoting/session.html:51
+#, python-format
+msgid "Quorum %(share)s %% reached."
+msgstr ""
+
+#: templates/daovoting/session.html:56 templates/daovoting/session.html:69
+msgid "Option"
+msgstr ""
+
+#: templates/daovoting/session.html:56 templates/holders.html:38
+msgid "Share"
+msgstr ""
+
+#: templates/daovoting/session.html:59
+msgid "(Abstain)"
+msgstr ""
+
+#: templates/daovoting/session.html:59
+msgid "winner"
+msgstr ""
+
+#: templates/daovoting/session.html:65
+msgid "Ballots"
+msgstr ""
+
+#: templates/daovoting/session.html:66
+msgid ""
+"Weight is min(votes × 1,000,000, lowest ASASTATS). Until a seat's final "
+"amount is written it uses the lowest amount so far, as an upper bound; for a "
+"seat that has not voted it is the weight it would have."
+msgstr ""
+
+#: templates/daovoting/session.html:77
+msgid "at most"
+msgstr ""
+
+#: templates/deactivate_profile.html:4 templates/deactivate_profile.html:24
+#: templates/deactivate_profile.html:34 templates/profile_account.html:51
+#: templates/profile_account.html:59
+msgid "Delete account"
+msgstr ""
+
+#: templates/deactivate_profile.html:7
+msgid ""
+"\n"
+"    To delete your account you must enter the characters from the image. If "
+"you can't recognize provided characters try another combination by "
+"refreshing the page.\n"
+msgstr ""
+
+#: templates/deactivate_profile.html:21
+msgid ""
+"After you submit this form you are signed out and your account is closed. "
+"The account and all its data are permanently deleted within 7 days and "
+"cannot be restored."
+msgstr ""
+
+#: templates/desk_display.html:3 templates/desk_display.html:8
+msgid "A desk price display"
+msgstr ""
+
+#: templates/desk_display.html:4
+msgid ""
+"Build a small wifi display that shows an Algorand asset's price from ASA "
+"Stats' free price endpoints."
+msgstr ""
+
+#: templates/desk_display.html:9
+msgid ""
+"A small screen on your desk or shelf that shows one asset's price, powered "
+"by ASA Stats."
+msgstr ""
+
+#: templates/desk_display.html:13
+msgid "Ready-made firmware already exists"
+msgstr ""
+
+#: templates/desk_display.html:14
+#, python-format
+msgid ""
+"Our community member <strong>@dragmz</strong> has built firmware for such a "
+"display. Before you write your own, ask about it in the <a class=\"link font-"
+"medium\" href=\"https://discord.com/"
+"channels/906917846754418770/1327626448290316371\" target=\"_blank\" "
+"rel=\"noopener\">#gadgets channel</a> of our Discord (not a member yet? <a "
+"class=\"link\" href=\"https://discord.gg/%(discord_invite)s\" "
+"target=\"_blank\" rel=\"noopener\">join here</a> first)."
+msgstr ""
+
+#: templates/desk_display.html:18
+msgid "What you need"
+msgstr ""
+
+#: templates/desk_display.html:20
+msgid ""
+"Any board that can join a wifi network, make an HTTPS request and drive a "
+"small screen. ESP32 boards with a built-in TFT or e-paper display are the "
+"common choice and cost little. A Raspberry Pi with a small display works too."
+msgstr ""
+
+#: templates/desk_display.html:21
+msgid ""
+"ASA Stats does not sell hardware. Builders help each other in #gadgets; this "
+"page lists the two addresses your display reads and the limits that apply."
+msgstr ""
+
+#: templates/desk_display.html:24
+msgid "The current price"
+msgstr ""
+
+#: templates/desk_display.html:26
+msgid ""
+"No key and no account are needed. Ask for one asset, or for up to 100 "
+"separated by commas, in ALGO (<code>0</code>) or in USDC (<code>31566704</"
+"code>):"
+msgstr ""
+
+#: templates/desk_display.html:27
+msgid ""
+"https://www.asastats.com/api/vestige/assets/price?asset_ids=393537671&amp;"
+"denominating_asset_id=31566704"
+msgstr ""
+
+#: templates/desk_display.html:28
+msgid ""
+"The answer is a list with one object per asset. Read <code>price</code> from "
+"it:"
+msgstr ""
+
+#: templates/desk_display.html:29
+msgid ""
+"[{\"network_id\": 0, \"asset_id\": 393537671, \"denominating_asset_id\": "
+"31566704, \"price\": 0.0123, \"confidence\": 1.0, \"total_lockup\": "
+"123456.7}]"
+msgstr ""
+
+#: templates/desk_display.html:30
+msgid ""
+"An asset with no price answers <code>0</code> for both <code>price</code> "
+"and <code>confidence</code>; show a dash rather than zero."
+msgstr ""
+
+#: templates/desk_display.html:33
+msgid "A small chart"
+msgstr ""
+
+#: templates/desk_display.html:35
+msgid ""
+"The daily candles of the last 30 days, also free, for a sparkline or the 24 "
+"hour change. Use <code>quote=usd</code>, <code>algo</code> or <code>eur</"
+"code>:"
+msgstr ""
+
+#: templates/desk_display.html:36
+msgid "https://www.asastats.com/api/v2/prices/393537671/daily/?quote=usd"
+msgstr ""
+
+#: templates/desk_display.html:39
+msgid "How often to ask"
+msgstr ""
+
+#: templates/desk_display.html:42
+msgid ""
+"Each address allows 60 requests a minute from one IP address. A display that "
+"asks once a minute uses one of them."
+msgstr ""
+
+#: templates/desk_display.html:43
+msgid ""
+"Prices change every few seconds at most, so once a minute, or every 5 or 10 "
+"minutes, is plenty. Ask for the daily candles once an hour."
+msgstr ""
+
+#: templates/desk_display.html:44
+msgid ""
+"When an answer is not 200, keep showing the last price with its time, and "
+"try again at the next interval."
+msgstr ""
+
+#: templates/desk_display.html:48
+msgid "Credit"
+msgstr ""
+
+#: templates/desk_display.html:50
+msgid ""
+"Show \"Powered by ASA Stats\" somewhere on the screen or the case. If you "
+"build one, show it in <a class=\"link\" href=\"https://discord.com/"
+"channels/906917846754418770/1327626448290316371\" target=\"_blank\" "
+"rel=\"noopener\">#gadgets</a>: we would like to see it."
+msgstr ""
+
+#: templates/disclaimer.html:4
+#, python-format
+msgid ""
+"Disclaimer for the %(url)s website. %(name)s is not liable for any loss of "
+"use, loss of profits, or in any way connected with the use of the website."
+msgstr ""
+
+#: templates/disclaimer.html:9
+#, python-format
+msgid ""
+"The terms on which %(website_name)s publishes information, and the limits of "
+"what it promises."
+msgstr ""
+
+#: templates/disclaimer.html:14
+msgid "Warranty Disclaimer"
+msgstr ""
+
+#: templates/disclaimer.html:16
+#, python-format
+msgid ""
+"The information provided by %(website_name)s on <a class=\"link link-hover\" "
+"href=\"%(website_url)s\" target=\"_blank\" rel=\"noopener\" "
+"title=\"%(website_name)s website\">%(website_url)s</a> (the \"Site\"') is "
+"for general informational purposes only. All information on the Site is "
+"provided in good faith, however %(website_name)s makes no representation or "
+"warranty of any kind, express or implied regarding the accuracy, adequacy, "
+"validity, reliability, availability or completeness of any information on "
+"the Site."
+msgstr ""
+
+#: templates/disclaimer.html:21
+msgid "No Responsibility Disclaimer"
+msgstr ""
+
+#: templates/disclaimer.html:23
+#, python-format
+msgid ""
+"%(website_name)s is not liable for any damages arising from the use of or "
+"inability to use this Site or any material contained in it, or from any "
+"action or decision taken as a result of using the Site."
+msgstr ""
+
+#: templates/disclaimer.html:24
+#, python-format
+msgid ""
+"This Site offers links to other sites thereby enabling you to leave this "
+"Site and go directly to the linked site. %(website_name)s is not responsible "
+"for the content of any linked site or any link in a linked site. The links "
+"are provided to assist visitors to the Information presented on "
+"%(website_name)s Site and the inclusion of a link does not imply that "
+"%(website_name)s endorses or has approved the linked site."
+msgstr ""
+
+#: templates/disclaimer.html:29
+msgid "Investment Disclaimer"
+msgstr ""
+
+#: templates/disclaimer.html:31
+#, python-format
+msgid ""
+"Nothing provided by %(website_name)s constitutes an investment "
+"recommendation, nor should any data or Content published by %(website_name)s "
+"be relied upon for any investment activities."
+msgstr ""
+
+#: templates/disclaimer.html:32
+#, python-format
+msgid ""
+"%(website_name)s strongly recommends that you perform your own independent "
+"research and/or speak with a qualified investment professional before making "
+"any financial decisions."
+msgstr ""
+
+#: templates/disclaimer.html:37
+msgid "No Guarantee Disclaimer"
+msgstr ""
+
+#: templates/disclaimer.html:39
+#, python-format
+msgid ""
+"%(website_name)s maintains the Site to enhance public access to price "
+"information for every ASA on the Algorand blockchain."
+msgstr ""
+
+#: templates/disclaimer.html:40
+msgid ""
+"This is a service that is continually under development. While we try to "
+"keep the information timely and accurate, we make no guarantees. We will "
+"make an effort to correct errors brought to our attention."
+msgstr ""
+
+#: templates/disclaimer.html:45
+msgid "Fair Use Notice"
+msgstr ""
+
+#: templates/disclaimer.html:47
+msgid ""
+"The Site may contain copyrighted material whose use has not been "
+"specifically authorized by the copyright owner."
+msgstr ""
+
+#: templates/disclaimer.html:48
+#, python-format
+msgid ""
+"%(website_name)s is making this information available in our efforts to "
+"advance the understanding of ASA price information on the Algorand "
+"blockchain. %(website_name)s believes that this constitutes a \"fair use\" "
+"of the copyrighted material as provided for in section 107 of the US "
+"Copyright Law. If your copyrighted material appears on the Site and you "
+"disagree with our assessment that it constitutes \"fair use\", contact us."
+msgstr ""
+
+#: templates/disclaimer.html:53
+msgid "Privacy Policy and Terms of Use"
+msgstr ""
+
+#: templates/disclaimer.html:55
+#, python-format
+msgid ""
+"Please read and confirm that our <a class=\"link link-hover\" "
+"href=\"%(privacy_url)s\" title=\"%(name)s app privacy policy\">Privacy "
+"Policy</a> and <a class=\"link link-hover\" href=\"%(url)s/auth_terms.html\" "
+"target=\"_blank\" rel=\"noopener\" title=\"%(name)s Terms of Use\">Terms of "
+"Use</a> are in accordance with your usage of our site."
+msgstr ""
+
+#: templates/disclaimer.html:55
+#, python-format
+msgid ""
+"Please read and confirm that our <a class=\"link link-hover\" href=\"%(url)s/"
+"auth_privacy.html\" target=\"_blank\" rel=\"noopener\" title=\"%(name)s "
+"Privacy Policy\">Privacy Policy</a> and <a class=\"link link-hover\" "
+"href=\"%(url)s/auth_terms.html\" target=\"_blank\" rel=\"noopener\" "
+"title=\"%(name)s Terms of Use\">Terms of Use</a> are in accordance with your "
+"usage of our site."
+msgstr ""
+
+#: templates/export.html:22
+msgid "Export to CSV"
+msgstr ""
+
+#: templates/export.html:25
+#, python-format
+msgid "CSV report for address %(addr)s"
+msgstr ""
+
+#: templates/faq.html:3
+msgid "ASA Stats - FAQ page"
+msgstr ""
+
+#: templates/faq.html:4
+msgid "Frequently asked questions about ASA Stats project and ASASTATS token."
+msgstr ""
+
+#: templates/faq.html:8
+msgid "Frequently Asked Questions"
+msgstr ""
+
+#: templates/faq.html:12
+msgid "General Users"
+msgstr ""
+
+#: templates/faq.html:15
+msgid "What is ASA Stats?"
+msgstr ""
+
+#: templates/faq.html:16
+msgid ""
+"ASA Stats is a <strong>real-time portfolio tracker</strong> for all Algorand "
+"Standard Assets (ASAs) and NFTs. It calculates live valuations, tracks "
+"assets across wallets, DeFi platforms, and smart contracts, and supports "
+"analytics via API and mobile apps."
+msgstr ""
+
+#: templates/faq.html:19
+msgid "Is ASA Stats free?"
+msgstr ""
+
+#: templates/faq.html:20
+msgid ""
+"Yes. Basic portfolio tracking is always free — no login or wallet connection "
+"is required. Premium features are available via <strong>subscription</"
+"strong>."
+msgstr ""
+
+#: templates/faq.html:23
+msgid "Do I need to connect my wallet?"
+msgstr ""
+
+#: templates/faq.html:24
+msgid ""
+"No. Simply enter any Algorand address or .algo domain to start tracking. "
+"Wallet connection is required for <strong>subscription payments</strong>, "
+"<strong>governance</strong>, and <strong>accessing advanced user "
+"functionalities</strong>."
+msgstr ""
+
+#: templates/faq.html:24
+msgid ""
+"No. Simply enter any Algorand address or .algo domain to start tracking. "
+"Wallet connection is required for <strong>governance</strong> and "
+"<strong>accessing advanced user functionalities</strong>."
+msgstr ""
+
+#: templates/faq.html:27
+msgid "What are “bundles”?"
+msgstr ""
+
+#: templates/faq.html:28
+msgid ""
+"Bundles let you <strong>group multiple addresses</strong> into one portfolio "
+"view. You can create and name bundles (e.g. “My Wallets”, “NFT Treasury”) "
+"and track them as one unit. Bundle limits depend on your subscription tier."
+msgstr ""
+
+#: templates/faq.html:33
+msgid "Token Holders"
+msgstr ""
+
+#: templates/faq.html:36
+msgid "What is the ASASTATS token used for?"
+msgstr ""
+
+#: templates/faq.html:37
+msgid ""
+"ASASTATS (Asset ID: 393537671) is the platform’s utility token. It’s used to:"
+msgstr ""
+
+#: templates/faq.html:39
+msgid "Pay for subscriptions"
+msgstr ""
+
+#: templates/faq.html:40
+msgid "Unlock premium features and API access"
+msgstr ""
+
+#: templates/faq.html:41
+msgid "Stake for DAO governance (note: DAO access is currently closed)"
+msgstr ""
+
+#: templates/faq.html:42
+msgid "Earn in the community rewards program"
+msgstr ""
+
+#: templates/faq.html:46
+msgid "Is the DAO live?"
+msgstr ""
+
+#: templates/faq.html:47
+msgid ""
+"Yes. The ASA Stats DAO is active and manages treasury access and "
+"permissions. <strong>DAO membership is currently closed</strong> — it was "
+"issued to those who staked 500,000 ASASTATS over a 10-month period."
+msgstr ""
+
+#: templates/faq.html:50
+msgid "Can I still become a governor?"
+msgstr ""
+
+#: templates/faq.html:51
+msgid ""
+"Not currently. Per the <a href=\"https://medium.com/@asastats/dao-"
+"subscription-and-governance-staking-updates-c2d3244f4c03\" target=\"_blank\" "
+"rel=\"noopener\" title=\"Read the Medium article\">New DAO Seat Model</a>, "
+"new seats can only be created via DAO vote. You can still access full "
+"functionality by subscribing to the <strong>Cluster tier</strong>."
+msgstr ""
+
+#: templates/faq.html:55
+msgid "Where can I buy ASASTATS?"
+msgstr ""
+
+#: templates/faq.html:56
+msgid ""
+"You can swap for ASASTATS on Algorand DEXs like <a href=\"https://app.pact."
+"fi/swap?pair=ALGO:0/ASA+STATS+TOKEN:393537671\" target=\"_blank\" "
+"rel=\"noopener\" title=\"Buy ASASTATS on Pact\">Pact</a> or <a "
+"href=\"https://app.tinyman.org/swap?asset_in=0&asset_out=393537671\" "
+"target=\"_blank\" rel=\"noopener\" title=\"Buy ASASTATS on "
+"Tinyman\">Tinyman</a>."
+msgstr ""
+
+#: templates/faq.html:65
+msgid "Is there an API?"
+msgstr ""
+
+#: templates/faq.html:66
+msgid ""
+"Yes. ASA Stats provides a robust v2 <strong>API</strong> for querying ASA/"
+"NFT valuations, wallet holdings, and bundle data."
+msgstr ""
+
+#: templates/faq.html:67
+#, python-format
+msgid ""
+"📘 Explore → <a href=\"%(website_url)s/api/v2/schema/swagger-ui/\" "
+"target=\"_blank\" rel=\"noopener\" title=\"Visit Swagger UI index page of "
+"the ASA Stats API\">Swagger UI</a> → <a href=\"%(website_url)s/api/v2/schema/"
+"redoc/\" target=\"_blank\" rel=\"noopener\" title=\"Visit Redoc index page "
+"of the ASA Stats API\">Redoc</a>"
+msgstr ""
+
+#: templates/faq.html:70
+msgid "Can I build a desk price display?"
+msgstr ""
+
+#: templates/faq.html:71
+#, python-format
+msgid ""
+"Yes. A small wifi screen can show an asset's price from our <strong>free "
+"price endpoints</strong>, with no key. Community member @dragmz has already "
+"built firmware for one. See the <a href=\"%(url1)s\" title=\"How to build a "
+"desk price display\">desk price display how-to</a>."
+msgstr ""
+
+#: templates/faq.html:74
+msgid "How do I get an API key?"
+msgstr ""
+
+#: templates/faq.html:75
+msgid ""
+"Subscribe at the <strong>Asastatser tier</strong> or higher, or become a DAO "
+"governor."
+msgstr ""
+
+#: templates/faq.html:76
+msgid ""
+"Once subscribed, log in and your <strong>API key is auto-generated</strong> "
+"based on your wallet’s permissions."
+msgstr ""
+
+#: templates/faq.html:79
+msgid "Can I publish widgets or apps?"
+msgstr ""
+
+#: templates/faq.html:80
+msgid ""
+"Yes. <strong>Professional</strong> and <strong>Cluster</strong> tier users "
+"can create and submit custom widgets to integrate into ASA Stats. Approved "
+"widgets may be listed and rewarded via DAO grants or community incentives."
+msgstr ""
+
+#: templates/faq.html:85
+msgid "Subscriptions & Access"
+msgstr ""
+
+#: templates/faq.html:88
+msgid "How are subscriptions handled?"
+msgstr ""
+
+#: templates/faq.html:90
+msgid ""
+"Subscriptions are managed through <strong>Subtopia smart contracts</strong> "
+"on-chain, and your wallet’s permission level is updated automatically."
+msgstr ""
+
+#: templates/faq.html:92
+msgid ""
+"Subscriptions are powered by <strong>ASASTATS tokens</strong> and managed "
+"through <strong>Subtopia smart contracts</strong> on-chain."
+msgstr ""
+
+#: templates/faq.html:93
+msgid ""
+"Once you pay for a tier, your wallet’s permission level is automatically "
+"updated."
+msgstr ""
+
+#: templates/faq.html:95
+#, python-format
+msgid ""
+"📘 View <a href=\"%(website_url)s/subscriptions/\" target=\"_blank\" "
+"rel=\"noopener\" title=\"Visit ASA Stats subscriptions page\">Subscription "
+"Plans</a>"
+msgstr ""
+
+#: templates/faq.html:99
+msgid "Can I upgrade or cancel my subscription?"
+msgstr ""
+
+#: templates/faq.html:100
+msgid ""
+"Yes. Subscriptions are month-to-month. Cancel or upgrade anytime by stopping "
+"payment or selecting a higher tier."
+msgstr ""
+
+#: templates/faq.html:104
+msgid "I’m stuck or found a bug. What should I do?"
+msgstr ""
+
+#: templates/faq.html:106
+msgid ""
+"First, check <a href=\"https://github.com/asastats/channel/issues\" "
+"target=\"_blank\" rel=\"noopener\" title=\"Visit issues section in our "
+"GitHub\">GitHub Issues</a> to see if it’s known"
+msgstr ""
+
+#: templates/faq.html:107
+#, python-format
+msgid ""
+"If not, create a new issue or ask in our <a href=\"https://discord.gg/"
+"Vjx7w7pAC7\" target=\"_blank\" rel=\"noopener\" title=\"Open ASA Stats "
+"Discord channel\">Discord</a>, <a href=\"https://www.reddit.com/r/"
+"%(subreddit_name)s\" target=\"_blank\" rel=\"noopener\" title=\"Visit "
+"%(website_name)s subreddit\">Reddit</a>, or <a href=\"https://x.com/"
+"%(x_handle)s\" target=\"_blank\" rel=\"noopener\" title=\"Go to the "
+"%(website_name)s X profile page\">ping us on X</a>."
+msgstr ""
+
+#: templates/faq.html:108
+msgid ""
+"Verified bugs and helpful contributions may earn <strong>token rewards</"
+"strong> from the community pool"
+msgstr ""
+
+#: templates/features.html:4 templates/features.html:9
+msgid "Tools for Tracking, Evaluating, and Acting on Your Algorand Portfolio"
+msgstr ""
+
+#: templates/features.html:8
+#, python-format
+msgid "%(website_name)s Features"
+msgstr ""
+
+#: templates/features.html:12
+#, python-format
+msgid ""
+"%(website_name)s tracks and values ASA and NFT holdings on Algorand: wallet "
+"balances, liquidity pools, staking, lending and other DeFi positions. "
+"Charts, exports, trading widgets and an API are built on the same figures."
+msgstr ""
+
+#: templates/features.html:13
+msgid "Live Features"
+msgstr ""
+
+#: templates/features.html:14
+msgid "These work today. Some need a subscription tier, named in each section."
+msgstr ""
+
+#: templates/features.html:15
+msgid "Portfolio Tracker"
+msgstr ""
+
+#: templates/features.html:18
+msgid "View full ASA & NFT holdings for any <strong>Algorand address</strong>"
+msgstr ""
+
+#: templates/features.html:19
+msgid ""
+"Track values in <strong>ALGO, USD or EUR</strong>: choose your currency in "
+"your profile, and the address pages, history, profit and loss, alerts and "
+"CSV export all follow it (EUR at the European Central Bank's daily rate)"
+msgstr ""
+
+#: templates/features.html:20
+msgid ""
+"<strong>Wallets, liquidity pools, staked funds</strong> and other positions "
+"on one page"
+msgstr ""
+
+#: templates/features.html:23
+msgid "User Bundles"
+msgstr ""
+
+#: templates/features.html:26
+msgid ""
+"Combine multiple addresses (or .algo names) into one <strong>portfolio view</"
+"strong>"
+msgstr ""
+
+#: templates/features.html:27
+msgid "Up to 38 bundles on the Cluster tier; free users always get 3"
+msgstr ""
+
+#: templates/features.html:30
+msgid "Real-Time ASA & NFT Valuation"
+msgstr ""
+
+#: templates/features.html:33
+msgid "Live prices from <strong>DEXs such as Tinyman, Pact and Humble</strong>"
+msgstr ""
+
+#: templates/features.html:34
+msgid "Swaps, vaults and liquidity pools counted in the same portfolio"
+msgstr ""
+
+#: templates/features.html:35
+msgid ""
+"<strong>NFTs grouped by collection</strong>, with floor and estimated value"
+msgstr ""
+
+#: templates/features.html:38
+msgid "Price History"
+msgstr ""
+
+#: templates/features.html:41
+msgid ""
+"A <strong>price chart in every asset row</strong> of an address page: the "
+"last 7 days hourly or the last year daily, in your currency"
+msgstr ""
+
+#: templates/features.html:42
+msgid "Free for everyone, with no account needed"
+msgstr ""
+
+#: templates/features.html:43
+msgid ""
+"<strong>Free price history API</strong>: daily candles for the last 30 days, "
+"no key, 60 calls a minute"
+msgstr ""
+
+#: templates/features.html:44
+#, python-format
+msgid ""
+"Build a <strong>desk price display</strong> from the free endpoints: see the "
+"<a class=\"link\" href=\"%(url1)s\">how-to</a>"
+msgstr ""
+
+#: templates/features.html:45
+msgid ""
+"Any interval from 5 minutes to a week, over any range, with an API key: "
+"<strong>Asastatser</strong> 30 calls a minute, <strong>Professional</strong> "
+"120, <strong>Cluster</strong> 1,000"
+msgstr ""
+
+#: templates/features.html:48
+msgid "Circulating Supply"
+msgstr ""
+
+#: templates/features.html:51
+msgid ""
+"<strong>Circulating supply in every asset row</strong>, as a number and a "
+"share of the total supply; hover over it to see how it was worked out"
+msgstr ""
+
+#: templates/features.html:52
+msgid ""
+"Worked out the ARC-62 way: from the asset's ARC-62 app if it has one, "
+"otherwise total supply minus the reserve address and burned tokens"
+msgstr ""
+
+#: templates/features.html:53
+#, python-brace-format
+msgid ""
+"Free for everyone, also in the <strong>free API</strong>: <code>/api/v2/asas/"
+"{id}/supply/</code>, no key, 60 calls a minute"
+msgstr ""
+
+#: templates/features.html:56
+msgid "Staking Options"
+msgstr ""
+
+#: templates/features.html:59
+msgid ""
+"<strong>Where to stake each asset</strong>, in its row: open pools and farms "
+"from Pact, Alpha Arcade, CompX, CyberSkulls, Haystack, Reti, Tinyman and "
+"Folks, each with a link"
+msgstr ""
+
+#: templates/features.html:60
+msgid ""
+"<strong>Farms for your LP tokens</strong>, under each liquidity position, "
+"with a link"
+msgstr ""
+
+#: templates/features.html:61
+msgid ""
+"An <strong>idle</strong> badge marks an LP token left in the wallet while a "
+"farm for it is open. You need to be signed in; a free account is enough"
+msgstr ""
+
+#: templates/features.html:62
+msgid ""
+"An <strong>ended</strong> badge marks a Pact, Alpha Arcade or CyberSkulls "
+"farm that has stopped paying while your LP tokens are still in it"
+msgstr ""
+
+#: templates/features.html:63
+msgid ""
+"Listed by provider; nobody pays to be listed, and ended pools are left out"
+msgstr ""
+
+#: templates/features.html:64
+msgid ""
+"If we miss a pool, press <strong>Missing a pool?</strong> in the asset row "
+"and tell us; accepted reports are eligible for community rewards"
+msgstr ""
+
+#: templates/features.html:65
+#, python-brace-format
+msgid ""
+"Free for everyone, also in the <strong>free API</strong>: <code>/api/v2/asas/"
+"{id}/staking/</code>, no key, 60 calls a minute"
+msgstr ""
+
+#: templates/features.html:68
+msgid "Consensus Participation"
+msgstr ""
+
+#: templates/features.html:71
+msgid ""
+"<strong>Your node's status</strong> in the ALGO row: for each online "
+"address, whether it earns rewards, how long its participation key is valid, "
+"its share of online stake and the last round it proposed"
+msgstr ""
+
+#: templates/features.html:72
+msgid ""
+"Signed in, the <strong>blocks proposed</strong> in the last 30 days too; a "
+"free account is enough"
+msgstr ""
+
+#: templates/features.html:73
+msgid "Votes aren't shown, because Algorand does not record them on chain"
+msgstr ""
+
+#: templates/features.html:79
+msgid ""
+"<strong>Assets you don't hold yet</strong>, each with its price in your "
+"currency, the 24-hour change and the price chart"
+msgstr ""
+
+#: templates/features.html:80
+msgid ""
+"On your profile's <strong>Watchlist</strong> tab, and under the assets on "
+"every address and bundle page"
+msgstr ""
+
+#: templates/features.html:81
+msgid ""
+"On an address page, <strong>Alert me</strong> sets a price alert for the "
+"asset"
+msgstr ""
+
+#: templates/features.html:82
+msgid ""
+"Signed in only: 10 assets with a free account, 25 with Intro, 50 with "
+"Asastatser, 100 with Professional and 200 with Cluster"
+msgstr ""
+
+#: templates/features.html:85
+msgid "App Opt-ins"
+msgstr ""
+
+#: templates/features.html:88
+msgid ""
+"Under the watchlist on address and bundle pages: <strong>every app each "
+"address is opted in to</strong>, with the ALGO its opt-in locks"
+msgstr ""
+
+#: templates/features.html:89
+msgid ""
+"Apps with nothing staked or owed, and deleted apps, are marked; <strong>Dust "
+"Sweep</strong> can leave them and return that ALGO"
+msgstr ""
+
+#: templates/features.html:90
+msgid "Free; sign in to see it"
+msgstr ""
+
+#: templates/features.html:93
+msgid "Top Holders"
+msgstr ""
+
+#: templates/features.html:96
+msgid ""
+"<strong>The top 100 holders of any asset</strong>, from the <strong>Top "
+"holders</strong> link in its row. Each holder's amount is their wallet "
+"balance plus what they have in pools, farms, staking and lending"
+msgstr ""
+
+#: templates/features.html:97
+msgid ""
+"Pools, apps and the reserve aren't ranked; what they hold counts for the "
+"accounts behind them, and they are listed under the table"
+msgstr ""
+
+#: templates/features.html:98
+msgid ""
+"An LP token's page ranks the pool's <strong>liquidity providers</strong>, "
+"farmed LP included"
+msgstr ""
+
+#: templates/features.html:99
+msgid ""
+"The <strong>Stakers</strong> link beside a staking app in that list ranks "
+"the accounts staking in it"
+msgstr ""
+
+#: templates/features.html:100
+msgid ""
+"<strong>Create a bundle from the top holders</strong> in one click, up to "
+"your bundle size"
+msgstr ""
+
+#: templates/features.html:101
+msgid ""
+"3 new assets or apps a day with <strong>Professional</strong> and 20 with "
+"<strong>Cluster</strong>; each result is kept for a week"
+msgstr ""
+
+#: templates/features.html:104
+msgid "Dust Sweep"
+msgstr ""
+
+#: templates/features.html:107
+msgid ""
+"<strong>Closes the asset holdings and app opt-ins you no longer want</"
+"strong> on one address, and returns the ALGO they lock: 0.1 ALGO per asset, "
+"more per app"
+msgstr ""
+
+#: templates/features.html:108
+msgid ""
+"Empty holdings are closed; dust worth less than the 0.1 ALGO it locks goes "
+"back to the asset's creator; dust worth more is converted to ASASTATS with "
+"no router fee"
+msgstr ""
+
+#: templates/features.html:109
+msgid "You choose what counts as dust, from 0.1 to 10 ALGO (1 by default)"
+msgstr ""
+
+#: templates/features.html:110
+msgid ""
+"Staked, lent and pooled tokens and NFTs are never touched; an asset without "
+"a price is left alone unless you tick it, and you can untick any line to "
+"keep it"
+msgstr ""
+
+#: templates/features.html:111
+msgid ""
+"Your wallet signs one group at a time, and your browser checks each group "
+"against what it says it does before the wallet sees it"
+msgstr ""
+
+#: templates/features.html:112
+msgid ""
+"For addresses linked to your account, with your wallet connected; a free "
+"account is enough"
+msgstr ""
+
+#: templates/features.html:115
+msgid "Display Choices"
+msgstr ""
+
+#: templates/features.html:118
+msgid ""
+"<strong>Hide an asset</strong> once and it stays hidden on every address and "
+"bundle; hidden assets still count in the total and the charts"
+msgstr ""
+
+#: templates/features.html:119
+msgid ""
+"<strong>Hide everything under a value</strong> you choose, to clear out dust"
+msgstr ""
+
+#: templates/features.html:120
+msgid "<strong>Mask values</strong> before you share a screenshot"
+msgstr ""
+
+#: templates/features.html:121
+msgid ""
+"<strong>Short totals</strong> (1.23M instead of 1,234,567) and the "
+"<strong>total in the browser tab</strong>"
+msgstr ""
+
+#: templates/features.html:122
+msgid ""
+"<strong>Without borrows</strong>: the total without borrowed positions, "
+"beside the real one"
+msgstr ""
+
+#: templates/features.html:123
+msgid ""
+"<strong>Stablecoins and wrapped assets</strong> (USDC, goBTC, ...) are their "
+"own category in the allocation band and the classic totals"
+msgstr ""
+
+#: templates/features.html:124
+msgid ""
+"Free for everyone, remembered in your browser. From <strong>Intro</strong> "
+"up, they are saved to your account and follow you to other devices"
+msgstr ""
+
+#: templates/features.html:127
+msgid "Direct ALGO Pool Prices"
+msgstr ""
+
+#: templates/features.html:130
+msgid ""
+"Value assets only from pools that pair them <strong>directly with ALGO</"
+"strong>, with no routing through other tokens"
+msgstr ""
+
+#: templates/features.html:131
+msgid ""
+"Assets without a direct ALGO pool show \"no direct price\" instead of a "
+"routed figure; limit orders still count"
+msgstr ""
+
+#: templates/features.html:132
+msgid ""
+"Applies to the address page; price charts, Historic and profit and loss keep "
+"the usual prices"
+msgstr ""
+
+#: templates/features.html:133
+msgid ""
+"Available to <strong>Asastatser+ tiers</strong>, switched on under Price "
+"source in your settings"
+msgstr ""
+
+#: templates/features.html:136
+msgid "By Wallet"
+msgstr ""
+
+#: templates/features.html:139
+msgid ""
+"On a bundle, a <strong>donut of each wallet's value</strong>, beside the "
+"other charts; cross a wallet out to take it off the total"
+msgstr ""
+
+#: templates/features.html:140
+msgid "Each wallet is valued on its own"
+msgstr ""
+
+#: templates/features.html:141
+msgid ""
+"<strong>By address</strong> opens a table with one row per asset, one column "
+"per address and a total; download it as a CSV file"
+msgstr ""
+
+#: templates/features.html:142 templates/features.html:150
+msgid "Available to <strong>Asastatser+ tiers</strong>"
+msgstr ""
+
+#: templates/features.html:145
+msgid "NFD Names"
+msgstr ""
+
+#: templates/features.html:148
+msgid ""
+"Each address's <strong>primary NFD</strong> beside it, on address and bundle "
+"pages; press a name to copy it"
+msgstr ""
+
+#: templates/features.html:149
+msgid "Only NFDs the address is verified for are shown"
+msgstr ""
+
+#: templates/features.html:153
+msgid "Live Refresh"
+msgstr ""
+
+#: templates/features.html:155
+msgid ""
+"On every Algorand block, about once every 2.7 seconds, the figures on an "
+"address page are re-priced and the ones that changed are swapped in place. "
+"Your scroll position, open rows and filters stay as they were. Without it, "
+"the page reloads itself every minute and you lose your place."
+msgstr ""
+
+#: templates/features.html:160
+msgid "Totals and per-asset values update on <strong>every block</strong>"
+msgstr ""
+
+#: templates/features.html:161
+msgid ""
+"Buying, selling or staking is picked up in the <strong>next block</strong>"
+msgstr ""
+
+#: templates/features.html:162
+msgid ""
+"DeFi positions (staked, deposited, supplied, borrowed) are re-priced with "
+"wallet balances"
+msgstr ""
+
+#: templates/features.html:163
+#, python-format
+msgid ""
+"A row whose value moves more than <strong>2%%</strong> between two updates "
+"flashes green or red, so you can find the asset that moved the total; set "
+"another percent, or 0 to turn it off, in the display choices"
+msgstr ""
+
+#: templates/features.html:164
+msgid ""
+"Switch it off at any time; the allowance only counts time you are actually "
+"watching"
+msgstr ""
+
+#: templates/features.html:166
+msgid ""
+"Free accounts get <strong>2 hours on each address they have connected</"
+"strong>, topping up by 15 minutes a week. Intro raises that to <strong>4 "
+"hours on any address</strong>, plus 30 minutes a week. <strong>Asastatser "
+"and above are unlimited</strong>, across 1, 5 or 20 addresses depending on "
+"tier."
+msgstr ""
+
+#: templates/features.html:172
+msgid "Notices"
+msgstr ""
+
+#: templates/features.html:175
+msgid ""
+"ASA Stats announcements and governor actions in a <strong>bar under the "
+"header</strong> on every page"
+msgstr ""
+
+#: templates/features.html:176
+msgid "Notices meant for governors or for a tier show only to them"
+msgstr ""
+
+#: templates/features.html:177
+msgid "Dismiss a notice and it stays gone in that browser"
+msgstr ""
+
+#: templates/features.html:178
+msgid ""
+"Some notices are also sent as a notification to readers who have switched on "
+"alerts"
+msgstr ""
+
+#: templates/features.html:181
+msgid "API v2 Access"
+msgstr ""
+
+#: templates/features.html:184
+msgid "The same valuation engine the website uses"
+msgstr ""
+
+#: templates/features.html:185
+msgid ""
+"Query bundles, addresses, and NFTs via REST API (JSON/XML/YAML), with values "
+"in ALGO, USD or EUR"
+msgstr ""
+
+#: templates/features.html:186
+msgid ""
+"Server keys that don't expire, for scripts and servers: name a key, copy it "
+"once, revoke each one on its own. <strong>Professional</strong> 2 keys, "
+"<strong>Cluster</strong> 5"
+msgstr ""
+
+#: templates/features.html:187
+msgid ""
+"WebSocket API: follow an address or bundle and get each change as it is "
+"valued, block by block. <strong>Professional</strong> 3 connections, "
+"<strong>Cluster</strong> 20"
+msgstr ""
+
+#: templates/features.html:188
+msgid "Available to <strong>Asastatser+ tiers</strong> and all DAO governors"
+msgstr ""
+
+#: templates/features.html:191
+msgid "CSV Export"
+msgstr ""
+
+#: templates/features.html:194
+msgid "Export transactions by address, wallet group, or bundle"
+msgstr ""
+
+#: templates/features.html:195
+msgid "Filter by asset type, protocol, or value threshold"
+msgstr ""
+
+#: templates/features.html:196
+msgid "Tax report CSV formats are in development"
+msgstr ""
+
+#: templates/features.html:199
+msgid "In Beta / Preview Mode"
+msgstr ""
+
+#: templates/features.html:200
+msgid "Historical Portfolio Charts"
+msgstr ""
+
+#: templates/features.html:203
+msgid "Portfolio value over time"
+msgstr ""
+
+#: templates/features.html:204
+msgid "Rolling out as the <strong>“Historic Data” widget</strong>"
+msgstr ""
+
+#: templates/features.html:207
+msgid "NFT Pricing Model (AI-assisted)"
+msgstr ""
+
+#: templates/features.html:210
+msgid "A beta model trained on market sales and metadata rarity"
+msgstr ""
+
+#: templates/features.html:211
+msgid "Retrained as new listings and sales come in"
+msgstr ""
+
+#: templates/features.html:214
+msgid "Bundle Sharing (Public URLs)"
+msgstr ""
+
+#: templates/features.html:217
+msgid "Reserve public URLs for bundles"
+msgstr ""
+
+#: templates/features.html:218
+msgid "A public view shows live value, allocation and asset labels"
+msgstr ""
+
+#: templates/features.html:219
+msgid "Coming in a later release"
+msgstr ""
+
+#: templates/features.html:222
+msgid "Feature Requests & Community Input"
+msgstr ""
+
+#: templates/features.html:223
+#, python-format
+msgid "Most new %(website_name)s features start as requests from users:"
+msgstr ""
+
+#: templates/features.html:225
+msgid "GitHub issues"
+msgstr ""
+
+#: templates/features.html:226
+msgid "Community proposals"
+msgstr ""
+
+#: templates/features.html:227
+msgid "Rewarded contributions (via ASASTATS tokens)"
+msgstr ""
+
+#: templates/features.html:229
+msgid ""
+"To ask for a feature or an improvement, open a <a href=\"https://github.com/"
+"asastats/channel/issues\" target=\"_blank\" rel=\"noopener\" title=\"Visit "
+"issues section of our GitHub\">GitHub Issue</a>."
+msgstr ""
+
+#: templates/holders.html:4
+#, python-format
+msgid "Top holders of asset %(asset_id)s - %(name)s"
+msgstr ""
+
+#: templates/holders.html:5
+msgid ""
+"The largest holders of an Algorand asset, counting what each holds in pools, "
+"farms, staking and lending."
+msgstr ""
+
+#: templates/holders.html:17 templates/snippets/asas/meta.html:42
+#: templates/snippets/dynamic/asset.html:121
+msgid "Top holders"
+msgstr ""
+
+#: templates/holders.html:18
+msgid ""
+"Each holder's amount is their wallet balance plus what they have in pools, "
+"farms, staking and lending. Pools, apps and the reserve are never ranked. "
+"Their tokens count for the accounts behind them, and they are listed under "
+"\"Contracts and the reserve\"."
+msgstr ""
+
+#: templates/holders.html:21
+msgid "Loading&hellip;"
+msgstr ""
+
+#: templates/holders.html:23
+msgid "Find the top holders"
+msgstr ""
+
+#: templates/holders.html:24
+msgid "Create a bundle from the top holders"
+msgstr ""
+
+#: templates/holders.html:29 templates/snippets/asas/meta.html:39
+#: templates/snippets/dynamic/asset.html:120
+msgid "Circulating supply"
+msgstr ""
+
+#: templates/holders.html:30
+msgid "Found in holders"
+msgstr ""
+
+#: templates/holders.html:31
+msgid "Accounts valued"
+msgstr ""
+
+#: templates/holders.html:32
+msgid "Updated"
+msgstr ""
+
+#: templates/holders.html:38 templates/tokenomics.html:47
+msgid "Amount"
+msgstr ""
+
+#: templates/holders.html:38 templates/snippets/modal_login.html:21
+msgid "Wallet"
+msgstr ""
+
+#: templates/holders.html:45
+msgid "Contracts and the reserve"
+msgstr ""
+
+#: templates/holders.html:47
+msgid ""
+"These accounts are not ranked. What they hold counts for the accounts behind "
+"them, in the table above. The reserve is the asset's own and is not in "
+"circulation."
+msgstr ""
+
+#: templates/holders.html:64
+msgid "Stakers"
+msgstr ""
+
+#: templates/home.html:18 templates/sitemap.html:63
+msgid "Home page"
+msgstr ""
+
+#: templates/home.html:19
+#, python-format
+msgid ""
+"This is your home page of the %(url)s website and all of your bundle names "
+"are listed here."
+msgstr ""
+
+#: templates/home.html:48
+msgid "Open profile →"
+msgstr ""
+
+#: templates/home.html:54
+#, python-format
+msgid ""
+"To use the rest of the site, add and authorise your subscription address on "
+"the <a class=\"link\" href=\"%(profile_url)s\">profile page</a>."
+msgstr ""
+
+#: templates/home.html:61
+msgid "Bundles"
+msgstr ""
+
+#: templates/home.html:78 templates/snippets/dynamic/toolbar.html:38
+msgid "Sort"
+msgstr ""
+
+#: templates/home.html:85 templates/snippets/dynamic/toolbar.html:42
+msgid "Name"
+msgstr ""
+
+#: templates/home.html:88
+msgid "Size"
+msgstr ""
+
+#: templates/home.html:100
+msgid "Filter bundles by name or address"
+msgstr ""
+
+#: templates/home.html:101
+msgid "Filter by name or address"
+msgstr ""
+
+#: templates/home.html:105
+msgid "Descending"
+msgstr ""
+
+#: templates/home.html:119 templates/sitemap.html:67
+msgid "Add bundle name"
+msgstr ""
+
+#: templates/index.html:52
+msgid "Click to expand"
+msgstr ""
+
+#: templates/index.html:52
+msgid "Enter several addresses"
+msgstr ""
+
+#: templates/index.html:53
+msgid "Enter Algorand address"
+msgstr ""
+
+#: templates/index.html:67
+msgid "Algorand name service"
+msgstr ""
+
+#: templates/index.html:75
+msgid "NF Domains"
+msgstr ""
+
+#: templates/index.html:87
+msgid "Track"
+msgstr ""
+
+#: templates/index.html:102 templates/snippets/taxprocessing.html:15
+msgid "Evaluate bundle"
+msgstr ""
+
+#: templates/index.html:108
+msgid "Public bundle"
+msgstr ""
+
+#: templates/index.html:110
+msgid "Process and show bundle's historic data"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:6
+msgid "Privacy policy - ASA Stats"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:7
+msgid ""
+"ASA Stats website privacy policy: what it collects, why, who else processes "
+"it, and how to delete your account."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:11
+msgid "Privacy policy"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:14
+msgid ""
+"This policy covers the www.asastats.com website. The ASA Stats app for iOS "
+"and Android has its own policy at <a href=\"https://www.asastats.com/asm-"
+"privacy/\">https://www.asastats.com/asm-privacy/</a>."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:18
+msgid "In short"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:20
+msgid ""
+"ASA Stats collects what it needs to show you the addresses you look up and "
+"to give you an account, and nothing more. It shows no ads, contains no "
+"analytics or advertising software, does not track you across websites, and "
+"does not sell or share your data for advertising. ASA Stats never holds your "
+"keys: transactions are signed in your own wallet."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:25
+msgid "What we collect, and why"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:27
+msgid ""
+"<b>Without an account:</b> the Algorand addresses and bundles you look up, "
+"so we can show them."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:28
+msgid ""
+"<b>Your account:</b> an email address and a username, and optionally your "
+"first and last name. We use the email to confirm the account and to reset "
+"your password."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:29
+msgid ""
+"<b>Sign-in with Google, Apple, GitHub, Discord, Reddit or X:</b> the "
+"identifier and the basic profile details that service shares with us, such "
+"as your email address. With Sign in with Apple you can hide your email "
+"address, and we keep the token Apple issues only to revoke it when you "
+"delete your account."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:30
+msgid ""
+"<b>Wallet sign-in and linked addresses:</b> the Algorand and EVM addresses "
+"you prove you own by signing a message in your wallet."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:31
+msgid ""
+"<b>What you save:</b> bundle names and their addresses, settings, alert "
+"rules, and the profit and loss settings and figures you enter."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:32
+msgid ""
+"<b>Browser notifications:</b> if you turn alerts on in a browser, the "
+"subscription your browser gives us (an address at its push service and the "
+"keys to encrypt for it), so alerts reach that browser."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:33
+msgid ""
+"<b>Requests to our server:</b> each one carries your IP address, the page "
+"asked for (which can contain an address) and your browser's name and "
+"version. We use them to answer the request, keep the service running and "
+"stop abuse."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:34
+msgid ""
+"<strong>If you send a report about an asset:</strong> what you write and, "
+"only if you give them, a contact and an Algorand address, so we can evaluate "
+"the asset, ask you about your report, and consider it for community rewards. "
+"We do not store your IP address with a report."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:37
+msgid ""
+"We do not collect your location, contacts, photos, health or financial "
+"account data."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:40
+msgid "Cookies and storage in your browser"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:42
+msgid ""
+"The site sets two cookies: a session cookie that keeps you signed in (for up "
+"to four weeks) and a security cookie that protects forms against cross-site "
+"requests. If you choose a language, a third cookie remembers it for a year, "
+"and when you are signed in your account keeps the choice with your settings. "
+"It keeps your display preferences (theme, typeface, folded sections) and "
+"your wallet connections in your browser's local storage, where only your "
+"browser reads them. There are no advertising or tracking cookies. If you "
+"block cookies, you can still look up addresses but cannot sign in."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:48
+msgid "Who else processes it"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:50
+msgid ""
+"<b>The sign-in service you choose</b> (Google, Apple, GitHub, Discord, "
+"Reddit, X) handles that sign-in under its own policy."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:51
+msgid ""
+"<b>Your wallet</b> (Pera, Defly and others) and the WalletConnect relay it "
+"uses see the address you connect and the messages and transactions you are "
+"asked to sign."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:52
+msgid ""
+"<b>Swaps:</b> your browser asks Folks Router, Haystack and LiquiHog for "
+"quotes and an Algorand node service (Nodely) for network data. They receive "
+"your IP address and the details of the swap you ask about."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:53
+msgid ""
+"<b>Your browser's push service</b> (Apple, Google or Mozilla) delivers alert "
+"notifications to the browsers you turned them on in."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:54
+msgid ""
+"<b>Links to other sites</b> are not ours, and those sites have their own "
+"privacy policies."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:57
+msgid "We share nothing else."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:60
+msgid "How long we keep it"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:62
+msgid ""
+"We keep account data until you delete your account. We delete server logs "
+"after about two weeks and remove expired sign-in sessions every week."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:64
+msgid ""
+"We clear the contact on an asset report when we have resolved it, and after "
+"12 months at the latest, or when you delete your account."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:66
+msgid "Deleting your account"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:68
+msgid ""
+"Go to <b>Profile</b>, then <b>Account</b>, then <b>Delete account</b>. "
+"Alerts stop at once, and the account and all its data are permanently "
+"deleted within 7 days. Details are on the <a href=\"https://www.asastats.com/"
+"account-deletion/\">account deletion page</a>."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:72
+msgid ""
+"Algorand addresses and transactions are public on the blockchain and remain "
+"visible to anyone, with or without an ASA Stats account."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:75
+msgid "Security"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:77
+msgid ""
+"All traffic between your browser and our server is encrypted (HTTPS). "
+"Passwords are stored only as salted hashes, never as the password itself. No "
+"method of transmission or storage is completely secure, and we cannot "
+"guarantee absolute security."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:81
+msgid "Children"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:83
+msgid ""
+"The site is not directed at children under 13, and we do not knowingly "
+"collect their data."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:86
+msgid "Changes to this policy"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:88
+msgid ""
+"We post every change on this page and, for a material change, a notice on "
+"the website. Last updated: 3 December 2026."
+msgstr ""
+
+#: templates/legal/auth_privacy.html:91 templates/terms.html:46
+msgid "Contact us"
+msgstr ""
+
+#: templates/legal/auth_privacy.html:93
+msgid ""
+"Questions or requests about your data: info@asastats.com, or the ASA Stats "
+"community channels (<a href=\"https://discord.gg/Vjx7w7pAC7\">Discord</a>, "
+"<a href=\"https://x.com/asastatscom\">X</a> and <a href=\"https://www.reddit."
+"com/r/asastats\">Reddit</a>)."
+msgstr ""
+
+#: templates/methodology.html:3 templates/methodology.html:9
+msgid "How profit and loss is calculated"
+msgstr ""
+
+#: templates/methodology.html:4
+msgid ""
+"How the profit and loss widget and report read Algorand transactions, price "
+"them and work out cost basis"
+msgstr ""
+
+#: templates/methodology.html:10
+msgid "The rules behind the profit and loss widget and its PDF report"
+msgstr ""
+
+#: templates/methodology.html:13
+msgid "What is counted"
+msgstr ""
+
+#: templates/methodology.html:14
+#, python-format
+msgid ""
+"%(website_name)s reads every transaction of your addresses from the Algorand "
+"blockchain and sorts it into swaps, liquidity added and removed, deposits "
+"into and withdrawals from dApps (lending, farms, staking), rewards, NFT "
+"purchases and sales, transfers, costs and network fees."
+msgstr ""
+
+#: templates/methodology.html:15
+msgid ""
+"A transfer between the addresses of one bundle moves the units and keeps "
+"their cost basis. A transfer to any other address takes the units out at "
+"their cost; a transfer in from one brings them in at their market value on "
+"arrival."
+msgstr ""
+
+#: templates/methodology.html:17
+msgid "Prices"
+msgstr ""
+
+#: templates/methodology.html:18
+msgid ""
+"Each event is valued at the time it happened, from the Algorand DEX pools "
+"that held the asset at that moment. ALGO is valued in US dollars through "
+"USDC. Other currencies use the European Central Bank's rate for the event's "
+"day."
+msgstr ""
+
+#: templates/methodology.html:19
+msgid ""
+"Current values use today's prices, or, with the MVE valuation, what selling "
+"each holding would fetch from its pools now. ALGO and LP tokens are valued "
+"at spot either way; an LP token is valued from its pool's reserves."
+msgstr ""
+
+#: templates/methodology.html:20
+#, python-format
+msgid ""
+"An NFT without a pool is valued at its %(website_name)s appraisal, capped by "
+"the lowest price your addresses list it for. The chart over time has no NFT "
+"values and leaves them out. Professional and higher tiers can leave NFTs out "
+"of the totals altogether."
+msgstr ""
+
+#: templates/methodology.html:22
+msgid "Cost basis"
+msgstr ""
+
+#: templates/methodology.html:23
+msgid ""
+"With average cost, units leaving an asset take the average cost of the units "
+"held at that moment. With FIFO the oldest units held leave first, with LIFO "
+"the newest, and with HIFO those that cost the most per unit. Average cost is "
+"the default; FIFO, LIFO and HIFO are available on the Cluster tier."
+msgstr ""
+
+#: templates/methodology.html:24
+msgid ""
+"Realized profit or loss is what a disposal fetched minus that cost; "
+"unrealized is what the units held are worth now minus their cost. Income "
+"(rewards, airdrops, interest) is counted at its value on receipt and becomes "
+"the cost basis of those units. Costs and network fees are expenses."
+msgstr ""
+
+#: templates/methodology.html:26
+msgid "Where figures are incomplete"
+msgstr ""
+
+#: templates/methodology.html:27
+msgid ""
+"When a sale is larger than the holding the known history shows, the part "
+"without a known cost realizes nothing; its proceeds are noted. An event "
+"without a price counts as zero and marks its asset incomplete. A holding "
+"without a current price is left out of value and unrealized. Assets that "
+"never had a market price, usually unsolicited tokens, count for nothing. An "
+"NFT without an appraisal has no current price. The widget lists the holdings "
+"without a current price, the sales beyond the known history and the events "
+"without a price under \"Show the affected assets\"."
+msgstr ""
+
+#: templates/methodology.html:29
+msgid "Your own figures"
+msgstr ""
+
+#: templates/methodology.html:30
+msgid ""
+"On the Asastatser tier and higher you can enter what you paid for a deposit "
+"from outside your addresses, for example an asset bought on an exchange and "
+"withdrawn. That price becomes the deposit's cost in place of its market "
+"value on arrival."
+msgstr ""
+
+#: templates/methodology.html:31
+msgid ""
+"You can also enter a value per unit for a holding without a current price. "
+"It is used only while the asset has no market price, is marked \"set by "
+"you\", and is left out of the chart over time."
+msgstr ""
+
+#: templates/methodology.html:32
+msgid ""
+"You can list your other wallets too. Units you send to one and later bring "
+"back keep the cost they left with, instead of taking their market value on "
+"return. Both transfers still count as money out and in, because the widget "
+"cannot see what the units did while away."
+msgstr ""
+
+#: templates/methodology.html:33
+msgid ""
+"Your figures are kept with your account, apply to you alone, and change "
+"nothing in the classified history."
+msgstr ""
+
+#: templates/methodology.html:35
+msgid "What is decoded"
+msgstr ""
+
+#: templates/methodology.html:36
+msgid ""
+"Besides plain payments and asset transfers, the classifier recognizes "
+"transactions with these Algorand protocols:"
+msgstr ""
+
+#: templates/methodology.html:38
+msgid ""
+"<strong>Swaps and liquidity:</strong> Tinyman (1.0, 1.1 and 2), Pact, "
+"Humble, Algofi, STAMM, Vestige, Folks Router, and Tinyman recurring orders"
+msgstr ""
+
+#: templates/methodology.html:39
+msgid ""
+"<strong>Lending and borrowing:</strong> Folks Finance (v1 and v2), Algofi, "
+"Goanna Lending"
+msgstr ""
+
+#: templates/methodology.html:40
+msgid "<strong>Liquid staking:</strong> xALGO, mALGO, Tinyman liquid staking"
+msgstr ""
+
+#: templates/methodology.html:41
+msgid ""
+"<strong>Staking and farms:</strong> Réti pooling, CompX, Pact farms, Cometa, "
+"Algofund, Gard, Gainify, Haystack, and farm and staking rewards generally"
+msgstr ""
+
+#: templates/methodology.html:42
+msgid ""
+"<strong>NFT markets:</strong> ALGOxNFT, Rand Gallery, EXA Market, Shufl, "
+"Algogems, AB2 Gallery, Downbad, Asalytic, Dartroom, THC, NFDomains; a listed "
+"NFT stays among your holdings until it sells"
+msgstr ""
+
+#: templates/methodology.html:43
+msgid ""
+"<strong>Trading and markets:</strong> Alpha Arcade, FXDX, Deridex, Lofty "
+"limit orders"
+msgstr ""
+
+#: templates/methodology.html:44
+msgid "<strong>Bridges:</strong> Wormhole, Allbridge"
+msgstr ""
+
+#: templates/methodology.html:45
+msgid ""
+"<strong>Governance:</strong> Algorand governance, Folks Finance and Tinyman "
+"governance"
+msgstr ""
+
+#: templates/methodology.html:46
+msgid ""
+"<strong>Airdrops and rewards</strong> from projects and dApps, as income"
+msgstr ""
+
+#: templates/methodology.html:49
+msgid "Known gaps"
+msgstr ""
+
+#: templates/methodology.html:51
+msgid ""
+"AlgoDEX order executions and some Mallow settlements are not fully decoded."
+msgstr ""
+
+#: templates/methodology.html:52
+msgid "LP tokens of small pools without ALGO on either side may have no price."
+msgstr ""
+
+#: templates/methodology.html:53
+msgid ""
+"An NFT swapped for another NFT has no price at the time of the swap, so the "
+"swap counts as zero."
+msgstr ""
+
+#: templates/methodology.html:54
+msgid ""
+"Assets bought on an exchange and withdrawn to your address arrive at their "
+"market value unless you enter what you paid (see <a href=\"#own-figures\" "
+"class=\"link\">Your own figures</a>)."
+msgstr ""
+
+#: templates/methodology.html:57
+msgid ""
+"<strong>This is not tax advice.</strong> Tax rules differ between countries "
+"and may require a particular cost basis method, treatment of income or of "
+"transfers; check with a tax adviser."
+msgstr ""
+
+#: templates/nft_market.html:6
+msgid ""
+"The Algorand NFT collections with the most sales volume in the last day, "
+"week, month and all time, and the market's monthly volume."
+msgstr ""
+
+#: templates/nft_market.html:12
+#, python-format
+msgid ""
+"Sales on the Algorand NFT marketplaces ASA Stats follows, in ALGO. Sales in "
+"other currencies are converted at their day's price. Wash trades between one "
+"owner's accounts are not filtered out, because a sale record does not name "
+"the buyer and seller; an NFT sold more than %(max_sales_a_day)s times in one "
+"day is left out for that day. NFDs are counted on their own."
+msgstr ""
+
+#: templates/nft_market.html:16
+msgid "The statistics are not ready yet. They are rebuilt once a day."
+msgstr ""
+
+#: templates/nft_market.html:18
+#, python-format
+msgid "Updated %(generated)s UTC."
+msgstr ""
+
+#: templates/nft_market.html:22
+#, python-format
+msgid "%(volume)s ALGO in %(shown)s sale"
+msgid_plural "%(volume)s ALGO in %(shown)s sales"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/nft_market.html:22
+#, python-format
+msgid "NFDs %(volume)s ALGO in %(sales)s"
+msgstr ""
+
+#: templates/nft_market.html:27
+msgid "Collection"
+msgstr ""
+
+#: templates/nft_market.html:27 templates/nft_market.html:52
+msgid "Volume (ALGO)"
+msgstr ""
+
+#: templates/nft_market.html:27 templates/nft_market.html:52
+msgid "Sales"
+msgstr ""
+
+#: templates/nft_market.html:27
+msgid "Average"
+msgstr ""
+
+#: templates/nft_market.html:27
+msgid "Highest"
+msgstr ""
+
+#: templates/nft_market.html:43
+msgid "No sales in this period."
+msgstr ""
+
+#: templates/nft_market.html:49
+msgid "Monthly volume"
+msgstr ""
+
+#: templates/nft_market.html:52
+msgid "Month"
+msgstr ""
+
+#: templates/profile.html:11 templates/sitemap.html:64
+msgid "Profile page"
+msgstr ""
+
+#: templates/profile.html:12
+msgid "This is your profile page where you can change your profile data."
+msgstr ""
+
+#: templates/profile.html:25
+msgid "Your details"
+msgstr ""
+
+#: templates/profile.html:46
+msgid "Subscription address"
+msgstr ""
+
+#: templates/profile.html:70
+msgid "Authorized"
+msgstr ""
+
+#: templates/profile.html:71
+#, python-format
+msgid "Address authorization transaction in %(explorer)s"
+msgstr ""
+
+#: templates/profile.html:71
+msgid "view transaction"
+msgstr ""
+
+#: templates/profile.html:75
+msgid "Not authorized"
+msgstr ""
+
+#: templates/profile.html:76
+msgid "Authorize"
+msgstr ""
+
+#: templates/profile.html:81
+msgid "Permission"
+msgstr ""
+
+#: templates/profile.html:86
+msgid "Holding"
+msgstr ""
+
+#: templates/profile.html:87
+#, python-format
+msgid "gives %(tier)s"
+msgstr ""
+
+#: templates/profile.html:87
+#, python-format
+msgid "%(tier)s from %(date)s"
+msgstr ""
+
+#: templates/profile.html:92
+msgid "DAO votes"
+msgstr ""
+
+#: templates/profile.html:98
+msgid "Refetch"
+msgstr ""
+
+#: templates/profile.html:110 templates/profile_account.html:25
+msgid "Subscription"
+msgstr ""
+
+#: templates/profile.html:131
+msgid "Social accounts"
+msgstr ""
+
+#: templates/profile_account.html:14
+msgid "Profile account page"
+msgstr ""
+
+#: templates/profile_account.html:15
+msgid ""
+"This is your profile account page where you can see your subscription tier "
+"or deactivate your account."
+msgstr ""
+
+#: templates/profile_account.html:17
+#, python-format
+msgid "%(profile)s profile account"
+msgstr ""
+
+#: templates/profile_account.html:33 templates/profile_api.html:23
+#: templates/profile_settings.html:386
+msgid "Active tier"
+msgstr ""
+
+#: templates/profile_account.html:37
+msgid "Your tier follows the ASA Stats token held by your authorized address."
+msgstr ""
+
+#: templates/profile_account.html:38
+msgid "See what each tier includes"
+msgstr ""
+
+#: templates/profile_account.html:55
+msgid ""
+"Your account and its data are permanently deleted within 7 days and cannot "
+"be restored. Your addresses stay on the chain and can be looked up without "
+"an account."
+msgstr ""
+
+#: templates/profile_addresses.html:6
+msgid "Manage addresses linked to profile"
+msgstr ""
+
+#: templates/profile_addresses.html:7
+msgid "Manage your public Algorand and EVM addresses linked to your profile."
+msgstr ""
+
+#: templates/profile_addresses.html:9
+msgid "Manage linked addresses"
+msgstr ""
+
+#: templates/profile_addresses.html:22
+msgid ""
+"Your primary address carries your subscription, governance and permissions. "
+"Making an address primary, or enabling sign-in for one, asks you to sign "
+"with your current primary wallet."
+msgstr ""
+
+#: templates/profile_addresses.html:46
+msgid "Linked addresses"
+msgstr ""
+
+#: templates/profile_addresses.html:67 templates/profile_authorize.html:33
+msgid "Copy address"
+msgstr ""
+
+#: templates/profile_addresses.html:72
+msgid "This is your primary address."
+msgstr ""
+
+#: templates/profile_addresses.html:83
+msgid "Disable login"
+msgstr ""
+
+#: templates/profile_addresses.html:88
+msgid "Enable login"
+msgstr ""
+
+#: templates/profile_addresses.html:108
+msgid "No addresses yet."
+msgstr ""
+
+#: templates/profile_addresses.html:114
+msgid "Add address"
+msgstr ""
+
+#: templates/profile_addresses.html:124
+msgid "Linked&nbsp;addresses"
+msgstr ""
+
+#: templates/profile_api.html:12
+msgid "API token data - ASA Stats"
+msgstr ""
+
+#: templates/profile_api.html:13
+msgid "This is the page where you can see and refresh your API token."
+msgstr ""
+
+#: templates/profile_api.html:15
+msgid "ASA Stats API token"
+msgstr ""
+
+#: templates/profile_api.html:21
+msgid "API tokens"
+msgstr ""
+
+#: templates/profile_api.html:40
+msgid "Refresh token"
+msgstr ""
+
+#: templates/profile_api.html:42
+msgid "Copy refresh token"
+msgstr ""
+
+#: templates/profile_api.html:44
+msgid "Use this one to obtain a new access token when the current one expires."
+msgstr ""
+
+#: templates/profile_api.html:50
+msgid "Access token"
+msgstr ""
+
+#: templates/profile_api.html:52
+msgid "Copy access token"
+msgstr ""
+
+#: templates/profile_api.html:54
+msgid ""
+"Send this one as the <code class=\"text-xs\">Authorization</code> header on "
+"API requests."
+msgstr ""
+
+#: templates/profile_api.html:63
+msgid ""
+"You have no tokens yet. Obtaining a pair gives you a refresh token and an "
+"access token for the ASA Stats API."
+msgstr ""
+
+#: templates/profile_api.html:70
+msgid "Obtain a new pair"
+msgstr ""
+
+#: templates/profile_api.html:70
+msgid "Obtain token pair"
+msgstr ""
+
+#: templates/profile_api.html:73
+msgid "Obtaining a new pair invalidates the tokens above."
+msgstr ""
+
+#: templates/profile_api.html:85
+msgid "Server keys"
+msgstr ""
+
+#: templates/profile_api.html:87
+#, python-format
+msgid "%(count)s of %(limit)s"
+msgstr ""
+
+#: templates/profile_api.html:93
+msgid ""
+"A server key does not expire. Send it as <code class=\"text-"
+"xs\">Authorization: Api-Key &lt;key&gt;</code> and revoke it here when you "
+"no longer need it."
+msgstr ""
+
+#: templates/profile_api.html:100
+#, python-format
+msgid "New key: %(name)s"
+msgstr ""
+
+#: templates/profile_api.html:102
+msgid "Copy server key"
+msgstr ""
+
+#: templates/profile_api.html:104
+msgid "Copy it now. We keep only a hash, so it can't be shown again."
+msgstr ""
+
+#: templates/profile_api.html:116
+#, python-format
+msgid "created %(date)s"
+msgstr ""
+
+#: templates/profile_api.html:117
+#, python-format
+msgid "last used %(date)s"
+msgstr ""
+
+#: templates/profile_api.html:117
+msgid "never used"
+msgstr ""
+
+#: templates/profile_api.html:122
+#, python-format
+msgid "Revoke %(name)s"
+msgstr ""
+
+#: templates/profile_api.html:122
+msgid "Revoke"
+msgstr ""
+
+#: templates/profile_api.html:133
+msgid "Key name"
+msgstr ""
+
+#: templates/profile_api.html:134
+msgid "Key name, e.g. price bot"
+msgstr ""
+
+#: templates/profile_api.html:135
+msgid "Create key"
+msgstr ""
+
+#: templates/profile_api.html:138
+#, python-format
+msgid ""
+"You hold the %(limit)s key your subscription allows. Revoke it to create "
+"another."
+msgid_plural ""
+"You hold all %(limit)s keys your subscription allows. Revoke one to create "
+"another."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/profile_api.html:142
+#, python-format
+msgid ""
+"Server keys come with <a class=\"link\" href=\"%(url1)s\">Professional and "
+"Cluster</a> subscriptions."
+msgstr ""
+
+#: templates/profile_api.html:155
+msgid "API&nbsp;token"
+msgstr ""
+
+#: templates/profile_appearance.html:14
+#, python-format
+msgid "Choose the theme and typeface used across %(url)s."
+msgstr ""
+
+#: templates/profile_appearance.html:22
+msgid "Themes"
+msgstr ""
+
+#: templates/profile_appearance.html:24
+msgid "Applies to this browser only, and takes effect as you choose."
+msgstr ""
+
+#: templates/profile_appearance.html:55 templates/snippets/theme_picker.html:46
+msgid "Light"
+msgstr ""
+
+#: templates/profile_appearance.html:63 templates/snippets/theme_picker.html:46
+msgid "Dark"
+msgstr ""
+
+#: templates/profile_appearance.html:85 templates/profile_appearance.html:120
+#: templates/profile_appearance.html:127
+msgid "Fonts"
+msgstr ""
+
+#: templates/profile_appearance.html:89
+msgid "Every theme brings its own pair. Borrow another theme's if you prefer."
+msgstr ""
+
+#: templates/profile_appearance.html:96
+msgid "Theme default"
+msgstr ""
+
+#: templates/profile_appearance.html:97
+msgid "Whatever the theme brings"
+msgstr ""
+
+#: templates/profile_appearance.html:108
+msgid "the quick brown fox"
+msgstr ""
+
+#: templates/profile_appearance.html:109
+#, python-format
+msgid "from %(theme)s"
+msgstr ""
+
+#: templates/profile_appearance.html:121 templates/profile_appearance.html:128
+#: templates/subscriptions.html:147
+msgid "Professional"
+msgstr ""
+
+#: templates/profile_appearance.html:126
+msgid "Choosing a typeface is available from the Professional tier"
+msgstr ""
+
+#: templates/profile_appearance.html:137
+#, python-format
+msgid ""
+"These themes are by <a class=\"link\" href=\"%(author_url)s\" "
+"target=\"_blank\" rel=\"noopener\">%(author)s</a> and used under <a "
+"class=\"link\" href=\"%(license_url)s\" target=\"_blank\" "
+"rel=\"noopener\">%(license)s</a>: %(themes)s."
+msgstr ""
+
+#: templates/profile_authorize.html:18
+msgid "Authorize user address"
+msgstr ""
+
+#: templates/profile_authorize.html:19
+msgid ""
+"Authorize your public Algorand address by connecting your wallet, or with a "
+"manual 0 ALGO transaction, to receive your permission value from the ASA "
+"Stats Permission dApp."
+msgstr ""
+
+#: templates/profile_authorize.html:21
+msgid "Algorand/EVM address authorization"
+msgstr ""
+
+#: templates/profile_authorize.html:29
+msgid "Address to authorize"
+msgstr ""
+
+#: templates/profile_authorize.html:36
+msgid ""
+"Authorizing proves the address is yours. Once it is, the ASA Stats "
+"Permission dApp reads your token holding and sets your tier. Connect the "
+"wallet below, or use the manual transaction if your wallet cannot connect "
+"here."
+msgstr ""
+
+#: templates/profile_authorize.html:50
+msgid "Connect a wallet"
+msgstr ""
+
+#: templates/profile_authorize.html:67
+msgid "Authorize with a manual transaction instead"
+msgstr ""
+
+#: templates/profile_authorize.html:72
+msgid ""
+"Send a 0 ALGO transaction from your address to the ASA Stats Administration "
+"pool address:"
+msgstr ""
+
+#: templates/profile_authorize.html:76
+msgid "Copy pool address"
+msgstr ""
+
+#: templates/profile_authorize.html:76
+msgid "Copy Administration pool address"
+msgstr ""
+
+#: templates/profile_authorize.html:82
+msgid ""
+"So we can identify you, put this text in the transaction's <strong>note</"
+"strong> field:"
+msgstr ""
+
+#: templates/profile_authorize.html:86
+msgid "Copy note"
+msgstr ""
+
+#: templates/profile_authorize.html:86
+msgid "Copy the transaction note"
+msgstr ""
+
+#: templates/profile_authorize.html:98
+msgid "QR code of the ASA Stats Administration pool address"
+msgstr ""
+
+#: templates/profile_authorize.html:102
+msgid "Check transaction"
+msgstr ""
+
+#: templates/profile_authorize.html:103
+msgid "Click once the transaction is confirmed on the blockchain."
+msgstr ""
+
+#: templates/profile_authorize.html:113
+msgid "Authorize&nbsp;address"
+msgstr ""
+
+#: templates/profile_link_address.html:21
+#: templates/profile_link_address.html:24
+msgid "Link address to profile"
+msgstr ""
+
+#: templates/profile_link_address.html:22
+msgid "Link an Algorand or EVM address to the user's profile."
+msgstr ""
+
+#: templates/profile_link_address.html:28
+msgid ""
+"Connect another wallet to add it to your account. Linked addresses can sign "
+"in and be used in user widgets; they do not change your primary address or "
+"its permissions."
+msgstr ""
+
+#: templates/profile_link_address.html:37
+msgid "Algorand wallets"
+msgstr ""
+
+#: templates/profile_link_address.html:48
+msgid "EVM wallets"
+msgstr ""
+
+#: templates/profile_link_address.html:69
+msgid "Link&nbsp;address"
+msgstr ""
+
+#: templates/profile_settings.html:5 templates/profile_settings.html:8
+msgid "User settings"
+msgstr ""
+
+#: templates/profile_settings.html:6
+#, python-format
+msgid "Manage your %(name)s settings."
+msgstr ""
+
+#: templates/profile_settings.html:16
+msgid ""
+"The language of the site, kept on your account for every device you sign in "
+"on."
+msgstr ""
+
+#: templates/profile_settings.html:27
+msgid "The smart router used when you swap tokens from an address you own."
+msgstr ""
+
+#: templates/profile_settings.html:59
+msgid ""
+"The currency shown beside ALGO across the site. Other currencies are "
+"converted from USD at the European Central Bank's daily rate."
+msgstr ""
+
+#: templates/profile_settings.html:84
+msgid "Tooltips"
+msgstr ""
+
+#: templates/profile_settings.html:87
+msgid ""
+"On an address page, show each figure in the other currency when you hover "
+"over it or tap it."
+msgstr ""
+
+#: templates/profile_settings.html:97
+msgid "Show tooltips"
+msgstr ""
+
+#: templates/profile_settings.html:109
+msgid "Price source"
+msgstr ""
+
+#: templates/profile_settings.html:112
+msgid ""
+"Price assets on an address page only from their direct ALGO pools, never "
+"through another asset's pool. Limit orders still count. An asset with no "
+"direct ALGO pool shows as having no direct price. Price charts and Historic "
+"stay as they are."
+msgstr ""
+
+#: templates/profile_settings.html:123 templates/profile_settings.html:135
+msgid "Direct ALGO pools only"
+msgstr ""
+
+#: templates/profile_settings.html:131 templates/profile_settings.html:243
+msgid "Available from the Asastatser tier"
+msgstr ""
+
+#: templates/profile_settings.html:131 templates/profile_settings.html:243
+msgid "Available from the Asastatser tier — open subscriptions"
+msgstr ""
+
+#: templates/profile_settings.html:137 templates/profile_settings.html:249
+#: templates/profile_settings.html:376 templates/subscriptions.html:103
+msgid "Asastatser"
+msgstr ""
+
+#: templates/profile_settings.html:137
+#, python-format
+msgid ""
+"Choosing the price source is available from the <span class=\"text-"
+"primary\">%(tier)s</span> tier."
+msgstr ""
+
+#: templates/profile_settings.html:137 templates/profile_settings.html:180
+#: templates/profile_settings.html:249 templates/profile_settings.html:307
+#: templates/profile_settings.html:376
+msgid "Tap to upgrade."
+msgstr ""
+
+#: templates/profile_settings.html:149
+msgid "The blockchain explorer used for address, asset, and transaction links."
+msgstr ""
+
+#: templates/profile_settings.html:175 templates/profile_settings.html:302
+msgid "Available from the Intro tier"
+msgstr ""
+
+#: templates/profile_settings.html:175 templates/profile_settings.html:302
+msgid "Available from the Intro tier — open subscriptions"
+msgstr ""
+
+#: templates/profile_settings.html:178
+msgid "Allo"
+msgstr ""
+
+#: templates/profile_settings.html:180 templates/profile_settings.html:307
+#: templates/subscriptions.html:65
+msgid "Intro"
+msgstr ""
+
+#: templates/profile_settings.html:180
+#, python-format
+msgid ""
+"Choosing an explorer is available from the <span class=\"text-"
+"primary\">%(tier)s</span> tier."
+msgstr ""
+
+#: templates/profile_settings.html:189
+msgid "Real-time refresh"
+msgstr ""
+
+#: templates/profile_settings.html:198
+msgid ""
+"Update an address page as each block arrives, instead of reloading it every "
+"minute."
+msgstr ""
+
+#: templates/profile_settings.html:199
+msgid "Only an address connected to your account can be tracked in real time."
+msgstr ""
+
+#: templates/profile_settings.html:211 templates/profile_settings.html:247
+msgid "Refresh on every block"
+msgstr ""
+
+#: templates/profile_settings.html:223
+#, python-format
+msgid "%(hours)s hour"
+msgid_plural "%(hours)s hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/profile_settings.html:224
+#, python-format
+msgid "%(minutes)s minute"
+msgid_plural "%(minutes)s minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/profile_settings.html:225
+#, python-format
+msgid ""
+"Your plan includes <span class=\"text-primary\">%(hours_text)s</span> of "
+"real-time refresh per connected address, topping up by %(minutes_text)s a "
+"week."
+msgstr ""
+
+#: templates/profile_settings.html:227
+#, python-format
+msgid ""
+"Your plan includes <span class=\"text-primary\">%(hours_text)s</span> of "
+"real-time refresh, topping up by %(minutes_text)s a week."
+msgstr ""
+
+#: templates/profile_settings.html:230
+#, python-format
+msgid ""
+"<a href=\"%(subscriptions_url)s\" class=\"link\">Subscribe</a> to remove the "
+"limit."
+msgstr ""
+
+#: templates/profile_settings.html:249
+#, python-format
+msgid ""
+"Real-time refresh is available from the <span class=\"text-"
+"primary\">%(tier)s</span> tier."
+msgstr ""
+
+#: templates/profile_settings.html:261
+msgid "How an address page arranges what it shows you."
+msgstr ""
+
+#: templates/profile_settings.html:295
+#, python-format
+msgid ""
+"%(name)s &mdash; from the <span class=\"text-primary\">%(tier)s</span> tier"
+msgstr ""
+
+#: templates/profile_settings.html:295
+#, python-format
+msgid "Available from the %(tier)s tier — open subscriptions"
+msgstr ""
+
+#: templates/profile_settings.html:305
+msgid "Classic"
+msgstr ""
+
+#: templates/profile_settings.html:307
+#, python-format
+msgid ""
+"Choosing a layout is available from the <span class=\"text-"
+"primary\">%(tier)s</span> tier."
+msgstr ""
+
+#: templates/profile_settings.html:328
+msgid "Rows shown"
+msgstr ""
+
+#: templates/profile_settings.html:332
+msgid ""
+"How much of an address page opens at once. Applies to this browser only, and "
+"takes effect as you choose &mdash; there is nothing to save."
+msgstr ""
+
+#: templates/profile_settings.html:347
+msgid "All"
+msgstr ""
+
+#: templates/profile_settings.html:362
+msgid "Reset to defaults"
+msgstr ""
+
+#: templates/profile_settings.html:369
+msgid ""
+"Showing everything is slower on very large accounts &mdash; the page has to "
+"lay out every row before it will scroll."
+msgstr ""
+
+#: templates/profile_settings.html:373
+msgid ""
+"Choosing how many rows a page shows is available from the Asastatser tier"
+msgstr ""
+
+#: templates/profile_settings.html:375
+msgid "Choose how many rows open at once"
+msgstr ""
+
+#: templates/profile_settings.html:376
+#, python-format
+msgid "Available from the <span class=\"text-primary\">%(tier)s</span> tier."
+msgstr ""
+
+#: templates/profile_watchlist.html:5
+#, python-format
+msgid "Assets you follow on %(url)s without holding them."
+msgstr ""
+
+#: templates/profile_watchlist.html:11
+msgid ""
+"Prices of the assets you follow, also shown under the assets on every "
+"address and bundle page."
+msgstr ""
+
+#: templates/sitemap.html:3
+#, python-format
+msgid "%(name)s sitemap"
+msgstr ""
+
+#: templates/sitemap.html:4
+#, python-format
+msgid "Lists available pages on the %(name)s website."
+msgstr ""
+
+#: templates/sitemap.html:13
+msgid "Public pages"
+msgstr ""
+
+#: templates/sitemap.html:20
+msgid "Privacy Policy"
+msgstr ""
+
+#: templates/sitemap.html:28
+msgid "Subscriptions page"
+msgstr ""
+
+#: templates/sitemap.html:30
+msgid "FAQ page"
+msgstr ""
+
+#: templates/sitemap.html:32
+msgid "Features page"
+msgstr ""
+
+#: templates/sitemap.html:34
+msgid "P&amp;L methodology"
+msgstr ""
+
+#: templates/sitemap.html:38
+msgid "Desk price display how-to"
+msgstr ""
+
+#: templates/sitemap.html:42
+msgid "Terms of Use"
+msgstr ""
+
+#: templates/sitemap.html:46
+#, python-format
+msgid ""
+"<a class=\"link link-hover\" href=\"%(location)s\">%(website_name)s app "
+"privacy policy</a>"
+msgstr ""
+
+#: templates/sitemap.html:48
+msgid "Index page"
+msgstr ""
+
+#: templates/sitemap.html:56
+msgid "Private pages"
+msgstr ""
+
+#: templates/sitemap.html:58
+msgid "Reset your password"
+msgstr ""
+
+#: templates/sitemap.html:59
+msgid "User signup"
+msgstr ""
+
+#: templates/sitemap.html:60
+msgid "User login"
+msgstr ""
+
+#: templates/sitemap.html:62
+msgid "Change your password"
+msgstr ""
+
+#: templates/sitemap.html:65
+msgid "Your emails"
+msgstr ""
+
+#: templates/sitemap.html:66
+msgid "Your social accounts"
+msgstr ""
+
+#: templates/snippets/asas.html:81 templates/snippets/dynamic/asset.html:150
+msgid "Swap"
+msgstr ""
+
+#: templates/snippets/asas.html:97 templates/snippets/dynamic/asset.html:137
+msgid "Hide asset"
+msgstr ""
+
+#: templates/snippets/asas/meta.html:22
+msgid "Asset id"
+msgstr ""
+
+#: templates/snippets/asas/meta.html:28 templates/snippets/dynamic/nft.html:49
+#: templates/snippets/nfts/item.html:23 templates/snippets/nonval.html:26
+#, python-format
+msgid "Show in %(explorer)s"
+msgstr ""
+
+#: templates/snippets/asas/meta.html:28 templates/snippets/dynamic/nft.html:49
+#: templates/snippets/nfts/item.html:23 templates/snippets/nonval.html:26
+msgid "Copy asset id"
+msgstr ""
+
+#: templates/snippets/asas/meta.html:31
+msgid "Unit name"
+msgstr ""
+
+#: templates/snippets/asas/meta.html:34
+#: templates/snippets/dynamic/asset.html:118
+msgid "Total supply"
+msgstr ""
+
+#: templates/snippets/asas/meta.html:41
+#: templates/snippets/dynamic/asset.html:121
+msgid "Holders"
+msgstr ""
+
+#: templates/snippets/asas/meta.html:46
+#: templates/snippets/dynamic/asset.html:123
+msgid "Staking"
+msgstr ""
+
+#: templates/snippets/asas/meta.html:49
+#: templates/snippets/dynamic/asset.html:125
+msgid "Report"
+msgstr ""
+
+#: templates/snippets/asas/meta.html:50
+#: templates/snippets/dynamic/asset.html:125
+msgid "Missing a pool?"
+msgstr ""
+
+#: templates/snippets/asas/meta.html:54
+#: templates/snippets/dynamic/asset.html:128
+msgid "Consensus"
+msgstr ""
+
+#: templates/snippets/asas/meta.html:58
+#: templates/snippets/dynamic/asset.html:111
+msgid "Decimals"
+msgstr ""
+
+#: templates/snippets/asas/meta.html:62
+msgid "Price for unit"
+msgstr ""
+
+#: templates/snippets/asas/meta.html:63
+msgid "Click to show the reciprocal price"
+msgstr ""
+
+#: templates/snippets/asas/meta.html:68
+msgid "Official URL"
+msgstr ""
+
+#: templates/snippets/asas/program.html:41
+#, python-format
+msgid "Go to %(explorer)s"
+msgstr ""
+
+#: templates/snippets/asas/program.html:41
+#: templates/snippets/asas/program.html:118
+msgid "Balance:"
+msgstr ""
+
+#: templates/snippets/asas/program.html:46
+#, python-format
+msgid "Available: %(value)s ALGO"
+msgstr ""
+
+#: templates/snippets/asas/program.html:108
+#: templates/snippets/dynamic/position.html:100
+msgid "Open farms:"
+msgstr ""
+
+#: templates/snippets/asas/program.html:109
+#: templates/snippets/dynamic/position.html:101
+msgid "Top holders of this pool"
+msgstr ""
+
+#: templates/snippets/dynamic/asset.html:35
+#: templates/snippets/dynamic/collection.html:54
+msgid "Drag to reorder, or use the arrow keys"
+msgstr ""
+
+#: templates/snippets/dynamic/asset.html:36
+#: templates/snippets/dynamic/collection.html:55
+#, python-format
+msgid "Reorder %(unit)s. Press the up or down arrow to move it."
+msgstr ""
+
+#: templates/snippets/dynamic/asset.html:67
+#, python-format
+msgid "%(counter)s position"
+msgid_plural "%(counter)s positions"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/snippets/dynamic/asset.html:69
+#, python-format
+msgid "%(counter)s program"
+msgid_plural "%(counter)s programs"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/snippets/dynamic/asset.html:98
+msgid "Pin to the top of this section"
+msgstr ""
+
+#: templates/snippets/dynamic/asset.html:99
+#, python-format
+msgid "Pin %(unit)s to the top of this section"
+msgstr ""
+
+#: templates/snippets/dynamic/asset.html:109
+msgid "Asset ID"
+msgstr ""
+
+#: templates/snippets/dynamic/asset.html:109
+#, python-format
+msgid "Open asset %(id)s in the explorer"
+msgstr ""
+
+#: templates/snippets/dynamic/asset.html:110
+msgid "Price"
+msgstr ""
+
+#: templates/snippets/dynamic/asset.html:183
+#, python-format
+msgid "Open %(name)s"
+msgstr ""
+
+#: templates/snippets/dynamic/asset.html:183
+msgid "Wallet balance"
+msgstr ""
+
+#: templates/snippets/dynamic/band.html:31
+msgid "Where the money is"
+msgstr ""
+
+#: templates/snippets/dynamic/band.html:32
+msgid "Every position this address holds, by what it is doing."
+msgstr ""
+
+#: templates/snippets/dynamic/band.html:71
+msgid "Charts"
+msgstr ""
+
+#: templates/snippets/dynamic/band.html:72
+msgid ""
+"the same numbers, drawn &mdash; cross a legend entry out to take it off the "
+"total"
+msgstr ""
+
+#: templates/snippets/dynamic/collection.html:78
+#, python-format
+msgid "%(amount)s held"
+msgstr ""
+
+#: templates/snippets/dynamic/collection.html:79
+msgid "no floor"
+msgstr ""
+
+#: templates/snippets/dynamic/collection.html:86
+#, python-format
+msgid "Floor %(floor)s of an estimated %(estimate)s ALGO"
+msgstr ""
+
+#: templates/snippets/dynamic/collection.html:93
+msgctxt "NFT collection, before its floor price"
+msgid "floor"
+msgstr ""
+
+#: templates/snippets/dynamic/collection.html:93
+msgid "no floor reported"
+msgstr ""
+
+#: templates/snippets/dynamic/collection.html:94
+#, python-format
+msgid "%(counter)s item"
+msgid_plural "%(counter)s items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/snippets/dynamic/collection.html:129
+#: templates/snippets/nfts/collection.html:69
+msgid "Loading items&hellip;"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:11
+msgid "a collection you hold"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:11
+#, python-format
+msgid "Floor of %(name)s from %(old)s to %(new)s ALGO"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:13
+#, python-format
+msgid "%(held)s held"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:15
+msgid "a position"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:15
+#, python-format
+msgid "Opened %(name)s, %(pool)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:15
+#, python-format
+msgid "Opened %(name)s on %(provider)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:15
+#, python-format
+msgid "Opened %(name)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:15
+#, python-format
+msgid "Closed %(name)s, %(pool)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:15
+#, python-format
+msgid "Closed %(name)s on %(provider)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:15
+#, python-format
+msgid "Closed %(name)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:18
+#, python-format
+msgid "Bought %(name)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:18
+#, python-format
+msgid "Sold %(name)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:21
+msgid "a collection"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:21
+#, python-format
+msgid "Bought an NFT from %(name)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:21
+#, python-format
+msgid "Sold an NFT from %(name)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:23
+#, python-format
+msgid "ALGO price %(old)s to %(new)s %(code)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:25
+#, python-format
+msgid "%(impact)s %(code)s on %(held)s ALGO held"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:27
+msgid "An asset"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:27
+#, python-format
+msgid "%(name)s price %(old)s to %(new)s %(code)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:27
+#, python-format
+msgid "%(name)s price %(old)s to %(new)s ALGO"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:29
+#, python-format
+msgid "%(impact)s %(code)s on %(amount)s held"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:29
+#, python-format
+msgid "%(impact)s ALGO on %(amount)s held"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:31
+msgid "Account went online"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:33
+msgid "Account went offline"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:35
+#, python-format
+msgid "Exchanged %(outs)s for %(ins)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:35
+#, python-format
+msgid "Received %(ins)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:35
+#, python-format
+msgid "Sent %(outs)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:39
+msgid "a pool"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:39
+#, python-format
+msgid "Added liquidity, %(pool)s: %(legs)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:39
+#, python-format
+msgid "Removed liquidity, %(pool)s: %(legs)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:43
+#, python-format
+msgid "Sent %(amount)s %(name)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:43
+#, python-format
+msgid "Received %(amount)s %(name)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:43
+#, python-format
+msgid "Sent %(name)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:43
+#, python-format
+msgid "Received %(name)s"
+msgstr ""
+
+#: templates/snippets/dynamic/livelog.html:57
+#, python-format
+msgid "%(counter)s update not received"
+msgid_plural "%(counter)s updates not received"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/snippets/dynamic/nft.html:35
+msgid "View the original through an IPFS gateway"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:48
+#, python-format
+msgid "%(amount)s of %(total)s"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:50
+#, python-format
+msgid "rarity %(rarity)s"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:56
+msgid "estimated"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:73
+#, python-format
+msgid "Go to %(market)s"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:73
+#, python-format
+msgid "Floor on %(market)s"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:73
+#: templates/snippets/dynamic/nft.html:85
+msgid "Floor"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:74
+msgid "the estimate sits above it"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:74
+msgid "the estimate does not clear it"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:85
+msgid "no marketplace reports one"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:94
+msgid "claim"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:94 templates/snippets/nfts/item.html:46
+#, python-format
+msgid "Claim the NFT from your %(market)s offer wallet"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:94
+#, python-format
+msgid "claim on %(market)s"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:97
+msgid "accepted offer"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:105
+msgid "escrowed"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:105
+msgid "listed"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:105
+#, python-format
+msgid "Show escrow in %(explorer)s"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:105
+#, python-format
+msgid "%(market)s link to NFT"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:105
+#, python-format
+msgid "escrowed by %(market)s"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:105
+#, python-format
+msgid "your ask on %(market)s"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:110
+msgid "escrowed at"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:110
+msgid "asking"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:119
+#: templates/snippets/dynamic/nft.html:136 templates/snippets/nfts/item.html:63
+#: templates/snippets/nfts/item.html:74
+msgid "Show the purchase transaction"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:119
+#, python-format
+msgid "Last purchase on %(market)s"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:125
+#: templates/snippets/dynamic/nft.html:142
+msgid "paid"
+msgstr ""
+
+#: templates/snippets/dynamic/nft.html:136
+#, python-format
+msgid "Best purchase on %(market)s"
+msgstr ""
+
+#: templates/snippets/dynamic/nfts.html:21 templates/snippets/nfts.html:16
+msgid "NFT collections"
+msgstr ""
+
+#: templates/snippets/dynamic/position.html:129
+msgid "What this figure is made of"
+msgstr ""
+
+#: templates/snippets/dynamic/position.html:146
+msgid "Pin this position to the top of the page"
+msgstr ""
+
+#: templates/snippets/dynamic/position.html:147
+#, python-format
+msgid "Pin %(name)s %(type)s to the top of the page"
+msgstr ""
+
+#: templates/snippets/dynamic/position.html:162
+#, python-format
+msgid "What the %(value)s ALGO above is made of."
+msgstr ""
+
+#: templates/snippets/dynamic/toolbar.html:21
+msgid "Filter assets, venues and positions"
+msgstr ""
+
+#: templates/snippets/dynamic/toolbar.html:23
+msgid "Filter assets, venues, pairs…"
+msgstr ""
+
+#: templates/snippets/dynamic/toolbar.html:29
+msgid "Also search the NFTs inside collections that are not open"
+msgstr ""
+
+#: templates/snippets/dynamic/toolbar.html:29
+msgid "All collections"
+msgstr ""
+
+#: templates/snippets/dynamic/toolbar.html:32
+msgid "Group"
+msgstr ""
+
+#: templates/snippets/dynamic/toolbar.html:34
+msgid "By asset"
+msgstr ""
+
+#: templates/snippets/dynamic/toolbar.html:35
+msgid "By venue"
+msgstr ""
+
+#: templates/snippets/dynamic/toolbar.html:40
+msgid "Value"
+msgstr ""
+
+#: templates/snippets/dynamic/toolbar.html:41
+msgid "Holdings"
+msgstr ""
+
+#: templates/snippets/dynamic/toolbar.html:43
+msgid "Positions"
+msgstr ""
+
+#: templates/snippets/dynamic/toolbar.html:50
+msgid "Reverse the sort direction"
+msgstr ""
+
+#: templates/snippets/dynamic/toolbar.html:50
+msgid "↓ Desc"
+msgstr ""
+
+#: templates/snippets/dynamic/toolbar.html:71
+msgid "Leave NFTs out of the total"
+msgstr ""
+
+#: templates/snippets/dynamic/toolbar.html:71
+msgid "Without NFTs"
+msgstr ""
+
+#: templates/snippets/dynamic/toolbar.html:96
+msgid "Hide assets worth less than this many ALGO"
+msgstr ""
+
+#: templates/snippets/dynamic/toolbar.html:99
+msgid "Flash over"
+msgstr ""
+
+#: templates/snippets/dynamic/toolbar.html:101
+msgid ""
+"With live refresh, flash a row whose value moves more than this many "
+"percent; 0 turns it off"
+msgstr ""
+
+#: templates/snippets/dynamic/toolbar.html:104
+msgid "Reset view"
+msgstr ""
+
+#: templates/snippets/english_prevails.html:1
+msgid ""
+"This is a translation. If it differs from the English version, the English "
+"version prevails."
+msgstr ""
+
+#: templates/snippets/hidden_note.html:3
+msgid "Show"
+msgstr ""
+
+#: templates/snippets/hidden_note.html:3
+msgid "Unhide all"
+msgstr ""
+
+#: templates/snippets/hidden_note.html:3
+msgid "Clear &ldquo;Hide under&rdquo;"
+msgstr ""
+
+#: templates/snippets/home_bundlenames.html:30
+#, python-format
+msgid "Evaluate %(name)s"
+msgstr ""
+
+#: templates/snippets/home_bundlenames.html:34
+#, python-format
+msgid "%(counter)s address"
+msgid_plural "%(counter)s addresses"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/snippets/home_bundlenames.html:48
+#, python-format
+msgid "Process and show historic data for %(name)s"
+msgstr ""
+
+#: templates/snippets/home_bundlenames.html:48
+msgid "Historic"
+msgstr ""
+
+#: templates/snippets/home_bundlenames.html:51
+#, python-format
+msgid "Edit %(name)s"
+msgstr ""
+
+#: templates/snippets/home_bundlenames.html:51
+msgid "Edit"
+msgstr ""
+
+#: templates/snippets/home_bundlenames.html:60
+msgid "No bundles yet."
+msgstr ""
+
+#: templates/snippets/home_bundlenames.html:62
+msgid "A bundle is a group of addresses evaluated together as one portfolio."
+msgstr ""
+
+#: templates/snippets/messages.html:44
+#: templates/snippets/messages_section.html:22
+msgid "Dismiss this message"
+msgstr ""
+
+#: templates/snippets/modal_confirm.html:12
+msgid "Please confirm"
+msgstr ""
+
+#: templates/snippets/modal_login.html:14
+#, python-format
+msgid "Log in to %(name)s"
+msgstr ""
+
+#: templates/snippets/modal_login.html:20
+#: templates/socialaccount/authentication_error.html:18
+#: templates/socialaccount/connections.html:45
+#: templates/socialaccount/login.html:32
+msgid "Social"
+msgstr ""
+
+#: templates/snippets/modal_login.html:32
+msgid "Login:"
+msgstr ""
+
+#: templates/snippets/modal_login.html:34
+msgid "Username or email"
+msgstr ""
+
+#: templates/snippets/modal_login.html:37
+msgid "Password:"
+msgstr ""
+
+#: templates/snippets/nfts/collection.html:38
+#, python-format
+msgid "%(amount)s from"
+msgstr ""
+
+#: templates/snippets/nfts/item.html:25
+#, python-format
+msgid "Title: %(title)s"
+msgstr ""
+
+#: templates/snippets/nfts/item.html:26
+#, python-format
+msgid "Rarity: %(rarity)s"
+msgstr ""
+
+#: templates/snippets/nfts/item.html:31
+msgid "View original NFT through an IPFS gateway"
+msgstr ""
+
+#: templates/snippets/nfts/item.html:39
+msgid "Estimated value"
+msgstr ""
+
+#: templates/snippets/nfts/item.html:46
+#, python-format
+msgid "Claim on %(market)s"
+msgstr ""
+
+#: templates/snippets/nfts/item.html:50
+msgid "Escrowed by"
+msgstr ""
+
+#: templates/snippets/nfts/item.html:50
+msgid "Listed at"
+msgstr ""
+
+#: templates/snippets/nfts/item.html:59
+msgid "Last purchase"
+msgstr ""
+
+#: templates/snippets/nfts/item.html:70
+msgid "Max purchase"
+msgstr ""
+
+#: templates/snippets/nfts/item.html:81
+msgid "Floor price on"
+msgstr ""
+
+#: templates/snippets/nfts/item.html:98
+msgid "Visit additional NFT's URL"
+msgstr ""
+
+#: templates/snippets/nfts/item.html:102
+#, python-format
+msgid "Description: %(description)s"
+msgstr ""
+
+#: templates/snippets/nonval.html:11
+#, python-format
+msgid "%(counter)s not evaluated"
+msgid_plural "%(counter)s not evaluated"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/snippets/nonval.html:40 templates/snippets/nonval.html:42
+#, python-format
+msgid "Amount: %(amount)s"
+msgstr ""
+
+#: templates/snippets/nonval.html:42
+msgid "(base units)"
+msgstr ""
+
+#: templates/snippets/nonval.html:44
+#, python-format
+msgid "Unit name: %(unit)s"
+msgstr ""
+
+#: templates/snippets/nonval.html:45
+#, python-format
+msgid "Total supply: %(total)s"
+msgstr ""
+
+#: templates/snippets/nonval.html:46
+#, python-format
+msgid "Decimals: %(decimals)s"
+msgstr ""
+
+#: templates/snippets/nonval.html:47
+msgid "Not checked: reported as suspicious"
+msgstr ""
+
+#: templates/snippets/nonval.html:50
+msgid "Suggest a correction"
+msgstr ""
+
+#: templates/snippets/optins.html:9
+msgid "Applications"
+msgstr ""
+
+#: templates/snippets/optins.html:11
+msgid "Apps these addresses have opted in to, and the ALGO each opt-in locks."
+msgstr ""
+
+#: templates/snippets/optins.html:11
+msgid "Apps this address has opted in to, and the ALGO each opt-in locks."
+msgstr ""
+
+#: templates/snippets/show_more.html:27
+#, python-format
+msgid "Show %(counter)s more collection"
+msgid_plural "Show %(counter)s more collections"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/snippets/show_more.html:27
+#, python-format
+msgid "Show %(counter)s more asset"
+msgid_plural "Show %(counter)s more assets"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/snippets/show_more.html:28
+msgid "Show fewer collections"
+msgstr ""
+
+#: templates/snippets/show_more.html:28
+msgid "Show fewer assets"
+msgstr ""
+
+#: templates/snippets/taxfinished.html:17
+#, python-format
+msgid ""
+"%(counter)s of the specified addresses is not eligible for processing in our "
+"engine."
+msgid_plural ""
+"%(counter)s of the specified addresses are not eligible for processing in "
+"our engine."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/snippets/taxfinished.html:18
+#, python-format
+msgid ""
+"%(counter)s of the specified addresses is currently locked by another "
+"process."
+msgid_plural ""
+"%(counter)s of the specified addresses are currently locked by another "
+"process."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/snippets/taxfinished.html:20
+#, python-format
+msgid "The engine has thrown %(counter)s error."
+msgid_plural "The engine has thrown %(counter)s errors."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/snippets/taxfinished.html:21
+#, python-format
+msgid "The engine has failed to process %(counter)s transaction."
+msgid_plural "The engine has failed to process %(counter)s transactions."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/snippets/taxfinished.html:23
+#, python-format
+msgid "%(counter)s of the specified addresses resulted with the file error."
+msgid_plural ""
+"%(counter)s of the specified addresses resulted with the file error."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/snippets/taxfinished.html:24
+msgid "Our team is looking into the issue(s)."
+msgstr ""
+
+#: templates/snippets/taxprepare.html:32
+msgid "Not implemented yet"
+msgstr ""
+
+#: templates/snippets/taxprepare.html:42
+msgid "Options"
+msgstr ""
+
+#: templates/snippets/taxprepare.html:72
+#, python-format
+msgid ""
+"Worth amounts in %(code)s, converted from USD at the European Central Bank's "
+"rate of each transaction's day. Your currency is set in your profile."
+msgstr ""
+
+#: templates/snippets/taxprepare.html:72
+msgid "Worth amounts in USD. Your currency is set in your profile."
+msgstr ""
+
+#: templates/snippets/taxprepare.html:79
+msgid "Process"
+msgstr ""
+
+#: templates/snippets/taxprocessing.html:6
+msgid "Your CSV report is being processed&hellip;"
+msgstr ""
+
+#: templates/snippets/taxprocessing.html:17
+msgid "Evaluate address"
+msgstr ""
+
+#: templates/snippets/theme_picker.html:33
+msgid "Customize…"
+msgstr ""
+
+#: templates/snippets/theme_picker.html:43
+msgid "Recent"
+msgstr ""
+
+#: templates/snippets/theme_picker.html:58
+msgid "All themes and fonts…"
+msgstr ""
+
+#: templates/snippets/theme_picker.html:70
+msgid "Some themes by"
+msgstr ""
+
+#: templates/snippets/theme_picker.html:83
+#: templates/snippets/theme_picker.html:84
+msgid "Switch between light and dark"
+msgstr ""
+
+#: templates/snippets/theme_swatches.html:25
+msgid "The quick brown fox"
+msgstr ""
+
+#: templates/snippets/wallet_cards.html:1
+msgid ""
+"Prove control of the address by signing a 0&nbsp;ALGO message. Nothing is "
+"sent to the blockchain and there is no fee."
+msgstr ""
+
+#: templates/snippets/wallet_cards.html:9
+msgid ""
+"Wallet connector failed to load. Please reload the page or use the manual "
+"transaction option below."
+msgstr ""
+
+#: templates/snippets/wallet_cards.html:20
+#: templates/snippets/wallet_signing.html:32
+#: templates/socialaccount/login.html:32
+msgid "Connect"
+msgstr ""
+
+#: templates/snippets/wallet_cards.html:24
+#: templates/snippets/wallet_signing.html:36
+msgid "Set active"
+msgstr ""
+
+#: templates/snippets/wallet_cards.html:28
+#: templates/snippets/wallet_signing.html:40
+msgid "Disconnect"
+msgstr ""
+
+#: templates/snippets/wallet_cards.html:33
+#: templates/snippets/wallet_signing.html:48
+msgid "No accounts"
+msgstr ""
+
+#: templates/snippets/wallet_cards.html:35
+msgid "Select the account to authorize"
+msgstr ""
+
+#: templates/snippets/wallet_cards.html:40
+msgid "Authorize address"
+msgstr ""
+
+#: templates/snippets/wallet_cards.html:45
+#: templates/snippets/wallet_signing.html:60
+msgid "No wallet providers are configured."
+msgstr ""
+
+#: templates/snippets/wallet_signing.html:15
+msgid "Sign in with your wallet"
+msgstr ""
+
+#: templates/snippets/wallet_signing.html:16
+msgid ""
+"Connect a wallet you have already linked to your account and prove control "
+"by signing a 0&nbsp;ALGO message. Nothing is sent to the blockchain and "
+"there is no fee."
+msgstr ""
+
+#: templates/snippets/wallet_signing.html:21
+msgid "Wallet connector failed to load. Please reload the page and try again."
+msgstr ""
+
+#: templates/snippets/wallet_signing.html:50
+msgid "Select the account to sign in with"
+msgstr ""
+
+#: templates/snippets/wallet_signing.html:55
+msgid "Sign in"
+msgstr ""
+
+#: templates/snippets/watchlist.html:12
+msgid "Add an asset"
+msgstr ""
+
+#: templates/snippets/watchlist.html:13
+msgid "Add: name, unit or asset ID"
+msgstr ""
+
+#: templates/snippets/watchlist.html:29
+msgid "Alert me"
+msgstr ""
+
+#: templates/socialaccount/authentication_error.html:4
+msgid "login failure"
+msgstr ""
+
+#: templates/socialaccount/authentication_error.html:5
+msgid "Social network login failure"
+msgstr ""
+
+#: templates/socialaccount/authentication_error.html:8
+msgid ""
+"An error occurred while attempting to login via your social network account."
+msgstr ""
+
+#: templates/socialaccount/authentication_error.html:10
+#, python-format
+msgid "Code: %(code)s, Error: %(error)s"
+msgstr ""
+
+#: templates/socialaccount/connections.html:4
+msgid "connections"
+msgstr ""
+
+#: templates/socialaccount/connections.html:5
+msgid "Social account connections"
+msgstr ""
+
+#: templates/socialaccount/connections.html:9
+msgid ""
+"You can sign in to your account using any of the following third party "
+"accounts:"
+msgstr ""
+
+#: templates/socialaccount/connections.html:30
+msgid ""
+"You currently have no social network accounts connected to this account."
+msgstr ""
+
+#: templates/socialaccount/connections.html:36
+msgid "Add a 3rd party account"
+msgstr ""
+
+#: templates/socialaccount/login.html:6
+#, python-format
+msgid "%(name)s connect"
+msgstr ""
+
+#: templates/socialaccount/login.html:6
+#, python-format
+msgid "%(name)s sign in"
+msgstr ""
+
+#: templates/socialaccount/login.html:9
+#, python-format
+msgid "Connect %(name)s"
+msgstr ""
+
+#: templates/socialaccount/login.html:9
+#, python-format
+msgid "Sign in via %(name)s"
+msgstr ""
+
+#: templates/socialaccount/login.html:14
+#, python-format
+msgid "You are about to connect a new third-party account from %(name)s."
+msgstr ""
+
+#: templates/socialaccount/login.html:16
+#, python-format
+msgid "You are about to sign in using a third-party account from %(name)s."
+msgstr ""
+
+#: templates/socialaccount/login.html:25
+msgid "Continue"
+msgstr ""
+
+#: templates/socialaccount/login_cancelled.html:4
+msgid "login cancelled"
+msgstr ""
+
+#: templates/socialaccount/login_cancelled.html:5
+msgid "Login cancelled"
+msgstr ""
+
+#: templates/socialaccount/login_cancelled.html:8
+#, python-format
+msgid ""
+"You decided to cancel logging in to our site using one of your existing "
+"accounts. If this was a mistake, please proceed to <a "
+"href=\"%(login_url)s\">sign in</a>."
+msgstr ""
+
+#: templates/socialaccount/messages/account_connected.txt:2
+msgid "The social account has been connected."
+msgstr ""
+
+#: templates/socialaccount/messages/account_connected_other.txt:2
+msgid "The social account is already connected to a different account."
+msgstr ""
+
+#: templates/socialaccount/messages/account_disconnected.txt:2
+msgid "The social account has been disconnected."
+msgstr ""
+
+#: templates/socialaccount/signup.html:4
+msgid "sign up"
+msgstr ""
+
+#: templates/socialaccount/signup.html:8
+#, python-format
+msgid ""
+"You are about to use your social media account to login to %(website_url)s. "
+"As a final step, please complete the following form:"
+msgstr ""
+
+#: templates/socialaccount/snippets/provider_list.html:18
+msgid "Connect Google on the website."
+msgstr ""
+
+#: templates/subscriptions.html:3
+msgid "ASA Stats - Subscription Plans"
+msgstr ""
+
+#: templates/subscriptions.html:4
+msgid ""
+"ASA Stats Subscription Plans - subscribe to one of our tiers to use the ASA "
+"Stats advanced features."
+msgstr ""
+
+#: templates/subscriptions.html:8
+msgid "Subscription Plans"
+msgstr ""
+
+#: templates/subscriptions.html:9
+msgid "What Each ASA Stats Tier Includes"
+msgstr ""
+
+#: templates/subscriptions.html:12
+msgid ""
+"The ASA Stats portfolio tracker is free, with live valuations. Paid tiers "
+"add more bundles, address layouts, user widgets and API access. "
+"Subscriptions are paid in <strong>ASASTATS tokens</strong> and run through "
+"Subtopia's <strong>on-chain smart contracts</strong>."
+msgstr ""
+
+#: templates/subscriptions.html:12
+msgid ""
+"The ASA Stats portfolio tracker is free, with live valuations. Paid tiers "
+"add more bundles, address layouts, user widgets and API access. "
+"Subscriptions are run through Subtopia's <strong>on-chain smart contracts</"
+"strong>."
+msgstr ""
+
+#: templates/subscriptions.html:13
+msgid "Always Free for Everyone"
+msgstr ""
+
+#: templates/subscriptions.html:15
+msgid "You can use ASA Stats without logging in or paying anything."
+msgstr ""
+
+#: templates/subscriptions.html:17
+msgid "✅ Real-time valuations for any Algorand address"
+msgstr ""
+
+#: templates/subscriptions.html:18
+msgid ""
+"✅ Live refresh: 2 hours per connected address, topping up 15 minutes a week"
+msgstr ""
+
+#: templates/subscriptions.html:19
+msgid "✅ View up to 5 addresses combined"
+msgstr ""
+
+#: templates/subscriptions.html:20
+msgid ""
+"✅ Consolidated portfolio view of assets across wallets, DeFi protocols, and "
+"smart contracts"
+msgstr ""
+
+#: templates/subscriptions.html:21
+msgid "✅ CSV Export transactions up to 5 addresses"
+msgstr ""
+
+#: templates/subscriptions.html:22
+msgid "✅ NFT collection summaries"
+msgstr ""
+
+#: templates/subscriptions.html:23
+msgid "✅ Price charts in every asset row: 7 days hourly, 1 year daily"
+msgstr ""
+
+#: templates/subscriptions.html:24
+msgid ""
+"✅ Display choices: hide assets, hide small values, mask values, short "
+"totals, total in the browser tab, total without borrows, flash on big moves"
+msgstr ""
+
+#: templates/subscriptions.html:25
+msgid "✅ Free price history API: daily candles for the last 30 days, no key"
+msgstr ""
+
+#: templates/subscriptions.html:26
+msgid "✅ Circulating supply of every asset, in the page and the free API"
+msgstr ""
+
+#: templates/subscriptions.html:27
+msgid "✅ Staking options for every asset, in the page and the free API"
+msgstr ""
+
+#: templates/subscriptions.html:28
+msgid "✅ Idle badge on LP tokens left unfarmed in the wallet (signed in)"
+msgstr ""
+
+#: templates/subscriptions.html:29
+msgid "✅ Watchlist of 10 assets (signed in)"
+msgstr ""
+
+#: templates/subscriptions.html:30
+msgid ""
+"✅ Consensus participation in the ALGO row; blocks proposed when signed in"
+msgstr ""
+
+#: templates/subscriptions.html:31
+msgid "✅ App opt-ins and the ALGO they lock (signed in)"
+msgstr ""
+
+#: templates/subscriptions.html:32
+msgid "❌ No API key, no advanced user widgets"
+msgstr ""
+
+#: templates/subscriptions.html:34
+#, python-format
+msgid ""
+"Try it now → <a href=\"%(website_url)s\" target=\"_blank\" rel=\"noopener\" "
+"title=\"Go to the ASA Stats index page\">Launch Dashboard</a>"
+msgstr ""
+
+#: templates/subscriptions.html:36
+msgid "Subscription Tiers"
+msgstr ""
+
+#: templates/subscriptions.html:38
+msgid ""
+"All subscription payments are made in ASASTATS (token ID: 393537671) and "
+"processed via <strong>Subtopia smart contracts</strong>."
+msgstr ""
+
+#: templates/subscriptions.html:38
+msgid ""
+"Your subscription is recorded <strong>on chain</strong>, and it sets which "
+"features you can use."
+msgstr ""
+
+#: templates/subscriptions.html:40
+msgid "How Subscriptions Work (Under the Hood)"
+msgstr ""
+
+#: templates/subscriptions.html:42
+msgid "ASA Stats uses:"
+msgstr ""
+
+#: templates/subscriptions.html:44
+msgid ""
+"<strong>Subtopia smart contracts</strong> (per tier) for subscription "
+"validation"
+msgstr ""
+
+#: templates/subscriptions.html:45
+msgid "The <strong>Permission dApp</strong> to map wallets to access levels"
+msgstr ""
+
+#: templates/subscriptions.html:46
+msgid ""
+"Automatic <strong>refresh of your tier</strong> based on your wallet state"
+msgstr ""
+
+#: templates/subscriptions.html:48
+msgid "All verification is on-chain and permissionless."
+msgstr ""
+
+#: templates/subscriptions.html:51
+msgid "How to Subscribe"
+msgstr ""
+
+#: templates/subscriptions.html:54
+msgid "Hold enough ASASTATS in your wallet"
+msgstr ""
+
+#: templates/subscriptions.html:55
+msgid ""
+"Select your tier from the Subscription Model below and confirm payment via "
+"WalletConnect"
+msgstr ""
+
+#: templates/subscriptions.html:56
+msgid "Your permission level updates automatically"
+msgstr ""
+
+#: templates/subscriptions.html:58
+msgid "You can view or manage your tier at any time through the dashboard."
+msgstr ""
+
+#: templates/subscriptions.html:61
+msgid "Subscription Models"
+msgstr ""
+
+#: templates/subscriptions.html:66
+msgid "The entry tier, with a few extras over the free plan"
+msgstr ""
+
+#: templates/subscriptions.html:70
+msgid "2,500 ASASTATS / Month"
+msgstr ""
+
+#: templates/subscriptions.html:71
+msgid "Subscribe to Intro tier on Subtopia.io"
+msgstr ""
+
+#: templates/subscriptions.html:76
+msgid "Live refresh: 4 hours, +30 min a week, any address"
+msgstr ""
+
+#: templates/subscriptions.html:77 templates/subscriptions.html:114
+#: templates/subscriptions.html:158 templates/subscriptions.html:207
+msgid "Selling Price Optimisation"
+msgstr ""
+
+#: templates/subscriptions.html:78 templates/subscriptions.html:115
+#: templates/subscriptions.html:159 templates/subscriptions.html:208
+msgid "NFT Pricing Model"
+msgstr ""
+
+#: templates/subscriptions.html:79
+msgid "User Bundles: 3"
+msgstr ""
+
+#: templates/subscriptions.html:80
+msgid "Bundled Addresses: up to 8"
+msgstr ""
+
+#: templates/subscriptions.html:81 templates/subscriptions.html:119
+#: templates/subscriptions.html:163 templates/subscriptions.html:212
+msgid "Bundle Naming"
+msgstr ""
+
+#: templates/subscriptions.html:82
+msgid "Bundle URL: Private"
+msgstr ""
+
+#: templates/subscriptions.html:83
+msgid "Address layout: Dynamic"
+msgstr ""
+
+#: templates/subscriptions.html:84 templates/subscriptions.html:126
+#: templates/subscriptions.html:171 templates/subscriptions.html:220
+msgid "Explorer selection"
+msgstr ""
+
+#: templates/subscriptions.html:85 templates/subscriptions.html:127
+#: templates/subscriptions.html:172 templates/subscriptions.html:221
+msgid "Display choices saved to your account"
+msgstr ""
+
+#: templates/subscriptions.html:86
+msgid "Theme picker: 12 themes"
+msgstr ""
+
+#: templates/subscriptions.html:87 templates/subscriptions.html:137
+#: templates/subscriptions.html:165 templates/subscriptions.html:214
+msgid "Bundles sorting/filtering"
+msgstr ""
+
+#: templates/subscriptions.html:88
+msgid "User Widgets"
+msgstr ""
+
+#: templates/subscriptions.html:89
+msgid "Historic widget"
+msgstr ""
+
+#: templates/subscriptions.html:90
+msgid "Profit and loss widget: single address"
+msgstr ""
+
+#: templates/subscriptions.html:91
+msgid "Watchlist of 25 assets"
+msgstr ""
+
+#: templates/subscriptions.html:92
+msgid "API Access"
+msgstr ""
+
+#: templates/subscriptions.html:93
+msgid "API Endpoints"
+msgstr ""
+
+#: templates/subscriptions.html:94 templates/subscriptions.html:138
+msgid "Publish ASA Stats User Widgets"
+msgstr ""
+
+#: templates/subscriptions.html:95 templates/subscriptions.html:139
+#: templates/subscriptions.html:187 templates/subscriptions.html:235
+msgid "Custom Domain Name"
+msgstr ""
+
+#: templates/subscriptions.html:96 templates/subscriptions.html:140
+#: templates/subscriptions.html:188 templates/subscriptions.html:236
+msgid "Dedicated Kubernetes Cluster"
+msgstr ""
+
+#: templates/subscriptions.html:97 templates/subscriptions.html:141
+#: templates/subscriptions.html:189 templates/subscriptions.html:237
+msgid "Order Development of a user widget"
+msgstr ""
+
+#: templates/subscriptions.html:104
+msgid "For early adopters and Algorand enthusiasts"
+msgstr ""
+
+#: templates/subscriptions.html:108
+msgid "18,000 ASASTATS / Month"
+msgstr ""
+
+#: templates/subscriptions.html:109
+msgid "Subscribe to Asastatser tier on Subtopia.io"
+msgstr ""
+
+#: templates/subscriptions.html:116
+msgid "Live refresh: unlimited, 1 address"
+msgstr ""
+
+#: templates/subscriptions.html:117
+msgid "User Bundles: 8"
+msgstr ""
+
+#: templates/subscriptions.html:118
+msgid "Bundled Addresses: up to 15"
+msgstr ""
+
+#: templates/subscriptions.html:120 templates/subscriptions.html:164
+#: templates/subscriptions.html:213
+msgid "Bundle URL: Public"
+msgstr ""
+
+#: templates/subscriptions.html:121 templates/subscriptions.html:166
+#: templates/subscriptions.html:215
+msgid "Address layouts: Dynamic and Dynamic compact"
+msgstr ""
+
+#: templates/subscriptions.html:122 templates/subscriptions.html:167
+#: templates/subscriptions.html:216
+msgid "Price source: direct ALGO pools only"
+msgstr ""
+
+#: templates/subscriptions.html:123 templates/subscriptions.html:168
+#: templates/subscriptions.html:217
+msgid "By wallet chart for bundles"
+msgstr ""
+
+#: templates/subscriptions.html:124 templates/subscriptions.html:169
+#: templates/subscriptions.html:218
+msgid "By address table for bundles, with a CSV download"
+msgstr ""
+
+#: templates/subscriptions.html:125 templates/subscriptions.html:170
+#: templates/subscriptions.html:219
+msgid "NFD names beside addresses"
+msgstr ""
+
+#: templates/subscriptions.html:128 templates/subscriptions.html:173
+#: templates/subscriptions.html:222
+msgid "Website themes: All themes and appearance page"
+msgstr ""
+
+#: templates/subscriptions.html:129
+msgid "User Widgets: Initial Set"
+msgstr ""
+
+#: templates/subscriptions.html:130
+msgid "Historic widget: single address"
+msgstr ""
+
+#: templates/subscriptions.html:131
+msgid ""
+"Profit and loss widget: single address, periods, ALGO view, drill-down, "
+"winners and losers"
+msgstr ""
+
+#: templates/subscriptions.html:132 templates/subscriptions.html:178
+#: templates/subscriptions.html:227
+msgid "API token management"
+msgstr ""
+
+#: templates/subscriptions.html:133 templates/subscriptions.html:182
+msgid "API Access: Rate-Limited"
+msgstr ""
+
+#: templates/subscriptions.html:134
+msgid "API Endpoints: Restricted"
+msgstr ""
+
+#: templates/subscriptions.html:135
+msgid "Price history API: 30 calls a minute"
+msgstr ""
+
+#: templates/subscriptions.html:136
+msgid "Watchlist of 50 assets"
+msgstr ""
+
+#: templates/subscriptions.html:148
+msgid ""
+"For traders, with specialized user widgets for trading ASAs in real time"
+msgstr ""
+
+#: templates/subscriptions.html:152
+msgid "38,000 ASASTATS / Month"
+msgstr ""
+
+#: templates/subscriptions.html:153
+msgid "Subscribe to Professional tier on Subtopia.io"
+msgstr ""
+
+#: templates/subscriptions.html:160
+msgid "Live refresh: unlimited, 5 addresses"
+msgstr ""
+
+#: templates/subscriptions.html:161
+msgid "User Bundles: 18"
+msgstr ""
+
+#: templates/subscriptions.html:162
+msgid "Bundled Addresses: up to 35"
+msgstr ""
+
+#: templates/subscriptions.html:174 templates/subscriptions.html:223
+msgid "Custom typefaces"
+msgstr ""
+
+#: templates/subscriptions.html:175 templates/subscriptions.html:224
+msgid "User Widgets: Specialized"
+msgstr ""
+
+#: templates/subscriptions.html:176
+msgid "Historic widget: up to 5 addresses in bundle"
+msgstr ""
+
+#: templates/subscriptions.html:177
+msgid ""
+"Profit and loss widget: up to 5 addresses, MVE, chart, LP analytics, NFTs in "
+"or out of the totals, drawdown and concentration"
+msgstr ""
+
+#: templates/subscriptions.html:179
+msgid "Server API keys that don't expire: 2"
+msgstr ""
+
+#: templates/subscriptions.html:180
+msgid "WebSocket API: 3 connections"
+msgstr ""
+
+#: templates/subscriptions.html:181
+msgid "Top holders and stakers: 3 new assets or apps a day"
+msgstr ""
+
+#: templates/subscriptions.html:183 templates/subscriptions.html:232
+msgid "API Endpoints: Comprehensive"
+msgstr ""
+
+#: templates/subscriptions.html:184
+msgid "Price history API: 120 calls a minute"
+msgstr ""
+
+#: templates/subscriptions.html:185 templates/subscriptions.html:234
+msgid "Publish ASA Stats User Widgets*"
+msgstr ""
+
+#: templates/subscriptions.html:186
+msgid "Watchlist of 100 assets"
+msgstr ""
+
+#: templates/subscriptions.html:191 templates/subscriptions.html:240
+msgid "* Conditional"
+msgstr ""
+
+#: templates/subscriptions.html:196
+msgid "Cluster"
+msgstr ""
+
+#: templates/subscriptions.html:197
+msgid ""
+"For developers and companies building software on the ASA Stats API and "
+"resources"
+msgstr ""
+
+#: templates/subscriptions.html:201
+msgid "500,000 ASASTATS / Month"
+msgstr ""
+
+#: templates/subscriptions.html:202
+msgid "Subscribe to Cluster tier on Subtopia.io"
+msgstr ""
+
+#: templates/subscriptions.html:209
+msgid "Live refresh: unlimited, 20 addresses"
+msgstr ""
+
+#: templates/subscriptions.html:210
+msgid "User Bundles: 38"
+msgstr ""
+
+#: templates/subscriptions.html:211
+msgid "Bundled Addresses: up to 100"
+msgstr ""
+
+#: templates/subscriptions.html:225
+msgid "Historic widget: up to 20 addresses in bundle"
+msgstr ""
+
+#: templates/subscriptions.html:226
+msgid ""
+"Profit and loss widget: up to 20 addresses, CSV export, FIFO, LIFO and HIFO"
+msgstr ""
+
+#: templates/subscriptions.html:228
+msgid "Server API keys that don't expire: 5"
+msgstr ""
+
+#: templates/subscriptions.html:229
+msgid "WebSocket API: 20 connections"
+msgstr ""
+
+#: templates/subscriptions.html:230
+msgid "Top holders and stakers: 20 new assets or apps a day"
+msgstr ""
+
+#: templates/subscriptions.html:231
+msgid "API Access: Unlimited"
+msgstr ""
+
+#: templates/subscriptions.html:233
+msgid "Price history API: 1,000 calls a minute"
+msgstr ""
+
+#: templates/subscriptions.html:238
+msgid "Watchlist of 200 assets"
+msgstr ""
+
+#: templates/subscriptions.html:247
+msgid "Free"
+msgstr ""
+
+#: templates/subscriptions.html:248
+msgid "The basic ASA Stats features stay free for everyone."
+msgstr ""
+
+#: templates/subscriptions.html:251
+msgid "0 ASASTATS / Month"
+msgstr ""
+
+#: templates/subscriptions.html:252
+msgid "Start using ASA Stats"
+msgstr ""
+
+#: templates/subscriptions.html:258
+msgid "Holding instead of subscribing"
+msgstr ""
+
+#: templates/subscriptions.html:259
+#, python-format
+msgid ""
+"From %(start)s, an address you have authorized on your profile gets the same "
+"permission as a subscription while it holds the amounts below. Nothing is "
+"locked."
+msgstr ""
+
+#: templates/subscriptions.html:264
+msgid "Permission equal to"
+msgstr ""
+
+#: templates/subscriptions.html:265
+msgid "ASASTATS in your wallet"
+msgstr ""
+
+#: templates/subscriptions.html:266
+msgid "ASASTATS + ALGO in a liquidity pool"
+msgstr ""
+
+#: templates/subscriptions.html:274
+#, python-format
+msgid "%(pool)s + about %(pool_algo)s"
+msgstr ""
+
+#: templates/subscriptions.html:281
+#, python-format
+msgid ""
+"<strong>No wait in the first week.</strong> A holding that already exists, "
+"or that starts by %(last_no_wait_day)s (UTC), counts immediately."
+msgstr ""
+
+#: templates/subscriptions.html:282
+#, python-format
+msgid ""
+"<strong>%(waiting_days)s day after that.</strong> A holding that starts "
+"later gives its permission after %(waiting_days)s day without falling below "
+"the amount."
+msgid_plural ""
+"<strong>%(waiting_days)s days after that.</strong> A holding that starts "
+"later gives its permission after %(waiting_days)s days without falling below "
+"the amount."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/subscriptions.html:283
+msgid ""
+"<strong>Falling below the amount</strong> ends the permission and restarts "
+"the wait."
+msgstr ""
+
+#: templates/subscriptions.html:284
+msgid ""
+"<strong>Pools that count</strong> are the ALGO/ASASTATS pools on Pact and "
+"Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
+"tokens in a Tinyman farm or another contract do not count."
+msgstr ""
+
+#: templates/subscriptions.html:285
+#, python-format
+msgid ""
+"<strong>Pool amounts</strong> use a rate of %(reference_price)s ASASTATS per "
+"ALGO. The rate does not follow the market, and we will not lower it for a "
+"position you already hold. Your pool screen may show fewer tokens after a "
+"price rise, and that does not change what we count. If the pool price has "
+"moved when you deposit, the ASASTATS and ALGO you need will differ from the "
+"table."
+msgstr ""
+
+#: templates/subscriptions.html:286
+msgid ""
+"<strong>All your verified addresses</strong> on one account are added "
+"together, and each address counts for one account only."
+msgstr ""
+
+#: templates/subscriptions.html:287
+msgid ""
+"A subscription and a holding do not add together. You get the higher of the "
+"two."
+msgstr ""
+
+#: templates/subscriptions.html:288
+msgid ""
+"We may change these amounts for a valid reason, with at least 90 days' "
+"notice. Holding ASASTATS gives access to this service and nothing else."
+msgstr ""
+
+#: templates/terms.html:3 templates/terms.html:8
+msgid "Terms of use"
+msgstr ""
+
+#: templates/terms.html:4
+#, python-format
+msgid "%(name)s Terms of Use"
+msgstr ""
+
+#: templates/terms.html:12
+msgid "Introduction"
+msgstr ""
+
+#: templates/terms.html:14
+msgid ""
+"By accessing this web site, you are agreeing to be bound by the ASA Stats "
+"Terms of use, all applicable laws and regulations, and agree that you are "
+"responsible for compliance with any applicable local laws."
+msgstr ""
+
+#: templates/terms.html:15
+msgid ""
+"If you do not agree with any of these terms, you are prohibited from using "
+"or accessing this site. The materials contained in this web site are "
+"protected by applicable copyright and trade mark law."
+msgstr ""
+
+#: templates/terms.html:20
+msgid ""
+"The materials and services on www.asastats.com web site are provided \"as "
+"is\". ASA Stats makes no warranties, expressed or implied, and hereby "
+"disclaims and negates all other warranties or non-infringement of "
+"intellectual property or other violation of rights."
+msgstr ""
+
+#: templates/terms.html:21
+msgid ""
+"Further, ASA Stats does not warrant or make any representations concerning "
+"the accuracy, likely results, or reliability of the use of the materials on "
+"this web site or otherwise relating to such materials."
+msgstr ""
+
+#: templates/terms.html:22
+msgid ""
+"ASA Stats may disable your user ID and password in www.asastats.com sole "
+"discretion without notice or explanation."
+msgstr ""
+
+#: templates/terms.html:25
+msgid "Restrictions"
+msgstr ""
+
+#: templates/terms.html:27
+msgid ""
+"You are specifically restricted from using www.asastats.com in any way that "
+"is or may be damaging to ASA Stats."
+msgstr ""
+
+#: templates/terms.html:28
+msgid ""
+"You are specifically restricted from using www.asastats.com contrary to "
+"applicable laws and regulations, or in any way may cause harm to ASA Stats, "
+"or to any person or business entity."
+msgstr ""
+
+#: templates/terms.html:29
+msgid ""
+"You are specifically restricted from engaging in any data mining, data "
+"harvesting, data extracting or any other similar activity in relation to ASA "
+"Stats."
+msgstr ""
+
+#: templates/terms.html:30
+msgid ""
+"Certain areas of this website are restricted from being access by you and "
+"may further restrict access by you to any areas of this website, at any "
+"time, in absolute discretion."
+msgstr ""
+
+#: templates/terms.html:31
+msgid ""
+"Any user ID and password you may have for www.asastats.com are confidential "
+"and you must maintain confidentiality as well."
+msgstr ""
+
+#: templates/terms.html:34
+msgid "Termination"
+msgstr ""
+
+#: templates/terms.html:36
+msgid ""
+"These Terms of use are effective unless and until terminated by either you "
+"or ASA Stats. You may terminate these Terms of use at any time by "
+"deactivating your account from your profile page if you no longer wish to "
+"use our services."
+msgstr ""
+
+#: templates/terms.html:39
+msgid "Changes to this Terms of use"
+msgstr ""
+
+#: templates/terms.html:41
+msgid ""
+"These Terms of use are effective as of December 27th, 2024 and will remain "
+"in effect except with respect to any changes in their provisions in the "
+"future, which will be in effect immediately after being posted on this page."
+msgstr ""
+
+#: templates/terms.html:42
+msgid ""
+"We reserve the right to update or change our Terms of use at any time and "
+"you should check this page periodically. Your continued use of the www."
+"asastats.com website after we post any modifications to the Terms of use on "
+"this page will constitute your acknowledgment of the modifications and your "
+"consent to abide and be bound by the modified Terms of use."
+msgstr ""
+
+#: templates/terms.html:43
+msgid ""
+"If we make any material changes to these Terms of use, we will notify you by "
+"placing a prominent notice on the website."
+msgstr ""
+
+#: templates/terms.html:48
+msgid ""
+"If you have any questions or suggestions about these Terms of use, do not "
+"hesitate to contact us in the ASA Stats Community channels (<a "
+"class=\"link\" href=\"https://discord.gg/Vjx7w7pAC7\">Discord</a>, <a "
+"class=\"link\" href=\"https://x.com/asastatscom\">X</a>, and <a "
+"class=\"link\" href=\"https://www.reddit.com/r/asastats\">Reddit</a>)."
+msgstr ""
+
+#: templates/tokenomics.html:8
+msgid "ASA Stats - Token metrics page"
+msgstr ""
+
+#: templates/tokenomics.html:9 templates/tokenomics.html:14
+msgid "Understanding the Utility, Supply, and Governance Model Behind ASASTATS"
+msgstr ""
+
+#: templates/tokenomics.html:17
+msgid "Token Overview"
+msgstr ""
+
+#: templates/tokenomics.html:20
+msgid "Token Name"
+msgstr ""
+
+#: templates/tokenomics.html:21
+msgid "<strong>Asset ID</strong>: 393537671"
+msgstr ""
+
+#: templates/tokenomics.html:22
+msgid "<strong>Total Supply</strong>: 1,000,000,000 (fixed, non-mintable)"
+msgstr ""
+
+#: templates/tokenomics.html:23
+msgid "<strong>Decimals</strong>: 6"
+msgstr ""
+
+#: templates/tokenomics.html:24
+msgid "<strong>Immutable</strong>: No freeze or clawback functions"
+msgstr ""
+
+#: templates/tokenomics.html:26
+msgid ""
+"ASASTATS is the utility token that powers the ASA Stats platform. It enables "
+"access to premium services, participation in governance, and serves as a "
+"mechanism to reward contributors, developers, and liquidity providers."
+msgstr ""
+
+#: templates/tokenomics.html:28
+msgid "Token Utility"
+msgstr ""
+
+#: templates/tokenomics.html:30
+msgid "ASASTATS is used for:"
+msgstr ""
+
+#: templates/tokenomics.html:32
+msgid ""
+"<strong>Subscription payments</strong> to unlock premium features and tools"
+msgstr ""
+
+#: templates/tokenomics.html:33
+msgid "<strong>DAO governance access</strong> (staking-based, now closed)"
+msgstr ""
+
+#: templates/tokenomics.html:34
+msgid ""
+"<strong>Developer access</strong> to advanced API endpoints and publishing "
+"widgets"
+msgstr ""
+
+#: templates/tokenomics.html:35
+msgid ""
+"<strong>Reward distribution</strong> for bug bounties, feature suggestions, "
+"and community initiatives"
+msgstr ""
+
+#: templates/tokenomics.html:36
+msgid "<strong>Liquidity incentives</strong> for ASASTATS trading pairs"
+msgstr ""
+
+#: templates/tokenomics.html:39
+msgid "Supply Distribution"
+msgstr ""
+
+#: templates/tokenomics.html:41
+msgid ""
+"The token was distributed with transparency and long-term alignment in mind:"
+msgstr ""
+
+#: templates/tokenomics.html:46
+msgid "Allocation"
+msgstr ""
+
+#: templates/tokenomics.html:48
+msgid "Purpose"
+msgstr ""
+
+#: templates/tokenomics.html:53
+msgid "Development Pool"
+msgstr ""
+
+#: templates/tokenomics.html:55
+msgid "Fund ongoing feature rollouts and infrastructure scaling"
+msgstr ""
+
+#: templates/tokenomics.html:58
+msgid "Administration/Legal"
+msgstr ""
+
+#: templates/tokenomics.html:60
+msgid "Pre-DAO entity setup and operational costs"
+msgstr ""
+
+#: templates/tokenomics.html:63
+msgid "Team Allocation"
+msgstr ""
+
+#: templates/tokenomics.html:65
+msgid "Fully vested in 24 tranches, now complete"
+msgstr ""
+
+#: templates/tokenomics.html:68
+msgid "Community Rewards"
+msgstr ""
+
+#: templates/tokenomics.html:70
+msgid "Reward GitHub contributions, bug reports, and DAO discussion support"
+msgstr ""
+
+#: templates/tokenomics.html:73
+msgid "Airdrops"
+msgstr ""
+
+#: templates/tokenomics.html:75
+msgid "Growth campaigns, early user incentives"
+msgstr ""
+
+#: templates/tokenomics.html:78
+msgid "Giveaways"
+msgstr ""
+
+#: templates/tokenomics.html:80
+msgid "Developer grants, contests, awareness efforts"
+msgstr ""
+
+#: templates/tokenomics.html:83
+msgid "DAO Treasury (residual)"
+msgstr ""
+
+#: templates/tokenomics.html:85
+msgid "Unspent pools flow into the DAO treasury post-launch"
+msgstr ""
+
+#: templates/tokenomics.html:91
+msgid "ASA Stats Transparency Reports"
+msgstr ""
+
+#: templates/tokenomics.html:93
+msgid ""
+"Every transfer in and out of any pool in the pre-DAO phase is conducted by "
+"the Team and listed in the Team's monthly financial/transparency reports."
+msgstr ""
+
+#: templates/tokenomics.html:94
+msgid "Download ASA Stats Transparency Reports:"
+msgstr ""
+
+#: templates/tokenomics.html:104
+#, python-format
+msgid "Download %(name)s Transparency Report for %(month)s %(year)s"
+msgstr ""
+
+#: utils/constants/core.py:79
+msgid "Invalid Algorand address!"
+msgstr ""
+
+#: utils/constants/tax.py:13
+msgid "Only Koinly and CoinTracking are available for now."
+msgstr ""
+
+#: utils/constants/tax.py:15
+msgid ""
+"CoinTracking: choose UTC as the time zone when importing, and keep your "
+"CoinTracking account currency the same as the currency of the worth amounts "
+"below. Algorand assets other than ALGO, USDC and a few majors are named by "
+"ASA ID (such as A13OCV6K) so CoinTracking cannot mistake them for other "
+"coins; the assets file in the archive lists each one"
+msgstr ""
+
+#: utils/constants/tax.py:22
+msgid ""
+"Select to calculate fiat values concerning available asset AMM liquidity at "
+"that time or leave it unselected for applying asset price per unit only"
+msgstr ""
+
+#: utils/constants/tax.py:26
+msgid ""
+"Select to add an additional CSV file to archive with only non-zero entries "
+"(in USD)"
+msgstr ""
+
+#: utils/constants/tax.py:32
+msgid "No grouping"
+msgstr ""
+
+#: utils/constants/tax.py:33
+msgid "Per week"
+msgstr ""
+
+#: utils/constants/tax.py:34
+msgid "Per month"
+msgstr ""
+
+#: utils/constants/tax.py:37
+msgid ""
+"Fewer rows for tax software that charges per row: network fees paid on their "
+"own, and rewards, airdrops and other income that only arrive, become one row "
+"per week or month for each kind and asset. Trades and pool moves are never "
+"grouped."
+msgstr ""
+
+#: utils/constants/tax.py:44
+msgid ""
+"This can take from a few minutes to many hours. The first report for an "
+"address fetches its whole history from the blockchain; later reports use the "
+"stored data. You can leave this page: when the report is ready, this page "
+"and the CSV export button on the address page offer the download."
+msgstr ""
+
+#: utils/constants/tax.py:50
+msgid ""
+"The report could not be cancelled; it may have just finished. Reload this "
+"page."
+msgstr ""
+
+#: utils/constants/tax.py:53
+msgid ""
+"The procedure entails retrieving every address transaction and handling it "
+"through our engine. The first request for an address will last the longest "
+"as all the related transactions are fetched from the blockchain. In "
+"contrast, the subsequent requests use cached data and the actual process "
+"consists only of the actual evaluation in the engine. (*)\n"
+"The entire procedure could take a few minutes to many hours, depending on "
+"whether it is the first request for an address, the volume of address "
+"transactions, and the number of addresses in our engine's queue.\n"
+"As soon as your report is ready, this page and the CSV export button on the "
+"address page offer the download.\n"
+"(*) All the ASA Stats Governors' addresses and a few hundred other addresses "
+"are prefetched and tested during the development.\n"
+msgstr ""
+
+#: utils/constants/users.py:40
+msgid "Server keys come with Professional and Cluster subscriptions."
+msgstr ""
+
+#: utils/constants/users.py:42
+#, python-format
+msgid ""
+"Your subscription allows %(limit)s server key. Revoke it to create another."
+msgid_plural ""
+"Your subscription allows %(limit)s server keys. Revoke one to create another."
+msgstr[0] ""
+msgstr[1] ""
+
+#: utils/constants/users.py:46
+msgid "Give the key a name, so you can tell it apart later."
+msgstr ""
+
+#: utils/constants/users.py:47
+msgid "Server key revoked. It stops working immediately."
+msgstr ""
+
+#: utils/constants/users.py:48
+msgid "That server key no longer exists."
+msgstr ""
+
+#: utils/constants/users.py:85
+msgid "User name is limited to 30 characters only"
+msgstr ""
+
+#: utils/constants/users.py:86
+msgid "User last name is limited to 150 characters only"
+msgstr ""
+
+#: utils/constants/users.py:88
+msgid "Bundle name should contain no more than 50 characters"
+msgstr ""
+
+#: utils/constants/users.py:89
+msgid "Too long addresses field"
+msgstr ""
+
+#: utils/constants/users.py:91
+msgid "You've already have got this bundle name"
+msgstr ""
+
+#: utils/constants/users.py:92
+msgid "You've already have got such a bundle"
+msgstr ""
+
+#: utils/constants/users.py:94
+msgid "This field is required"
+msgstr ""
+
+#: utils/constants/users.py:95
+msgid "A public Algorand address is required"
+msgstr ""
+
+#: utils/constants/users.py:97
+msgid "This bundle name is occupied"
+msgstr ""
+
+#: utils/constants/users.py:98
+msgid "Maximum number of addresses in a bundle is {}.<br>"
+msgstr ""
+
+#: utils/constants/users.py:100
+msgid "Maximum number of addresses in a public bundle is {}."
+msgstr ""
+
+#: utils/constants/users.py:103
+msgid "Your subscription tier doesn't allow creating a new public bundle."
+msgstr ""
+
+#: utils/constants/users.py:106
+msgid "Bundle name not found!"
+msgstr ""
+
+#: utils/constants/users.py:108
+msgid ""
+"A bundle of more than {} addresses can be viewed by its owner, or by anyone "
+"once the owner makes it public."
+msgstr ""
+
+#: utils/constants/users.py:112
+msgid "Bundle name has been deleted"
+msgstr ""
+
+#: utils/constants/users.py:115
+msgid ""
+"Decrease number of bundle names and/or their size to fit your <a href='/"
+"subscriptions/' target='_blank' rel='noopener'>subscription tier</a>."
+msgstr ""
+
+#: utils/constants/users.py:120
+msgid ""
+"Decrease number of bundle names and/or their size to fit your subscription "
+"tier."
+msgstr ""
+
+#: utils/constants/users.py:122
+msgid "Address is authorized!"
+msgstr ""
+
+#: utils/constants/users.py:124
+msgid "Authorization transaction to our escrow not found!"
+msgstr ""
+
+#: utils/constants/users.py:127
+msgid "The name is a reserved system URL"
+msgstr ""
+
+#: utils/constants/users.py:129
+msgid "NFDomains .algo names are not allowed as bundle names"
+msgstr ""
+
+#: utils/constants/users.py:132
+msgid "Make bundle name unique and publicly accessible by anyone"
+msgstr ""
