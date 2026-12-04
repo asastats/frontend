@@ -24,7 +24,7 @@ calls; do not edit. Never called: it only has to be read by makemessages.
 from django.utils.translation import gettext_noop, ngettext
 
 
-def _engine_msgids():  # pragma: no cover
+def _engine_msgids():
 '''
 
 

@@ -3,6 +3,8 @@
 import importlib.util
 from pathlib import Path
 
+import pytest
+
 from django.template import Context, Template
 from django.utils import translation
 
@@ -117,6 +119,54 @@ class TestLanguagesEngineMsgidsScript:
         assert "    gettext_noop('Pact farm')\n" in text
         assert "    ngettext('{0} day', '{0} days', 1)\n" in text
 
-    def test_engine_msgids_module_imports(self):
+    def test_engine_msgids_module_runs_every_marked_call(self):
         module = importlib.import_module("languages.engine_msgids")
-        assert callable(module._engine_msgids)
+        assert module._engine_msgids() is None
+
+    def test_engine_msgids_module_is_in_step_with_its_generator(self):
+        module = SCRIPT.parent.parent / "languages" / "engine_msgids.py"
+        text = module.read_text()
+        assert text.startswith(_script().HEADER)
+
+    # # main
+    def _run_main(self, mocker, tmp_path, *args):
+        script = _script()
+        target = tmp_path / "engine_msgids.py"
+        mocker.patch.object(script, "TARGET", target)
+        mocker.patch.object(script, "WEBSITE", tmp_path)
+        mocker.patch.object(
+            script, "marked_phrases", return_value=[("Pact farm", None)]
+        )
+        mocker.patch("sys.argv", ["engine_msgids.py", "--engine", str(tmp_path), *args])
+        return script, target
+
+    def test_engine_msgids_main_writes_the_module(self, mocker, tmp_path, capsys):
+        script, target = self._run_main(mocker, tmp_path)
+        script.main()
+        assert target.read_text() == script.render([("Pact farm", None)])
+        assert capsys.readouterr().out == "engine_msgids.py: 1 phrases\n"
+        script.marked_phrases.assert_called_once_with(tmp_path)
+
+    def test_engine_msgids_main_check_passes_on_an_up_to_date_module(
+        self, mocker, tmp_path
+    ):
+        script, target = self._run_main(mocker, tmp_path, "--check")
+        target.write_text(script.render([("Pact farm", None)]))
+        with pytest.raises(SystemExit) as exc:
+            script.main()
+        assert exc.value.code == 0
+
+    def test_engine_msgids_main_check_fails_on_a_stale_module(self, mocker, tmp_path):
+        script, target = self._run_main(mocker, tmp_path, "--check")
+        target.write_text("stale")
+        with pytest.raises(SystemExit) as exc:
+            script.main()
+        assert exc.value.code == 1
+        assert target.read_text() == "stale"
+
+    def test_engine_msgids_main_check_fails_on_a_missing_module(self, mocker, tmp_path):
+        script, target = self._run_main(mocker, tmp_path, "--check")
+        with pytest.raises(SystemExit) as exc:
+            script.main()
+        assert exc.value.code == 1
+        assert not target.exists()

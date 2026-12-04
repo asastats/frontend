@@ -30,6 +30,7 @@ import json
 import os
 from unittest import mock
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from selenium.webdriver.common.by import By
 
@@ -52,6 +53,10 @@ ADDRESS = "2EVGZ4BGOSL3J64UYDE2BUGTNTBZZZLI54VUQQNZZLYCDODLY33UGXNSIU"
 
 class DustSweepPageTest(FunctionalTest):
     """Load the sweep shell as a reader who owns the address."""
+
+    #: The plan is the engine's live answer through the website's proxy, which
+    #: gives up after ASASTATS_API_TIMEOUT; see docs/logbook.md (2026-12-04).
+    PLAN_TIMEOUT = settings.ASASTATS_API_TIMEOUT + 5
 
     def _link_address(self, email="dustsweep@example.com"):
         """Log a user in and connect ADDRESS to them, which is what gates a sweep."""
@@ -182,7 +187,9 @@ class DustSweepPageTest(FunctionalTest):
         self.wait_until(lambda: modal.get_attribute("open") is not None)
         # the plan's answer resizes the centred dialog, moving the button (logbook)
         cta = self.find_elem_by_css(".id-dustsweep-cta")
-        self.wait_until(lambda: "Reading" not in cta.text)
+        self.wait_until(
+            lambda: "Reading" not in cta.text, timeout=self.PLAN_TIMEOUT
+        )
 
         self.find_elem_by_css(".id-dustsweep-close").click()
         self.wait_until(lambda: modal.get_attribute("open") is None)

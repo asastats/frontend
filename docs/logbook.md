@@ -8984,3 +8984,22 @@ was written for, back by a different route. Fixed by naming the figures
 they are. `core/tests/test_dynamic_design_contract.py::TestTheAllocationBand`
 now catches it offline. Rule: never give a `{% ... as name %}` a name the
 surrounding template already uses.
+
+## website/functional_tests/test_dustsweep_page.py — the plan wait follows the API timeout (2026-12-04)
+
+`test_the_modal_closes_again` waits for the button to leave "Reading your holdings…" before clicking close
+(18f14023: the plan's answer resizes the dialog and moves the button). That answer is the engine's live sweep plan
+for 2EVGZ…, fetched through the website's proxy, and the wait was `wait_until`'s default 5 s. On the Pi, with the
+engine running and slow, the plan took longer and the test timed out (2026-12-04, user's run). With the engine
+down the proxy fails fast and the button reads "Nothing to sweep", so the slow path is the only one that failed.
+`PLAN_TIMEOUT` is `ASASTATS_API_TIMEOUT + 5`: the proxy gives up after the API timeout and the button then changes
+either way. Same reasoning as `SIGNING_TIMEOUT` in the same file; a passing run is not slowed.
+
+## website/scripts/engine_msgids.py, languages/engine_msgids.py — covered by tests, pragma dropped (2026-12-04)
+
+The coverage report listed `languages/engine_msgids.py` at 1% and the script's `main()` as missed. `.coveragerc`
+sets `exclude_lines` itself, which replaces coverage's defaults, so `# pragma: no cover` on `_engine_msgids()`
+never excluded anything here. The pragma is gone from the generator's `HEADER` and the regenerated module (only
+that line changed); `test_engine_text.py` calls `_engine_msgids()` (gettext_noop and ngettext run fine in
+the tests) and drives `main()` in write mode and `--check` (up to date, stale, missing target), with `TARGET`
+pointed at `tmp_path`. Both files at 100%.
