@@ -23,4 +23,5 @@ class TestLanguagesContextProcessors:
             "uk",
             "nl",
             "pl",
+            "it",
         }

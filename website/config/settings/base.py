@@ -298,6 +298,7 @@ LANGUAGES = [
     ("uk", "Ukrainian"),
     ("nl", "Dutch"),
     ("pl", "Polish"),
+    ("it", "Italian"),
 ]
 
 LOCALE_PATHS = [BASE_DIR.parent / "locale"]
