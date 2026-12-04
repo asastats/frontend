@@ -25,4 +25,5 @@ class TestLanguagesContextProcessors:
             "pl",
             "it",
             "pt-br",
+            "ja",
         }
