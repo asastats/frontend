@@ -47,6 +47,26 @@ def offered_codes():
     return {code for code, _ in settings.LANGUAGES}
 
 
+def set_language_cookie(response, code):
+    """Set the language cookie nginx reads to pick an error page.
+
+    :param response: the response that sets the cookie
+    :type response: :class:`django.http.HttpResponse`
+    :param code: the language
+    :type code: str
+    """
+    response.set_cookie(
+        settings.LANGUAGE_COOKIE_NAME,
+        code,
+        max_age=settings.LANGUAGE_COOKIE_AGE,
+        path=settings.LANGUAGE_COOKIE_PATH,
+        domain=settings.LANGUAGE_COOKIE_DOMAIN,
+        secure=settings.LANGUAGE_COOKIE_SECURE,
+        httponly=settings.LANGUAGE_COOKIE_HTTPONLY,
+        samesite=settings.LANGUAGE_COOKIE_SAMESITE,
+    )
+
+
 def is_english_only(path):
     """Return True if `path` is always served in the default language.
 

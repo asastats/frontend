@@ -6,13 +6,13 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-03 18:14+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: zh_Hans\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -20,649 +20,640 @@ msgstr ""
 
 #: static/js/address.js:1161 static/js/consolidated.js:540
 msgid "%(share)s of %(label)s"
-msgstr ""
+msgstr "%(label)s 的 %(share)s"
 
 #: static/js/address.js:1425
 #, javascript-format
 msgid "%s second"
 msgid_plural "%s seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s 秒"
 
 #: static/js/address.js:1428
 #, javascript-format
 msgid "%s minute"
 msgid_plural "%s minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s 分钟"
 
 #: static/js/address.js:1431
 #, javascript-format
 msgid "%s hour"
 msgid_plural "%s hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s 小时"
 
 #: static/js/address.js:1434
 #, javascript-format
 msgid "%s day"
 msgid_plural "%s days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s 天"
 
 #: static/js/address.js:1453
 #, javascript-format
 msgid "Ended %s ago on "
-msgstr ""
+msgstr "%s 前结束于 "
 
 #: static/js/address.js:1456
 #, javascript-format
 msgid "%s to expire on "
-msgstr ""
+msgstr "%s 后到期于 "
 
 #: static/js/address.js:1458
 #, javascript-format
 msgid "Expired %s ago on "
-msgstr ""
+msgstr "%s 前到期于 "
 
 #: static/js/address.js:1487
 #, javascript-format
 msgid "%s ago on "
-msgstr ""
+msgstr "%s 前，于 "
 
 #: static/js/byaddress.js:14
 msgid ""
 "The By address table is part of the Asastatser, Professional and Cluster "
 "subscriptions."
-msgstr ""
+msgstr "按地址表格属于 Asastatser、Professional 和 Cluster 订阅。"
 
 #: static/js/byaddress.js:15 static/js/bywallet.js:16 static/js/holders.js:24
 #: static/js/watchlist.js:17
 msgid "Too many requests; try again in a minute."
-msgstr ""
+msgstr "请求过多；请一分钟后重试。"
 
 #: static/js/byaddress.js:16
 msgid "Some addresses could not be valued; their columns are empty."
-msgstr ""
+msgstr "部分地址无法估值；其列为空。"
 
 #: static/js/byaddress.js:164
 msgid "Asset"
-msgstr ""
+msgstr "资产"
 
 #: static/js/byaddress.js:170
 msgid "Total"
-msgstr ""
+msgstr "总计"
 
 #: static/js/byaddress.js:235
 msgid "Loading…"
-msgstr ""
+msgstr "加载中…"
 
 #: static/js/byaddress.js:264 static/js/optins.js:149
 msgid "The first %(count)s addresses of %(total)s."
-msgstr ""
+msgstr "共 %(total)s 个地址中的前 %(count)s 个。"
 
 #: static/js/bywallet.js:12
 msgid "By wallet"
-msgstr ""
+msgstr "按钱包"
 
 #: static/js/bywallet.js:15
 msgid ""
 "By wallet is part of the Asastatser, Professional and Cluster subscriptions."
-msgstr ""
+msgstr "按钱包属于 Asastatser、Professional 和 Cluster 订阅。"
 
 #: static/js/bywallet.js:17
 msgid "Wallet values are unavailable right now."
-msgstr ""
+msgstr "钱包价值暂时不可用。"
 
 #: static/js/bywallet.js:21
 msgid ""
 "Each wallet is valued on its own, so together they can differ slightly from "
 "the bundle total."
-msgstr ""
+msgstr "每个钱包单独估值，因此合计可能与地址组总计略有差异。"
 
 #: static/js/bywallet.js:204
 msgid "Valuing the first wallet…"
-msgstr ""
+msgstr "正在为第一个钱包估值…"
 
 #: static/js/bywallet.js:213
 #, javascript-format
 msgid "%s could not be valued."
 msgid_plural "%s could not be valued."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s 无法估值。"
 
 #: static/js/bywallet.js:215
 msgid "The first %(count)s of %(total)s addresses."
-msgstr ""
+msgstr "共 %(total)s 个地址中的前 %(count)s 个。"
 
 #: static/js/bywallet.js:228
 msgid "See subscriptions."
-msgstr ""
+msgstr "查看订阅。"
 
 #: static/js/bywallet.js:246
 msgid "Valued %(done)s of %(count)s wallets…"
-msgstr ""
+msgstr "已估值 %(done)s / %(count)s 个钱包…"
 
 #: static/js/consensus.js:16
 msgid "not participating"
-msgstr ""
+msgstr "未参与"
 
 #: static/js/consensus.js:17
 msgid "unavailable for this page"
-msgstr ""
+msgstr "此页面不可用"
 
 #: static/js/consensus.js:18 static/js/staking.js:15 static/js/supply.js:14
 msgid "too many requests, try again in a minute"
-msgstr ""
+msgstr "请求过多，请一分钟后重试"
 
 #: static/js/consensus.js:19 static/js/staking.js:16 static/js/supply.js:15
 msgid "unavailable right now"
-msgstr ""
+msgstr "暂时不可用"
 
 #: static/js/consensus.js:35
 msgid "no participation key"
-msgstr ""
+msgstr "没有参与密钥"
 
 #: static/js/consensus.js:36
 msgid "key expired"
-msgstr ""
+msgstr "密钥已过期"
 
 #: static/js/consensus.js:39
 msgid "key valid ~%(days)s day (to round %(round)s)"
 msgid_plural "key valid ~%(days)s days (to round %(round)s)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "密钥约 %(days)s 天内有效（至轮次 %(round)s）"
 
 #: static/js/consensus.js:51
 msgid "sign in to see blocks proposed"
-msgstr ""
+msgstr "登录以查看提议的区块"
 
 #: static/js/consensus.js:53
 msgid "blocks proposed unavailable"
-msgstr ""
+msgstr "提议的区块不可用"
 
 #: static/js/consensus.js:56
 msgid "%(count)s blocks proposed in %(days)s day"
 msgid_plural "%(count)s blocks proposed in %(days)s days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(days)s 天内提议了 %(count)s 个区块"
 
 #: static/js/consensus.js:68
 msgid "online, earns rewards"
-msgstr ""
+msgstr "在线，赚取奖励"
 
 #: static/js/consensus.js:68
 msgid "online, not eligible for rewards"
-msgstr ""
+msgstr "在线，不符合奖励条件"
 
 #: static/js/consensus.js:70
 #, javascript-format
 msgid "%s of online stake"
-msgstr ""
+msgstr "在线质押的 %s"
 
 #: static/js/consensus.js:71
 #, javascript-format
 msgid "last proposed round %s"
-msgstr ""
+msgstr "最近提议的轮次 %s"
 
 #: static/js/display.js:416
 msgid ", %(under)s of them under %(below)s ALGO"
-msgstr ""
+msgstr "，其中 %(under)s 个低于 %(below)s ALGO"
 
 #: static/js/display.js:419
 #, javascript-format
 msgid ", under %s ALGO"
-msgstr ""
+msgstr "，低于 %s ALGO"
 
 #: static/js/display.js:420
 #, javascript-format
 msgid ", all under %s ALGO"
-msgstr ""
+msgstr "，全部低于 %s ALGO"
 
 #: static/js/display.js:444
 msgid "Unhide asset"
-msgstr ""
+msgstr "取消隐藏资产"
 
 #: static/js/display.js:444
 msgid "Hide asset"
-msgstr ""
+msgstr "隐藏资产"
 
 #: static/js/display.js:455
 msgid "%(count)s asset hidden (%(value)s ALGO)"
 msgid_plural "%(count)s assets hidden (%(value)s ALGO)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "已隐藏 %(count)s 个资产（%(value)s ALGO）"
 
 #: static/js/display.js:466
 msgid "Hide them again"
-msgstr ""
+msgstr "重新隐藏"
 
 #: static/js/display.js:466
 msgid "Show"
-msgstr ""
+msgstr "显示"
 
 #: static/js/display.js:506
 msgid "Nothing borrowed here"
-msgstr ""
+msgstr "这里没有借款"
 
 #: static/js/display.js:509
 msgid "Without borrows: %(rest)s ALGO (%(borrowed)s ALGO borrowed)"
-msgstr ""
+msgstr "不含借款：%(rest)s ALGO（借入 %(borrowed)s ALGO）"
 
 #: static/js/display.js:513
 #, javascript-format
 msgid "%s ALGO borrowed"
-msgstr ""
+msgstr "借入 %s ALGO"
 
 #: static/js/dynamic.js:46 static/js/dynamic.js:527 static/js/dynamic.js:534
 msgid "Allocation"
-msgstr ""
+msgstr "分配"
 
 #: static/js/dynamic.js:47
 msgid "Top assets"
-msgstr ""
+msgstr "主要资产"
 
 #: static/js/dynamic.js:48
 msgid "Assets by value"
-msgstr ""
+msgstr "按价值排列的资产"
 
 #: static/js/dynamic.js:49
 msgid "NFT collections"
-msgstr ""
+msgstr "NFT 合集"
 
 #: static/js/dynamic.js:50
 msgid "NFT floor value"
-msgstr ""
+msgstr "NFT 地板价值"
 
 #: static/js/dynamic.js:377
 #, javascript-format
 msgid "Include %s"
-msgstr ""
+msgstr "包含 %s"
 
 #: static/js/dynamic.js:377
 #, javascript-format
 msgid "Exclude %s"
-msgstr ""
+msgstr "排除 %s"
 
 #: static/js/dynamic.js:492
 msgid "Nothing to chart for this address yet."
-msgstr ""
+msgstr "此地址暂时没有可绘制的内容。"
 
 #: static/js/emails.js:41
 msgid "Are you sure you want to remove the selected email address?"
-msgstr ""
+msgstr "确定要删除所选邮箱地址吗？"
 
 #: static/js/emails.js:42
 msgid "Are you sure you want to re-send a verification email?"
-msgstr ""
+msgstr "确定要重新发送验证邮件吗？"
 
 #: static/js/holders.js:16
 msgid ""
 "Sign in with a Professional or Cluster subscription to see the top holders."
-msgstr ""
+msgstr "使用 Professional 或 Cluster 订阅登录即可查看主要持有者。"
 
 #: static/js/holders.js:17
 msgid "Top holders come with the Professional and Cluster subscriptions."
-msgstr ""
+msgstr "Professional 和 Cluster 订阅包含主要持有者功能。"
 
 #: static/js/holders.js:18
 msgid "Nobody has looked up this asset's top holders this week."
-msgstr ""
+msgstr "本周还没有人查询过此资产的主要持有者。"
 
 #: static/js/holders.js:19
 msgid ""
 "Finding the top holders. It can take a few minutes; this page updates by "
 "itself."
-msgstr ""
+msgstr "正在查找主要持有者。这可能需要几分钟；此页面会自动更新。"
 
 #: static/js/holders.js:20
 msgid ""
 "You have looked up as many new assets as your subscription allows today."
-msgstr ""
+msgstr "你今天查询的新资产已达到订阅允许的上限。"
 
 #: static/js/holders.js:21
 msgid "All your bundle slots are taken; delete a bundle to create this one."
-msgstr ""
+msgstr "你的地址组名额已用完；删除一个地址组才能创建这个。"
 
 #: static/js/holders.js:22
 msgid "The top holders are not ready yet."
-msgstr ""
+msgstr "主要持有者尚未就绪。"
 
 #: static/js/holders.js:23
 msgid "Top holders are for assets, not ALGO."
-msgstr ""
+msgstr "主要持有者适用于资产，而不是 ALGO。"
 
 #: static/js/holders.js:25
 msgid "Top holders are unavailable right now."
-msgstr ""
+msgstr "主要持有者暂时不可用。"
 
 #: static/js/holders.js:27
 msgid ""
 "The accounts with the most staked in this app, as each account's page shows "
 "it. Share is of the total these accounts stake."
 msgstr ""
+"在此应用中质押最多的账户，数据与各账户页面显示的一致。占比基于这些账户的质押"
+"总额。"
 
 #: static/js/holders.js:96
 #, javascript-format
 msgid "%s new asset left today"
 msgid_plural "%s new assets left today"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "今天还剩 %s 个新资产"
 
 #: static/js/holders.js:127
 msgid "the asset's reserve, not in circulation"
-msgstr ""
+msgstr "资产的储备地址，不在流通中"
 
 #: static/js/holders.js:129
 msgid "(only part of its accounts read)"
-msgstr ""
+msgstr "（只读取了部分账户）"
 
 #: static/js/holders.js:132
 msgid "pool"
-msgstr ""
+msgstr "池"
 
 #: static/js/holders.js:132
 msgid "(only part of its holders read)"
-msgstr ""
+msgstr "（只读取了部分持有者）"
 
 #: static/js/holders.js:180
 msgid "Top stakers"
-msgstr ""
+msgstr "主要质押者"
 
 #: static/js/holders.js:184
 msgid "Staked"
-msgstr ""
+msgstr "已质押"
 
 #: static/js/holders.js:193
 #, javascript-format
 msgid "%s could not be read"
-msgstr ""
+msgstr "%s 无法读取"
 
 #: static/js/holders.js:214
 msgid "No stakers found."
-msgstr ""
+msgstr "未找到质押者。"
 
 #: static/js/holders.js:214
 msgid "No holders found."
-msgstr ""
+msgstr "未找到持有者。"
 
 #: static/js/index.js:227
 #, javascript-format
 msgid "Bundle of %s"
-msgstr ""
+msgstr "%s 的地址组"
 
 #: static/js/index.js:321
 #, javascript-format
 msgid "Forget %s"
-msgstr ""
+msgstr "忘记 %s"
 
 #: static/js/nfdnames.js:23
 msgid "Copied"
-msgstr ""
+msgstr "已复制"
 
 #: static/js/nfdnames.js:46
 #, javascript-format
 msgid "Copy %s"
-msgstr ""
+msgstr "复制 %s"
 
 #: static/js/notices.js:68
 msgid "More"
-msgstr ""
+msgstr "更多"
 
 #: static/js/notices.js:74
 msgid "Dismiss notice"
-msgstr ""
+msgstr "关闭公告"
 
 #: static/js/optins.js:13
 msgid "Sign in to see the apps and the ALGO their opt-ins lock."
-msgstr ""
+msgstr "登录以查看应用及其 opt-in 锁定的 ALGO。"
 
 #: static/js/optins.js:14
 msgid "No app opt-ins."
-msgstr ""
+msgstr "没有应用 opt-in。"
 
 #: static/js/optins.js:15
 msgid "Unavailable for this page."
-msgstr ""
+msgstr "此页面不可用。"
 
 #: static/js/optins.js:16
 msgid "Too many requests, try again in a minute."
-msgstr ""
+msgstr "请求过多，请一分钟后重试。"
 
 #: static/js/optins.js:17
 msgid "Unavailable right now, try again later."
-msgstr ""
+msgstr "暂时不可用，请稍后重试。"
 
 #: static/js/optins.js:44
 msgid "Deleted app"
-msgstr ""
+msgstr "已删除的应用"
 
 #: static/js/optins.js:44
 msgid "Unknown app"
-msgstr ""
+msgstr "未知应用"
 
 #: static/js/optins.js:68
 msgid "%(apps)s app, %(minimum)s locked"
 msgid_plural "%(apps)s apps, %(minimum)s locked"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(apps)s 个应用，锁定 %(minimum)s"
 
 #: static/js/optins.js:72
 #, javascript-format
 msgid "%s can be recovered"
-msgstr ""
+msgstr "可取回 %s"
 
 #: static/js/pins.js:596
 #, javascript-format
 msgid "Unpin %s"
-msgstr ""
+msgstr "取消置顶 %s"
 
 #: static/js/pins.js:724
 msgid "Now %(at)s of %(of)s."
-msgstr ""
+msgstr "现在 %(at)s / %(of)s。"
 
 #: static/js/pricechart.js:30
 msgid "No price history for this asset yet."
-msgstr ""
+msgstr "此资产暂无价格历史。"
 
 #: static/js/pricechart.js:31
 msgid "Too many chart requests; try again in a minute."
-msgstr ""
+msgstr "图表请求过多；请一分钟后重试。"
 
 #: static/js/pricechart.js:32
 msgid "Price history is unavailable right now."
-msgstr ""
+msgstr "价格历史暂时不可用。"
 
 #: static/js/pricechart.js:33
 msgid "Not enough price changes in this range to draw."
-msgstr ""
+msgstr "此范围内价格变化不足，无法绘制。"
 
 #: static/js/pricechart.js:229
 msgid ""
 "Thin market: the price changed in %(count)s of the last %(buckets)s hours."
-msgstr ""
+msgstr "交易清淡：最近 %(buckets)s 小时中价格只在 %(count)s 小时内有变化。"
 
 #: static/js/pricechart.js:230
 msgid ""
 "Thin market: the price changed in %(count)s of the last %(buckets)s days."
-msgstr ""
+msgstr "交易清淡：最近 %(buckets)s 天中价格只在 %(count)s 天内有变化。"
 
 #: static/js/showmore.js:115 static/js/toolbar.js:715
 #, javascript-format
 msgid "Show %s more collection"
 msgid_plural "Show %s more collections"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "再显示 %s 个合集"
 
 #: static/js/showmore.js:117 static/js/toolbar.js:716
 #, javascript-format
 msgid "Show %s more asset"
 msgid_plural "Show %s more assets"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "再显示 %s 个资产"
 
 #: static/js/showmore.js:118
 #, javascript-format
 msgid "Show %s more row"
 msgid_plural "Show %s more rows"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "再显示 %s 行"
 
 #: static/js/site.js:134
 msgid "You can only swap from an address linked to your account."
-msgstr ""
+msgstr "你只能从关联到你账户的地址进行兑换。"
 
 #: static/js/site.js:139
 msgid "Swap is not available."
-msgstr ""
+msgstr "兑换不可用。"
 
 #: static/js/staking.js:13
 msgid "none known"
-msgstr ""
+msgstr "未知"
 
 #: static/js/staking.js:14
 msgid "none"
-msgstr ""
+msgstr "无"
 
 #: static/js/staking.js:21
 msgid ""
 "Some of this LP token is in the wallet, earning nothing, and a farm below "
 "takes it"
-msgstr ""
+msgstr "部分 LP 代币闲置在钱包中，没有收益，下方有农场可接收它"
 
 #: static/js/staking.js:23
 msgid "This farm no longer pays: no open farm of its name takes this LP token"
-msgstr ""
+msgstr "此农场已不再支付：没有同名的开放农场接收此 LP 代币"
 
 #: static/js/staking.js:38
 msgid "liquidity token farm"
-msgstr ""
+msgstr "流动性代币农场"
 
 #: static/js/staking.js:39
 msgid "liquid staking"
-msgstr ""
+msgstr "流动性质押"
 
 #: static/js/staking.js:40
 msgid "staking"
-msgstr ""
+msgstr "质押"
 
 #: static/js/staking.js:52
 msgid "%(provider)s, %(kind)s, app %(app)s"
-msgstr ""
+msgstr "%(provider)s，%(kind)s，应用 %(app)s"
 
 #: static/js/supply.js:13
 msgid "unknown"
-msgstr ""
+msgstr "未知"
 
 #: static/js/supply.js:27
 msgid "From the asset's ARC-62 circulating supply app."
-msgstr ""
+msgstr "来自该资产的 ARC-62 流通供应量应用。"
 
 #: static/js/supply.js:30
 msgid ""
 "Total supply minus the reserve address' balance (%(reserve)s) and burned "
 "tokens (%(burned)s), as ARC-62 defines it."
 msgstr ""
+"按 ARC-62 的定义，总供应量减去储备地址余额（%(reserve)s）和已销毁代币"
+"（%(burned)s）。"
 
 #: static/js/toolbar.js:349
 msgid "Could not load the collections' items; press to try again"
-msgstr ""
+msgstr "无法加载合集中的物品；点按重试"
 
 #: static/js/toolbar.js:875
 msgid "Everything this address holds, except the NFTs."
-msgstr ""
+msgstr "此地址持有的全部资产，NFT 除外。"
 
 #: static/js/toolbar.js:876
 msgid "Everything this address holds."
-msgstr ""
+msgstr "此地址持有的全部资产。"
 
 #: static/js/toolbar.js:921
 msgid "Showing %(shown)s %(currency)s of %(whole)s %(currency)s"
-msgstr ""
+msgstr "显示 %(shown)s %(currency)s / %(whole)s %(currency)s"
 
 #: static/js/toolbar.js:1194
 msgid "Venues"
-msgstr ""
+msgstr "平台"
 
 #: static/js/toolbar.js:1257
 msgid "↓ Desc"
-msgstr ""
+msgstr "↓ 降序"
 
 #: static/js/toolbar.js:1257
 msgid "↑ Asc"
-msgstr ""
+msgstr "↑ 升序"
 
 #: static/js/toolbar.js:1275
 msgid "Showing %(shown)s of %(total)s venue."
 msgid_plural "Showing %(shown)s of %(total)s venues."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "显示 %(shown)s / %(total)s 个平台。"
 
 #: static/js/toolbar.js:1276
 msgid "Showing %(shown)s of %(total)s asset."
 msgid_plural "Showing %(shown)s of %(total)s assets."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "显示 %(shown)s / %(total)s 个资产。"
 
 #: static/js/watchlist.js:14
 msgid "Nothing watched yet. Add an asset by its name, unit or asset ID."
-msgstr ""
+msgstr "还没有关注任何内容。按名称、单位或资产 ID 添加资产。"
 
 #: static/js/watchlist.js:15
 msgid "Your watchlist is full; remove an asset to add another."
-msgstr ""
+msgstr "你的关注列表已满；移除一个资产才能添加新的。"
 
 #: static/js/watchlist.js:16
 msgid "No such asset."
-msgstr ""
+msgstr "没有这个资产。"
 
 #: static/js/watchlist.js:18
 msgid "The watchlist is unavailable right now."
-msgstr ""
+msgstr "关注列表暂时不可用。"
 
 #: static/js/watchlist.js:19
 msgid "no price"
-msgstr ""
+msgstr "无价格"
 
 #: static/js/watchlist.js:96
 msgid "Change over 24 hours"
-msgstr ""
+msgstr "24 小时变化"
 
 #: wallet_i18n/app/downloads.js:24
 msgid "The download failed. Please try again."
-msgstr ""
+msgstr "下载失败，请重试。"
 
 #: wallet_i18n/app/push.js:28
 msgid "This device is on."
-msgstr ""
+msgstr "此设备已开启。"
 
 #: wallet_i18n/app/push.js:31
 msgid ""
 "Notifications are off for ASA Stats. Turn them on in the phone's Settings."
-msgstr ""
+msgstr "ASA Stats 的通知已关闭。请在手机设置中开启。"
 
 #: wallet_i18n/app/push.js:34
 msgid "The server refused this device."
-msgstr ""
+msgstr "服务器拒绝了此设备。"
 
 #: wallet_i18n/app/push.js:37
 msgid "Could not enable notifications."
-msgstr ""
+msgstr "无法开启通知。"
 
 #: wallet_i18n/app/signIn.js:34
 msgid ""
 "Social sign-in in the app needs iOS 17.4 or later, or Chrome 137 or later on "
 "Android. Sign in with email or a wallet, or link this sign-in on the website."
 msgstr ""
+"应用内的社交账户登录需要 iOS 17.4 或更高版本，或 Android 上的 Chrome 137 或更"
+"高版本。请使用邮箱或钱包登录，或在网站上关联此登录方式。"
 
 #: wallet_i18n/app/signIn.js:38
 msgid "Sign-in did not finish. Try again."
-msgstr ""
+msgstr "登录未完成，请重试。"
 
 #: wallet_i18n/app/signIn.js:41
 msgid ""
 "Add a Google account to this phone first, or connect Google on the website."
-msgstr ""
+msgstr "请先在此手机上添加 Google 账户，或在网站上关联 Google。"
 
 #. Translators: wallet is a wallet name such as Pera.
 #: wallet_i18n/app/walletHandoff.js:131
@@ -670,186 +661,189 @@ msgid ""
 "Your phone closed ASA Stats while %(wallet)s was open, so that step did not "
 "finish. Please connect again."
 msgstr ""
+"%(wallet)s 打开期间，你的手机关闭了 ASA Stats，因此该步骤未完成。请重新连接。"
 
 #: wallet_i18n/evmWalletComponent.js:261 wallet_i18n/walletComponent.js:158
 #: wallet_i18n/walletResume.js:516
 msgid "Verification failed"
-msgstr ""
+msgstr "验证失败"
 
 #. Translators: wallet is a wallet name such as Pera.
 #: wallet_i18n/main.js:119
 msgid "Checking %(wallet)s's answer…"
-msgstr ""
+msgstr "正在检查 %(wallet)s 的响应…"
 
 #: wallet_i18n/main.js:133
 msgid "Sign in"
-msgstr ""
+msgstr "登录"
 
 #. Translators: wallet is a wallet name; next is the label of the button to tap, such as "Sign in".
 #: wallet_i18n/main.js:135
 msgid "%(wallet)s is connected. Tap %(next)s to finish."
-msgstr ""
+msgstr "%(wallet)s 已连接。点按“%(next)s”完成。"
 
 #: wallet_i18n/main.js:141
 msgid ""
 "%(wallet)s did not answer in time, so that step did not finish. Please "
 "connect again."
-msgstr ""
+msgstr "%(wallet)s 未及时响应，因此该步骤未完成。请重新连接。"
 
 #: wallet_i18n/manageAdapters.js:20
 msgid "No EVM wallet available"
-msgstr ""
+msgstr "没有可用的 EVM 钱包"
 
 #: wallet_i18n/manageAdapters.js:24
 msgid "Connected wallet is not your primary address"
-msgstr ""
+msgstr "已连接的钱包不是你的主地址"
 
 #: wallet_i18n/manageAdapters.js:38
 msgid "Failed to load supported wallets"
-msgstr ""
+msgstr "无法加载支持的钱包"
 
 #: wallet_i18n/manageAdapters.js:52
 msgid ""
 "Connect your primary Algorand wallet (the one you sign in with) and make it "
 "the active account, then try again"
 msgstr ""
+"连接你的 Algorand 主钱包（你用来登录的那个），并将其设为当前账户，然后重试"
 
 #: wallet_i18n/manageAdapters.js:66 wallet_i18n/walletComponent.js:146
 msgid "No signed transaction returned"
-msgstr ""
+msgstr "未返回已签名的交易"
 
 #: wallet_i18n/manageBootstrap.js:77
 msgid "Operation failed"
-msgstr ""
+msgstr "操作失败"
 
 #: wallet_i18n/swapBootstrap.js:84 wallet_i18n/swapBootstrap.js:121
 #: wallet_i18n/swapBootstrap.js:199
 msgid "Connect your Algorand wallet and select an account"
-msgstr ""
+msgstr "连接你的 Algorand 钱包并选择一个账户"
 
 #: wallet_i18n/swapBridge.js:54
 msgid "No active wallet account"
-msgstr ""
+msgstr "没有当前钱包账户"
 
 #: wallet_i18n/swapBridge.js:127 wallet_i18n/swapBridge.js:359
 msgid "Wallet did not sign a required transaction"
-msgstr ""
+msgstr "钱包未签署必需的交易"
 
 #: wallet_i18n/swapBridge.js:351
 msgid "Wallet returned an incomplete transaction group"
-msgstr ""
+msgstr "钱包返回的交易组不完整"
 
 #: wallet_i18n/voteBootstrap.js:46 wallet_i18n/voteBridge.js:87
 msgid "Connect the wallet holding %(address)s first"
-msgstr ""
+msgstr "请先连接持有 %(address)s 的钱包"
 
 #: wallet_i18n/voteBootstrap.js:101
 msgid "Connected in this browser: %(accounts)s"
-msgstr ""
+msgstr "在此浏览器中已连接：%(accounts)s"
 
 #: wallet_i18n/voteBootstrap.js:102
 msgid "No wallet is connected in this browser."
-msgstr ""
+msgstr "此浏览器中没有连接任何钱包。"
 
 #: wallet_i18n/voteBootstrap.js:126
 msgid "Disconnect"
-msgstr ""
+msgstr "断开连接"
 
 #. Translators: wallet is a wallet name such as Pera.
 #: wallet_i18n/voteBootstrap.js:134
 msgid "Connect %(wallet)s"
-msgstr ""
+msgstr "连接 %(wallet)s"
 
 #: wallet_i18n/voteBootstrap.js:165
 msgid "Option %(option)s"
-msgstr ""
+msgstr "选项 %(option)s"
 
 #: wallet_i18n/voteBootstrap.js:174
 msgid "Option %(index)s (your vote)"
-msgstr ""
+msgstr "选项 %(index)s（你的投票）"
 
 #: wallet_i18n/voteBootstrap.js:175
 msgid "Change to Option %(index)s"
-msgstr ""
+msgstr "改为选项 %(index)s"
 
 #: wallet_i18n/voteBootstrap.js:192
 msgid "The wallet is still loading. Try again in a moment."
-msgstr ""
+msgstr "钱包仍在加载，请稍后重试。"
 
 #: wallet_i18n/voteBootstrap.js:198
 msgid "Waiting for your wallet to sign…"
-msgstr ""
+msgstr "正在等待你的钱包签名…"
 
 #: wallet_i18n/voteBootstrap.js:203
 msgid ""
 "Vote for Option %(option)s confirmed in transaction %(txid)s. The ballots "
 "below update within a minute."
 msgstr ""
+"对选项 %(option)s 的投票已在交易 %(txid)s 中确认。下方选票将在一分钟内更新。"
 
 #: wallet_i18n/voteBootstrap.js:302
 msgid "The wallet could not be loaded on this page."
-msgstr ""
+msgstr "无法在此页面加载钱包。"
 
 #: wallet_i18n/voteBridge.js:93
 msgid "The wallet did not sign the vote"
-msgstr ""
+msgstr "钱包未签署投票"
 
 #: wallet_i18n/walletComponent.js:239
 msgid "Active"
-msgstr ""
+msgstr "当前"
 
 #: wallet_i18n/walletComponent.js:260
 msgid "No accounts"
-msgstr ""
+msgstr "没有账户"
 
 #. Translators: wallet is a wallet name such as Pera.
 #: wallet_i18n/walletResume.js:491 wallet_i18n/walletResumeEvm.js:395
 msgid ""
 "%(wallet)s signed before your phone closed ASA Stats. Finish signing in?"
-msgstr ""
+msgstr "你的手机关闭 ASA Stats 之前，%(wallet)s 已完成签名。要完成登录吗？"
 
 #: wallet_i18n/walletResume.js:497 wallet_i18n/walletResumeEvm.js:367
 #: wallet_i18n/walletResumeEvm.js:395
 msgid "Finish signing in"
-msgstr ""
+msgstr "完成登录"
 
 #: wallet_i18n/walletResume.js:501 wallet_i18n/walletResumeEvm.js:309
 msgid "Not now"
-msgstr ""
+msgstr "暂不"
 
 #: wallet_i18n/walletResumeEvm.js:125
 msgid "Your wallet"
-msgstr ""
+msgstr "你的钱包"
 
 #: wallet_i18n/walletResumeEvm.js:340
 msgid "Checking your wallet's answer…"
-msgstr ""
+msgstr "正在检查你钱包的响应…"
 
 #. Translators: wallet is a wallet name such as Pera, or "Your wallet".
 #: wallet_i18n/walletResumeEvm.js:367
 msgid ""
 "%(wallet)s connected before your phone closed ASA Stats. Finish signing in?"
-msgstr ""
+msgstr "你的手机关闭 ASA Stats 之前，%(wallet)s 已连接。要完成登录吗？"
 
 #: wallet_i18n/walletResumeEvm.js:368 wallet_i18n/walletResumeEvm.js:384
 msgid "Open %(wallet)s and sign the message."
-msgstr ""
+msgstr "打开 %(wallet)s 并签署消息。"
 
 #: wallet_i18n/walletResumeEvm.js:371 wallet_i18n/walletResumeEvm.js:386
 msgid "That did not finish. Please connect again."
-msgstr ""
+msgstr "未完成。请重新连接。"
 
 #: wallet_i18n/walletResumeEvm.js:383
 msgid ""
 "%(wallet)s did not answer before your phone closed ASA Stats. Sign in again?"
-msgstr ""
+msgstr "你的手机关闭 ASA Stats 之前，%(wallet)s 未响应。要重新登录吗？"
 
 #: wallet_i18n/walletResumeEvm.js:383
 msgid "Sign in with %(wallet)s"
-msgstr ""
+msgstr "使用 %(wallet)s 登录"
 
 #: wallet_i18n/walletResumeEvm.js:413
 msgid ""
 "Your wallet did not answer in time, so that step did not finish. Please "
 "connect again."
-msgstr ""
+msgstr "你的钱包未及时响应，因此该步骤未完成。请重新连接。"

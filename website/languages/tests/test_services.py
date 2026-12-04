@@ -2,6 +2,7 @@
 
 import pytest
 from django.contrib.auth.models import AnonymousUser, User
+from django.http import HttpResponse
 
 from languages.services import (
     is_english_only,
@@ -9,6 +10,7 @@ from languages.services import (
     language_info,
     offered,
     offered_codes,
+    set_language_cookie,
 )
 
 
@@ -32,7 +34,18 @@ class TestLanguagesServices:
         assert [info["code"] for info in offered()] == ["de", "en", "hr"]
 
     def test_languages_services_offered_first_wave(self):
-        assert offered_codes() == {"en", "hr", "de", "es", "fr", "zh-hans", "uk"}
+        assert offered_codes() == {"en", "hr", "de", "es", "fr", "zh-hans", "uk", "nl"}
+
+    # # set_language_cookie
+    def test_languages_services_set_language_cookie_uses_settings(self, settings):
+        settings.LANGUAGE_COOKIE_SAMESITE = "Lax"
+        response = HttpResponse()
+        set_language_cookie(response, "de")
+        cookie = response.cookies[settings.LANGUAGE_COOKIE_NAME]
+        assert cookie.value == "de"
+        assert cookie["max-age"] == settings.LANGUAGE_COOKIE_AGE
+        assert cookie["path"] == settings.LANGUAGE_COOKIE_PATH
+        assert cookie["samesite"] == "Lax"
 
     # # is_english_only
     def test_languages_services_is_english_only_api(self):

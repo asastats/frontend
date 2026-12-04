@@ -1,6 +1,5 @@
 """Module containing the language choice and the wrong-translation report."""
 
-from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
@@ -11,6 +10,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods, require_POST
 
 from languages.forms import LanguageForm, TranslationReportForm
+from languages.services import set_language_cookie
 
 
 def safe_next(request, target):
@@ -41,16 +41,7 @@ def save_language(request, response, code):
     :var profile: the signed-in reader's profile
     :type profile: :class:`core.models.Profile`
     """
-    response.set_cookie(
-        settings.LANGUAGE_COOKIE_NAME,
-        code,
-        max_age=settings.LANGUAGE_COOKIE_AGE,
-        path=settings.LANGUAGE_COOKIE_PATH,
-        domain=settings.LANGUAGE_COOKIE_DOMAIN,
-        secure=settings.LANGUAGE_COOKIE_SECURE,
-        httponly=settings.LANGUAGE_COOKIE_HTTPONLY,
-        samesite=settings.LANGUAGE_COOKIE_SAMESITE,
-    )
+    set_language_cookie(response, code)
     if request.user.is_authenticated:
         profile = request.user.profile
         profile.language = code

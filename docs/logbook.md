@@ -8924,3 +8924,22 @@ the address and fails on `int('', 16)`; `/profile/authorize/check/` failed the s
 `ProfileAuthorizeCheckView` got `CanAccessAuthorizeMixin` (it had no permission check at all) and its work moved
 from `dispatch` to `get_redirect_url`, because an overridden `dispatch` runs before the mixin's test. An already
 authorized profile opening the check URL is now sent to the profile page without a message instead of re-checking.
+
+## website/languages/middleware.py, languages/services.py - the saved language reaches nginx (2026-12-04)
+
+Closes the known gap noted under the 2026-12-03 nginx entry above. `UserLanguageMiddleware` now sets the
+`django_language` cookie whenever it applies a signed-in reader's saved `Profile.language` and the request's cookie
+is missing or differs. nginx reads only that cookie (then Accept-Language), so from the reader's next request on, the
+error pages and the privacy policy nginx serves are in the profile's language. The cookie is set only once: once it
+matches, responses carry no `Set-Cookie`. Nothing is set on `/api/` (always English) or for a saved language the
+site does not offer. The cookie code moved from `views.save_language` to `services.set_language_cookie`, so the
+switch and the middleware write the same cookie. There is no cache middleware, so a `Set-Cookie` cannot be cached and
+served to someone else; check this again if one is ever added.
+
+## config/settings/base.py LANGUAGES, deploy nginx site_http_block.conf - second-wave languages (2026-12-04)
+
+The second wave (pt-br, nl, it, pl, ja, ko, id, tr) gets its catalogues in `website/locale` and the widgets' as each
+is drafted, but a language joins `LANGUAGES` (and both nginx maps, kept in step by
+`core/tests/test_commands.py`) only once its frontend and widgets catalogues are complete, so the switch never
+offers a half-translated language. The empty catalogues of the others may sit in the working tree uncommitted.
+Plural counts come from Django's catalogues: pt_BR and tr `n > 1` (0 is singular), nl and it 2, pl 4, ja/ko/id 1.

@@ -79,6 +79,42 @@ class TestLanguagesMiddlewareUserLanguageMiddleware:
         with translation.override("de"):
             assert UserLanguageMiddleware(respond)(request).content == b"hr"
 
+    def test_languages_middleware_copies_saved_language_to_cookie(self, rf, settings):
+        request = _request(rf, settings, user=self._user("hr"))
+        response = UserLanguageMiddleware(respond)(request)
+        cookie = response.cookies[settings.LANGUAGE_COOKIE_NAME]
+        assert cookie.value == "hr"
+        assert cookie["max-age"] == settings.LANGUAGE_COOKIE_AGE
+
+    def test_languages_middleware_replaces_a_different_cookie(self, rf, settings):
+        request = _request(rf, settings, user=self._user("hr"))
+        request.COOKIES[settings.LANGUAGE_COOKIE_NAME] = "de"
+        response = UserLanguageMiddleware(respond)(request)
+        assert response.cookies[settings.LANGUAGE_COOKIE_NAME].value == "hr"
+
+    def test_languages_middleware_keeps_a_matching_cookie(self, rf, settings):
+        request = _request(rf, settings, user=self._user("hr"))
+        request.COOKIES[settings.LANGUAGE_COOKIE_NAME] = "hr"
+        response = UserLanguageMiddleware(respond)(request)
+        assert settings.LANGUAGE_COOKIE_NAME not in response.cookies
+
+    @pytest.mark.parametrize("language", ["", "zu"])
+    def test_languages_middleware_no_cookie_without_offered_saved_language(
+        self, rf, settings, language
+    ):
+        request = _request(rf, settings, user=self._user(language))
+        response = UserLanguageMiddleware(respond)(request)
+        assert settings.LANGUAGE_COOKIE_NAME not in response.cookies
+
+    def test_languages_middleware_no_cookie_for_anonymous(self, rf, settings):
+        response = UserLanguageMiddleware(respond)(_request(rf, settings))
+        assert settings.LANGUAGE_COOKIE_NAME not in response.cookies
+
+    def test_languages_middleware_api_sets_no_cookie(self, rf, settings):
+        request = _request(rf, settings, path="/api/v2/asas/1/", user=self._user("hr"))
+        response = UserLanguageMiddleware(respond)(request)
+        assert settings.LANGUAGE_COOKIE_NAME not in response.cookies
+
 
 @pytest.mark.django_db
 class TestLanguagesMiddlewareSettings:
