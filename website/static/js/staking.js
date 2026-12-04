@@ -158,7 +158,8 @@
       if (line.querySelector(".farms-ended")) return;
       var badge = document.createElement("span");
       badge.className = "farms-ended badge badge-xs badge-warning";
-      badge.textContent = "ended";
+      // Translators: badge on a farm that no longer pays.
+      badge.textContent = gettext("ended");
       badge.title = ENDED_TITLE;
       line.appendChild(document.createTextNode(" "));
       line.appendChild(badge);
@@ -192,7 +193,8 @@
           if (cell.querySelector(".farms-idle")) return;
           var badge = document.createElement("span");
           badge.className = "farms-idle badge badge-xs badge-warning";
-          badge.textContent = "idle";
+          // Translators: badge on an LP token left in the wallet; matches the features page.
+          badge.textContent = gettext("idle");
           badge.title = IDLE_TITLE;
           cell.insertBefore(badge, cell.firstChild);
           cell.insertBefore(document.createTextNode(" "), badge.nextSibling);

@@ -499,7 +499,7 @@ msgstr "Trenutno stanje"
 msgid ""
 "DAO governance was established through long-term staking of ≥500,000 "
 "ASASTATS over 10 months."
-msgstr "DAO upravljanje uspostavljeno je dugoročnim stakingom od ≥500,000 ASASTATS tijekom 10 mjeseci."
+msgstr "DAO upravljanje uspostavljeno je dugoročnim stakingom od ≥500.000 ASASTATS tijekom 10 mjeseci."
 
 #: templates/about.html:33
 msgid ""
@@ -2283,7 +2283,7 @@ msgid ""
 "Weight is min(votes × 1,000,000, lowest ASASTATS). Until a seat's final "
 "amount is written it uses the lowest amount so far, as an upper bound; for a "
 "seat that has not voted it is the weight it would have."
-msgstr "Težina je min(glasovi × 1,000,000, najmanji iznos ASASTATS). Dok se ne upiše konačni iznos mjesta, koristi se dosadašnji najmanji iznos kao gornja granica; za mjesto koje nije glasalo to je težina koju bi imalo."
+msgstr "Težina je min(glasovi × 1.000.000, najmanji iznos ASASTATS). Dok se ne upiše konačni iznos mjesta, koristi se dosadašnji najmanji iznos kao gornja granica; za mjesto koje nije glasalo to je težina koju bi imalo."
 
 #: templates/daovoting/session.html:77
 msgid "at most"
@@ -2342,7 +2342,7 @@ msgid ""
 "rel=\"noopener\">#gadgets channel</a> of our Discord (not a member yet? <a "
 "class=\"link\" href=\"https://discord.gg/%(discord_invite)s\" "
 "target=\"_blank\" rel=\"noopener\">join here</a> first)."
-msgstr "Član naše zajednice <strong>@dragmz</strong> izradio je firmver za takav zaslon. Prije nego što napišeš svoj, raspitaj se o njemu na <a class=\"link font-medium\" href=\"https://discord.com/channels/906917846754418770/1327626448290316371\" target=\"_blank\" rel=\"noopener\">kanalu #gadgets</a> na našem Discordu (još nisi član? najprije se <a class=\"link\" href=\"https://discord.gg/%(discord_invite)s\" target=\"_blank\" rel=\"noopener\">pridruži ovdje</a>)."
+msgstr "Član naše zajednice <strong>@dragmz</strong> izradio je firmver za takav zaslon. Prije nego što napišeš svoj, raspitaj se o njemu na <a class=\"link font-medium\" href=\"https://discord.com/channels/906917846754418770/1327626448290316371\" target=\"_blank\" rel=\"noopener\">kanalu #gadgets</a> na našem Discordu (još nisi član? Najprije se <a class=\"link\" href=\"https://discord.gg/%(discord_invite)s\" target=\"_blank\" rel=\"noopener\">pridruži ovdje</a>)."
 
 #: templates/desk_display.html:18
 msgid "What you need"
@@ -2700,7 +2700,7 @@ msgid ""
 "Yes. The ASA Stats DAO is active and manages treasury access and "
 "permissions. <strong>DAO membership is currently closed</strong> — it was "
 "issued to those who staked 500,000 ASASTATS over a 10-month period."
-msgstr "Da. ASA Stats DAO je aktivan i upravlja pristupom riznici i dopuštenjima. <strong>Članstvo u DAO-u trenutno je zatvoreno</strong> — dodijeljeno je onima koji su 10 mjeseci imali 500,000 ASASTATS u stakingu."
+msgstr "Da. ASA Stats DAO je aktivan i upravlja pristupom riznici i dopuštenjima. <strong>Članstvo u DAO-u trenutno je zatvoreno</strong> — dodijeljeno je onima koji su 10 mjeseci imali 500.000 ASASTATS u stakingu."
 
 #: templates/faq.html:50
 msgid "Can I still become a governor?"
@@ -2971,7 +2971,7 @@ msgid ""
 "Any interval from 5 minutes to a week, over any range, with an API key: "
 "<strong>Asastatser</strong> 30 calls a minute, <strong>Professional</strong> "
 "120, <strong>Cluster</strong> 1,000"
-msgstr "Bilo koji interval od 5 minuta do tjedan dana, za bilo koje razdoblje, s API ključem: <strong>Asastatser</strong> 30 poziva u minuti, <strong>Professional</strong> 120, <strong>Cluster</strong> 1,000"
+msgstr "Bilo koji interval od 5 minuta do tjedan dana, za bilo koje razdoblje, s API ključem: <strong>Asastatser</strong> 30 poziva u minuti, <strong>Professional</strong> 120, <strong>Cluster</strong> 1.000"
 
 #: templates/features.html:48
 msgid "Circulating Supply"
@@ -3158,18 +3158,18 @@ msgid ""
 "<strong>Closes the asset holdings and app opt-ins you no longer want</"
 "strong> on one address, and returns the ALGO they lock: 0.1 ALGO per asset, "
 "more per app"
-msgstr "<strong>Zatvara tokene i opt-ine aplikacija koje više ne želiš</strong> na jednoj adresi i vraća ALGO koji oni zaključavaju: 0.1 ALGO po tokenu, više po aplikaciji"
+msgstr "<strong>Zatvara tokene i opt-ine aplikacija koje više ne želiš</strong> na jednoj adresi i vraća ALGO koji oni zaključavaju: 0,1 ALGO po tokenu, više po aplikaciji"
 
 #: templates/features.html:108
 msgid ""
 "Empty holdings are closed; dust worth less than the 0.1 ALGO it locks goes "
 "back to the asset's creator; dust worth more is converted to ASASTATS with "
 "no router fee"
-msgstr "Prazna stanja se zatvaraju; prašina vrijedna manje od 0.1 ALGO koji zaključava vraća se tvorcu tokena; prašina vrijedna više pretvara se u ASASTATS bez naknade usmjerivača"
+msgstr "Prazna stanja se zatvaraju; prašina vrijedna manje od 0,1 ALGO koji zaključava vraća se tvorcu tokena; prašina vrijedna više pretvara se u ASASTATS bez naknade usmjerivača"
 
 #: templates/features.html:109
 msgid "You choose what counts as dust, from 0.1 to 10 ALGO (1 by default)"
-msgstr "Ti odabireš što se smatra prašinom, od 0.1 do 10 ALGO (zadano 1)"
+msgstr "Ti odabireš što se smatra prašinom, od 0,1 do 10 ALGO (zadano 1)"
 
 #: templates/features.html:110
 msgid ""
@@ -3213,7 +3213,7 @@ msgstr "<strong>Sakrij iznose</strong> prije dijeljenja snimke zaslona"
 msgid ""
 "<strong>Short totals</strong> (1.23M instead of 1,234,567) and the "
 "<strong>total in the browser tab</strong>"
-msgstr "<strong>Kratki iznosi</strong> (1.23M umjesto 1,234,567) i <strong>ukupni iznos u kartici preglednika</strong>"
+msgstr "<strong>Kratki iznosi</strong> (1,23M umjesto 1.234.567) i <strong>ukupni iznos u kartici preglednika</strong>"
 
 #: templates/features.html:122
 msgid ""
@@ -3309,7 +3309,7 @@ msgid ""
 "address page are re-priced and the ones that changed are swapped in place. "
 "Your scroll position, open rows and filters stay as they were. Without it, "
 "the page reloads itself every minute and you lose your place."
-msgstr "Sa svakim Algorand blokom, otprilike svakih 2.7 sekundi, iznosi na stranici adrese ponovno se procjenjuju, a promijenjeni se zamjenjuju na mjestu. Položaj pomicanja, otvoreni retci i filtri ostaju kakvi su bili. Bez toga se stranica ponovno učitava svake minute i gubiš mjesto na kojem si bio."
+msgstr "Sa svakim Algorand blokom, otprilike svakih 2,7 sekundi, iznosi na stranici adrese ponovno se procjenjuju, a promijenjeni se zamjenjuju na mjestu. Položaj pomicanja, otvoreni retci i filtri ostaju kakvi su bili. Bez toga se stranica ponovno učitava svake minute i gubiš mjesto na kojem si bio."
 
 #: templates/features.html:160
 msgid "Totals and per-asset values update on <strong>every block</strong>"
@@ -6316,7 +6316,7 @@ msgstr "Ulazna razina, s nekoliko dodataka u odnosu na besplatni plan"
 
 #: templates/subscriptions.html:70
 msgid "2,500 ASASTATS / Month"
-msgstr "2,500 ASASTATS / mjesečno"
+msgstr "2.500 ASASTATS / mjesečno"
 
 #: templates/subscriptions.html:71
 msgid "Subscribe to Intro tier on Subtopia.io"
@@ -6425,7 +6425,7 @@ msgstr "Za rane korisnike i Algorand entuzijaste"
 
 #: templates/subscriptions.html:108
 msgid "18,000 ASASTATS / Month"
-msgstr "18,000 ASASTATS / mjesečno"
+msgstr "18.000 ASASTATS / mjesečno"
 
 #: templates/subscriptions.html:109
 msgid "Subscribe to Asastatser tier on Subtopia.io"
@@ -6520,7 +6520,7 @@ msgstr "Za trgovce, sa specijaliziranim korisničkim widgetima za trgovanje ASA 
 
 #: templates/subscriptions.html:152
 msgid "38,000 ASASTATS / Month"
-msgstr "38,000 ASASTATS / mjesečno"
+msgstr "38.000 ASASTATS / mjesečno"
 
 #: templates/subscriptions.html:153
 msgid "Subscribe to Professional tier on Subtopia.io"
@@ -6600,7 +6600,7 @@ msgstr "Za programere i tvrtke koje razvijaju softver na ASA Stats API-ju i resu
 
 #: templates/subscriptions.html:201
 msgid "500,000 ASASTATS / Month"
-msgstr "500,000 ASASTATS / mjesečno"
+msgstr "500.000 ASASTATS / mjesečno"
 
 #: templates/subscriptions.html:202
 msgid "Subscribe to Cluster tier on Subtopia.io"
@@ -6645,7 +6645,7 @@ msgstr "Pristup API-ju: neograničen"
 
 #: templates/subscriptions.html:233
 msgid "Price history API: 1,000 calls a minute"
-msgstr "API povijesti cijena: 1,000 poziva u minuti"
+msgstr "API povijesti cijena: 1.000 poziva u minuti"
 
 #: templates/subscriptions.html:238
 msgid "Watchlist of 200 assets"
@@ -6913,7 +6913,7 @@ msgstr "<strong>ID tokena</strong>: 393537671"
 
 #: templates/tokenomics.html:22
 msgid "<strong>Total Supply</strong>: 1,000,000,000 (fixed, non-mintable)"
-msgstr "<strong>Ukupna ponuda</strong>: 1,000,000,000 (fiksna, bez mogućnosti dodatnog izdavanja)"
+msgstr "<strong>Ukupna ponuda</strong>: 1.000.000.000 (fiksna, bez mogućnosti dodatnog izdavanja)"
 
 #: templates/tokenomics.html:23
 msgid "<strong>Decimals</strong>: 6"

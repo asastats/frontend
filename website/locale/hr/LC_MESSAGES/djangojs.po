@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 18:14+0000\n"
+"POT-Creation-Date: 2026-12-04 09:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -123,7 +123,9 @@ msgstr "Vrijednosti novčanika trenutno nisu dostupne."
 msgid ""
 "Each wallet is valued on its own, so together they can differ slightly from "
 "the bundle total."
-msgstr "Svaki novčanik procjenjuje se zasebno, pa se njihov zbroj može malo razlikovati od ukupnog iznosa skupine."
+msgstr ""
+"Svaki novčanik procjenjuje se zasebno, pa se njihov zbroj može malo "
+"razlikovati od ukupnog iznosa skupine."
 
 #: static/js/bywallet.js:204
 msgid "Valuing the first wallet…"
@@ -308,7 +310,8 @@ msgstr "Sigurno želiš ponovno poslati e-poruku za potvrdu?"
 #: static/js/holders.js:16
 msgid ""
 "Sign in with a Professional or Cluster subscription to see the top holders."
-msgstr "Prijavi se s pretplatom Professional ili Cluster da vidiš najveće imatelje."
+msgstr ""
+"Prijavi se s pretplatom Professional ili Cluster da vidiš najveće imatelje."
 
 #: static/js/holders.js:17
 msgid "Top holders come with the Professional and Cluster subscriptions."
@@ -322,16 +325,21 @@ msgstr "Ovaj tjedan nitko nije tražio najveće imatelje ovog tokena."
 msgid ""
 "Finding the top holders. It can take a few minutes; this page updates by "
 "itself."
-msgstr "Traže se najveći imatelji. To može potrajati nekoliko minuta; stranica će se sama ažurirati."
+msgstr ""
+"Traže se najveći imatelji. To može potrajati nekoliko minuta; stranica će se "
+"sama ažurirati."
 
 #: static/js/holders.js:20
 msgid ""
 "You have looked up as many new assets as your subscription allows today."
-msgstr "Danas si već tražio onoliko novih tokena koliko tvoja pretplata dopušta."
+msgstr ""
+"Danas si već tražio onoliko novih tokena koliko tvoja pretplata dopušta."
 
 #: static/js/holders.js:21
 msgid "All your bundle slots are taken; delete a bundle to create this one."
-msgstr "Sva su tvoja mjesta za skupine zauzeta; izbriši jednu skupinu da bi stvorio ovu."
+msgstr ""
+"Sva su tvoja mjesta za skupine zauzeta; izbriši jednu skupinu da bi stvorio "
+"ovu."
 
 #: static/js/holders.js:22
 msgid "The top holders are not ready yet."
@@ -349,7 +357,10 @@ msgstr "Najveći imatelji trenutno nisu dostupni."
 msgid ""
 "The accounts with the most staked in this app, as each account's page shows "
 "it. Share is of the total these accounts stake."
-msgstr "Računi s najviše sredstava u stakingu u ovoj aplikaciji, kako to prikazuje stranica svakog računa. Udio se odnosi na ukupni iznos koji ovi računi imaju u stakingu."
+msgstr ""
+"Računi s najviše sredstava u stakingu u ovoj aplikaciji, kako to prikazuje "
+"stranica svakog računa. Udio se odnosi na ukupni iznos koji ovi računi imaju "
+"u stakingu."
 
 #: static/js/holders.js:96
 #, javascript-format
@@ -425,7 +436,8 @@ msgstr "Zatvori obavijest"
 
 #: static/js/optins.js:13
 msgid "Sign in to see the apps and the ALGO their opt-ins lock."
-msgstr "Prijavi se da vidiš aplikacije i ALGO koji njihovi opt-ini zaključavaju."
+msgstr ""
+"Prijavi se da vidiš aplikacije i ALGO koji njihovi opt-ini zaključavaju."
 
 #: static/js/optins.js:14
 msgid "No app opt-ins."
@@ -491,12 +503,14 @@ msgstr "U ovom razdoblju nema dovoljno promjena cijene za crtanje."
 #: static/js/pricechart.js:229
 msgid ""
 "Thin market: the price changed in %(count)s of the last %(buckets)s hours."
-msgstr "Slabo tržište: cijena se promijenila u %(count)s od zadnjih %(buckets)s sati."
+msgstr ""
+"Slabo tržište: cijena se promijenila u %(count)s od zadnjih %(buckets)s sati."
 
 #: static/js/pricechart.js:230
 msgid ""
 "Thin market: the price changed in %(count)s of the last %(buckets)s days."
-msgstr "Slabo tržište: cijena se promijenila u %(count)s od zadnjih %(buckets)s dana."
+msgstr ""
+"Slabo tržište: cijena se promijenila u %(count)s od zadnjih %(buckets)s dana."
 
 #: static/js/showmore.js:115 static/js/toolbar.js:715
 #, javascript-format
@@ -542,11 +556,14 @@ msgstr "nijedan"
 msgid ""
 "Some of this LP token is in the wallet, earning nothing, and a farm below "
 "takes it"
-msgstr "Dio ovog LP tokena je u novčaniku i ništa ne zarađuje, a farma ispod ga prima"
+msgstr ""
+"Dio ovog LP tokena je u novčaniku i ništa ne zarađuje, a farma ispod ga prima"
 
 #: static/js/staking.js:23
 msgid "This farm no longer pays: no open farm of its name takes this LP token"
-msgstr "Ova farma više ne isplaćuje: nijedna otvorena farma tog imena ne prima ovaj LP token"
+msgstr ""
+"Ova farma više ne isplaćuje: nijedna otvorena farma tog imena ne prima ovaj "
+"LP token"
 
 #: static/js/staking.js:38
 msgid "liquidity token farm"
@@ -564,6 +581,16 @@ msgstr "staking"
 msgid "%(provider)s, %(kind)s, app %(app)s"
 msgstr "%(provider)s, %(kind)s, aplikacija %(app)s"
 
+#. Translators: badge on a farm that no longer pays.
+#: static/js/staking.js:162
+msgid "ended"
+msgstr "završena"
+
+#. Translators: badge on an LP token left in the wallet; matches the features page.
+#: static/js/staking.js:197
+msgid "idle"
+msgstr "neiskorišteno"
+
 #: static/js/supply.js:13
 msgid "unknown"
 msgstr "nepoznato"
@@ -576,7 +603,9 @@ msgstr "Iz ARC-62 aplikacije tokena za ponudu u optjecaju."
 msgid ""
 "Total supply minus the reserve address' balance (%(reserve)s) and burned "
 "tokens (%(burned)s), as ARC-62 defines it."
-msgstr "Ukupna ponuda umanjena za stanje adrese rezerve (%(reserve)s) i spaljene tokene (%(burned)s), kako to definira ARC-62."
+msgstr ""
+"Ukupna ponuda umanjena za stanje adrese rezerve (%(reserve)s) i spaljene "
+"tokene (%(burned)s), kako to definira ARC-62."
 
 #: static/js/toolbar.js:349
 msgid "Could not load the collections' items; press to try again"
@@ -622,7 +651,8 @@ msgstr[2] "Prikazano %(shown)s od %(total)s tokena."
 
 #: static/js/watchlist.js:14
 msgid "Nothing watched yet. Add an asset by its name, unit or asset ID."
-msgstr "Još ništa ne pratiš. Dodaj token prema nazivu, jedinici ili ID-u tokena."
+msgstr ""
+"Još ništa ne pratiš. Dodaj token prema nazivu, jedinici ili ID-u tokena."
 
 #: static/js/watchlist.js:15
 msgid "Your watchlist is full; remove an asset to add another."
@@ -655,7 +685,8 @@ msgstr "Ovaj uređaj je uključen."
 #: wallet_i18n/app/push.js:31
 msgid ""
 "Notifications are off for ASA Stats. Turn them on in the phone's Settings."
-msgstr "Obavijesti za ASA Stats su isključene. Uključi ih u Postavkama telefona."
+msgstr ""
+"Obavijesti za ASA Stats su isključene. Uključi ih u Postavkama telefona."
 
 #: wallet_i18n/app/push.js:34
 msgid "The server refused this device."
@@ -669,7 +700,10 @@ msgstr "Nije bilo moguće uključiti obavijesti."
 msgid ""
 "Social sign-in in the app needs iOS 17.4 or later, or Chrome 137 or later on "
 "Android. Sign in with email or a wallet, or link this sign-in on the website."
-msgstr "Prijava putem društvenih mreža u aplikaciji zahtijeva iOS 17.4 ili noviji, odnosno Chrome 137 ili noviji na Androidu. Prijavi se e-poštom ili novčanikom ili poveži ovu prijavu na web-stranici."
+msgstr ""
+"Prijava putem društvenih mreža u aplikaciji zahtijeva iOS 17.4 ili noviji, "
+"odnosno Chrome 137 ili noviji na Androidu. Prijavi se e-poštom ili "
+"novčanikom ili poveži ovu prijavu na web-stranici."
 
 #: wallet_i18n/app/signIn.js:38
 msgid "Sign-in did not finish. Try again."
@@ -678,14 +712,18 @@ msgstr "Prijava nije dovršena. Pokušaj ponovno."
 #: wallet_i18n/app/signIn.js:41
 msgid ""
 "Add a Google account to this phone first, or connect Google on the website."
-msgstr "Najprije dodaj Google račun na ovaj telefon ili poveži Google na web-stranici."
+msgstr ""
+"Najprije dodaj Google račun na ovaj telefon ili poveži Google na web-"
+"stranici."
 
 #. Translators: wallet is a wallet name such as Pera.
 #: wallet_i18n/app/walletHandoff.js:131
 msgid ""
 "Your phone closed ASA Stats while %(wallet)s was open, so that step did not "
 "finish. Please connect again."
-msgstr "Telefon je zatvorio ASA Stats dok je %(wallet)s bio otvoren, pa taj korak nije dovršen. Poveži se ponovno."
+msgstr ""
+"Telefon je zatvorio ASA Stats dok je %(wallet)s bio otvoren, pa taj korak "
+"nije dovršen. Poveži se ponovno."
 
 #: wallet_i18n/evmWalletComponent.js:261 wallet_i18n/walletComponent.js:158
 #: wallet_i18n/walletResume.js:516
@@ -710,7 +748,9 @@ msgstr "%(wallet)s je povezan. Dodirni „%(next)s“ za dovršetak."
 msgid ""
 "%(wallet)s did not answer in time, so that step did not finish. Please "
 "connect again."
-msgstr "%(wallet)s nije odgovorio na vrijeme, pa taj korak nije dovršen. Poveži se ponovno."
+msgstr ""
+"%(wallet)s nije odgovorio na vrijeme, pa taj korak nije dovršen. Poveži se "
+"ponovno."
 
 #: wallet_i18n/manageAdapters.js:20
 msgid "No EVM wallet available"
@@ -728,7 +768,9 @@ msgstr "Učitavanje podržanih novčanika nije uspjelo"
 msgid ""
 "Connect your primary Algorand wallet (the one you sign in with) and make it "
 "the active account, then try again"
-msgstr "Poveži svoj primarni Algorand novčanik (onaj kojim se prijavljuješ), postavi ga kao aktivni račun i pokušaj ponovno"
+msgstr ""
+"Poveži svoj primarni Algorand novčanik (onaj kojim se prijavljuješ), postavi "
+"ga kao aktivni račun i pokušaj ponovno"
 
 #: wallet_i18n/manageAdapters.js:66 wallet_i18n/walletComponent.js:146
 msgid "No signed transaction returned"
@@ -800,7 +842,9 @@ msgstr "Čeka se potpis tvog novčanika…"
 msgid ""
 "Vote for Option %(option)s confirmed in transaction %(txid)s. The ballots "
 "below update within a minute."
-msgstr "Glas za opciju %(option)s potvrđen je u transakciji %(txid)s. Glasački listići ispod ažurirat će se u roku od minute."
+msgstr ""
+"Glas za opciju %(option)s potvrđen je u transakciji %(txid)s. Glasački "
+"listići ispod ažurirat će se u roku od minute."
 
 #: wallet_i18n/voteBootstrap.js:302
 msgid "The wallet could not be loaded on this page."
@@ -822,7 +866,9 @@ msgstr "Nema računa"
 #: wallet_i18n/walletResume.js:491 wallet_i18n/walletResumeEvm.js:395
 msgid ""
 "%(wallet)s signed before your phone closed ASA Stats. Finish signing in?"
-msgstr "%(wallet)s je potpisao prije nego što je telefon zatvorio ASA Stats. Dovršiti prijavu?"
+msgstr ""
+"%(wallet)s je potpisao prije nego što je telefon zatvorio ASA Stats. "
+"Dovršiti prijavu?"
 
 #: wallet_i18n/walletResume.js:497 wallet_i18n/walletResumeEvm.js:367
 #: wallet_i18n/walletResumeEvm.js:395
@@ -845,7 +891,9 @@ msgstr "Provjerava se odgovor tvog novčanika…"
 #: wallet_i18n/walletResumeEvm.js:367
 msgid ""
 "%(wallet)s connected before your phone closed ASA Stats. Finish signing in?"
-msgstr "%(wallet)s se povezao prije nego što je telefon zatvorio ASA Stats. Dovršiti prijavu?"
+msgstr ""
+"%(wallet)s se povezao prije nego što je telefon zatvorio ASA Stats. Dovršiti "
+"prijavu?"
 
 #: wallet_i18n/walletResumeEvm.js:368 wallet_i18n/walletResumeEvm.js:384
 msgid "Open %(wallet)s and sign the message."
@@ -858,7 +906,9 @@ msgstr "To nije dovršeno. Poveži se ponovno."
 #: wallet_i18n/walletResumeEvm.js:383
 msgid ""
 "%(wallet)s did not answer before your phone closed ASA Stats. Sign in again?"
-msgstr "%(wallet)s nije odgovorio prije nego što je telefon zatvorio ASA Stats. Ponovno se prijaviti?"
+msgstr ""
+"%(wallet)s nije odgovorio prije nego što je telefon zatvorio ASA Stats. "
+"Ponovno se prijaviti?"
 
 #: wallet_i18n/walletResumeEvm.js:383
 msgid "Sign in with %(wallet)s"
@@ -868,4 +918,6 @@ msgstr "Prijavi se pomoću %(wallet)s"
 msgid ""
 "Your wallet did not answer in time, so that step did not finish. Please "
 "connect again."
-msgstr "Tvoj novčanik nije odgovorio na vrijeme, pa taj korak nije dovršen. Poveži se ponovno."
+msgstr ""
+"Tvoj novčanik nije odgovorio na vrijeme, pa taj korak nije dovršen. Poveži "
+"se ponovno."

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 18:14+0000\n"
+"POT-Creation-Date: 2026-12-04 09:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -598,6 +598,16 @@ msgstr "стейкінг"
 #: static/js/staking.js:52
 msgid "%(provider)s, %(kind)s, app %(app)s"
 msgstr "%(provider)s, %(kind)s, застосунок %(app)s"
+
+#. Translators: badge on a farm that no longer pays.
+#: static/js/staking.js:162
+msgid "ended"
+msgstr "завершено"
+
+#. Translators: badge on an LP token left in the wallet; matches the features page.
+#: static/js/staking.js:197
+msgid "idle"
+msgstr "простій"
 
 #: static/js/supply.js:13
 msgid "unknown"

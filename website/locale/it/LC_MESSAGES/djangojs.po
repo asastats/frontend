@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 06:30+0000\n"
+"POT-Creation-Date: 2026-12-04 09:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -74,7 +74,9 @@ msgstr "%s fa su "
 msgid ""
 "The By address table is part of the Asastatser, Professional and Cluster "
 "subscriptions."
-msgstr "La tabella Per indirizzo fa parte degli abbonamenti Asastatser, Professional e Cluster."
+msgstr ""
+"La tabella Per indirizzo fa parte degli abbonamenti Asastatser, Professional "
+"e Cluster."
 
 #: static/js/byaddress.js:15 static/js/bywallet.js:16 static/js/holders.js:24
 #: static/js/watchlist.js:17
@@ -83,7 +85,8 @@ msgstr "Troppe richieste; riprova tra un minuto."
 
 #: static/js/byaddress.js:16
 msgid "Some addresses could not be valued; their columns are empty."
-msgstr "Non è stato possibile valutare alcuni indirizzi; le loro colonne sono vuote."
+msgstr ""
+"Non è stato possibile valutare alcuni indirizzi; le loro colonne sono vuote."
 
 #: static/js/byaddress.js:164
 msgid "Asset"
@@ -108,7 +111,8 @@ msgstr "Per wallet"
 #: static/js/bywallet.js:15
 msgid ""
 "By wallet is part of the Asastatser, Professional and Cluster subscriptions."
-msgstr "Per wallet fa parte degli abbonamenti Asastatser, Professional e Cluster."
+msgstr ""
+"Per wallet fa parte degli abbonamenti Asastatser, Professional e Cluster."
 
 #: static/js/bywallet.js:17
 msgid "Wallet values are unavailable right now."
@@ -118,7 +122,9 @@ msgstr "I valori per wallet non sono disponibili al momento."
 msgid ""
 "Each wallet is valued on its own, so together they can differ slightly from "
 "the bundle total."
-msgstr "Ogni wallet viene valutato singolarmente, quindi insieme possono differire leggermente dal totale del gruppo."
+msgstr ""
+"Ogni wallet viene valutato singolarmente, quindi insieme possono differire "
+"leggermente dal totale del gruppo."
 
 #: static/js/bywallet.js:204
 msgid "Valuing the first wallet…"
@@ -299,30 +305,40 @@ msgstr "Vuoi davvero inviare di nuovo l'email di verifica?"
 #: static/js/holders.js:16
 msgid ""
 "Sign in with a Professional or Cluster subscription to see the top holders."
-msgstr "Accedi con un abbonamento Professional o Cluster per vedere i principali detentori."
+msgstr ""
+"Accedi con un abbonamento Professional o Cluster per vedere i principali "
+"detentori."
 
 #: static/js/holders.js:17
 msgid "Top holders come with the Professional and Cluster subscriptions."
-msgstr "I principali detentori sono inclusi negli abbonamenti Professional e Cluster."
+msgstr ""
+"I principali detentori sono inclusi negli abbonamenti Professional e Cluster."
 
 #: static/js/holders.js:18
 msgid "Nobody has looked up this asset's top holders this week."
-msgstr "Nessuno ha consultato i principali detentori di questo token questa settimana."
+msgstr ""
+"Nessuno ha consultato i principali detentori di questo token questa "
+"settimana."
 
 #: static/js/holders.js:19
 msgid ""
 "Finding the top holders. It can take a few minutes; this page updates by "
 "itself."
-msgstr "Ricerca dei principali detentori in corso. Può richiedere qualche minuto; questa pagina si aggiorna da sola."
+msgstr ""
+"Ricerca dei principali detentori in corso. Può richiedere qualche minuto; "
+"questa pagina si aggiorna da sola."
 
 #: static/js/holders.js:20
 msgid ""
 "You have looked up as many new assets as your subscription allows today."
-msgstr "Oggi hai già consultato tutti i nuovi token consentiti dal tuo abbonamento."
+msgstr ""
+"Oggi hai già consultato tutti i nuovi token consentiti dal tuo abbonamento."
 
 #: static/js/holders.js:21
 msgid "All your bundle slots are taken; delete a bundle to create this one."
-msgstr "Tutti i tuoi posti per i gruppi sono occupati; elimina un gruppo per crearne questo."
+msgstr ""
+"Tutti i tuoi posti per i gruppi sono occupati; elimina un gruppo per crearne "
+"questo."
 
 #: static/js/holders.js:22
 msgid "The top holders are not ready yet."
@@ -340,7 +356,9 @@ msgstr "I principali detentori non sono disponibili al momento."
 msgid ""
 "The accounts with the most staked in this app, as each account's page shows "
 "it. Share is of the total these accounts stake."
-msgstr "Gli account con più token in staking in questa app, come mostra la pagina di ogni account. La quota è calcolata sul totale in staking di questi account."
+msgstr ""
+"Gli account con più token in staking in questa app, come mostra la pagina di "
+"ogni account. La quota è calcolata sul totale in staking di questi account."
 
 #: static/js/holders.js:96
 #, javascript-format
@@ -475,17 +493,23 @@ msgstr "Lo storico dei prezzi non è disponibile al momento."
 
 #: static/js/pricechart.js:33
 msgid "Not enough price changes in this range to draw."
-msgstr "Non ci sono abbastanza variazioni di prezzo in questo intervallo per disegnare."
+msgstr ""
+"Non ci sono abbastanza variazioni di prezzo in questo intervallo per "
+"disegnare."
 
 #: static/js/pricechart.js:229
 msgid ""
 "Thin market: the price changed in %(count)s of the last %(buckets)s hours."
-msgstr "Mercato poco liquido: il prezzo è cambiato in %(count)s delle ultime %(buckets)s ore."
+msgstr ""
+"Mercato poco liquido: il prezzo è cambiato in %(count)s delle ultime "
+"%(buckets)s ore."
 
 #: static/js/pricechart.js:230
 msgid ""
 "Thin market: the price changed in %(count)s of the last %(buckets)s days."
-msgstr "Mercato poco liquido: il prezzo è cambiato in %(count)s degli ultimi %(buckets)s giorni."
+msgstr ""
+"Mercato poco liquido: il prezzo è cambiato in %(count)s degli ultimi "
+"%(buckets)s giorni."
 
 #: static/js/showmore.js:115 static/js/toolbar.js:715
 #, javascript-format
@@ -528,11 +552,15 @@ msgstr "nessuno"
 msgid ""
 "Some of this LP token is in the wallet, earning nothing, and a farm below "
 "takes it"
-msgstr "Parte di questo token LP è nel wallet senza rendere nulla, e una farm qui sotto lo accetta"
+msgstr ""
+"Parte di questo token LP è nel wallet senza rendere nulla, e una farm qui "
+"sotto lo accetta"
 
 #: static/js/staking.js:23
 msgid "This farm no longer pays: no open farm of its name takes this LP token"
-msgstr "Questa farm non paga più: nessuna farm aperta con il suo nome accetta questo token LP"
+msgstr ""
+"Questa farm non paga più: nessuna farm aperta con il suo nome accetta questo "
+"token LP"
 
 #: static/js/staking.js:38
 msgid "liquidity token farm"
@@ -550,6 +578,16 @@ msgstr "staking"
 msgid "%(provider)s, %(kind)s, app %(app)s"
 msgstr "%(provider)s, %(kind)s, app %(app)s"
 
+#. Translators: badge on a farm that no longer pays.
+#: static/js/staking.js:162
+msgid "ended"
+msgstr "terminata"
+
+#. Translators: badge on an LP token left in the wallet; matches the features page.
+#: static/js/staking.js:197
+msgid "idle"
+msgstr "inattivo"
+
 #: static/js/supply.js:13
 msgid "unknown"
 msgstr "sconosciuto"
@@ -562,11 +600,14 @@ msgstr "Dall'app dell'offerta circolante ARC-62 del token."
 msgid ""
 "Total supply minus the reserve address' balance (%(reserve)s) and burned "
 "tokens (%(burned)s), as ARC-62 defines it."
-msgstr "Offerta totale meno il saldo dell'indirizzo di riserva (%(reserve)s) e i token bruciati (%(burned)s), come definito da ARC-62."
+msgstr ""
+"Offerta totale meno il saldo dell'indirizzo di riserva (%(reserve)s) e i "
+"token bruciati (%(burned)s), come definito da ARC-62."
 
 #: static/js/toolbar.js:349
 msgid "Could not load the collections' items; press to try again"
-msgstr "Impossibile caricare gli elementi delle collezioni; premi per riprovare"
+msgstr ""
+"Impossibile caricare gli elementi delle collezioni; premi per riprovare"
 
 #: static/js/toolbar.js:875
 msgid "Everything this address holds, except the NFTs."
@@ -606,11 +647,14 @@ msgstr[1] "Mostrati %(shown)s token su %(total)s."
 
 #: static/js/watchlist.js:14
 msgid "Nothing watched yet. Add an asset by its name, unit or asset ID."
-msgstr "Non segui ancora niente. Aggiungi un token per nome, unità o ID del token."
+msgstr ""
+"Non segui ancora niente. Aggiungi un token per nome, unità o ID del token."
 
 #: static/js/watchlist.js:15
 msgid "Your watchlist is full; remove an asset to add another."
-msgstr "La tua lista di monitoraggio è piena; rimuovi un token per aggiungerne un altro."
+msgstr ""
+"La tua lista di monitoraggio è piena; rimuovi un token per aggiungerne un "
+"altro."
 
 #: static/js/watchlist.js:16
 msgid "No such asset."
@@ -639,7 +683,9 @@ msgstr "Questo dispositivo è attivo."
 #: wallet_i18n/app/push.js:31
 msgid ""
 "Notifications are off for ASA Stats. Turn them on in the phone's Settings."
-msgstr "Le notifiche di ASA Stats sono disattivate. Attivale nelle Impostazioni del telefono."
+msgstr ""
+"Le notifiche di ASA Stats sono disattivate. Attivale nelle Impostazioni del "
+"telefono."
 
 #: wallet_i18n/app/push.js:34
 msgid "The server refused this device."
@@ -653,7 +699,10 @@ msgstr "Impossibile attivare le notifiche."
 msgid ""
 "Social sign-in in the app needs iOS 17.4 or later, or Chrome 137 or later on "
 "Android. Sign in with email or a wallet, or link this sign-in on the website."
-msgstr "L'accesso con i social nell'app richiede iOS 17.4 o successivo, oppure Chrome 137 o successivo su Android. Accedi con l'email o con un wallet, oppure collega questo accesso sul sito."
+msgstr ""
+"L'accesso con i social nell'app richiede iOS 17.4 o successivo, oppure "
+"Chrome 137 o successivo su Android. Accedi con l'email o con un wallet, "
+"oppure collega questo accesso sul sito."
 
 #: wallet_i18n/app/signIn.js:38
 msgid "Sign-in did not finish. Try again."
@@ -662,14 +711,18 @@ msgstr "L'accesso non è stato completato. Riprova."
 #: wallet_i18n/app/signIn.js:41
 msgid ""
 "Add a Google account to this phone first, or connect Google on the website."
-msgstr "Aggiungi prima un account Google a questo telefono, oppure collega Google sul sito."
+msgstr ""
+"Aggiungi prima un account Google a questo telefono, oppure collega Google "
+"sul sito."
 
 #. Translators: wallet is a wallet name such as Pera.
 #: wallet_i18n/app/walletHandoff.js:131
 msgid ""
 "Your phone closed ASA Stats while %(wallet)s was open, so that step did not "
 "finish. Please connect again."
-msgstr "Il telefono ha chiuso ASA Stats mentre %(wallet)s era aperto, quindi quel passaggio non è stato completato. Collegati di nuovo."
+msgstr ""
+"Il telefono ha chiuso ASA Stats mentre %(wallet)s era aperto, quindi quel "
+"passaggio non è stato completato. Collegati di nuovo."
 
 #: wallet_i18n/evmWalletComponent.js:261 wallet_i18n/walletComponent.js:158
 #: wallet_i18n/walletResume.js:516
@@ -694,7 +747,9 @@ msgstr "%(wallet)s è collegato. Tocca %(next)s per finire."
 msgid ""
 "%(wallet)s did not answer in time, so that step did not finish. Please "
 "connect again."
-msgstr "%(wallet)s non ha risposto in tempo, quindi quel passaggio non è stato completato. Collegati di nuovo."
+msgstr ""
+"%(wallet)s non ha risposto in tempo, quindi quel passaggio non è stato "
+"completato. Collegati di nuovo."
 
 #: wallet_i18n/manageAdapters.js:20
 msgid "No EVM wallet available"
@@ -712,7 +767,9 @@ msgstr "Impossibile caricare i wallet supportati"
 msgid ""
 "Connect your primary Algorand wallet (the one you sign in with) and make it "
 "the active account, then try again"
-msgstr "Collega il tuo wallet Algorand principale (quello con cui accedi), rendilo l'account attivo e riprova"
+msgstr ""
+"Collega il tuo wallet Algorand principale (quello con cui accedi), rendilo "
+"l'account attivo e riprova"
 
 #: wallet_i18n/manageAdapters.js:66 wallet_i18n/walletComponent.js:146
 msgid "No signed transaction returned"
@@ -784,7 +841,9 @@ msgstr "In attesa della firma del tuo wallet…"
 msgid ""
 "Vote for Option %(option)s confirmed in transaction %(txid)s. The ballots "
 "below update within a minute."
-msgstr "Voto per l'opzione %(option)s confermato nella transazione %(txid)s. Le schede qui sotto si aggiornano entro un minuto."
+msgstr ""
+"Voto per l'opzione %(option)s confermato nella transazione %(txid)s. Le "
+"schede qui sotto si aggiornano entro un minuto."
 
 #: wallet_i18n/voteBootstrap.js:302
 msgid "The wallet could not be loaded on this page."
@@ -806,7 +865,9 @@ msgstr "Nessun account"
 #: wallet_i18n/walletResume.js:491 wallet_i18n/walletResumeEvm.js:395
 msgid ""
 "%(wallet)s signed before your phone closed ASA Stats. Finish signing in?"
-msgstr "%(wallet)s ha firmato prima che il telefono chiudesse ASA Stats. Completare l'accesso?"
+msgstr ""
+"%(wallet)s ha firmato prima che il telefono chiudesse ASA Stats. Completare "
+"l'accesso?"
 
 #: wallet_i18n/walletResume.js:497 wallet_i18n/walletResumeEvm.js:367
 #: wallet_i18n/walletResumeEvm.js:395
@@ -829,7 +890,9 @@ msgstr "Controllo della risposta del tuo wallet…"
 #: wallet_i18n/walletResumeEvm.js:367
 msgid ""
 "%(wallet)s connected before your phone closed ASA Stats. Finish signing in?"
-msgstr "%(wallet)s si è collegato prima che il telefono chiudesse ASA Stats. Completare l'accesso?"
+msgstr ""
+"%(wallet)s si è collegato prima che il telefono chiudesse ASA Stats. "
+"Completare l'accesso?"
 
 #: wallet_i18n/walletResumeEvm.js:368 wallet_i18n/walletResumeEvm.js:384
 msgid "Open %(wallet)s and sign the message."
@@ -842,7 +905,9 @@ msgstr "Non è stato completato. Collegati di nuovo."
 #: wallet_i18n/walletResumeEvm.js:383
 msgid ""
 "%(wallet)s did not answer before your phone closed ASA Stats. Sign in again?"
-msgstr "%(wallet)s non ha risposto prima che il telefono chiudesse ASA Stats. Accedere di nuovo?"
+msgstr ""
+"%(wallet)s non ha risposto prima che il telefono chiudesse ASA Stats. "
+"Accedere di nuovo?"
 
 #: wallet_i18n/walletResumeEvm.js:383
 msgid "Sign in with %(wallet)s"
@@ -852,4 +917,6 @@ msgstr "Accedi con %(wallet)s"
 msgid ""
 "Your wallet did not answer in time, so that step did not finish. Please "
 "connect again."
-msgstr "Il tuo wallet non ha risposto in tempo, quindi quel passaggio non è stato completato. Collegati di nuovo."
+msgstr ""
+"Il tuo wallet non ha risposto in tempo, quindi quel passaggio non è stato "
+"completato. Collegati di nuovo."

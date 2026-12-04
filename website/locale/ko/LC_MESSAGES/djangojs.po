@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 06:30+0000\n"
+"POT-Creation-Date: 2026-12-04 09:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -114,7 +114,8 @@ msgstr "지금은 지갑 가치를 가져올 수 없어요."
 msgid ""
 "Each wallet is valued on its own, so together they can differ slightly from "
 "the bundle total."
-msgstr "각 지갑은 따로 평가되므로, 합치면 주소 그룹 합계와 조금 다를 수 있어요."
+msgstr ""
+"각 지갑은 따로 평가되므로, 합치면 주소 그룹 합계와 조금 다를 수 있어요."
 
 #: static/js/bywallet.js:204
 msgid "Valuing the first wallet…"
@@ -291,7 +292,8 @@ msgstr "인증 메일을 다시 보낼까요?"
 #: static/js/holders.js:16
 msgid ""
 "Sign in with a Professional or Cluster subscription to see the top holders."
-msgstr "상위 보유자를 보려면 Professional 또는 Cluster 구독으로 로그인해 주세요."
+msgstr ""
+"상위 보유자를 보려면 Professional 또는 Cluster 구독으로 로그인해 주세요."
 
 #: static/js/holders.js:17
 msgid "Top holders come with the Professional and Cluster subscriptions."
@@ -305,7 +307,9 @@ msgstr "이번 주에 이 토큰의 상위 보유자를 조회한 사람이 없�
 msgid ""
 "Finding the top holders. It can take a few minutes; this page updates by "
 "itself."
-msgstr "상위 보유자를 찾고 있어요. 몇 분 걸릴 수 있으며, 이 페이지는 자동으로 업데이트돼요."
+msgstr ""
+"상위 보유자를 찾고 있어요. 몇 분 걸릴 수 있으며, 이 페이지는 자동으로 업데이"
+"트돼요."
 
 #: static/js/holders.js:20
 msgid ""
@@ -314,7 +318,9 @@ msgstr "오늘 구독으로 조회할 수 있는 새 토큰 수를 모두 사용
 
 #: static/js/holders.js:21
 msgid "All your bundle slots are taken; delete a bundle to create this one."
-msgstr "주소 그룹 자리가 모두 찼어요. 이 그룹을 만들려면 주소 그룹 하나를 삭제해 주세요."
+msgstr ""
+"주소 그룹 자리가 모두 찼어요. 이 그룹을 만들려면 주소 그룹 하나를 삭제해 주세"
+"요."
 
 #: static/js/holders.js:22
 msgid "The top holders are not ready yet."
@@ -332,7 +338,9 @@ msgstr "지금은 상위 보유자를 사용할 수 없어요."
 msgid ""
 "The accounts with the most staked in this app, as each account's page shows "
 "it. Share is of the total these accounts stake."
-msgstr "이 앱에 가장 많이 스테이킹한 계정이에요(각 계정 페이지에 표시된 대로). 비율은 이 계정들의 스테이킹 합계 대비예요."
+msgstr ""
+"이 앱에 가장 많이 스테이킹한 계정이에요(각 계정 페이지에 표시된 대로). 비율"
+"은 이 계정들의 스테이킹 합계 대비예요."
 
 #: static/js/holders.js:96
 #, javascript-format
@@ -470,12 +478,15 @@ msgstr "이 기간에는 그릴 만큼 가격 변동이 없어요."
 #: static/js/pricechart.js:229
 msgid ""
 "Thin market: the price changed in %(count)s of the last %(buckets)s hours."
-msgstr "거래가 적은 시장: 최근 %(buckets)s시간 중 %(count)s시간 동안 가격이 바뀌었어요."
+msgstr ""
+"거래가 적은 시장: 최근 %(buckets)s시간 중 %(count)s시간 동안 가격이 바뀌었어"
+"요."
 
 #: static/js/pricechart.js:230
 msgid ""
 "Thin market: the price changed in %(count)s of the last %(buckets)s days."
-msgstr "거래가 적은 시장: 최근 %(buckets)s일 중 %(count)s일 동안 가격이 바뀌었어요."
+msgstr ""
+"거래가 적은 시장: 최근 %(buckets)s일 중 %(count)s일 동안 가격이 바뀌었어요."
 
 #: static/js/showmore.js:115 static/js/toolbar.js:715
 #, javascript-format
@@ -515,11 +526,15 @@ msgstr "없음"
 msgid ""
 "Some of this LP token is in the wallet, earning nothing, and a farm below "
 "takes it"
-msgstr "이 LP 토큰 일부가 지갑에서 아무것도 벌지 못하고 있어요. 아래 팜에 맡길 수 있어요"
+msgstr ""
+"이 LP 토큰 일부가 지갑에서 아무것도 벌지 못하고 있어요. 아래 팜에 맡길 수 있"
+"어요"
 
 #: static/js/staking.js:23
 msgid "This farm no longer pays: no open farm of its name takes this LP token"
-msgstr "이 팜은 더 이상 보상을 주지 않아요: 같은 이름으로 이 LP 토큰을 받는 진행 중인 팜이 없어요"
+msgstr ""
+"이 팜은 더 이상 보상을 주지 않아요: 같은 이름으로 이 LP 토큰을 받는 진행 중"
+"인 팜이 없어요"
 
 #: static/js/staking.js:38
 msgid "liquidity token farm"
@@ -537,6 +552,16 @@ msgstr "스테이킹"
 msgid "%(provider)s, %(kind)s, app %(app)s"
 msgstr "%(provider)s, %(kind)s, 앱 %(app)s"
 
+#. Translators: badge on a farm that no longer pays.
+#: static/js/staking.js:162
+msgid "ended"
+msgstr "종료됨"
+
+#. Translators: badge on an LP token left in the wallet; matches the features page.
+#: static/js/staking.js:197
+msgid "idle"
+msgstr "유휴"
+
 #: static/js/supply.js:13
 msgid "unknown"
 msgstr "알 수 없음"
@@ -549,7 +574,9 @@ msgstr "토큰의 ARC-62 유통량 앱에서 가져왔어요."
 msgid ""
 "Total supply minus the reserve address' balance (%(reserve)s) and burned "
 "tokens (%(burned)s), as ARC-62 defines it."
-msgstr "ARC-62 정의에 따라 총 공급량에서 리저브 주소 잔액(%(reserve)s)과 소각된 토큰(%(burned)s)을 뺀 값이에요."
+msgstr ""
+"ARC-62 정의에 따라 총 공급량에서 리저브 주소 잔액(%(reserve)s)과 소각된 토큰"
+"(%(burned)s)을 뺀 값이에요."
 
 #: static/js/toolbar.js:349
 msgid "Could not load the collections' items; press to try again"
@@ -591,7 +618,8 @@ msgstr[0] "토큰 %(total)s개 중 %(shown)s개 표시."
 
 #: static/js/watchlist.js:14
 msgid "Nothing watched yet. Add an asset by its name, unit or asset ID."
-msgstr "아직 지켜보는 토큰이 없어요. 이름, 단위 또는 에셋 ID로 토큰을 추가하세요."
+msgstr ""
+"아직 지켜보는 토큰이 없어요. 이름, 단위 또는 에셋 ID로 토큰을 추가하세요."
 
 #: static/js/watchlist.js:15
 msgid "Your watchlist is full; remove an asset to add another."
@@ -638,7 +666,10 @@ msgstr "알림을 켤 수 없었어요."
 msgid ""
 "Social sign-in in the app needs iOS 17.4 or later, or Chrome 137 or later on "
 "Android. Sign in with email or a wallet, or link this sign-in on the website."
-msgstr "앱에서 소셜 로그인을 하려면 iOS 17.4 이상 또는 Android의 Chrome 137 이상이 필요해요. 이메일이나 지갑으로 로그인하거나, 웹사이트에서 이 로그인 방법을 연결해 주세요."
+msgstr ""
+"앱에서 소셜 로그인을 하려면 iOS 17.4 이상 또는 Android의 Chrome 137 이상이 필"
+"요해요. 이메일이나 지갑으로 로그인하거나, 웹사이트에서 이 로그인 방법을 연결"
+"해 주세요."
 
 #: wallet_i18n/app/signIn.js:38
 msgid "Sign-in did not finish. Try again."
@@ -647,14 +678,18 @@ msgstr "로그인이 완료되지 않았어요. 다시 시도해 주세요."
 #: wallet_i18n/app/signIn.js:41
 msgid ""
 "Add a Google account to this phone first, or connect Google on the website."
-msgstr "먼저 이 휴대폰에 Google 계정을 추가하거나, 웹사이트에서 Google을 연결해 주세요."
+msgstr ""
+"먼저 이 휴대폰에 Google 계정을 추가하거나, 웹사이트에서 Google을 연결해 주세"
+"요."
 
 #. Translators: wallet is a wallet name such as Pera.
 #: wallet_i18n/app/walletHandoff.js:131
 msgid ""
 "Your phone closed ASA Stats while %(wallet)s was open, so that step did not "
 "finish. Please connect again."
-msgstr "%(wallet)s 지갑이 열려 있는 동안 휴대폰이 ASA Stats를 종료해서 그 단계가 완료되지 않았어요. 다시 연결해 주세요."
+msgstr ""
+"%(wallet)s 지갑이 열려 있는 동안 휴대폰이 ASA Stats를 종료해서 그 단계가 완료"
+"되지 않았어요. 다시 연결해 주세요."
 
 #: wallet_i18n/evmWalletComponent.js:261 wallet_i18n/walletComponent.js:158
 #: wallet_i18n/walletResume.js:516
@@ -679,7 +714,9 @@ msgstr "%(wallet)s 지갑이 연결됐어요. %(next)s 버튼을 눌러 마무�
 msgid ""
 "%(wallet)s did not answer in time, so that step did not finish. Please "
 "connect again."
-msgstr "%(wallet)s 지갑이 제때 응답하지 않아 그 단계가 완료되지 않았어요. 다시 연결해 주세요."
+msgstr ""
+"%(wallet)s 지갑이 제때 응답하지 않아 그 단계가 완료되지 않았어요. 다시 연결"
+"해 주세요."
 
 #: wallet_i18n/manageAdapters.js:20
 msgid "No EVM wallet available"
@@ -697,7 +734,9 @@ msgstr "지원 지갑을 불러오지 못했어요"
 msgid ""
 "Connect your primary Algorand wallet (the one you sign in with) and make it "
 "the active account, then try again"
-msgstr "기본 Algorand 지갑(로그인에 쓰는 지갑)을 연결하고 활성 계정으로 설정한 뒤 다시 시도해 주세요"
+msgstr ""
+"기본 Algorand 지갑(로그인에 쓰는 지갑)을 연결하고 활성 계정으로 설정한 뒤 다"
+"시 시도해 주세요"
 
 #: wallet_i18n/manageAdapters.js:66 wallet_i18n/walletComponent.js:146
 msgid "No signed transaction returned"
@@ -769,7 +808,9 @@ msgstr "지갑 서명을 기다리는 중…"
 msgid ""
 "Vote for Option %(option)s confirmed in transaction %(txid)s. The ballots "
 "below update within a minute."
-msgstr "선택지 %(option)s 투표가 트랜잭션 %(txid)s에서 확정됐어요. 아래 투표 내역은 1분 안에 업데이트돼요."
+msgstr ""
+"선택지 %(option)s 투표가 트랜잭션 %(txid)s에서 확정됐어요. 아래 투표 내역은 1"
+"분 안에 업데이트돼요."
 
 #: wallet_i18n/voteBootstrap.js:302
 msgid "The wallet could not be loaded on this page."
@@ -791,7 +832,9 @@ msgstr "계정 없음"
 #: wallet_i18n/walletResume.js:491 wallet_i18n/walletResumeEvm.js:395
 msgid ""
 "%(wallet)s signed before your phone closed ASA Stats. Finish signing in?"
-msgstr "휴대폰이 ASA Stats를 종료하기 전에 %(wallet)s 지갑에서 서명이 끝났어요. 로그인을 마무리할까요?"
+msgstr ""
+"휴대폰이 ASA Stats를 종료하기 전에 %(wallet)s 지갑에서 서명이 끝났어요. 로그"
+"인을 마무리할까요?"
 
 #: wallet_i18n/walletResume.js:497 wallet_i18n/walletResumeEvm.js:367
 #: wallet_i18n/walletResumeEvm.js:395
@@ -814,7 +857,9 @@ msgstr "지갑의 응답 확인 중…"
 #: wallet_i18n/walletResumeEvm.js:367
 msgid ""
 "%(wallet)s connected before your phone closed ASA Stats. Finish signing in?"
-msgstr "휴대폰이 ASA Stats를 종료하기 전에 %(wallet)s 지갑이 연결됐어요. 로그인을 마무리할까요?"
+msgstr ""
+"휴대폰이 ASA Stats를 종료하기 전에 %(wallet)s 지갑이 연결됐어요. 로그인을 마"
+"무리할까요?"
 
 #: wallet_i18n/walletResumeEvm.js:368 wallet_i18n/walletResumeEvm.js:384
 msgid "Open %(wallet)s and sign the message."
@@ -827,7 +872,9 @@ msgstr "완료되지 않았어요. 다시 연결해 주세요."
 #: wallet_i18n/walletResumeEvm.js:383
 msgid ""
 "%(wallet)s did not answer before your phone closed ASA Stats. Sign in again?"
-msgstr "휴대폰이 ASA Stats를 종료하기 전에 %(wallet)s 지갑이 응답하지 않았어요. 다시 로그인할까요?"
+msgstr ""
+"휴대폰이 ASA Stats를 종료하기 전에 %(wallet)s 지갑이 응답하지 않았어요. 다시 "
+"로그인할까요?"
 
 #: wallet_i18n/walletResumeEvm.js:383
 msgid "Sign in with %(wallet)s"
@@ -837,4 +884,5 @@ msgstr "%(wallet)s 지갑으로 로그인"
 msgid ""
 "Your wallet did not answer in time, so that step did not finish. Please "
 "connect again."
-msgstr "지갑이 제때 응답하지 않아 그 단계가 완료되지 않았어요. 다시 연결해 주세요."
+msgstr ""
+"지갑이 제때 응답하지 않아 그 단계가 완료되지 않았어요. 다시 연결해 주세요."
