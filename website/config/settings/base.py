@@ -301,6 +301,7 @@ LANGUAGES = [
     ("it", "Italian"),
     ("pt-br", "Brazilian Portuguese"),
     ("ja", "Japanese"),
+    ("ko", "Korean"),
 ]
 
 LOCALE_PATHS = [BASE_DIR.parent / "locale"]
