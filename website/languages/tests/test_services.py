@@ -34,7 +34,7 @@ class TestLanguagesServices:
         assert [info["code"] for info in offered()] == ["de", "en", "hr"]
 
     def test_languages_services_offered_first_wave(self):
-        assert offered_codes() == {"en", "hr", "de", "es", "fr", "zh-hans", "uk", "nl", "pl", "it", "pt-br", "ja", "ko", "id"}
+        assert offered_codes() == {"en", "hr", "de", "es", "fr", "zh-hans", "uk", "nl", "pl", "it", "pt-br", "ja", "ko", "id", "tr"}
 
     # # set_language_cookie
     def test_languages_services_set_language_cookie_uses_settings(self, settings):

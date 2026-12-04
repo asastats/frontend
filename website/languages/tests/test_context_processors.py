@@ -28,4 +28,5 @@ class TestLanguagesContextProcessors:
             "ja",
             "ko",
             "id",
+            "tr",
         }
