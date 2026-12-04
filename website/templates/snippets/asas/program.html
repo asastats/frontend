@@ -1,4 +1,4 @@
-{% load i18n %}{% load l10n %}{% load static %}
+{% load i18n %}{% load engine_text %}{% load l10n %}{% load static %}
 {% load core_extras %}
 {% load partials %}
 {% comment %} **`decimals` is bound here rather than read inline, and that is
@@ -75,9 +75,9 @@
           </div>
 
           {% if program.url %}
-          <div><a class="link link-hover" href="{% program_url program.url %}" target="_blank" title="{{ program|program_url_title }}">{{ program.name }}{% if program.code %} {{ program.code }}{% endif %}</a></div>
+          <div><a class="link link-hover" href="{% program_url program.url %}" target="_blank" title="{{ program|program_url_title }}">{{ program|engine_field:"name" }}{% if program.code %} {{ program.code }}{% endif %}</a></div>
           {% elif program.name %}
-          <div>{{ program.name }}{% if program.code %} {{ program.code }}{% endif %}</div>
+          <div>{{ program|engine_field:"name" }}{% if program.code %} {{ program.code }}{% endif %}</div>
           {% endif %}
 
           {% comment %} Linked rows before the amount line, with "Source LP
@@ -87,12 +87,12 @@
             {% if ld.text != "Source LP token" %}
             <div class="text-sm text-base-content/70"{% if ld.share %} data-farm-line="{{ ld.text }}"{% endif %}>
               {% if ld.link %}
-                <a class="link link-hover" href="{% program_url ld.link %}" target="_blank" title="{{ ld.text }}">{{ ld.text }}</a>
+                <a class="link link-hover" href="{% program_url ld.link %}" target="_blank" title="{{ ld.text|engine_text }}">{{ ld.text|engine_text }}</a>
               {% else %}
-                {{ ld.text }}
+                {{ ld.text|engine_text }}
               {% endif %}
               {% with share=ld.share|share_repr %}{% if share %} {{ share }}{% endif %}{% endwith %}
-              {% if ld.value %}: {{ ld.value|floatformat:'-6g' }}{% if ld.info %} {{ ld.info }}{% endif %}{% endif %}
+              {% if ld.value %}: {{ ld.value|floatformat:'-6g' }}{% if ld.info %} {{ ld|engine_field:"info" }}{% endif %}{% endif %}
               {% if ld.amount %} ({{ ld.amount|amount_repr:decimals }} {{ asset.unit }}){% endif %}
             </div>
             {% endif %}
@@ -112,9 +112,9 @@
               {% dist_price prog decimals as prog_price %}
               {% if prog_price %}<div><span class="price cursor-pointer text-xs opacity-70" data-unit="{{ asset.unit }}" data-val="{{ prog_price|unlocalize }}">{{ prog_price|floatformat:'-8g' }} ALGO/{{ asset.unit }}</span></div>{% endif %}
             {% elif prog.amount|is_negative %}
-            <div>{{ program.type }}: (<span class="text-error">{{ prog.amount|abs_value|amount_repr:decimals }} {{ asset.unit }}</span>)</div>
+            <div>{{ program.type|engine_text }}: (<span class="text-error">{{ prog.amount|abs_value|amount_repr:decimals }} {{ asset.unit }}</span>)</div>
             {% else %}
-            <div>{{ program.type }}: {{ prog.amount|amount_repr:decimals }} {{ asset.unit }}</div>
+            <div>{{ program.type|engine_text }}: {{ prog.amount|amount_repr:decimals }} {{ asset.unit }}</div>
             {% endif %}
           {% endif %}
         </div>

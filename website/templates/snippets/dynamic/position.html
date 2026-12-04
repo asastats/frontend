@@ -1,4 +1,4 @@
-{% load i18n %}{% load l10n %}{% load core_extras %}
+{% load i18n %}{% load engine_text %}{% load l10n %}{% load core_extras %}
 {% load partials %}
 {% comment %} One position - one program under one asset - in the dynamic
    designs.
@@ -46,7 +46,7 @@
      data-owner="f{{ asset.id }}"
      data-cat="{{ prog|position_band:pcategory }}"
      data-value="{{ prog.value|default_if_none:0|unlocalize }}"
-     data-search="{{ program.type|default:'' }} {{ program.name|default:'' }} {{ program.code|default:'' }} {{ asset.unit|default:'' }}"
+     data-search="{{ program.type|default:'' }} {{ program.name|default:'' }} {{ program.type|engine_text|default:'' }} {{ program|engine_field:"name"|default:'' }} {{ program.code|default:'' }} {{ asset.unit|default:'' }}"
      {% if program.type == "Borrowed" %}data-borrowed{% endif %}
      {% if prog.pid %}data-pid="{{ prog.pid }}"
      data-amount="{{ prog.amount|default_if_none:''|unlocalize }}"
@@ -56,12 +56,12 @@
     <div class="position-title">
       {% comment %} The form, as a chip: Balance, Staked, LP. Coloured by its
          category so the allocation band and this row agree. {% endcomment %}
-      {% if program.type %}<span class="form-chip">{{ program.type }}</span>{% endif %}
+      {% if program.type %}<span class="form-chip">{{ program.type|engine_text }}</span>{% endif %}
       <span class="position-label">
         {% if program.url %}
-          <a class="out" href="{% program_url program.url %}" target="_blank" title="{{ program|program_url_title }}">{{ program.name }}{% if program.code %} {{ program.code }}{% endif %}</a>
+          <a class="out" href="{% program_url program.url %}" target="_blank" title="{{ program|program_url_title }}">{{ program|engine_field:"name" }}{% if program.code %} {{ program.code }}{% endif %}</a>
         {% elif program.name %}
-          {{ program.name }}{% if program.code %} {{ program.code }}{% endif %}
+          {{ program|engine_field:"name" }}{% if program.code %} {{ program.code }}{% endif %}
         {% else %}
           {{ asset.unit }}
         {% endif %}
@@ -85,9 +85,9 @@
       {% for ld in prog.linked %}
         {% if ld.text != "Source LP token" %}
         <span{% if ld.share %} data-farm-line="{{ ld.text }}"{% endif %}>
-          {% if ld.link %}<a class="out" href="{% program_url ld.link %}" target="_blank" title="{{ ld.text }}">{{ ld.text }}</a>{% else %}{{ ld.text }}{% endif %}
+          {% if ld.link %}<a class="out" href="{% program_url ld.link %}" target="_blank" title="{{ ld.text|engine_text }}">{{ ld.text|engine_text }}</a>{% else %}{{ ld.text|engine_text }}{% endif %}
           {% with share=ld.share|share_repr %}{% if share %}<span class="num">{{ share }}</span>{% if ld.amount %} (<span class="num">{{ ld.amount|amount_repr:pdecimals }}</span> {{ punit }}){% endif %}{% endif %}{% endwith %}
-          {% if ld.value %}<span class="num">{{ ld.value|floatformat:'-6g' }}{% if ld.info %} {{ ld.info }}{% endif %}</span>{% endif %}
+          {% if ld.value %}<span class="num">{{ ld.value|floatformat:'-6g' }}{% if ld.info %} {{ ld|engine_field:"info" }}{% endif %}</span>{% endif %}
         </span>
         {% endif %}
       {% endfor %}
@@ -137,7 +137,7 @@
           data-amount="{{ prog.amount|default_if_none:''|unlocalize }}"
           aria-pressed="false"
           title="{% translate 'Pin this position to the top of the page' %}"
-          aria-label="{% blocktranslate with name=program.name|default:asset.unit type=program.type|default:'' %}Pin {{ name }} {{ type }} to the top of the page{% endblocktranslate %}">
+          aria-label="{% blocktranslate with name=program|engine_field:"name"|default:asset.unit type=program.type|engine_text|default:'' %}Pin {{ name }} {{ type }} to the top of the page{% endblocktranslate %}">
     <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false">
       <path fill="currentColor" d="M9.5 1a.5.5 0 0 0-.5.5v.6L6.8 4.3a3.3 3.3 0 0 0-2 .9.5.5 0 0 0 0 .7l2.6 2.6-3.9 4.6a.4.4 0 0 0 .6.6l4.6-3.9 2.6 2.6a.5.5 0 0 0 .7 0 3.3 3.3 0 0 0 .9-2l2.2-2.2h.6a.5.5 0 0 0 0-1h-.8a.5.5 0 0 0-.35.15L11.9 9.6a.5.5 0 0 0-.15.35 2.3 2.3 0 0 1-.3 1.15L4.9 4.55A2.3 2.3 0 0 1 6.05 4.25a.5.5 0 0 0 .35-.15L9 1.5A.5.5 0 0 0 9.15 1z"/>
     </svg>

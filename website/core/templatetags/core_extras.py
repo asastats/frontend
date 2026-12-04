@@ -167,7 +167,7 @@ def program_url_title(program):
         or (program or {}).get("name")
         or "provider"
     )
-    return f"Go to {name} application"
+    return gettext("Go to %(name)s application") % {"name": name}
 
 
 @register.filter

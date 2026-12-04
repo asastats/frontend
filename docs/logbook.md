@@ -8943,3 +8943,26 @@ is drafted, but a language joins `LANGUAGES` (and both nginx maps, kept in step 
 `core/tests/test_commands.py`) only once its frontend and widgets catalogues are complete, so the switch never
 offers a half-translated language. The empty catalogues of the others may sit in the working tree uncommitted.
 Plural counts come from Django's catalogues: pt_BR and tr `n > 1` (0 is singular), nl and it 2, pl 4, ja/ko/id 1.
+
+## website/languages/engine_msgids.py, languages/templatetags/engine_text.py — the engine's English translated at render (2026-12-04)
+
+Translations plan step 3, decision D3 (`asastats_work/translations/BACKEND-PLAN.md`; engine side in
+`backend/docs/logbook.md`). The engine marks its reader-facing phrases with `utils/i18n.py` `gettext_noop` and
+`ngettext_noop` (no change to its output) and sends `name_phrase`, `info_phrase` and `title_phrase` objects
+(`msgid`, `args`, `plural`, `count`) next to English that has values in it.
+
+- `scripts/engine_msgids.py` reads the engine's marked calls from the workspace checkout
+  (`../../backend/engine`) and writes `languages/engine_msgids.py`, which only makemessages reads. Rerun it after
+  an engine change; `--check` exits 1 when the module is out of date. 176 msgids on 2026-12-04, all empty.
+- Filters: `engine_text` (type, linked-data text) is `gettext` of the value; `engine_field:"name"` reads `name`
+  and `name_phrase` from the object itself. Django raises on a missing variable used as a filter argument, so
+  `program.name|engine_phrase:program.name_phrase` broke every program without a phrase; that is why the filter
+  takes the object. A phrase is translated, then filled with `str.format(*args)`; a translation that doesn't
+  fit its args falls back to the English.
+- Comparisons in the templates (`program.type == "Balance"`, `ld.text == "Source LP token"`) and
+  `data-farm-line` keep the raw English: scripts and template branches key on it. `data-search` carries both.
+- The catalogues were regenerated for all 14 languages. makemessages added 28 fuzzy guesses per language;
+  they were emptied by a script that leaves the header alone. `msgattrib --clear-fuzzy --empty` emptied the
+  fuzzy header too, lost the charset and stripped every non-ASCII letter, so never use it on these files.
+- `program_url_title` ("Go to %(name)s application") is now translated; it was missed in step 2.
+- Cached payloads from before the engine deploy have no phrase fields; the filters show the English text.

@@ -374,6 +374,19 @@ describe("populateDistChart", function () {
 });
 
 
+describe("chart locale", function () {
+  it('follows the reader\'s number format', function () {
+    window.Chart.defaults = {};
+    consolidated.populateDistChart();
+    expect(window.Chart.defaults.locale).toBe(Numbers.locale());
+    window.Chart.defaults = {};
+    consolidated.populatePieCharts();
+    expect(window.Chart.defaults.locale).toBe(Numbers.locale());
+    delete window.Chart.defaults;
+  });
+});
+
+
 describe("populatePieCharts", function () {
   it('skips missing canvases', function () {
     $("#id-ratiochart, #id-asachart, #id-nftchart").remove();

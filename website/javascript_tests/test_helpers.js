@@ -30,6 +30,7 @@ global.getEvents = (element) => {
 // English in, English out, with the same plural and interpolation rules.
 global.gettext = (msgid) => msgid;
 global.ngettext = (singular, plural, count) => (count == 1 ? singular : plural);
+global.pgettext = (context, msgid) => msgid; // the widgets' scripts (dust sweep) use it
 global.interpolate = (fmt, obj, named) =>
   named
     ? fmt.replace(/%\(\w+\)s/g, (match) => String(obj[match.slice(2, -2)]))

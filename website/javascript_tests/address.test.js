@@ -348,6 +348,17 @@ describe("populatePieCharts", function () {
     address.populatePieCharts();
     expect(window.Chart).toHaveBeenCalledTimes(5);
   });
+  it('sets the chart locale to the reader\'s number format', function () {
+    window.Chart.defaults = {};
+    jest.useFakeTimers();
+    window.Chart.getChart.mockReturnValue(chartInstance());
+    address.mainAddress();  // populateDistChart is not exported
+    expect(window.Chart.defaults.locale).toBe(Numbers.locale());
+    window.Chart.defaults = {};
+    address.populatePieCharts();
+    expect(window.Chart.defaults.locale).toBe(Numbers.locale());
+    delete window.Chart.defaults;
+  });
 });
 
 

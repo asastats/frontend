@@ -164,6 +164,15 @@ describe("pricechart.js", () => {
       );
     });
 
+    test("calls a thin hourly market thin in hours", async () => {
+      const box = page();
+      fetch.mockImplementationOnce(() => answer({ candles: candles([1, 2, 3]) }));
+      await PriceChart.load(box, "7d");
+      expect(box.querySelector("p").textContent).toBe(
+        "Thin market: the price changed in 3 of the last 168 hours."
+      );
+    });
+
     test("too few changes is a message", async () => {
       const box = page();
       fetch.mockImplementationOnce(() => answer({ candles: candles([1]) }));

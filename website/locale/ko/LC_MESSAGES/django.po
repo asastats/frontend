@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 06:30+0000\n"
+"POT-Creation-Date: 2026-12-04 12:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -207,6 +207,11 @@ msgstr "주소 페이지 레이아웃"
 msgid "%(address)s enqueued for processing!"
 msgstr "%(address)s 주소를 처리 대기열에 추가했어요!"
 
+#: core/templatetags/core_extras.py:170
+#, python-format
+msgid "Go to %(name)s application"
+msgstr ""
+
 #: core/templatetags/core_extras.py:544
 #: templates/snippets/dynamic/livelog.html:18
 #: templates/snippets/dynamic/livelog.html:43
@@ -263,6 +268,770 @@ msgstr "탐색기 설정을 저장했어요."
 #: core/views.py:1777
 msgid "Smart router preference saved."
 msgstr "스마트 라우터 설정을 저장했어요."
+
+#: languages/engine_msgids.py:11
+msgid "ALGO page on CoinMarketCap"
+msgstr ""
+
+#: languages/engine_msgids.py:12
+msgid "ALGO page on DEX Screener"
+msgstr ""
+
+#: languages/engine_msgids.py:13
+msgid "ALGO page on Haystack Screener"
+msgstr ""
+
+#: languages/engine_msgids.py:14
+msgid "ALGO page on Live Coin Watch"
+msgstr ""
+
+#: languages/engine_msgids.py:15
+msgid "Added"
+msgstr ""
+
+#: languages/engine_msgids.py:16
+msgid "AlgoDAO staking"
+msgstr ""
+
+#: languages/engine_msgids.py:17
+msgid "AlgoFund farming"
+msgstr ""
+
+#: languages/engine_msgids.py:18
+msgid "AlgoFund staking"
+msgstr ""
+
+#: languages/engine_msgids.py:19
+msgid "AlgoRai deposit"
+msgstr ""
+
+#: languages/engine_msgids.py:20
+msgid "AlgoRai withdrawal"
+msgstr ""
+
+#: languages/engine_msgids.py:21
+msgid "Algodex escrows fee"
+msgstr ""
+
+#: languages/engine_msgids.py:22
+msgid "Algodex limit orders"
+msgstr ""
+
+#: languages/engine_msgids.py:23
+msgid "Algofi Algorand Governance"
+msgstr ""
+
+#: languages/engine_msgids.py:24
+msgid "Algofi farm"
+msgstr ""
+
+#: languages/engine_msgids.py:25
+msgid "Algofi govern"
+msgstr ""
+
+#: languages/engine_msgids.py:26
+msgid "Algofi lend"
+msgstr ""
+
+#: languages/engine_msgids.py:27
+msgid "Algofi stability"
+msgstr ""
+
+#: languages/engine_msgids.py:28
+msgid "Algofi staking"
+msgstr ""
+
+#: languages/engine_msgids.py:29
+msgid "Algofi v2 farm"
+msgstr ""
+
+#: languages/engine_msgids.py:30
+msgid "Algofi v2 lend"
+msgstr ""
+
+#: languages/engine_msgids.py:31
+msgid "Algofi v2 staking"
+msgstr ""
+
+#: languages/engine_msgids.py:32
+msgid "Algofi v2 vault"
+msgstr ""
+
+#: languages/engine_msgids.py:33
+msgid "Algofi vault"
+msgstr ""
+
+#: languages/engine_msgids.py:34
+msgid "Algorand Foundation Governance"
+msgstr ""
+
+#: languages/engine_msgids.py:35
+msgid "Allbridge liquidity"
+msgstr ""
+
+#: languages/engine_msgids.py:36
+msgid "Alpha Arcade buy"
+msgstr ""
+
+#: languages/engine_msgids.py:37
+msgid "Alpha Arcade escrows fee"
+msgstr ""
+
+#: languages/engine_msgids.py:38
+msgid "Alpha Arcade market"
+msgstr ""
+
+#: languages/engine_msgids.py:39
+msgid "Alpha Arcade sell"
+msgstr ""
+
+#: languages/engine_msgids.py:40
+msgid "Alpha Arcade stake"
+msgstr ""
+
+#: languages/engine_msgids.py:41
+msgid "Alpha Arcade winning"
+msgstr ""
+
+#: languages/engine_msgids.py:42 templates/holders.html:38
+#: templates/tokenomics.html:47
+msgid "Amount"
+msgstr "수량"
+
+#: languages/engine_msgids.py:43
+msgid "Available"
+msgstr ""
+
+#: languages/engine_msgids.py:44
+msgid "Bid"
+msgstr ""
+
+#: languages/engine_msgids.py:45
+#, python-brace-format
+msgid "Bid on {0}"
+msgstr ""
+
+#: languages/engine_msgids.py:46
+msgid "Borrowed"
+msgstr ""
+
+#: languages/engine_msgids.py:47
+msgid "Cables escrows fee"
+msgstr ""
+
+#: languages/engine_msgids.py:48
+msgid "Cables limit orders"
+msgstr ""
+
+#: languages/engine_msgids.py:49
+msgid "Choice Coin voting"
+msgstr ""
+
+#: languages/engine_msgids.py:50
+msgid "Claimable"
+msgstr ""
+
+#: languages/engine_msgids.py:51
+msgid "Collateral"
+msgstr ""
+
+#: languages/engine_msgids.py:52
+msgid "Cometa farm"
+msgstr ""
+
+#: languages/engine_msgids.py:53
+msgid "Cometa stake"
+msgstr ""
+
+#: languages/engine_msgids.py:54
+msgid "Committed"
+msgstr ""
+
+#: languages/engine_msgids.py:55
+msgid "CompX LP staking"
+msgstr ""
+
+#: languages/engine_msgids.py:56
+msgid "CompX borrow"
+msgstr ""
+
+#: languages/engine_msgids.py:57
+msgid "CompX collateral"
+msgstr ""
+
+#: languages/engine_msgids.py:58
+msgid "CompX deposit"
+msgstr ""
+
+#: languages/engine_msgids.py:59
+msgid "CompX escrows fee"
+msgstr ""
+
+#: languages/engine_msgids.py:60
+msgid "CompX farm"
+msgstr ""
+
+#: languages/engine_msgids.py:61
+msgid "CompX limit orders"
+msgstr ""
+
+#: languages/engine_msgids.py:62
+msgid "CompX staking"
+msgstr ""
+
+#: languages/engine_msgids.py:63
+msgid "CompX staking reward"
+msgstr ""
+
+#: languages/engine_msgids.py:64
+msgid "CompX token stream"
+msgstr ""
+
+#: languages/engine_msgids.py:65
+msgid "CyberSkulls LP staking"
+msgstr ""
+
+#: languages/engine_msgids.py:66
+msgid "CyberSkulls reward"
+msgstr ""
+
+#: languages/engine_msgids.py:67
+msgid "CyberSkulls stake"
+msgstr ""
+
+#: languages/engine_msgids.py:68
+msgid "DBD staking"
+msgstr ""
+
+#: languages/engine_msgids.py:69
+msgid "DBD2 staking"
+msgstr ""
+
+#: languages/engine_msgids.py:70
+msgid "Debt"
+msgstr ""
+
+#: languages/engine_msgids.py:71
+#, python-brace-format
+msgid "Defactor staking #P{0}"
+msgstr ""
+
+#: languages/engine_msgids.py:72
+msgid "Defly escrows fee"
+msgstr ""
+
+#: languages/engine_msgids.py:73
+msgid "Defly/CompX limit orders"
+msgstr ""
+
+#: languages/engine_msgids.py:74
+msgid "Delegated"
+msgstr ""
+
+#: languages/engine_msgids.py:75
+msgid "Deposited"
+msgstr ""
+
+#: languages/engine_msgids.py:76
+msgid "Deridex liquidity"
+msgstr ""
+
+#: languages/engine_msgids.py:77
+msgid "Deridex long position"
+msgstr ""
+
+#: languages/engine_msgids.py:78
+msgid "Deridex short position"
+msgstr ""
+
+#: languages/engine_msgids.py:79
+msgid "Dharma Staking"
+msgstr ""
+
+#: languages/engine_msgids.py:80
+msgid "Dork.fi supply"
+msgstr ""
+
+#: languages/engine_msgids.py:81
+msgid "EXA Swap escrow"
+msgstr ""
+
+#: languages/engine_msgids.py:82
+msgid "EXA Swap fee"
+msgstr ""
+
+#: languages/engine_msgids.py:83
+msgid "EXA offer escrow"
+msgstr ""
+
+#: languages/engine_msgids.py:84
+msgid "EXA offer fee"
+msgstr ""
+
+#: languages/engine_msgids.py:85
+#, python-brace-format
+msgid "Eligible {0} governance"
+msgstr ""
+
+#: languages/engine_msgids.py:86
+#, python-brace-format
+msgid "Eligible {0} governor"
+msgstr ""
+
+#: languages/engine_msgids.py:87
+#, python-brace-format
+msgid "Ended {0} day ago"
+msgid_plural "Ended {0} days ago"
+msgstr[0] ""
+
+#: languages/engine_msgids.py:88
+#, python-brace-format
+msgid "Ended {0} hour ago"
+msgid_plural "Ended {0} hours ago"
+msgstr[0] ""
+
+#: languages/engine_msgids.py:89
+#, python-brace-format
+msgid "Ended {0} minute ago"
+msgid_plural "Ended {0} minutes ago"
+msgstr[0] ""
+
+#: languages/engine_msgids.py:90
+#, python-brace-format
+msgid "Ended {0} second ago"
+msgid_plural "Ended {0} seconds ago"
+msgstr[0] ""
+
+#: languages/engine_msgids.py:91
+#, python-brace-format
+msgid "Expired {0} day ago"
+msgid_plural "Expired {0} days ago"
+msgstr[0] ""
+
+#: languages/engine_msgids.py:92
+#, python-brace-format
+msgid "Expired {0} hour ago"
+msgid_plural "Expired {0} hours ago"
+msgstr[0] ""
+
+#: languages/engine_msgids.py:93
+#, python-brace-format
+msgid "Expired {0} minute ago"
+msgid_plural "Expired {0} minutes ago"
+msgstr[0] ""
+
+#: languages/engine_msgids.py:94
+#, python-brace-format
+msgid "Expired {0} second ago"
+msgid_plural "Expired {0} seconds ago"
+msgstr[0] ""
+
+#: languages/engine_msgids.py:95
+#, python-brace-format
+msgid "Expires in {0} day"
+msgid_plural "Expires in {0} days"
+msgstr[0] ""
+
+#: languages/engine_msgids.py:96
+#, python-brace-format
+msgid "Expires in {0} hour"
+msgid_plural "Expires in {0} hours"
+msgstr[0] ""
+
+#: languages/engine_msgids.py:97
+#, python-brace-format
+msgid "Expires in {0} minute"
+msgid_plural "Expires in {0} minutes"
+msgstr[0] ""
+
+#: languages/engine_msgids.py:98
+#, python-brace-format
+msgid "Expires in {0} second"
+msgid_plural "Expires in {0} seconds"
+msgstr[0] ""
+
+#: languages/engine_msgids.py:99
+msgid "Expiry"
+msgstr ""
+
+#: languages/engine_msgids.py:100
+msgid "FairMeme vesting"
+msgstr ""
+
+#: languages/engine_msgids.py:101
+msgid "Fame DAO staking"
+msgstr ""
+
+#: languages/engine_msgids.py:102
+msgid "Folks Finance's Algorand Governance"
+msgstr ""
+
+#: languages/engine_msgids.py:103
+msgid "Folks borrow"
+msgstr ""
+
+#: languages/engine_msgids.py:104
+msgid "Folks deposit"
+msgstr ""
+
+#: languages/engine_msgids.py:105
+#, python-brace-format
+msgid "Folks governance #{0}"
+msgstr ""
+
+#: languages/engine_msgids.py:106
+msgid "Folks v1 deposit"
+msgstr ""
+
+#: languages/engine_msgids.py:107
+msgid "Folks v2 borrow"
+msgstr ""
+
+#: languages/engine_msgids.py:108
+msgid "Folks v2 collateral"
+msgstr ""
+
+#: languages/engine_msgids.py:109
+msgid "Folks v2 deposit"
+msgstr ""
+
+#: languages/engine_msgids.py:110
+msgid "Folks v2 deposit staking"
+msgstr ""
+
+#: languages/engine_msgids.py:111
+msgid "Frozen"
+msgstr ""
+
+#: languages/engine_msgids.py:112
+msgid "GARD borrow"
+msgstr ""
+
+#: languages/engine_msgids.py:113
+msgid "GARD stake"
+msgstr ""
+
+#: languages/engine_msgids.py:114
+msgid "GARD supply"
+msgstr ""
+
+#: languages/engine_msgids.py:115
+msgid "Gainify farm"
+msgstr ""
+
+#: languages/engine_msgids.py:116
+msgid "Gainify stake"
+msgstr ""
+
+#: languages/engine_msgids.py:117
+msgid "Gard Algorand Governance"
+msgstr ""
+
+#: languages/engine_msgids.py:118
+#, python-brace-format
+msgid "Go to Coin Market Cap {0} page"
+msgstr ""
+
+#: languages/engine_msgids.py:119
+#, python-brace-format
+msgid "Go to DEX Screener {0} page"
+msgstr ""
+
+#: languages/engine_msgids.py:120
+#, python-brace-format
+msgid "Go to Haystack Screener {0} page"
+msgstr ""
+
+#: languages/engine_msgids.py:121
+#, python-brace-format
+msgid "Go to Live Coin Watch {0} page"
+msgstr ""
+
+#: languages/engine_msgids.py:122
+msgid "Goanna Lending"
+msgstr ""
+
+#: languages/engine_msgids.py:123
+msgid "Gora.fi Validator"
+msgstr ""
+
+#: languages/engine_msgids.py:124
+msgid "Gully farm"
+msgstr ""
+
+#: languages/engine_msgids.py:125
+msgid "Gully stake"
+msgstr ""
+
+#: languages/engine_msgids.py:126
+msgid "HayLaunch deposit"
+msgstr ""
+
+#: languages/engine_msgids.py:127
+msgid "Haystack PvP winnings"
+msgstr ""
+
+#: languages/engine_msgids.py:128
+msgid "Haystack stake"
+msgstr ""
+
+#: languages/engine_msgids.py:129
+msgid "Humble farm"
+msgstr ""
+
+#: languages/engine_msgids.py:130
+msgid "Humble staking"
+msgstr ""
+
+#: languages/engine_msgids.py:131
+msgid "Jimmy farm"
+msgstr ""
+
+#: languages/engine_msgids.py:132
+msgid "Jimmy stake"
+msgstr ""
+
+#: languages/engine_msgids.py:133
+msgid "Joint pool escrow"
+msgstr ""
+
+#: languages/engine_msgids.py:134 templates/address.html:202
+#: templates/holders.html:38
+msgid "Liquidity"
+msgstr "유동성"
+
+#: languages/engine_msgids.py:135
+msgid "Locked"
+msgstr ""
+
+#: languages/engine_msgids.py:136
+msgid "Locked in TinyLock"
+msgstr ""
+
+#: languages/engine_msgids.py:137
+#, python-brace-format
+msgid "Lofty {0} order"
+msgstr ""
+
+#: languages/engine_msgids.py:138
+msgid "Mallow (ALGO down)"
+msgstr ""
+
+#: languages/engine_msgids.py:139
+msgid "Mallow (ALGO up)"
+msgstr ""
+
+#: languages/engine_msgids.py:140
+msgid "Mallow liquidity"
+msgstr ""
+
+#: languages/engine_msgids.py:141
+msgid "Max stake"
+msgstr ""
+
+#: languages/engine_msgids.py:142
+msgid "Messina staking"
+msgstr ""
+
+#: languages/engine_msgids.py:143
+msgid "MoonJuice deposit"
+msgstr ""
+
+#: languages/engine_msgids.py:144
+msgid "MoonJuice frozen liquidity"
+msgstr ""
+
+#: languages/engine_msgids.py:145
+msgid "NFD vault"
+msgstr ""
+
+#: languages/engine_msgids.py:146
+#, python-brace-format
+msgid "No vote ({0})"
+msgstr ""
+
+#: languages/engine_msgids.py:147
+#, python-brace-format
+msgid "Non-eligible {0} governance"
+msgstr ""
+
+#: languages/engine_msgids.py:148
+#, python-brace-format
+msgid "Non-eligible {0} governor"
+msgstr ""
+
+#: languages/engine_msgids.py:149
+msgid "Octorand vault"
+msgstr ""
+
+#: languages/engine_msgids.py:150
+msgid "Offer"
+msgstr ""
+
+#: languages/engine_msgids.py:151
+#, python-brace-format
+msgid "Offer on {0}"
+msgstr ""
+
+#: languages/engine_msgids.py:152
+msgid "Opulous staking"
+msgstr ""
+
+#: languages/engine_msgids.py:153
+msgid "Orange deposit"
+msgstr ""
+
+#: languages/engine_msgids.py:154
+msgid "Orange rewards"
+msgstr ""
+
+#: languages/engine_msgids.py:155
+msgid "Outbid refund on Dartroom"
+msgstr ""
+
+#: languages/engine_msgids.py:156
+msgid "PEX liquidity"
+msgstr ""
+
+#: languages/engine_msgids.py:157
+msgid "Pact Algorand Governance"
+msgstr ""
+
+#: languages/engine_msgids.py:158
+msgid "Pact concentrated liquidity"
+msgstr ""
+
+#: languages/engine_msgids.py:159
+msgid "Pact farm"
+msgstr ""
+
+#: languages/engine_msgids.py:160
+msgid "Pre-minted"
+msgstr ""
+
+#: languages/engine_msgids.py:161
+msgid "Property page"
+msgstr ""
+
+#: languages/engine_msgids.py:162
+msgid "Refund"
+msgstr ""
+
+#: languages/engine_msgids.py:163
+msgid "Reward"
+msgstr ""
+
+#: languages/engine_msgids.py:164
+msgid "Shitty City vault"
+msgstr ""
+
+#: languages/engine_msgids.py:165
+msgid "Silo position"
+msgstr ""
+
+#: languages/engine_msgids.py:166 templates/home.html:88
+msgid "Size"
+msgstr "크기"
+
+#: languages/engine_msgids.py:167
+msgid "Smile Staking"
+msgstr ""
+
+#: languages/engine_msgids.py:168
+msgid "Sockbot Staking"
+msgstr ""
+
+#: languages/engine_msgids.py:169
+msgid "Source LP token"
+msgstr ""
+
+#: languages/engine_msgids.py:170 templates/address.html:198
+msgid "Staked"
+msgstr "스테이킹"
+
+#: languages/engine_msgids.py:171
+msgid "Supplied"
+msgstr ""
+
+#: languages/engine_msgids.py:172
+msgid "Tinyman governance"
+msgstr ""
+
+#: languages/engine_msgids.py:173
+msgid "Tinyman liquid staking"
+msgstr ""
+
+#: languages/engine_msgids.py:174
+#, python-brace-format
+msgid "Tinyman {0} order"
+msgstr ""
+
+#: languages/engine_msgids.py:175
+msgid "Ultrade v1 limit order"
+msgstr ""
+
+#: languages/engine_msgids.py:176
+msgid "Ultraswap borrow"
+msgstr ""
+
+#: languages/engine_msgids.py:177
+msgid "Ultraswap collateral"
+msgstr ""
+
+#: languages/engine_msgids.py:178
+msgid "Valar platform"
+msgstr ""
+
+#: languages/engine_msgids.py:179 templates/snippets/dynamic/toolbar.html:40
+msgid "Value"
+msgstr "가치"
+
+#: languages/engine_msgids.py:180
+msgid "Vault"
+msgstr ""
+
+#: languages/engine_msgids.py:181
+msgid "Venue One Dual position"
+msgstr ""
+
+#: languages/engine_msgids.py:182
+msgid "Vestige Vault"
+msgstr ""
+
+#: languages/engine_msgids.py:183
+msgid "Withdrawal"
+msgstr ""
+
+#: languages/engine_msgids.py:184
+msgid "Xfinite staking"
+msgstr ""
+
+#: languages/engine_msgids.py:185
+msgid "Yieldly liquidity pools"
+msgstr ""
+
+#: languages/engine_msgids.py:186
+#, python-brace-format
+msgid "Yieldly {0}"
+msgstr ""
+
+#: languages/engine_msgids.py:187
+#, python-brace-format
+msgid "dualSTAKE {0}"
+msgstr ""
+
+#: languages/engine_msgids.py:188
+msgid "rug.ninja deposit"
+msgstr ""
+
+#: languages/engine_msgids.py:189
+msgid "rxelms governance"
+msgstr ""
+
+#: languages/engine_msgids.py:190
+#, python-brace-format
+msgid "{0}-ALGO Vestige page"
+msgstr ""
 
 #: languages/forms.py:26
 msgid "This language is not offered."
@@ -357,7 +1126,9 @@ msgstr "요청이 너무 많아요"
 msgid ""
 "Our free website allows only one request per minute. The requested page will "
 "refresh in a minute."
-msgstr "무료 웹사이트에서는 1분에 한 번만 요청할 수 있어요. 요청한 페이지는 1분 후에 새로고침돼요."
+msgstr ""
+"무료 웹사이트에서는 1분에 한 번만 요청할 수 있어요. 요청한 페이지는 1분 후에 "
+"새로고침돼요."
 
 #: templates/_nft_collection_items.html:32
 msgid "This collection holds no items."
@@ -391,7 +1162,9 @@ msgid_plural ""
 "This page keeps updating on the slower sixty-second timer. Your free "
 "allowance tops up by <span class=\"whitespace-nowrap\">%(minutes)s minutes</"
 "span> each week."
-msgstr[0] "이 페이지는 더 느린 60초 주기로 계속 업데이트돼요. 무료 사용량은 매주 <span class=\"whitespace-nowrap\">%(minutes)s분</span>씩 충전돼요."
+msgstr[0] ""
+"이 페이지는 더 느린 60초 주기로 계속 업데이트돼요. 무료 사용량은 매주 <span "
+"class=\"whitespace-nowrap\">%(minutes)s분</span>씩 충전돼요."
 
 #: templates/_swap_entry.html:134
 msgid "Subscribe for unlimited"
@@ -421,7 +1194,8 @@ msgstr "ASA Stats - 소개"
 msgid ""
 "Real-Time Asset Tracking. Community-Governed. Built for the Algorand "
 "Ecosystem."
-msgstr "실시간 자산 추적. 커뮤니티 거버넌스. Algorand 생태계를 위해 만들었어요."
+msgstr ""
+"실시간 자산 추적. 커뮤니티 거버넌스. Algorand 생태계를 위해 만들었어요."
 
 #: templates/about.html:8
 msgid "About us"
@@ -436,7 +1210,10 @@ msgid ""
 "To deliver real-time valuations and complete asset visibility for every ASA "
 "and NFT on Algorand — empowering users, developers, and investors to manage "
 "portfolios with confidence, transparency, and full data sovereignty."
-msgstr "Algorand의 모든 ASA와 NFT에 실시간 가치 평가와 완전한 자산 가시성을 제공해, 사용자, 개발자, 투자자가 자신감과 투명성, 완전한 데이터 주권을 가지고 포트폴리오를 관리할 수 있도록 하는 것."
+msgstr ""
+"Algorand의 모든 ASA와 NFT에 실시간 가치 평가와 완전한 자산 가시성을 제공해, "
+"사용자, 개발자, 투자자가 자신감과 투명성, 완전한 데이터 주권을 가지고 포트폴"
+"리오를 관리할 수 있도록 하는 것."
 
 #: templates/about.html:16
 msgid "What We Offer"
@@ -450,7 +1227,8 @@ msgstr "✅ Algorand의 모든 주요 DEX에서 가져온 ASA와 NFT 실시간 �
 msgid ""
 "✅ Comprehensive portfolio tracking across wallets, DeFi protocols, and "
 "smart contracts"
-msgstr "✅ 지갑, DeFi 프로토콜, 스마트 컨트랙트에 걸친 포괄적인 포트폴리오 추적"
+msgstr ""
+"✅ 지갑, DeFi 프로토콜, 스마트 컨트랙트에 걸친 포괄적인 포트폴리오 추적"
 
 #: templates/about.html:21
 msgid ""
@@ -480,7 +1258,9 @@ msgstr "DAO 거버넌스 (2026)"
 msgid ""
 "The ASA Stats DAO is live, with core infrastructure and treasury now "
 "operating under a limited-governor model."
-msgstr "ASA Stats DAO는 운영 중이며, 핵심 인프라와 트레저리는 제한된 거버너 모델로 운영되고 있어요."
+msgstr ""
+"ASA Stats DAO는 운영 중이며, 핵심 인프라와 트레저리는 제한된 거버너 모델로 운"
+"영되고 있어요."
 
 #: templates/about.html:30
 msgid "Current State"
@@ -490,7 +1270,9 @@ msgstr "현재 상태"
 msgid ""
 "DAO governance was established through long-term staking of ≥500,000 "
 "ASASTATS over 10 months."
-msgstr "DAO 거버넌스는 10개월 동안 500,000 ASASTATS 이상을 장기 스테이킹해 만들어졌어요."
+msgstr ""
+"DAO 거버넌스는 10개월 동안 500,000 ASASTATS 이상을 장기 스테이킹해 만들어졌어"
+"요."
 
 #: templates/about.html:33
 msgid ""
@@ -501,7 +1283,8 @@ msgstr "초기 거버너 구성은 확정되었으며, 현재 새 의석은 추�
 msgid ""
 "DAO privileges are active via on-chain smart contracts (Permission, "
 "Subtopia)."
-msgstr "DAO 권한은 온체인 스마트 컨트랙트(Permission, Subtopia)로 활성화되어 있어요."
+msgstr ""
+"DAO 권한은 온체인 스마트 컨트랙트(Permission, Subtopia)로 활성화되어 있어요."
 
 #: templates/about.html:35
 msgid ""
@@ -525,7 +1308,16 @@ msgid ""
 "discussions\" target=\"_blank\" rel=\"noopener\" title=\"Visit discussions "
 "section in our GitHub\">DAO Governance discussions</a> are all publicly "
 "available on GitHub."
-msgstr "“DAO는 안정적으로 유지되는 것을 목표로 해요. 새 의석은 기존 거버너가 투표하는 특정 제안을 통해서만 추가돼요. 멤버십은 의도적으로 한정적이고 투명하며, 공식 온체인 거버넌스로 확대되지 않는 한 고정되어 있어요.” — <a href=\"https://medium.com/@asastats/dao-subscription-and-governance-staking-updates-c2d3244f4c03\" target=\"_blank\" rel=\"noopener\" title=\"Read the full article on Medium\">ASA Stats Medium: 새 DAO 의석 모델</a> <a href=\"https://github.com/asastats/dao-discussion/discussions\" target=\"_blank\" rel=\"noopener\" title=\"Visit discussions section in our GitHub\">DAO 거버넌스 토론</a>은 모두 GitHub에 공개되어 있어요."
+msgstr ""
+"“DAO는 안정적으로 유지되는 것을 목표로 해요. 새 의석은 기존 거버너가 투표하"
+"는 특정 제안을 통해서만 추가돼요. 멤버십은 의도적으로 한정적이고 투명하며, 공"
+"식 온체인 거버넌스로 확대되지 않는 한 고정되어 있어요.” — <a href=\"https://"
+"medium.com/@asastats/dao-subscription-and-governance-staking-updates-"
+"c2d3244f4c03\" target=\"_blank\" rel=\"noopener\" title=\"Read the full "
+"article on Medium\">ASA Stats Medium: 새 DAO 의석 모델</a> <a href=\"https://"
+"github.com/asastats/dao-discussion/discussions\" target=\"_blank\" "
+"rel=\"noopener\" title=\"Visit discussions section in our GitHub\">DAO 거버넌"
+"스 토론</a>은 모두 GitHub에 공개되어 있어요."
 
 #: templates/about.html:41
 msgid "Infrastructure & Design Principles"
@@ -548,7 +1340,9 @@ msgstr "높은 가동률과 트래픽 급증에 대비한 맞춤 Kubernetes 확�
 msgid ""
 "Everything shown in the platform’s UI is powered by the same API available "
 "to developers and advanced users."
-msgstr "플랫폼 UI에 표시되는 모든 것은 개발자와 고급 사용자가 쓰는 것과 같은 API로 동작해요."
+msgstr ""
+"플랫폼 UI에 표시되는 모든 것은 개발자와 고급 사용자가 쓰는 것과 같은 API로 동"
+"작해요."
 
 #: templates/about.html:50
 msgid "Team & Funding"
@@ -559,7 +1353,9 @@ msgid ""
 "Founded by Ivica Paleka, a senior software engineer with 25+ years of "
 "experience. ASA Stats is now transitioning into its second phase of "
 "decentralized development."
-msgstr "25년 이상의 경력을 가진 시니어 소프트웨어 엔지니어 Ivica Paleka가 설립했어요. ASA Stats는 이제 탈중앙 개발의 두 번째 단계로 넘어가고 있어요."
+msgstr ""
+"25년 이상의 경력을 가진 시니어 소프트웨어 엔지니어 Ivica Paleka가 설립했어"
+"요. ASA Stats는 이제 탈중앙 개발의 두 번째 단계로 넘어가고 있어요."
 
 #: templates/about.html:54
 msgid "Received two grants from the Algorand Foundation"
@@ -573,7 +1369,8 @@ msgstr "핵심 인프라와 DAO 설립 자금을 위한 프리세일을 마쳤�
 msgid ""
 "Delivered its Phase 1 roadmap, with DAO infrastructure online and on-chain "
 "access models implemented"
-msgstr "1단계 로드맵을 달성해 DAO 인프라를 가동하고 온체인 접근 모델을 구현했어요"
+msgstr ""
+"1단계 로드맵을 달성해 DAO 인프라를 가동하고 온체인 접근 모델을 구현했어요"
 
 #: templates/about.html:57
 msgid ""
@@ -584,7 +1381,8 @@ msgstr "DAO 투표와 트레저리 확대는 다음 개발 단계에 포함돼�
 msgid ""
 "“ASA Stats no longer belongs to one person — it belongs to its governors and "
 "users.”"
-msgstr "“ASA Stats는 더 이상 한 사람의 것이 아니에요 — 거버너와 사용자의 것이에요.”"
+msgstr ""
+"“ASA Stats는 더 이상 한 사람의 것이 아니에요 — 거버너와 사용자의 것이에요.”"
 
 #: templates/about.html:61
 msgid "Community-Driven, Feature-Led"
@@ -608,7 +1406,9 @@ msgstr "기능 출시는 투명한 마일스톤 기반 로드맵을 따라요"
 msgid ""
 "Community developers can build and publish custom widgets and tools via the "
 "ASA Stats API and platform extensions"
-msgstr "커뮤니티 개발자는 ASA Stats API와 플랫폼 확장으로 맞춤 위젯과 도구를 만들고 게시할 수 있어요"
+msgstr ""
+"커뮤니티 개발자는 ASA Stats API와 플랫폼 확장으로 맞춤 위젯과 도구를 만들고 "
+"게시할 수 있어요"
 
 #: templates/about.html:69
 msgid ""
@@ -616,7 +1416,11 @@ msgid ""
 "github.com/asastats/docs/blob/main/roadmap.md\" target=\"_blank\" "
 "rel=\"noopener\" title=\"Read the roadmap page in our GitHub\">https://"
 "github.com/asastats/docs/blob/main/roadmap.md</a>"
-msgstr "GitHub에서 전체 로드맵 보기 → <a class=\"break-all\" href=\"https://github.com/asastats/docs/blob/main/roadmap.md\" target=\"_blank\" rel=\"noopener\" title=\"Read the roadmap page in our GitHub\">https://github.com/asastats/docs/blob/main/roadmap.md</a>"
+msgstr ""
+"GitHub에서 전체 로드맵 보기 → <a class=\"break-all\" href=\"https://github."
+"com/asastats/docs/blob/main/roadmap.md\" target=\"_blank\" rel=\"noopener\" "
+"title=\"Read the roadmap page in our GitHub\">https://github.com/asastats/"
+"docs/blob/main/roadmap.md</a>"
 
 #: templates/account/account_inactive.html:4
 msgid "Inactive account"
@@ -711,7 +1515,8 @@ msgstr "이메일 추가 또는 변경"
 msgid ""
 "Here on this page you can add, change or delete emails associated with your "
 "%(url)s account."
-msgstr "이 페이지에서 %(url)s 계정에 연결된 이메일을 추가, 변경, 삭제할 수 있어요."
+msgstr ""
+"이 페이지에서 %(url)s 계정에 연결된 이메일을 추가, 변경, 삭제할 수 있어요."
 
 #: templates/account/email.html:10
 msgid "Profile email addresses"
@@ -752,7 +1557,9 @@ msgid ""
 "<strong>Warning:</strong> You currently do not have any email address set "
 "up. You should add an email address so you can receive notifications, reset "
 "your password, etc."
-msgstr "<strong>경고:</strong> 설정된 이메일 주소가 없어요. 알림을 받고 비밀번호를 재설정하려면 이메일 주소를 추가해 주세요."
+msgstr ""
+"<strong>경고:</strong> 설정된 이메일 주소가 없어요. 알림을 받고 비밀번호를 재"
+"설정하려면 이메일 주소를 추가해 주세요."
 
 #: templates/account/email.html:69
 msgid "Add email"
@@ -776,7 +1583,8 @@ msgstr "%(name)s에 오신 것을 환영해요!"
 msgid ""
 "We're glad to have you here. After clicking on the link below, you'll be "
 "redirected to your home page on our website."
-msgstr "함께하게 되어 기뻐요. 아래 링크를 클릭하면 웹사이트의 내 홈페이지로 이동해요."
+msgstr ""
+"함께하게 되어 기뻐요. 아래 링크를 클릭하면 웹사이트의 내 홈페이지로 이동해요."
 
 #: templates/account/email/email_confirmation_message.html:106
 #: templates/account/email/email_confirmation_message.html:143
@@ -790,7 +1598,8 @@ msgstr "시작하기"
 msgid ""
 "Find us on social media and let your friends, family and colleagues know "
 "about %(name)s."
-msgstr "소셜 미디어에서 저희를 찾아 친구, 가족, 동료에게 %(name)s 소식을 알려 주세요."
+msgstr ""
+"소셜 미디어에서 저희를 찾아 친구, 가족, 동료에게 %(name)s 소식을 알려 주세요."
 
 #: templates/account/email/email_confirmation_message.html:158
 #, python-format
@@ -800,7 +1609,12 @@ msgid ""
 "webkit-text-size-adjust: 100%%; text-decoration: none; font-family: sans-"
 "serif; font-size: 12px; line-height: 15px; color: #005a34;\">delete</a> the "
 "account if it has been created without your consent."
-msgstr "이 이메일 주소는 %(url)s 계정에 연결되어 있어요. 동의 없이 만들어진 계정이라면 <a href=\"%(url)s/profile/deactivate/\" style=\"-ms-text-size-adjust: 100%%; -webkit-text-size-adjust: 100%%; text-decoration: none; font-family: sans-serif; font-size: 12px; line-height: 15px; color: #005a34;\">삭제</a>해 주세요."
+msgstr ""
+"이 이메일 주소는 %(url)s 계정에 연결되어 있어요. 동의 없이 만들어진 계정이라"
+"면 <a href=\"%(url)s/profile/deactivate/\" style=\"-ms-text-size-adjust: "
+"100%%; -webkit-text-size-adjust: 100%%; text-decoration: none; font-family: "
+"sans-serif; font-size: 12px; line-height: 15px; color: #005a34;\">삭제</a>해 "
+"주세요."
 
 #: templates/account/email/password_reset_key_message.html:9
 #: templates/account/email/password_reset_key_subject.txt:3
@@ -839,7 +1653,9 @@ msgstr "요청하지 않았다면 이 메일을 무시하거나 저희에게 알
 #: templates/account/email/password_reset_key_message.html:145
 #, python-format
 msgid "This email address is connected with a %(url)s account - please"
-msgstr "이 이메일 주소는 %(url)s 계정에 연결되어 있어요. 동의 없이 만들어진 계정이라면"
+msgstr ""
+"이 이메일 주소는 %(url)s 계정에 연결되어 있어요. 동의 없이 만들어진 계정이라"
+"면"
 
 #: templates/account/email/password_reset_key_message.html:145
 msgid "delete"
@@ -867,7 +1683,9 @@ msgstr "이메일 주소 확인"
 msgid ""
 "Please confirm that <a href=\"mailto:%(email)s\">%(email)s</a> is an email "
 "address for user %(user_display)s."
-msgstr "<a href=\"mailto:%(email)s\">%(email)s</a> 주소가 %(user_display)s 사용자의 이메일 주소인지 확인해 주세요."
+msgstr ""
+"<a href=\"mailto:%(email)s\">%(email)s</a> 주소가 %(user_display)s 사용자의 "
+"이메일 주소인지 확인해 주세요."
 
 #: templates/account/email_confirm.html:27
 msgid "Confirm"
@@ -878,7 +1696,9 @@ msgstr "확인"
 msgid ""
 "This email confirmation link expired or is invalid. <a "
 "href=\"%(email_url)s\">Please issue a new email confirmation request</a>."
-msgstr "이 이메일 확인 링크가 만료되었거나 유효하지 않아요. <a href=\"%(email_url)s\">이메일 확인을 다시 요청해 주세요</a>."
+msgstr ""
+"이 이메일 확인 링크가 만료되었거나 유효하지 않아요. <a "
+"href=\"%(email_url)s\">이메일 확인을 다시 요청해 주세요</a>."
 
 #: templates/account/login.html:3
 msgid "Login page"
@@ -889,7 +1709,9 @@ msgstr "로그인 페이지"
 msgid ""
 "Here you can log in to your %(name)s account either with your email and "
 "password or by a connected social media provider."
-msgstr "이메일과 비밀번호 또는 연결된 소셜 미디어로 %(name)s 계정에 로그인할 수 있어요."
+msgstr ""
+"이메일과 비밀번호 또는 연결된 소셜 미디어로 %(name)s 계정에 로그인할 수 있어"
+"요."
 
 #: templates/account/login.html:6
 #, python-format
@@ -913,7 +1735,9 @@ msgstr "비밀번호를 잊었나요?"
 msgid ""
 "Login to your %(website_name)s account in order to reach your home page and "
 "browse your other private pages on this website."
-msgstr "%(website_name)s 계정에 로그인하면 내 홈페이지와 이 웹사이트의 다른 비공개 페이지를 볼 수 있어요."
+msgstr ""
+"%(website_name)s 계정에 로그인하면 내 홈페이지와 이 웹사이트의 다른 비공개 페"
+"이지를 볼 수 있어요."
 
 #: templates/account/logout.html:7
 msgid "Are you sure you want to log out?"
@@ -963,7 +1787,9 @@ msgid ""
 "Enter your email in the field above if your %(website_name)s password is "
 "forgotten. Ask for help in our community channels if you have any trouble "
 "resetting your password."
-msgstr "%(website_name)s 비밀번호를 잊었다면 위 칸에 이메일을 입력해 주세요. 재설정에 문제가 있으면 커뮤니티 채널에서 도움을 요청해 주세요."
+msgstr ""
+"%(website_name)s 비밀번호를 잊었다면 위 칸에 이메일을 입력해 주세요. 재설정"
+"에 문제가 있으면 커뮤니티 채널에서 도움을 요청해 주세요."
 
 #: templates/account/password_reset.html:39
 #: templates/account/password_reset_done.html:15
@@ -1011,7 +1837,9 @@ msgid ""
 "The password reset link was invalid, possibly because it has already been "
 "used.  Please request a <a href=\"%(passwd_reset_url)s\">new password reset</"
 "a>."
-msgstr "비밀번호 재설정 링크가 유효하지 않아요. 이미 사용된 링크일 수 있어요. <a href=\"%(passwd_reset_url)s\">비밀번호 재설정</a>을 다시 요청해 주세요."
+msgstr ""
+"비밀번호 재설정 링크가 유효하지 않아요. 이미 사용된 링크일 수 있어요. <a "
+"href=\"%(passwd_reset_url)s\">비밀번호 재설정</a>을 다시 요청해 주세요."
 
 #: templates/account/password_reset_from_key.html:35
 #: templates/account/password_reset_from_key_done.html:10
@@ -1046,7 +1874,8 @@ msgstr "회원가입 페이지"
 msgid ""
 "Sign up for a %(name)s account by an email and password or by connecting a "
 "social media provider."
-msgstr "이메일과 비밀번호 또는 소셜 미디어 연결로 %(name)s 계정을 만들 수 있어요."
+msgstr ""
+"이메일과 비밀번호 또는 소셜 미디어 연결로 %(name)s 계정을 만들 수 있어요."
 
 #: templates/account/signup.html:6
 #, python-format
@@ -1064,7 +1893,11 @@ msgid ""
 "href=\"%(terms_url)s\" title=\"%(name)s Terms of Use\">Terms of use</a> and "
 "that you have read the %(name)s <a href=\"%(privacy_url)s\" title=\"%(name)s "
 "app privacy policy\">Privacy Policy</a>, including use of cookies."
-msgstr "이 페이지에서 회원가입 버튼을 클릭하면 <a href=\"%(terms_url)s\" title=\"%(name)s Terms of Use\">이용약관</a>에 동의하고, 쿠키 사용을 포함한 %(name)s <a href=\"%(privacy_url)s\" title=\"%(name)s app privacy policy\">개인정보 처리방침</a>을 읽은 것으로 간주돼요."
+msgstr ""
+"이 페이지에서 회원가입 버튼을 클릭하면 <a href=\"%(terms_url)s\" "
+"title=\"%(name)s Terms of Use\">이용약관</a>에 동의하고, 쿠키 사용을 포함한 "
+"%(name)s <a href=\"%(privacy_url)s\" title=\"%(name)s app privacy policy\">개"
+"인정보 처리방침</a>을 읽은 것으로 간주돼요."
 
 #: templates/account/signup.html:19
 #, python-format
@@ -1075,12 +1908,18 @@ msgid ""
 "href=\"%(url)s/auth_privacy.html\" target=\"_blank\" rel=\"noopener\" "
 "title=\"%(name)s Privacy Policy\">Privacy Policy</a>, including use of "
 "cookies."
-msgstr "이 페이지에서 회원가입 버튼을 클릭하면 <a href=\"%(terms_url)s\" target=\"_blank\" rel=\"noopener\" title=\"%(name)s Terms of Use\">이용약관</a>에 동의하고, 쿠키 사용을 포함한 %(name)s <a href=\"%(url)s/auth_privacy.html\" target=\"_blank\" rel=\"noopener\" title=\"%(name)s Privacy Policy\">개인정보 처리방침</a>을 읽은 것으로 간주돼요."
+msgstr ""
+"이 페이지에서 회원가입 버튼을 클릭하면 <a href=\"%(terms_url)s\" "
+"target=\"_blank\" rel=\"noopener\" title=\"%(name)s Terms of Use\">이용약관</"
+"a>에 동의하고, 쿠키 사용을 포함한 %(name)s <a href=\"%(url)s/auth_privacy."
+"html\" target=\"_blank\" rel=\"noopener\" title=\"%(name)s Privacy Policy\">"
+"개인정보 처리방침</a>을 읽은 것으로 간주돼요."
 
 #: templates/account/snippets/already_logged_in.html:5
 #, python-format
 msgid "<strong>Note:</strong> You are already logged in as %(user_display)s."
-msgstr "<strong>참고:</strong> 이미 %(user_display)s 계정으로 로그인되어 있어요."
+msgstr ""
+"<strong>참고:</strong> 이미 %(user_display)s 계정으로 로그인되어 있어요."
 
 #: templates/account/snippets/bottom_buttons.html:12
 #: templates/base_bundlename.html:46 templates/bundlename_delete.html:22
@@ -1110,7 +1949,9 @@ msgid ""
 "We have sent an email to you for verification. Follow the link provided to "
 "finalize the signup process. Please contact us if you do not receive it "
 "within a few minutes."
-msgstr "인증용 이메일을 보냈어요. 메일의 링크를 따라 회원가입을 마쳐 주세요. 몇 분 안에 받지 못하면 저희에게 연락해 주세요."
+msgstr ""
+"인증용 이메일을 보냈어요. 메일의 링크를 따라 회원가입을 마쳐 주세요. 몇 분 안"
+"에 받지 못하면 저희에게 연락해 주세요."
 
 #: templates/account_deletion.html:3
 #, python-format
@@ -1147,7 +1988,8 @@ msgstr "<strong>프로필</strong>을 열고 <strong>계정</strong>을 열어�
 msgid ""
 "Choose <strong>Delete account</strong>, enter the characters from the image "
 "and confirm."
-msgstr "<strong>계정 삭제</strong>를 선택하고 이미지의 문자를 입력한 뒤 확인해요."
+msgstr ""
+"<strong>계정 삭제</strong>를 선택하고 이미지의 문자를 입력한 뒤 확인해요."
 
 #: templates/account_deletion.html:20
 msgid ""
@@ -1162,7 +2004,9 @@ msgstr "삭제 시점"
 msgid ""
 "The account and all its data are <strong>permanently deleted within 7 days</"
 "strong>. It cannot be restored. Alert notifications stop immediately."
-msgstr "계정과 모든 데이터는 <strong>7일 이내에 영구 삭제</strong>돼요. 복구할 수 없어요. 알림은 즉시 중단돼요."
+msgstr ""
+"계정과 모든 데이터는 <strong>7일 이내에 영구 삭제</strong>돼요. 복구할 수 없"
+"어요. 알림은 즉시 중단돼요."
 
 #: templates/account_deletion.html:32
 msgid "What is deleted"
@@ -1204,7 +2048,10 @@ msgid ""
 "Algorand addresses and transactions are public on the blockchain. Anyone can "
 "still look them up on %(website_name)s without an account. Routine server "
 "logs are kept for a limited time as part of normal operation."
-msgstr "Algorand 주소와 트랜잭션은 블록체인에 공개되어 있어요. 누구나 계정 없이 %(website_name)s에서 계속 조회할 수 있어요. 일반 서버 로그는 정상 운영의 일부로 제한된 기간 동안 보관돼요."
+msgstr ""
+"Algorand 주소와 트랜잭션은 블록체인에 공개되어 있어요. 누구나 계정 없이 "
+"%(website_name)s에서 계속 조회할 수 있어요. 일반 서버 로그는 정상 운영의 일부"
+"로 제한된 기간 동안 보관돼요."
 
 #: templates/account_deletion.html:53
 msgid "Questions"
@@ -1215,7 +2062,9 @@ msgstr "문의"
 msgid ""
 "If you cannot sign in any more and want your account deleted, contact us at "
 "info@%(website_base_domain)s."
-msgstr "더 이상 로그인할 수 없어 계정 삭제를 원한다면 info@%(website_base_domain)s 주소로 연락해 주세요."
+msgstr ""
+"더 이상 로그인할 수 없어 계정 삭제를 원한다면 info@%(website_base_domain)s 주"
+"소로 연락해 주세요."
 
 #: templates/address.html:77 templates/address_dynamic.html:80
 msgid "Total value:"
@@ -1285,14 +2134,6 @@ msgstr "변동"
 #: templates/address.html:194
 msgid "Balance"
 msgstr "잔액"
-
-#: templates/address.html:198
-msgid "Staked"
-msgstr "스테이킹"
-
-#: templates/address.html:202 templates/holders.html:38
-msgid "Liquidity"
-msgstr "유동성"
 
 #: templates/address.html:206
 msgid "DeFi"
@@ -1399,7 +2240,8 @@ msgstr "숨김 기준 금액"
 msgid ""
 "With live refresh, flash a row whose value moves more than this; 0 turns it "
 "off"
-msgstr "실시간 새로고침 중 가치가 이보다 크게 움직인 행을 깜빡여요. 0이면 꺼져요"
+msgstr ""
+"실시간 새로고침 중 가치가 이보다 크게 움직인 행을 깜빡여요. 0이면 꺼져요"
 
 #: templates/address.html:335
 msgid "Flash moves over"
@@ -1473,7 +2315,9 @@ msgstr "%(website_name)s 앱으로 돌아가기"
 msgid ""
 "This page finishes a sign-in inside the %(website_name)s app. Open the app "
 "to continue."
-msgstr "이 페이지는 %(website_name)s 앱 안에서 로그인을 마무리해요. 계속하려면 앱을 열어 주세요."
+msgstr ""
+"이 페이지는 %(website_name)s 앱 안에서 로그인을 마무리해요. 계속하려면 앱을 "
+"열어 주세요."
 
 #: templates/appauth/message.html:11
 msgid "Too many attempts"
@@ -1529,7 +2373,9 @@ msgstr "이 토큰을 스테이킹할 수 있는 다른 곳이 있나요?"
 msgid ""
 "Asset %(asset_id)s. If a pool or farm is missing from the Staking line, send "
 "us its link, and we will review it."
-msgstr "토큰 %(asset_id)s. 스테이킹 행에 없는 풀이나 팜이 있다면 링크를 보내 주세요. 검토할게요."
+msgstr ""
+"토큰 %(asset_id)s. 스테이킹 행에 없는 풀이나 팜이 있다면 링크를 보내 주세요. "
+"검토할게요."
 
 #: templates/assetfeedback/_modal.html:10
 #, python-format
@@ -1552,7 +2398,11 @@ msgid ""
 "report helps us list a staking option. See our <a class=\"link\" "
 "href=\"%(privacy_url)s#asset-reports\" target=\"_blank\" "
 "rel=\"noopener\">privacy policy</a>."
-msgstr "신고가 스테이킹 옵션 등록에 도움이 되면 커뮤니티 보상 대상이 될 수 있도록 Algorand 주소를 남겨 주세요. <a class=\"link\" href=\"%(privacy_url)s#asset-reports\" target=\"_blank\" rel=\"noopener\">개인정보 처리방침</a>을 확인해 주세요."
+msgstr ""
+"신고가 스테이킹 옵션 등록에 도움이 되면 커뮤니티 보상 대상이 될 수 있도록 "
+"Algorand 주소를 남겨 주세요. <a class=\"link\" href=\"%(privacy_url)s#asset-"
+"reports\" target=\"_blank\" rel=\"noopener\">개인정보 처리방침</a>을 확인해 "
+"주세요."
 
 #: templates/assetfeedback/_modal.html:21
 #, python-format
@@ -1561,7 +2411,10 @@ msgid ""
 "report helps us evaluate this asset. See our <a class=\"link\" "
 "href=\"%(privacy_url)s#asset-reports\" target=\"_blank\" "
 "rel=\"noopener\">privacy policy</a>."
-msgstr "신고가 이 토큰 평가에 도움이 되면 커뮤니티 보상 대상이 될 수 있도록 Algorand 주소를 남겨 주세요. <a class=\"link\" href=\"%(privacy_url)s#asset-reports\" target=\"_blank\" rel=\"noopener\">개인정보 처리방침</a>을 확인해 주세요."
+msgstr ""
+"신고가 이 토큰 평가에 도움이 되면 커뮤니티 보상 대상이 될 수 있도록 Algorand "
+"주소를 남겨 주세요. <a class=\"link\" href=\"%(privacy_url)s#asset-reports\" "
+"target=\"_blank\" rel=\"noopener\">개인정보 처리방침</a>을 확인해 주세요."
 
 #: templates/assetfeedback/_modal.html:22
 msgid "Leave this empty"
@@ -1587,7 +2440,9 @@ msgid ""
 "%(name)s evaluates and presents ASA and NFT price information on the "
 "Algorand blockchain. Portfolio Tracker, API and Feature-Driven Development. "
 "Check it out."
-msgstr "%(name)s에서는 Algorand 블록체인의 ASA와 NFT 가격 정보를 평가하고 보여줘요. 포트폴리오 트래커, API, 기능 중심 개발. 지금 확인해 보세요."
+msgstr ""
+"%(name)s에서는 Algorand 블록체인의 ASA와 NFT 가격 정보를 평가하고 보여줘요. "
+"포트폴리오 트래커, API, 기능 중심 개발. 지금 확인해 보세요."
 
 #: templates/base.html:60
 #, python-format
@@ -1744,7 +2599,9 @@ msgstr "<strong>%(bundle)s</strong> 그룹을 삭제할까요? 되돌릴 수 없
 msgid ""
 "The addresses stay on the chain and can be looked up without this bundle. "
 "What goes is the name, the grouping, and any historic data processed for it."
-msgstr "주소는 체인에 그대로 남아 있고 이 주소 그룹 없이도 조회할 수 있어요. 삭제되는 것은 이름, 묶음, 그리고 이 그룹용으로 처리된 과거 데이터예요."
+msgstr ""
+"주소는 체인에 그대로 남아 있고 이 주소 그룹 없이도 조회할 수 있어요. 삭제되"
+"는 것은 이름, 묶음, 그리고 이 그룹용으로 처리된 과거 데이터예요."
 
 #: templates/bundlename_delete.html:20 templates/bundlename_delete.html:24
 msgid "Delete"
@@ -1767,7 +2624,9 @@ msgstr "수정일"
 msgid ""
 "Deleting a bundle removes the name and the grouping. The addresses stay on "
 "the chain and can be looked up without it."
-msgstr "주소 그룹을 삭제하면 이름과 묶음이 삭제돼요. 주소는 체인에 그대로 남아 있고 그룹 없이도 조회할 수 있어요."
+msgstr ""
+"주소 그룹을 삭제하면 이름과 묶음이 삭제돼요. 주소는 체인에 그대로 남아 있고 "
+"그룹 없이도 조회할 수 있어요."
 
 #: templates/bundlename_edit.html:33
 msgid "Delete bundle"
@@ -1802,7 +2661,9 @@ msgstr "내 의석"
 msgid ""
 "None of the Algorand addresses linked to your profile holds a governor seat. "
 "<a href=\"%(url1)s\" class=\"link\">Your linked addresses</a>"
-msgstr "프로필에 연결된 Algorand 주소 중 거버너 의석을 가진 주소가 없어요. <a href=\"%(url1)s\" class=\"link\">연결된 주소</a>"
+msgstr ""
+"프로필에 연결된 Algorand 주소 중 거버너 의석을 가진 주소가 없어요. <a "
+"href=\"%(url1)s\" class=\"link\">연결된 주소</a>"
 
 #: templates/daovoting/_vote_panel.html:9
 msgid ""
@@ -1810,7 +2671,11 @@ msgid ""
 "while voting is open), known after voting ends. The vote is an application "
 "call signed by the seat's own account. Connect the wallet that holds it, "
 "then pick an option. You can change your vote until voting ends."
-msgstr "가중치는 min(투표 수 × 1 ASASTATS, 투표 기간 중 의석 주소의 최저 ASASTATS)이며, 투표가 끝난 뒤 정해져요. 투표는 의석 계정이 직접 서명하는 애플리케이션 호출이에요. 의석을 보유한 지갑을 연결한 다음 선택지를 골라 주세요. 투표가 끝날 때까지 투표를 바꿀 수 있어요."
+msgstr ""
+"가중치는 min(투표 수 × 1 ASASTATS, 투표 기간 중 의석 주소의 최저 ASASTATS)이"
+"며, 투표가 끝난 뒤 정해져요. 투표는 의석 계정이 직접 서명하는 애플리케이션 호"
+"출이에요. 의석을 보유한 지갑을 연결한 다음 선택지를 골라 주세요. 투표가 끝날 "
+"때까지 투표를 바꿀 수 있어요."
 
 #: templates/daovoting/_vote_panel.html:11
 msgid ""
@@ -1819,7 +2684,12 @@ msgid ""
 "Defly: More → Preferences → Advanced → Developer mode Enabled), otherwise it "
 "refuses to sign with \"invalid testnet genesis\". If it still refuses, click "
 "Disconnect and connect again."
-msgstr "이 세션은 TestNet에서 진행돼요. 연결하기 전에 지갑 앱을 TestNet으로 바꿔 주세요 (Pera: Settings → Developer Settings → Node Settings → TestNet, Defly: More → Preferences → Advanced → Developer mode Enabled). 그렇지 않으면 \"invalid testnet genesis\" 오류로 서명이 거부돼요. 그래도 거부되면 연결 해제를 누르고 다시 연결해 주세요."
+msgstr ""
+"이 세션은 TestNet에서 진행돼요. 연결하기 전에 지갑 앱을 TestNet으로 바꿔 주세"
+"요 (Pera: Settings → Developer Settings → Node Settings → TestNet, Defly: "
+"More → Preferences → Advanced → Developer mode Enabled). 그렇지 않으면 "
+"\"invalid testnet genesis\" 오류로 서명이 거부돼요. 그래도 거부되면 연결 해제"
+"를 누르고 다시 연결해 주세요."
 
 #: templates/daovoting/_vote_panel.html:22
 #: templates/daovoting/governors.html:20 templates/daovoting/session.html:69
@@ -1870,14 +2740,18 @@ msgstr "투표 안 함"
 msgid ""
 "The lowest amount is below what this seat's votes allow, so its weight is "
 "that amount. Keep the ASASTATS on the seat address until voting ends."
-msgstr "최저 금액이 이 의석의 투표 수가 허용하는 양보다 적어서, 가중치는 그 금액이 돼요. 투표가 끝날 때까지 ASASTATS를 의석 주소에 두세요."
+msgstr ""
+"최저 금액이 이 의석의 투표 수가 허용하는 양보다 적어서, 가중치는 그 금액이 돼"
+"요. 투표가 끝날 때까지 ASASTATS를 의석 주소에 두세요."
 
 #: templates/daovoting/_vote_panel.html:27
 msgid ""
 "The lowest amount so far is below what this seat's votes allow, so its "
 "weight is that amount. Keep the ASASTATS on the seat address until voting "
 "ends."
-msgstr "현재까지의 최저 금액이 이 의석의 투표 수가 허용하는 양보다 적어서, 가중치는 그 금액이 돼요. 투표가 끝날 때까지 ASASTATS를 의석 주소에 두세요."
+msgstr ""
+"현재까지의 최저 금액이 이 의석의 투표 수가 허용하는 양보다 적어서, 가중치는 "
+"그 금액이 돼요. 투표가 끝날 때까지 ASASTATS를 의석 주소에 두세요."
 
 #: templates/daovoting/_vote_panel.html:30
 msgid "Where the lowest amount was found"
@@ -2011,14 +2885,18 @@ msgstr[0] "의석 %(voters)s개가 투표했어요. 가중치는 투표가 끝�
 msgid ""
 "%(voters)s of %(seats)s seats voted; at most %(turnout)s of %(possible)s "
 "possible weight (%(share)s %%)."
-msgstr "의석 %(seats)s개 중 %(voters)s개가 투표했어요. 가능한 가중치 %(possible)s 중 최대 %(turnout)s (%(share)s %%)."
+msgstr ""
+"의석 %(seats)s개 중 %(voters)s개가 투표했어요. 가능한 가중치 %(possible)s 중 "
+"최대 %(turnout)s (%(share)s %%)."
 
 #: templates/daovoting/index.html:28 templates/daovoting/session.html:51
 #, python-format
 msgid ""
 "%(voters)s of %(seats)s seats voted; %(turnout)s of %(possible)s possible "
 "weight (%(share)s %%)."
-msgstr "의석 %(seats)s개 중 %(voters)s개가 투표했어요. 가능한 가중치 %(possible)s 중 %(turnout)s (%(share)s %%)."
+msgstr ""
+"의석 %(seats)s개 중 %(voters)s개가 투표했어요. 가능한 가중치 %(possible)s 중 "
+"%(turnout)s (%(share)s %%)."
 
 #: templates/daovoting/index.html:29
 #, python-format
@@ -2080,14 +2958,18 @@ msgstr "라운드"
 msgid ""
 "Voting from round %(start)s to round %(end)s; the weights can be sealed from "
 "round %(seal)s; now round %(current_round)s."
-msgstr "투표 기간은 라운드 %(start)s부터 라운드 %(end)s까지예요. 가중치는 라운드 %(seal)s부터 확정할 수 있어요. 현재 라운드 %(current_round)s."
+msgstr ""
+"투표 기간은 라운드 %(start)s부터 라운드 %(end)s까지예요. 가중치는 라운드 "
+"%(seal)s부터 확정할 수 있어요. 현재 라운드 %(current_round)s."
 
 #: templates/daovoting/session.html:17
 #, python-format
 msgid ""
 "Voting from round %(start)s to round %(end)s; the weights can be sealed from "
 "round %(seal)s."
-msgstr "투표 기간은 라운드 %(start)s부터 라운드 %(end)s까지예요. 가중치는 라운드 %(seal)s부터 확정할 수 있어요."
+msgstr ""
+"투표 기간은 라운드 %(start)s부터 라운드 %(end)s까지예요. 가중치는 라운드 "
+"%(seal)s부터 확정할 수 있어요."
 
 #: templates/daovoting/session.html:20
 #, python-format
@@ -2117,20 +2999,28 @@ msgid ""
 "A seat's weight is the smaller of its votes × 1 ASASTATS and the lowest "
 "ASASTATS it held on the seat address while voting was open (mainnet "
 "holdings, at the same times as this session's rounds)."
-msgstr "의석의 가중치는 투표 수 × 1 ASASTATS와, 투표 기간 중 의석 주소에서 보유한 최저 ASASTATS 중 작은 값이에요 (메인넷 보유량, 이 세션의 라운드와 같은 시점 기준)."
+msgstr ""
+"의석의 가중치는 투표 수 × 1 ASASTATS와, 투표 기간 중 의석 주소에서 보유한 최"
+"저 ASASTATS 중 작은 값이에요 (메인넷 보유량, 이 세션의 라운드와 같은 시점 기"
+"준)."
 
 #: templates/daovoting/session.html:31
 msgid ""
 "A seat's weight is the smaller of its votes × 1 ASASTATS and the lowest "
 "ASASTATS it held on the seat address while voting was open."
-msgstr "의석의 가중치는 투표 수 × 1 ASASTATS와, 투표 기간 중 의석 주소에서 보유한 최저 ASASTATS 중 작은 값이에요."
+msgstr ""
+"의석의 가중치는 투표 수 × 1 ASASTATS와, 투표 기간 중 의석 주소에서 보유한 최"
+"저 ASASTATS 중 작은 값이에요."
 
 #: templates/daovoting/session.html:31
 msgid ""
 "Buying during voting adds nothing; selling or moving ASASTATS off the seat "
 "address lowers the weight. The weights are written after voting ends, "
 "reviewed, and then sealed."
-msgstr "투표 기간에 구매해도 가중치는 늘지 않아요. ASASTATS를 팔거나 의석 주소에서 옮기면 가중치가 낮아져요. 가중치는 투표가 끝난 뒤 기록되고 검토를 거쳐 확정돼요."
+msgstr ""
+"투표 기간에 구매해도 가중치는 늘지 않아요. ASASTATS를 팔거나 의석 주소에서 옮"
+"기면 가중치가 낮아져요. 가중치는 투표가 끝난 뒤 기록되고 검토를 거쳐 확정돼"
+"요."
 
 #: templates/daovoting/session.html:32
 #, python-format
@@ -2152,7 +3042,9 @@ msgid ""
 "an option wins with more than %(threshold)s of the votes cast for options "
 "other than Abstain. Option %(abstain)s (Abstain) counts toward the turnout "
 "and the quorum but cannot win."
-msgstr "기권을 제외한 선택지에 던져진 투표수의 %(threshold)s를 넘는 선택지가 이겨요. 선택지 %(abstain)s(기권)는 투표율과 정족수에 포함되지만 이길 수 없어요."
+msgstr ""
+"기권을 제외한 선택지에 던져진 투표수의 %(threshold)s를 넘는 선택지가 이겨요. "
+"선택지 %(abstain)s(기권)는 투표율과 정족수에 포함되지만 이길 수 없어요."
 
 #: templates/daovoting/session.html:32
 #, python-format
@@ -2160,7 +3052,9 @@ msgid ""
 "an option wins with more than %(threshold)s of the votes cast for options "
 "other than Abstain. Option %(abstain)s (Abstain) counts toward the turnout "
 "but cannot win."
-msgstr "기권을 제외한 선택지에 던져진 투표수의 %(threshold)s를 넘는 선택지가 이겨요. 선택지 %(abstain)s(기권)는 투표율에 포함되지만 이길 수 없어요."
+msgstr ""
+"기권을 제외한 선택지에 던져진 투표수의 %(threshold)s를 넘는 선택지가 이겨요. "
+"선택지 %(abstain)s(기권)는 투표율에 포함되지만 이길 수 없어요."
 
 #: templates/daovoting/session.html:33
 msgid "Final weights"
@@ -2180,14 +3074,18 @@ msgstr "게시된 최종 파일"
 msgid ""
 "Weights so far: lowest amounts up to mainnet round %(round)s (%(time)s). "
 "They can only go down until voting ends."
-msgstr "현재까지의 가중치: 메인넷 라운드 %(round)s (%(time)s)까지의 최저 금액. 투표가 끝날 때까지 낮아지기만 해요."
+msgstr ""
+"현재까지의 가중치: 메인넷 라운드 %(round)s (%(time)s)까지의 최저 금액. 투표"
+"가 끝날 때까지 낮아지기만 해요."
 
 #: templates/daovoting/session.html:37
 #, python-format
 msgid ""
 "Weights so far: lowest amounts up to mainnet round %(round)s. They can only "
 "go down until voting ends."
-msgstr "현재까지의 가중치: 메인넷 라운드 %(round)s까지의 최저 금액. 투표가 끝날 때까지 낮아지기만 해요."
+msgstr ""
+"현재까지의 가중치: 메인넷 라운드 %(round)s까지의 최저 금액. 투표가 끝날 때까"
+"지 낮아지기만 해요."
 
 #: templates/daovoting/session.html:37
 msgid "The file"
@@ -2197,7 +3095,9 @@ msgstr "파일"
 msgid ""
 "Governors: sign in to vote here with a linked seat. Any wallet can also call "
 "the Voting dApp directly; that vote counts the same."
-msgstr "거버너: 로그인하면 연결된 의석으로 여기서 투표할 수 있어요. 어떤 지갑으로든 Voting dApp을 직접 호출할 수도 있으며, 그 투표도 똑같이 집계돼요."
+msgstr ""
+"거버너: 로그인하면 연결된 의석으로 여기서 투표할 수 있어요. 어떤 지갑으로든 "
+"Voting dApp을 직접 호출할 수도 있으며, 그 투표도 똑같이 집계돼요."
 
 #: templates/daovoting/session.html:45
 msgid "Totals"
@@ -2211,7 +3111,9 @@ msgid ""
 msgid_plural ""
 "%(voters)s seats voted. Weights are known after voting ends, or once weights "
 "so far are published."
-msgstr[0] "의석 %(voters)s개가 투표했어요. 가중치는 투표가 끝난 뒤, 또는 현재까지의 가중치가 게시되면 알 수 있어요."
+msgstr[0] ""
+"의석 %(voters)s개가 투표했어요. 가중치는 투표가 끝난 뒤, 또는 현재까지의 가중"
+"치가 게시되면 알 수 있어요."
 
 #: templates/daovoting/session.html:47
 #, python-format
@@ -2260,7 +3162,10 @@ msgid ""
 "Weight is min(votes × 1,000,000, lowest ASASTATS). Until a seat's final "
 "amount is written it uses the lowest amount so far, as an upper bound; for a "
 "seat that has not voted it is the weight it would have."
-msgstr "가중치는 min(투표 수 × 1,000,000, 최저 ASASTATS)이에요. 의석의 최종 금액이 기록되기 전까지는 현재까지의 최저 금액을 상한으로 사용해요. 투표하지 않은 의석은 투표했을 경우의 가중치예요."
+msgstr ""
+"가중치는 min(투표 수 × 1,000,000, 최저 ASASTATS)이에요. 의석의 최종 금액이 기"
+"록되기 전까지는 현재까지의 최저 금액을 상한으로 사용해요. 투표하지 않은 의석"
+"은 투표했을 경우의 가중치예요."
 
 #: templates/daovoting/session.html:77
 msgid "at most"
@@ -2280,14 +3185,17 @@ msgid ""
 "refreshing the page.\n"
 msgstr ""
 "\n"
-"    계정을 삭제하려면 이미지의 문자를 입력해야 해요. 문자를 알아보기 어려우면 페이지를 새로고침해 다른 조합을 받아 보세요.\n"
+"    계정을 삭제하려면 이미지의 문자를 입력해야 해요. 문자를 알아보기 어려우"
+"면 페이지를 새로고침해 다른 조합을 받아 보세요.\n"
 
 #: templates/deactivate_profile.html:21
 msgid ""
 "After you submit this form you are signed out and your account is closed. "
 "The account and all its data are permanently deleted within 7 days and "
 "cannot be restored."
-msgstr "이 양식을 제출하면 로그아웃되고 계정이 해지돼요. 계정과 모든 데이터는 7일 이내에 영구 삭제되며 복구할 수 없어요."
+msgstr ""
+"이 양식을 제출하면 로그아웃되고 계정이 해지돼요. 계정과 모든 데이터는 7일 이"
+"내에 영구 삭제되며 복구할 수 없어요."
 
 #: templates/desk_display.html:3 templates/desk_display.html:8
 msgid "A desk price display"
@@ -2297,13 +3205,17 @@ msgstr "데스크 가격 디스플레이"
 msgid ""
 "Build a small wifi display that shows an Algorand asset's price from ASA "
 "Stats' free price endpoints."
-msgstr "ASA Stats의 무료 가격 엔드포인트로 Algorand 토큰 가격을 보여주는 작은 Wi-Fi 디스플레이를 만들어 보세요."
+msgstr ""
+"ASA Stats의 무료 가격 엔드포인트로 Algorand 토큰 가격을 보여주는 작은 Wi-Fi "
+"디스플레이를 만들어 보세요."
 
 #: templates/desk_display.html:9
 msgid ""
 "A small screen on your desk or shelf that shows one asset's price, powered "
 "by ASA Stats."
-msgstr "책상이나 선반 위에서 토큰 하나의 가격을 보여주는 작은 화면, 데이터는 ASA Stats에서."
+msgstr ""
+"책상이나 선반 위에서 토큰 하나의 가격을 보여주는 작은 화면, 데이터는 ASA "
+"Stats에서."
 
 #: templates/desk_display.html:13
 msgid "Ready-made firmware already exists"
@@ -2319,7 +3231,14 @@ msgid ""
 "rel=\"noopener\">#gadgets channel</a> of our Discord (not a member yet? <a "
 "class=\"link\" href=\"https://discord.gg/%(discord_invite)s\" "
 "target=\"_blank\" rel=\"noopener\">join here</a> first)."
-msgstr "커뮤니티 회원 <strong>@dragmz</strong>가 이런 디스플레이용 펌웨어를 만들었어요. 직접 만들기 전에 Discord의 <a class=\"link font-medium\" href=\"https://discord.com/channels/906917846754418770/1327626448290316371\" target=\"_blank\" rel=\"noopener\">#gadgets 채널</a>에서 물어보세요 (아직 회원이 아니라면 먼저 <a class=\"link\" href=\"https://discord.gg/%(discord_invite)s\" target=\"_blank\" rel=\"noopener\">여기서 가입</a>하세요)."
+msgstr ""
+"커뮤니티 회원 <strong>@dragmz</strong>가 이런 디스플레이용 펌웨어를 만들었어"
+"요. 직접 만들기 전에 Discord의 <a class=\"link font-medium\" href=\"https://"
+"discord.com/channels/906917846754418770/1327626448290316371\" "
+"target=\"_blank\" rel=\"noopener\">#gadgets 채널</a>에서 물어보세요 (아직 회"
+"원이 아니라면 먼저 <a class=\"link\" href=\"https://discord.gg/"
+"%(discord_invite)s\" target=\"_blank\" rel=\"noopener\">여기서 가입</a>하세"
+"요)."
 
 #: templates/desk_display.html:18
 msgid "What you need"
@@ -2330,13 +3249,18 @@ msgid ""
 "Any board that can join a wifi network, make an HTTPS request and drive a "
 "small screen. ESP32 boards with a built-in TFT or e-paper display are the "
 "common choice and cost little. A Raspberry Pi with a small display works too."
-msgstr "Wi-Fi에 연결하고, HTTPS 요청을 보내고, 작은 화면을 구동할 수 있는 보드라면 무엇이든 돼요. TFT나 전자 종이 디스플레이가 내장된 ESP32 보드가 흔히 쓰이며 저렴해요. 작은 디스플레이를 단 Raspberry Pi도 돼요."
+msgstr ""
+"Wi-Fi에 연결하고, HTTPS 요청을 보내고, 작은 화면을 구동할 수 있는 보드라면 무"
+"엇이든 돼요. TFT나 전자 종이 디스플레이가 내장된 ESP32 보드가 흔히 쓰이며 저"
+"렴해요. 작은 디스플레이를 단 Raspberry Pi도 돼요."
 
 #: templates/desk_display.html:21
 msgid ""
 "ASA Stats does not sell hardware. Builders help each other in #gadgets; this "
 "page lists the two addresses your display reads and the limits that apply."
-msgstr "ASA Stats는 하드웨어를 팔지 않아요. 만드는 사람들이 #gadgets에서 서로 도와요. 이 페이지에는 디스플레이가 읽는 두 주소와 적용되는 제한이 나와 있어요."
+msgstr ""
+"ASA Stats는 하드웨어를 팔지 않아요. 만드는 사람들이 #gadgets에서 서로 도와"
+"요. 이 페이지에는 디스플레이가 읽는 두 주소와 적용되는 제한이 나와 있어요."
 
 #: templates/desk_display.html:24
 msgid "The current price"
@@ -2347,32 +3271,43 @@ msgid ""
 "No key and no account are needed. Ask for one asset, or for up to 100 "
 "separated by commas, in ALGO (<code>0</code>) or in USDC (<code>31566704</"
 "code>):"
-msgstr "키도 계정도 필요 없어요. 토큰 하나 또는 쉼표로 구분한 최대 100개 토큰의 가격을 ALGO(<code>0</code>)나 USDC(<code>31566704</code>)로 요청하세요:"
+msgstr ""
+"키도 계정도 필요 없어요. 토큰 하나 또는 쉼표로 구분한 최대 100개 토큰의 가격"
+"을 ALGO(<code>0</code>)나 USDC(<code>31566704</code>)로 요청하세요:"
 
 #: templates/desk_display.html:27
 msgid ""
 "https://www.asastats.com/api/vestige/assets/price?asset_ids=393537671&amp;"
 "denominating_asset_id=31566704"
-msgstr "https://www.asastats.com/api/vestige/assets/price?asset_ids=393537671&amp;denominating_asset_id=31566704"
+msgstr ""
+"https://www.asastats.com/api/vestige/assets/price?asset_ids=393537671&amp;"
+"denominating_asset_id=31566704"
 
 #: templates/desk_display.html:28
 msgid ""
 "The answer is a list with one object per asset. Read <code>price</code> from "
 "it:"
-msgstr "응답은 토큰마다 객체 하나가 들어 있는 목록이에요. 여기서 <code>price</code>를 읽으세요:"
+msgstr ""
+"응답은 토큰마다 객체 하나가 들어 있는 목록이에요. 여기서 <code>price</code>"
+"를 읽으세요:"
 
 #: templates/desk_display.html:29
 msgid ""
 "[{\"network_id\": 0, \"asset_id\": 393537671, \"denominating_asset_id\": "
 "31566704, \"price\": 0.0123, \"confidence\": 1.0, \"total_lockup\": "
 "123456.7}]"
-msgstr "[{\"network_id\": 0, \"asset_id\": 393537671, \"denominating_asset_id\": 31566704, \"price\": 0.0123, \"confidence\": 1.0, \"total_lockup\": 123456.7}]"
+msgstr ""
+"[{\"network_id\": 0, \"asset_id\": 393537671, \"denominating_asset_id\": "
+"31566704, \"price\": 0.0123, \"confidence\": 1.0, \"total_lockup\": "
+"123456.7}]"
 
 #: templates/desk_display.html:30
 msgid ""
 "An asset with no price answers <code>0</code> for both <code>price</code> "
 "and <code>confidence</code>; show a dash rather than zero."
-msgstr "가격이 없는 토큰은 <code>price</code>와 <code>confidence</code> 모두 <code>0</code>으로 응답해요. 0 대신 대시를 표시하세요."
+msgstr ""
+"가격이 없는 토큰은 <code>price</code>와 <code>confidence</code> 모두 "
+"<code>0</code>으로 응답해요. 0 대신 대시를 표시하세요."
 
 #: templates/desk_display.html:33
 msgid "A small chart"
@@ -2383,7 +3318,9 @@ msgid ""
 "The daily candles of the last 30 days, also free, for a sparkline or the 24 "
 "hour change. Use <code>quote=usd</code>, <code>algo</code> or <code>eur</"
 "code>:"
-msgstr "최근 30일 일봉도 무료이며, 스파크라인이나 24시간 변동에 쓸 수 있어요. <code>quote=usd</code>, <code>algo</code> 또는 <code>eur</code>을 쓰세요:"
+msgstr ""
+"최근 30일 일봉도 무료이며, 스파크라인이나 24시간 변동에 쓸 수 있어요. "
+"<code>quote=usd</code>, <code>algo</code> 또는 <code>eur</code>을 쓰세요:"
 
 #: templates/desk_display.html:36
 msgid "https://www.asastats.com/api/v2/prices/393537671/daily/?quote=usd"
@@ -2397,19 +3334,25 @@ msgstr "요청 빈도"
 msgid ""
 "Each address allows 60 requests a minute from one IP address. A display that "
 "asks once a minute uses one of them."
-msgstr "각 주소는 IP 주소 하나당 분당 60회 요청을 허용해요. 1분에 한 번 요청하는 디스플레이는 그중 한 번을 써요."
+msgstr ""
+"각 주소는 IP 주소 하나당 분당 60회 요청을 허용해요. 1분에 한 번 요청하는 디스"
+"플레이는 그중 한 번을 써요."
 
 #: templates/desk_display.html:43
 msgid ""
 "Prices change every few seconds at most, so once a minute, or every 5 or 10 "
 "minutes, is plenty. Ask for the daily candles once an hour."
-msgstr "가격은 길어야 몇 초마다 바뀌므로 1분에 한 번, 또는 5분이나 10분마다면 충분해요. 일봉은 1시간에 한 번 요청하세요."
+msgstr ""
+"가격은 길어야 몇 초마다 바뀌므로 1분에 한 번, 또는 5분이나 10분마다면 충분해"
+"요. 일봉은 1시간에 한 번 요청하세요."
 
 #: templates/desk_display.html:44
 msgid ""
 "When an answer is not 200, keep showing the last price with its time, and "
 "try again at the next interval."
-msgstr "응답이 200이 아니면 마지막 가격을 그 시각과 함께 계속 보여주고, 다음 주기에 다시 시도하세요."
+msgstr ""
+"응답이 200이 아니면 마지막 가격을 그 시각과 함께 계속 보여주고, 다음 주기에 "
+"다시 시도하세요."
 
 #: templates/desk_display.html:48
 msgid "Credit"
@@ -2421,14 +3364,21 @@ msgid ""
 "build one, show it in <a class=\"link\" href=\"https://discord.com/"
 "channels/906917846754418770/1327626448290316371\" target=\"_blank\" "
 "rel=\"noopener\">#gadgets</a>: we would like to see it."
-msgstr "화면이나 케이스 어딘가에 \"Powered by ASA Stats\"를 표시해 주세요. 만들었다면 <a class=\"link\" href=\"https://discord.com/channels/906917846754418770/1327626448290316371\" target=\"_blank\" rel=\"noopener\">#gadgets</a>에서 보여 주세요. 꼭 보고 싶어요."
+msgstr ""
+"화면이나 케이스 어딘가에 \"Powered by ASA Stats\"를 표시해 주세요. 만들었다"
+"면 <a class=\"link\" href=\"https://discord.com/"
+"channels/906917846754418770/1327626448290316371\" target=\"_blank\" "
+"rel=\"noopener\">#gadgets</a>에서 보여 주세요. 꼭 보고 싶어요."
 
 #: templates/disclaimer.html:4
 #, python-format
 msgid ""
 "Disclaimer for the %(url)s website. %(name)s is not liable for any loss of "
 "use, loss of profits, or in any way connected with the use of the website."
-msgstr "%(url)s 웹사이트 면책 조항. %(name)s은(는) 웹사이트 이용과 관련된 사용 기회의 손실, 이익의 손실 또는 그 밖의 어떠한 손실에 대해서도 책임을 지지 않습니다."
+msgstr ""
+"%(url)s 웹사이트 면책 조항. %(name)s은(는) 웹사이트 이용과 관련된 사용 기회"
+"의 손실, 이익의 손실 또는 그 밖의 어떠한 손실에 대해서도 책임을 지지 않습니"
+"다."
 
 #: templates/disclaimer.html:9
 #, python-format
@@ -2452,7 +3402,13 @@ msgid ""
 "warranty of any kind, express or implied regarding the accuracy, adequacy, "
 "validity, reliability, availability or completeness of any information on "
 "the Site."
-msgstr "<a class=\"link link-hover\" href=\"%(website_url)s\" target=\"_blank\" rel=\"noopener\" title=\"%(website_name)s website\">%(website_url)s</a>(이하 “사이트”)에서 %(website_name)s이(가) 제공하는 정보는 일반적인 정보 제공만을 목적으로 합니다. 사이트의 모든 정보는 선의로 제공되지만, %(website_name)s은(는) 사이트에 있는 정보의 정확성, 적절성, 유효성, 신뢰성, 가용성 또는 완전성에 대해 명시적이든 묵시적이든 어떠한 진술이나 보증도 하지 않습니다."
+msgstr ""
+"<a class=\"link link-hover\" href=\"%(website_url)s\" target=\"_blank\" "
+"rel=\"noopener\" title=\"%(website_name)s website\">%(website_url)s</a>(이하 "
+"“사이트”)에서 %(website_name)s이(가) 제공하는 정보는 일반적인 정보 제공만을 "
+"목적으로 합니다. 사이트의 모든 정보는 선의로 제공되지만, %(website_name)s은"
+"(는) 사이트에 있는 정보의 정확성, 적절성, 유효성, 신뢰성, 가용성 또는 완전성"
+"에 대해 명시적이든 묵시적이든 어떠한 진술이나 보증도 하지 않습니다."
 
 #: templates/disclaimer.html:21
 msgid "No Responsibility Disclaimer"
@@ -2464,7 +3420,10 @@ msgid ""
 "%(website_name)s is not liable for any damages arising from the use of or "
 "inability to use this Site or any material contained in it, or from any "
 "action or decision taken as a result of using the Site."
-msgstr "%(website_name)s은(는) 이 사이트나 사이트에 포함된 자료의 이용 또는 이용 불능으로 인해 발생하는 손해, 또는 사이트 이용의 결과로 내린 행동이나 결정으로 인해 발생하는 손해에 대해 책임을 지지 않습니다."
+msgstr ""
+"%(website_name)s은(는) 이 사이트나 사이트에 포함된 자료의 이용 또는 이용 불능"
+"으로 인해 발생하는 손해, 또는 사이트 이용의 결과로 내린 행동이나 결정으로 인"
+"해 발생하는 손해에 대해 책임을 지지 않습니다."
 
 #: templates/disclaimer.html:24
 #, python-format
@@ -2475,7 +3434,13 @@ msgid ""
 "are provided to assist visitors to the Information presented on "
 "%(website_name)s Site and the inclusion of a link does not imply that "
 "%(website_name)s endorses or has approved the linked site."
-msgstr "이 사이트는 다른 사이트로 연결되는 링크를 제공하므로, 이 사이트를 떠나 링크된 사이트로 바로 이동할 수 있습니다. %(website_name)s은(는) 링크된 사이트의 내용이나 링크된 사이트 안의 링크에 대해 책임을 지지 않습니다. 링크는 방문자가 %(website_name)s 사이트에 게시된 정보를 이용하는 데 도움을 주기 위해 제공되며, 링크가 포함되었다고 해서 %(website_name)s이(가) 링크된 사이트를 보증하거나 승인했다는 뜻은 아닙니다."
+msgstr ""
+"이 사이트는 다른 사이트로 연결되는 링크를 제공하므로, 이 사이트를 떠나 링크"
+"된 사이트로 바로 이동할 수 있습니다. %(website_name)s은(는) 링크된 사이트의 "
+"내용이나 링크된 사이트 안의 링크에 대해 책임을 지지 않습니다. 링크는 방문자"
+"가 %(website_name)s 사이트에 게시된 정보를 이용하는 데 도움을 주기 위해 제공"
+"되며, 링크가 포함되었다고 해서 %(website_name)s이(가) 링크된 사이트를 보증하"
+"거나 승인했다는 뜻은 아닙니다."
 
 #: templates/disclaimer.html:29
 msgid "Investment Disclaimer"
@@ -2487,7 +3452,10 @@ msgid ""
 "Nothing provided by %(website_name)s constitutes an investment "
 "recommendation, nor should any data or Content published by %(website_name)s "
 "be relied upon for any investment activities."
-msgstr "%(website_name)s이(가) 제공하는 어떠한 것도 투자 권유에 해당하지 않으며, %(website_name)s이(가) 게시하는 데이터나 콘텐츠를 투자 활동의 근거로 삼아서는 안 됩니다."
+msgstr ""
+"%(website_name)s이(가) 제공하는 어떠한 것도 투자 권유에 해당하지 않으며, "
+"%(website_name)s이(가) 게시하는 데이터나 콘텐츠를 투자 활동의 근거로 삼아서"
+"는 안 됩니다."
 
 #: templates/disclaimer.html:32
 #, python-format
@@ -2495,7 +3463,9 @@ msgid ""
 "%(website_name)s strongly recommends that you perform your own independent "
 "research and/or speak with a qualified investment professional before making "
 "any financial decisions."
-msgstr "%(website_name)s은(는) 금융 관련 결정을 내리기 전에 직접 독립적으로 조사하거나 자격을 갖춘 투자 전문가와 상담할 것을 강력히 권고합니다."
+msgstr ""
+"%(website_name)s은(는) 금융 관련 결정을 내리기 전에 직접 독립적으로 조사하거"
+"나 자격을 갖춘 투자 전문가와 상담할 것을 강력히 권고합니다."
 
 #: templates/disclaimer.html:37
 msgid "No Guarantee Disclaimer"
@@ -2506,14 +3476,18 @@ msgstr "무보증 고지"
 msgid ""
 "%(website_name)s maintains the Site to enhance public access to price "
 "information for every ASA on the Algorand blockchain."
-msgstr "%(website_name)s은(는) Algorand 블록체인의 모든 ASA 가격 정보에 대한 대중의 접근성을 높이기 위해 사이트를 운영합니다."
+msgstr ""
+"%(website_name)s은(는) Algorand 블록체인의 모든 ASA 가격 정보에 대한 대중의 "
+"접근성을 높이기 위해 사이트를 운영합니다."
 
 #: templates/disclaimer.html:40
 msgid ""
 "This is a service that is continually under development. While we try to "
 "keep the information timely and accurate, we make no guarantees. We will "
 "make an effort to correct errors brought to our attention."
-msgstr "이 서비스는 계속 개발 중입니다. 정보를 최신이고 정확하게 유지하려고 노력하지만, 보증하지는 않습니다. 알려 주신 오류는 바로잡도록 노력하겠습니다."
+msgstr ""
+"이 서비스는 계속 개발 중입니다. 정보를 최신이고 정확하게 유지하려고 노력하지"
+"만, 보증하지는 않습니다. 알려 주신 오류는 바로잡도록 노력하겠습니다."
 
 #: templates/disclaimer.html:45
 msgid "Fair Use Notice"
@@ -2523,7 +3497,9 @@ msgstr "공정 이용 고지"
 msgid ""
 "The Site may contain copyrighted material whose use has not been "
 "specifically authorized by the copyright owner."
-msgstr "사이트에는 저작권자가 사용을 특별히 허락하지 않은 저작물이 포함되어 있을 수 있습니다."
+msgstr ""
+"사이트에는 저작권자가 사용을 특별히 허락하지 않은 저작물이 포함되어 있을 수 "
+"있습니다."
 
 #: templates/disclaimer.html:48
 #, python-format
@@ -2534,7 +3510,12 @@ msgid ""
 "of the copyrighted material as provided for in section 107 of the US "
 "Copyright Law. If your copyrighted material appears on the Site and you "
 "disagree with our assessment that it constitutes \"fair use\", contact us."
-msgstr "%(website_name)s은(는) Algorand 블록체인의 ASA 가격 정보에 대한 이해를 높이기 위한 노력의 일환으로 이 정보를 제공합니다. %(website_name)s은(는) 이것이 미국 저작권법 제107조에 규정된 저작물의 “공정 이용”에 해당한다고 판단합니다. 귀하의 저작물이 사이트에 게시되어 있고 그것이 “공정 이용”에 해당한다는 저희의 판단에 동의하지 않는다면 연락해 주십시오."
+msgstr ""
+"%(website_name)s은(는) Algorand 블록체인의 ASA 가격 정보에 대한 이해를 높이"
+"기 위한 노력의 일환으로 이 정보를 제공합니다. %(website_name)s은(는) 이것이 "
+"미국 저작권법 제107조에 규정된 저작물의 “공정 이용”에 해당한다고 판단합니다. "
+"귀하의 저작물이 사이트에 게시되어 있고 그것이 “공정 이용”에 해당한다는 저희"
+"의 판단에 동의하지 않는다면 연락해 주십시오."
 
 #: templates/disclaimer.html:53
 msgid "Privacy Policy and Terms of Use"
@@ -2548,7 +3529,12 @@ msgid ""
 "Policy</a> and <a class=\"link link-hover\" href=\"%(url)s/auth_terms.html\" "
 "target=\"_blank\" rel=\"noopener\" title=\"%(name)s Terms of Use\">Terms of "
 "Use</a> are in accordance with your usage of our site."
-msgstr "<a class=\"link link-hover\" href=\"%(privacy_url)s\" title=\"%(name)s app privacy policy\">개인정보 처리방침</a>과 <a class=\"link link-hover\" href=\"%(url)s/auth_terms.html\" target=\"_blank\" rel=\"noopener\" title=\"%(name)s Terms of Use\">이용약관</a>을 읽고, 사이트 이용이 이에 부합하는지 확인해 주십시오."
+msgstr ""
+"<a class=\"link link-hover\" href=\"%(privacy_url)s\" title=\"%(name)s app "
+"privacy policy\">개인정보 처리방침</a>과 <a class=\"link link-hover\" "
+"href=\"%(url)s/auth_terms.html\" target=\"_blank\" rel=\"noopener\" "
+"title=\"%(name)s Terms of Use\">이용약관</a>을 읽고, 사이트 이용이 이에 부합"
+"하는지 확인해 주십시오."
 
 #: templates/disclaimer.html:55
 #, python-format
@@ -2559,7 +3545,12 @@ msgid ""
 "href=\"%(url)s/auth_terms.html\" target=\"_blank\" rel=\"noopener\" "
 "title=\"%(name)s Terms of Use\">Terms of Use</a> are in accordance with your "
 "usage of our site."
-msgstr "<a class=\"link link-hover\" href=\"%(url)s/auth_privacy.html\" target=\"_blank\" rel=\"noopener\" title=\"%(name)s Privacy Policy\">개인정보 처리방침</a>과 <a class=\"link link-hover\" href=\"%(url)s/auth_terms.html\" target=\"_blank\" rel=\"noopener\" title=\"%(name)s Terms of Use\">이용약관</a>을 읽고, 사이트 이용이 이에 부합하는지 확인해 주십시오."
+msgstr ""
+"<a class=\"link link-hover\" href=\"%(url)s/auth_privacy.html\" "
+"target=\"_blank\" rel=\"noopener\" title=\"%(name)s Privacy Policy\">개인정"
+"보 처리방침</a>과 <a class=\"link link-hover\" href=\"%(url)s/auth_terms."
+"html\" target=\"_blank\" rel=\"noopener\" title=\"%(name)s Terms of Use\">이"
+"용약관</a>을 읽고, 사이트 이용이 이에 부합하는지 확인해 주십시오."
 
 #: templates/export.html:22
 msgid "Export to CSV"
@@ -2596,7 +3587,10 @@ msgid ""
 "Standard Assets (ASAs) and NFTs. It calculates live valuations, tracks "
 "assets across wallets, DeFi platforms, and smart contracts, and supports "
 "analytics via API and mobile apps."
-msgstr "ASA Stats는 모든 Algorand Standard Asset(ASA)과 NFT를 위한 <strong>실시간 포트폴리오 트래커</strong>예요. 실시간 가치를 계산하고, 지갑, DeFi 플랫폼, 스마트 컨트랙트에 걸친 자산을 추적하며, API와 모바일 앱으로 분석을 지원해요."
+msgstr ""
+"ASA Stats는 모든 Algorand Standard Asset(ASA)과 NFT를 위한 <strong>실시간 포"
+"트폴리오 트래커</strong>예요. 실시간 가치를 계산하고, 지갑, DeFi 플랫폼, 스마"
+"트 컨트랙트에 걸친 자산을 추적하며, API와 모바일 앱으로 분석을 지원해요."
 
 #: templates/faq.html:19
 msgid "Is ASA Stats free?"
@@ -2607,7 +3601,9 @@ msgid ""
 "Yes. Basic portfolio tracking is always free — no login or wallet connection "
 "is required. Premium features are available via <strong>subscription</"
 "strong>."
-msgstr "네. 기본 포트폴리오 추적은 언제나 무료이며, 로그인이나 지갑 연결이 필요 없어요. 프리미엄 기능은 <strong>구독</strong>으로 사용할 수 있어요."
+msgstr ""
+"네. 기본 포트폴리오 추적은 언제나 무료이며, 로그인이나 지갑 연결이 필요 없어"
+"요. 프리미엄 기능은 <strong>구독</strong>으로 사용할 수 있어요."
 
 #: templates/faq.html:23
 msgid "Do I need to connect my wallet?"
@@ -2619,14 +3615,20 @@ msgid ""
 "Wallet connection is required for <strong>subscription payments</strong>, "
 "<strong>governance</strong>, and <strong>accessing advanced user "
 "functionalities</strong>."
-msgstr "아니요. Algorand 주소나 .algo 도메인을 입력하기만 하면 추적을 시작할 수 있어요. 지갑 연결은 <strong>구독 결제</strong>, <strong>거버넌스</strong>, <strong>고급 사용자 기능 이용</strong>에 필요해요."
+msgstr ""
+"아니요. Algorand 주소나 .algo 도메인을 입력하기만 하면 추적을 시작할 수 있어"
+"요. 지갑 연결은 <strong>구독 결제</strong>, <strong>거버넌스</strong>, "
+"<strong>고급 사용자 기능 이용</strong>에 필요해요."
 
 #: templates/faq.html:24
 msgid ""
 "No. Simply enter any Algorand address or .algo domain to start tracking. "
 "Wallet connection is required for <strong>governance</strong> and "
 "<strong>accessing advanced user functionalities</strong>."
-msgstr "아니요. Algorand 주소나 .algo 도메인을 입력하기만 하면 추적을 시작할 수 있어요. 지갑 연결은 <strong>거버넌스</strong>와 <strong>고급 사용자 기능 이용</strong>에 필요해요."
+msgstr ""
+"아니요. Algorand 주소나 .algo 도메인을 입력하기만 하면 추적을 시작할 수 있어"
+"요. 지갑 연결은 <strong>거버넌스</strong>와 <strong>고급 사용자 기능 이용</"
+"strong>에 필요해요."
 
 #: templates/faq.html:27
 msgid "What are “bundles”?"
@@ -2637,7 +3639,10 @@ msgid ""
 "Bundles let you <strong>group multiple addresses</strong> into one portfolio "
 "view. You can create and name bundles (e.g. “My Wallets”, “NFT Treasury”) "
 "and track them as one unit. Bundle limits depend on your subscription tier."
-msgstr "주소 그룹을 쓰면 <strong>여러 주소를 묶어</strong> 하나의 포트폴리오로 볼 수 있어요. 주소 그룹을 만들고 이름을 붙여(예: “내 지갑”, “NFT 트레저리”) 하나의 단위로 추적할 수 있어요. 주소 그룹 한도는 구독 등급에 따라 달라요."
+msgstr ""
+"주소 그룹을 쓰면 <strong>여러 주소를 묶어</strong> 하나의 포트폴리오로 볼 수 "
+"있어요. 주소 그룹을 만들고 이름을 붙여(예: “내 지갑”, “NFT 트레저리”) 하나의 "
+"단위로 추적할 수 있어요. 주소 그룹 한도는 구독 등급에 따라 달라요."
 
 #: templates/faq.html:33
 msgid "Token Holders"
@@ -2650,7 +3655,9 @@ msgstr "ASASTATS 토큰은 어디에 쓰이나요?"
 #: templates/faq.html:37
 msgid ""
 "ASASTATS (Asset ID: 393537671) is the platform’s utility token. It’s used to:"
-msgstr "ASASTATS(에셋 ID: 393537671)는 플랫폼의 유틸리티 토큰이에요. 이런 용도로 쓰여요:"
+msgstr ""
+"ASASTATS(에셋 ID: 393537671)는 플랫폼의 유틸리티 토큰이에요. 이런 용도로 쓰여"
+"요:"
 
 #: templates/faq.html:39
 msgid "Pay for subscriptions"
@@ -2677,7 +3684,10 @@ msgid ""
 "Yes. The ASA Stats DAO is active and manages treasury access and "
 "permissions. <strong>DAO membership is currently closed</strong> — it was "
 "issued to those who staked 500,000 ASASTATS over a 10-month period."
-msgstr "네. ASA Stats DAO는 운영 중이며 트레저리 접근과 퍼미션을 관리해요. <strong>DAO 멤버십은 현재 닫혀 있어요</strong> — 10개월 동안 500,000 ASASTATS를 스테이킹한 사람들에게 발급됐어요."
+msgstr ""
+"네. ASA Stats DAO는 운영 중이며 트레저리 접근과 퍼미션을 관리해요. "
+"<strong>DAO 멤버십은 현재 닫혀 있어요</strong> — 10개월 동안 500,000 ASASTATS"
+"를 스테이킹한 사람들에게 발급됐어요."
 
 #: templates/faq.html:50
 msgid "Can I still become a governor?"
@@ -2690,7 +3700,12 @@ msgid ""
 "rel=\"noopener\" title=\"Read the Medium article\">New DAO Seat Model</a>, "
 "new seats can only be created via DAO vote. You can still access full "
 "functionality by subscribing to the <strong>Cluster tier</strong>."
-msgstr "현재는 안 돼요. <a href=\"https://medium.com/@asastats/dao-subscription-and-governance-staking-updates-c2d3244f4c03\" target=\"_blank\" rel=\"noopener\" title=\"Read the Medium article\">새 DAO 의석 모델</a>에 따라 새 의석은 DAO 투표로만 만들 수 있어요. <strong>Cluster 등급</strong>을 구독하면 모든 기능을 쓸 수 있어요."
+msgstr ""
+"현재는 안 돼요. <a href=\"https://medium.com/@asastats/dao-subscription-and-"
+"governance-staking-updates-c2d3244f4c03\" target=\"_blank\" rel=\"noopener\" "
+"title=\"Read the Medium article\">새 DAO 의석 모델</a>에 따라 새 의석은 DAO "
+"투표로만 만들 수 있어요. <strong>Cluster 등급</strong>을 구독하면 모든 기능"
+"을 쓸 수 있어요."
 
 #: templates/faq.html:55
 msgid "Where can I buy ASASTATS?"
@@ -2704,7 +3719,12 @@ msgid ""
 "href=\"https://app.tinyman.org/swap?asset_in=0&asset_out=393537671\" "
 "target=\"_blank\" rel=\"noopener\" title=\"Buy ASASTATS on "
 "Tinyman\">Tinyman</a>."
-msgstr "<a href=\"https://app.pact.fi/swap?pair=ALGO:0/ASA+STATS+TOKEN:393537671\" target=\"_blank\" rel=\"noopener\" title=\"Buy ASASTATS on Pact\">Pact</a>나 <a href=\"https://app.tinyman.org/swap?asset_in=0&asset_out=393537671\" target=\"_blank\" rel=\"noopener\" title=\"Buy ASASTATS on Tinyman\">Tinyman</a> 같은 Algorand DEX에서 ASASTATS로 스왑할 수 있어요."
+msgstr ""
+"<a href=\"https://app.pact.fi/swap?pair=ALGO:0/ASA+STATS+TOKEN:393537671\" "
+"target=\"_blank\" rel=\"noopener\" title=\"Buy ASASTATS on Pact\">Pact</a>나 "
+"<a href=\"https://app.tinyman.org/swap?asset_in=0&asset_out=393537671\" "
+"target=\"_blank\" rel=\"noopener\" title=\"Buy ASASTATS on "
+"Tinyman\">Tinyman</a> 같은 Algorand DEX에서 ASASTATS로 스왑할 수 있어요."
 
 #: templates/faq.html:65
 msgid "Is there an API?"
@@ -2714,7 +3734,9 @@ msgstr "API가 있나요?"
 msgid ""
 "Yes. ASA Stats provides a robust v2 <strong>API</strong> for querying ASA/"
 "NFT valuations, wallet holdings, and bundle data."
-msgstr "네. ASA Stats는 ASA/NFT 가치, 지갑 보유 자산, 주소 그룹 데이터를 조회할 수 있는 탄탄한 v2 <strong>API</strong>를 제공해요."
+msgstr ""
+"네. ASA Stats는 ASA/NFT 가치, 지갑 보유 자산, 주소 그룹 데이터를 조회할 수 있"
+"는 탄탄한 v2 <strong>API</strong>를 제공해요."
 
 #: templates/faq.html:67
 #, python-format
@@ -2724,7 +3746,12 @@ msgid ""
 "the ASA Stats API\">Swagger UI</a> → <a href=\"%(website_url)s/api/v2/schema/"
 "redoc/\" target=\"_blank\" rel=\"noopener\" title=\"Visit Redoc index page "
 "of the ASA Stats API\">Redoc</a>"
-msgstr "📘 둘러보기 → <a href=\"%(website_url)s/api/v2/schema/swagger-ui/\" target=\"_blank\" rel=\"noopener\" title=\"Visit Swagger UI index page of the ASA Stats API\">Swagger UI</a> → <a href=\"%(website_url)s/api/v2/schema/redoc/\" target=\"_blank\" rel=\"noopener\" title=\"Visit Redoc index page of the ASA Stats API\">Redoc</a>"
+msgstr ""
+"📘 둘러보기 → <a href=\"%(website_url)s/api/v2/schema/swagger-ui/\" "
+"target=\"_blank\" rel=\"noopener\" title=\"Visit Swagger UI index page of "
+"the ASA Stats API\">Swagger UI</a> → <a href=\"%(website_url)s/api/v2/schema/"
+"redoc/\" target=\"_blank\" rel=\"noopener\" title=\"Visit Redoc index page "
+"of the ASA Stats API\">Redoc</a>"
 
 #: templates/faq.html:70
 msgid "Can I build a desk price display?"
@@ -2737,7 +3764,11 @@ msgid ""
 "price endpoints</strong>, with no key. Community member @dragmz has already "
 "built firmware for one. See the <a href=\"%(url1)s\" title=\"How to build a "
 "desk price display\">desk price display how-to</a>."
-msgstr "네. 작은 Wi-Fi 화면에서 키 없이 <strong>무료 가격 엔드포인트</strong>로 토큰 가격을 보여줄 수 있어요. 커뮤니티 회원 @dragmz가 이미 펌웨어를 만들었어요. <a href=\"%(url1)s\" title=\"How to build a desk price display\">데스크 가격 디스플레이 사용법</a>을 참고하세요."
+msgstr ""
+"네. 작은 Wi-Fi 화면에서 키 없이 <strong>무료 가격 엔드포인트</strong>로 토큰 "
+"가격을 보여줄 수 있어요. 커뮤니티 회원 @dragmz가 이미 펌웨어를 만들었어요. "
+"<a href=\"%(url1)s\" title=\"How to build a desk price display\">데스크 가격 "
+"디스플레이 사용법</a>을 참고하세요."
 
 #: templates/faq.html:74
 msgid "How do I get an API key?"
@@ -2747,13 +3778,16 @@ msgstr "API 키는 어떻게 받나요?"
 msgid ""
 "Subscribe at the <strong>Asastatser tier</strong> or higher, or become a DAO "
 "governor."
-msgstr "<strong>Asastatser 등급</strong> 이상을 구독하거나 DAO 거버너가 되면 돼요."
+msgstr ""
+"<strong>Asastatser 등급</strong> 이상을 구독하거나 DAO 거버너가 되면 돼요."
 
 #: templates/faq.html:76
 msgid ""
 "Once subscribed, log in and your <strong>API key is auto-generated</strong> "
 "based on your wallet’s permissions."
-msgstr "구독한 뒤 로그인하면 지갑의 퍼미션에 따라 <strong>API 키가 자동으로 생성</strong>돼요."
+msgstr ""
+"구독한 뒤 로그인하면 지갑의 퍼미션에 따라 <strong>API 키가 자동으로 생성</"
+"strong>돼요."
 
 #: templates/faq.html:79
 msgid "Can I publish widgets or apps?"
@@ -2764,7 +3798,10 @@ msgid ""
 "Yes. <strong>Professional</strong> and <strong>Cluster</strong> tier users "
 "can create and submit custom widgets to integrate into ASA Stats. Approved "
 "widgets may be listed and rewarded via DAO grants or community incentives."
-msgstr "네. <strong>Professional</strong>과 <strong>Cluster</strong> 등급 사용자는 ASA Stats에 통합할 맞춤 위젯을 만들어 제출할 수 있어요. 승인된 위젯은 등록되고 DAO 지원금이나 커뮤니티 인센티브로 보상받을 수 있어요."
+msgstr ""
+"네. <strong>Professional</strong>과 <strong>Cluster</strong> 등급 사용자는 "
+"ASA Stats에 통합할 맞춤 위젯을 만들어 제출할 수 있어요. 승인된 위젯은 등록되"
+"고 DAO 지원금이나 커뮤니티 인센티브로 보상받을 수 있어요."
 
 #: templates/faq.html:85
 msgid "Subscriptions & Access"
@@ -2778,13 +3815,17 @@ msgstr "구독은 어떻게 처리되나요?"
 msgid ""
 "Subscriptions are managed through <strong>Subtopia smart contracts</strong> "
 "on-chain, and your wallet’s permission level is updated automatically."
-msgstr "구독은 온체인 <strong>Subtopia 스마트 컨트랙트</strong>로 관리되며, 지갑의 퍼미션 수준은 자동으로 갱신돼요."
+msgstr ""
+"구독은 온체인 <strong>Subtopia 스마트 컨트랙트</strong>로 관리되며, 지갑의 퍼"
+"미션 수준은 자동으로 갱신돼요."
 
 #: templates/faq.html:92
 msgid ""
 "Subscriptions are powered by <strong>ASASTATS tokens</strong> and managed "
 "through <strong>Subtopia smart contracts</strong> on-chain."
-msgstr "구독은 <strong>ASASTATS 토큰</strong>으로 결제하며 온체인 <strong>Subtopia 스마트 컨트랙트</strong>로 관리돼요."
+msgstr ""
+"구독은 <strong>ASASTATS 토큰</strong>으로 결제하며 온체인 <strong>Subtopia 스"
+"마트 컨트랙트</strong>로 관리돼요."
 
 #: templates/faq.html:93
 msgid ""
@@ -2798,7 +3839,10 @@ msgid ""
 "📘 View <a href=\"%(website_url)s/subscriptions/\" target=\"_blank\" "
 "rel=\"noopener\" title=\"Visit ASA Stats subscriptions page\">Subscription "
 "Plans</a>"
-msgstr "📘 <a href=\"%(website_url)s/subscriptions/\" target=\"_blank\" rel=\"noopener\" title=\"Visit ASA Stats subscriptions page\">구독 플랜</a> 보기"
+msgstr ""
+"📘 <a href=\"%(website_url)s/subscriptions/\" target=\"_blank\" "
+"rel=\"noopener\" title=\"Visit ASA Stats subscriptions page\">구독 플랜</a> "
+"보기"
 
 #: templates/faq.html:99
 msgid "Can I upgrade or cancel my subscription?"
@@ -2808,7 +3852,9 @@ msgstr "구독을 업그레이드하거나 해지할 수 있나요?"
 msgid ""
 "Yes. Subscriptions are month-to-month. Cancel or upgrade anytime by stopping "
 "payment or selecting a higher tier."
-msgstr "네. 구독은 월 단위예요. 결제를 멈추거나 상위 등급을 고르면 언제든 해지하거나 업그레이드할 수 있어요."
+msgstr ""
+"네. 구독은 월 단위예요. 결제를 멈추거나 상위 등급을 고르면 언제든 해지하거나 "
+"업그레이드할 수 있어요."
 
 #: templates/faq.html:104
 msgid "I’m stuck or found a bug. What should I do?"
@@ -2819,7 +3865,10 @@ msgid ""
 "First, check <a href=\"https://github.com/asastats/channel/issues\" "
 "target=\"_blank\" rel=\"noopener\" title=\"Visit issues section in our "
 "GitHub\">GitHub Issues</a> to see if it’s known"
-msgstr "먼저 <a href=\"https://github.com/asastats/channel/issues\" target=\"_blank\" rel=\"noopener\" title=\"Visit issues section in our GitHub\">GitHub 이슈</a>에서 이미 알려진 문제인지 확인해 주세요"
+msgstr ""
+"먼저 <a href=\"https://github.com/asastats/channel/issues\" "
+"target=\"_blank\" rel=\"noopener\" title=\"Visit issues section in our "
+"GitHub\">GitHub 이슈</a>에서 이미 알려진 문제인지 확인해 주세요"
 
 #: templates/faq.html:107
 #, python-format
@@ -2831,13 +3880,22 @@ msgid ""
 "%(website_name)s subreddit\">Reddit</a>, or <a href=\"https://x.com/"
 "%(x_handle)s\" target=\"_blank\" rel=\"noopener\" title=\"Go to the "
 "%(website_name)s X profile page\">ping us on X</a>."
-msgstr "없다면 새 이슈를 만들거나 <a href=\"https://discord.gg/Vjx7w7pAC7\" target=\"_blank\" rel=\"noopener\" title=\"Open ASA Stats Discord channel\">Discord</a>, <a href=\"https://www.reddit.com/r/%(subreddit_name)s\" target=\"_blank\" rel=\"noopener\" title=\"Visit %(website_name)s subreddit\">Reddit</a>에서 질문하거나 <a href=\"https://x.com/%(x_handle)s\" target=\"_blank\" rel=\"noopener\" title=\"Go to the %(website_name)s X profile page\">X로 연락해 주세요</a>."
+msgstr ""
+"없다면 새 이슈를 만들거나 <a href=\"https://discord.gg/Vjx7w7pAC7\" "
+"target=\"_blank\" rel=\"noopener\" title=\"Open ASA Stats Discord "
+"channel\">Discord</a>, <a href=\"https://www.reddit.com/r/"
+"%(subreddit_name)s\" target=\"_blank\" rel=\"noopener\" title=\"Visit "
+"%(website_name)s subreddit\">Reddit</a>에서 질문하거나 <a href=\"https://x."
+"com/%(x_handle)s\" target=\"_blank\" rel=\"noopener\" title=\"Go to the "
+"%(website_name)s X profile page\">X로 연락해 주세요</a>."
 
 #: templates/faq.html:108
 msgid ""
 "Verified bugs and helpful contributions may earn <strong>token rewards</"
 "strong> from the community pool"
-msgstr "확인된 버그와 도움이 되는 기여는 커뮤니티 풀에서 <strong>토큰 보상</strong>을 받을 수 있어요"
+msgstr ""
+"확인된 버그와 도움이 되는 기여는 커뮤니티 풀에서 <strong>토큰 보상</strong>"
+"을 받을 수 있어요"
 
 #: templates/features.html:4 templates/features.html:9
 msgid "Tools for Tracking, Evaluating, and Acting on Your Algorand Portfolio"
@@ -2854,7 +3912,10 @@ msgid ""
 "%(website_name)s tracks and values ASA and NFT holdings on Algorand: wallet "
 "balances, liquidity pools, staking, lending and other DeFi positions. "
 "Charts, exports, trading widgets and an API are built on the same figures."
-msgstr "%(website_name)s에서는 Algorand의 ASA와 NFT 보유 자산을 추적하고 가치를 매겨요: 지갑 잔액, 유동성 풀, 스테이킹, 대출 및 기타 DeFi 포지션. 차트, 내보내기, 트레이딩 위젯, API도 같은 숫자를 바탕으로 만들어져요."
+msgstr ""
+"%(website_name)s에서는 Algorand의 ASA와 NFT 보유 자산을 추적하고 가치를 매겨"
+"요: 지갑 잔액, 유동성 풀, 스테이킹, 대출 및 기타 DeFi 포지션. 차트, 내보내"
+"기, 트레이딩 위젯, API도 같은 숫자를 바탕으로 만들어져요."
 
 #: templates/features.html:13
 msgid "Live Features"
@@ -2862,7 +3923,9 @@ msgstr "제공 중인 기능"
 
 #: templates/features.html:14
 msgid "These work today. Some need a subscription tier, named in each section."
-msgstr "지금 바로 쓸 수 있는 기능이에요. 일부는 구독 등급이 필요하며, 각 섹션에 적어 두었어요."
+msgstr ""
+"지금 바로 쓸 수 있는 기능이에요. 일부는 구독 등급이 필요하며, 각 섹션에 적어 "
+"두었어요."
 
 #: templates/features.html:15
 msgid "Portfolio Tracker"
@@ -2877,13 +3940,18 @@ msgid ""
 "Track values in <strong>ALGO, USD or EUR</strong>: choose your currency in "
 "your profile, and the address pages, history, profit and loss, alerts and "
 "CSV export all follow it (EUR at the European Central Bank's daily rate)"
-msgstr "<strong>ALGO, USD 또는 EUR</strong>로 가치 추적: 프로필에서 통화를 고르면 주소 페이지, 과거 데이터, 손익, 알림, CSV 내보내기가 모두 그 통화를 따라요 (EUR은 유럽중앙은행 일일 환율)"
+msgstr ""
+"<strong>ALGO, USD 또는 EUR</strong>로 가치 추적: 프로필에서 통화를 고르면 주"
+"소 페이지, 과거 데이터, 손익, 알림, CSV 내보내기가 모두 그 통화를 따라요 (EUR"
+"은 유럽중앙은행 일일 환율)"
 
 #: templates/features.html:20
 msgid ""
 "<strong>Wallets, liquidity pools, staked funds</strong> and other positions "
 "on one page"
-msgstr "<strong>지갑, 유동성 풀, 스테이킹 자금</strong> 등 여러 포지션을 한 페이지에서"
+msgstr ""
+"<strong>지갑, 유동성 풀, 스테이킹 자금</strong> 등 여러 포지션을 한 페이지에"
+"서"
 
 #: templates/features.html:23
 msgid "User Bundles"
@@ -2893,7 +3961,8 @@ msgstr "사용자 주소 그룹"
 msgid ""
 "Combine multiple addresses (or .algo names) into one <strong>portfolio view</"
 "strong>"
-msgstr "여러 주소(또는 .algo 이름)를 하나의 <strong>포트폴리오 보기</strong>로 묶기"
+msgstr ""
+"여러 주소(또는 .algo 이름)를 하나의 <strong>포트폴리오 보기</strong>로 묶기"
 
 #: templates/features.html:27
 msgid "Up to 38 bundles on the Cluster tier; free users always get 3"
@@ -2924,7 +3993,9 @@ msgstr "가격 기록"
 msgid ""
 "A <strong>price chart in every asset row</strong> of an address page: the "
 "last 7 days hourly or the last year daily, in your currency"
-msgstr "주소 페이지의 <strong>모든 토큰 행에 가격 차트</strong>: 최근 7일 시간별 또는 최근 1년 일별, 내 통화로"
+msgstr ""
+"주소 페이지의 <strong>모든 토큰 행에 가격 차트</strong>: 최근 7일 시간별 또"
+"는 최근 1년 일별, 내 통화로"
 
 #: templates/features.html:42
 msgid "Free for everyone, with no account needed"
@@ -2934,21 +4005,28 @@ msgstr "누구나 무료, 계정 필요 없음"
 msgid ""
 "<strong>Free price history API</strong>: daily candles for the last 30 days, "
 "no key, 60 calls a minute"
-msgstr "<strong>무료 가격 기록 API</strong>: 최근 30일 일봉, 키 필요 없음, 분당 60회 호출"
+msgstr ""
+"<strong>무료 가격 기록 API</strong>: 최근 30일 일봉, 키 필요 없음, 분당 60회 "
+"호출"
 
 #: templates/features.html:44
 #, python-format
 msgid ""
 "Build a <strong>desk price display</strong> from the free endpoints: see the "
 "<a class=\"link\" href=\"%(url1)s\">how-to</a>"
-msgstr "무료 엔드포인트로 <strong>데스크 가격 디스플레이</strong> 만들기: <a class=\"link\" href=\"%(url1)s\">사용법</a> 참고"
+msgstr ""
+"무료 엔드포인트로 <strong>데스크 가격 디스플레이</strong> 만들기: <a "
+"class=\"link\" href=\"%(url1)s\">사용법</a> 참고"
 
 #: templates/features.html:45
 msgid ""
 "Any interval from 5 minutes to a week, over any range, with an API key: "
 "<strong>Asastatser</strong> 30 calls a minute, <strong>Professional</strong> "
 "120, <strong>Cluster</strong> 1,000"
-msgstr "API 키로 5분부터 1주까지 원하는 간격, 원하는 기간: <strong>Asastatser</strong> 분당 30회, <strong>Professional</strong> 120회, <strong>Cluster</strong> 1,000회"
+msgstr ""
+"API 키로 5분부터 1주까지 원하는 간격, 원하는 기간: <strong>Asastatser</"
+"strong> 분당 30회, <strong>Professional</strong> 120회, <strong>Cluster</"
+"strong> 1,000회"
 
 #: templates/features.html:48
 msgid "Circulating Supply"
@@ -2958,20 +4036,26 @@ msgstr "유통량"
 msgid ""
 "<strong>Circulating supply in every asset row</strong>, as a number and a "
 "share of the total supply; hover over it to see how it was worked out"
-msgstr "<strong>모든 토큰 행에 유통량</strong>을 숫자와 총 공급량 대비 비율로 표시해요. 마우스를 올리면 계산 방법을 볼 수 있어요"
+msgstr ""
+"<strong>모든 토큰 행에 유통량</strong>을 숫자와 총 공급량 대비 비율로 표시해"
+"요. 마우스를 올리면 계산 방법을 볼 수 있어요"
 
 #: templates/features.html:52
 msgid ""
 "Worked out the ARC-62 way: from the asset's ARC-62 app if it has one, "
 "otherwise total supply minus the reserve address and burned tokens"
-msgstr "ARC-62 방식으로 계산: 토큰에 ARC-62 앱이 있으면 그 앱에서, 없으면 총 공급량에서 리저브 주소와 소각된 토큰을 빼요"
+msgstr ""
+"ARC-62 방식으로 계산: 토큰에 ARC-62 앱이 있으면 그 앱에서, 없으면 총 공급량에"
+"서 리저브 주소와 소각된 토큰을 빼요"
 
 #: templates/features.html:53
 #, python-brace-format
 msgid ""
 "Free for everyone, also in the <strong>free API</strong>: <code>/api/v2/asas/"
 "{id}/supply/</code>, no key, 60 calls a minute"
-msgstr "누구나 무료, <strong>무료 API</strong>에서도 제공: <code>/api/v2/asas/{id}/supply/</code>, 키 필요 없음, 분당 60회 호출"
+msgstr ""
+"누구나 무료, <strong>무료 API</strong>에서도 제공: <code>/api/v2/asas/{id}/"
+"supply/</code>, 키 필요 없음, 분당 60회 호출"
 
 #: templates/features.html:56
 msgid "Staking Options"
@@ -2982,25 +4066,33 @@ msgid ""
 "<strong>Where to stake each asset</strong>, in its row: open pools and farms "
 "from Pact, Alpha Arcade, CompX, CyberSkulls, Haystack, Reti, Tinyman and "
 "Folks, each with a link"
-msgstr "<strong>토큰별 스테이킹 장소</strong>를 해당 행에 표시: Pact, Alpha Arcade, CompX, CyberSkulls, Haystack, Reti, Tinyman, Folks의 진행 중인 풀과 팜을 각각 링크와 함께"
+msgstr ""
+"<strong>토큰별 스테이킹 장소</strong>를 해당 행에 표시: Pact, Alpha Arcade, "
+"CompX, CyberSkulls, Haystack, Reti, Tinyman, Folks의 진행 중인 풀과 팜을 각"
+"각 링크와 함께"
 
 #: templates/features.html:60
 msgid ""
 "<strong>Farms for your LP tokens</strong>, under each liquidity position, "
 "with a link"
-msgstr "각 유동성 포지션 아래에 <strong>LP 토큰용 팜</strong>을 링크와 함께 표시"
+msgstr ""
+"각 유동성 포지션 아래에 <strong>LP 토큰용 팜</strong>을 링크와 함께 표시"
 
 #: templates/features.html:61
 msgid ""
 "An <strong>idle</strong> badge marks an LP token left in the wallet while a "
 "farm for it is open. You need to be signed in; a free account is enough"
-msgstr "<strong>유휴</strong> 배지는 해당 팜이 진행 중인데 지갑에 남아 있는 LP 토큰을 표시해요. 로그인이 필요하며 무료 계정이면 충분해요"
+msgstr ""
+"<strong>유휴</strong> 배지는 해당 팜이 진행 중인데 지갑에 남아 있는 LP 토큰"
+"을 표시해요. 로그인이 필요하며 무료 계정이면 충분해요"
 
 #: templates/features.html:62
 msgid ""
 "An <strong>ended</strong> badge marks a Pact, Alpha Arcade or CyberSkulls "
 "farm that has stopped paying while your LP tokens are still in it"
-msgstr "<strong>종료</strong> 배지는 LP 토큰이 아직 들어 있는데 보상 지급이 멈춘 Pact, Alpha Arcade, CyberSkulls 팜을 표시해요"
+msgstr ""
+"<strong>종료</strong> 배지는 LP 토큰이 아직 들어 있는데 보상 지급이 멈춘 "
+"Pact, Alpha Arcade, CyberSkulls 팜을 표시해요"
 
 #: templates/features.html:63
 msgid ""
@@ -3011,14 +4103,18 @@ msgstr "제공자별로 표시해요. 등록 비용을 내는 곳은 없으며, 
 msgid ""
 "If we miss a pool, press <strong>Missing a pool?</strong> in the asset row "
 "and tell us; accepted reports are eligible for community rewards"
-msgstr "빠진 풀이 있으면 토큰 행에서 <strong>빠진 풀이 있나요?</strong>를 눌러 알려 주세요. 채택된 신고는 커뮤니티 보상 대상이 돼요"
+msgstr ""
+"빠진 풀이 있으면 토큰 행에서 <strong>빠진 풀이 있나요?</strong>를 눌러 알려 "
+"주세요. 채택된 신고는 커뮤니티 보상 대상이 돼요"
 
 #: templates/features.html:65
 #, python-brace-format
 msgid ""
 "Free for everyone, also in the <strong>free API</strong>: <code>/api/v2/asas/"
 "{id}/staking/</code>, no key, 60 calls a minute"
-msgstr "누구나 무료, <strong>무료 API</strong>에서도 제공: <code>/api/v2/asas/{id}/staking/</code>, 키 필요 없음, 분당 60회 호출"
+msgstr ""
+"누구나 무료, <strong>무료 API</strong>에서도 제공: <code>/api/v2/asas/{id}/"
+"staking/</code>, 키 필요 없음, 분당 60회 호출"
 
 #: templates/features.html:68
 msgid "Consensus Participation"
@@ -3029,13 +4125,17 @@ msgid ""
 "<strong>Your node's status</strong> in the ALGO row: for each online "
 "address, whether it earns rewards, how long its participation key is valid, "
 "its share of online stake and the last round it proposed"
-msgstr "ALGO 행에 <strong>내 노드 상태</strong> 표시: 온라인 주소마다 보상을 받고 있는지, 참여 키의 유효 기간, 온라인 스테이크 중 비율, 마지막으로 제안한 라운드"
+msgstr ""
+"ALGO 행에 <strong>내 노드 상태</strong> 표시: 온라인 주소마다 보상을 받고 있"
+"는지, 참여 키의 유효 기간, 온라인 스테이크 중 비율, 마지막으로 제안한 라운드"
 
 #: templates/features.html:72
 msgid ""
 "Signed in, the <strong>blocks proposed</strong> in the last 30 days too; a "
 "free account is enough"
-msgstr "로그인하면 최근 30일 동안 <strong>제안한 블록</strong>도 표시해요. 무료 계정이면 충분해요"
+msgstr ""
+"로그인하면 최근 30일 동안 <strong>제안한 블록</strong>도 표시해요. 무료 계정"
+"이면 충분해요"
 
 #: templates/features.html:73
 msgid "Votes aren't shown, because Algorand does not record them on chain"
@@ -3045,25 +4145,33 @@ msgstr "Algorand는 투표를 체인에 기록하지 않기 때문에 투표는 
 msgid ""
 "<strong>Assets you don't hold yet</strong>, each with its price in your "
 "currency, the 24-hour change and the price chart"
-msgstr "<strong>아직 보유하지 않은 토큰</strong>을 내 통화 가격, 24시간 변동, 가격 차트와 함께 표시"
+msgstr ""
+"<strong>아직 보유하지 않은 토큰</strong>을 내 통화 가격, 24시간 변동, 가격 차"
+"트와 함께 표시"
 
 #: templates/features.html:80
 msgid ""
 "On your profile's <strong>Watchlist</strong> tab, and under the assets on "
 "every address and bundle page"
-msgstr "프로필의 <strong>관심 목록</strong> 탭과, 모든 주소 및 주소 그룹 페이지의 토큰 아래에"
+msgstr ""
+"프로필의 <strong>관심 목록</strong> 탭과, 모든 주소 및 주소 그룹 페이지의 토"
+"큰 아래에"
 
 #: templates/features.html:81
 msgid ""
 "On an address page, <strong>Alert me</strong> sets a price alert for the "
 "asset"
-msgstr "주소 페이지에서 <strong>알림 받기</strong>를 누르면 그 토큰의 가격 알림을 설정해요"
+msgstr ""
+"주소 페이지에서 <strong>알림 받기</strong>를 누르면 그 토큰의 가격 알림을 설"
+"정해요"
 
 #: templates/features.html:82
 msgid ""
 "Signed in only: 10 assets with a free account, 25 with Intro, 50 with "
 "Asastatser, 100 with Professional and 200 with Cluster"
-msgstr "로그인한 경우만: 무료 계정 10개 토큰, Intro 25개, Asastatser 50개, Professional 100개, Cluster 200개"
+msgstr ""
+"로그인한 경우만: 무료 계정 10개 토큰, Intro 25개, Asastatser 50개, "
+"Professional 100개, Cluster 200개"
 
 #: templates/features.html:85
 msgid "App Opt-ins"
@@ -3073,13 +4181,17 @@ msgstr "앱 옵트인"
 msgid ""
 "Under the watchlist on address and bundle pages: <strong>every app each "
 "address is opted in to</strong>, with the ALGO its opt-in locks"
-msgstr "주소 및 주소 그룹 페이지의 관심 목록 아래에: <strong>각 주소가 옵트인한 모든 앱</strong>과 옵트인으로 묶인 ALGO"
+msgstr ""
+"주소 및 주소 그룹 페이지의 관심 목록 아래에: <strong>각 주소가 옵트인한 모든 "
+"앱</strong>과 옵트인으로 묶인 ALGO"
 
 #: templates/features.html:89
 msgid ""
 "Apps with nothing staked or owed, and deleted apps, are marked; <strong>Dust "
 "Sweep</strong> can leave them and return that ALGO"
-msgstr "스테이킹이나 채무가 없는 앱과 삭제된 앱은 표시돼요. <strong>Dust Sweep</strong>으로 이 앱에서 나가고 그 ALGO를 돌려받을 수 있어요"
+msgstr ""
+"스테이킹이나 채무가 없는 앱과 삭제된 앱은 표시돼요. <strong>Dust Sweep</"
+"strong>으로 이 앱에서 나가고 그 ALGO를 돌려받을 수 있어요"
 
 #: templates/features.html:90
 msgid "Free; sign in to see it"
@@ -3094,37 +4206,50 @@ msgid ""
 "<strong>The top 100 holders of any asset</strong>, from the <strong>Top "
 "holders</strong> link in its row. Each holder's amount is their wallet "
 "balance plus what they have in pools, farms, staking and lending"
-msgstr "토큰 행의 <strong>상위 보유자</strong> 링크에서 <strong>모든 토큰의 상위 보유자 100명</strong>을 볼 수 있어요. 각 보유자의 수량은 지갑 잔액에 풀, 팜, 스테이킹, 대출에 있는 양을 더한 값이에요"
+msgstr ""
+"토큰 행의 <strong>상위 보유자</strong> 링크에서 <strong>모든 토큰의 상위 보유"
+"자 100명</strong>을 볼 수 있어요. 각 보유자의 수량은 지갑 잔액에 풀, 팜, 스테"
+"이킹, 대출에 있는 양을 더한 값이에요"
 
 #: templates/features.html:97
 msgid ""
 "Pools, apps and the reserve aren't ranked; what they hold counts for the "
 "accounts behind them, and they are listed under the table"
-msgstr "풀, 앱, 리저브는 순위에 넣지 않아요. 이들이 보유한 양은 뒤에 있는 계정의 몫으로 집계되며, 표 아래에 따로 표시돼요"
+msgstr ""
+"풀, 앱, 리저브는 순위에 넣지 않아요. 이들이 보유한 양은 뒤에 있는 계정의 몫으"
+"로 집계되며, 표 아래에 따로 표시돼요"
 
 #: templates/features.html:98
 msgid ""
 "An LP token's page ranks the pool's <strong>liquidity providers</strong>, "
 "farmed LP included"
-msgstr "LP 토큰 페이지에서는 팜에 맡긴 LP를 포함해 풀의 <strong>유동성 공급자</strong> 순위를 보여줘요"
+msgstr ""
+"LP 토큰 페이지에서는 팜에 맡긴 LP를 포함해 풀의 <strong>유동성 공급자</"
+"strong> 순위를 보여줘요"
 
 #: templates/features.html:99
 msgid ""
 "The <strong>Stakers</strong> link beside a staking app in that list ranks "
 "the accounts staking in it"
-msgstr "그 목록에서 스테이킹 앱 옆의 <strong>스테이커</strong> 링크를 누르면 그 앱에 스테이킹한 계정의 순위를 보여줘요"
+msgstr ""
+"그 목록에서 스테이킹 앱 옆의 <strong>스테이커</strong> 링크를 누르면 그 앱에 "
+"스테이킹한 계정의 순위를 보여줘요"
 
 #: templates/features.html:100
 msgid ""
 "<strong>Create a bundle from the top holders</strong> in one click, up to "
 "your bundle size"
-msgstr "클릭 한 번으로 <strong>상위 보유자로 주소 그룹 만들기</strong> (주소 그룹 크기 한도까지)"
+msgstr ""
+"클릭 한 번으로 <strong>상위 보유자로 주소 그룹 만들기</strong> (주소 그룹 크"
+"기 한도까지)"
 
 #: templates/features.html:101
 msgid ""
 "3 new assets or apps a day with <strong>Professional</strong> and 20 with "
 "<strong>Cluster</strong>; each result is kept for a week"
-msgstr "<strong>Professional</strong>은 하루 3개, <strong>Cluster</strong>는 하루 20개의 새 토큰 또는 앱. 결과는 1주일 동안 보관돼요"
+msgstr ""
+"<strong>Professional</strong>은 하루 3개, <strong>Cluster</strong>는 하루 20"
+"개의 새 토큰 또는 앱. 결과는 1주일 동안 보관돼요"
 
 #: templates/features.html:104
 msgid "Dust Sweep"
@@ -3135,14 +4260,18 @@ msgid ""
 "<strong>Closes the asset holdings and app opt-ins you no longer want</"
 "strong> on one address, and returns the ALGO they lock: 0.1 ALGO per asset, "
 "more per app"
-msgstr "한 주소에서 <strong>더 이상 원하지 않는 토큰 보유와 앱 옵트인을 정리</strong>하고 거기에 묶인 ALGO를 돌려받아요: 토큰당 0.1 ALGO, 앱은 그보다 많이"
+msgstr ""
+"한 주소에서 <strong>더 이상 원하지 않는 토큰 보유와 앱 옵트인을 정리</strong>"
+"하고 거기에 묶인 ALGO를 돌려받아요: 토큰당 0.1 ALGO, 앱은 그보다 많이"
 
 #: templates/features.html:108
 msgid ""
 "Empty holdings are closed; dust worth less than the 0.1 ALGO it locks goes "
 "back to the asset's creator; dust worth more is converted to ASASTATS with "
 "no router fee"
-msgstr "빈 보유는 닫아요. 묶인 0.1 ALGO보다 가치가 낮은 더스트는 토큰 발행자에게 돌려보내고, 그보다 가치가 높은 더스트는 라우터 수수료 없이 ASASTATS로 바꿔요"
+msgstr ""
+"빈 보유는 닫아요. 묶인 0.1 ALGO보다 가치가 낮은 더스트는 토큰 발행자에게 돌려"
+"보내고, 그보다 가치가 높은 더스트는 라우터 수수료 없이 ASASTATS로 바꿔요"
 
 #: templates/features.html:109
 msgid "You choose what counts as dust, from 0.1 to 10 ALGO (1 by default)"
@@ -3153,13 +4282,17 @@ msgid ""
 "Staked, lent and pooled tokens and NFTs are never touched; an asset without "
 "a price is left alone unless you tick it, and you can untick any line to "
 "keep it"
-msgstr "스테이킹, 대출, 풀에 들어 있는 토큰과 NFT는 절대 건드리지 않아요. 가격이 없는 토큰은 체크하지 않는 한 그대로 두며, 남기고 싶은 줄은 체크를 해제하면 돼요"
+msgstr ""
+"스테이킹, 대출, 풀에 들어 있는 토큰과 NFT는 절대 건드리지 않아요. 가격이 없"
+"는 토큰은 체크하지 않는 한 그대로 두며, 남기고 싶은 줄은 체크를 해제하면 돼요"
 
 #: templates/features.html:111
 msgid ""
 "Your wallet signs one group at a time, and your browser checks each group "
 "against what it says it does before the wallet sees it"
-msgstr "지갑은 한 번에 한 그룹씩 서명하고, 브라우저는 지갑에 넘기기 전에 각 그룹이 실제로 설명대로 동작하는지 확인해요"
+msgstr ""
+"지갑은 한 번에 한 그룹씩 서명하고, 브라우저는 지갑에 넘기기 전에 각 그룹이 실"
+"제로 설명대로 동작하는지 확인해요"
 
 #: templates/features.html:112
 msgid ""
@@ -3175,7 +4308,9 @@ msgstr "화면 설정"
 msgid ""
 "<strong>Hide an asset</strong> once and it stays hidden on every address and "
 "bundle; hidden assets still count in the total and the charts"
-msgstr "<strong>토큰을 한 번 숨기면</strong> 모든 주소와 주소 그룹에서 계속 숨겨져요. 숨긴 토큰도 합계와 차트에는 포함돼요"
+msgstr ""
+"<strong>토큰을 한 번 숨기면</strong> 모든 주소와 주소 그룹에서 계속 숨겨져"
+"요. 숨긴 토큰도 합계와 차트에는 포함돼요"
 
 #: templates/features.html:119
 msgid ""
@@ -3190,25 +4325,32 @@ msgstr "스크린샷을 공유하기 전에 <strong>값 가리기</strong>"
 msgid ""
 "<strong>Short totals</strong> (1.23M instead of 1,234,567) and the "
 "<strong>total in the browser tab</strong>"
-msgstr "<strong>합계 줄이기</strong> (1,234,567 대신 1.23M)와 <strong>탭에 합계</strong>"
+msgstr ""
+"<strong>합계 줄이기</strong> (1,234,567 대신 1.23M)와 <strong>탭에 합계</"
+"strong>"
 
 #: templates/features.html:122
 msgid ""
 "<strong>Without borrows</strong>: the total without borrowed positions, "
 "beside the real one"
-msgstr "<strong>차입 제외</strong>: 차입 포지션을 뺀 합계를 실제 합계 옆에 표시"
+msgstr ""
+"<strong>차입 제외</strong>: 차입 포지션을 뺀 합계를 실제 합계 옆에 표시"
 
 #: templates/features.html:123
 msgid ""
 "<strong>Stablecoins and wrapped assets</strong> (USDC, goBTC, ...) are their "
 "own category in the allocation band and the classic totals"
-msgstr "<strong>스테이블코인과 래핑 토큰</strong>(USDC, goBTC 등)은 배분 막대와 클래식 합계에서 별도 범주로 표시돼요"
+msgstr ""
+"<strong>스테이블코인과 래핑 토큰</strong>(USDC, goBTC 등)은 배분 막대와 클래"
+"식 합계에서 별도 범주로 표시돼요"
 
 #: templates/features.html:124
 msgid ""
 "Free for everyone, remembered in your browser. From <strong>Intro</strong> "
 "up, they are saved to your account and follow you to other devices"
-msgstr "누구나 무료이며 브라우저에 저장돼요. <strong>Intro</strong> 이상에서는 계정에 저장되어 다른 기기에서도 그대로 쓸 수 있어요"
+msgstr ""
+"누구나 무료이며 브라우저에 저장돼요. <strong>Intro</strong> 이상에서는 계정"
+"에 저장되어 다른 기기에서도 그대로 쓸 수 있어요"
 
 #: templates/features.html:127
 msgid "Direct ALGO Pool Prices"
@@ -3218,25 +4360,33 @@ msgstr "ALGO 직접 풀 가격"
 msgid ""
 "Value assets only from pools that pair them <strong>directly with ALGO</"
 "strong>, with no routing through other tokens"
-msgstr "<strong>ALGO와 직접 페어</strong>를 이루는 풀로만 토큰 가치를 매기고, 다른 토큰을 거치지 않아요"
+msgstr ""
+"<strong>ALGO와 직접 페어</strong>를 이루는 풀로만 토큰 가치를 매기고, 다른 토"
+"큰을 거치지 않아요"
 
 #: templates/features.html:131
 msgid ""
 "Assets without a direct ALGO pool show \"no direct price\" instead of a "
 "routed figure; limit orders still count"
-msgstr "ALGO 직접 풀이 없는 토큰은 우회한 숫자 대신 “직접 가격 없음”으로 표시돼요. 지정가 주문은 계속 반영돼요"
+msgstr ""
+"ALGO 직접 풀이 없는 토큰은 우회한 숫자 대신 “직접 가격 없음”으로 표시돼요. 지"
+"정가 주문은 계속 반영돼요"
 
 #: templates/features.html:132
 msgid ""
 "Applies to the address page; price charts, Historic and profit and loss keep "
 "the usual prices"
-msgstr "주소 페이지에 적용돼요. 가격 차트, 과거 데이터, 손익은 평소 가격을 그대로 써요"
+msgstr ""
+"주소 페이지에 적용돼요. 가격 차트, 과거 데이터, 손익은 평소 가격을 그대로 써"
+"요"
 
 #: templates/features.html:133
 msgid ""
 "Available to <strong>Asastatser+ tiers</strong>, switched on under Price "
 "source in your settings"
-msgstr "<strong>Asastatser 이상 등급</strong>에서 사용할 수 있으며, 설정의 가격 출처에서 켜요"
+msgstr ""
+"<strong>Asastatser 이상 등급</strong>에서 사용할 수 있으며, 설정의 가격 출처"
+"에서 켜요"
 
 #: templates/features.html:136
 msgid "By Wallet"
@@ -3246,7 +4396,9 @@ msgstr "지갑별"
 msgid ""
 "On a bundle, a <strong>donut of each wallet's value</strong>, beside the "
 "other charts; cross a wallet out to take it off the total"
-msgstr "주소 그룹에서 다른 차트 옆에 <strong>지갑별 가치 도넛 차트</strong>를 표시해요. 지갑을 지우면 합계에서 빠져요"
+msgstr ""
+"주소 그룹에서 다른 차트 옆에 <strong>지갑별 가치 도넛 차트</strong>를 표시해"
+"요. 지갑을 지우면 합계에서 빠져요"
 
 #: templates/features.html:140
 msgid "Each wallet is valued on its own"
@@ -3256,7 +4408,9 @@ msgstr "각 지갑은 따로 평가돼요"
 msgid ""
 "<strong>By address</strong> opens a table with one row per asset, one column "
 "per address and a total; download it as a CSV file"
-msgstr "<strong>주소별</strong>을 누르면 토큰마다 한 행, 주소마다 한 열과 합계가 있는 표가 열려요. CSV 파일로 다운로드할 수 있어요"
+msgstr ""
+"<strong>주소별</strong>을 누르면 토큰마다 한 행, 주소마다 한 열과 합계가 있"
+"는 표가 열려요. CSV 파일로 다운로드할 수 있어요"
 
 #: templates/features.html:142 templates/features.html:150
 msgid "Available to <strong>Asastatser+ tiers</strong>"
@@ -3270,7 +4424,9 @@ msgstr "NFD 이름"
 msgid ""
 "Each address's <strong>primary NFD</strong> beside it, on address and bundle "
 "pages; press a name to copy it"
-msgstr "주소 및 주소 그룹 페이지에서 각 주소 옆에 <strong>기본 NFD</strong>를 표시해요. 이름을 누르면 복사돼요"
+msgstr ""
+"주소 및 주소 그룹 페이지에서 각 주소 옆에 <strong>기본 NFD</strong>를 표시해"
+"요. 이름을 누르면 복사돼요"
 
 #: templates/features.html:149
 msgid "Only NFDs the address is verified for are shown"
@@ -3286,7 +4442,10 @@ msgid ""
 "address page are re-priced and the ones that changed are swapped in place. "
 "Your scroll position, open rows and filters stay as they were. Without it, "
 "the page reloads itself every minute and you lose your place."
-msgstr "Algorand 블록마다(약 2.7초에 한 번) 주소 페이지의 숫자를 다시 평가하고 바뀐 숫자만 그 자리에서 바꿔요. 스크롤 위치, 펼친 행, 필터는 그대로예요. 끄면 페이지가 1분마다 다시 불러와지고 보던 위치를 잃어요."
+msgstr ""
+"Algorand 블록마다(약 2.7초에 한 번) 주소 페이지의 숫자를 다시 평가하고 바뀐 "
+"숫자만 그 자리에서 바꿔요. 스크롤 위치, 펼친 행, 필터는 그대로예요. 끄면 페이"
+"지가 1분마다 다시 불러와지고 보던 위치를 잃어요."
 
 #: templates/features.html:160
 msgid "Totals and per-asset values update on <strong>every block</strong>"
@@ -3301,7 +4460,8 @@ msgstr "구매, 판매, 스테이킹은 <strong>다음 블록</strong>에 반영
 msgid ""
 "DeFi positions (staked, deposited, supplied, borrowed) are re-priced with "
 "wallet balances"
-msgstr "DeFi 포지션(스테이킹, 예치, 공급, 차입)도 지갑 잔액과 함께 다시 평가돼요"
+msgstr ""
+"DeFi 포지션(스테이킹, 예치, 공급, 차입)도 지갑 잔액과 함께 다시 평가돼요"
 
 #: templates/features.html:163
 #, python-format
@@ -3309,7 +4469,10 @@ msgid ""
 "A row whose value moves more than <strong>2%%</strong> between two updates "
 "flashes green or red, so you can find the asset that moved the total; set "
 "another percent, or 0 to turn it off, in the display choices"
-msgstr "두 번의 업데이트 사이에 가치가 <strong>2%%</strong> 넘게 움직인 행은 초록색이나 빨간색으로 깜빡여서, 합계를 움직인 토큰을 바로 찾을 수 있어요. 화면 설정에서 다른 퍼센트를 정하거나 0으로 끌 수 있어요"
+msgstr ""
+"두 번의 업데이트 사이에 가치가 <strong>2%%</strong> 넘게 움직인 행은 초록색이"
+"나 빨간색으로 깜빡여서, 합계를 움직인 토큰을 바로 찾을 수 있어요. 화면 설정에"
+"서 다른 퍼센트를 정하거나 0으로 끌 수 있어요"
 
 #: templates/features.html:164
 msgid ""
@@ -3324,7 +4487,11 @@ msgid ""
 "hours on any address</strong>, plus 30 minutes a week. <strong>Asastatser "
 "and above are unlimited</strong>, across 1, 5 or 20 addresses depending on "
 "tier."
-msgstr "무료 계정은 <strong>연결한 주소마다 2시간</strong>이며 매주 15분씩 충전돼요. Intro는 <strong>어떤 주소든 4시간</strong>에 매주 30분씩 충전돼요. <strong>Asastatser 이상은 무제한</strong>이며, 등급에 따라 주소 1개, 5개 또는 20개까지예요."
+msgstr ""
+"무료 계정은 <strong>연결한 주소마다 2시간</strong>이며 매주 15분씩 충전돼요. "
+"Intro는 <strong>어떤 주소든 4시간</strong>에 매주 30분씩 충전돼요. "
+"<strong>Asastatser 이상은 무제한</strong>이며, 등급에 따라 주소 1개, 5개 또"
+"는 20개까지예요."
 
 #: templates/features.html:172
 msgid "Notices"
@@ -3334,7 +4501,9 @@ msgstr "공지"
 msgid ""
 "ASA Stats announcements and governor actions in a <strong>bar under the "
 "header</strong> on every page"
-msgstr "ASA Stats 공지와 거버너 활동을 모든 페이지의 <strong>헤더 아래 막대</strong>에 표시"
+msgstr ""
+"ASA Stats 공지와 거버너 활동을 모든 페이지의 <strong>헤더 아래 막대</strong>"
+"에 표시"
 
 #: templates/features.html:176
 msgid "Notices meant for governors or for a tier show only to them"
@@ -3362,21 +4531,28 @@ msgstr "웹사이트와 같은 가치 평가 엔진"
 msgid ""
 "Query bundles, addresses, and NFTs via REST API (JSON/XML/YAML), with values "
 "in ALGO, USD or EUR"
-msgstr "REST API(JSON/XML/YAML)로 주소 그룹, 주소, NFT를 조회하고 가치를 ALGO, USD 또는 EUR로 받아요"
+msgstr ""
+"REST API(JSON/XML/YAML)로 주소 그룹, 주소, NFT를 조회하고 가치를 ALGO, USD 또"
+"는 EUR로 받아요"
 
 #: templates/features.html:186
 msgid ""
 "Server keys that don't expire, for scripts and servers: name a key, copy it "
 "once, revoke each one on its own. <strong>Professional</strong> 2 keys, "
 "<strong>Cluster</strong> 5"
-msgstr "스크립트와 서버를 위한 만료되지 않는 서버 키: 키에 이름을 붙이고, 한 번만 복사하고, 하나씩 따로 폐기할 수 있어요. <strong>Professional</strong> 키 2개, <strong>Cluster</strong> 5개"
+msgstr ""
+"스크립트와 서버를 위한 만료되지 않는 서버 키: 키에 이름을 붙이고, 한 번만 복"
+"사하고, 하나씩 따로 폐기할 수 있어요. <strong>Professional</strong> 키 2개, "
+"<strong>Cluster</strong> 5개"
 
 #: templates/features.html:187
 msgid ""
 "WebSocket API: follow an address or bundle and get each change as it is "
 "valued, block by block. <strong>Professional</strong> 3 connections, "
 "<strong>Cluster</strong> 20"
-msgstr "WebSocket API: 주소나 주소 그룹을 구독하고 블록마다 평가된 변화를 바로 받아요. <strong>Professional</strong> 연결 3개, <strong>Cluster</strong> 20개"
+msgstr ""
+"WebSocket API: 주소나 주소 그룹을 구독하고 블록마다 평가된 변화를 바로 받아"
+"요. <strong>Professional</strong> 연결 3개, <strong>Cluster</strong> 20개"
 
 #: templates/features.html:188
 msgid "Available to <strong>Asastatser+ tiers</strong> and all DAO governors"
@@ -3468,7 +4644,10 @@ msgid ""
 "To ask for a feature or an improvement, open a <a href=\"https://github.com/"
 "asastats/channel/issues\" target=\"_blank\" rel=\"noopener\" title=\"Visit "
 "issues section of our GitHub\">GitHub Issue</a>."
-msgstr "기능이나 개선을 요청하려면 <a href=\"https://github.com/asastats/channel/issues\" target=\"_blank\" rel=\"noopener\" title=\"Visit issues section of our GitHub\">GitHub 이슈</a>를 열어 주세요."
+msgstr ""
+"기능이나 개선을 요청하려면 <a href=\"https://github.com/asastats/channel/"
+"issues\" target=\"_blank\" rel=\"noopener\" title=\"Visit issues section of "
+"our GitHub\">GitHub 이슈</a>를 열어 주세요."
 
 #: templates/holders.html:4
 #, python-format
@@ -3479,7 +4658,9 @@ msgstr "에셋 %(asset_id)s 상위 보유자 - %(name)s"
 msgid ""
 "The largest holders of an Algorand asset, counting what each holds in pools, "
 "farms, staking and lending."
-msgstr "Algorand 에셋의 최대 보유자. 각자 풀, 팜, 스테이킹, 대출에 보유한 양도 포함해요."
+msgstr ""
+"Algorand 에셋의 최대 보유자. 각자 풀, 팜, 스테이킹, 대출에 보유한 양도 포함해"
+"요."
 
 #: templates/holders.html:17 templates/snippets/asas/meta.html:42
 #: templates/snippets/dynamic/asset.html:121
@@ -3492,7 +4673,10 @@ msgid ""
 "farms, staking and lending. Pools, apps and the reserve are never ranked. "
 "Their tokens count for the accounts behind them, and they are listed under "
 "\"Contracts and the reserve\"."
-msgstr "각 보유자의 수량은 지갑 잔액에 풀, 팜, 스테이킹, 대출에 있는 양을 더한 값이에요. 풀, 앱, 리저브는 순위에 넣지 않아요. 그 토큰은 뒤에 있는 계정의 몫으로 집계되며 “컨트랙트와 리저브” 아래에 표시돼요."
+msgstr ""
+"각 보유자의 수량은 지갑 잔액에 풀, 팜, 스테이킹, 대출에 있는 양을 더한 값이에"
+"요. 풀, 앱, 리저브는 순위에 넣지 않아요. 그 토큰은 뒤에 있는 계정의 몫으로 집"
+"계되며 “컨트랙트와 리저브” 아래에 표시돼요."
 
 #: templates/holders.html:21
 msgid "Loading&hellip;"
@@ -3523,10 +4707,6 @@ msgstr "평가된 계정"
 msgid "Updated"
 msgstr "업데이트"
 
-#: templates/holders.html:38 templates/tokenomics.html:47
-msgid "Amount"
-msgstr "수량"
-
 #: templates/holders.html:38 templates/snippets/modal_login.html:21
 msgid "Wallet"
 msgstr "지갑"
@@ -3540,7 +4720,9 @@ msgid ""
 "These accounts are not ranked. What they hold counts for the accounts behind "
 "them, in the table above. The reserve is the asset's own and is not in "
 "circulation."
-msgstr "이 계정들은 순위에 넣지 않아요. 이들이 보유한 양은 위 표에서 뒤에 있는 계정의 몫으로 집계돼요. 리저브는 에셋 자체의 것이며 유통되지 않아요."
+msgstr ""
+"이 계정들은 순위에 넣지 않아요. 이들이 보유한 양은 위 표에서 뒤에 있는 계정"
+"의 몫으로 집계돼요. 리저브는 에셋 자체의 것이며 유통되지 않아요."
 
 #: templates/holders.html:64
 msgid "Stakers"
@@ -3555,7 +4737,8 @@ msgstr "홈페이지"
 msgid ""
 "This is your home page of the %(url)s website and all of your bundle names "
 "are listed here."
-msgstr "%(url)s 웹사이트의 내 홈페이지예요. 모든 주소 그룹 이름이 여기에 표시돼요."
+msgstr ""
+"%(url)s 웹사이트의 내 홈페이지예요. 모든 주소 그룹 이름이 여기에 표시돼요."
 
 #: templates/home.html:48
 msgid "Open profile →"
@@ -3566,7 +4749,9 @@ msgstr "프로필 열기 →"
 msgid ""
 "To use the rest of the site, add and authorise your subscription address on "
 "the <a class=\"link\" href=\"%(profile_url)s\">profile page</a>."
-msgstr "사이트의 나머지 기능을 사용하려면 <a class=\"link\" href=\"%(profile_url)s\">프로필 페이지</a>에서 구독 주소를 추가하고 인증해 주세요."
+msgstr ""
+"사이트의 나머지 기능을 사용하려면 <a class=\"link\" href=\"%(profile_url)s\">"
+"프로필 페이지</a>에서 구독 주소를 추가하고 인증해 주세요."
 
 #: templates/home.html:61
 msgid "Bundles"
@@ -3579,10 +4764,6 @@ msgstr "정렬"
 #: templates/home.html:85 templates/snippets/dynamic/toolbar.html:42
 msgid "Name"
 msgstr "이름"
-
-#: templates/home.html:88
-msgid "Size"
-msgstr "크기"
 
 #: templates/home.html:100
 msgid "Filter bundles by name or address"
@@ -3644,7 +4825,9 @@ msgstr "개인정보 처리방침 - ASA Stats"
 msgid ""
 "ASA Stats website privacy policy: what it collects, why, who else processes "
 "it, and how to delete your account."
-msgstr "ASA Stats 웹사이트 개인정보 처리방침: 수집하는 정보, 그 이유, 함께 처리하는 곳, 계정 삭제 방법."
+msgstr ""
+"ASA Stats 웹사이트 개인정보 처리방침: 수집하는 정보, 그 이유, 함께 처리하는 "
+"곳, 계정 삭제 방법."
 
 #: templates/legal/auth_privacy.html:11
 msgid "Privacy policy"
@@ -3655,7 +4838,10 @@ msgid ""
 "This policy covers the www.asastats.com website. The ASA Stats app for iOS "
 "and Android has its own policy at <a href=\"https://www.asastats.com/asm-"
 "privacy/\">https://www.asastats.com/asm-privacy/</a>."
-msgstr "이 방침은 www.asastats.com 웹사이트에 적용됩니다. iOS 및 Android용 ASA Stats 앱에는 <a href=\"https://www.asastats.com/asm-privacy/\">https://www.asastats.com/asm-privacy/</a>에 별도의 방침이 있습니다."
+msgstr ""
+"이 방침은 www.asastats.com 웹사이트에 적용됩니다. iOS 및 Android용 ASA Stats "
+"앱에는 <a href=\"https://www.asastats.com/asm-privacy/\">https://www."
+"asastats.com/asm-privacy/</a>에 별도의 방침이 있습니다."
 
 #: templates/legal/auth_privacy.html:18
 msgid "In short"
@@ -3668,7 +4854,12 @@ msgid ""
 "analytics or advertising software, does not track you across websites, and "
 "does not sell or share your data for advertising. ASA Stats never holds your "
 "keys: transactions are signed in your own wallet."
-msgstr "ASA Stats는 조회한 주소를 보여 드리고 계정을 제공하는 데 필요한 정보만 수집하며, 그 이상은 수집하지 않습니다. 광고를 표시하지 않고, 분석이나 광고 소프트웨어를 포함하지 않으며, 여러 웹사이트에 걸쳐 사용자를 추적하지 않고, 광고 목적으로 데이터를 판매하거나 공유하지 않습니다. ASA Stats는 사용자의 키를 절대 보관하지 않으며, 트랜잭션은 사용자 본인의 지갑에서 서명됩니다."
+msgstr ""
+"ASA Stats는 조회한 주소를 보여 드리고 계정을 제공하는 데 필요한 정보만 수집하"
+"며, 그 이상은 수집하지 않습니다. 광고를 표시하지 않고, 분석이나 광고 소프트웨"
+"어를 포함하지 않으며, 여러 웹사이트에 걸쳐 사용자를 추적하지 않고, 광고 목적"
+"으로 데이터를 판매하거나 공유하지 않습니다. ASA Stats는 사용자의 키를 절대 보"
+"관하지 않으며, 트랜잭션은 사용자 본인의 지갑에서 서명됩니다."
 
 #: templates/legal/auth_privacy.html:25
 msgid "What we collect, and why"
@@ -3678,14 +4869,17 @@ msgstr "수집하는 정보와 그 이유"
 msgid ""
 "<b>Without an account:</b> the Algorand addresses and bundles you look up, "
 "so we can show them."
-msgstr "<b>계정이 없는 경우:</b> 조회한 Algorand 주소와 주소 그룹(표시하기 위해)."
+msgstr ""
+"<b>계정이 없는 경우:</b> 조회한 Algorand 주소와 주소 그룹(표시하기 위해)."
 
 #: templates/legal/auth_privacy.html:28
 msgid ""
 "<b>Your account:</b> an email address and a username, and optionally your "
 "first and last name. We use the email to confirm the account and to reset "
 "your password."
-msgstr "<b>계정:</b> 이메일 주소와 사용자 이름, 선택적으로 이름과 성. 이메일은 계정 확인과 비밀번호 재설정에 사용합니다."
+msgstr ""
+"<b>계정:</b> 이메일 주소와 사용자 이름, 선택적으로 이름과 성. 이메일은 계정 "
+"확인과 비밀번호 재설정에 사용합니다."
 
 #: templates/legal/auth_privacy.html:29
 msgid ""
@@ -3694,26 +4888,36 @@ msgid ""
 "as your email address. With Sign in with Apple you can hide your email "
 "address, and we keep the token Apple issues only to revoke it when you "
 "delete your account."
-msgstr "<b>Google, Apple, GitHub, Discord, Reddit 또는 X로 로그인:</b> 해당 서비스가 공유하는 식별자와 이메일 주소 같은 기본 프로필 정보. Sign in with Apple에서는 이메일 주소를 숨길 수 있으며, Apple이 발급한 토큰은 계정을 삭제할 때 폐기하기 위한 용도로만 보관합니다."
+msgstr ""
+"<b>Google, Apple, GitHub, Discord, Reddit 또는 X로 로그인:</b> 해당 서비스가 "
+"공유하는 식별자와 이메일 주소 같은 기본 프로필 정보. Sign in with Apple에서"
+"는 이메일 주소를 숨길 수 있으며, Apple이 발급한 토큰은 계정을 삭제할 때 폐기"
+"하기 위한 용도로만 보관합니다."
 
 #: templates/legal/auth_privacy.html:30
 msgid ""
 "<b>Wallet sign-in and linked addresses:</b> the Algorand and EVM addresses "
 "you prove you own by signing a message in your wallet."
-msgstr "<b>지갑 로그인과 연결된 주소:</b> 지갑에서 메시지에 서명해 소유를 증명한 Algorand 및 EVM 주소."
+msgstr ""
+"<b>지갑 로그인과 연결된 주소:</b> 지갑에서 메시지에 서명해 소유를 증명한 "
+"Algorand 및 EVM 주소."
 
 #: templates/legal/auth_privacy.html:31
 msgid ""
 "<b>What you save:</b> bundle names and their addresses, settings, alert "
 "rules, and the profit and loss settings and figures you enter."
-msgstr "<b>저장한 내용:</b> 주소 그룹 이름과 그 주소, 설정, 알림 규칙, 입력한 손익 설정과 숫자."
+msgstr ""
+"<b>저장한 내용:</b> 주소 그룹 이름과 그 주소, 설정, 알림 규칙, 입력한 손익 설"
+"정과 숫자."
 
 #: templates/legal/auth_privacy.html:32
 msgid ""
 "<b>Browser notifications:</b> if you turn alerts on in a browser, the "
 "subscription your browser gives us (an address at its push service and the "
 "keys to encrypt for it), so alerts reach that browser."
-msgstr "<b>브라우저 알림:</b> 브라우저에서 알림을 켜면, 알림이 그 브라우저에 전달되도록 브라우저가 제공하는 구독 정보(푸시 서비스상의 주소와 암호화에 쓰는 키)."
+msgstr ""
+"<b>브라우저 알림:</b> 브라우저에서 알림을 켜면, 알림이 그 브라우저에 전달되도"
+"록 브라우저가 제공하는 구독 정보(푸시 서비스상의 주소와 암호화에 쓰는 키)."
 
 #: templates/legal/auth_privacy.html:33
 msgid ""
@@ -3721,7 +4925,10 @@ msgid ""
 "asked for (which can contain an address) and your browser's name and "
 "version. We use them to answer the request, keep the service running and "
 "stop abuse."
-msgstr "<b>서버에 보내는 요청:</b> 각 요청에는 IP 주소, 요청한 페이지(주소가 포함될 수 있음), 브라우저 이름과 버전이 담깁니다. 이 정보는 요청에 응답하고, 서비스를 운영하고, 악용을 막는 데 사용합니다."
+msgstr ""
+"<b>서버에 보내는 요청:</b> 각 요청에는 IP 주소, 요청한 페이지(주소가 포함될 "
+"수 있음), 브라우저 이름과 버전이 담깁니다. 이 정보는 요청에 응답하고, 서비스"
+"를 운영하고, 악용을 막는 데 사용합니다."
 
 #: templates/legal/auth_privacy.html:34
 msgid ""
@@ -3729,7 +4936,11 @@ msgid ""
 "only if you give them, a contact and an Algorand address, so we can evaluate "
 "the asset, ask you about your report, and consider it for community rewards. "
 "We do not store your IP address with a report."
-msgstr "<strong>토큰에 관한 신고를 보내는 경우:</strong> 작성한 내용과, 제공한 경우에 한해 연락처와 Algorand 주소. 토큰을 평가하고, 신고 내용에 대해 문의하고, 커뮤니티 보상을 검토하기 위해서입니다. 신고와 함께 IP 주소를 저장하지 않습니다."
+msgstr ""
+"<strong>토큰에 관한 신고를 보내는 경우:</strong> 작성한 내용과, 제공한 경우"
+"에 한해 연락처와 Algorand 주소. 토큰을 평가하고, 신고 내용에 대해 문의하고, "
+"커뮤니티 보상을 검토하기 위해서입니다. 신고와 함께 IP 주소를 저장하지 않습니"
+"다."
 
 #: templates/legal/auth_privacy.html:37
 msgid ""
@@ -3751,7 +4962,14 @@ msgid ""
 "your wallet connections in your browser's local storage, where only your "
 "browser reads them. There are no advertising or tracking cookies. If you "
 "block cookies, you can still look up addresses but cannot sign in."
-msgstr "사이트는 두 가지 쿠키를 설정합니다. 로그인 상태를 유지하는 세션 쿠키(최대 4주)와 사이트 간 요청으로부터 양식을 보호하는 보안 쿠키입니다. 언어를 선택하면 세 번째 쿠키가 1년 동안 그 선택을 기억하며, 로그인한 경우 계정이 설정과 함께 그 선택을 보관합니다. 화면 설정(테마, 서체, 접은 섹션)과 지갑 연결은 브라우저의 로컬 저장소에 보관되며, 사용자의 브라우저만 이를 읽습니다. 광고나 추적 쿠키는 없습니다. 쿠키를 차단해도 주소는 조회할 수 있지만 로그인할 수는 없습니다."
+msgstr ""
+"사이트는 두 가지 쿠키를 설정합니다. 로그인 상태를 유지하는 세션 쿠키(최대 4"
+"주)와 사이트 간 요청으로부터 양식을 보호하는 보안 쿠키입니다. 언어를 선택하"
+"면 세 번째 쿠키가 1년 동안 그 선택을 기억하며, 로그인한 경우 계정이 설정과 함"
+"께 그 선택을 보관합니다. 화면 설정(테마, 서체, 접은 섹션)과 지갑 연결은 브라"
+"우저의 로컬 저장소에 보관되며, 사용자의 브라우저만 이를 읽습니다. 광고나 추"
+"적 쿠키는 없습니다. 쿠키를 차단해도 주소는 조회할 수 있지만 로그인할 수는 없"
+"습니다."
 
 #: templates/legal/auth_privacy.html:48
 msgid "Who else processes it"
@@ -3761,33 +4979,44 @@ msgstr "함께 처리하는 곳"
 msgid ""
 "<b>The sign-in service you choose</b> (Google, Apple, GitHub, Discord, "
 "Reddit, X) handles that sign-in under its own policy."
-msgstr "<b>선택한 로그인 서비스</b>(Google, Apple, GitHub, Discord, Reddit, X)는 자체 방침에 따라 해당 로그인을 처리합니다."
+msgstr ""
+"<b>선택한 로그인 서비스</b>(Google, Apple, GitHub, Discord, Reddit, X)는 자"
+"체 방침에 따라 해당 로그인을 처리합니다."
 
 #: templates/legal/auth_privacy.html:51
 msgid ""
 "<b>Your wallet</b> (Pera, Defly and others) and the WalletConnect relay it "
 "uses see the address you connect and the messages and transactions you are "
 "asked to sign."
-msgstr "<b>지갑</b>(Pera, Defly 등)과 지갑이 사용하는 WalletConnect 릴레이는 연결한 주소와 서명을 요청받은 메시지 및 트랜잭션을 확인합니다."
+msgstr ""
+"<b>지갑</b>(Pera, Defly 등)과 지갑이 사용하는 WalletConnect 릴레이는 연결한 "
+"주소와 서명을 요청받은 메시지 및 트랜잭션을 확인합니다."
 
 #: templates/legal/auth_privacy.html:52
 msgid ""
 "<b>Swaps:</b> your browser asks Folks Router, Haystack and LiquiHog for "
 "quotes and an Algorand node service (Nodely) for network data. They receive "
 "your IP address and the details of the swap you ask about."
-msgstr "<b>스왑:</b> 브라우저는 Folks Router, Haystack, LiquiHog에 견적을, Algorand 노드 서비스(Nodely)에 네트워크 데이터를 요청합니다. 이들은 IP 주소와 문의한 스왑의 세부 정보를 받습니다."
+msgstr ""
+"<b>스왑:</b> 브라우저는 Folks Router, Haystack, LiquiHog에 견적을, Algorand "
+"노드 서비스(Nodely)에 네트워크 데이터를 요청합니다. 이들은 IP 주소와 문의한 "
+"스왑의 세부 정보를 받습니다."
 
 #: templates/legal/auth_privacy.html:53
 msgid ""
 "<b>Your browser's push service</b> (Apple, Google or Mozilla) delivers alert "
 "notifications to the browsers you turned them on in."
-msgstr "<b>브라우저의 푸시 서비스</b>(Apple, Google 또는 Mozilla)는 알림을 켠 브라우저에 알림을 전달합니다."
+msgstr ""
+"<b>브라우저의 푸시 서비스</b>(Apple, Google 또는 Mozilla)는 알림을 켠 브라우"
+"저에 알림을 전달합니다."
 
 #: templates/legal/auth_privacy.html:54
 msgid ""
 "<b>Links to other sites</b> are not ours, and those sites have their own "
 "privacy policies."
-msgstr "<b>다른 사이트로의 링크</b>는 저희 것이 아니며, 해당 사이트에는 자체 개인정보 처리방침이 있습니다."
+msgstr ""
+"<b>다른 사이트로의 링크</b>는 저희 것이 아니며, 해당 사이트에는 자체 개인정"
+"보 처리방침이 있습니다."
 
 #: templates/legal/auth_privacy.html:57
 msgid "We share nothing else."
@@ -3801,13 +5030,17 @@ msgstr "보관 기간"
 msgid ""
 "We keep account data until you delete your account. We delete server logs "
 "after about two weeks and remove expired sign-in sessions every week."
-msgstr "계정 데이터는 계정을 삭제할 때까지 보관합니다. 서버 로그는 약 2주 후에 삭제하며, 만료된 로그인 세션은 매주 삭제합니다."
+msgstr ""
+"계정 데이터는 계정을 삭제할 때까지 보관합니다. 서버 로그는 약 2주 후에 삭제하"
+"며, 만료된 로그인 세션은 매주 삭제합니다."
 
 #: templates/legal/auth_privacy.html:64
 msgid ""
 "We clear the contact on an asset report when we have resolved it, and after "
 "12 months at the latest, or when you delete your account."
-msgstr "토큰 신고의 연락처는 신고를 처리하면, 늦어도 12개월 후에, 또는 계정을 삭제하면 지웁니다."
+msgstr ""
+"토큰 신고의 연락처는 신고를 처리하면, 늦어도 12개월 후에, 또는 계정을 삭제하"
+"면 지웁니다."
 
 #: templates/legal/auth_privacy.html:66
 msgid "Deleting your account"
@@ -3819,13 +5052,19 @@ msgid ""
 "Alerts stop at once, and the account and all its data are permanently "
 "deleted within 7 days. Details are on the <a href=\"https://www.asastats.com/"
 "account-deletion/\">account deletion page</a>."
-msgstr "<b>프로필</b>, <b>계정</b>, <b>계정 삭제</b> 순서로 이동하십시오. 알림은 즉시 중단되며, 계정과 모든 데이터는 7일 이내에 영구 삭제됩니다. 자세한 내용은 <a href=\"https://www.asastats.com/account-deletion/\">계정 삭제 페이지</a>에 있습니다."
+msgstr ""
+"<b>프로필</b>, <b>계정</b>, <b>계정 삭제</b> 순서로 이동하십시오. 알림은 즉"
+"시 중단되며, 계정과 모든 데이터는 7일 이내에 영구 삭제됩니다. 자세한 내용은 "
+"<a href=\"https://www.asastats.com/account-deletion/\">계정 삭제 페이지</a>"
+"에 있습니다."
 
 #: templates/legal/auth_privacy.html:72
 msgid ""
 "Algorand addresses and transactions are public on the blockchain and remain "
 "visible to anyone, with or without an ASA Stats account."
-msgstr "Algorand 주소와 트랜잭션은 블록체인에 공개되어 있으며, ASA Stats 계정 유무와 관계없이 누구나 계속 볼 수 있습니다."
+msgstr ""
+"Algorand 주소와 트랜잭션은 블록체인에 공개되어 있으며, ASA Stats 계정 유무와 "
+"관계없이 누구나 계속 볼 수 있습니다."
 
 #: templates/legal/auth_privacy.html:75
 msgid "Security"
@@ -3837,7 +5076,10 @@ msgid ""
 "Passwords are stored only as salted hashes, never as the password itself. No "
 "method of transmission or storage is completely secure, and we cannot "
 "guarantee absolute security."
-msgstr "브라우저와 서버 간의 모든 통신은 암호화됩니다(HTTPS). 비밀번호는 솔트를 적용한 해시로만 저장하며, 비밀번호 자체는 절대 저장하지 않습니다. 완벽하게 안전한 전송이나 저장 방법은 없으므로 절대적인 보안을 보장할 수는 없습니다."
+msgstr ""
+"브라우저와 서버 간의 모든 통신은 암호화됩니다(HTTPS). 비밀번호는 솔트를 적용"
+"한 해시로만 저장하며, 비밀번호 자체는 절대 저장하지 않습니다. 완벽하게 안전"
+"한 전송이나 저장 방법은 없으므로 절대적인 보안을 보장할 수는 없습니다."
 
 #: templates/legal/auth_privacy.html:81
 msgid "Children"
@@ -3847,7 +5089,9 @@ msgstr "아동"
 msgid ""
 "The site is not directed at children under 13, and we do not knowingly "
 "collect their data."
-msgstr "사이트는 13세 미만 아동을 대상으로 하지 않으며, 아동의 데이터를 알면서 수집하지 않습니다."
+msgstr ""
+"사이트는 13세 미만 아동을 대상으로 하지 않으며, 아동의 데이터를 알면서 수집하"
+"지 않습니다."
 
 #: templates/legal/auth_privacy.html:86
 msgid "Changes to this policy"
@@ -3857,7 +5101,9 @@ msgstr "방침의 변경"
 msgid ""
 "We post every change on this page and, for a material change, a notice on "
 "the website. Last updated: 3 December 2026."
-msgstr "모든 변경 사항은 이 페이지에 게시하며, 중요한 변경의 경우 웹사이트에 공지합니다. 최종 업데이트: 2026년 12월 3일."
+msgstr ""
+"모든 변경 사항은 이 페이지에 게시하며, 중요한 변경의 경우 웹사이트에 공지합니"
+"다. 최종 업데이트: 2026년 12월 3일."
 
 #: templates/legal/auth_privacy.html:91 templates/terms.html:46
 msgid "Contact us"
@@ -3869,7 +5115,11 @@ msgid ""
 "community channels (<a href=\"https://discord.gg/Vjx7w7pAC7\">Discord</a>, "
 "<a href=\"https://x.com/asastatscom\">X</a> and <a href=\"https://www.reddit."
 "com/r/asastats\">Reddit</a>)."
-msgstr "데이터에 관한 질문이나 요청: info@asastats.com 또는 ASA Stats 커뮤니티 채널(<a href=\"https://discord.gg/Vjx7w7pAC7\">Discord</a>, <a href=\"https://x.com/asastatscom\">X</a>, <a href=\"https://www.reddit.com/r/asastats\">Reddit</a>)."
+msgstr ""
+"데이터에 관한 질문이나 요청: info@asastats.com 또는 ASA Stats 커뮤니티 채널"
+"(<a href=\"https://discord.gg/Vjx7w7pAC7\">Discord</a>, <a href=\"https://x."
+"com/asastatscom\">X</a>, <a href=\"https://www.reddit.com/r/"
+"asastats\">Reddit</a>)."
 
 #: templates/methodology.html:3 templates/methodology.html:9
 msgid "How profit and loss is calculated"
@@ -3879,7 +5129,9 @@ msgstr "손익 계산 방법"
 msgid ""
 "How the profit and loss widget and report read Algorand transactions, price "
 "them and work out cost basis"
-msgstr "손익 위젯과 보고서가 Algorand 트랜잭션을 읽고, 가격을 매기고, 취득 원가를 계산하는 방법"
+msgstr ""
+"손익 위젯과 보고서가 Algorand 트랜잭션을 읽고, 가격을 매기고, 취득 원가를 계"
+"산하는 방법"
 
 #: templates/methodology.html:10
 msgid "The rules behind the profit and loss widget and its PDF report"
@@ -3896,7 +5148,10 @@ msgid ""
 "blockchain and sorts it into swaps, liquidity added and removed, deposits "
 "into and withdrawals from dApps (lending, farms, staking), rewards, NFT "
 "purchases and sales, transfers, costs and network fees."
-msgstr "%(website_name)s에서는 Algorand 블록체인에서 내 주소의 모든 트랜잭션을 읽고 스왑, 유동성 추가와 회수, dApp(대출, 팜, 스테이킹) 예치와 인출, 보상, NFT 구매와 판매, 송금, 비용, 네트워크 수수료로 분류해요."
+msgstr ""
+"%(website_name)s에서는 Algorand 블록체인에서 내 주소의 모든 트랜잭션을 읽고 "
+"스왑, 유동성 추가와 회수, dApp(대출, 팜, 스테이킹) 예치와 인출, 보상, NFT 구"
+"매와 판매, 송금, 비용, 네트워크 수수료로 분류해요."
 
 #: templates/methodology.html:15
 msgid ""
@@ -3904,7 +5159,10 @@ msgid ""
 "their cost basis. A transfer to any other address takes the units out at "
 "their cost; a transfer in from one brings them in at their market value on "
 "arrival."
-msgstr "한 주소 그룹 안의 주소끼리 송금하면 수량이 옮겨지고 취득 원가가 유지돼요. 그 밖의 주소로 송금하면 수량이 원가로 빠져나가고, 그 밖의 주소에서 받으면 도착 시점의 시장 가치로 들어와요."
+msgstr ""
+"한 주소 그룹 안의 주소끼리 송금하면 수량이 옮겨지고 취득 원가가 유지돼요. 그 "
+"밖의 주소로 송금하면 수량이 원가로 빠져나가고, 그 밖의 주소에서 받으면 도착 "
+"시점의 시장 가치로 들어와요."
 
 #: templates/methodology.html:17
 msgid "Prices"
@@ -3916,14 +5174,20 @@ msgid ""
 "that held the asset at that moment. ALGO is valued in US dollars through "
 "USDC. Other currencies use the European Central Bank's rate for the event's "
 "day."
-msgstr "각 이벤트는 발생 시점에 그 토큰을 보유한 Algorand DEX 풀을 바탕으로 그 시점의 가치로 평가돼요. ALGO는 USDC를 통해 미국 달러로 평가해요. 다른 통화는 이벤트 당일의 유럽중앙은행 환율을 써요."
+msgstr ""
+"각 이벤트는 발생 시점에 그 토큰을 보유한 Algorand DEX 풀을 바탕으로 그 시점"
+"의 가치로 평가돼요. ALGO는 USDC를 통해 미국 달러로 평가해요. 다른 통화는 이벤"
+"트 당일의 유럽중앙은행 환율을 써요."
 
 #: templates/methodology.html:19
 msgid ""
 "Current values use today's prices, or, with the MVE valuation, what selling "
 "each holding would fetch from its pools now. ALGO and LP tokens are valued "
 "at spot either way; an LP token is valued from its pool's reserves."
-msgstr "현재 가치는 오늘 가격을 쓰거나, MVE 평가에서는 각 보유 자산을 지금 풀에서 팔면 받을 금액을 써요. ALGO와 LP 토큰은 어느 쪽이든 현물 가격으로 평가하며, LP 토큰은 풀의 리저브로 평가해요."
+msgstr ""
+"현재 가치는 오늘 가격을 쓰거나, MVE 평가에서는 각 보유 자산을 지금 풀에서 팔"
+"면 받을 금액을 써요. ALGO와 LP 토큰은 어느 쪽이든 현물 가격으로 평가하며, LP "
+"토큰은 풀의 리저브로 평가해요."
 
 #: templates/methodology.html:20
 #, python-format
@@ -3932,7 +5196,10 @@ msgid ""
 "the lowest price your addresses list it for. The chart over time has no NFT "
 "values and leaves them out. Professional and higher tiers can leave NFTs out "
 "of the totals altogether."
-msgstr "풀이 없는 NFT는 %(website_name)s 감정가로 평가하되, 내 주소에서 등록한 최저 판매 가격을 상한으로 해요. 시간별 차트에는 NFT 가치가 없어서 NFT를 넣지 않아요. Professional 이상 등급에서는 NFT를 합계에서 완전히 뺄 수 있어요."
+msgstr ""
+"풀이 없는 NFT는 %(website_name)s 감정가로 평가하되, 내 주소에서 등록한 최저 "
+"판매 가격을 상한으로 해요. 시간별 차트에는 NFT 가치가 없어서 NFT를 넣지 않아"
+"요. Professional 이상 등급에서는 NFT를 합계에서 완전히 뺄 수 있어요."
 
 #: templates/methodology.html:22
 msgid "Cost basis"
@@ -3944,7 +5211,11 @@ msgid ""
 "held at that moment. With FIFO the oldest units held leave first, with LIFO "
 "the newest, and with HIFO those that cost the most per unit. Average cost is "
 "the default; FIFO, LIFO and HIFO are available on the Cluster tier."
-msgstr "평균 원가법에서는 빠져나가는 수량이 그 시점에 보유한 수량의 평균 원가를 가져가요. FIFO는 가장 오래된 수량부터, LIFO는 가장 최근 수량부터, HIFO는 단가가 가장 높은 수량부터 빠져나가요. 기본값은 평균 원가법이며, FIFO, LIFO, HIFO는 Cluster 등급에서 사용할 수 있어요."
+msgstr ""
+"평균 원가법에서는 빠져나가는 수량이 그 시점에 보유한 수량의 평균 원가를 가져"
+"가요. FIFO는 가장 오래된 수량부터, LIFO는 가장 최근 수량부터, HIFO는 단가가 "
+"가장 높은 수량부터 빠져나가요. 기본값은 평균 원가법이며, FIFO, LIFO, HIFO는 "
+"Cluster 등급에서 사용할 수 있어요."
 
 #: templates/methodology.html:24
 msgid ""
@@ -3952,7 +5223,11 @@ msgid ""
 "unrealized is what the units held are worth now minus their cost. Income "
 "(rewards, airdrops, interest) is counted at its value on receipt and becomes "
 "the cost basis of those units. Costs and network fees are expenses."
-msgstr "실현 손익은 처분으로 받은 금액에서 그 원가를 뺀 값이고, 미실현 손익은 보유 중인 수량의 현재 가치에서 원가를 뺀 값이에요. 수입(보상, 에어드롭, 이자)은 받은 시점의 가치로 집계되며 그 수량의 취득 원가가 돼요. 비용과 네트워크 수수료는 경비예요."
+msgstr ""
+"실현 손익은 처분으로 받은 금액에서 그 원가를 뺀 값이고, 미실현 손익은 보유 중"
+"인 수량의 현재 가치에서 원가를 뺀 값이에요. 수입(보상, 에어드롭, 이자)은 받"
+"은 시점의 가치로 집계되며 그 수량의 취득 원가가 돼요. 비용과 네트워크 수수료"
+"는 경비예요."
 
 #: templates/methodology.html:26
 msgid "Where figures are incomplete"
@@ -3968,7 +5243,14 @@ msgid ""
 "NFT without an appraisal has no current price. The widget lists the holdings "
 "without a current price, the sales beyond the known history and the events "
 "without a price under \"Show the affected assets\"."
-msgstr "판매량이 알려진 기록상의 보유량보다 많으면, 원가를 모르는 부분은 손익을 실현하지 않고 판매 대금만 기록해요. 가격이 없는 이벤트는 0으로 계산하며 그 토큰을 불완전으로 표시해요. 현재 가격이 없는 보유 자산은 가치와 미실현 손익에서 빠져요. 시장 가격이 한 번도 없었던 토큰(대개 원치 않게 받은 토큰)은 0으로 계산해요. 감정가가 없는 NFT는 현재 가격이 없어요. 위젯은 현재 가격이 없는 보유 자산, 알려진 기록을 넘는 판매, 가격이 없는 이벤트를 “영향받는 토큰 보기” 아래에 나열해요."
+msgstr ""
+"판매량이 알려진 기록상의 보유량보다 많으면, 원가를 모르는 부분은 손익을 실현"
+"하지 않고 판매 대금만 기록해요. 가격이 없는 이벤트는 0으로 계산하며 그 토큰"
+"을 불완전으로 표시해요. 현재 가격이 없는 보유 자산은 가치와 미실현 손익에서 "
+"빠져요. 시장 가격이 한 번도 없었던 토큰(대개 원치 않게 받은 토큰)은 0으로 계"
+"산해요. 감정가가 없는 NFT는 현재 가격이 없어요. 위젯은 현재 가격이 없는 보유 "
+"자산, 알려진 기록을 넘는 판매, 가격이 없는 이벤트를 “영향받는 토큰 보기” 아래"
+"에 나열해요."
 
 #: templates/methodology.html:29
 msgid "Your own figures"
@@ -3980,14 +5262,20 @@ msgid ""
 "from outside your addresses, for example an asset bought on an exchange and "
 "withdrawn. That price becomes the deposit's cost in place of its market "
 "value on arrival."
-msgstr "Asastatser 이상 등급에서는 내 주소 밖에서 들어온 예치(예: 거래소에서 사서 출금한 토큰)에 낸 금액을 입력할 수 있어요. 그 가격이 도착 시점의 시장 가치 대신 예치의 원가가 돼요."
+msgstr ""
+"Asastatser 이상 등급에서는 내 주소 밖에서 들어온 예치(예: 거래소에서 사서 출"
+"금한 토큰)에 낸 금액을 입력할 수 있어요. 그 가격이 도착 시점의 시장 가치 대"
+"신 예치의 원가가 돼요."
 
 #: templates/methodology.html:31
 msgid ""
 "You can also enter a value per unit for a holding without a current price. "
 "It is used only while the asset has no market price, is marked \"set by "
 "you\", and is left out of the chart over time."
-msgstr "현재 가격이 없는 보유 자산에 단위당 가치를 입력할 수도 있어요. 이 값은 토큰에 시장 가격이 없는 동안에만 쓰이고, “직접 설정”으로 표시되며, 시간별 차트에는 들어가지 않아요."
+msgstr ""
+"현재 가격이 없는 보유 자산에 단위당 가치를 입력할 수도 있어요. 이 값은 토큰"
+"에 시장 가격이 없는 동안에만 쓰이고, “직접 설정”으로 표시되며, 시간별 차트에"
+"는 들어가지 않아요."
 
 #: templates/methodology.html:32
 msgid ""
@@ -3995,13 +5283,19 @@ msgid ""
 "back keep the cost they left with, instead of taking their market value on "
 "return. Both transfers still count as money out and in, because the widget "
 "cannot see what the units did while away."
-msgstr "다른 지갑을 등록할 수도 있어요. 그 지갑으로 보냈다가 나중에 다시 가져온 수량은 돌아온 시점의 시장 가치 대신 보낼 때의 원가를 유지해요. 다만 위젯은 수량이 밖에 있는 동안 무엇을 했는지 볼 수 없으므로, 두 송금 모두 자금의 출입으로 계산해요."
+msgstr ""
+"다른 지갑을 등록할 수도 있어요. 그 지갑으로 보냈다가 나중에 다시 가져온 수량"
+"은 돌아온 시점의 시장 가치 대신 보낼 때의 원가를 유지해요. 다만 위젯은 수량"
+"이 밖에 있는 동안 무엇을 했는지 볼 수 없으므로, 두 송금 모두 자금의 출입으로 "
+"계산해요."
 
 #: templates/methodology.html:33
 msgid ""
 "Your figures are kept with your account, apply to you alone, and change "
 "nothing in the classified history."
-msgstr "입력한 숫자는 계정에 저장되고, 본인에게만 적용되며, 분류된 기록은 전혀 바꾸지 않아요."
+msgstr ""
+"입력한 숫자는 계정에 저장되고, 본인에게만 적용되며, 분류된 기록은 전혀 바꾸"
+"지 않아요."
 
 #: templates/methodology.html:35
 msgid "What is decoded"
@@ -4011,42 +5305,55 @@ msgstr "해석 대상"
 msgid ""
 "Besides plain payments and asset transfers, the classifier recognizes "
 "transactions with these Algorand protocols:"
-msgstr "일반 결제와 토큰 송금 외에도, 분류기는 다음 Algorand 프로토콜의 트랜잭션을 인식해요:"
+msgstr ""
+"일반 결제와 토큰 송금 외에도, 분류기는 다음 Algorand 프로토콜의 트랜잭션을 인"
+"식해요:"
 
 #: templates/methodology.html:38
 msgid ""
 "<strong>Swaps and liquidity:</strong> Tinyman (1.0, 1.1 and 2), Pact, "
 "Humble, Algofi, STAMM, Vestige, Folks Router, and Tinyman recurring orders"
-msgstr "<strong>스왑과 유동성:</strong> Tinyman (1.0, 1.1, 2), Pact, Humble, Algofi, STAMM, Vestige, Folks Router, Tinyman 정기 주문"
+msgstr ""
+"<strong>스왑과 유동성:</strong> Tinyman (1.0, 1.1, 2), Pact, Humble, Algofi, "
+"STAMM, Vestige, Folks Router, Tinyman 정기 주문"
 
 #: templates/methodology.html:39
 msgid ""
 "<strong>Lending and borrowing:</strong> Folks Finance (v1 and v2), Algofi, "
 "Goanna Lending"
-msgstr "<strong>대출과 차입:</strong> Folks Finance (v1, v2), Algofi, Goanna Lending"
+msgstr ""
+"<strong>대출과 차입:</strong> Folks Finance (v1, v2), Algofi, Goanna Lending"
 
 #: templates/methodology.html:40
 msgid "<strong>Liquid staking:</strong> xALGO, mALGO, Tinyman liquid staking"
-msgstr "<strong>리퀴드 스테이킹:</strong> xALGO, mALGO, Tinyman 리퀴드 스테이킹"
+msgstr ""
+"<strong>리퀴드 스테이킹:</strong> xALGO, mALGO, Tinyman 리퀴드 스테이킹"
 
 #: templates/methodology.html:41
 msgid ""
 "<strong>Staking and farms:</strong> Réti pooling, CompX, Pact farms, Cometa, "
 "Algofund, Gard, Gainify, Haystack, and farm and staking rewards generally"
-msgstr "<strong>스테이킹과 팜:</strong> Réti 풀링, CompX, Pact 팜, Cometa, Algofund, Gard, Gainify, Haystack, 그리고 팜과 스테이킹 보상 전반"
+msgstr ""
+"<strong>스테이킹과 팜:</strong> Réti 풀링, CompX, Pact 팜, Cometa, Algofund, "
+"Gard, Gainify, Haystack, 그리고 팜과 스테이킹 보상 전반"
 
 #: templates/methodology.html:42
 msgid ""
 "<strong>NFT markets:</strong> ALGOxNFT, Rand Gallery, EXA Market, Shufl, "
 "Algogems, AB2 Gallery, Downbad, Asalytic, Dartroom, THC, NFDomains; a listed "
 "NFT stays among your holdings until it sells"
-msgstr "<strong>NFT 마켓:</strong> ALGOxNFT, Rand Gallery, EXA Market, Shufl, Algogems, AB2 Gallery, Downbad, Asalytic, Dartroom, THC, NFDomains. 판매 등록한 NFT는 팔릴 때까지 보유 자산에 남아요"
+msgstr ""
+"<strong>NFT 마켓:</strong> ALGOxNFT, Rand Gallery, EXA Market, Shufl, "
+"Algogems, AB2 Gallery, Downbad, Asalytic, Dartroom, THC, NFDomains. 판매 등록"
+"한 NFT는 팔릴 때까지 보유 자산에 남아요"
 
 #: templates/methodology.html:43
 msgid ""
 "<strong>Trading and markets:</strong> Alpha Arcade, FXDX, Deridex, Lofty "
 "limit orders"
-msgstr "<strong>트레이딩과 마켓:</strong> Alpha Arcade, FXDX, Deridex, Lofty 지정가 주문"
+msgstr ""
+"<strong>트레이딩과 마켓:</strong> Alpha Arcade, FXDX, Deridex, Lofty 지정가 "
+"주문"
 
 #: templates/methodology.html:44
 msgid "<strong>Bridges:</strong> Wormhole, Allbridge"
@@ -4056,7 +5363,9 @@ msgstr "<strong>브리지:</strong> Wormhole, Allbridge"
 msgid ""
 "<strong>Governance:</strong> Algorand governance, Folks Finance and Tinyman "
 "governance"
-msgstr "<strong>거버넌스:</strong> Algorand 거버넌스, Folks Finance 및 Tinyman 거버넌스"
+msgstr ""
+"<strong>거버넌스:</strong> Algorand 거버넌스, Folks Finance 및 Tinyman 거버넌"
+"스"
 
 #: templates/methodology.html:46
 msgid ""
@@ -4080,27 +5389,36 @@ msgstr "양쪽 모두 ALGO가 없는 작은 풀의 LP 토큰은 가격이 없을
 msgid ""
 "An NFT swapped for another NFT has no price at the time of the swap, so the "
 "swap counts as zero."
-msgstr "NFT를 다른 NFT와 맞바꾸면 스왑 시점의 가격이 없어서 그 스왑은 0으로 계산해요."
+msgstr ""
+"NFT를 다른 NFT와 맞바꾸면 스왑 시점의 가격이 없어서 그 스왑은 0으로 계산해요."
 
 #: templates/methodology.html:54
 msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
 "class=\"link\">Your own figures</a>)."
-msgstr "거래소에서 사서 내 주소로 출금한 토큰은 낸 금액을 입력하지 않으면 도착 시점의 시장 가치로 들어와요 (<a href=\"#own-figures\" class=\"link\">직접 입력하는 숫자</a> 참고)."
+msgstr ""
+"거래소에서 사서 내 주소로 출금한 토큰은 낸 금액을 입력하지 않으면 도착 시점"
+"의 시장 가치로 들어와요 (<a href=\"#own-figures\" class=\"link\">직접 입력하"
+"는 숫자</a> 참고)."
 
 #: templates/methodology.html:57
 msgid ""
 "<strong>This is not tax advice.</strong> Tax rules differ between countries "
 "and may require a particular cost basis method, treatment of income or of "
 "transfers; check with a tax adviser."
-msgstr "<strong>이것은 세무 조언이 아니에요.</strong> 세법은 나라마다 다르며 특정 취득 원가 계산 방법이나 수입, 송금 처리 방식을 요구할 수 있어요. 세무 전문가와 상담해 주세요."
+msgstr ""
+"<strong>이것은 세무 조언이 아니에요.</strong> 세법은 나라마다 다르며 특정 취"
+"득 원가 계산 방법이나 수입, 송금 처리 방식을 요구할 수 있어요. 세무 전문가와 "
+"상담해 주세요."
 
 #: templates/nft_market.html:6
 msgid ""
 "The Algorand NFT collections with the most sales volume in the last day, "
 "week, month and all time, and the market's monthly volume."
-msgstr "최근 1일, 1주, 1개월, 전체 기간 동안 판매액이 가장 많은 Algorand NFT 컬렉션과 마켓의 월간 거래액."
+msgstr ""
+"최근 1일, 1주, 1개월, 전체 기간 동안 판매액이 가장 많은 Algorand NFT 컬렉션"
+"과 마켓의 월간 거래액."
 
 #: templates/nft_market.html:12
 #, python-format
@@ -4110,7 +5428,12 @@ msgid ""
 "owner's accounts are not filtered out, because a sale record does not name "
 "the buyer and seller; an NFT sold more than %(max_sales_a_day)s times in one "
 "day is left out for that day. NFDs are counted on their own."
-msgstr "ASA Stats가 추적하는 Algorand NFT 마켓플레이스의 판매액(ALGO 기준)이에요. 다른 통화로 된 판매는 그날의 가격으로 환산해요. 판매 기록에 구매자와 판매자가 나오지 않기 때문에 한 소유자의 계정끼리 주고받은 자전 거래는 걸러내지 않아요. 하루에 %(max_sales_a_day)s번 넘게 팔린 NFT는 그날 집계에서 빼요. NFD는 따로 집계해요."
+msgstr ""
+"ASA Stats가 추적하는 Algorand NFT 마켓플레이스의 판매액(ALGO 기준)이에요. 다"
+"른 통화로 된 판매는 그날의 가격으로 환산해요. 판매 기록에 구매자와 판매자가 "
+"나오지 않기 때문에 한 소유자의 계정끼리 주고받은 자전 거래는 걸러내지 않아"
+"요. 하루에 %(max_sales_a_day)s번 넘게 팔린 NFT는 그날 집계에서 빼요. NFD는 따"
+"로 집계해요."
 
 #: templates/nft_market.html:16
 msgid "The statistics are not ready yet. They are rebuilt once a day."
@@ -4243,7 +5566,8 @@ msgstr "프로필 계정 페이지"
 msgid ""
 "This is your profile account page where you can see your subscription tier "
 "or deactivate your account."
-msgstr "구독 등급을 확인하거나 계정을 비활성화할 수 있는 프로필 계정 페이지예요."
+msgstr ""
+"구독 등급을 확인하거나 계정을 비활성화할 수 있는 프로필 계정 페이지예요."
 
 #: templates/profile_account.html:17
 #, python-format
@@ -4268,7 +5592,9 @@ msgid ""
 "Your account and its data are permanently deleted within 7 days and cannot "
 "be restored. Your addresses stay on the chain and can be looked up without "
 "an account."
-msgstr "계정과 데이터는 7일 이내에 영구 삭제되며 복구할 수 없어요. 주소는 체인에 그대로 남아 있고 계정 없이도 조회할 수 있어요."
+msgstr ""
+"계정과 데이터는 7일 이내에 영구 삭제되며 복구할 수 없어요. 주소는 체인에 그대"
+"로 남아 있고 계정 없이도 조회할 수 있어요."
 
 #: templates/profile_addresses.html:6
 msgid "Manage addresses linked to profile"
@@ -4287,7 +5613,9 @@ msgid ""
 "Your primary address carries your subscription, governance and permissions. "
 "Making an address primary, or enabling sign-in for one, asks you to sign "
 "with your current primary wallet."
-msgstr "기본 주소에는 구독, 거버넌스, 퍼미션이 연결돼요. 주소를 기본으로 설정하거나 로그인을 켜려면 현재 기본 지갑으로 서명해야 해요."
+msgstr ""
+"기본 주소에는 구독, 거버넌스, 퍼미션이 연결돼요. 주소를 기본으로 설정하거나 "
+"로그인을 켜려면 현재 기본 지갑으로 서명해야 해요."
 
 #: templates/profile_addresses.html:46
 msgid "Linked addresses"
@@ -4367,7 +5695,9 @@ msgstr "API 요청의 <code class=\"text-xs\">Authorization</code> 헤더로 보
 msgid ""
 "You have no tokens yet. Obtaining a pair gives you a refresh token and an "
 "access token for the ASA Stats API."
-msgstr "아직 토큰이 없어요. 토큰 쌍을 받으면 ASA Stats API용 리프레시 토큰과 액세스 토큰이 발급돼요."
+msgstr ""
+"아직 토큰이 없어요. 토큰 쌍을 받으면 ASA Stats API용 리프레시 토큰과 액세스 "
+"토큰이 발급돼요."
 
 #: templates/profile_api.html:70
 msgid "Obtain a new pair"
@@ -4395,7 +5725,9 @@ msgid ""
 "A server key does not expire. Send it as <code class=\"text-"
 "xs\">Authorization: Api-Key &lt;key&gt;</code> and revoke it here when you "
 "no longer need it."
-msgstr "서버 키는 만료되지 않아요. <code class=\"text-xs\">Authorization: Api-Key &lt;key&gt;</code> 형식으로 보내고, 더 이상 필요 없으면 여기서 폐기해 주세요."
+msgstr ""
+"서버 키는 만료되지 않아요. <code class=\"text-xs\">Authorization: Api-Key "
+"&lt;key&gt;</code> 형식으로 보내고, 더 이상 필요 없으면 여기서 폐기해 주세요."
 
 #: templates/profile_api.html:100
 #, python-format
@@ -4453,14 +5785,18 @@ msgid ""
 msgid_plural ""
 "You hold all %(limit)s keys your subscription allows. Revoke one to create "
 "another."
-msgstr[0] "구독으로 쓸 수 있는 키 %(limit)s개를 모두 보유하고 있어요. 새 키를 만들려면 하나를 폐기해 주세요."
+msgstr[0] ""
+"구독으로 쓸 수 있는 키 %(limit)s개를 모두 보유하고 있어요. 새 키를 만들려면 "
+"하나를 폐기해 주세요."
 
 #: templates/profile_api.html:142
 #, python-format
 msgid ""
 "Server keys come with <a class=\"link\" href=\"%(url1)s\">Professional and "
 "Cluster</a> subscriptions."
-msgstr "서버 키는 <a class=\"link\" href=\"%(url1)s\">Professional 및 Cluster</a> 구독에 포함돼요."
+msgstr ""
+"서버 키는 <a class=\"link\" href=\"%(url1)s\">Professional 및 Cluster</a> 구"
+"독에 포함돼요."
 
 #: templates/profile_api.html:155
 msgid "API&nbsp;token"
@@ -4494,7 +5830,8 @@ msgstr "글꼴"
 
 #: templates/profile_appearance.html:89
 msgid "Every theme brings its own pair. Borrow another theme's if you prefer."
-msgstr "테마마다 글꼴 조합이 있어요. 원하면 다른 테마의 조합을 빌려 쓸 수 있어요."
+msgstr ""
+"테마마다 글꼴 조합이 있어요. 원하면 다른 테마의 조합을 빌려 쓸 수 있어요."
 
 #: templates/profile_appearance.html:96
 msgid "Theme default"
@@ -4529,7 +5866,11 @@ msgid ""
 "target=\"_blank\" rel=\"noopener\">%(author)s</a> and used under <a "
 "class=\"link\" href=\"%(license_url)s\" target=\"_blank\" "
 "rel=\"noopener\">%(license)s</a>: %(themes)s."
-msgstr "이 테마들은 <a class=\"link\" href=\"%(author_url)s\" target=\"_blank\" rel=\"noopener\">%(author)s</a>의 작품이며 <a class=\"link\" href=\"%(license_url)s\" target=\"_blank\" rel=\"noopener\">%(license)s</a> 라이선스로 사용해요: %(themes)s."
+msgstr ""
+"이 테마들은 <a class=\"link\" href=\"%(author_url)s\" target=\"_blank\" "
+"rel=\"noopener\">%(author)s</a>의 작품이며 <a class=\"link\" "
+"href=\"%(license_url)s\" target=\"_blank\" rel=\"noopener\">%(license)s</a> "
+"라이선스로 사용해요: %(themes)s."
 
 #: templates/profile_authorize.html:18
 msgid "Authorize user address"
@@ -4540,7 +5881,9 @@ msgid ""
 "Authorize your public Algorand address by connecting your wallet, or with a "
 "manual 0 ALGO transaction, to receive your permission value from the ASA "
 "Stats Permission dApp."
-msgstr "지갑을 연결하거나 수동 0 ALGO 트랜잭션으로 공개 Algorand 주소를 인증하면 ASA Stats Permission dApp에서 퍼미션 값을 받을 수 있어요."
+msgstr ""
+"지갑을 연결하거나 수동 0 ALGO 트랜잭션으로 공개 Algorand 주소를 인증하면 ASA "
+"Stats Permission dApp에서 퍼미션 값을 받을 수 있어요."
 
 #: templates/profile_authorize.html:21
 msgid "Algorand/EVM address authorization"
@@ -4556,7 +5899,10 @@ msgid ""
 "Permission dApp reads your token holding and sets your tier. Connect the "
 "wallet below, or use the manual transaction if your wallet cannot connect "
 "here."
-msgstr "인증은 주소가 내 것임을 증명해요. 인증되면 ASA Stats Permission dApp이 토큰 보유량을 읽고 등급을 정해요. 아래에서 지갑을 연결하거나, 여기서 지갑을 연결할 수 없다면 수동 트랜잭션을 사용해 주세요."
+msgstr ""
+"인증은 주소가 내 것임을 증명해요. 인증되면 ASA Stats Permission dApp이 토큰 "
+"보유량을 읽고 등급을 정해요. 아래에서 지갑을 연결하거나, 여기서 지갑을 연결"
+"할 수 없다면 수동 트랜잭션을 사용해 주세요."
 
 #: templates/profile_authorize.html:50
 msgid "Connect a wallet"
@@ -4570,7 +5916,8 @@ msgstr "대신 수동 트랜잭션으로 인증"
 msgid ""
 "Send a 0 ALGO transaction from your address to the ASA Stats Administration "
 "pool address:"
-msgstr "내 주소에서 ASA Stats Administration 풀 주소로 0 ALGO 트랜잭션을 보내 주세요:"
+msgstr ""
+"내 주소에서 ASA Stats Administration 풀 주소로 0 ALGO 트랜잭션을 보내 주세요:"
 
 #: templates/profile_authorize.html:76
 msgid "Copy pool address"
@@ -4584,7 +5931,9 @@ msgstr "Administration 풀 주소 복사"
 msgid ""
 "So we can identify you, put this text in the transaction's <strong>note</"
 "strong> field:"
-msgstr "본인 확인을 위해 트랜잭션의 <strong>메모</strong> 칸에 이 텍스트를 넣어 주세요:"
+msgstr ""
+"본인 확인을 위해 트랜잭션의 <strong>메모</strong> 칸에 이 텍스트를 넣어 주세"
+"요:"
 
 #: templates/profile_authorize.html:86
 msgid "Copy note"
@@ -4624,7 +5973,9 @@ msgid ""
 "Connect another wallet to add it to your account. Linked addresses can sign "
 "in and be used in user widgets; they do not change your primary address or "
 "its permissions."
-msgstr "다른 지갑을 연결해 계정에 추가해요. 연결된 주소로 로그인하고 사용자 위젯에서 쓸 수 있지만, 기본 주소나 그 퍼미션은 바뀌지 않아요."
+msgstr ""
+"다른 지갑을 연결해 계정에 추가해요. 연결된 주소로 로그인하고 사용자 위젯에서 "
+"쓸 수 있지만, 기본 주소나 그 퍼미션은 바뀌지 않아요."
 
 #: templates/profile_link_address.html:37
 msgid "Algorand wallets"
@@ -4661,7 +6012,9 @@ msgstr "내가 소유한 주소에서 토큰을 스왑할 때 쓰는 스마트 �
 msgid ""
 "The currency shown beside ALGO across the site. Other currencies are "
 "converted from USD at the European Central Bank's daily rate."
-msgstr "사이트 전체에서 ALGO 옆에 표시되는 통화예요. 다른 통화는 유럽중앙은행의 일일 환율로 USD에서 환산해요."
+msgstr ""
+"사이트 전체에서 ALGO 옆에 표시되는 통화예요. 다른 통화는 유럽중앙은행의 일일 "
+"환율로 USD에서 환산해요."
 
 #: templates/profile_settings.html:84
 msgid "Tooltips"
@@ -4687,7 +6040,10 @@ msgid ""
 "through another asset's pool. Limit orders still count. An asset with no "
 "direct ALGO pool shows as having no direct price. Price charts and Historic "
 "stay as they are."
-msgstr "주소 페이지의 토큰 가격을 다른 토큰의 풀을 거치지 않고 ALGO 직접 풀로만 매겨요. 지정가 주문은 계속 반영돼요. ALGO 직접 풀이 없는 토큰은 직접 가격 없음으로 표시돼요. 가격 차트와 과거 데이터는 그대로예요."
+msgstr ""
+"주소 페이지의 토큰 가격을 다른 토큰의 풀을 거치지 않고 ALGO 직접 풀로만 매겨"
+"요. 지정가 주문은 계속 반영돼요. ALGO 직접 풀이 없는 토큰은 직접 가격 없음으"
+"로 표시돼요. 가격 차트와 과거 데이터는 그대로예요."
 
 #: templates/profile_settings.html:123 templates/profile_settings.html:135
 msgid "Direct ALGO pools only"
@@ -4711,7 +6067,9 @@ msgstr "Asastatser"
 msgid ""
 "Choosing the price source is available from the <span class=\"text-"
 "primary\">%(tier)s</span> tier."
-msgstr "가격 출처 선택은 <span class=\"text-primary\">%(tier)s</span> 등급부터 사용할 수 있어요."
+msgstr ""
+"가격 출처 선택은 <span class=\"text-primary\">%(tier)s</span> 등급부터 사용"
+"할 수 있어요."
 
 #: templates/profile_settings.html:137 templates/profile_settings.html:180
 #: templates/profile_settings.html:249 templates/profile_settings.html:307
@@ -4745,7 +6103,9 @@ msgstr "Intro"
 msgid ""
 "Choosing an explorer is available from the <span class=\"text-"
 "primary\">%(tier)s</span> tier."
-msgstr "탐색기 선택은 <span class=\"text-primary\">%(tier)s</span> 등급부터 사용할 수 있어요."
+msgstr ""
+"탐색기 선택은 <span class=\"text-primary\">%(tier)s</span> 등급부터 사용할 "
+"수 있어요."
 
 #: templates/profile_settings.html:189
 msgid "Real-time refresh"
@@ -4755,7 +6115,8 @@ msgstr "실시간 새로고침"
 msgid ""
 "Update an address page as each block arrives, instead of reloading it every "
 "minute."
-msgstr "주소 페이지를 1분마다 다시 불러오는 대신 블록이 생성될 때마다 업데이트해요."
+msgstr ""
+"주소 페이지를 1분마다 다시 불러오는 대신 블록이 생성될 때마다 업데이트해요."
 
 #: templates/profile_settings.html:199
 msgid "Only an address connected to your account can be tracked in real time."
@@ -4783,28 +6144,36 @@ msgid ""
 "Your plan includes <span class=\"text-primary\">%(hours_text)s</span> of "
 "real-time refresh per connected address, topping up by %(minutes_text)s a "
 "week."
-msgstr "내 플랜에는 연결된 주소마다 <span class=\"text-primary\">%(hours_text)s</span>의 실시간 새로고침이 포함되며, 매주 %(minutes_text)s씩 충전돼요."
+msgstr ""
+"내 플랜에는 연결된 주소마다 <span class=\"text-primary\">%(hours_text)s</"
+"span>의 실시간 새로고침이 포함되며, 매주 %(minutes_text)s씩 충전돼요."
 
 #: templates/profile_settings.html:227
 #, python-format
 msgid ""
 "Your plan includes <span class=\"text-primary\">%(hours_text)s</span> of "
 "real-time refresh, topping up by %(minutes_text)s a week."
-msgstr "내 플랜에는 <span class=\"text-primary\">%(hours_text)s</span>의 실시간 새로고침이 포함되며, 매주 %(minutes_text)s씩 충전돼요."
+msgstr ""
+"내 플랜에는 <span class=\"text-primary\">%(hours_text)s</span>의 실시간 새로"
+"고침이 포함되며, 매주 %(minutes_text)s씩 충전돼요."
 
 #: templates/profile_settings.html:230
 #, python-format
 msgid ""
 "<a href=\"%(subscriptions_url)s\" class=\"link\">Subscribe</a> to remove the "
 "limit."
-msgstr "<a href=\"%(subscriptions_url)s\" class=\"link\">구독</a>하면 제한이 없어져요."
+msgstr ""
+"<a href=\"%(subscriptions_url)s\" class=\"link\">구독</a>하면 제한이 없어져"
+"요."
 
 #: templates/profile_settings.html:249
 #, python-format
 msgid ""
 "Real-time refresh is available from the <span class=\"text-"
 "primary\">%(tier)s</span> tier."
-msgstr "실시간 새로고침은 <span class=\"text-primary\">%(tier)s</span> 등급부터 사용할 수 있어요."
+msgstr ""
+"실시간 새로고침은 <span class=\"text-primary\">%(tier)s</span> 등급부터 사용"
+"할 수 있어요."
 
 #: templates/profile_settings.html:261
 msgid "How an address page arranges what it shows you."
@@ -4830,7 +6199,9 @@ msgstr "클래식"
 msgid ""
 "Choosing a layout is available from the <span class=\"text-"
 "primary\">%(tier)s</span> tier."
-msgstr "레이아웃 선택은 <span class=\"text-primary\">%(tier)s</span> 등급부터 사용할 수 있어요."
+msgstr ""
+"레이아웃 선택은 <span class=\"text-primary\">%(tier)s</span> 등급부터 사용할 "
+"수 있어요."
 
 #: templates/profile_settings.html:328
 msgid "Rows shown"
@@ -4840,7 +6211,9 @@ msgstr "표시할 행"
 msgid ""
 "How much of an address page opens at once. Applies to this browser only, and "
 "takes effect as you choose &mdash; there is nothing to save."
-msgstr "주소 페이지에서 한 번에 펼쳐지는 범위예요. 이 브라우저에만 적용되며 고르는 즉시 반영돼요 &mdash; 따로 저장할 필요가 없어요."
+msgstr ""
+"주소 페이지에서 한 번에 펼쳐지는 범위예요. 이 브라우저에만 적용되며 고르는 즉"
+"시 반영돼요 &mdash; 따로 저장할 필요가 없어요."
 
 #: templates/profile_settings.html:347
 msgid "All"
@@ -4854,7 +6227,9 @@ msgstr "기본값으로 초기화"
 msgid ""
 "Showing everything is slower on very large accounts &mdash; the page has to "
 "lay out every row before it will scroll."
-msgstr "아주 큰 계정에서 전체를 표시하면 느려져요 &mdash; 스크롤하기 전에 모든 행을 배치해야 하기 때문이에요."
+msgstr ""
+"아주 큰 계정에서 전체를 표시하면 느려져요 &mdash; 스크롤하기 전에 모든 행을 "
+"배치해야 하기 때문이에요."
 
 #: templates/profile_settings.html:373
 msgid ""
@@ -4868,7 +6243,8 @@ msgstr "한 번에 펼칠 행 수 선택"
 #: templates/profile_settings.html:376
 #, python-format
 msgid "Available from the <span class=\"text-primary\">%(tier)s</span> tier."
-msgstr "<span class=\"text-primary\">%(tier)s</span> 등급부터 사용할 수 있어요."
+msgstr ""
+"<span class=\"text-primary\">%(tier)s</span> 등급부터 사용할 수 있어요."
 
 #: templates/profile_watchlist.html:5
 #, python-format
@@ -4879,7 +6255,9 @@ msgstr "%(url)s에서 보유하지 않고 지켜보는 토큰."
 msgid ""
 "Prices of the assets you follow, also shown under the assets on every "
 "address and bundle page."
-msgstr "지켜보는 토큰의 가격이에요. 모든 주소 및 주소 그룹 페이지에서도 토큰 아래에 표시돼요."
+msgstr ""
+"지켜보는 토큰의 가격이에요. 모든 주소 및 주소 그룹 페이지에서도 토큰 아래에 "
+"표시돼요."
 
 #: templates/sitemap.html:3
 #, python-format
@@ -4928,7 +6306,9 @@ msgstr "이용약관"
 msgid ""
 "<a class=\"link link-hover\" href=\"%(location)s\">%(website_name)s app "
 "privacy policy</a>"
-msgstr "<a class=\"link link-hover\" href=\"%(location)s\">%(website_name)s 앱 개인정보 처리방침</a>"
+msgstr ""
+"<a class=\"link link-hover\" href=\"%(location)s\">%(website_name)s 앱 개인정"
+"보 처리방침</a>"
 
 #: templates/sitemap.html:48
 msgid "Index page"
@@ -5506,10 +6886,6 @@ msgstr "토큰별"
 msgid "By venue"
 msgstr "플랫폼별"
 
-#: templates/snippets/dynamic/toolbar.html:40
-msgid "Value"
-msgstr "가치"
-
 #: templates/snippets/dynamic/toolbar.html:41
 msgid "Holdings"
 msgstr "보유 자산"
@@ -5546,7 +6922,9 @@ msgstr "깜빡임 기준"
 msgid ""
 "With live refresh, flash a row whose value moves more than this many "
 "percent; 0 turns it off"
-msgstr "실시간 새로고침 중 가치가 이 퍼센트보다 크게 움직인 행을 깜빡여요. 0이면 꺼져요"
+msgstr ""
+"실시간 새로고침 중 가치가 이 퍼센트보다 크게 움직인 행을 깜빡여요. 0이면 꺼져"
+"요"
 
 #: templates/snippets/dynamic/toolbar.html:104
 msgid "Reset view"
@@ -5823,7 +7201,9 @@ msgstr "옵션"
 msgid ""
 "Worth amounts in %(code)s, converted from USD at the European Central Bank's "
 "rate of each transaction's day. Your currency is set in your profile."
-msgstr "가치는 %(code)s 기준이며, 각 트랜잭션 당일의 유럽중앙은행 환율로 USD에서 환산해요. 통화는 프로필에서 설정해요."
+msgstr ""
+"가치는 %(code)s 기준이며, 각 트랜잭션 당일의 유럽중앙은행 환율로 USD에서 환산"
+"해요. 통화는 프로필에서 설정해요."
 
 #: templates/snippets/taxprepare.html:72
 msgid "Worth amounts in USD. Your currency is set in your profile."
@@ -5870,13 +7250,17 @@ msgstr "날쌘 갈색 여우"
 msgid ""
 "Prove control of the address by signing a 0&nbsp;ALGO message. Nothing is "
 "sent to the blockchain and there is no fee."
-msgstr "0&nbsp;ALGO 메시지에 서명해 주소의 소유자임을 증명해요. 블록체인에는 아무것도 전송되지 않고 수수료도 없어요."
+msgstr ""
+"0&nbsp;ALGO 메시지에 서명해 주소의 소유자임을 증명해요. 블록체인에는 아무것"
+"도 전송되지 않고 수수료도 없어요."
 
 #: templates/snippets/wallet_cards.html:9
 msgid ""
 "Wallet connector failed to load. Please reload the page or use the manual "
 "transaction option below."
-msgstr "지갑 커넥터를 불러오지 못했어요. 페이지를 새로고침하거나 아래의 수동 트랜잭션 옵션을 사용해 주세요."
+msgstr ""
+"지갑 커넥터를 불러오지 못했어요. 페이지를 새로고침하거나 아래의 수동 트랜잭"
+"션 옵션을 사용해 주세요."
 
 #: templates/snippets/wallet_cards.html:20
 #: templates/snippets/wallet_signing.html:32
@@ -5921,11 +7305,14 @@ msgid ""
 "Connect a wallet you have already linked to your account and prove control "
 "by signing a 0&nbsp;ALGO message. Nothing is sent to the blockchain and "
 "there is no fee."
-msgstr "계정에 연결해 둔 지갑을 연결하고 0&nbsp;ALGO 메시지에 서명해 소유자임을 증명해요. 블록체인에는 아무것도 전송되지 않고 수수료도 없어요."
+msgstr ""
+"계정에 연결해 둔 지갑을 연결하고 0&nbsp;ALGO 메시지에 서명해 소유자임을 증명"
+"해요. 블록체인에는 아무것도 전송되지 않고 수수료도 없어요."
 
 #: templates/snippets/wallet_signing.html:21
 msgid "Wallet connector failed to load. Please reload the page and try again."
-msgstr "지갑 커넥터를 불러오지 못했어요. 페이지를 새로고침한 뒤 다시 시도해 주세요."
+msgstr ""
+"지갑 커넥터를 불러오지 못했어요. 페이지를 새로고침한 뒤 다시 시도해 주세요."
 
 #: templates/snippets/wallet_signing.html:50
 msgid "Select the account to sign in with"
@@ -6036,7 +7423,9 @@ msgid ""
 "You decided to cancel logging in to our site using one of your existing "
 "accounts. If this was a mistake, please proceed to <a "
 "href=\"%(login_url)s\">sign in</a>."
-msgstr "기존 계정으로 로그인하는 것을 취소했어요. 실수였다면 <a href=\"%(login_url)s\">로그인</a>을 진행해 주세요."
+msgstr ""
+"기존 계정으로 로그인하는 것을 취소했어요. 실수였다면 <a "
+"href=\"%(login_url)s\">로그인</a>을 진행해 주세요."
 
 #: templates/socialaccount/messages/account_connected.txt:2
 msgid "The social account has been connected."
@@ -6059,7 +7448,9 @@ msgstr "회원가입"
 msgid ""
 "You are about to use your social media account to login to %(website_url)s. "
 "As a final step, please complete the following form:"
-msgstr "소셜 미디어 계정으로 %(website_url)s에 로그인하려고 해요. 마지막으로 다음 양식을 작성해 주세요:"
+msgstr ""
+"소셜 미디어 계정으로 %(website_url)s에 로그인하려고 해요. 마지막으로 다음 양"
+"식을 작성해 주세요:"
 
 #: templates/socialaccount/snippets/provider_list.html:18
 msgid "Connect Google on the website."
@@ -6073,7 +7464,9 @@ msgstr "ASA Stats - 구독 플랜"
 msgid ""
 "ASA Stats Subscription Plans - subscribe to one of our tiers to use the ASA "
 "Stats advanced features."
-msgstr "ASA Stats 구독 플랜 - 등급 중 하나를 구독하고 ASA Stats의 고급 기능을 사용하세요."
+msgstr ""
+"ASA Stats 구독 플랜 - 등급 중 하나를 구독하고 ASA Stats의 고급 기능을 사용하"
+"세요."
 
 #: templates/subscriptions.html:8
 msgid "Subscription Plans"
@@ -6089,7 +7482,11 @@ msgid ""
 "add more bundles, address layouts, user widgets and API access. "
 "Subscriptions are paid in <strong>ASASTATS tokens</strong> and run through "
 "Subtopia's <strong>on-chain smart contracts</strong>."
-msgstr "ASA Stats 포트폴리오 트래커는 실시간 가치 평가를 포함해 무료예요. 유료 등급에서는 주소 그룹 추가, 주소 레이아웃, 사용자 위젯, API 액세스가 더해져요. 구독료는 <strong>ASASTATS 토큰</strong>으로 내며 Subtopia의 <strong>온체인 스마트 컨트랙트</strong>로 운영돼요."
+msgstr ""
+"ASA Stats 포트폴리오 트래커는 실시간 가치 평가를 포함해 무료예요. 유료 등급에"
+"서는 주소 그룹 추가, 주소 레이아웃, 사용자 위젯, API 액세스가 더해져요. 구독"
+"료는 <strong>ASASTATS 토큰</strong>으로 내며 Subtopia의 <strong>온체인 스마"
+"트 컨트랙트</strong>로 운영돼요."
 
 #: templates/subscriptions.html:12
 msgid ""
@@ -6097,7 +7494,10 @@ msgid ""
 "add more bundles, address layouts, user widgets and API access. "
 "Subscriptions are run through Subtopia's <strong>on-chain smart contracts</"
 "strong>."
-msgstr "ASA Stats 포트폴리오 트래커는 실시간 가치 평가를 포함해 무료예요. 유료 등급에서는 주소 그룹 추가, 주소 레이아웃, 사용자 위젯, API 액세스가 더해져요. 구독은 Subtopia의 <strong>온체인 스마트 컨트랙트</strong>로 운영돼요."
+msgstr ""
+"ASA Stats 포트폴리오 트래커는 실시간 가치 평가를 포함해 무료예요. 유료 등급에"
+"서는 주소 그룹 추가, 주소 레이아웃, 사용자 위젯, API 액세스가 더해져요. 구독"
+"은 Subtopia의 <strong>온체인 스마트 컨트랙트</strong>로 운영돼요."
 
 #: templates/subscriptions.html:13
 msgid "Always Free for Everyone"
@@ -6124,7 +7524,8 @@ msgstr "✅ 최대 5개 주소를 합쳐서 보기"
 msgid ""
 "✅ Consolidated portfolio view of assets across wallets, DeFi protocols, and "
 "smart contracts"
-msgstr "✅ 지갑, DeFi 프로토콜, 스마트 컨트랙트에 걸친 자산의 통합 포트폴리오 보기"
+msgstr ""
+"✅ 지갑, DeFi 프로토콜, 스마트 컨트랙트에 걸친 자산의 통합 포트폴리오 보기"
 
 #: templates/subscriptions.html:21
 msgid "✅ CSV Export transactions up to 5 addresses"
@@ -6142,7 +7543,9 @@ msgstr "✅ 모든 토큰 행에 가격 차트: 7일 시간별, 1년 일별"
 msgid ""
 "✅ Display choices: hide assets, hide small values, mask values, short "
 "totals, total in the browser tab, total without borrows, flash on big moves"
-msgstr "✅ 화면 설정: 토큰 숨기기, 소액 숨기기, 값 가리기, 합계 줄이기, 탭에 합계, 차입 제외 합계, 큰 변동 시 깜빡임"
+msgstr ""
+"✅ 화면 설정: 토큰 숨기기, 소액 숨기기, 값 가리기, 합계 줄이기, 탭에 합계, 차"
+"입 제외 합계, 큰 변동 시 깜빡임"
 
 #: templates/subscriptions.html:25
 msgid "✅ Free price history API: daily candles for the last 30 days, no key"
@@ -6182,7 +7585,9 @@ msgstr "❌ API 키 없음, 고급 사용자 위젯 없음"
 msgid ""
 "Try it now → <a href=\"%(website_url)s\" target=\"_blank\" rel=\"noopener\" "
 "title=\"Go to the ASA Stats index page\">Launch Dashboard</a>"
-msgstr "지금 사용해 보세요 → <a href=\"%(website_url)s\" target=\"_blank\" rel=\"noopener\" title=\"Go to the ASA Stats index page\">대시보드 열기</a>"
+msgstr ""
+"지금 사용해 보세요 → <a href=\"%(website_url)s\" target=\"_blank\" "
+"rel=\"noopener\" title=\"Go to the ASA Stats index page\">대시보드 열기</a>"
 
 #: templates/subscriptions.html:36
 msgid "Subscription Tiers"
@@ -6192,13 +7597,16 @@ msgstr "구독 등급"
 msgid ""
 "All subscription payments are made in ASASTATS (token ID: 393537671) and "
 "processed via <strong>Subtopia smart contracts</strong>."
-msgstr "모든 구독료는 ASASTATS(토큰 ID: 393537671)로 내며 <strong>Subtopia 스마트 컨트랙트</strong>로 처리돼요."
+msgstr ""
+"모든 구독료는 ASASTATS(토큰 ID: 393537671)로 내며 <strong>Subtopia 스마트 컨"
+"트랙트</strong>로 처리돼요."
 
 #: templates/subscriptions.html:38
 msgid ""
 "Your subscription is recorded <strong>on chain</strong>, and it sets which "
 "features you can use."
-msgstr "구독은 <strong>온체인</strong>에 기록되며, 사용할 수 있는 기능을 정해요."
+msgstr ""
+"구독은 <strong>온체인</strong>에 기록되며, 사용할 수 있는 기능을 정해요."
 
 #: templates/subscriptions.html:40
 msgid "How Subscriptions Work (Under the Hood)"
@@ -6497,7 +7905,9 @@ msgstr "과거 데이터 위젯: 그룹 내 최대 5개 주소"
 msgid ""
 "Profit and loss widget: up to 5 addresses, MVE, chart, LP analytics, NFTs in "
 "or out of the totals, drawdown and concentration"
-msgstr "손익 위젯: 최대 5개 주소, MVE, 차트, LP 분석, NFT 합계 포함 여부, 낙폭과 집중도"
+msgstr ""
+"손익 위젯: 최대 5개 주소, MVE, 차트, LP 분석, NFT 합계 포함 여부, 낙폭과 집중"
+"도"
 
 #: templates/subscriptions.html:179
 msgid "Server API keys that don't expire: 2"
@@ -6620,7 +8030,9 @@ msgid ""
 "From %(start)s, an address you have authorized on your profile gets the same "
 "permission as a subscription while it holds the amounts below. Nothing is "
 "locked."
-msgstr "%(start)s부터 프로필에서 인증한 주소가 아래 수량을 보유하는 동안 구독과 같은 퍼미션을 받아요. 아무것도 잠기지 않아요."
+msgstr ""
+"%(start)s부터 프로필에서 인증한 주소가 아래 수량을 보유하는 동안 구독과 같은 "
+"퍼미션을 받아요. 아무것도 잠기지 않아요."
 
 #: templates/subscriptions.html:264
 msgid "Permission equal to"
@@ -6644,7 +8056,9 @@ msgstr "%(pool)s + 약 %(pool_algo)s"
 msgid ""
 "<strong>No wait in the first week.</strong> A holding that already exists, "
 "or that starts by %(last_no_wait_day)s (UTC), counts immediately."
-msgstr "<strong>첫 주에는 대기 기간이 없어요.</strong> 이미 있는 보유나 %(last_no_wait_day)s(UTC)까지 시작한 보유는 바로 인정돼요."
+msgstr ""
+"<strong>첫 주에는 대기 기간이 없어요.</strong> 이미 있는 보유나 "
+"%(last_no_wait_day)s(UTC)까지 시작한 보유는 바로 인정돼요."
 
 #: templates/subscriptions.html:282
 #, python-format
@@ -6656,20 +8070,27 @@ msgid_plural ""
 "<strong>%(waiting_days)s days after that.</strong> A holding that starts "
 "later gives its permission after %(waiting_days)s days without falling below "
 "the amount."
-msgstr[0] "<strong>그 이후에는 %(waiting_days)s일.</strong> 그 뒤에 시작한 보유는 수량 아래로 떨어지지 않고 %(waiting_days)s일이 지나면 퍼미션을 받아요."
+msgstr[0] ""
+"<strong>그 이후에는 %(waiting_days)s일.</strong> 그 뒤에 시작한 보유는 수량 "
+"아래로 떨어지지 않고 %(waiting_days)s일이 지나면 퍼미션을 받아요."
 
 #: templates/subscriptions.html:283
 msgid ""
 "<strong>Falling below the amount</strong> ends the permission and restarts "
 "the wait."
-msgstr "<strong>수량 아래로 떨어지면</strong> 퍼미션이 끝나고 대기 기간이 다시 시작돼요."
+msgstr ""
+"<strong>수량 아래로 떨어지면</strong> 퍼미션이 끝나고 대기 기간이 다시 시작돼"
+"요."
 
 #: templates/subscriptions.html:284
 msgid ""
 "<strong>Pools that count</strong> are the ALGO/ASASTATS pools on Pact and "
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
 "tokens in a Tinyman farm or another contract do not count."
-msgstr "<strong>인정되는 풀</strong>은 Pact와 Tinyman v2의 ALGO/ASASTATS 풀이며, LP 토큰이 지갑에 있거나 Pact 팜에 스테이킹되어 있어야 해요. Tinyman 팜이나 다른 컨트랙트에 있는 LP 토큰은 인정되지 않아요."
+msgstr ""
+"<strong>인정되는 풀</strong>은 Pact와 Tinyman v2의 ALGO/ASASTATS 풀이며, LP "
+"토큰이 지갑에 있거나 Pact 팜에 스테이킹되어 있어야 해요. Tinyman 팜이나 다른 "
+"컨트랙트에 있는 LP 토큰은 인정되지 않아요."
 
 #: templates/subscriptions.html:285
 #, python-format
@@ -6680,13 +8101,20 @@ msgid ""
 "price rise, and that does not change what we count. If the pool price has "
 "moved when you deposit, the ASASTATS and ALGO you need will differ from the "
 "table."
-msgstr "<strong>풀 안의 수량</strong>은 ALGO당 %(reference_price)s ASASTATS 비율로 계산해요. 이 비율은 시장을 따르지 않으며, 이미 보유한 포지션에 대해 낮추지 않아요. 가격이 오른 뒤에는 풀 화면에 토큰이 더 적게 보일 수 있지만, 저희가 계산하는 양은 바뀌지 않아요. 예치할 때 풀 가격이 움직였다면 필요한 ASASTATS와 ALGO는 표와 달라요."
+msgstr ""
+"<strong>풀 안의 수량</strong>은 ALGO당 %(reference_price)s ASASTATS 비율로 계"
+"산해요. 이 비율은 시장을 따르지 않으며, 이미 보유한 포지션에 대해 낮추지 않아"
+"요. 가격이 오른 뒤에는 풀 화면에 토큰이 더 적게 보일 수 있지만, 저희가 계산하"
+"는 양은 바뀌지 않아요. 예치할 때 풀 가격이 움직였다면 필요한 ASASTATS와 ALGO"
+"는 표와 달라요."
 
 #: templates/subscriptions.html:286
 msgid ""
 "<strong>All your verified addresses</strong> on one account are added "
 "together, and each address counts for one account only."
-msgstr "한 계정의 <strong>모든 인증된 주소</strong>는 합산되며, 각 주소는 한 계정에만 인정돼요."
+msgstr ""
+"한 계정의 <strong>모든 인증된 주소</strong>는 합산되며, 각 주소는 한 계정에"
+"만 인정돼요."
 
 #: templates/subscriptions.html:287
 msgid ""
@@ -6698,7 +8126,9 @@ msgstr "구독과 보유는 합산되지 않아요. 둘 중 높은 쪽이 적용
 msgid ""
 "We may change these amounts for a valid reason, with at least 90 days' "
 "notice. Holding ASASTATS gives access to this service and nothing else."
-msgstr "정당한 사유가 있으면 최소 90일 전에 알리고 이 수량을 바꿀 수 있어요. ASASTATS 보유로 얻는 것은 이 서비스 이용 권한뿐이며, 그 밖의 것은 없어요."
+msgstr ""
+"정당한 사유가 있으면 최소 90일 전에 알리고 이 수량을 바꿀 수 있어요. "
+"ASASTATS 보유로 얻는 것은 이 서비스 이용 권한뿐이며, 그 밖의 것은 없어요."
 
 #: templates/terms.html:3 templates/terms.html:8
 msgid "Terms of use"
@@ -6718,14 +8148,20 @@ msgid ""
 "By accessing this web site, you are agreeing to be bound by the ASA Stats "
 "Terms of use, all applicable laws and regulations, and agree that you are "
 "responsible for compliance with any applicable local laws."
-msgstr "이 웹사이트에 접속하면 ASA Stats 이용약관과 적용되는 모든 법령을 따르기로 동의하며, 적용되는 현지 법률을 준수할 책임이 본인에게 있음에 동의하는 것으로 간주됩니다."
+msgstr ""
+"이 웹사이트에 접속하면 ASA Stats 이용약관과 적용되는 모든 법령을 따르기로 동"
+"의하며, 적용되는 현지 법률을 준수할 책임이 본인에게 있음에 동의하는 것으로 간"
+"주됩니다."
 
 #: templates/terms.html:15
 msgid ""
 "If you do not agree with any of these terms, you are prohibited from using "
 "or accessing this site. The materials contained in this web site are "
 "protected by applicable copyright and trade mark law."
-msgstr "이 약관 중 어느 하나라도 동의하지 않는다면 이 사이트를 이용하거나 접속할 수 없습니다. 이 웹사이트에 포함된 자료는 적용되는 저작권법과 상표법으로 보호됩니다."
+msgstr ""
+"이 약관 중 어느 하나라도 동의하지 않는다면 이 사이트를 이용하거나 접속할 수 "
+"없습니다. 이 웹사이트에 포함된 자료는 적용되는 저작권법과 상표법으로 보호됩니"
+"다."
 
 #: templates/terms.html:20
 msgid ""
@@ -6733,20 +8169,28 @@ msgid ""
 "is\". ASA Stats makes no warranties, expressed or implied, and hereby "
 "disclaims and negates all other warranties or non-infringement of "
 "intellectual property or other violation of rights."
-msgstr "www.asastats.com 웹사이트의 자료와 서비스는 “있는 그대로” 제공됩니다. ASA Stats는 명시적이든 묵시적이든 어떠한 보증도 하지 않으며, 지식재산권 비침해 또는 그 밖의 권리 침해에 관한 보증을 포함한 다른 모든 보증을 이로써 부인하고 무효로 합니다."
+msgstr ""
+"www.asastats.com 웹사이트의 자료와 서비스는 “있는 그대로” 제공됩니다. ASA "
+"Stats는 명시적이든 묵시적이든 어떠한 보증도 하지 않으며, 지식재산권 비침해 또"
+"는 그 밖의 권리 침해에 관한 보증을 포함한 다른 모든 보증을 이로써 부인하고 무"
+"효로 합니다."
 
 #: templates/terms.html:21
 msgid ""
 "Further, ASA Stats does not warrant or make any representations concerning "
 "the accuracy, likely results, or reliability of the use of the materials on "
 "this web site or otherwise relating to such materials."
-msgstr "또한 ASA Stats는 이 웹사이트 자료 이용의 정확성, 예상되는 결과, 신뢰성, 또는 그 밖에 해당 자료와 관련된 사항에 대해 보증하거나 진술하지 않습니다."
+msgstr ""
+"또한 ASA Stats는 이 웹사이트 자료 이용의 정확성, 예상되는 결과, 신뢰성, 또는 "
+"그 밖에 해당 자료와 관련된 사항에 대해 보증하거나 진술하지 않습니다."
 
 #: templates/terms.html:22
 msgid ""
 "ASA Stats may disable your user ID and password in www.asastats.com sole "
 "discretion without notice or explanation."
-msgstr "ASA Stats는 www.asastats.com의 단독 재량에 따라 통지나 설명 없이 사용자 ID와 비밀번호를 비활성화할 수 있습니다."
+msgstr ""
+"ASA Stats는 www.asastats.com의 단독 재량에 따라 통지나 설명 없이 사용자 ID와 "
+"비밀번호를 비활성화할 수 있습니다."
 
 #: templates/terms.html:25
 msgid "Restrictions"
@@ -6756,34 +8200,45 @@ msgstr "제한 사항"
 msgid ""
 "You are specifically restricted from using www.asastats.com in any way that "
 "is or may be damaging to ASA Stats."
-msgstr "ASA Stats에 피해를 주거나 줄 수 있는 방식으로 www.asastats.com을 이용하는 것은 명시적으로 금지됩니다."
+msgstr ""
+"ASA Stats에 피해를 주거나 줄 수 있는 방식으로 www.asastats.com을 이용하는 것"
+"은 명시적으로 금지됩니다."
 
 #: templates/terms.html:28
 msgid ""
 "You are specifically restricted from using www.asastats.com contrary to "
 "applicable laws and regulations, or in any way may cause harm to ASA Stats, "
 "or to any person or business entity."
-msgstr "적용되는 법령에 반하여 www.asastats.com을 이용하거나, ASA Stats 또는 어떠한 개인이나 사업체에 해를 끼칠 수 있는 방식으로 이용하는 것은 명시적으로 금지됩니다."
+msgstr ""
+"적용되는 법령에 반하여 www.asastats.com을 이용하거나, ASA Stats 또는 어떠한 "
+"개인이나 사업체에 해를 끼칠 수 있는 방식으로 이용하는 것은 명시적으로 금지됩"
+"니다."
 
 #: templates/terms.html:29
 msgid ""
 "You are specifically restricted from engaging in any data mining, data "
 "harvesting, data extracting or any other similar activity in relation to ASA "
 "Stats."
-msgstr "ASA Stats와 관련된 데이터 마이닝, 데이터 수집, 데이터 추출 또는 그 밖의 유사한 활동은 명시적으로 금지됩니다."
+msgstr ""
+"ASA Stats와 관련된 데이터 마이닝, 데이터 수집, 데이터 추출 또는 그 밖의 유사"
+"한 활동은 명시적으로 금지됩니다."
 
 #: templates/terms.html:30
 msgid ""
 "Certain areas of this website are restricted from being access by you and "
 "may further restrict access by you to any areas of this website, at any "
 "time, in absolute discretion."
-msgstr "이 웹사이트의 일부 영역은 접근이 제한되어 있으며, 저희는 전적인 재량에 따라 언제든지 이 웹사이트의 어느 영역에 대한 접근이든 추가로 제한할 수 있습니다."
+msgstr ""
+"이 웹사이트의 일부 영역은 접근이 제한되어 있으며, 저희는 전적인 재량에 따라 "
+"언제든지 이 웹사이트의 어느 영역에 대한 접근이든 추가로 제한할 수 있습니다."
 
 #: templates/terms.html:31
 msgid ""
 "Any user ID and password you may have for www.asastats.com are confidential "
 "and you must maintain confidentiality as well."
-msgstr "www.asastats.com의 사용자 ID와 비밀번호는 기밀이며, 본인도 그 기밀을 유지해야 합니다."
+msgstr ""
+"www.asastats.com의 사용자 ID와 비밀번호는 기밀이며, 본인도 그 기밀을 유지해"
+"야 합니다."
 
 #: templates/terms.html:34
 msgid "Termination"
@@ -6795,7 +8250,10 @@ msgid ""
 "or ASA Stats. You may terminate these Terms of use at any time by "
 "deactivating your account from your profile page if you no longer wish to "
 "use our services."
-msgstr "이 이용약관은 사용자 또는 ASA Stats 중 어느 한쪽이 해지하기 전까지 유효합니다. 더 이상 서비스를 이용하고 싶지 않다면 프로필 페이지에서 계정을 비활성화하여 언제든지 이 이용약관을 해지할 수 있습니다."
+msgstr ""
+"이 이용약관은 사용자 또는 ASA Stats 중 어느 한쪽이 해지하기 전까지 유효합니"
+"다. 더 이상 서비스를 이용하고 싶지 않다면 프로필 페이지에서 계정을 비활성화하"
+"여 언제든지 이 이용약관을 해지할 수 있습니다."
 
 #: templates/terms.html:39
 msgid "Changes to this Terms of use"
@@ -6806,7 +8264,10 @@ msgid ""
 "These Terms of use are effective as of December 27th, 2024 and will remain "
 "in effect except with respect to any changes in their provisions in the "
 "future, which will be in effect immediately after being posted on this page."
-msgstr "이 이용약관은 2024년 12월 27일부터 효력이 있으며, 향후 조항이 변경되는 경우를 제외하고 계속 효력을 유지합니다. 변경 사항은 이 페이지에 게시된 직후부터 효력이 발생합니다."
+msgstr ""
+"이 이용약관은 2024년 12월 27일부터 효력이 있으며, 향후 조항이 변경되는 경우"
+"를 제외하고 계속 효력을 유지합니다. 변경 사항은 이 페이지에 게시된 직후부터 "
+"효력이 발생합니다."
 
 #: templates/terms.html:42
 msgid ""
@@ -6815,13 +8276,19 @@ msgid ""
 "asastats.com website after we post any modifications to the Terms of use on "
 "this page will constitute your acknowledgment of the modifications and your "
 "consent to abide and be bound by the modified Terms of use."
-msgstr "저희는 언제든지 이용약관을 업데이트하거나 변경할 권리를 보유하므로, 이 페이지를 주기적으로 확인해 주십시오. 이용약관의 변경 사항을 이 페이지에 게시한 후에도 www.asastats.com 웹사이트를 계속 이용하면 변경 사항을 인정하고 변경된 이용약관을 준수하며 이에 구속되는 데 동의한 것으로 간주됩니다."
+msgstr ""
+"저희는 언제든지 이용약관을 업데이트하거나 변경할 권리를 보유하므로, 이 페이지"
+"를 주기적으로 확인해 주십시오. 이용약관의 변경 사항을 이 페이지에 게시한 후에"
+"도 www.asastats.com 웹사이트를 계속 이용하면 변경 사항을 인정하고 변경된 이용"
+"약관을 준수하며 이에 구속되는 데 동의한 것으로 간주됩니다."
 
 #: templates/terms.html:43
 msgid ""
 "If we make any material changes to these Terms of use, we will notify you by "
 "placing a prominent notice on the website."
-msgstr "이 이용약관에 중요한 변경이 있으면 웹사이트에 눈에 띄는 공지를 게시하여 알려 드립니다."
+msgstr ""
+"이 이용약관에 중요한 변경이 있으면 웹사이트에 눈에 띄는 공지를 게시하여 알려 "
+"드립니다."
 
 #: templates/terms.html:48
 msgid ""
@@ -6830,7 +8297,12 @@ msgid ""
 "class=\"link\" href=\"https://discord.gg/Vjx7w7pAC7\">Discord</a>, <a "
 "class=\"link\" href=\"https://x.com/asastatscom\">X</a>, and <a "
 "class=\"link\" href=\"https://www.reddit.com/r/asastats\">Reddit</a>)."
-msgstr "이 이용약관에 대해 질문이나 제안이 있으면 ASA Stats 커뮤니티 채널(<a class=\"link\" href=\"https://discord.gg/Vjx7w7pAC7\">Discord</a>, <a class=\"link\" href=\"https://x.com/asastatscom\">X</a>, <a class=\"link\" href=\"https://www.reddit.com/r/asastats\">Reddit</a>)에서 언제든지 문의해 주십시오."
+msgstr ""
+"이 이용약관에 대해 질문이나 제안이 있으면 ASA Stats 커뮤니티 채널(<a "
+"class=\"link\" href=\"https://discord.gg/Vjx7w7pAC7\">Discord</a>, <a "
+"class=\"link\" href=\"https://x.com/asastatscom\">X</a>, <a class=\"link\" "
+"href=\"https://www.reddit.com/r/asastats\">Reddit</a>)에서 언제든지 문의해 주"
+"십시오."
 
 #: templates/tokenomics.html:8
 msgid "ASA Stats - Token metrics page"
@@ -6869,7 +8341,10 @@ msgid ""
 "ASASTATS is the utility token that powers the ASA Stats platform. It enables "
 "access to premium services, participation in governance, and serves as a "
 "mechanism to reward contributors, developers, and liquidity providers."
-msgstr "ASASTATS는 ASA Stats 플랫폼을 움직이는 유틸리티 토큰이에요. 프리미엄 서비스 이용과 거버넌스 참여를 가능하게 하며, 기여자, 개발자, 유동성 공급자에게 보상하는 수단이기도 해요."
+msgstr ""
+"ASASTATS는 ASA Stats 플랫폼을 움직이는 유틸리티 토큰이에요. 프리미엄 서비스 "
+"이용과 거버넌스 참여를 가능하게 하며, 기여자, 개발자, 유동성 공급자에게 보상"
+"하는 수단이기도 해요."
 
 #: templates/tokenomics.html:28
 msgid "Token Utility"
@@ -6898,7 +8373,8 @@ msgstr "고급 API 엔드포인트와 위젯 게시를 위한 <strong>개발자 
 msgid ""
 "<strong>Reward distribution</strong> for bug bounties, feature suggestions, "
 "and community initiatives"
-msgstr "버그 바운티, 기능 제안, 커뮤니티 활동에 대한 <strong>보상 분배</strong>"
+msgstr ""
+"버그 바운티, 기능 제안, 커뮤니티 활동에 대한 <strong>보상 분배</strong>"
 
 #: templates/tokenomics.html:36
 msgid "<strong>Liquidity incentives</strong> for ASASTATS trading pairs"
@@ -6985,7 +8461,9 @@ msgstr "ASA Stats 투명성 보고서"
 msgid ""
 "Every transfer in and out of any pool in the pre-DAO phase is conducted by "
 "the Team and listed in the Team's monthly financial/transparency reports."
-msgstr "DAO 이전 단계에서는 모든 풀의 입출금을 팀이 수행하며, 팀의 월간 재무/투명성 보고서에 기재해요."
+msgstr ""
+"DAO 이전 단계에서는 모든 풀의 입출금을 팀이 수행하며, 팀의 월간 재무/투명성 "
+"보고서에 기재해요."
 
 #: templates/tokenomics.html:94
 msgid "Download ASA Stats Transparency Reports:"
@@ -7011,19 +8489,26 @@ msgid ""
 "below. Algorand assets other than ALGO, USDC and a few majors are named by "
 "ASA ID (such as A13OCV6K) so CoinTracking cannot mistake them for other "
 "coins; the assets file in the archive lists each one"
-msgstr "CoinTracking: 가져올 때 시간대를 UTC로 선택하고, CoinTracking 계정 통화를 아래 가치 표시 통화와 같게 맞춰 주세요. ALGO, USDC와 일부 주요 토큰을 제외한 Algorand 토큰은 CoinTracking이 다른 코인과 혼동하지 않도록 ASA ID(예: A13OCV6K)로 이름을 붙여요. 압축 파일 안의 토큰 파일에 각각의 목록이 있어요"
+msgstr ""
+"CoinTracking: 가져올 때 시간대를 UTC로 선택하고, CoinTracking 계정 통화를 아"
+"래 가치 표시 통화와 같게 맞춰 주세요. ALGO, USDC와 일부 주요 토큰을 제외한 "
+"Algorand 토큰은 CoinTracking이 다른 코인과 혼동하지 않도록 ASA ID(예: "
+"A13OCV6K)로 이름을 붙여요. 압축 파일 안의 토큰 파일에 각각의 목록이 있어요"
 
 #: utils/constants/tax.py:22
 msgid ""
 "Select to calculate fiat values concerning available asset AMM liquidity at "
 "that time or leave it unselected for applying asset price per unit only"
-msgstr "선택하면 그 시점에 이용 가능한 토큰의 AMM 유동성을 고려해 법정화폐 가치를 계산하고, 선택하지 않으면 단위당 가격만 적용해요"
+msgstr ""
+"선택하면 그 시점에 이용 가능한 토큰의 AMM 유동성을 고려해 법정화폐 가치를 계"
+"산하고, 선택하지 않으면 단위당 가격만 적용해요"
 
 #: utils/constants/tax.py:26
 msgid ""
 "Select to add an additional CSV file to archive with only non-zero entries "
 "(in USD)"
-msgstr "선택하면 0이 아닌 항목만(USD 기준) 담은 CSV 파일을 압축 파일에 추가해요"
+msgstr ""
+"선택하면 0이 아닌 항목만(USD 기준) 담은 CSV 파일을 압축 파일에 추가해요"
 
 #: utils/constants/tax.py:32
 msgid "No grouping"
@@ -7043,7 +8528,10 @@ msgid ""
 "own, and rewards, airdrops and other income that only arrive, become one row "
 "per week or month for each kind and asset. Trades and pool moves are never "
 "grouped."
-msgstr "행마다 요금을 받는 세금 소프트웨어를 위해 행 수를 줄여요: 따로 낸 네트워크 수수료와, 들어오기만 하는 보상, 에어드롭, 기타 수입을 종류와 토큰별로 주 또는 월마다 한 행으로 묶어요. 거래와 풀 이동은 절대 묶지 않아요."
+msgstr ""
+"행마다 요금을 받는 세금 소프트웨어를 위해 행 수를 줄여요: 따로 낸 네트워크 수"
+"수료와, 들어오기만 하는 보상, 에어드롭, 기타 수입을 종류와 토큰별로 주 또는 "
+"월마다 한 행으로 묶어요. 거래와 풀 이동은 절대 묶지 않아요."
 
 #: utils/constants/tax.py:44
 msgid ""
@@ -7051,13 +8539,19 @@ msgid ""
 "address fetches its whole history from the blockchain; later reports use the "
 "stored data. You can leave this page: when the report is ready, this page "
 "and the CSV export button on the address page offer the download."
-msgstr "몇 분에서 몇 시간까지 걸릴 수 있어요. 주소의 첫 보고서는 블록체인에서 전체 기록을 가져오고, 이후 보고서는 저장된 데이터를 써요. 이 페이지를 떠나도 괜찮아요. 보고서가 준비되면 이 페이지와 주소 페이지의 CSV 내보내기 버튼에서 다운로드할 수 있어요."
+msgstr ""
+"몇 분에서 몇 시간까지 걸릴 수 있어요. 주소의 첫 보고서는 블록체인에서 전체 기"
+"록을 가져오고, 이후 보고서는 저장된 데이터를 써요. 이 페이지를 떠나도 괜찮아"
+"요. 보고서가 준비되면 이 페이지와 주소 페이지의 CSV 내보내기 버튼에서 다운로"
+"드할 수 있어요."
 
 #: utils/constants/tax.py:50
 msgid ""
 "The report could not be cancelled; it may have just finished. Reload this "
 "page."
-msgstr "보고서를 취소하지 못했어요. 방금 완료됐을 수 있어요. 이 페이지를 새로고침해 주세요."
+msgstr ""
+"보고서를 취소하지 못했어요. 방금 완료됐을 수 있어요. 이 페이지를 새로고침해 "
+"주세요."
 
 #: utils/constants/tax.py:53
 msgid ""
@@ -7074,10 +8568,15 @@ msgid ""
 "(*) All the ASA Stats Governors' addresses and a few hundred other addresses "
 "are prefetched and tested during the development.\n"
 msgstr ""
-"이 과정에서는 주소의 모든 트랜잭션을 가져와 엔진에서 처리해요. 주소의 첫 요청은 관련 트랜잭션을 모두 블록체인에서 가져오기 때문에 가장 오래 걸려요. 반면 이후 요청은 캐시된 데이터를 쓰며, 실제 처리는 엔진의 평가뿐이에요. (*)\n"
-"전체 과정은 주소의 첫 요청인지, 주소의 트랜잭션 양, 엔진 대기열에 있는 주소 수에 따라 몇 분에서 몇 시간까지 걸릴 수 있어요.\n"
-"보고서가 준비되는 대로 이 페이지와 주소 페이지의 CSV 내보내기 버튼에서 다운로드할 수 있어요.\n"
-"(*) 모든 ASA Stats 거버너의 주소와 다른 수백 개의 주소는 개발 중에 미리 가져와 테스트했어요.\n"
+"이 과정에서는 주소의 모든 트랜잭션을 가져와 엔진에서 처리해요. 주소의 첫 요청"
+"은 관련 트랜잭션을 모두 블록체인에서 가져오기 때문에 가장 오래 걸려요. 반면 "
+"이후 요청은 캐시된 데이터를 쓰며, 실제 처리는 엔진의 평가뿐이에요. (*)\n"
+"전체 과정은 주소의 첫 요청인지, 주소의 트랜잭션 양, 엔진 대기열에 있는 주소 "
+"수에 따라 몇 분에서 몇 시간까지 걸릴 수 있어요.\n"
+"보고서가 준비되는 대로 이 페이지와 주소 페이지의 CSV 내보내기 버튼에서 다운로"
+"드할 수 있어요.\n"
+"(*) 모든 ASA Stats 거버너의 주소와 다른 수백 개의 주소는 개발 중에 미리 가져"
+"와 테스트했어요.\n"
 
 #: utils/constants/users.py:40
 msgid "Server keys come with Professional and Cluster subscriptions."
@@ -7089,7 +8588,9 @@ msgid ""
 "Your subscription allows %(limit)s server key. Revoke it to create another."
 msgid_plural ""
 "Your subscription allows %(limit)s server keys. Revoke one to create another."
-msgstr[0] "구독으로 쓸 수 있는 서버 키는 %(limit)s개예요. 새 키를 만들려면 하나를 폐기해 주세요."
+msgstr[0] ""
+"구독으로 쓸 수 있는 서버 키는 %(limit)s개예요. 새 키를 만들려면 하나를 폐기"
+"해 주세요."
 
 #: utils/constants/users.py:46
 msgid "Give the key a name, so you can tell it apart later."
@@ -7159,7 +8660,9 @@ msgstr "주소 그룹 이름을 찾을 수 없어요!"
 msgid ""
 "A bundle of more than {} addresses can be viewed by its owner, or by anyone "
 "once the owner makes it public."
-msgstr "주소가 {}개를 넘는 주소 그룹은 소유자만 볼 수 있으며, 소유자가 공개하면 누구나 볼 수 있어요."
+msgstr ""
+"주소가 {}개를 넘는 주소 그룹은 소유자만 볼 수 있으며, 소유자가 공개하면 누구"
+"나 볼 수 있어요."
 
 #: utils/constants/users.py:112
 msgid "Bundle name has been deleted"
@@ -7169,7 +8672,9 @@ msgstr "주소 그룹 이름을 삭제했어요"
 msgid ""
 "Decrease number of bundle names and/or their size to fit your <a href='/"
 "subscriptions/' target='_blank' rel='noopener'>subscription tier</a>."
-msgstr "<a href='/subscriptions/' target='_blank' rel='noopener'>구독 등급</a>에 맞도록 주소 그룹 이름 수나 크기를 줄여 주세요."
+msgstr ""
+"<a href='/subscriptions/' target='_blank' rel='noopener'>구독 등급</a>에 맞도"
+"록 주소 그룹 이름 수나 크기를 줄여 주세요."
 
 #: utils/constants/users.py:120
 msgid ""
