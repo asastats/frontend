@@ -211,7 +211,7 @@ msgstr "%(address)s je u redu za obradu!"
 #: core/templatetags/core_extras.py:170
 #, python-format
 msgid "Go to %(name)s application"
-msgstr ""
+msgstr "Idi na aplikaciju %(name)s"
 
 #: core/templatetags/core_extras.py:544
 #: templates/snippets/dynamic/livelog.html:18
@@ -278,127 +278,127 @@ msgstr "Postavka pametnog usmjerivača je spremljena."
 
 #: languages/engine_msgids.py:11
 msgid "ALGO page on CoinMarketCap"
-msgstr ""
+msgstr "Stranica ALGO-a na CoinMarketCapu"
 
 #: languages/engine_msgids.py:12
 msgid "ALGO page on DEX Screener"
-msgstr ""
+msgstr "Stranica ALGO-a na DEX Screeneru"
 
 #: languages/engine_msgids.py:13
 msgid "ALGO page on Haystack Screener"
-msgstr ""
+msgstr "Stranica ALGO-a na Haystack Screeneru"
 
 #: languages/engine_msgids.py:14
 msgid "ALGO page on Live Coin Watch"
-msgstr ""
+msgstr "Stranica ALGO-a na Live Coin Watchu"
 
 #: languages/engine_msgids.py:15
 msgid "Added"
-msgstr ""
+msgstr "Dodano"
 
 #: languages/engine_msgids.py:16
 msgid "AlgoDAO staking"
-msgstr ""
+msgstr "AlgoDAO staking"
 
 #: languages/engine_msgids.py:17
 msgid "AlgoFund farming"
-msgstr ""
+msgstr "AlgoFund farming"
 
 #: languages/engine_msgids.py:18
 msgid "AlgoFund staking"
-msgstr ""
+msgstr "AlgoFund staking"
 
 #: languages/engine_msgids.py:19
 msgid "AlgoRai deposit"
-msgstr ""
+msgstr "AlgoRai polog"
 
 #: languages/engine_msgids.py:20
 msgid "AlgoRai withdrawal"
-msgstr ""
+msgstr "AlgoRai povlačenje"
 
 #: languages/engine_msgids.py:21
 msgid "Algodex escrows fee"
-msgstr ""
+msgstr "Algodex naknada za escrowe"
 
 #: languages/engine_msgids.py:22
 msgid "Algodex limit orders"
-msgstr ""
+msgstr "Algodex limitni nalozi"
 
 #: languages/engine_msgids.py:23
 msgid "Algofi Algorand Governance"
-msgstr ""
+msgstr "Algofi Algorand upravljanje"
 
 #: languages/engine_msgids.py:24
 msgid "Algofi farm"
-msgstr ""
+msgstr "Algofi farma"
 
 #: languages/engine_msgids.py:25
 msgid "Algofi govern"
-msgstr ""
+msgstr "Algofi upravljanje"
 
 #: languages/engine_msgids.py:26
 msgid "Algofi lend"
-msgstr ""
+msgstr "Algofi posuđivanje"
 
 #: languages/engine_msgids.py:27
 msgid "Algofi stability"
-msgstr ""
+msgstr "Algofi stabilnost"
 
 #: languages/engine_msgids.py:28
 msgid "Algofi staking"
-msgstr ""
+msgstr "Algofi staking"
 
 #: languages/engine_msgids.py:29
 msgid "Algofi v2 farm"
-msgstr ""
+msgstr "Algofi v2 farma"
 
 #: languages/engine_msgids.py:30
 msgid "Algofi v2 lend"
-msgstr ""
+msgstr "Algofi v2 posuđivanje"
 
 #: languages/engine_msgids.py:31
 msgid "Algofi v2 staking"
-msgstr ""
+msgstr "Algofi v2 staking"
 
 #: languages/engine_msgids.py:32
 msgid "Algofi v2 vault"
-msgstr ""
+msgstr "Algofi v2 trezor"
 
 #: languages/engine_msgids.py:33
 msgid "Algofi vault"
-msgstr ""
+msgstr "Algofi trezor"
 
 #: languages/engine_msgids.py:34
 msgid "Algorand Foundation Governance"
-msgstr ""
+msgstr "Algorand Foundation upravljanje"
 
 #: languages/engine_msgids.py:35
 msgid "Allbridge liquidity"
-msgstr ""
+msgstr "Allbridge likvidnost"
 
 #: languages/engine_msgids.py:36
 msgid "Alpha Arcade buy"
-msgstr ""
+msgstr "Alpha Arcade kupnja"
 
 #: languages/engine_msgids.py:37
 msgid "Alpha Arcade escrows fee"
-msgstr ""
+msgstr "Alpha Arcade naknada za escrowe"
 
 #: languages/engine_msgids.py:38
 msgid "Alpha Arcade market"
-msgstr ""
+msgstr "Alpha Arcade tržište"
 
 #: languages/engine_msgids.py:39
 msgid "Alpha Arcade sell"
-msgstr ""
+msgstr "Alpha Arcade prodaja"
 
 #: languages/engine_msgids.py:40
 msgid "Alpha Arcade stake"
-msgstr ""
+msgstr "Alpha Arcade staking"
 
 #: languages/engine_msgids.py:41
 msgid "Alpha Arcade winning"
-msgstr ""
+msgstr "Alpha Arcade dobitak"
 
 #: languages/engine_msgids.py:42 templates/holders.html:38
 #: templates/tokenomics.html:47
@@ -407,424 +407,424 @@ msgstr "Iznos"
 
 #: languages/engine_msgids.py:43
 msgid "Available"
-msgstr ""
+msgstr "Dostupno"
 
 #: languages/engine_msgids.py:44
 msgid "Bid"
-msgstr ""
+msgstr "Ponuda"
 
 #: languages/engine_msgids.py:45
 #, python-brace-format
 msgid "Bid on {0}"
-msgstr ""
+msgstr "Ponuda za {0}"
 
 #: languages/engine_msgids.py:46
 msgid "Borrowed"
-msgstr ""
+msgstr "Posuđeno"
 
 #: languages/engine_msgids.py:47
 msgid "Cables escrows fee"
-msgstr ""
+msgstr "Cables naknada za escrowe"
 
 #: languages/engine_msgids.py:48
 msgid "Cables limit orders"
-msgstr ""
+msgstr "Cables limitni nalozi"
 
 #: languages/engine_msgids.py:49
 msgid "Choice Coin voting"
-msgstr ""
+msgstr "Choice Coin glasanje"
 
 #: languages/engine_msgids.py:50
 msgid "Claimable"
-msgstr ""
+msgstr "Za preuzimanje"
 
 #: languages/engine_msgids.py:51
 msgid "Collateral"
-msgstr ""
+msgstr "Kolateral"
 
 #: languages/engine_msgids.py:52
 msgid "Cometa farm"
-msgstr ""
+msgstr "Cometa farma"
 
 #: languages/engine_msgids.py:53
 msgid "Cometa stake"
-msgstr ""
+msgstr "Cometa staking"
 
 #: languages/engine_msgids.py:54
 msgid "Committed"
-msgstr ""
+msgstr "Obvezano"
 
 #: languages/engine_msgids.py:55
 msgid "CompX LP staking"
-msgstr ""
+msgstr "CompX LP staking"
 
 #: languages/engine_msgids.py:56
 msgid "CompX borrow"
-msgstr ""
+msgstr "CompX posudba"
 
 #: languages/engine_msgids.py:57
 msgid "CompX collateral"
-msgstr ""
+msgstr "CompX kolateral"
 
 #: languages/engine_msgids.py:58
 msgid "CompX deposit"
-msgstr ""
+msgstr "CompX polog"
 
 #: languages/engine_msgids.py:59
 msgid "CompX escrows fee"
-msgstr ""
+msgstr "CompX naknada za escrowe"
 
 #: languages/engine_msgids.py:60
 msgid "CompX farm"
-msgstr ""
+msgstr "CompX farma"
 
 #: languages/engine_msgids.py:61
 msgid "CompX limit orders"
-msgstr ""
+msgstr "CompX limitni nalozi"
 
 #: languages/engine_msgids.py:62
 msgid "CompX staking"
-msgstr ""
+msgstr "CompX staking"
 
 #: languages/engine_msgids.py:63
 msgid "CompX staking reward"
-msgstr ""
+msgstr "CompX nagrada za staking"
 
 #: languages/engine_msgids.py:64
 msgid "CompX token stream"
-msgstr ""
+msgstr "CompX tok tokena"
 
 #: languages/engine_msgids.py:65
 msgid "CyberSkulls LP staking"
-msgstr ""
+msgstr "CyberSkulls LP staking"
 
 #: languages/engine_msgids.py:66
 msgid "CyberSkulls reward"
-msgstr ""
+msgstr "CyberSkulls nagrada"
 
 #: languages/engine_msgids.py:67
 msgid "CyberSkulls stake"
-msgstr ""
+msgstr "CyberSkulls staking"
 
 #: languages/engine_msgids.py:68
 msgid "DBD staking"
-msgstr ""
+msgstr "DBD staking"
 
 #: languages/engine_msgids.py:69
 msgid "DBD2 staking"
-msgstr ""
+msgstr "DBD2 staking"
 
 #: languages/engine_msgids.py:70
 msgid "Debt"
-msgstr ""
+msgstr "Dug"
 
 #: languages/engine_msgids.py:71
 #, python-brace-format
 msgid "Defactor staking #P{0}"
-msgstr ""
+msgstr "Defactor staking #P{0}"
 
 #: languages/engine_msgids.py:72
 msgid "Defly escrows fee"
-msgstr ""
+msgstr "Defly naknada za escrowe"
 
 #: languages/engine_msgids.py:73
 msgid "Defly/CompX limit orders"
-msgstr ""
+msgstr "Defly/CompX limitni nalozi"
 
 #: languages/engine_msgids.py:74
 msgid "Delegated"
-msgstr ""
+msgstr "Delegirano"
 
 #: languages/engine_msgids.py:75
 msgid "Deposited"
-msgstr ""
+msgstr "Položeno"
 
 #: languages/engine_msgids.py:76
 msgid "Deridex liquidity"
-msgstr ""
+msgstr "Deridex likvidnost"
 
 #: languages/engine_msgids.py:77
 msgid "Deridex long position"
-msgstr ""
+msgstr "Deridex duga pozicija"
 
 #: languages/engine_msgids.py:78
 msgid "Deridex short position"
-msgstr ""
+msgstr "Deridex kratka pozicija"
 
 #: languages/engine_msgids.py:79
 msgid "Dharma Staking"
-msgstr ""
+msgstr "Dharma staking"
 
 #: languages/engine_msgids.py:80
 msgid "Dork.fi supply"
-msgstr ""
+msgstr "Dork.fi ulaganje"
 
 #: languages/engine_msgids.py:81
 msgid "EXA Swap escrow"
-msgstr ""
+msgstr "EXA Swap escrow"
 
 #: languages/engine_msgids.py:82
 msgid "EXA Swap fee"
-msgstr ""
+msgstr "EXA Swap naknada"
 
 #: languages/engine_msgids.py:83
 msgid "EXA offer escrow"
-msgstr ""
+msgstr "EXA escrow ponude"
 
 #: languages/engine_msgids.py:84
 msgid "EXA offer fee"
-msgstr ""
+msgstr "EXA naknada za ponudu"
 
 #: languages/engine_msgids.py:85
 #, python-brace-format
 msgid "Eligible {0} governance"
-msgstr ""
+msgstr "Ispunjava uvjete za upravljanje u {0}"
 
 #: languages/engine_msgids.py:86
 #, python-brace-format
 msgid "Eligible {0} governor"
-msgstr ""
+msgstr "Ispunjava uvjete za guvernera u {0}"
 
 #: languages/engine_msgids.py:87
 #, python-brace-format
 msgid "Ended {0} day ago"
 msgid_plural "Ended {0} days ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Završeno prije {0} dana"
+msgstr[1] "Završeno prije {0} dana"
+msgstr[2] "Završeno prije {0} dana"
 
 #: languages/engine_msgids.py:88
 #, python-brace-format
 msgid "Ended {0} hour ago"
 msgid_plural "Ended {0} hours ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Završeno prije {0} sata"
+msgstr[1] "Završeno prije {0} sata"
+msgstr[2] "Završeno prije {0} sati"
 
 #: languages/engine_msgids.py:89
 #, python-brace-format
 msgid "Ended {0} minute ago"
 msgid_plural "Ended {0} minutes ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Završeno prije {0} minute"
+msgstr[1] "Završeno prije {0} minute"
+msgstr[2] "Završeno prije {0} minuta"
 
 #: languages/engine_msgids.py:90
 #, python-brace-format
 msgid "Ended {0} second ago"
 msgid_plural "Ended {0} seconds ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Završeno prije {0} sekunde"
+msgstr[1] "Završeno prije {0} sekunde"
+msgstr[2] "Završeno prije {0} sekundi"
 
 #: languages/engine_msgids.py:91
 #, python-brace-format
 msgid "Expired {0} day ago"
 msgid_plural "Expired {0} days ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Isteklo prije {0} dana"
+msgstr[1] "Isteklo prije {0} dana"
+msgstr[2] "Isteklo prije {0} dana"
 
 #: languages/engine_msgids.py:92
 #, python-brace-format
 msgid "Expired {0} hour ago"
 msgid_plural "Expired {0} hours ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Isteklo prije {0} sata"
+msgstr[1] "Isteklo prije {0} sata"
+msgstr[2] "Isteklo prije {0} sati"
 
 #: languages/engine_msgids.py:93
 #, python-brace-format
 msgid "Expired {0} minute ago"
 msgid_plural "Expired {0} minutes ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Isteklo prije {0} minute"
+msgstr[1] "Isteklo prije {0} minute"
+msgstr[2] "Isteklo prije {0} minuta"
 
 #: languages/engine_msgids.py:94
 #, python-brace-format
 msgid "Expired {0} second ago"
 msgid_plural "Expired {0} seconds ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Isteklo prije {0} sekunde"
+msgstr[1] "Isteklo prije {0} sekunde"
+msgstr[2] "Isteklo prije {0} sekundi"
 
 #: languages/engine_msgids.py:95
 #, python-brace-format
 msgid "Expires in {0} day"
 msgid_plural "Expires in {0} days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Ističe nakon {0} dana"
+msgstr[1] "Ističe nakon {0} dana"
+msgstr[2] "Ističe nakon {0} dana"
 
 #: languages/engine_msgids.py:96
 #, python-brace-format
 msgid "Expires in {0} hour"
 msgid_plural "Expires in {0} hours"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Ističe nakon {0} sata"
+msgstr[1] "Ističe nakon {0} sata"
+msgstr[2] "Ističe nakon {0} sati"
 
 #: languages/engine_msgids.py:97
 #, python-brace-format
 msgid "Expires in {0} minute"
 msgid_plural "Expires in {0} minutes"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Ističe nakon {0} minute"
+msgstr[1] "Ističe nakon {0} minute"
+msgstr[2] "Ističe nakon {0} minuta"
 
 #: languages/engine_msgids.py:98
 #, python-brace-format
 msgid "Expires in {0} second"
 msgid_plural "Expires in {0} seconds"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Ističe nakon {0} sekunde"
+msgstr[1] "Ističe nakon {0} sekunde"
+msgstr[2] "Ističe nakon {0} sekundi"
 
 #: languages/engine_msgids.py:99
 msgid "Expiry"
-msgstr ""
+msgstr "Istek"
 
 #: languages/engine_msgids.py:100
 msgid "FairMeme vesting"
-msgstr ""
+msgstr "FairMeme postupna isplata"
 
 #: languages/engine_msgids.py:101
 msgid "Fame DAO staking"
-msgstr ""
+msgstr "Fame DAO staking"
 
 #: languages/engine_msgids.py:102
 msgid "Folks Finance's Algorand Governance"
-msgstr ""
+msgstr "Folks Finance Algorand upravljanje"
 
 #: languages/engine_msgids.py:103
 msgid "Folks borrow"
-msgstr ""
+msgstr "Folks posudba"
 
 #: languages/engine_msgids.py:104
 msgid "Folks deposit"
-msgstr ""
+msgstr "Folks polog"
 
 #: languages/engine_msgids.py:105
 #, python-brace-format
 msgid "Folks governance #{0}"
-msgstr ""
+msgstr "Folks upravljanje #{0}"
 
 #: languages/engine_msgids.py:106
 msgid "Folks v1 deposit"
-msgstr ""
+msgstr "Folks v1 polog"
 
 #: languages/engine_msgids.py:107
 msgid "Folks v2 borrow"
-msgstr ""
+msgstr "Folks v2 posudba"
 
 #: languages/engine_msgids.py:108
 msgid "Folks v2 collateral"
-msgstr ""
+msgstr "Folks v2 kolateral"
 
 #: languages/engine_msgids.py:109
 msgid "Folks v2 deposit"
-msgstr ""
+msgstr "Folks v2 polog"
 
 #: languages/engine_msgids.py:110
 msgid "Folks v2 deposit staking"
-msgstr ""
+msgstr "Folks v2 staking pologa"
 
 #: languages/engine_msgids.py:111
 msgid "Frozen"
-msgstr ""
+msgstr "Zamrznuto"
 
 #: languages/engine_msgids.py:112
 msgid "GARD borrow"
-msgstr ""
+msgstr "GARD posudba"
 
 #: languages/engine_msgids.py:113
 msgid "GARD stake"
-msgstr ""
+msgstr "GARD staking"
 
 #: languages/engine_msgids.py:114
 msgid "GARD supply"
-msgstr ""
+msgstr "GARD ulaganje"
 
 #: languages/engine_msgids.py:115
 msgid "Gainify farm"
-msgstr ""
+msgstr "Gainify farma"
 
 #: languages/engine_msgids.py:116
 msgid "Gainify stake"
-msgstr ""
+msgstr "Gainify staking"
 
 #: languages/engine_msgids.py:117
 msgid "Gard Algorand Governance"
-msgstr ""
+msgstr "Gard Algorand upravljanje"
 
 #: languages/engine_msgids.py:118
 #, python-brace-format
 msgid "Go to Coin Market Cap {0} page"
-msgstr ""
+msgstr "Idi na stranicu {0} na Coin Market Capu"
 
 #: languages/engine_msgids.py:119
 #, python-brace-format
 msgid "Go to DEX Screener {0} page"
-msgstr ""
+msgstr "Idi na stranicu {0} na DEX Screeneru"
 
 #: languages/engine_msgids.py:120
 #, python-brace-format
 msgid "Go to Haystack Screener {0} page"
-msgstr ""
+msgstr "Idi na stranicu {0} na Haystack Screeneru"
 
 #: languages/engine_msgids.py:121
 #, python-brace-format
 msgid "Go to Live Coin Watch {0} page"
-msgstr ""
+msgstr "Idi na stranicu {0} na Live Coin Watchu"
 
 #: languages/engine_msgids.py:122
 msgid "Goanna Lending"
-msgstr ""
+msgstr "Goanna posuđivanje"
 
 #: languages/engine_msgids.py:123
 msgid "Gora.fi Validator"
-msgstr ""
+msgstr "Gora.fi validator"
 
 #: languages/engine_msgids.py:124
 msgid "Gully farm"
-msgstr ""
+msgstr "Gully farma"
 
 #: languages/engine_msgids.py:125
 msgid "Gully stake"
-msgstr ""
+msgstr "Gully staking"
 
 #: languages/engine_msgids.py:126
 msgid "HayLaunch deposit"
-msgstr ""
+msgstr "HayLaunch polog"
 
 #: languages/engine_msgids.py:127
 msgid "Haystack PvP winnings"
-msgstr ""
+msgstr "Haystack PvP dobici"
 
 #: languages/engine_msgids.py:128
 msgid "Haystack stake"
-msgstr ""
+msgstr "Haystack staking"
 
 #: languages/engine_msgids.py:129
 msgid "Humble farm"
-msgstr ""
+msgstr "Humble farma"
 
 #: languages/engine_msgids.py:130
 msgid "Humble staking"
-msgstr ""
+msgstr "Humble staking"
 
 #: languages/engine_msgids.py:131
 msgid "Jimmy farm"
-msgstr ""
+msgstr "Jimmy farma"
 
 #: languages/engine_msgids.py:132
 msgid "Jimmy stake"
-msgstr ""
+msgstr "Jimmy staking"
 
 #: languages/engine_msgids.py:133
 msgid "Joint pool escrow"
-msgstr ""
+msgstr "Escrow zajedničkog bazena"
 
 #: languages/engine_msgids.py:134 templates/address.html:202
 #: templates/holders.html:38
@@ -833,132 +833,132 @@ msgstr "Likvidnost"
 
 #: languages/engine_msgids.py:135
 msgid "Locked"
-msgstr ""
+msgstr "Zaključano"
 
 #: languages/engine_msgids.py:136
 msgid "Locked in TinyLock"
-msgstr ""
+msgstr "Zaključano u TinyLocku"
 
 #: languages/engine_msgids.py:137
 #, python-brace-format
 msgid "Lofty {0} order"
-msgstr ""
+msgstr "Lofty nalog ({0})"
 
 #: languages/engine_msgids.py:138
 msgid "Mallow (ALGO down)"
-msgstr ""
+msgstr "Mallow (ALGO pada)"
 
 #: languages/engine_msgids.py:139
 msgid "Mallow (ALGO up)"
-msgstr ""
+msgstr "Mallow (ALGO raste)"
 
 #: languages/engine_msgids.py:140
 msgid "Mallow liquidity"
-msgstr ""
+msgstr "Mallow likvidnost"
 
 #: languages/engine_msgids.py:141
 msgid "Max stake"
-msgstr ""
+msgstr "Najveći ulog"
 
 #: languages/engine_msgids.py:142
 msgid "Messina staking"
-msgstr ""
+msgstr "Messina staking"
 
 #: languages/engine_msgids.py:143
 msgid "MoonJuice deposit"
-msgstr ""
+msgstr "MoonJuice polog"
 
 #: languages/engine_msgids.py:144
 msgid "MoonJuice frozen liquidity"
-msgstr ""
+msgstr "MoonJuice zamrznuta likvidnost"
 
 #: languages/engine_msgids.py:145
 msgid "NFD vault"
-msgstr ""
+msgstr "NFD trezor"
 
 #: languages/engine_msgids.py:146
 #, python-brace-format
 msgid "No vote ({0})"
-msgstr ""
+msgstr "Bez glasa ({0})"
 
 #: languages/engine_msgids.py:147
 #, python-brace-format
 msgid "Non-eligible {0} governance"
-msgstr ""
+msgstr "Ne ispunjava uvjete za upravljanje u {0}"
 
 #: languages/engine_msgids.py:148
 #, python-brace-format
 msgid "Non-eligible {0} governor"
-msgstr ""
+msgstr "Ne ispunjava uvjete za guvernera u {0}"
 
 #: languages/engine_msgids.py:149
 msgid "Octorand vault"
-msgstr ""
+msgstr "Octorand trezor"
 
 #: languages/engine_msgids.py:150
 msgid "Offer"
-msgstr ""
+msgstr "Ponuda"
 
 #: languages/engine_msgids.py:151
 #, python-brace-format
 msgid "Offer on {0}"
-msgstr ""
+msgstr "Ponuda za {0}"
 
 #: languages/engine_msgids.py:152
 msgid "Opulous staking"
-msgstr ""
+msgstr "Opulous staking"
 
 #: languages/engine_msgids.py:153
 msgid "Orange deposit"
-msgstr ""
+msgstr "Orange polog"
 
 #: languages/engine_msgids.py:154
 msgid "Orange rewards"
-msgstr ""
+msgstr "Orange nagrade"
 
 #: languages/engine_msgids.py:155
 msgid "Outbid refund on Dartroom"
-msgstr ""
+msgstr "Povrat nadmašene ponude na Dartroomu"
 
 #: languages/engine_msgids.py:156
 msgid "PEX liquidity"
-msgstr ""
+msgstr "PEX likvidnost"
 
 #: languages/engine_msgids.py:157
 msgid "Pact Algorand Governance"
-msgstr ""
+msgstr "Pact Algorand upravljanje"
 
 #: languages/engine_msgids.py:158
 msgid "Pact concentrated liquidity"
-msgstr ""
+msgstr "Pact koncentrirana likvidnost"
 
 #: languages/engine_msgids.py:159
 msgid "Pact farm"
-msgstr ""
+msgstr "Pact farma"
 
 #: languages/engine_msgids.py:160
 msgid "Pre-minted"
-msgstr ""
+msgstr "Unaprijed kovano"
 
 #: languages/engine_msgids.py:161
 msgid "Property page"
-msgstr ""
+msgstr "Stranica nekretnine"
 
 #: languages/engine_msgids.py:162
 msgid "Refund"
-msgstr ""
+msgstr "Povrat"
 
 #: languages/engine_msgids.py:163
 msgid "Reward"
-msgstr ""
+msgstr "Nagrada"
 
 #: languages/engine_msgids.py:164
 msgid "Shitty City vault"
-msgstr ""
+msgstr "Shitty City trezor"
 
 #: languages/engine_msgids.py:165
 msgid "Silo position"
-msgstr ""
+msgstr "Silo pozicija"
 
 #: languages/engine_msgids.py:166 templates/home.html:88
 msgid "Size"
@@ -966,15 +966,15 @@ msgstr "Veličina"
 
 #: languages/engine_msgids.py:167
 msgid "Smile Staking"
-msgstr ""
+msgstr "Smile staking"
 
 #: languages/engine_msgids.py:168
 msgid "Sockbot Staking"
-msgstr ""
+msgstr "Sockbot staking"
 
 #: languages/engine_msgids.py:169
 msgid "Source LP token"
-msgstr ""
+msgstr "Izvorni LP token"
 
 #: languages/engine_msgids.py:170 templates/address.html:198
 msgid "Staked"
@@ -982,36 +982,36 @@ msgstr "U stakingu"
 
 #: languages/engine_msgids.py:171
 msgid "Supplied"
-msgstr ""
+msgstr "Uloženo"
 
 #: languages/engine_msgids.py:172
 msgid "Tinyman governance"
-msgstr ""
+msgstr "Tinyman upravljanje"
 
 #: languages/engine_msgids.py:173
 msgid "Tinyman liquid staking"
-msgstr ""
+msgstr "Tinyman likvidni staking"
 
 #: languages/engine_msgids.py:174
 #, python-brace-format
 msgid "Tinyman {0} order"
-msgstr ""
+msgstr "Tinyman nalog ({0})"
 
 #: languages/engine_msgids.py:175
 msgid "Ultrade v1 limit order"
-msgstr ""
+msgstr "Ultrade v1 limitni nalog"
 
 #: languages/engine_msgids.py:176
 msgid "Ultraswap borrow"
-msgstr ""
+msgstr "Ultraswap posudba"
 
 #: languages/engine_msgids.py:177
 msgid "Ultraswap collateral"
-msgstr ""
+msgstr "Ultraswap kolateral"
 
 #: languages/engine_msgids.py:178
 msgid "Valar platform"
-msgstr ""
+msgstr "Valar platforma"
 
 #: languages/engine_msgids.py:179 templates/snippets/dynamic/toolbar.html:40
 msgid "Value"
@@ -1019,50 +1019,50 @@ msgstr "Vrijednost"
 
 #: languages/engine_msgids.py:180
 msgid "Vault"
-msgstr ""
+msgstr "Trezor"
 
 #: languages/engine_msgids.py:181
 msgid "Venue One Dual position"
-msgstr ""
+msgstr "Venue One Dual pozicija"
 
 #: languages/engine_msgids.py:182
 msgid "Vestige Vault"
-msgstr ""
+msgstr "Vestige trezor"
 
 #: languages/engine_msgids.py:183
 msgid "Withdrawal"
-msgstr ""
+msgstr "Povlačenje"
 
 #: languages/engine_msgids.py:184
 msgid "Xfinite staking"
-msgstr ""
+msgstr "Xfinite staking"
 
 #: languages/engine_msgids.py:185
 msgid "Yieldly liquidity pools"
-msgstr ""
+msgstr "Yieldly bazeni likvidnosti"
 
 #: languages/engine_msgids.py:186
 #, python-brace-format
 msgid "Yieldly {0}"
-msgstr ""
+msgstr "Yieldly {0}"
 
 #: languages/engine_msgids.py:187
 #, python-brace-format
 msgid "dualSTAKE {0}"
-msgstr ""
+msgstr "dualSTAKE {0}"
 
 #: languages/engine_msgids.py:188
 msgid "rug.ninja deposit"
-msgstr ""
+msgstr "rug.ninja polog"
 
 #: languages/engine_msgids.py:189
 msgid "rxelms governance"
-msgstr ""
+msgstr "rxelms upravljanje"
 
 #: languages/engine_msgids.py:190
 #, python-brace-format
 msgid "{0}-ALGO Vestige page"
-msgstr ""
+msgstr "Stranica {0}-ALGO na Vestigeu"
 
 #: languages/forms.py:26
 msgid "This language is not offered."

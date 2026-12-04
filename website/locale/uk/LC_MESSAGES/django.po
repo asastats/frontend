@@ -213,7 +213,7 @@ msgstr "%(address)s поставлено в чергу на обробку!"
 #: core/templatetags/core_extras.py:170
 #, python-format
 msgid "Go to %(name)s application"
-msgstr ""
+msgstr "Перейти до застосунку %(name)s"
 
 #: core/templatetags/core_extras.py:544
 #: templates/snippets/dynamic/livelog.html:18
@@ -283,127 +283,127 @@ msgstr "Розумний маршрутизатор збережено."
 
 #: languages/engine_msgids.py:11
 msgid "ALGO page on CoinMarketCap"
-msgstr ""
+msgstr "Сторінка ALGO на CoinMarketCap"
 
 #: languages/engine_msgids.py:12
 msgid "ALGO page on DEX Screener"
-msgstr ""
+msgstr "Сторінка ALGO на DEX Screener"
 
 #: languages/engine_msgids.py:13
 msgid "ALGO page on Haystack Screener"
-msgstr ""
+msgstr "Сторінка ALGO на Haystack Screener"
 
 #: languages/engine_msgids.py:14
 msgid "ALGO page on Live Coin Watch"
-msgstr ""
+msgstr "Сторінка ALGO на Live Coin Watch"
 
 #: languages/engine_msgids.py:15
 msgid "Added"
-msgstr ""
+msgstr "Додано"
 
 #: languages/engine_msgids.py:16
 msgid "AlgoDAO staking"
-msgstr ""
+msgstr "Стейкінг AlgoDAO"
 
 #: languages/engine_msgids.py:17
 msgid "AlgoFund farming"
-msgstr ""
+msgstr "Фармінг AlgoFund"
 
 #: languages/engine_msgids.py:18
 msgid "AlgoFund staking"
-msgstr ""
+msgstr "Стейкінг AlgoFund"
 
 #: languages/engine_msgids.py:19
 msgid "AlgoRai deposit"
-msgstr ""
+msgstr "Депозит AlgoRai"
 
 #: languages/engine_msgids.py:20
 msgid "AlgoRai withdrawal"
-msgstr ""
+msgstr "Виведення AlgoRai"
 
 #: languages/engine_msgids.py:21
 msgid "Algodex escrows fee"
-msgstr ""
+msgstr "Комісія за ескроу Algodex"
 
 #: languages/engine_msgids.py:22
 msgid "Algodex limit orders"
-msgstr ""
+msgstr "Лімітні ордери Algodex"
 
 #: languages/engine_msgids.py:23
 msgid "Algofi Algorand Governance"
-msgstr ""
+msgstr "Управління Algorand через Algofi"
 
 #: languages/engine_msgids.py:24
 msgid "Algofi farm"
-msgstr ""
+msgstr "Ферма Algofi"
 
 #: languages/engine_msgids.py:25
 msgid "Algofi govern"
-msgstr ""
+msgstr "Управління Algofi"
 
 #: languages/engine_msgids.py:26
 msgid "Algofi lend"
-msgstr ""
+msgstr "Кредитування Algofi"
 
 #: languages/engine_msgids.py:27
 msgid "Algofi stability"
-msgstr ""
+msgstr "Пул стабільності Algofi"
 
 #: languages/engine_msgids.py:28
 msgid "Algofi staking"
-msgstr ""
+msgstr "Стейкінг Algofi"
 
 #: languages/engine_msgids.py:29
 msgid "Algofi v2 farm"
-msgstr ""
+msgstr "Ферма Algofi v2"
 
 #: languages/engine_msgids.py:30
 msgid "Algofi v2 lend"
-msgstr ""
+msgstr "Кредитування Algofi v2"
 
 #: languages/engine_msgids.py:31
 msgid "Algofi v2 staking"
-msgstr ""
+msgstr "Стейкінг Algofi v2"
 
 #: languages/engine_msgids.py:32
 msgid "Algofi v2 vault"
-msgstr ""
+msgstr "Сховище Algofi v2"
 
 #: languages/engine_msgids.py:33
 msgid "Algofi vault"
-msgstr ""
+msgstr "Сховище Algofi"
 
 #: languages/engine_msgids.py:34
 msgid "Algorand Foundation Governance"
-msgstr ""
+msgstr "Управління Algorand Foundation"
 
 #: languages/engine_msgids.py:35
 msgid "Allbridge liquidity"
-msgstr ""
+msgstr "Ліквідність Allbridge"
 
 #: languages/engine_msgids.py:36
 msgid "Alpha Arcade buy"
-msgstr ""
+msgstr "Купівля Alpha Arcade"
 
 #: languages/engine_msgids.py:37
 msgid "Alpha Arcade escrows fee"
-msgstr ""
+msgstr "Комісія за ескроу Alpha Arcade"
 
 #: languages/engine_msgids.py:38
 msgid "Alpha Arcade market"
-msgstr ""
+msgstr "Ринок Alpha Arcade"
 
 #: languages/engine_msgids.py:39
 msgid "Alpha Arcade sell"
-msgstr ""
+msgstr "Продаж Alpha Arcade"
 
 #: languages/engine_msgids.py:40
 msgid "Alpha Arcade stake"
-msgstr ""
+msgstr "Стейкінг Alpha Arcade"
 
 #: languages/engine_msgids.py:41
 msgid "Alpha Arcade winning"
-msgstr ""
+msgstr "Виграш Alpha Arcade"
 
 #: languages/engine_msgids.py:42 templates/holders.html:38
 #: templates/tokenomics.html:47
@@ -412,436 +412,436 @@ msgstr "Сума"
 
 #: languages/engine_msgids.py:43
 msgid "Available"
-msgstr ""
+msgstr "Доступно"
 
 #: languages/engine_msgids.py:44
 msgid "Bid"
-msgstr ""
+msgstr "Ставка"
 
 #: languages/engine_msgids.py:45
 #, python-brace-format
 msgid "Bid on {0}"
-msgstr ""
+msgstr "Ставка на {0}"
 
 #: languages/engine_msgids.py:46
 msgid "Borrowed"
-msgstr ""
+msgstr "Позичено"
 
 #: languages/engine_msgids.py:47
 msgid "Cables escrows fee"
-msgstr ""
+msgstr "Комісія за ескроу Cables"
 
 #: languages/engine_msgids.py:48
 msgid "Cables limit orders"
-msgstr ""
+msgstr "Лімітні ордери Cables"
 
 #: languages/engine_msgids.py:49
 msgid "Choice Coin voting"
-msgstr ""
+msgstr "Голосування Choice Coin"
 
 #: languages/engine_msgids.py:50
 msgid "Claimable"
-msgstr ""
+msgstr "Можна отримати"
 
 #: languages/engine_msgids.py:51
 msgid "Collateral"
-msgstr ""
+msgstr "Застава"
 
 #: languages/engine_msgids.py:52
 msgid "Cometa farm"
-msgstr ""
+msgstr "Ферма Cometa"
 
 #: languages/engine_msgids.py:53
 msgid "Cometa stake"
-msgstr ""
+msgstr "Стейкінг Cometa"
 
 #: languages/engine_msgids.py:54
 msgid "Committed"
-msgstr ""
+msgstr "Зобов'язано"
 
 #: languages/engine_msgids.py:55
 msgid "CompX LP staking"
-msgstr ""
+msgstr "LP-стейкінг CompX"
 
 #: languages/engine_msgids.py:56
 msgid "CompX borrow"
-msgstr ""
+msgstr "Позика CompX"
 
 #: languages/engine_msgids.py:57
 msgid "CompX collateral"
-msgstr ""
+msgstr "Застава CompX"
 
 #: languages/engine_msgids.py:58
 msgid "CompX deposit"
-msgstr ""
+msgstr "Депозит CompX"
 
 #: languages/engine_msgids.py:59
 msgid "CompX escrows fee"
-msgstr ""
+msgstr "Комісія за ескроу CompX"
 
 #: languages/engine_msgids.py:60
 msgid "CompX farm"
-msgstr ""
+msgstr "Ферма CompX"
 
 #: languages/engine_msgids.py:61
 msgid "CompX limit orders"
-msgstr ""
+msgstr "Лімітні ордери CompX"
 
 #: languages/engine_msgids.py:62
 msgid "CompX staking"
-msgstr ""
+msgstr "Стейкінг CompX"
 
 #: languages/engine_msgids.py:63
 msgid "CompX staking reward"
-msgstr ""
+msgstr "Винагорода за стейкінг CompX"
 
 #: languages/engine_msgids.py:64
 msgid "CompX token stream"
-msgstr ""
+msgstr "Потік токенів CompX"
 
 #: languages/engine_msgids.py:65
 msgid "CyberSkulls LP staking"
-msgstr ""
+msgstr "LP-стейкінг CyberSkulls"
 
 #: languages/engine_msgids.py:66
 msgid "CyberSkulls reward"
-msgstr ""
+msgstr "Винагорода CyberSkulls"
 
 #: languages/engine_msgids.py:67
 msgid "CyberSkulls stake"
-msgstr ""
+msgstr "Стейкінг CyberSkulls"
 
 #: languages/engine_msgids.py:68
 msgid "DBD staking"
-msgstr ""
+msgstr "Стейкінг DBD"
 
 #: languages/engine_msgids.py:69
 msgid "DBD2 staking"
-msgstr ""
+msgstr "Стейкінг DBD2"
 
 #: languages/engine_msgids.py:70
 msgid "Debt"
-msgstr ""
+msgstr "Борг"
 
 #: languages/engine_msgids.py:71
 #, python-brace-format
 msgid "Defactor staking #P{0}"
-msgstr ""
+msgstr "Стейкінг Defactor #P{0}"
 
 #: languages/engine_msgids.py:72
 msgid "Defly escrows fee"
-msgstr ""
+msgstr "Комісія за ескроу Defly"
 
 #: languages/engine_msgids.py:73
 msgid "Defly/CompX limit orders"
-msgstr ""
+msgstr "Лімітні ордери Defly/CompX"
 
 #: languages/engine_msgids.py:74
 msgid "Delegated"
-msgstr ""
+msgstr "Делеговано"
 
 #: languages/engine_msgids.py:75
 msgid "Deposited"
-msgstr ""
+msgstr "Внесено"
 
 #: languages/engine_msgids.py:76
 msgid "Deridex liquidity"
-msgstr ""
+msgstr "Ліквідність Deridex"
 
 #: languages/engine_msgids.py:77
 msgid "Deridex long position"
-msgstr ""
+msgstr "Довга позиція Deridex"
 
 #: languages/engine_msgids.py:78
 msgid "Deridex short position"
-msgstr ""
+msgstr "Коротка позиція Deridex"
 
 #: languages/engine_msgids.py:79
 msgid "Dharma Staking"
-msgstr ""
+msgstr "Стейкінг Dharma"
 
 #: languages/engine_msgids.py:80
 msgid "Dork.fi supply"
-msgstr ""
+msgstr "Надання Dork.fi"
 
 #: languages/engine_msgids.py:81
 msgid "EXA Swap escrow"
-msgstr ""
+msgstr "Ескроу EXA Swap"
 
 #: languages/engine_msgids.py:82
 msgid "EXA Swap fee"
-msgstr ""
+msgstr "Комісія EXA Swap"
 
 #: languages/engine_msgids.py:83
 msgid "EXA offer escrow"
-msgstr ""
+msgstr "Ескроу пропозиції EXA"
 
 #: languages/engine_msgids.py:84
 msgid "EXA offer fee"
-msgstr ""
+msgstr "Комісія за пропозицію EXA"
 
 #: languages/engine_msgids.py:85
 #, python-brace-format
 msgid "Eligible {0} governance"
-msgstr ""
+msgstr "Має право на управління {0}"
 
 #: languages/engine_msgids.py:86
 #, python-brace-format
 msgid "Eligible {0} governor"
-msgstr ""
+msgstr "Губернатор із правом участі в {0}"
 
 #: languages/engine_msgids.py:87
 #, python-brace-format
 msgid "Ended {0} day ago"
 msgid_plural "Ended {0} days ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Завершено {0} день тому"
+msgstr[1] "Завершено {0} дні тому"
+msgstr[2] "Завершено {0} днів тому"
+msgstr[3] "Завершено {0} дня тому"
 
 #: languages/engine_msgids.py:88
 #, python-brace-format
 msgid "Ended {0} hour ago"
 msgid_plural "Ended {0} hours ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Завершено {0} годину тому"
+msgstr[1] "Завершено {0} години тому"
+msgstr[2] "Завершено {0} годин тому"
+msgstr[3] "Завершено {0} години тому"
 
 #: languages/engine_msgids.py:89
 #, python-brace-format
 msgid "Ended {0} minute ago"
 msgid_plural "Ended {0} minutes ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Завершено {0} хвилину тому"
+msgstr[1] "Завершено {0} хвилини тому"
+msgstr[2] "Завершено {0} хвилин тому"
+msgstr[3] "Завершено {0} хвилини тому"
 
 #: languages/engine_msgids.py:90
 #, python-brace-format
 msgid "Ended {0} second ago"
 msgid_plural "Ended {0} seconds ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Завершено {0} секунду тому"
+msgstr[1] "Завершено {0} секунди тому"
+msgstr[2] "Завершено {0} секунд тому"
+msgstr[3] "Завершено {0} секунди тому"
 
 #: languages/engine_msgids.py:91
 #, python-brace-format
 msgid "Expired {0} day ago"
 msgid_plural "Expired {0} days ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Сплив {0} день тому"
+msgstr[1] "Сплив {0} дні тому"
+msgstr[2] "Сплив {0} днів тому"
+msgstr[3] "Сплив {0} дня тому"
 
 #: languages/engine_msgids.py:92
 #, python-brace-format
 msgid "Expired {0} hour ago"
 msgid_plural "Expired {0} hours ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Сплив {0} годину тому"
+msgstr[1] "Сплив {0} години тому"
+msgstr[2] "Сплив {0} годин тому"
+msgstr[3] "Сплив {0} години тому"
 
 #: languages/engine_msgids.py:93
 #, python-brace-format
 msgid "Expired {0} minute ago"
 msgid_plural "Expired {0} minutes ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Сплив {0} хвилину тому"
+msgstr[1] "Сплив {0} хвилини тому"
+msgstr[2] "Сплив {0} хвилин тому"
+msgstr[3] "Сплив {0} хвилини тому"
 
 #: languages/engine_msgids.py:94
 #, python-brace-format
 msgid "Expired {0} second ago"
 msgid_plural "Expired {0} seconds ago"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Сплив {0} секунду тому"
+msgstr[1] "Сплив {0} секунди тому"
+msgstr[2] "Сплив {0} секунд тому"
+msgstr[3] "Сплив {0} секунди тому"
 
 #: languages/engine_msgids.py:95
 #, python-brace-format
 msgid "Expires in {0} day"
 msgid_plural "Expires in {0} days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Спливає через {0} день"
+msgstr[1] "Спливає через {0} дні"
+msgstr[2] "Спливає через {0} днів"
+msgstr[3] "Спливає через {0} дня"
 
 #: languages/engine_msgids.py:96
 #, python-brace-format
 msgid "Expires in {0} hour"
 msgid_plural "Expires in {0} hours"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Спливає через {0} годину"
+msgstr[1] "Спливає через {0} години"
+msgstr[2] "Спливає через {0} годин"
+msgstr[3] "Спливає через {0} години"
 
 #: languages/engine_msgids.py:97
 #, python-brace-format
 msgid "Expires in {0} minute"
 msgid_plural "Expires in {0} minutes"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Спливає через {0} хвилину"
+msgstr[1] "Спливає через {0} хвилини"
+msgstr[2] "Спливає через {0} хвилин"
+msgstr[3] "Спливає через {0} хвилини"
 
 #: languages/engine_msgids.py:98
 #, python-brace-format
 msgid "Expires in {0} second"
 msgid_plural "Expires in {0} seconds"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Спливає через {0} секунду"
+msgstr[1] "Спливає через {0} секунди"
+msgstr[2] "Спливає через {0} секунд"
+msgstr[3] "Спливає через {0} секунди"
 
 #: languages/engine_msgids.py:99
 msgid "Expiry"
-msgstr ""
+msgstr "Термін дії"
 
 #: languages/engine_msgids.py:100
 msgid "FairMeme vesting"
-msgstr ""
+msgstr "Вестинг FairMeme"
 
 #: languages/engine_msgids.py:101
 msgid "Fame DAO staking"
-msgstr ""
+msgstr "Стейкінг Fame DAO"
 
 #: languages/engine_msgids.py:102
 msgid "Folks Finance's Algorand Governance"
-msgstr ""
+msgstr "Управління Algorand через Folks Finance"
 
 #: languages/engine_msgids.py:103
 msgid "Folks borrow"
-msgstr ""
+msgstr "Позика Folks"
 
 #: languages/engine_msgids.py:104
 msgid "Folks deposit"
-msgstr ""
+msgstr "Депозит Folks"
 
 #: languages/engine_msgids.py:105
 #, python-brace-format
 msgid "Folks governance #{0}"
-msgstr ""
+msgstr "Управління Folks #{0}"
 
 #: languages/engine_msgids.py:106
 msgid "Folks v1 deposit"
-msgstr ""
+msgstr "Депозит Folks v1"
 
 #: languages/engine_msgids.py:107
 msgid "Folks v2 borrow"
-msgstr ""
+msgstr "Позика Folks v2"
 
 #: languages/engine_msgids.py:108
 msgid "Folks v2 collateral"
-msgstr ""
+msgstr "Застава Folks v2"
 
 #: languages/engine_msgids.py:109
 msgid "Folks v2 deposit"
-msgstr ""
+msgstr "Депозит Folks v2"
 
 #: languages/engine_msgids.py:110
 msgid "Folks v2 deposit staking"
-msgstr ""
+msgstr "Стейкінг депозиту Folks v2"
 
 #: languages/engine_msgids.py:111
 msgid "Frozen"
-msgstr ""
+msgstr "Заморожено"
 
 #: languages/engine_msgids.py:112
 msgid "GARD borrow"
-msgstr ""
+msgstr "Позика GARD"
 
 #: languages/engine_msgids.py:113
 msgid "GARD stake"
-msgstr ""
+msgstr "Стейкінг GARD"
 
 #: languages/engine_msgids.py:114
 msgid "GARD supply"
-msgstr ""
+msgstr "Надання GARD"
 
 #: languages/engine_msgids.py:115
 msgid "Gainify farm"
-msgstr ""
+msgstr "Ферма Gainify"
 
 #: languages/engine_msgids.py:116
 msgid "Gainify stake"
-msgstr ""
+msgstr "Стейкінг Gainify"
 
 #: languages/engine_msgids.py:117
 msgid "Gard Algorand Governance"
-msgstr ""
+msgstr "Управління Algorand через Gard"
 
 #: languages/engine_msgids.py:118
 #, python-brace-format
 msgid "Go to Coin Market Cap {0} page"
-msgstr ""
+msgstr "Перейти на сторінку {0} на Coin Market Cap"
 
 #: languages/engine_msgids.py:119
 #, python-brace-format
 msgid "Go to DEX Screener {0} page"
-msgstr ""
+msgstr "Перейти на сторінку {0} на DEX Screener"
 
 #: languages/engine_msgids.py:120
 #, python-brace-format
 msgid "Go to Haystack Screener {0} page"
-msgstr ""
+msgstr "Перейти на сторінку {0} на Haystack Screener"
 
 #: languages/engine_msgids.py:121
 #, python-brace-format
 msgid "Go to Live Coin Watch {0} page"
-msgstr ""
+msgstr "Перейти на сторінку {0} на Live Coin Watch"
 
 #: languages/engine_msgids.py:122
 msgid "Goanna Lending"
-msgstr ""
+msgstr "Кредитування Goanna"
 
 #: languages/engine_msgids.py:123
 msgid "Gora.fi Validator"
-msgstr ""
+msgstr "Валідатор Gora.fi"
 
 #: languages/engine_msgids.py:124
 msgid "Gully farm"
-msgstr ""
+msgstr "Ферма Gully"
 
 #: languages/engine_msgids.py:125
 msgid "Gully stake"
-msgstr ""
+msgstr "Стейкінг Gully"
 
 #: languages/engine_msgids.py:126
 msgid "HayLaunch deposit"
-msgstr ""
+msgstr "Депозит HayLaunch"
 
 #: languages/engine_msgids.py:127
 msgid "Haystack PvP winnings"
-msgstr ""
+msgstr "Виграші Haystack PvP"
 
 #: languages/engine_msgids.py:128
 msgid "Haystack stake"
-msgstr ""
+msgstr "Стейкінг Haystack"
 
 #: languages/engine_msgids.py:129
 msgid "Humble farm"
-msgstr ""
+msgstr "Ферма Humble"
 
 #: languages/engine_msgids.py:130
 msgid "Humble staking"
-msgstr ""
+msgstr "Стейкінг Humble"
 
 #: languages/engine_msgids.py:131
 msgid "Jimmy farm"
-msgstr ""
+msgstr "Ферма Jimmy"
 
 #: languages/engine_msgids.py:132
 msgid "Jimmy stake"
-msgstr ""
+msgstr "Стейкінг Jimmy"
 
 #: languages/engine_msgids.py:133
 msgid "Joint pool escrow"
-msgstr ""
+msgstr "Ескроу спільного пулу"
 
 #: languages/engine_msgids.py:134 templates/address.html:202
 #: templates/holders.html:38
@@ -850,132 +850,132 @@ msgstr "Ліквідність"
 
 #: languages/engine_msgids.py:135
 msgid "Locked"
-msgstr ""
+msgstr "Заблоковано"
 
 #: languages/engine_msgids.py:136
 msgid "Locked in TinyLock"
-msgstr ""
+msgstr "Заблоковано в TinyLock"
 
 #: languages/engine_msgids.py:137
 #, python-brace-format
 msgid "Lofty {0} order"
-msgstr ""
+msgstr "Ордер Lofty ({0})"
 
 #: languages/engine_msgids.py:138
 msgid "Mallow (ALGO down)"
-msgstr ""
+msgstr "Mallow (ALGO падає)"
 
 #: languages/engine_msgids.py:139
 msgid "Mallow (ALGO up)"
-msgstr ""
+msgstr "Mallow (ALGO зростає)"
 
 #: languages/engine_msgids.py:140
 msgid "Mallow liquidity"
-msgstr ""
+msgstr "Ліквідність Mallow"
 
 #: languages/engine_msgids.py:141
 msgid "Max stake"
-msgstr ""
+msgstr "Макс. стейк"
 
 #: languages/engine_msgids.py:142
 msgid "Messina staking"
-msgstr ""
+msgstr "Стейкінг Messina"
 
 #: languages/engine_msgids.py:143
 msgid "MoonJuice deposit"
-msgstr ""
+msgstr "Депозит MoonJuice"
 
 #: languages/engine_msgids.py:144
 msgid "MoonJuice frozen liquidity"
-msgstr ""
+msgstr "Заморожена ліквідність MoonJuice"
 
 #: languages/engine_msgids.py:145
 msgid "NFD vault"
-msgstr ""
+msgstr "Сховище NFD"
 
 #: languages/engine_msgids.py:146
 #, python-brace-format
 msgid "No vote ({0})"
-msgstr ""
+msgstr "Без голосу ({0})"
 
 #: languages/engine_msgids.py:147
 #, python-brace-format
 msgid "Non-eligible {0} governance"
-msgstr ""
+msgstr "Не має права на управління {0}"
 
 #: languages/engine_msgids.py:148
 #, python-brace-format
 msgid "Non-eligible {0} governor"
-msgstr ""
+msgstr "Губернатор без права участі в {0}"
 
 #: languages/engine_msgids.py:149
 msgid "Octorand vault"
-msgstr ""
+msgstr "Сховище Octorand"
 
 #: languages/engine_msgids.py:150
 msgid "Offer"
-msgstr ""
+msgstr "Пропозиція"
 
 #: languages/engine_msgids.py:151
 #, python-brace-format
 msgid "Offer on {0}"
-msgstr ""
+msgstr "Пропозиція на {0}"
 
 #: languages/engine_msgids.py:152
 msgid "Opulous staking"
-msgstr ""
+msgstr "Стейкінг Opulous"
 
 #: languages/engine_msgids.py:153
 msgid "Orange deposit"
-msgstr ""
+msgstr "Депозит Orange"
 
 #: languages/engine_msgids.py:154
 msgid "Orange rewards"
-msgstr ""
+msgstr "Винагороди Orange"
 
 #: languages/engine_msgids.py:155
 msgid "Outbid refund on Dartroom"
-msgstr ""
+msgstr "Повернення перебитої ставки на Dartroom"
 
 #: languages/engine_msgids.py:156
 msgid "PEX liquidity"
-msgstr ""
+msgstr "Ліквідність PEX"
 
 #: languages/engine_msgids.py:157
 msgid "Pact Algorand Governance"
-msgstr ""
+msgstr "Управління Algorand через Pact"
 
 #: languages/engine_msgids.py:158
 msgid "Pact concentrated liquidity"
-msgstr ""
+msgstr "Концентрована ліквідність Pact"
 
 #: languages/engine_msgids.py:159
 msgid "Pact farm"
-msgstr ""
+msgstr "Ферма Pact"
 
 #: languages/engine_msgids.py:160
 msgid "Pre-minted"
-msgstr ""
+msgstr "Попередньо викарбувано"
 
 #: languages/engine_msgids.py:161
 msgid "Property page"
-msgstr ""
+msgstr "Сторінка нерухомості"
 
 #: languages/engine_msgids.py:162
 msgid "Refund"
-msgstr ""
+msgstr "Повернення"
 
 #: languages/engine_msgids.py:163
 msgid "Reward"
-msgstr ""
+msgstr "Винагорода"
 
 #: languages/engine_msgids.py:164
 msgid "Shitty City vault"
-msgstr ""
+msgstr "Сховище Shitty City"
 
 #: languages/engine_msgids.py:165
 msgid "Silo position"
-msgstr ""
+msgstr "Позиція Silo"
 
 #: languages/engine_msgids.py:166 templates/home.html:88
 msgid "Size"
@@ -983,15 +983,15 @@ msgstr "Розмір"
 
 #: languages/engine_msgids.py:167
 msgid "Smile Staking"
-msgstr ""
+msgstr "Стейкінг Smile"
 
 #: languages/engine_msgids.py:168
 msgid "Sockbot Staking"
-msgstr ""
+msgstr "Стейкінг Sockbot"
 
 #: languages/engine_msgids.py:169
 msgid "Source LP token"
-msgstr ""
+msgstr "Вихідний LP-токен"
 
 #: languages/engine_msgids.py:170 templates/address.html:198
 msgid "Staked"
@@ -999,36 +999,36 @@ msgstr "У стейкінгу"
 
 #: languages/engine_msgids.py:171
 msgid "Supplied"
-msgstr ""
+msgstr "Надано"
 
 #: languages/engine_msgids.py:172
 msgid "Tinyman governance"
-msgstr ""
+msgstr "Управління Tinyman"
 
 #: languages/engine_msgids.py:173
 msgid "Tinyman liquid staking"
-msgstr ""
+msgstr "Ліквідний стейкінг Tinyman"
 
 #: languages/engine_msgids.py:174
 #, python-brace-format
 msgid "Tinyman {0} order"
-msgstr ""
+msgstr "Ордер Tinyman ({0})"
 
 #: languages/engine_msgids.py:175
 msgid "Ultrade v1 limit order"
-msgstr ""
+msgstr "Лімітний ордер Ultrade v1"
 
 #: languages/engine_msgids.py:176
 msgid "Ultraswap borrow"
-msgstr ""
+msgstr "Позика Ultraswap"
 
 #: languages/engine_msgids.py:177
 msgid "Ultraswap collateral"
-msgstr ""
+msgstr "Застава Ultraswap"
 
 #: languages/engine_msgids.py:178
 msgid "Valar platform"
-msgstr ""
+msgstr "Платформа Valar"
 
 #: languages/engine_msgids.py:179 templates/snippets/dynamic/toolbar.html:40
 msgid "Value"
@@ -1036,50 +1036,50 @@ msgstr "Вартість"
 
 #: languages/engine_msgids.py:180
 msgid "Vault"
-msgstr ""
+msgstr "Сховище"
 
 #: languages/engine_msgids.py:181
 msgid "Venue One Dual position"
-msgstr ""
+msgstr "Позиція Venue One Dual"
 
 #: languages/engine_msgids.py:182
 msgid "Vestige Vault"
-msgstr ""
+msgstr "Сховище Vestige"
 
 #: languages/engine_msgids.py:183
 msgid "Withdrawal"
-msgstr ""
+msgstr "Виведення"
 
 #: languages/engine_msgids.py:184
 msgid "Xfinite staking"
-msgstr ""
+msgstr "Стейкінг Xfinite"
 
 #: languages/engine_msgids.py:185
 msgid "Yieldly liquidity pools"
-msgstr ""
+msgstr "Пули ліквідності Yieldly"
 
 #: languages/engine_msgids.py:186
 #, python-brace-format
 msgid "Yieldly {0}"
-msgstr ""
+msgstr "Yieldly {0}"
 
 #: languages/engine_msgids.py:187
 #, python-brace-format
 msgid "dualSTAKE {0}"
-msgstr ""
+msgstr "dualSTAKE {0}"
 
 #: languages/engine_msgids.py:188
 msgid "rug.ninja deposit"
-msgstr ""
+msgstr "Депозит rug.ninja"
 
 #: languages/engine_msgids.py:189
 msgid "rxelms governance"
-msgstr ""
+msgstr "Управління rxelms"
 
 #: languages/engine_msgids.py:190
 #, python-brace-format
 msgid "{0}-ALGO Vestige page"
-msgstr ""
+msgstr "Сторінка {0}-ALGO на Vestige"
 
 #: languages/forms.py:26
 msgid "This language is not offered."

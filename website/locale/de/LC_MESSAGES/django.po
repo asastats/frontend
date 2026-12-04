@@ -210,7 +210,7 @@ msgstr "%(address)s zur Verarbeitung eingereiht!"
 #: core/templatetags/core_extras.py:170
 #, python-format
 msgid "Go to %(name)s application"
-msgstr ""
+msgstr "Zur App von %(name)s"
 
 #: core/templatetags/core_extras.py:544
 #: templates/snippets/dynamic/livelog.html:18
@@ -274,127 +274,127 @@ msgstr "Smart Router gespeichert."
 
 #: languages/engine_msgids.py:11
 msgid "ALGO page on CoinMarketCap"
-msgstr ""
+msgstr "ALGO-Seite auf CoinMarketCap"
 
 #: languages/engine_msgids.py:12
 msgid "ALGO page on DEX Screener"
-msgstr ""
+msgstr "ALGO-Seite auf DEX Screener"
 
 #: languages/engine_msgids.py:13
 msgid "ALGO page on Haystack Screener"
-msgstr ""
+msgstr "ALGO-Seite auf Haystack Screener"
 
 #: languages/engine_msgids.py:14
 msgid "ALGO page on Live Coin Watch"
-msgstr ""
+msgstr "ALGO-Seite auf Live Coin Watch"
 
 #: languages/engine_msgids.py:15
 msgid "Added"
-msgstr ""
+msgstr "Hinzugefügt"
 
 #: languages/engine_msgids.py:16
 msgid "AlgoDAO staking"
-msgstr ""
+msgstr "AlgoDAO-Staking"
 
 #: languages/engine_msgids.py:17
 msgid "AlgoFund farming"
-msgstr ""
+msgstr "AlgoFund-Farming"
 
 #: languages/engine_msgids.py:18
 msgid "AlgoFund staking"
-msgstr ""
+msgstr "AlgoFund-Staking"
 
 #: languages/engine_msgids.py:19
 msgid "AlgoRai deposit"
-msgstr ""
+msgstr "AlgoRai-Einzahlung"
 
 #: languages/engine_msgids.py:20
 msgid "AlgoRai withdrawal"
-msgstr ""
+msgstr "AlgoRai-Auszahlung"
 
 #: languages/engine_msgids.py:21
 msgid "Algodex escrows fee"
-msgstr ""
+msgstr "Algodex-Escrow-Gebühr"
 
 #: languages/engine_msgids.py:22
 msgid "Algodex limit orders"
-msgstr ""
+msgstr "Algodex-Limit-Orders"
 
 #: languages/engine_msgids.py:23
 msgid "Algofi Algorand Governance"
-msgstr ""
+msgstr "Algofi-Algorand-Governance"
 
 #: languages/engine_msgids.py:24
 msgid "Algofi farm"
-msgstr ""
+msgstr "Algofi-Farm"
 
 #: languages/engine_msgids.py:25
 msgid "Algofi govern"
-msgstr ""
+msgstr "Algofi-Governance"
 
 #: languages/engine_msgids.py:26
 msgid "Algofi lend"
-msgstr ""
+msgstr "Algofi-Lending"
 
 #: languages/engine_msgids.py:27
 msgid "Algofi stability"
-msgstr ""
+msgstr "Algofi-Stabilitätspool"
 
 #: languages/engine_msgids.py:28
 msgid "Algofi staking"
-msgstr ""
+msgstr "Algofi-Staking"
 
 #: languages/engine_msgids.py:29
 msgid "Algofi v2 farm"
-msgstr ""
+msgstr "Algofi-v2-Farm"
 
 #: languages/engine_msgids.py:30
 msgid "Algofi v2 lend"
-msgstr ""
+msgstr "Algofi-v2-Lending"
 
 #: languages/engine_msgids.py:31
 msgid "Algofi v2 staking"
-msgstr ""
+msgstr "Algofi-v2-Staking"
 
 #: languages/engine_msgids.py:32
 msgid "Algofi v2 vault"
-msgstr ""
+msgstr "Algofi-v2-Tresor"
 
 #: languages/engine_msgids.py:33
 msgid "Algofi vault"
-msgstr ""
+msgstr "Algofi-Tresor"
 
 #: languages/engine_msgids.py:34
 msgid "Algorand Foundation Governance"
-msgstr ""
+msgstr "Algorand-Foundation-Governance"
 
 #: languages/engine_msgids.py:35
 msgid "Allbridge liquidity"
-msgstr ""
+msgstr "Allbridge-Liquidität"
 
 #: languages/engine_msgids.py:36
 msgid "Alpha Arcade buy"
-msgstr ""
+msgstr "Alpha-Arcade-Kauf"
 
 #: languages/engine_msgids.py:37
 msgid "Alpha Arcade escrows fee"
-msgstr ""
+msgstr "Alpha-Arcade-Escrow-Gebühr"
 
 #: languages/engine_msgids.py:38
 msgid "Alpha Arcade market"
-msgstr ""
+msgstr "Alpha-Arcade-Markt"
 
 #: languages/engine_msgids.py:39
 msgid "Alpha Arcade sell"
-msgstr ""
+msgstr "Alpha-Arcade-Verkauf"
 
 #: languages/engine_msgids.py:40
 msgid "Alpha Arcade stake"
-msgstr ""
+msgstr "Alpha-Arcade-Staking"
 
 #: languages/engine_msgids.py:41
 msgid "Alpha Arcade winning"
-msgstr ""
+msgstr "Alpha-Arcade-Gewinn"
 
 #: languages/engine_msgids.py:42 templates/holders.html:38
 #: templates/tokenomics.html:47
@@ -403,412 +403,412 @@ msgstr "Betrag"
 
 #: languages/engine_msgids.py:43
 msgid "Available"
-msgstr ""
+msgstr "Verfügbar"
 
 #: languages/engine_msgids.py:44
 msgid "Bid"
-msgstr ""
+msgstr "Gebot"
 
 #: languages/engine_msgids.py:45
 #, python-brace-format
 msgid "Bid on {0}"
-msgstr ""
+msgstr "Gebot auf {0}"
 
 #: languages/engine_msgids.py:46
 msgid "Borrowed"
-msgstr ""
+msgstr "Geliehen"
 
 #: languages/engine_msgids.py:47
 msgid "Cables escrows fee"
-msgstr ""
+msgstr "Cables-Escrow-Gebühr"
 
 #: languages/engine_msgids.py:48
 msgid "Cables limit orders"
-msgstr ""
+msgstr "Cables-Limit-Orders"
 
 #: languages/engine_msgids.py:49
 msgid "Choice Coin voting"
-msgstr ""
+msgstr "Choice-Coin-Abstimmung"
 
 #: languages/engine_msgids.py:50
 msgid "Claimable"
-msgstr ""
+msgstr "Abholbar"
 
 #: languages/engine_msgids.py:51
 msgid "Collateral"
-msgstr ""
+msgstr "Sicherheit"
 
 #: languages/engine_msgids.py:52
 msgid "Cometa farm"
-msgstr ""
+msgstr "Cometa-Farm"
 
 #: languages/engine_msgids.py:53
 msgid "Cometa stake"
-msgstr ""
+msgstr "Cometa-Staking"
 
 #: languages/engine_msgids.py:54
 msgid "Committed"
-msgstr ""
+msgstr "Zugesagt"
 
 #: languages/engine_msgids.py:55
 msgid "CompX LP staking"
-msgstr ""
+msgstr "CompX-LP-Staking"
 
 #: languages/engine_msgids.py:56
 msgid "CompX borrow"
-msgstr ""
+msgstr "CompX-Kredit"
 
 #: languages/engine_msgids.py:57
 msgid "CompX collateral"
-msgstr ""
+msgstr "CompX-Sicherheit"
 
 #: languages/engine_msgids.py:58
 msgid "CompX deposit"
-msgstr ""
+msgstr "CompX-Einzahlung"
 
 #: languages/engine_msgids.py:59
 msgid "CompX escrows fee"
-msgstr ""
+msgstr "CompX-Escrow-Gebühr"
 
 #: languages/engine_msgids.py:60
 msgid "CompX farm"
-msgstr ""
+msgstr "CompX-Farm"
 
 #: languages/engine_msgids.py:61
 msgid "CompX limit orders"
-msgstr ""
+msgstr "CompX-Limit-Orders"
 
 #: languages/engine_msgids.py:62
 msgid "CompX staking"
-msgstr ""
+msgstr "CompX-Staking"
 
 #: languages/engine_msgids.py:63
 msgid "CompX staking reward"
-msgstr ""
+msgstr "CompX-Staking-Belohnung"
 
 #: languages/engine_msgids.py:64
 msgid "CompX token stream"
-msgstr ""
+msgstr "CompX-Token-Stream"
 
 #: languages/engine_msgids.py:65
 msgid "CyberSkulls LP staking"
-msgstr ""
+msgstr "CyberSkulls-LP-Staking"
 
 #: languages/engine_msgids.py:66
 msgid "CyberSkulls reward"
-msgstr ""
+msgstr "CyberSkulls-Belohnung"
 
 #: languages/engine_msgids.py:67
 msgid "CyberSkulls stake"
-msgstr ""
+msgstr "CyberSkulls-Staking"
 
 #: languages/engine_msgids.py:68
 msgid "DBD staking"
-msgstr ""
+msgstr "DBD-Staking"
 
 #: languages/engine_msgids.py:69
 msgid "DBD2 staking"
-msgstr ""
+msgstr "DBD2-Staking"
 
 #: languages/engine_msgids.py:70
 msgid "Debt"
-msgstr ""
+msgstr "Schuld"
 
 #: languages/engine_msgids.py:71
 #, python-brace-format
 msgid "Defactor staking #P{0}"
-msgstr ""
+msgstr "Defactor-Staking #P{0}"
 
 #: languages/engine_msgids.py:72
 msgid "Defly escrows fee"
-msgstr ""
+msgstr "Defly-Escrow-Gebühr"
 
 #: languages/engine_msgids.py:73
 msgid "Defly/CompX limit orders"
-msgstr ""
+msgstr "Defly/CompX-Limit-Orders"
 
 #: languages/engine_msgids.py:74
 msgid "Delegated"
-msgstr ""
+msgstr "Delegiert"
 
 #: languages/engine_msgids.py:75
 msgid "Deposited"
-msgstr ""
+msgstr "Eingezahlt"
 
 #: languages/engine_msgids.py:76
 msgid "Deridex liquidity"
-msgstr ""
+msgstr "Deridex-Liquidität"
 
 #: languages/engine_msgids.py:77
 msgid "Deridex long position"
-msgstr ""
+msgstr "Deridex-Long-Position"
 
 #: languages/engine_msgids.py:78
 msgid "Deridex short position"
-msgstr ""
+msgstr "Deridex-Short-Position"
 
 #: languages/engine_msgids.py:79
 msgid "Dharma Staking"
-msgstr ""
+msgstr "Dharma-Staking"
 
 #: languages/engine_msgids.py:80
 msgid "Dork.fi supply"
-msgstr ""
+msgstr "Dork.fi-Einlage"
 
 #: languages/engine_msgids.py:81
 msgid "EXA Swap escrow"
-msgstr ""
+msgstr "EXA-Swap-Escrow"
 
 #: languages/engine_msgids.py:82
 msgid "EXA Swap fee"
-msgstr ""
+msgstr "EXA-Swap-Gebühr"
 
 #: languages/engine_msgids.py:83
 msgid "EXA offer escrow"
-msgstr ""
+msgstr "EXA-Angebots-Escrow"
 
 #: languages/engine_msgids.py:84
 msgid "EXA offer fee"
-msgstr ""
+msgstr "EXA-Angebotsgebühr"
 
 #: languages/engine_msgids.py:85
 #, python-brace-format
 msgid "Eligible {0} governance"
-msgstr ""
+msgstr "Berechtigt für Governance {0}"
 
 #: languages/engine_msgids.py:86
 #, python-brace-format
 msgid "Eligible {0} governor"
-msgstr ""
+msgstr "Berechtigter Governor in {0}"
 
 #: languages/engine_msgids.py:87
 #, python-brace-format
 msgid "Ended {0} day ago"
 msgid_plural "Ended {0} days ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Beendet vor {0} Tag"
+msgstr[1] "Beendet vor {0} Tagen"
 
 #: languages/engine_msgids.py:88
 #, python-brace-format
 msgid "Ended {0} hour ago"
 msgid_plural "Ended {0} hours ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Beendet vor {0} Stunde"
+msgstr[1] "Beendet vor {0} Stunden"
 
 #: languages/engine_msgids.py:89
 #, python-brace-format
 msgid "Ended {0} minute ago"
 msgid_plural "Ended {0} minutes ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Beendet vor {0} Minute"
+msgstr[1] "Beendet vor {0} Minuten"
 
 #: languages/engine_msgids.py:90
 #, python-brace-format
 msgid "Ended {0} second ago"
 msgid_plural "Ended {0} seconds ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Beendet vor {0} Sekunde"
+msgstr[1] "Beendet vor {0} Sekunden"
 
 #: languages/engine_msgids.py:91
 #, python-brace-format
 msgid "Expired {0} day ago"
 msgid_plural "Expired {0} days ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Abgelaufen vor {0} Tag"
+msgstr[1] "Abgelaufen vor {0} Tagen"
 
 #: languages/engine_msgids.py:92
 #, python-brace-format
 msgid "Expired {0} hour ago"
 msgid_plural "Expired {0} hours ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Abgelaufen vor {0} Stunde"
+msgstr[1] "Abgelaufen vor {0} Stunden"
 
 #: languages/engine_msgids.py:93
 #, python-brace-format
 msgid "Expired {0} minute ago"
 msgid_plural "Expired {0} minutes ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Abgelaufen vor {0} Minute"
+msgstr[1] "Abgelaufen vor {0} Minuten"
 
 #: languages/engine_msgids.py:94
 #, python-brace-format
 msgid "Expired {0} second ago"
 msgid_plural "Expired {0} seconds ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Abgelaufen vor {0} Sekunde"
+msgstr[1] "Abgelaufen vor {0} Sekunden"
 
 #: languages/engine_msgids.py:95
 #, python-brace-format
 msgid "Expires in {0} day"
 msgid_plural "Expires in {0} days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Läuft ab in {0} Tag"
+msgstr[1] "Läuft ab in {0} Tagen"
 
 #: languages/engine_msgids.py:96
 #, python-brace-format
 msgid "Expires in {0} hour"
 msgid_plural "Expires in {0} hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Läuft ab in {0} Stunde"
+msgstr[1] "Läuft ab in {0} Stunden"
 
 #: languages/engine_msgids.py:97
 #, python-brace-format
 msgid "Expires in {0} minute"
 msgid_plural "Expires in {0} minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Läuft ab in {0} Minute"
+msgstr[1] "Läuft ab in {0} Minuten"
 
 #: languages/engine_msgids.py:98
 #, python-brace-format
 msgid "Expires in {0} second"
 msgid_plural "Expires in {0} seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Läuft ab in {0} Sekunde"
+msgstr[1] "Läuft ab in {0} Sekunden"
 
 #: languages/engine_msgids.py:99
 msgid "Expiry"
-msgstr ""
+msgstr "Ablauf"
 
 #: languages/engine_msgids.py:100
 msgid "FairMeme vesting"
-msgstr ""
+msgstr "FairMeme-Vesting"
 
 #: languages/engine_msgids.py:101
 msgid "Fame DAO staking"
-msgstr ""
+msgstr "Fame-DAO-Staking"
 
 #: languages/engine_msgids.py:102
 msgid "Folks Finance's Algorand Governance"
-msgstr ""
+msgstr "Folks-Finance-Algorand-Governance"
 
 #: languages/engine_msgids.py:103
 msgid "Folks borrow"
-msgstr ""
+msgstr "Folks-Kredit"
 
 #: languages/engine_msgids.py:104
 msgid "Folks deposit"
-msgstr ""
+msgstr "Folks-Einzahlung"
 
 #: languages/engine_msgids.py:105
 #, python-brace-format
 msgid "Folks governance #{0}"
-msgstr ""
+msgstr "Folks-Governance #{0}"
 
 #: languages/engine_msgids.py:106
 msgid "Folks v1 deposit"
-msgstr ""
+msgstr "Folks-v1-Einzahlung"
 
 #: languages/engine_msgids.py:107
 msgid "Folks v2 borrow"
-msgstr ""
+msgstr "Folks-v2-Kredit"
 
 #: languages/engine_msgids.py:108
 msgid "Folks v2 collateral"
-msgstr ""
+msgstr "Folks-v2-Sicherheit"
 
 #: languages/engine_msgids.py:109
 msgid "Folks v2 deposit"
-msgstr ""
+msgstr "Folks-v2-Einzahlung"
 
 #: languages/engine_msgids.py:110
 msgid "Folks v2 deposit staking"
-msgstr ""
+msgstr "Folks-v2-Einlagen-Staking"
 
 #: languages/engine_msgids.py:111
 msgid "Frozen"
-msgstr ""
+msgstr "Eingefroren"
 
 #: languages/engine_msgids.py:112
 msgid "GARD borrow"
-msgstr ""
+msgstr "GARD-Kredit"
 
 #: languages/engine_msgids.py:113
 msgid "GARD stake"
-msgstr ""
+msgstr "GARD-Staking"
 
 #: languages/engine_msgids.py:114
 msgid "GARD supply"
-msgstr ""
+msgstr "GARD-Einlage"
 
 #: languages/engine_msgids.py:115
 msgid "Gainify farm"
-msgstr ""
+msgstr "Gainify-Farm"
 
 #: languages/engine_msgids.py:116
 msgid "Gainify stake"
-msgstr ""
+msgstr "Gainify-Staking"
 
 #: languages/engine_msgids.py:117
 msgid "Gard Algorand Governance"
-msgstr ""
+msgstr "Gard-Algorand-Governance"
 
 #: languages/engine_msgids.py:118
 #, python-brace-format
 msgid "Go to Coin Market Cap {0} page"
-msgstr ""
+msgstr "Zur {0}-Seite auf Coin Market Cap"
 
 #: languages/engine_msgids.py:119
 #, python-brace-format
 msgid "Go to DEX Screener {0} page"
-msgstr ""
+msgstr "Zur {0}-Seite auf DEX Screener"
 
 #: languages/engine_msgids.py:120
 #, python-brace-format
 msgid "Go to Haystack Screener {0} page"
-msgstr ""
+msgstr "Zur {0}-Seite auf Haystack Screener"
 
 #: languages/engine_msgids.py:121
 #, python-brace-format
 msgid "Go to Live Coin Watch {0} page"
-msgstr ""
+msgstr "Zur {0}-Seite auf Live Coin Watch"
 
 #: languages/engine_msgids.py:122
 msgid "Goanna Lending"
-msgstr ""
+msgstr "Goanna-Lending"
 
 #: languages/engine_msgids.py:123
 msgid "Gora.fi Validator"
-msgstr ""
+msgstr "Gora.fi-Validator"
 
 #: languages/engine_msgids.py:124
 msgid "Gully farm"
-msgstr ""
+msgstr "Gully-Farm"
 
 #: languages/engine_msgids.py:125
 msgid "Gully stake"
-msgstr ""
+msgstr "Gully-Staking"
 
 #: languages/engine_msgids.py:126
 msgid "HayLaunch deposit"
-msgstr ""
+msgstr "HayLaunch-Einzahlung"
 
 #: languages/engine_msgids.py:127
 msgid "Haystack PvP winnings"
-msgstr ""
+msgstr "Haystack-PvP-Gewinne"
 
 #: languages/engine_msgids.py:128
 msgid "Haystack stake"
-msgstr ""
+msgstr "Haystack-Staking"
 
 #: languages/engine_msgids.py:129
 msgid "Humble farm"
-msgstr ""
+msgstr "Humble-Farm"
 
 #: languages/engine_msgids.py:130
 msgid "Humble staking"
-msgstr ""
+msgstr "Humble-Staking"
 
 #: languages/engine_msgids.py:131
 msgid "Jimmy farm"
-msgstr ""
+msgstr "Jimmy-Farm"
 
 #: languages/engine_msgids.py:132
 msgid "Jimmy stake"
-msgstr ""
+msgstr "Jimmy-Staking"
 
 #: languages/engine_msgids.py:133
 msgid "Joint pool escrow"
-msgstr ""
+msgstr "Escrow des gemeinsamen Pools"
 
 #: languages/engine_msgids.py:134 templates/address.html:202
 #: templates/holders.html:38
@@ -817,132 +817,132 @@ msgstr "Liquidität"
 
 #: languages/engine_msgids.py:135
 msgid "Locked"
-msgstr ""
+msgstr "Gesperrt"
 
 #: languages/engine_msgids.py:136
 msgid "Locked in TinyLock"
-msgstr ""
+msgstr "In TinyLock gesperrt"
 
 #: languages/engine_msgids.py:137
 #, python-brace-format
 msgid "Lofty {0} order"
-msgstr ""
+msgstr "Lofty-Order ({0})"
 
 #: languages/engine_msgids.py:138
 msgid "Mallow (ALGO down)"
-msgstr ""
+msgstr "Mallow (ALGO fällt)"
 
 #: languages/engine_msgids.py:139
 msgid "Mallow (ALGO up)"
-msgstr ""
+msgstr "Mallow (ALGO steigt)"
 
 #: languages/engine_msgids.py:140
 msgid "Mallow liquidity"
-msgstr ""
+msgstr "Mallow-Liquidität"
 
 #: languages/engine_msgids.py:141
 msgid "Max stake"
-msgstr ""
+msgstr "Max. Stake"
 
 #: languages/engine_msgids.py:142
 msgid "Messina staking"
-msgstr ""
+msgstr "Messina-Staking"
 
 #: languages/engine_msgids.py:143
 msgid "MoonJuice deposit"
-msgstr ""
+msgstr "MoonJuice-Einzahlung"
 
 #: languages/engine_msgids.py:144
 msgid "MoonJuice frozen liquidity"
-msgstr ""
+msgstr "Eingefrorene Liquidität bei MoonJuice"
 
 #: languages/engine_msgids.py:145
 msgid "NFD vault"
-msgstr ""
+msgstr "NFD-Tresor"
 
 #: languages/engine_msgids.py:146
 #, python-brace-format
 msgid "No vote ({0})"
-msgstr ""
+msgstr "Keine Stimme ({0})"
 
 #: languages/engine_msgids.py:147
 #, python-brace-format
 msgid "Non-eligible {0} governance"
-msgstr ""
+msgstr "Nicht berechtigt für Governance {0}"
 
 #: languages/engine_msgids.py:148
 #, python-brace-format
 msgid "Non-eligible {0} governor"
-msgstr ""
+msgstr "Nicht berechtigter Governor in {0}"
 
 #: languages/engine_msgids.py:149
 msgid "Octorand vault"
-msgstr ""
+msgstr "Octorand-Tresor"
 
 #: languages/engine_msgids.py:150
 msgid "Offer"
-msgstr ""
+msgstr "Angebot"
 
 #: languages/engine_msgids.py:151
 #, python-brace-format
 msgid "Offer on {0}"
-msgstr ""
+msgstr "Angebot für {0}"
 
 #: languages/engine_msgids.py:152
 msgid "Opulous staking"
-msgstr ""
+msgstr "Opulous-Staking"
 
 #: languages/engine_msgids.py:153
 msgid "Orange deposit"
-msgstr ""
+msgstr "Orange-Einzahlung"
 
 #: languages/engine_msgids.py:154
 msgid "Orange rewards"
-msgstr ""
+msgstr "Orange-Belohnungen"
 
 #: languages/engine_msgids.py:155
 msgid "Outbid refund on Dartroom"
-msgstr ""
+msgstr "Rückerstattung eines überbotenen Gebots auf Dartroom"
 
 #: languages/engine_msgids.py:156
 msgid "PEX liquidity"
-msgstr ""
+msgstr "PEX-Liquidität"
 
 #: languages/engine_msgids.py:157
 msgid "Pact Algorand Governance"
-msgstr ""
+msgstr "Pact-Algorand-Governance"
 
 #: languages/engine_msgids.py:158
 msgid "Pact concentrated liquidity"
-msgstr ""
+msgstr "Konzentrierte Liquidität bei Pact"
 
 #: languages/engine_msgids.py:159
 msgid "Pact farm"
-msgstr ""
+msgstr "Pact-Farm"
 
 #: languages/engine_msgids.py:160
 msgid "Pre-minted"
-msgstr ""
+msgstr "Vorgeprägt"
 
 #: languages/engine_msgids.py:161
 msgid "Property page"
-msgstr ""
+msgstr "Immobilienseite"
 
 #: languages/engine_msgids.py:162
 msgid "Refund"
-msgstr ""
+msgstr "Erstattung"
 
 #: languages/engine_msgids.py:163
 msgid "Reward"
-msgstr ""
+msgstr "Belohnung"
 
 #: languages/engine_msgids.py:164
 msgid "Shitty City vault"
-msgstr ""
+msgstr "Shitty-City-Tresor"
 
 #: languages/engine_msgids.py:165
 msgid "Silo position"
-msgstr ""
+msgstr "Silo-Position"
 
 #: languages/engine_msgids.py:166 templates/home.html:88
 msgid "Size"
@@ -950,15 +950,15 @@ msgstr "Größe"
 
 #: languages/engine_msgids.py:167
 msgid "Smile Staking"
-msgstr ""
+msgstr "Smile-Staking"
 
 #: languages/engine_msgids.py:168
 msgid "Sockbot Staking"
-msgstr ""
+msgstr "Sockbot-Staking"
 
 #: languages/engine_msgids.py:169
 msgid "Source LP token"
-msgstr ""
+msgstr "Quell-LP-Token"
 
 #: languages/engine_msgids.py:170 templates/address.html:198
 msgid "Staked"
@@ -966,36 +966,36 @@ msgstr "Gestakt"
 
 #: languages/engine_msgids.py:171
 msgid "Supplied"
-msgstr ""
+msgstr "Bereitgestellt"
 
 #: languages/engine_msgids.py:172
 msgid "Tinyman governance"
-msgstr ""
+msgstr "Tinyman-Governance"
 
 #: languages/engine_msgids.py:173
 msgid "Tinyman liquid staking"
-msgstr ""
+msgstr "Tinyman-Liquid-Staking"
 
 #: languages/engine_msgids.py:174
 #, python-brace-format
 msgid "Tinyman {0} order"
-msgstr ""
+msgstr "Tinyman-Order ({0})"
 
 #: languages/engine_msgids.py:175
 msgid "Ultrade v1 limit order"
-msgstr ""
+msgstr "Ultrade-v1-Limit-Order"
 
 #: languages/engine_msgids.py:176
 msgid "Ultraswap borrow"
-msgstr ""
+msgstr "Ultraswap-Kredit"
 
 #: languages/engine_msgids.py:177
 msgid "Ultraswap collateral"
-msgstr ""
+msgstr "Ultraswap-Sicherheit"
 
 #: languages/engine_msgids.py:178
 msgid "Valar platform"
-msgstr ""
+msgstr "Valar-Plattform"
 
 #: languages/engine_msgids.py:179 templates/snippets/dynamic/toolbar.html:40
 msgid "Value"
@@ -1003,50 +1003,50 @@ msgstr "Wert"
 
 #: languages/engine_msgids.py:180
 msgid "Vault"
-msgstr ""
+msgstr "Tresor"
 
 #: languages/engine_msgids.py:181
 msgid "Venue One Dual position"
-msgstr ""
+msgstr "Venue-One-Dual-Position"
 
 #: languages/engine_msgids.py:182
 msgid "Vestige Vault"
-msgstr ""
+msgstr "Vestige-Tresor"
 
 #: languages/engine_msgids.py:183
 msgid "Withdrawal"
-msgstr ""
+msgstr "Auszahlung"
 
 #: languages/engine_msgids.py:184
 msgid "Xfinite staking"
-msgstr ""
+msgstr "Xfinite-Staking"
 
 #: languages/engine_msgids.py:185
 msgid "Yieldly liquidity pools"
-msgstr ""
+msgstr "Yieldly-Liquiditätspools"
 
 #: languages/engine_msgids.py:186
 #, python-brace-format
 msgid "Yieldly {0}"
-msgstr ""
+msgstr "Yieldly {0}"
 
 #: languages/engine_msgids.py:187
 #, python-brace-format
 msgid "dualSTAKE {0}"
-msgstr ""
+msgstr "dualSTAKE {0}"
 
 #: languages/engine_msgids.py:188
 msgid "rug.ninja deposit"
-msgstr ""
+msgstr "rug.ninja-Einzahlung"
 
 #: languages/engine_msgids.py:189
 msgid "rxelms governance"
-msgstr ""
+msgstr "rxelms-Governance"
 
 #: languages/engine_msgids.py:190
 #, python-brace-format
 msgid "{0}-ALGO Vestige page"
-msgstr ""
+msgstr "{0}-ALGO-Seite auf Vestige"
 
 #: languages/forms.py:26
 msgid "This language is not offered."
