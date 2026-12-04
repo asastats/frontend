@@ -6,13 +6,13 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-04 09:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -20,846 +20,831 @@ msgstr ""
 
 #: static/js/address.js:1161 static/js/consolidated.js:540
 msgid "%(share)s of %(label)s"
-msgstr ""
+msgstr "%(share)s dari %(label)s"
 
 #: static/js/address.js:1425
 #, javascript-format
 msgid "%s second"
 msgid_plural "%s seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s detik"
 
 #: static/js/address.js:1428
 #, javascript-format
 msgid "%s minute"
 msgid_plural "%s minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s menit"
 
 #: static/js/address.js:1431
 #, javascript-format
 msgid "%s hour"
 msgid_plural "%s hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s jam"
 
 #: static/js/address.js:1434
 #, javascript-format
 msgid "%s day"
 msgid_plural "%s days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s hari"
 
 #: static/js/address.js:1453
 #, javascript-format
 msgid "Ended %s ago on "
-msgstr ""
+msgstr "Berakhir %s lalu di "
 
 #: static/js/address.js:1456
 #, javascript-format
 msgid "%s to expire on "
-msgstr ""
+msgstr "Berakhir dalam %s di "
 
 #: static/js/address.js:1458
 #, javascript-format
 msgid "Expired %s ago on "
-msgstr ""
+msgstr "Kedaluwarsa %s lalu di "
 
 #: static/js/address.js:1487
 #, javascript-format
 msgid "%s ago on "
-msgstr ""
+msgstr "%s lalu di "
 
 #: static/js/byaddress.js:14
 msgid ""
 "The By address table is part of the Asastatser, Professional and Cluster "
 "subscriptions."
-msgstr ""
+msgstr "Tabel Per alamat termasuk dalam langganan Asastatser, Professional, dan Cluster."
 
 #: static/js/byaddress.js:15 static/js/bywallet.js:16 static/js/holders.js:24
 #: static/js/watchlist.js:17
 msgid "Too many requests; try again in a minute."
-msgstr ""
+msgstr "Terlalu banyak permintaan; coba lagi dalam satu menit."
 
 #: static/js/byaddress.js:16
 msgid "Some addresses could not be valued; their columns are empty."
-msgstr ""
+msgstr "Beberapa alamat tidak bisa dinilai; kolomnya kosong."
 
 #: static/js/byaddress.js:164
 msgid "Asset"
-msgstr ""
+msgstr "Token"
 
 #: static/js/byaddress.js:170
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 #: static/js/byaddress.js:235
 msgid "Loading…"
-msgstr ""
+msgstr "Memuat…"
 
 #: static/js/byaddress.js:264 static/js/optins.js:149
 msgid "The first %(count)s addresses of %(total)s."
-msgstr ""
+msgstr "%(count)s alamat pertama dari %(total)s."
 
 #: static/js/bywallet.js:12
 msgid "By wallet"
-msgstr ""
+msgstr "Per dompet"
 
 #: static/js/bywallet.js:15
 msgid ""
 "By wallet is part of the Asastatser, Professional and Cluster subscriptions."
-msgstr ""
+msgstr "Per dompet termasuk dalam langganan Asastatser, Professional, dan Cluster."
 
 #: static/js/bywallet.js:17
 msgid "Wallet values are unavailable right now."
-msgstr ""
+msgstr "Nilai dompet tidak tersedia saat ini."
 
 #: static/js/bywallet.js:21
 msgid ""
 "Each wallet is valued on its own, so together they can differ slightly from "
 "the bundle total."
-msgstr ""
+msgstr "Setiap dompet dinilai tersendiri, sehingga jumlahnya bisa sedikit berbeda dari total grup."
 
 #: static/js/bywallet.js:204
 msgid "Valuing the first wallet…"
-msgstr ""
+msgstr "Menilai dompet pertama…"
 
 #: static/js/bywallet.js:213
 #, javascript-format
 msgid "%s could not be valued."
 msgid_plural "%s could not be valued."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s dompet tidak bisa dinilai."
 
 #: static/js/bywallet.js:215
 msgid "The first %(count)s of %(total)s addresses."
-msgstr ""
+msgstr "%(count)s dari %(total)s alamat pertama."
 
 #: static/js/bywallet.js:228
 msgid "See subscriptions."
-msgstr ""
+msgstr "Lihat langganan."
 
 #: static/js/bywallet.js:246
 msgid "Valued %(done)s of %(count)s wallets…"
-msgstr ""
+msgstr "%(done)s dari %(count)s dompet sudah dinilai…"
 
 #: static/js/consensus.js:16
 msgid "not participating"
-msgstr ""
+msgstr "tidak berpartisipasi"
 
 #: static/js/consensus.js:17
 msgid "unavailable for this page"
-msgstr ""
+msgstr "tidak tersedia untuk halaman ini"
 
 #: static/js/consensus.js:18 static/js/staking.js:15 static/js/supply.js:14
 msgid "too many requests, try again in a minute"
-msgstr ""
+msgstr "terlalu banyak permintaan, coba lagi dalam satu menit"
 
 #: static/js/consensus.js:19 static/js/staking.js:16 static/js/supply.js:15
 msgid "unavailable right now"
-msgstr ""
+msgstr "tidak tersedia saat ini"
 
 #: static/js/consensus.js:35
 msgid "no participation key"
-msgstr ""
+msgstr "tidak ada kunci partisipasi"
 
 #: static/js/consensus.js:36
 msgid "key expired"
-msgstr ""
+msgstr "kunci kedaluwarsa"
 
 #: static/js/consensus.js:39
 msgid "key valid ~%(days)s day (to round %(round)s)"
 msgid_plural "key valid ~%(days)s days (to round %(round)s)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "kunci berlaku ~%(days)s hari (hingga ronde %(round)s)"
 
 #: static/js/consensus.js:51
 msgid "sign in to see blocks proposed"
-msgstr ""
+msgstr "masuk untuk melihat blok yang diusulkan"
 
 #: static/js/consensus.js:53
 msgid "blocks proposed unavailable"
-msgstr ""
+msgstr "blok yang diusulkan tidak tersedia"
 
 #: static/js/consensus.js:56
 msgid "%(count)s blocks proposed in %(days)s day"
 msgid_plural "%(count)s blocks proposed in %(days)s days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "blok yang diusulkan dalam %(days)s hari terakhir: %(count)s"
 
 #: static/js/consensus.js:68
 msgid "online, earns rewards"
-msgstr ""
+msgstr "online, mendapat imbalan"
 
 #: static/js/consensus.js:68
 msgid "online, not eligible for rewards"
-msgstr ""
+msgstr "online, tidak memenuhi syarat untuk imbalan"
 
 #: static/js/consensus.js:70
 #, javascript-format
 msgid "%s of online stake"
-msgstr ""
+msgstr "%s dari stake online"
 
 #: static/js/consensus.js:71
 #, javascript-format
 msgid "last proposed round %s"
-msgstr ""
+msgstr "ronde terakhir yang diusulkan %s"
 
 #: static/js/display.js:416
 msgid ", %(under)s of them under %(below)s ALGO"
-msgstr ""
+msgstr ", %(under)s di antaranya di bawah %(below)s ALGO"
 
 #: static/js/display.js:419
 #, javascript-format
 msgid ", under %s ALGO"
-msgstr ""
+msgstr ", di bawah %s ALGO"
 
 #: static/js/display.js:420
 #, javascript-format
 msgid ", all under %s ALGO"
-msgstr ""
+msgstr ", semuanya di bawah %s ALGO"
 
 #: static/js/display.js:444
 msgid "Unhide asset"
-msgstr ""
+msgstr "Tampilkan token"
 
 #: static/js/display.js:444
 msgid "Hide asset"
-msgstr ""
+msgstr "Sembunyikan token"
 
 #: static/js/display.js:455
 msgid "%(count)s asset hidden (%(value)s ALGO)"
 msgid_plural "%(count)s assets hidden (%(value)s ALGO)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)s token tersembunyi (%(value)s ALGO)"
 
 #: static/js/display.js:466
 msgid "Hide them again"
-msgstr ""
+msgstr "Sembunyikan lagi"
 
 #: static/js/display.js:466
 msgid "Show"
-msgstr ""
+msgstr "Tampilkan"
 
 #: static/js/display.js:506
 msgid "Nothing borrowed here"
-msgstr ""
+msgstr "Tidak ada pinjaman di sini"
 
 #: static/js/display.js:509
 msgid "Without borrows: %(rest)s ALGO (%(borrowed)s ALGO borrowed)"
-msgstr ""
+msgstr "Tanpa pinjaman: %(rest)s ALGO (%(borrowed)s ALGO dipinjam)"
 
 #: static/js/display.js:513
 #, javascript-format
 msgid "%s ALGO borrowed"
-msgstr ""
+msgstr "%s ALGO dipinjam"
 
 #: static/js/dynamic.js:46 static/js/dynamic.js:527 static/js/dynamic.js:534
 msgid "Allocation"
-msgstr ""
+msgstr "Alokasi"
 
 #: static/js/dynamic.js:47
 msgid "Top assets"
-msgstr ""
+msgstr "Token teratas"
 
 #: static/js/dynamic.js:48
 msgid "Assets by value"
-msgstr ""
+msgstr "Token menurut nilai"
 
 #: static/js/dynamic.js:49
 msgid "NFT collections"
-msgstr ""
+msgstr "Koleksi NFT"
 
 #: static/js/dynamic.js:50
 msgid "NFT floor value"
-msgstr ""
+msgstr "Nilai harga dasar NFT"
 
 #: static/js/dynamic.js:377
 #, javascript-format
 msgid "Include %s"
-msgstr ""
+msgstr "Sertakan %s"
 
 #: static/js/dynamic.js:377
 #, javascript-format
 msgid "Exclude %s"
-msgstr ""
+msgstr "Kecualikan %s"
 
 #: static/js/dynamic.js:492
 msgid "Nothing to chart for this address yet."
-msgstr ""
+msgstr "Belum ada yang bisa digambarkan untuk alamat ini."
 
 #: static/js/emails.js:41
 msgid "Are you sure you want to remove the selected email address?"
-msgstr ""
+msgstr "Yakin ingin menghapus alamat email yang dipilih?"
 
 #: static/js/emails.js:42
 msgid "Are you sure you want to re-send a verification email?"
-msgstr ""
+msgstr "Yakin ingin mengirim ulang email verifikasi?"
 
 #: static/js/holders.js:16
 msgid ""
 "Sign in with a Professional or Cluster subscription to see the top holders."
-msgstr ""
+msgstr "Masuk dengan langganan Professional atau Cluster untuk melihat pemegang teratas."
 
 #: static/js/holders.js:17
 msgid "Top holders come with the Professional and Cluster subscriptions."
-msgstr ""
+msgstr "Pemegang teratas tersedia dengan langganan Professional dan Cluster."
 
 #: static/js/holders.js:18
 msgid "Nobody has looked up this asset's top holders this week."
-msgstr ""
+msgstr "Belum ada yang mencari pemegang teratas token ini minggu ini."
 
 #: static/js/holders.js:19
 msgid ""
 "Finding the top holders. It can take a few minutes; this page updates by "
 "itself."
-msgstr ""
+msgstr "Mencari pemegang teratas. Ini bisa memakan waktu beberapa menit; halaman ini diperbarui sendiri."
 
 #: static/js/holders.js:20
 msgid ""
 "You have looked up as many new assets as your subscription allows today."
-msgstr ""
+msgstr "Kamu sudah mencari token baru sebanyak yang diizinkan langgananmu hari ini."
 
 #: static/js/holders.js:21
 msgid "All your bundle slots are taken; delete a bundle to create this one."
-msgstr ""
+msgstr "Semua slot grupmu sudah terisi; hapus satu grup untuk membuat yang ini."
 
 #: static/js/holders.js:22
 msgid "The top holders are not ready yet."
-msgstr ""
+msgstr "Pemegang teratas belum siap."
 
 #: static/js/holders.js:23
 msgid "Top holders are for assets, not ALGO."
-msgstr ""
+msgstr "Pemegang teratas hanya untuk token, bukan ALGO."
 
 #: static/js/holders.js:25
 msgid "Top holders are unavailable right now."
-msgstr ""
+msgstr "Pemegang teratas tidak tersedia saat ini."
 
 #: static/js/holders.js:27
 msgid ""
 "The accounts with the most staked in this app, as each account's page shows "
 "it. Share is of the total these accounts stake."
-msgstr ""
+msgstr "Akun dengan stake terbesar di aplikasi ini, sebagaimana ditampilkan di halaman setiap akun. Porsi dihitung dari total yang di-stake akun-akun ini."
 
 #: static/js/holders.js:96
 #, javascript-format
 msgid "%s new asset left today"
 msgid_plural "%s new assets left today"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "sisa %s token baru hari ini"
 
 #: static/js/holders.js:127
 msgid "the asset's reserve, not in circulation"
-msgstr ""
+msgstr "cadangan token, tidak beredar"
 
 #: static/js/holders.js:129
 msgid "(only part of its accounts read)"
-msgstr ""
+msgstr "(hanya sebagian akunnya yang terbaca)"
 
 #: static/js/holders.js:132
 msgid "pool"
-msgstr ""
+msgstr "pool"
 
 #: static/js/holders.js:132
 msgid "(only part of its holders read)"
-msgstr ""
+msgstr "(hanya sebagian pemegangnya yang terbaca)"
 
 #: static/js/holders.js:180
 msgid "Top stakers"
-msgstr ""
+msgstr "Staker teratas"
 
 #: static/js/holders.js:184
 msgid "Staked"
-msgstr ""
+msgstr "Di-stake"
 
 #: static/js/holders.js:193
 #, javascript-format
 msgid "%s could not be read"
-msgstr ""
+msgstr "%s tidak bisa dibaca"
 
 #: static/js/holders.js:214
 msgid "No stakers found."
-msgstr ""
+msgstr "Tidak ada staker yang ditemukan."
 
 #: static/js/holders.js:214
 msgid "No holders found."
-msgstr ""
+msgstr "Tidak ada pemegang yang ditemukan."
 
 #: static/js/index.js:227
 #, javascript-format
 msgid "Bundle of %s"
-msgstr ""
+msgstr "Grup %s"
 
 #: static/js/index.js:321
 #, javascript-format
 msgid "Forget %s"
-msgstr ""
+msgstr "Lupakan %s"
 
 #: static/js/nfdnames.js:23
 msgid "Copied"
-msgstr ""
+msgstr "Disalin"
 
 #: static/js/nfdnames.js:46
 #, javascript-format
 msgid "Copy %s"
-msgstr ""
+msgstr "Salin %s"
 
 #: static/js/notices.js:68
 msgid "More"
-msgstr ""
+msgstr "Lainnya"
 
 #: static/js/notices.js:74
 msgid "Dismiss notice"
-msgstr ""
+msgstr "Tutup pemberitahuan"
 
 #: static/js/optins.js:13
 msgid "Sign in to see the apps and the ALGO their opt-ins lock."
-msgstr ""
+msgstr "Masuk untuk melihat aplikasi dan ALGO yang dikunci opt-in-nya."
 
 #: static/js/optins.js:14
 msgid "No app opt-ins."
-msgstr ""
+msgstr "Tidak ada opt-in aplikasi."
 
 #: static/js/optins.js:15
 msgid "Unavailable for this page."
-msgstr ""
+msgstr "Tidak tersedia untuk halaman ini."
 
 #: static/js/optins.js:16
 msgid "Too many requests, try again in a minute."
-msgstr ""
+msgstr "Terlalu banyak permintaan, coba lagi dalam satu menit."
 
 #: static/js/optins.js:17
 msgid "Unavailable right now, try again later."
-msgstr ""
+msgstr "Tidak tersedia saat ini, coba lagi nanti."
 
 #: static/js/optins.js:44
 msgid "Deleted app"
-msgstr ""
+msgstr "Aplikasi dihapus"
 
 #: static/js/optins.js:44
 msgid "Unknown app"
-msgstr ""
+msgstr "Aplikasi tidak dikenal"
 
 #: static/js/optins.js:68
 msgid "%(apps)s app, %(minimum)s locked"
 msgid_plural "%(apps)s apps, %(minimum)s locked"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(apps)s aplikasi, %(minimum)s dikunci"
 
 #: static/js/optins.js:72
 #, javascript-format
 msgid "%s can be recovered"
-msgstr ""
+msgstr "%s bisa dipulihkan"
 
 #: static/js/pins.js:596
 #, javascript-format
 msgid "Unpin %s"
-msgstr ""
+msgstr "Lepas sematan %s"
 
 #: static/js/pins.js:724
 msgid "Now %(at)s of %(of)s."
-msgstr ""
+msgstr "Sekarang %(at)s dari %(of)s."
 
 #: static/js/pricechart.js:30
 msgid "No price history for this asset yet."
-msgstr ""
+msgstr "Belum ada riwayat harga untuk token ini."
 
 #: static/js/pricechart.js:31
 msgid "Too many chart requests; try again in a minute."
-msgstr ""
+msgstr "Terlalu banyak permintaan grafik; coba lagi dalam satu menit."
 
 #: static/js/pricechart.js:32
 msgid "Price history is unavailable right now."
-msgstr ""
+msgstr "Riwayat harga tidak tersedia saat ini."
 
 #: static/js/pricechart.js:33
 msgid "Not enough price changes in this range to draw."
-msgstr ""
+msgstr "Tidak cukup perubahan harga dalam rentang ini untuk digambar."
 
 #: static/js/pricechart.js:229
 msgid ""
 "Thin market: the price changed in %(count)s of the last %(buckets)s hours."
-msgstr ""
+msgstr "Pasar tipis: harga berubah dalam %(count)s dari %(buckets)s jam terakhir."
 
 #: static/js/pricechart.js:230
 msgid ""
 "Thin market: the price changed in %(count)s of the last %(buckets)s days."
-msgstr ""
+msgstr "Pasar tipis: harga berubah dalam %(count)s dari %(buckets)s hari terakhir."
 
 #: static/js/showmore.js:115 static/js/toolbar.js:715
 #, javascript-format
 msgid "Show %s more collection"
 msgid_plural "Show %s more collections"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Tampilkan %s koleksi lagi"
 
 #: static/js/showmore.js:117 static/js/toolbar.js:716
 #, javascript-format
 msgid "Show %s more asset"
 msgid_plural "Show %s more assets"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Tampilkan %s token lagi"
 
 #: static/js/showmore.js:118
 #, javascript-format
 msgid "Show %s more row"
 msgid_plural "Show %s more rows"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Tampilkan %s baris lagi"
 
 #: static/js/site.js:134
 msgid "You can only swap from an address linked to your account."
-msgstr ""
+msgstr "Kamu hanya bisa melakukan swap dari alamat yang ditautkan ke akunmu."
 
 #: static/js/site.js:139
 msgid "Swap is not available."
-msgstr ""
+msgstr "Swap tidak tersedia."
 
 #: static/js/staking.js:13
 msgid "none known"
-msgstr ""
+msgstr "tidak ada yang diketahui"
 
 #: static/js/staking.js:14
 msgid "none"
-msgstr ""
+msgstr "tidak ada"
 
 #: static/js/staking.js:21
 msgid ""
 "Some of this LP token is in the wallet, earning nothing, and a farm below "
 "takes it"
-msgstr ""
+msgstr "Sebagian token LP ini ada di dompet, tidak menghasilkan apa pun, dan farm di bawah menerimanya"
 
 #: static/js/staking.js:23
 msgid "This farm no longer pays: no open farm of its name takes this LP token"
-msgstr ""
+msgstr "Farm ini tidak lagi membayar: tidak ada farm terbuka dengan nama ini yang menerima token LP ini"
 
 #: static/js/staking.js:38
 msgid "liquidity token farm"
-msgstr ""
+msgstr "farm token likuiditas"
 
 #: static/js/staking.js:39
 msgid "liquid staking"
-msgstr ""
+msgstr "liquid staking"
 
 #: static/js/staking.js:40
 msgid "staking"
-msgstr ""
+msgstr "staking"
 
 #: static/js/staking.js:52
 msgid "%(provider)s, %(kind)s, app %(app)s"
-msgstr ""
+msgstr "%(provider)s, %(kind)s, aplikasi %(app)s"
 
 #. Translators: badge on a farm that no longer pays.
 #: static/js/staking.js:162
 msgid "ended"
-msgstr ""
+msgstr "berakhir"
 
 #. Translators: badge on an LP token left in the wallet; matches the features page.
 #: static/js/staking.js:197
 msgid "idle"
-msgstr ""
+msgstr "menganggur"
 
 #: static/js/supply.js:13
 msgid "unknown"
-msgstr ""
+msgstr "tidak diketahui"
 
 #: static/js/supply.js:27
 msgid "From the asset's ARC-62 circulating supply app."
-msgstr ""
+msgstr "Dari aplikasi suplai beredar ARC-62 milik token."
 
 #: static/js/supply.js:30
 msgid ""
 "Total supply minus the reserve address' balance (%(reserve)s) and burned "
 "tokens (%(burned)s), as ARC-62 defines it."
-msgstr ""
+msgstr "Suplai total dikurangi saldo alamat cadangan (%(reserve)s) dan token yang dibakar (%(burned)s), sebagaimana didefinisikan ARC-62."
 
 #: static/js/toolbar.js:349
 msgid "Could not load the collections' items; press to try again"
-msgstr ""
+msgstr "Item koleksi tidak bisa dimuat; tekan untuk mencoba lagi"
 
 #: static/js/toolbar.js:875
 msgid "Everything this address holds, except the NFTs."
-msgstr ""
+msgstr "Semua yang dimiliki alamat ini, kecuali NFT."
 
 #: static/js/toolbar.js:876
 msgid "Everything this address holds."
-msgstr ""
+msgstr "Semua yang dimiliki alamat ini."
 
 #: static/js/toolbar.js:921
 msgid "Showing %(shown)s %(currency)s of %(whole)s %(currency)s"
-msgstr ""
+msgstr "Menampilkan %(shown)s %(currency)s dari %(whole)s %(currency)s"
 
 #: static/js/toolbar.js:1194
 msgid "Venues"
-msgstr ""
+msgstr "Platform"
 
 #: static/js/toolbar.js:1257
 msgid "↓ Desc"
-msgstr ""
+msgstr "↓ Turun"
 
 #: static/js/toolbar.js:1257
 msgid "↑ Asc"
-msgstr ""
+msgstr "↑ Naik"
 
 #: static/js/toolbar.js:1275
 msgid "Showing %(shown)s of %(total)s venue."
 msgid_plural "Showing %(shown)s of %(total)s venues."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Menampilkan %(shown)s dari %(total)s platform."
 
 #: static/js/toolbar.js:1276
 msgid "Showing %(shown)s of %(total)s asset."
 msgid_plural "Showing %(shown)s of %(total)s assets."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Menampilkan %(shown)s dari %(total)s token."
 
 #: static/js/watchlist.js:14
 msgid "Nothing watched yet. Add an asset by its name, unit or asset ID."
-msgstr ""
+msgstr "Belum ada yang dipantau. Tambahkan token dengan nama, unit, atau ID asetnya."
 
 #: static/js/watchlist.js:15
 msgid "Your watchlist is full; remove an asset to add another."
-msgstr ""
+msgstr "Daftar pantaumu sudah penuh; hapus satu token untuk menambahkan yang lain."
 
 #: static/js/watchlist.js:16
 msgid "No such asset."
-msgstr ""
+msgstr "Token tidak ditemukan."
 
 #: static/js/watchlist.js:18
 msgid "The watchlist is unavailable right now."
-msgstr ""
+msgstr "Daftar pantau tidak tersedia saat ini."
 
 #: static/js/watchlist.js:19
 msgid "no price"
-msgstr ""
+msgstr "tanpa harga"
 
 #: static/js/watchlist.js:96
 msgid "Change over 24 hours"
-msgstr ""
+msgstr "Perubahan selama 24 jam"
 
 #: wallet_i18n/app/downloads.js:24
 msgid "The download failed. Please try again."
-msgstr ""
+msgstr "Unduhan gagal. Silakan coba lagi."
 
 #: wallet_i18n/app/push.js:28
 msgid "This device is on."
-msgstr ""
+msgstr "Perangkat ini aktif."
 
 #: wallet_i18n/app/push.js:31
 msgid ""
 "Notifications are off for ASA Stats. Turn them on in the phone's Settings."
-msgstr ""
+msgstr "Notifikasi untuk ASA Stats nonaktif. Aktifkan di Pengaturan ponsel."
 
 #: wallet_i18n/app/push.js:34
 msgid "The server refused this device."
-msgstr ""
+msgstr "Server menolak perangkat ini."
 
 #: wallet_i18n/app/push.js:37
 msgid "Could not enable notifications."
-msgstr ""
+msgstr "Tidak bisa mengaktifkan notifikasi."
 
 #: wallet_i18n/app/signIn.js:34
 msgid ""
 "Social sign-in in the app needs iOS 17.4 or later, or Chrome 137 or later on "
 "Android. Sign in with email or a wallet, or link this sign-in on the website."
-msgstr ""
+msgstr "Masuk dengan media sosial di aplikasi memerlukan iOS 17.4 atau lebih baru, atau Chrome 137 atau lebih baru di Android. Masuk dengan email atau dompet, atau tautkan metode masuk ini di situs web."
 
 #: wallet_i18n/app/signIn.js:38
 msgid "Sign-in did not finish. Try again."
-msgstr ""
+msgstr "Proses masuk tidak selesai. Coba lagi."
 
 #: wallet_i18n/app/signIn.js:41
 msgid ""
 "Add a Google account to this phone first, or connect Google on the website."
-msgstr ""
+msgstr "Tambahkan akun Google ke ponsel ini terlebih dahulu, atau hubungkan Google di situs web."
 
 #. Translators: wallet is a wallet name such as Pera.
 #: wallet_i18n/app/walletHandoff.js:131
 msgid ""
 "Your phone closed ASA Stats while %(wallet)s was open, so that step did not "
 "finish. Please connect again."
-msgstr ""
+msgstr "Ponselmu menutup ASA Stats saat %(wallet)s terbuka, jadi langkah itu tidak selesai. Silakan hubungkan lagi."
 
 #: wallet_i18n/evmWalletComponent.js:261 wallet_i18n/walletComponent.js:158
 #: wallet_i18n/walletResume.js:516
 msgid "Verification failed"
-msgstr ""
+msgstr "Verifikasi gagal"
 
 #. Translators: wallet is a wallet name such as Pera.
 #: wallet_i18n/main.js:119
 msgid "Checking %(wallet)s's answer…"
-msgstr ""
+msgstr "Memeriksa jawaban dari %(wallet)s…"
 
 #: wallet_i18n/main.js:133
 msgid "Sign in"
-msgstr ""
+msgstr "Masuk"
 
 #. Translators: wallet is a wallet name; next is the label of the button to tap, such as "Sign in".
 #: wallet_i18n/main.js:135
 msgid "%(wallet)s is connected. Tap %(next)s to finish."
-msgstr ""
+msgstr "%(wallet)s sudah terhubung. Ketuk %(next)s untuk menyelesaikan."
 
 #: wallet_i18n/main.js:141
 msgid ""
 "%(wallet)s did not answer in time, so that step did not finish. Please "
 "connect again."
-msgstr ""
+msgstr "%(wallet)s tidak menjawab tepat waktu, jadi langkah itu tidak selesai. Silakan hubungkan lagi."
 
 #: wallet_i18n/manageAdapters.js:20
 msgid "No EVM wallet available"
-msgstr ""
+msgstr "Tidak ada dompet EVM yang tersedia"
 
 #: wallet_i18n/manageAdapters.js:24
 msgid "Connected wallet is not your primary address"
-msgstr ""
+msgstr "Dompet yang terhubung bukan alamat utamamu"
 
 #: wallet_i18n/manageAdapters.js:38
 msgid "Failed to load supported wallets"
-msgstr ""
+msgstr "Gagal memuat dompet yang didukung"
 
 #: wallet_i18n/manageAdapters.js:52
 msgid ""
 "Connect your primary Algorand wallet (the one you sign in with) and make it "
 "the active account, then try again"
-msgstr ""
+msgstr "Hubungkan dompet Algorand utamamu (yang kamu gunakan untuk masuk) dan jadikan akun aktif, lalu coba lagi"
 
 #: wallet_i18n/manageAdapters.js:66 wallet_i18n/walletComponent.js:146
 msgid "No signed transaction returned"
-msgstr ""
+msgstr "Tidak ada transaksi bertanda tangan yang dikembalikan"
 
 #: wallet_i18n/manageBootstrap.js:77
 msgid "Operation failed"
-msgstr ""
+msgstr "Operasi gagal"
 
 #: wallet_i18n/swapBootstrap.js:84 wallet_i18n/swapBootstrap.js:121
 #: wallet_i18n/swapBootstrap.js:199
 msgid "Connect your Algorand wallet and select an account"
-msgstr ""
+msgstr "Hubungkan dompet Algorand kamu dan pilih akun"
 
 #: wallet_i18n/swapBridge.js:54
 msgid "No active wallet account"
-msgstr ""
+msgstr "Tidak ada akun dompet yang aktif"
 
 #: wallet_i18n/swapBridge.js:127 wallet_i18n/swapBridge.js:359
 msgid "Wallet did not sign a required transaction"
-msgstr ""
+msgstr "Dompet tidak menandatangani transaksi yang diperlukan"
 
 #: wallet_i18n/swapBridge.js:351
 msgid "Wallet returned an incomplete transaction group"
-msgstr ""
+msgstr "Dompet mengembalikan grup transaksi yang tidak lengkap"
 
 #: wallet_i18n/voteBootstrap.js:46 wallet_i18n/voteBridge.js:87
 msgid "Connect the wallet holding %(address)s first"
-msgstr ""
+msgstr "Hubungkan dompet yang memegang %(address)s terlebih dahulu"
 
 #: wallet_i18n/voteBootstrap.js:101
 msgid "Connected in this browser: %(accounts)s"
-msgstr ""
+msgstr "Terhubung di browser ini: %(accounts)s"
 
 #: wallet_i18n/voteBootstrap.js:102
 msgid "No wallet is connected in this browser."
-msgstr ""
+msgstr "Tidak ada dompet yang terhubung di browser ini."
 
 #: wallet_i18n/voteBootstrap.js:126
 msgid "Disconnect"
-msgstr ""
+msgstr "Putuskan"
 
 #. Translators: wallet is a wallet name such as Pera.
 #: wallet_i18n/voteBootstrap.js:134
 msgid "Connect %(wallet)s"
-msgstr ""
+msgstr "Hubungkan %(wallet)s"
 
 #: wallet_i18n/voteBootstrap.js:165
 msgid "Option %(option)s"
-msgstr ""
+msgstr "Opsi %(option)s"
 
 #: wallet_i18n/voteBootstrap.js:174
 msgid "Option %(index)s (your vote)"
-msgstr ""
+msgstr "Opsi %(index)s (suaramu)"
 
 #: wallet_i18n/voteBootstrap.js:175
 msgid "Change to Option %(index)s"
-msgstr ""
+msgstr "Ganti ke Opsi %(index)s"
 
 #: wallet_i18n/voteBootstrap.js:192
 msgid "The wallet is still loading. Try again in a moment."
-msgstr ""
+msgstr "Dompet masih dimuat. Coba lagi sebentar lagi."
 
 #: wallet_i18n/voteBootstrap.js:198
 msgid "Waiting for your wallet to sign…"
-msgstr ""
+msgstr "Menunggu dompetmu menandatangani…"
 
 #: wallet_i18n/voteBootstrap.js:203
 msgid ""
 "Vote for Option %(option)s confirmed in transaction %(txid)s. The ballots "
 "below update within a minute."
-msgstr ""
+msgstr "Suara untuk Opsi %(option)s dikonfirmasi dalam transaksi %(txid)s. Surat suara di bawah diperbarui dalam satu menit."
 
 #: wallet_i18n/voteBootstrap.js:302
 msgid "The wallet could not be loaded on this page."
-msgstr ""
+msgstr "Dompet tidak bisa dimuat di halaman ini."
 
 #: wallet_i18n/voteBridge.js:93
 msgid "The wallet did not sign the vote"
-msgstr ""
+msgstr "Dompet tidak menandatangani suara"
 
 #: wallet_i18n/walletComponent.js:239
 msgid "Active"
-msgstr ""
+msgstr "Aktif"
 
 #: wallet_i18n/walletComponent.js:260
 msgid "No accounts"
-msgstr ""
+msgstr "Tidak ada akun"
 
 #. Translators: wallet is a wallet name such as Pera.
 #: wallet_i18n/walletResume.js:491 wallet_i18n/walletResumeEvm.js:395
 msgid ""
 "%(wallet)s signed before your phone closed ASA Stats. Finish signing in?"
-msgstr ""
+msgstr "%(wallet)s sudah menandatangani sebelum ponselmu menutup ASA Stats. Selesaikan proses masuk?"
 
 #: wallet_i18n/walletResume.js:497 wallet_i18n/walletResumeEvm.js:367
 #: wallet_i18n/walletResumeEvm.js:395
 msgid "Finish signing in"
-msgstr ""
+msgstr "Selesaikan proses masuk"
 
 #: wallet_i18n/walletResume.js:501 wallet_i18n/walletResumeEvm.js:309
 msgid "Not now"
-msgstr ""
+msgstr "Nanti saja"
 
 #: wallet_i18n/walletResumeEvm.js:125
 msgid "Your wallet"
-msgstr ""
+msgstr "Dompetmu"
 
 #: wallet_i18n/walletResumeEvm.js:340
 msgid "Checking your wallet's answer…"
-msgstr ""
+msgstr "Memeriksa jawaban dompetmu…"
 
 #. Translators: wallet is a wallet name such as Pera, or "Your wallet".
 #: wallet_i18n/walletResumeEvm.js:367
 msgid ""
 "%(wallet)s connected before your phone closed ASA Stats. Finish signing in?"
-msgstr ""
+msgstr "%(wallet)s sudah terhubung sebelum ponselmu menutup ASA Stats. Selesaikan proses masuk?"
 
 #: wallet_i18n/walletResumeEvm.js:368 wallet_i18n/walletResumeEvm.js:384
 msgid "Open %(wallet)s and sign the message."
-msgstr ""
+msgstr "Buka %(wallet)s dan tandatangani pesannya."
 
 #: wallet_i18n/walletResumeEvm.js:371 wallet_i18n/walletResumeEvm.js:386
 msgid "That did not finish. Please connect again."
-msgstr ""
+msgstr "Itu tidak selesai. Silakan hubungkan lagi."
 
 #: wallet_i18n/walletResumeEvm.js:383
 msgid ""
 "%(wallet)s did not answer before your phone closed ASA Stats. Sign in again?"
-msgstr ""
+msgstr "%(wallet)s tidak menjawab sebelum ponselmu menutup ASA Stats. Masuk lagi?"
 
 #: wallet_i18n/walletResumeEvm.js:383
 msgid "Sign in with %(wallet)s"
-msgstr ""
+msgstr "Masuk dengan %(wallet)s"
 
 #: wallet_i18n/walletResumeEvm.js:413
 msgid ""
 "Your wallet did not answer in time, so that step did not finish. Please "
 "connect again."
-msgstr ""
+msgstr "Dompetmu tidak menjawab tepat waktu, jadi langkah itu tidak selesai. Silakan hubungkan lagi."
