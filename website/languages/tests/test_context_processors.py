@@ -30,3 +30,9 @@ class TestLanguagesContextProcessors:
             "id",
             "tr",
         }
+
+    def test_languages_context_processors_rows_split_choices_in_two(self, rf):
+        context = languages(rf.get("/"))
+        first, second = context["language_rows"]
+        assert first + second == context["language_choices"]
+        assert len(first) - len(second) in (0, 1)

@@ -11,48 +11,62 @@
 </header>
 <article class="mx-auto max-w-3xl text-left">
   <h2 id="counted">{% translate "What is counted" %}</h2>
-  <p>{% blocktranslate trimmed with website_name=WEBSITE_NAME %}{{ website_name }} reads every transaction of your addresses from the Algorand blockchain and sorts it into swaps, liquidity added and removed, deposits into and withdrawals from dApps (lending, farms, staking), rewards, NFT purchases and sales, transfers, costs and network fees.{% endblocktranslate %}</p>
-  <p>{% translate "A transfer between the addresses of one bundle moves the units and keeps their cost basis. A transfer to any other address takes the units out at their cost; a transfer in from one brings them in at their market value on arrival." %}</p>
+  <div class="mt-3 space-y-4 text-base-content/80">
+    <p>{% blocktranslate trimmed with website_name=WEBSITE_NAME %}{{ website_name }} reads every transaction of your addresses from the Algorand blockchain and sorts it into swaps, liquidity added and removed, deposits into and withdrawals from dApps (lending, farms, staking), rewards, NFT purchases and sales, transfers, costs and network fees.{% endblocktranslate %}</p>
+    <p>{% translate "A transfer between the addresses of one bundle moves the units and keeps their cost basis. A transfer to any other address takes the units out at their cost; a transfer in from one brings them in at their market value on arrival." %}</p>
+  </div>
 
   <h2 id="prices">{% translate "Prices" %}</h2>
-  <p>{% translate "Each event is valued at the time it happened, from the Algorand DEX pools that held the asset at that moment. ALGO is valued in US dollars through USDC. Other currencies use the European Central Bank's rate for the event's day." %}</p>
-  <p>{% translate "Current values use today's prices, or, with the MVE valuation, what selling each holding would fetch from its pools now. ALGO and LP tokens are valued at spot either way; an LP token is valued from its pool's reserves." %}</p>
-  <p>{% blocktranslate trimmed with website_name=WEBSITE_NAME %}An NFT without a pool is valued at its {{ website_name }} appraisal, capped by the lowest price your addresses list it for. The chart over time has no NFT values and leaves them out. Professional and higher tiers can leave NFTs out of the totals altogether.{% endblocktranslate %}</p>
+  <div class="mt-3 space-y-4 text-base-content/80">
+    <p>{% translate "Each event is valued at the time it happened, from the Algorand DEX pools that held the asset at that moment. ALGO is valued in US dollars through USDC. Other currencies use the European Central Bank's rate for the event's day." %}</p>
+    <p>{% translate "Current values use today's prices, or, with the MVE valuation, what selling each holding would fetch from its pools now. ALGO and LP tokens are valued at spot either way; an LP token is valued from its pool's reserves." %}</p>
+    <p>{% blocktranslate trimmed with website_name=WEBSITE_NAME %}An NFT without a pool is valued at its {{ website_name }} appraisal, capped by the lowest price your addresses list it for. The chart over time has no NFT values and leaves them out. Professional and higher tiers can leave NFTs out of the totals altogether.{% endblocktranslate %}</p>
+  </div>
 
   <h2 id="cost-basis">{% translate "Cost basis" %}</h2>
-  <p>{% translate "With average cost, units leaving an asset take the average cost of the units held at that moment. With FIFO the oldest units held leave first, with LIFO the newest, and with HIFO those that cost the most per unit. Average cost is the default; FIFO, LIFO and HIFO are available on the Cluster tier." %}</p>
-  <p>{% translate "Realized profit or loss is what a disposal fetched minus that cost; unrealized is what the units held are worth now minus their cost. Income (rewards, airdrops, interest) is counted at its value on receipt and becomes the cost basis of those units. Costs and network fees are expenses." %}</p>
+  <div class="mt-3 space-y-4 text-base-content/80">
+    <p>{% translate "With average cost, units leaving an asset take the average cost of the units held at that moment. With FIFO the oldest units held leave first, with LIFO the newest, and with HIFO those that cost the most per unit. Average cost is the default; FIFO, LIFO and HIFO are available on the Cluster tier." %}</p>
+    <p>{% translate "Realized profit or loss is what a disposal fetched minus that cost; unrealized is what the units held are worth now minus their cost. Income (rewards, airdrops, interest) is counted at its value on receipt and becomes the cost basis of those units. Costs and network fees are expenses." %}</p>
+  </div>
 
   <h2 id="incomplete">{% translate "Where figures are incomplete" %}</h2>
-  <p>{% translate 'When a sale is larger than the holding the known history shows, the part without a known cost realizes nothing; its proceeds are noted. An event without a price counts as zero and marks its asset incomplete. A holding without a current price is left out of value and unrealized. Assets that never had a market price, usually unsolicited tokens, count for nothing. An NFT without an appraisal has no current price. The widget lists the holdings without a current price, the sales beyond the known history and the events without a price under "Show the affected assets".' %}</p>
+  <div class="mt-3 space-y-4 text-base-content/80">
+    <p>{% translate 'When a sale is larger than the holding the known history shows, the part without a known cost realizes nothing; its proceeds are noted. An event without a price counts as zero and marks its asset incomplete. A holding without a current price is left out of value and unrealized. Assets that never had a market price, usually unsolicited tokens, count for nothing. An NFT without an appraisal has no current price. The widget lists the holdings without a current price, the sales beyond the known history and the events without a price under "Show the affected assets".' %}</p>
+  </div>
 
   <h2 id="own-figures">{% translate "Your own figures" %}</h2>
-  <p>{% translate "On the Asastatser tier and higher you can enter what you paid for a deposit from outside your addresses, for example an asset bought on an exchange and withdrawn. That price becomes the deposit's cost in place of its market value on arrival." %}</p>
-  <p>{% translate 'You can also enter a value per unit for a holding without a current price. It is used only while the asset has no market price, is marked "set by you", and is left out of the chart over time.' %}</p>
-  <p>{% translate "You can list your other wallets too. Units you send to one and later bring back keep the cost they left with, instead of taking their market value on return. Both transfers still count as money out and in, because the widget cannot see what the units did while away." %}</p>
-  <p>{% translate "Your figures are kept with your account, apply to you alone, and change nothing in the classified history." %}</p>
+  <div class="mt-3 space-y-4 text-base-content/80">
+    <p>{% translate "On the Asastatser tier and higher you can enter what you paid for a deposit from outside your addresses, for example an asset bought on an exchange and withdrawn. That price becomes the deposit's cost in place of its market value on arrival." %}</p>
+    <p>{% translate 'You can also enter a value per unit for a holding without a current price. It is used only while the asset has no market price, is marked "set by you", and is left out of the chart over time.' %}</p>
+    <p>{% translate "You can list your other wallets too. Units you send to one and later bring back keep the cost they left with, instead of taking their market value on return. Both transfers still count as money out and in, because the widget cannot see what the units did while away." %}</p>
+    <p>{% translate "Your figures are kept with your account, apply to you alone, and change nothing in the classified history." %}</p>
+  </div>
 
   <h2 id="coverage">{% translate "What is decoded" %}</h2>
-  <p>{% translate "Besides plain payments and asset transfers, the classifier recognizes transactions with these Algorand protocols:" %}</p>
-  <ul class="list-disc space-y-1 pl-5">
-    <li>{% blocktranslate trimmed %}<strong>Swaps and liquidity:</strong> Tinyman (1.0, 1.1 and 2), Pact, Humble, Algofi, STAMM, Vestige, Folks Router, and Tinyman recurring orders{% endblocktranslate %}</li>
-    <li>{% blocktranslate trimmed %}<strong>Lending and borrowing:</strong> Folks Finance (v1 and v2), Algofi, Goanna Lending{% endblocktranslate %}</li>
-    <li>{% blocktranslate trimmed %}<strong>Liquid staking:</strong> xALGO, mALGO, Tinyman liquid staking{% endblocktranslate %}</li>
-    <li>{% blocktranslate trimmed %}<strong>Staking and farms:</strong> Réti pooling, CompX, Pact farms, Cometa, Algofund, Gard, Gainify, Haystack, and farm and staking rewards generally{% endblocktranslate %}</li>
-    <li>{% blocktranslate trimmed %}<strong>NFT markets:</strong> ALGOxNFT, Rand Gallery, EXA Market, Shufl, Algogems, AB2 Gallery, Downbad, Asalytic, Dartroom, THC, NFDomains; a listed NFT stays among your holdings until it sells{% endblocktranslate %}</li>
-    <li>{% blocktranslate trimmed %}<strong>Trading and markets:</strong> Alpha Arcade, FXDX, Deridex, Lofty limit orders{% endblocktranslate %}</li>
-    <li>{% blocktranslate trimmed %}<strong>Bridges:</strong> Wormhole, Allbridge{% endblocktranslate %}</li>
-    <li>{% blocktranslate trimmed %}<strong>Governance:</strong> Algorand governance, Folks Finance and Tinyman governance{% endblocktranslate %}</li>
-    <li>{% blocktranslate trimmed %}<strong>Airdrops and rewards</strong> from projects and dApps, as income{% endblocktranslate %}</li>
-  </ul>
+  <div class="mt-3 space-y-4 text-base-content/80">
+    <p>{% translate "Besides plain payments and asset transfers, the classifier recognizes transactions with these Algorand protocols:" %}</p>
+    <ul class="list-disc space-y-1 pl-5">
+      <li>{% blocktranslate trimmed %}<strong>Swaps and liquidity:</strong> Tinyman (1.0, 1.1 and 2), Pact, Humble, Algofi, STAMM, Vestige, Folks Router, and Tinyman recurring orders{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}<strong>Lending and borrowing:</strong> Folks Finance (v1 and v2), Algofi, Goanna Lending{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}<strong>Liquid staking:</strong> xALGO, mALGO, Tinyman liquid staking{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}<strong>Staking and farms:</strong> Réti pooling, CompX, Pact farms, Cometa, Algofund, Gard, Gainify, Haystack, and farm and staking rewards generally{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}<strong>NFT markets:</strong> ALGOxNFT, Rand Gallery, EXA Market, Shufl, Algogems, AB2 Gallery, Downbad, Asalytic, Dartroom, THC, NFDomains; a listed NFT stays among your holdings until it sells{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}<strong>Trading and markets:</strong> Alpha Arcade, FXDX, Deridex, Lofty limit orders{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}<strong>Bridges:</strong> Wormhole, Allbridge{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}<strong>Governance:</strong> Algorand governance, Folks Finance and Tinyman governance{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed %}<strong>Airdrops and rewards</strong> from projects and dApps, as income{% endblocktranslate %}</li>
+    </ul>
+  </div>
 
   <h2 id="gaps">{% translate "Known gaps" %}</h2>
-  <ul class="list-disc space-y-1 pl-5">
-    <li>{% translate "AlgoDEX order executions and some Mallow settlements are not fully decoded." %}</li>
-    <li>{% translate "LP tokens of small pools without ALGO on either side may have no price." %}</li>
-    <li>{% translate "An NFT swapped for another NFT has no price at the time of the swap, so the swap counts as zero." %}</li>
-    <li>{% blocktranslate trimmed %}Assets bought on an exchange and withdrawn to your address arrive at their market value unless you enter what you paid (see <a href="#own-figures" class="link">Your own figures</a>).{% endblocktranslate %}</li>
-  </ul>
+  <div class="mt-3 space-y-4 text-base-content/80">
+    <ul class="list-disc space-y-1 pl-5">
+      <li>{% translate "AlgoDEX order executions and some Mallow settlements are not fully decoded." %}</li>
+      <li>{% translate "LP tokens of small pools without ALGO on either side may have no price." %}</li>
+      <li>{% translate "An NFT swapped for another NFT has no price at the time of the swap, so the swap counts as zero." %}</li>
+      <li>{% blocktranslate trimmed %}Assets bought on an exchange and withdrawn to your address arrive at their market value unless you enter what you paid (see <a href="#own-figures" class="link">Your own figures</a>).{% endblocktranslate %}</li>
+    </ul>
+  </div>
 
   <p class="mt-8">{% blocktranslate trimmed %}<strong>This is not tax advice.</strong> Tax rules differ between countries and may require a particular cost basis method, treatment of income or of transfers; check with a tax adviser.{% endblocktranslate %}</p>
 </article>

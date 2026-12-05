@@ -67,8 +67,8 @@
       <p class="mt-2">{% blocktranslate trimmed with website_url=WEBSITE_URL %}📘 Explore → <a href="{{ website_url }}/api/v2/schema/swagger-ui/" target="_blank" rel="noopener" title="Visit Swagger UI index page of the ASA Stats API">Swagger UI</a> → <a href="{{ website_url }}/api/v2/schema/redoc/" target="_blank" rel="noopener" title="Visit Redoc index page of the ASA Stats API">Redoc</a>{% endblocktranslate %}</p>
       </li>
       <li class="p-4">
-        <p><strong>{% translate "Can I build a desk price display?" %}</strong></p>
-      {% url 'desk_display' as url1 %}<p class="mt-2">{% blocktranslate trimmed %}Yes. A small wifi screen can show an asset's price from our <strong>free price endpoints</strong>, with no key. Community member @dragmz has already built firmware for one. See the <a href="{{ url1 }}" title="How to build a desk price display">desk price display how-to</a>.{% endblocktranslate %}</p>
+        <p><strong>{% translate "Can I build a desk display?" %}</strong></p>
+      {% url 'desk_display' as url1 %}<p class="mt-2">{% blocktranslate trimmed %}Yes. A small wifi screen can show your portfolio's value through the API, for subscribers and DAO governors, or an asset's price from our <strong>free price endpoints</strong>, with no key. Community member @dragmz has already built firmware for one. See the <a href="{{ url1 }}" title="How to build a desk display">desk display how-to</a>.{% endblocktranslate %}</p>
       </li>
       <li class="p-4">
         <p><strong>{% translate "How do I get an API key?" %}</strong></p>

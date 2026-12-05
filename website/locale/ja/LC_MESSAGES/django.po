@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 12:32+0000\n"
+"POT-Creation-Date: 2026-12-05 09:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1062,7 +1062,8 @@ msgstr "送信"
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: languages/templates/languages/switch.html:5
+#: languages/templates/languages/switch.html:6
+#: languages/templates/languages/switch.html:14
 #: templates/profile_settings.html:13
 msgid "Language"
 msgstr "言語"
@@ -2533,8 +2534,8 @@ msgid "Developers"
 msgstr "開発者"
 
 #: templates/base.html:180
-msgid "Desk price display"
-msgstr "デスク価格ディスプレイ"
+msgid "Desk display"
+msgstr "デスクディスプレイ"
 
 #: templates/base.html:186
 msgid "Token"
@@ -3227,24 +3228,24 @@ msgstr ""
 "そのすべてのデータは 7 日以内に完全に削除され、復元できません。"
 
 #: templates/desk_display.html:3 templates/desk_display.html:8
-msgid "A desk price display"
-msgstr "デスク価格ディスプレイ"
+msgid "A desk display"
+msgstr "デスクディスプレイ"
 
 #: templates/desk_display.html:4
 msgid ""
-"Build a small wifi display that shows an Algorand asset's price from ASA "
-"Stats' free price endpoints."
+"Build a small wifi display that shows your Algorand portfolio's value or an "
+"asset's price from ASA Stats."
 msgstr ""
-"ASA Stats の無料の価格エンドポイントから Algorand トークンの価格を表示する、"
-"小さな Wi-Fi ディスプレイを作りましょう。"
+"Algorand ポートフォリオの評価額や ASA Stats のトークン価格を表示する、小さな "
+"Wi-Fi ディスプレイを作りましょう。"
 
 #: templates/desk_display.html:9
 msgid ""
-"A small screen on your desk or shelf that shows one asset's price, powered "
-"by ASA Stats."
+"A small screen on your desk or shelf that shows your portfolio's value, an "
+"asset's price, or both, powered by ASA Stats."
 msgstr ""
-"机や棚に置いて、1 つのトークンの価格を表示する小さな画面。データは ASA Stats "
-"から。"
+"机や棚に置く小さな画面で、ポートフォリオの評価額、トークンの価格、またはその"
+"両方を ASA Stats のデータで表示します。"
 
 #: templates/desk_display.html:13
 msgid "Ready-made firmware already exists"
@@ -3254,21 +3255,21 @@ msgstr "既製のファームウェアがあります"
 #, python-format
 msgid ""
 "Our community member <strong>@dragmz</strong> has built firmware for such a "
-"display. Before you write your own, ask about it in the <a class=\"link font-"
-"medium\" href=\"https://discord.com/"
+"display: it shows your portfolio's value. Before you write your own, ask "
+"about it in the <a class=\"link font-medium\" href=\"https://discord.com/"
 "channels/906917846754418770/1327626448290316371\" target=\"_blank\" "
 "rel=\"noopener\">#gadgets channel</a> of our Discord (not a member yet? <a "
 "class=\"link\" href=\"https://discord.gg/%(discord_invite)s\" "
 "target=\"_blank\" rel=\"noopener\">join here</a> first)."
 msgstr ""
 "コミュニティメンバーの <strong>@dragmz</strong> が、このようなディスプレイ用"
-"のファームウェアを作っています。自分で書く前に、Discord の <a class=\"link "
-"font-medium\" href=\"https://discord.com/"
-"channels/906917846754418770/1327626448290316371\" target=\"_blank\" "
-"rel=\"noopener\">#gadgets チャンネル</a>で尋ねてみてください（まだメンバーで"
-"ない場合は、先に<a class=\"link\" href=\"https://discord.gg/"
-"%(discord_invite)s\" target=\"_blank\" rel=\"noopener\">こちらから参加</a>し"
-"てください）。"
+"のファームウェアを作っています。ポートフォリオの評価額を表示するものです。自"
+"分で書く前に、Discord の <a class=\"link font-medium\" href=\"https://"
+"discord.com/channels/906917846754418770/1327626448290316371\" "
+"target=\"_blank\" rel=\"noopener\">#gadgets チャンネル</a>で尋ねてみてくださ"
+"い（まだメンバーでない場合は、先に<a class=\"link\" href=\"https://discord."
+"gg/%(discord_invite)s\" target=\"_blank\" rel=\"noopener\">こちらから参加</a>"
+"してください）。"
 
 #: templates/desk_display.html:18
 msgid "What you need"
@@ -3287,17 +3288,42 @@ msgstr ""
 #: templates/desk_display.html:21
 msgid ""
 "ASA Stats does not sell hardware. Builders help each other in #gadgets; this "
-"page lists the two addresses your display reads and the limits that apply."
+"page lists the addresses your display reads and the limits that apply."
 msgstr ""
-"ASA Stats はハードウェアを販売していません。作り手同士が #gadgets で助け合っ"
-"ています。このページでは、ディスプレイが読み取る 2 つのアドレスと、適用される"
-"制限を紹介します。"
+"ASA Stats はハードウェアを販売していません。作り手どうしが #gadgets で助け"
+"合っています。このページでは、ディスプレイが読み込むアドレスと適用される制限"
+"を紹介します。"
 
 #: templates/desk_display.html:24
+msgid "What it can show"
+msgstr "表示できるもの"
+
+#: templates/desk_display.html:27
+msgid ""
+"<strong>Prices, for everyone.</strong> The price endpoints below are free "
+"and need no key and no account."
+msgstr ""
+"<strong>価格は誰でも。</strong>以下の価格エンドポイントは無料で、キーもアカウ"
+"ントも不要です。"
+
+#: templates/desk_display.html:28
+#, python-format
+msgid ""
+"<strong>Anything in the ASA Stats API, for <a class=\"link\" "
+"href=\"%(url1)s\">subscribers</a> from Asastatser up and for DAO governors.</"
+"strong> Your portfolio's value is the usual choice, but an address or "
+"bundle's assets, NFTs and positions are there too."
+msgstr ""
+"<strong>ASA Stats API のすべてを、Asastatser 以上の<a class=\"link\" "
+"href=\"%(url1)s\">サブスクライバー</a>と DAO ガバナーに。</strong>ポートフォ"
+"リオの評価額を表示するのが一般的ですが、アドレスやアドレスグループのトーク"
+"ン、NFT、ポジションも取得できます。"
+
+#: templates/desk_display.html:32
 msgid "The current price"
 msgstr "現在の価格"
 
-#: templates/desk_display.html:26
+#: templates/desk_display.html:34
 msgid ""
 "No key and no account are needed. Ask for one asset, or for up to 100 "
 "separated by commas, in ALGO (<code>0</code>) or in USDC (<code>31566704</"
@@ -3307,7 +3333,7 @@ msgstr ""
 "トークンの価格を、ALGO（<code>0</code>）または USDC（<code>31566704</code>）"
 "で取得できます："
 
-#: templates/desk_display.html:27
+#: templates/desk_display.html:35
 msgid ""
 "https://www.asastats.com/api/vestige/assets/price?asset_ids=393537671&amp;"
 "denominating_asset_id=31566704"
@@ -3315,7 +3341,7 @@ msgstr ""
 "https://www.asastats.com/api/vestige/assets/price?asset_ids=393537671&amp;"
 "denominating_asset_id=31566704"
 
-#: templates/desk_display.html:28
+#: templates/desk_display.html:36
 msgid ""
 "The answer is a list with one object per asset. Read <code>price</code> from "
 "it:"
@@ -3323,7 +3349,7 @@ msgstr ""
 "応答は、トークンごとに 1 つのオブジェクトを含むリストです。そこから "
 "<code>price</code> を読み取ります："
 
-#: templates/desk_display.html:29
+#: templates/desk_display.html:37
 msgid ""
 "[{\"network_id\": 0, \"asset_id\": 393537671, \"denominating_asset_id\": "
 "31566704, \"price\": 0.0123, \"confidence\": 1.0, \"total_lockup\": "
@@ -3333,7 +3359,7 @@ msgstr ""
 "31566704, \"price\": 0.0123, \"confidence\": 1.0, \"total_lockup\": "
 "123456.7}]"
 
-#: templates/desk_display.html:30
+#: templates/desk_display.html:38
 msgid ""
 "An asset with no price answers <code>0</code> for both <code>price</code> "
 "and <code>confidence</code>; show a dash rather than zero."
@@ -3341,11 +3367,11 @@ msgstr ""
 "価格のないトークンは、<code>price</code> と <code>confidence</code> の両方が "
 "<code>0</code> になります。ゼロではなくダッシュを表示してください。"
 
-#: templates/desk_display.html:33
+#: templates/desk_display.html:41
 msgid "A small chart"
 msgstr "小さなチャート"
 
-#: templates/desk_display.html:35
+#: templates/desk_display.html:43
 msgid ""
 "The daily candles of the last 30 days, also free, for a sparkline or the 24 "
 "hour change. Use <code>quote=usd</code>, <code>algo</code> or <code>eur</"
@@ -3354,23 +3380,72 @@ msgstr ""
 "直近 30 日間の日足も無料で、スパークラインや 24 時間の変動に使えます。"
 "<code>quote=usd</code>、<code>algo</code>、<code>eur</code> を指定します："
 
-#: templates/desk_display.html:36
+#: templates/desk_display.html:44
 msgid "https://www.asastats.com/api/v2/prices/393537671/daily/?quote=usd"
 msgstr "https://www.asastats.com/api/v2/prices/393537671/daily/?quote=usd"
 
-#: templates/desk_display.html:39
+#: templates/desk_display.html:47
+msgid "Your portfolio's value"
+msgstr "ポートフォリオの評価額"
+
+#: templates/desk_display.html:49
+msgid ""
+"Ask for an address, a bundle or an NFD name. The values sit in <code>total</"
+"code>: <code>total</code> in ALGO and <code>totalusdc</code> in USDC:"
+msgstr ""
+"アドレス、アドレスグループ、または NFD 名をリクエストします。値は "
+"<code>total</code> にあり、<code>total</code> が ALGO 建て、<code>totalusdc</"
+"code> が USDC 建てです："
+
+#: templates/desk_display.html:50
+msgid "https://www.asastats.com/api/v2/yourname.algo/"
+msgstr "https://www.asastats.com/api/v2/yourname.algo/"
+
+#: templates/desk_display.html:51
+msgid ""
+"{\"total\": {\"total\": 12345.678901, \"totalusdc\": 2469.135780, ...}, ...}"
+msgstr ""
+"{\"total\": {\"total\": 12345.678901, \"totalusdc\": 2469.135780, ...}, ...}"
+
+#: templates/desk_display.html:52
+#, python-format
+msgid ""
+"A <strong>server key</strong> suits a display best, because it does not "
+"expire: create one on your <a class=\"link\" href=\"%(url1)s\">API page</a> "
+"and send it as <code>Authorization: Api-Key &lt;key&gt;</code>. Server keys "
+"come with Professional and Cluster subscriptions. Otherwise obtain a token "
+"pair on the same page and let the display renew its access token with the "
+"refresh token."
+msgstr ""
+"ディスプレイには期限切れにならない<strong>サーバーキー</strong>が最適です。"
+"<a class=\"link\" href=\"%(url1)s\">API ページ</a>で作成し、"
+"<code>Authorization: Api-Key &lt;key&gt;</code> として送信してください。サー"
+"バーキーは Professional と Cluster のサブスクリプションで使えます。それ以外の"
+"場合は、同じページでトークンペアを取得し、ディスプレイにリフレッシュトークン"
+"でアクセストークンを更新させてください。"
+
+#: templates/desk_display.html:55
 msgid "How often to ask"
 msgstr "リクエストの頻度"
 
-#: templates/desk_display.html:42
+#: templates/desk_display.html:58
 msgid ""
-"Each address allows 60 requests a minute from one IP address. A display that "
-"asks once a minute uses one of them."
+"Each free price address allows 60 requests a minute from one IP address. A "
+"display that asks once a minute uses one of them."
 msgstr ""
-"各アドレスは、1 つの IP アドレスから 1 分間に 60 回のリクエストを受け付けま"
-"す。1 分に 1 回問い合わせるディスプレイなら、そのうち 1 回を使います。"
+"無料の価格アドレスはそれぞれ、1 つの IP アドレスから 1 分あたり 60 リクエスト"
+"まで使えます。1 分に 1 回問い合わせるディスプレイは、そのうち 1 回を使いま"
+"す。"
 
-#: templates/desk_display.html:43
+#: templates/desk_display.html:59
+msgid ""
+"Your portfolio's value changes with prices, so once every 5 or 10 minutes is "
+"enough, and it keeps well inside your subscription's API limits."
+msgstr ""
+"ポートフォリオの評価額は価格とともに変わるので、5 分か 10 分に 1 回で十分で"
+"す。そうすればサブスクリプションの API 制限にも十分収まります。"
+
+#: templates/desk_display.html:60
 msgid ""
 "Prices change every few seconds at most, so once a minute, or every 5 or 10 "
 "minutes, is plenty. Ask for the daily candles once an hour."
@@ -3378,19 +3453,19 @@ msgstr ""
 "価格は多くても数秒ごとにしか変わらないので、1 分に 1 回、あるいは 5 分や 10 "
 "分ごとで十分です。日足は 1 時間に 1 回取得してください。"
 
-#: templates/desk_display.html:44
+#: templates/desk_display.html:61
 msgid ""
-"When an answer is not 200, keep showing the last price with its time, and "
+"When an answer is not 200, keep showing the last value with its time, and "
 "try again at the next interval."
 msgstr ""
-"応答が 200 でない場合は、最後の価格をその時刻とともに表示し続け、次の間隔で再"
-"試行してください。"
+"レスポンスが 200 でないときは、最後の値をその時刻とともに表示し続け、次の間隔"
+"で再試行してください。"
 
-#: templates/desk_display.html:48
+#: templates/desk_display.html:65
 msgid "Credit"
 msgstr "クレジット"
 
-#: templates/desk_display.html:50
+#: templates/desk_display.html:67
 msgid ""
 "Show \"Powered by ASA Stats\" somewhere on the screen or the case. If you "
 "build one, show it in <a class=\"link\" href=\"https://discord.com/"
@@ -3792,21 +3867,23 @@ msgstr ""
 "of the ASA Stats API\">Redoc</a>"
 
 #: templates/faq.html:70
-msgid "Can I build a desk price display?"
-msgstr "デスク価格ディスプレイを作れますか？"
+msgid "Can I build a desk display?"
+msgstr "デスクディスプレイは作れますか？"
 
 #: templates/faq.html:71
 #, python-format
 msgid ""
-"Yes. A small wifi screen can show an asset's price from our <strong>free "
+"Yes. A small wifi screen can show your portfolio's value through the API, "
+"for subscribers and DAO governors, or an asset's price from our <strong>free "
 "price endpoints</strong>, with no key. Community member @dragmz has already "
 "built firmware for one. See the <a href=\"%(url1)s\" title=\"How to build a "
-"desk price display\">desk price display how-to</a>."
+"desk display\">desk display how-to</a>."
 msgstr ""
-"はい。小さな Wi-Fi 画面で、キー不要の<strong>無料の価格エンドポイント</"
-"strong>からトークンの価格を表示できます。コミュニティメンバーの @dragmz がす"
-"でにファームウェアを作っています。<a href=\"%(url1)s\" title=\"How to build "
-"a desk price display\">デスク価格ディスプレイの作り方</a>をご覧ください。"
+"はい。小さな Wi-Fi 画面で、サブスクライバーと DAO ガバナーなら API からポート"
+"フォリオの評価額を、キー不要の<strong>無料の価格エンドポイント</strong>からは"
+"トークンの価格を表示できます。コミュニティメンバーの @dragmz がすでにファーム"
+"ウェアを作っています。<a href=\"%(url1)s\" title=\"デスクディスプレイの作り方"
+"\">デスクディスプレイの作り方</a>をご覧ください。"
 
 #: templates/faq.html:74
 msgid "How do I get an API key?"
@@ -4059,11 +4136,13 @@ msgstr ""
 #: templates/features.html:44
 #, python-format
 msgid ""
-"Build a <strong>desk price display</strong> from the free endpoints: see the "
-"<a class=\"link\" href=\"%(url1)s\">how-to</a>"
+"Build a <strong>desk display</strong> that shows prices from the free "
+"endpoints, or your portfolio's value with API access: see the <a "
+"class=\"link\" href=\"%(url1)s\">how-to</a>"
 msgstr ""
-"無料のエンドポイントで<strong>デスク価格ディスプレイ</strong>を作れます：<a "
-"class=\"link\" href=\"%(url1)s\">作り方</a>をご覧ください"
+"無料エンドポイントの価格や、API アクセスがあればポートフォリオの評価額を表示"
+"する<strong>デスクディスプレイ</strong>を作れます：<a class=\"link\" "
+"href=\"%(url1)s\">作り方</a>を参照"
 
 #: templates/features.html:45
 msgid ""
@@ -4687,26 +4766,26 @@ msgstr "今後のリリースで提供予定"
 msgid "Feature Requests & Community Input"
 msgstr "機能のリクエストとコミュニティの意見"
 
-#: templates/features.html:223
+#: templates/features.html:224
 #, python-format
 msgid "Most new %(website_name)s features start as requests from users:"
 msgstr ""
 "%(website_name)s の新機能の多くは、ユーザーからのリクエストから生まれていま"
 "す："
 
-#: templates/features.html:225
+#: templates/features.html:226
 msgid "GitHub issues"
 msgstr "GitHub Issues"
 
-#: templates/features.html:226
+#: templates/features.html:227
 msgid "Community proposals"
 msgstr "コミュニティの提案"
 
-#: templates/features.html:227
+#: templates/features.html:228
 msgid "Rewarded contributions (via ASASTATS tokens)"
 msgstr "報酬付きの貢献（ASASTATS トークンで）"
 
-#: templates/features.html:229
+#: templates/features.html:230
 msgid ""
 "To ask for a feature or an improvement, open a <a href=\"https://github.com/"
 "asastats/channel/issues\" target=\"_blank\" rel=\"noopener\" title=\"Visit "
@@ -5214,7 +5293,7 @@ msgstr "損益ウィジェットと PDF レポートのルール"
 msgid "What is counted"
 msgstr "集計の対象"
 
-#: templates/methodology.html:14
+#: templates/methodology.html:15
 #, python-format
 msgid ""
 "%(website_name)s reads every transaction of your addresses from the Algorand "
@@ -5227,7 +5306,7 @@ msgstr ""
 "ファーム、ステーキング）への預け入れと引き出し、報酬、NFT の購入と売却、送"
 "金、費用、ネットワーク手数料に分類します。"
 
-#: templates/methodology.html:15
+#: templates/methodology.html:16
 msgid ""
 "A transfer between the addresses of one bundle moves the units and keeps "
 "their cost basis. A transfer to any other address takes the units out at "
@@ -5238,11 +5317,11 @@ msgstr ""
 "ます。それ以外のアドレスへの送金はその原価で数量を払い出し、それ以外のアドレ"
 "スからの受け取りは到着時の時価で計上します。"
 
-#: templates/methodology.html:17
+#: templates/methodology.html:19
 msgid "Prices"
 msgstr "価格"
 
-#: templates/methodology.html:18
+#: templates/methodology.html:21
 msgid ""
 "Each event is valued at the time it happened, from the Algorand DEX pools "
 "that held the asset at that moment. ALGO is valued in US dollars through "
@@ -5253,7 +5332,7 @@ msgstr ""
 "ら、その時点の価格で評価されます。ALGO は USDC を通じて米ドルで評価されます。"
 "他の通貨は、イベント当日の欧州中央銀行のレートを使います。"
 
-#: templates/methodology.html:19
+#: templates/methodology.html:22
 msgid ""
 "Current values use today's prices, or, with the MVE valuation, what selling "
 "each holding would fetch from its pools now. ALGO and LP tokens are valued "
@@ -5263,7 +5342,7 @@ msgstr ""
 "場合に得られる額を使います。ALGO と LP トークンはどちらの場合もスポット価格で"
 "評価し、LP トークンはプールのリザーブから評価します。"
 
-#: templates/methodology.html:20
+#: templates/methodology.html:23
 #, python-format
 msgid ""
 "An NFT without a pool is valued at its %(website_name)s appraisal, capped by "
@@ -5275,11 +5354,11 @@ msgstr ""
 "価格を上限とします。時系列チャートには NFT の評価額がないため、NFT は含めませ"
 "ん。Professional 以上のプランでは、NFT を合計から完全に除外できます。"
 
-#: templates/methodology.html:22
+#: templates/methodology.html:26
 msgid "Cost basis"
 msgstr "取得原価"
 
-#: templates/methodology.html:23
+#: templates/methodology.html:28
 msgid ""
 "With average cost, units leaving an asset take the average cost of the units "
 "held at that moment. With FIFO the oldest units held leave first, with LIFO "
@@ -5291,7 +5370,7 @@ msgstr ""
 "も高い数量から払い出します。既定は平均原価法で、FIFO、LIFO、HIFO は Cluster "
 "プランで利用できます。"
 
-#: templates/methodology.html:24
+#: templates/methodology.html:29
 msgid ""
 "Realized profit or loss is what a disposal fetched minus that cost; "
 "unrealized is what the units held are worth now minus their cost. Income "
@@ -5303,11 +5382,11 @@ msgstr ""
 "プ、利息）は受け取り時の評価額で計上され、その数量の取得原価になります。費用"
 "とネットワーク手数料は経費です。"
 
-#: templates/methodology.html:26
+#: templates/methodology.html:32
 msgid "Where figures are incomplete"
 msgstr "数値が不完全な場合"
 
-#: templates/methodology.html:27
+#: templates/methodology.html:34
 msgid ""
 "When a sale is larger than the holding the known history shows, the part "
 "without a known cost realizes nothing; its proceeds are noted. An event "
@@ -5326,11 +5405,11 @@ msgstr ""
 "のない保有、既知の履歴を超える売却、価格のないイベントを「影響を受けるトーク"
 "ンを表示」の下に一覧表示します。"
 
-#: templates/methodology.html:29
+#: templates/methodology.html:37
 msgid "Your own figures"
 msgstr "ご自身で入力する数値"
 
-#: templates/methodology.html:30
+#: templates/methodology.html:39
 msgid ""
 "On the Asastatser tier and higher you can enter what you paid for a deposit "
 "from outside your addresses, for example an asset bought on an exchange and "
@@ -5341,7 +5420,7 @@ msgstr ""
 "て出金したトークン）に支払った額を入力できます。その価格が、到着時の時価の代"
 "わりに預け入れの原価になります。"
 
-#: templates/methodology.html:31
+#: templates/methodology.html:40
 msgid ""
 "You can also enter a value per unit for a holding without a current price. "
 "It is used only while the asset has no market price, is marked \"set by "
@@ -5351,7 +5430,7 @@ msgstr ""
 "れはトークンに市場価格がない間だけ使われ、「自分で設定」と表示され、時系列"
 "チャートには含まれません。"
 
-#: templates/methodology.html:32
+#: templates/methodology.html:41
 msgid ""
 "You can list your other wallets too. Units you send to one and later bring "
 "back keep the cost they left with, instead of taking their market value on "
@@ -5363,7 +5442,7 @@ msgstr ""
 "る間に数量がどうなったかウィジェットからは見えないため、両方の送金は資金の出"
 "入りとして数えられます。"
 
-#: templates/methodology.html:33
+#: templates/methodology.html:42
 msgid ""
 "Your figures are kept with your account, apply to you alone, and change "
 "nothing in the classified history."
@@ -5371,11 +5450,11 @@ msgstr ""
 "入力した数値はアカウントに保存され、ご本人にのみ適用され、分類済みの履歴は一"
 "切変更しません。"
 
-#: templates/methodology.html:35
+#: templates/methodology.html:45
 msgid "What is decoded"
 msgstr "解読の対象"
 
-#: templates/methodology.html:36
+#: templates/methodology.html:47
 msgid ""
 "Besides plain payments and asset transfers, the classifier recognizes "
 "transactions with these Algorand protocols:"
@@ -5383,7 +5462,7 @@ msgstr ""
 "通常の支払いやトークンの送金に加えて、分類器は次の Algorand プロトコルのトラ"
 "ンザクションを認識します："
 
-#: templates/methodology.html:38
+#: templates/methodology.html:49
 msgid ""
 "<strong>Swaps and liquidity:</strong> Tinyman (1.0, 1.1 and 2), Pact, "
 "Humble, Algofi, STAMM, Vestige, Folks Router, and Tinyman recurring orders"
@@ -5391,7 +5470,7 @@ msgstr ""
 "<strong>スワップと流動性：</strong>Tinyman（1.0、1.1、2）、Pact、Humble、"
 "Algofi、STAMM、Vestige、Folks Router、Tinyman の定期注文"
 
-#: templates/methodology.html:39
+#: templates/methodology.html:50
 msgid ""
 "<strong>Lending and borrowing:</strong> Folks Finance (v1 and v2), Algofi, "
 "Goanna Lending"
@@ -5399,13 +5478,13 @@ msgstr ""
 "<strong>レンディングと借入：</strong>Folks Finance（v1、v2）、Algofi、Goanna "
 "Lending"
 
-#: templates/methodology.html:40
+#: templates/methodology.html:51
 msgid "<strong>Liquid staking:</strong> xALGO, mALGO, Tinyman liquid staking"
 msgstr ""
 "<strong>リキッドステーキング：</strong>xALGO、mALGO、Tinyman リキッドステーキ"
 "ング"
 
-#: templates/methodology.html:41
+#: templates/methodology.html:52
 msgid ""
 "<strong>Staking and farms:</strong> Réti pooling, CompX, Pact farms, Cometa, "
 "Algofund, Gard, Gainify, Haystack, and farm and staking rewards generally"
@@ -5414,7 +5493,7 @@ msgstr ""
 "ム、Cometa、Algofund、Gard、Gainify、Haystack、およびファームとステーキングの"
 "報酬全般"
 
-#: templates/methodology.html:42
+#: templates/methodology.html:53
 msgid ""
 "<strong>NFT markets:</strong> ALGOxNFT, Rand Gallery, EXA Market, Shufl, "
 "Algogems, AB2 Gallery, Downbad, Asalytic, Dartroom, THC, NFDomains; a listed "
@@ -5424,7 +5503,7 @@ msgstr ""
 "Algogems、AB2 Gallery、Downbad、Asalytic、Dartroom、THC、NFDomains。出品中の "
 "NFT は売れるまで保有に含まれます"
 
-#: templates/methodology.html:43
+#: templates/methodology.html:54
 msgid ""
 "<strong>Trading and markets:</strong> Alpha Arcade, FXDX, Deridex, Lofty "
 "limit orders"
@@ -5432,11 +5511,11 @@ msgstr ""
 "<strong>取引とマーケット：</strong>Alpha Arcade、FXDX、Deridex、Lofty の指値"
 "注文"
 
-#: templates/methodology.html:44
+#: templates/methodology.html:55
 msgid "<strong>Bridges:</strong> Wormhole, Allbridge"
 msgstr "<strong>ブリッジ：</strong>Wormhole、Allbridge"
 
-#: templates/methodology.html:45
+#: templates/methodology.html:56
 msgid ""
 "<strong>Governance:</strong> Algorand governance, Folks Finance and Tinyman "
 "governance"
@@ -5444,28 +5523,28 @@ msgstr ""
 "<strong>ガバナンス：</strong>Algorand ガバナンス、Folks Finance と Tinyman の"
 "ガバナンス"
 
-#: templates/methodology.html:46
+#: templates/methodology.html:57
 msgid ""
 "<strong>Airdrops and rewards</strong> from projects and dApps, as income"
 msgstr ""
 "プロジェクトや dApp からの<strong>エアドロップと報酬</strong>（収入として）"
 
-#: templates/methodology.html:49
+#: templates/methodology.html:61
 msgid "Known gaps"
 msgstr "既知の制限"
 
-#: templates/methodology.html:51
+#: templates/methodology.html:64
 msgid ""
 "AlgoDEX order executions and some Mallow settlements are not fully decoded."
 msgstr "AlgoDEX の注文執行と一部の Mallow の決済は、完全には解読されません。"
 
-#: templates/methodology.html:52
+#: templates/methodology.html:65
 msgid "LP tokens of small pools without ALGO on either side may have no price."
 msgstr ""
 "どちらの側にも ALGO がない小さなプールの LP トークンには、価格がない場合があ"
 "ります。"
 
-#: templates/methodology.html:53
+#: templates/methodology.html:66
 msgid ""
 "An NFT swapped for another NFT has no price at the time of the swap, so the "
 "swap counts as zero."
@@ -5473,7 +5552,7 @@ msgstr ""
 "NFT を別の NFT とスワップした場合、スワップ時点の価格がないため、そのスワップ"
 "はゼロとして数えます。"
 
-#: templates/methodology.html:54
+#: templates/methodology.html:67
 msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
@@ -5483,7 +5562,7 @@ msgstr ""
 "着時の時価で計上されます（<a href=\"#own-figures\" class=\"link\">ご自身で入"
 "力する数値</a>を参照）。"
 
-#: templates/methodology.html:57
+#: templates/methodology.html:71
 msgid ""
 "<strong>This is not tax advice.</strong> Tax rules differ between countries "
 "and may require a particular cost basis method, treatment of income or of "
@@ -6294,7 +6373,7 @@ msgstr ""
 msgid "Available from the %(tier)s tier — open subscriptions"
 msgstr "%(tier)s プランから利用可能 — サブスクリプションを開く"
 
-#: templates/profile_settings.html:305
+#: templates/profile_settings.html:305 utils/constants/core.py:250
 msgid "Classic"
 msgstr "クラシック"
 
@@ -6397,8 +6476,8 @@ msgid "P&amp;L methodology"
 msgstr "損益の算出方法"
 
 #: templates/sitemap.html:38
-msgid "Desk price display how-to"
-msgstr "デスク価格ディスプレイの使い方"
+msgid "Desk display how-to"
+msgstr "デスクディスプレイの作り方"
 
 #: templates/sitemap.html:42
 msgid "Terms of Use"
@@ -8611,9 +8690,73 @@ msgstr "ASA Stats 透明性レポートをダウンロード："
 msgid "Download %(name)s Transparency Report for %(month)s %(year)s"
 msgstr "%(name)s 透明性レポート（%(year)s 年 %(month)s）をダウンロード"
 
+#: utils/constants/core.py:34
+msgid "All your Algorand assets on one dashboard"
+msgstr "Algorand のトークンをすべてひとつのダッシュボードに"
+
+#: utils/constants/core.py:35
+msgid "Your entire Algorand portfolio in one place"
+msgstr "Algorand ポートフォリオのすべてを一か所に"
+
+#: utils/constants/core.py:36
+msgid "The maximum value of your assets across all Algorand liquidity"
+msgstr "Algorand の全流動性で見たトークンの最大評価額"
+
+#: utils/constants/core.py:37
+msgid "Real-time valuations for your ASAs, NFTs, and liquidity pool positions"
+msgstr "ASA、NFT、流動性プールのポジションをリアルタイムで評価"
+
+#: utils/constants/core.py:38
+msgid "See what your Algorand holdings are worth across every protocol"
+msgstr "Algorand の資産がプロトコルごとにいくらになるかを確認"
+
+#: utils/constants/core.py:39
+msgid "See any Algorand wallet without connecting a thing"
+msgstr "何も接続せずに、どの Algorand ウォレットでも確認"
+
+#: utils/constants/core.py:40
+msgid "The community-built portfolio visualizer for Algorand"
+msgstr "コミュニティが作った Algorand のポートフォリオ可視化ツール"
+
+#: utils/constants/core.py:41
+msgid "Live asset prices from Algorand's decentralized exchanges"
+msgstr "Algorand の分散型取引所からのリアルタイムのトークン価格"
+
+#: utils/constants/core.py:42
+msgid "Algorand analytics built by the community, for the community"
+msgstr "コミュニティによる、コミュニティのための Algorand 分析"
+
+#: utils/constants/core.py:43
+msgid "Keep an eye on your Algorand wealth"
+msgstr "Algorand の資産から目を離さずに"
+
+#: utils/constants/core.py:44
+msgid "Track multiple Algorand accounts as one portfolio"
+msgstr "複数の Algorand アカウントをひとつのポートフォリオとして追跡"
+
 #: utils/constants/core.py:79
 msgid "Invalid Algorand address!"
 msgstr "無効な Algorand アドレスです！"
+
+#: utils/constants/core.py:251
+msgid "One asset per row, breakdown beside the figure."
+msgstr "1 行に 1 トークン、内訳は金額の横に表示します。"
+
+#: utils/constants/core.py:257
+msgid "Dynamic"
+msgstr "ダイナミック"
+
+#: utils/constants/core.py:258
+msgid "Grouped by where the money is, with charts and filters."
+msgstr "お金がどこにあるかでグループ化し、グラフとフィルター付きで表示します。"
+
+#: utils/constants/core.py:264
+msgid "Dynamic compact"
+msgstr "ダイナミック・コンパクト"
+
+#: utils/constants/core.py:265
+msgid "The Dynamic layout as tiles, for narrow screens."
+msgstr "ダイナミックのレイアウトをタイル状にしたもので、狭い画面向けです。"
 
 #: utils/constants/tax.py:13
 msgid "Only Koinly and CoinTracking are available for now."

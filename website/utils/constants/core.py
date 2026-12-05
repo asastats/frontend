@@ -31,17 +31,17 @@ FAILBACK_ASASTATS_PRICE = 0.00037
 DEFAULT_SLEEP_INTERVAL = 1
 
 ASASTATS_SLOGANS = (
-    "All your Algorand assets on one dashboard",
-    "Your entire Algorand portfolio in one place",
-    "The maximum value of your assets across all Algorand liquidity",
-    "Real-time valuations for your ASAs, NFTs, and liquidity pool positions",
-    "See what your Algorand holdings are worth across every protocol",
-    "See any Algorand wallet without connecting a thing",
-    "The community-built portfolio visualizer for Algorand",
-    "Live asset prices from Algorand's decentralized exchanges",
-    "Algorand analytics built by the community, for the community",
-    "Keep an eye on your Algorand wealth",
-    "Track multiple Algorand accounts as one portfolio",
+    _("All your Algorand assets on one dashboard"),
+    _("Your entire Algorand portfolio in one place"),
+    _("The maximum value of your assets across all Algorand liquidity"),
+    _("Real-time valuations for your ASAs, NFTs, and liquidity pool positions"),
+    _("See what your Algorand holdings are worth across every protocol"),
+    _("See any Algorand wallet without connecting a thing"),
+    _("The community-built portfolio visualizer for Algorand"),
+    _("Live asset prices from Algorand's decentralized exchanges"),
+    _("Algorand analytics built by the community, for the community"),
+    _("Keep an eye on your Algorand wealth"),
+    _("Track multiple Algorand accounts as one portfolio"),
 )
 
 BANNERS = [
@@ -247,22 +247,22 @@ EXPLORERS = {
 DEFAULT_ADDRESS_LAYOUT = "classic"
 ADDRESS_LAYOUTS = {
     "classic": {
-        "name": "Classic",
-        "summary": "One asset per row, breakdown beside the figure.",
+        "name": _("Classic"),
+        "summary": _("One asset per row, breakdown beside the figure."),
         "template": "address.html",
         "compact": False,
         "tier": None,
     },
     "dynamic": {
-        "name": "Dynamic",
-        "summary": "Grouped by where the money is, with charts and filters.",
+        "name": _("Dynamic"),
+        "summary": _("Grouped by where the money is, with charts and filters."),
         "template": "address_dynamic.html",
         "compact": False,
         "tier": "Intro",
     },
     "dynamic-compact": {
-        "name": "Dynamic compact",
-        "summary": "The Dynamic layout as tiles, for narrow screens.",
+        "name": _("Dynamic compact"),
+        "summary": _("The Dynamic layout as tiles, for narrow screens."),
         "template": "address_dynamic.html",
         "compact": True,
         "tier": "Asastatser",

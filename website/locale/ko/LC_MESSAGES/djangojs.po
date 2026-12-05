@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 09:04+0000\n"
+"POT-Creation-Date: 2026-12-05 10:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,50 +18,74 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: static/js/address.js:1161 static/js/consolidated.js:540
+#: static/js/address.js:785 static/js/dynamic.js:293
+msgid "Balance"
+msgstr "잔액"
+
+#: static/js/address.js:786 static/js/dynamic.js:294 static/js/holders.js:184
+msgid "Staked"
+msgstr "스테이킹"
+
+#: static/js/address.js:787 static/js/dynamic.js:295
+msgid "Liquidity"
+msgstr "유동성"
+
+#: static/js/address.js:788 static/js/dynamic.js:296
+msgid "DeFi"
+msgstr "DeFi"
+
+#: static/js/address.js:789 static/js/dynamic.js:297
+msgid "Stable & wrapped"
+msgstr "스테이블 & 래핑"
+
+#: static/js/address.js:790 static/js/dynamic.js:298
+msgid "Others"
+msgstr "기타"
+
+#: static/js/address.js:1179 static/js/consolidated.js:540
 msgid "%(share)s of %(label)s"
 msgstr "%(label)s: %(share)s"
 
-#: static/js/address.js:1425
+#: static/js/address.js:1443
 #, javascript-format
 msgid "%s second"
 msgid_plural "%s seconds"
 msgstr[0] "%s초"
 
-#: static/js/address.js:1428
+#: static/js/address.js:1446
 #, javascript-format
 msgid "%s minute"
 msgid_plural "%s minutes"
 msgstr[0] "%s분"
 
-#: static/js/address.js:1431
+#: static/js/address.js:1449
 #, javascript-format
 msgid "%s hour"
 msgid_plural "%s hours"
 msgstr[0] "%s시간"
 
-#: static/js/address.js:1434
+#: static/js/address.js:1452
 #, javascript-format
 msgid "%s day"
 msgid_plural "%s days"
 msgstr[0] "%s일"
 
-#: static/js/address.js:1453
+#: static/js/address.js:1471
 #, javascript-format
 msgid "Ended %s ago on "
 msgstr "%s 전 종료: "
 
-#: static/js/address.js:1456
+#: static/js/address.js:1474
 #, javascript-format
 msgid "%s to expire on "
 msgstr "%s 후 만료: "
 
-#: static/js/address.js:1458
+#: static/js/address.js:1476
 #, javascript-format
 msgid "Expired %s ago on "
 msgstr "%s 전 만료: "
 
-#: static/js/address.js:1487
+#: static/js/address.js:1505
 #, javascript-format
 msgid "%s ago on "
 msgstr "%s 전: "
@@ -247,7 +271,7 @@ msgstr "차입 제외: %(rest)s ALGO (차입 %(borrowed)s ALGO)"
 msgid "%s ALGO borrowed"
 msgstr "차입 %s ALGO"
 
-#: static/js/dynamic.js:46 static/js/dynamic.js:527 static/js/dynamic.js:534
+#: static/js/dynamic.js:46 static/js/dynamic.js:545 static/js/dynamic.js:552
 msgid "Allocation"
 msgstr "배분"
 
@@ -267,17 +291,17 @@ msgstr "NFT 컬렉션"
 msgid "NFT floor value"
 msgstr "NFT 바닥가 가치"
 
-#: static/js/dynamic.js:377
+#: static/js/dynamic.js:395
 #, javascript-format
 msgid "Include %s"
 msgstr "포함: %s"
 
-#: static/js/dynamic.js:377
+#: static/js/dynamic.js:395
 #, javascript-format
 msgid "Exclude %s"
 msgstr "제외: %s"
 
-#: static/js/dynamic.js:492
+#: static/js/dynamic.js:510
 msgid "Nothing to chart for this address yet."
 msgstr "이 주소에는 아직 차트로 보여줄 것이 없어요."
 
@@ -367,10 +391,6 @@ msgstr "(보유자 일부만 읽음)"
 #: static/js/holders.js:180
 msgid "Top stakers"
 msgstr "상위 스테이커"
-
-#: static/js/holders.js:184
-msgid "Staked"
-msgstr "스테이킹"
 
 #: static/js/holders.js:193
 #, javascript-format

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 09:04+0000\n"
+"POT-Creation-Date: 2026-12-05 10:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,11 +20,35 @@ msgstr ""
 "(n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && "
 "n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"
 
-#: static/js/address.js:1161 static/js/consolidated.js:540
+#: static/js/address.js:785 static/js/dynamic.js:293
+msgid "Balance"
+msgstr "Saldo"
+
+#: static/js/address.js:786 static/js/dynamic.js:294 static/js/holders.js:184
+msgid "Staked"
+msgstr "Stakowane"
+
+#: static/js/address.js:787 static/js/dynamic.js:295
+msgid "Liquidity"
+msgstr "Płynność"
+
+#: static/js/address.js:788 static/js/dynamic.js:296
+msgid "DeFi"
+msgstr "DeFi"
+
+#: static/js/address.js:789 static/js/dynamic.js:297
+msgid "Stable & wrapped"
+msgstr "Stablecoiny i wrapped"
+
+#: static/js/address.js:790 static/js/dynamic.js:298
+msgid "Others"
+msgstr "Pozostałe"
+
+#: static/js/address.js:1179 static/js/consolidated.js:540
 msgid "%(share)s of %(label)s"
 msgstr "%(label)s: %(share)s"
 
-#: static/js/address.js:1425
+#: static/js/address.js:1443
 #, javascript-format
 msgid "%s second"
 msgid_plural "%s seconds"
@@ -33,7 +57,7 @@ msgstr[1] "%s sekundy"
 msgstr[2] "%s sekund"
 msgstr[3] "%s sekundy"
 
-#: static/js/address.js:1428
+#: static/js/address.js:1446
 #, javascript-format
 msgid "%s minute"
 msgid_plural "%s minutes"
@@ -42,7 +66,7 @@ msgstr[1] "%s minuty"
 msgstr[2] "%s minut"
 msgstr[3] "%s minuty"
 
-#: static/js/address.js:1431
+#: static/js/address.js:1449
 #, javascript-format
 msgid "%s hour"
 msgid_plural "%s hours"
@@ -51,7 +75,7 @@ msgstr[1] "%s godziny"
 msgstr[2] "%s godzin"
 msgstr[3] "%s godziny"
 
-#: static/js/address.js:1434
+#: static/js/address.js:1452
 #, javascript-format
 msgid "%s day"
 msgid_plural "%s days"
@@ -60,22 +84,22 @@ msgstr[1] "%s dni"
 msgstr[2] "%s dni"
 msgstr[3] "%s dnia"
 
-#: static/js/address.js:1453
+#: static/js/address.js:1471
 #, javascript-format
 msgid "Ended %s ago on "
 msgstr "Zakończono %s temu na "
 
-#: static/js/address.js:1456
+#: static/js/address.js:1474
 #, javascript-format
 msgid "%s to expire on "
 msgstr "Wygasa za %s na "
 
-#: static/js/address.js:1458
+#: static/js/address.js:1476
 #, javascript-format
 msgid "Expired %s ago on "
 msgstr "Wygasło %s temu na "
 
-#: static/js/address.js:1487
+#: static/js/address.js:1505
 #, javascript-format
 msgid "%s ago on "
 msgstr "%s temu na "
@@ -277,7 +301,7 @@ msgstr "Bez pożyczek: %(rest)s ALGO (%(borrowed)s ALGO pożyczone)"
 msgid "%s ALGO borrowed"
 msgstr "%s ALGO pożyczone"
 
-#: static/js/dynamic.js:46 static/js/dynamic.js:527 static/js/dynamic.js:534
+#: static/js/dynamic.js:46 static/js/dynamic.js:545 static/js/dynamic.js:552
 msgid "Allocation"
 msgstr "Alokacja"
 
@@ -297,17 +321,17 @@ msgstr "Kolekcje NFT"
 msgid "NFT floor value"
 msgstr "Wartość floor NFT"
 
-#: static/js/dynamic.js:377
+#: static/js/dynamic.js:395
 #, javascript-format
 msgid "Include %s"
 msgstr "Uwzględnij %s"
 
-#: static/js/dynamic.js:377
+#: static/js/dynamic.js:395
 #, javascript-format
 msgid "Exclude %s"
 msgstr "Wyklucz %s"
 
-#: static/js/dynamic.js:492
+#: static/js/dynamic.js:510
 msgid "Nothing to chart for this address yet."
 msgstr "Na razie brak danych do wykresu dla tego adresu."
 
@@ -401,10 +425,6 @@ msgstr "(odczytano tylko część jego posiadaczy)"
 #: static/js/holders.js:180
 msgid "Top stakers"
 msgstr "Najwięksi stakujący"
-
-#: static/js/holders.js:184
-msgid "Staked"
-msgstr "Stakowane"
 
 #: static/js/holders.js:193
 #, javascript-format

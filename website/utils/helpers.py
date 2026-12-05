@@ -358,7 +358,7 @@ def random_slogan():
 
     :return: str
     """
-    return random.choice(ASASTATS_SLOGANS)
+    return str(random.choice(ASASTATS_SLOGANS))
 
 
 def safe_referer(request):

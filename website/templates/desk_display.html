@@ -1,24 +1,32 @@
 {% extends 'base.html' %}
 {% load i18n %}
-{% block title %}{% translate "A desk price display" %} - {{ WEBSITE_NAME }}{% endblock %}
-{% block description %}{% translate "Build a small wifi display that shows an Algorand asset's price from ASA Stats' free price endpoints." %}{% endblock %}
-{% block keywords %}{{ WEBSITE_SHORT_NAME }},Algorand,price display,ESP32,ticker,API{% endblock %}
+{% block title %}{% translate "A desk display" %} - {{ WEBSITE_NAME }}{% endblock %}
+{% block description %}{% translate "Build a small wifi display that shows your Algorand portfolio's value or an asset's price from ASA Stats." %}{% endblock %}
+{% block keywords %}{{ WEBSITE_SHORT_NAME }},Algorand,desk display,portfolio display,price display,ESP32,ticker,API{% endblock %}
 {% block content %}
 <header class="mx-auto mb-10 max-w-3xl text-center">
-  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{% translate "A desk price display" %}</h1>
-  <p class="mt-3 text-base-content/70">{% translate "A small screen on your desk or shelf that shows one asset's price, powered by ASA Stats." %}</p>
+  <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{% translate "A desk display" %}</h1>
+  <p class="mt-3 text-base-content/70">{% translate "A small screen on your desk or shelf that shows your portfolio's value, an asset's price, or both, powered by ASA Stats." %}</p>
 </header>
 <div id="firmware" class="alert alert-info mx-auto mb-10 max-w-3xl" role="note">
   <div class="text-left">
     <p class="font-semibold">{% translate "Ready-made firmware already exists" %}</p>
-    <p class="mt-1">{% blocktranslate trimmed with discord_invite=DISCORD_INVITE %}Our community member <strong>@dragmz</strong> has built firmware for such a display. Before you write your own, ask about it in the <a class="link font-medium" href="https://discord.com/channels/906917846754418770/1327626448290316371" target="_blank" rel="noopener">#gadgets channel</a> of our Discord (not a member yet? <a class="link" href="https://discord.gg/{{ discord_invite }}" target="_blank" rel="noopener">join here</a> first).{% endblocktranslate %}</p>
+    <p class="mt-1">{% blocktranslate trimmed with discord_invite=DISCORD_INVITE %}Our community member <strong>@dragmz</strong> has built firmware for such a display: it shows your portfolio's value. Before you write your own, ask about it in the <a class="link font-medium" href="https://discord.com/channels/906917846754418770/1327626448290316371" target="_blank" rel="noopener">#gadgets channel</a> of our Discord (not a member yet? <a class="link" href="https://discord.gg/{{ discord_invite }}" target="_blank" rel="noopener">join here</a> first).{% endblocktranslate %}</p>
   </div>
 </div>
 <article class="mx-auto max-w-3xl text-left">
   <h2 id="hardware">{% translate "What you need" %}</h2>
   <div class="mt-3 space-y-4 text-base-content/80">
     <p>{% translate "Any board that can join a wifi network, make an HTTPS request and drive a small screen. ESP32 boards with a built-in TFT or e-paper display are the common choice and cost little. A Raspberry Pi with a small display works too." %}</p>
-    <p>{% translate "ASA Stats does not sell hardware. Builders help each other in #gadgets; this page lists the two addresses your display reads and the limits that apply." %}</p>
+    <p>{% translate "ASA Stats does not sell hardware. Builders help each other in #gadgets; this page lists the addresses your display reads and the limits that apply." %}</p>
+  </div>
+
+  <h2 id="what">{% translate "What it can show" %}</h2>
+  <div class="mt-3 space-y-4 text-base-content/80">
+    <ul class="list-disc space-y-1 pl-5">
+      <li>{% blocktranslate trimmed %}<strong>Prices, for everyone.</strong> The price endpoints below are free and need no key and no account.{% endblocktranslate %}</li>
+      {% url 'subscriptions' as url1 %}<li>{% blocktranslate trimmed %}<strong>Anything in the ASA Stats API, for <a class="link" href="{{ url1 }}">subscribers</a> from Asastatser up and for DAO governors.</strong> Your portfolio's value is the usual choice, but an address or bundle's assets, NFTs and positions are there too.{% endblocktranslate %}</li>
+    </ul>
   </div>
 
   <h2 id="price">{% translate "The current price" %}</h2>
@@ -36,12 +44,21 @@
     <p><code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">{% translate "https://www.asastats.com/api/v2/prices/393537671/daily/?quote=usd" %}</code></p>
   </div>
 
+  <h2 id="portfolio">{% translate "Your portfolio's value" %}</h2>
+  <div class="mt-3 space-y-4 text-base-content/80">
+    <p>{% blocktranslate trimmed %}Ask for an address, a bundle or an NFD name. The values sit in <code>total</code>: <code>total</code> in ALGO and <code>totalusdc</code> in USDC:{% endblocktranslate %}</p>
+    <p><code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">{% translate "https://www.asastats.com/api/v2/yourname.algo/" %}</code></p>
+    <p><code class="min-w-0 flex-1 break-all rounded-box border border-base-300 bg-base-200 px-3 py-2 text-xs">{% translate '{"total": {"total": 12345.678901, "totalusdc": 2469.135780, ...}, ...}' %}</code></p>
+    {% url 'profile_api' as url1 %}<p>{% blocktranslate trimmed %}A <strong>server key</strong> suits a display best, because it does not expire: create one on your <a class="link" href="{{ url1 }}">API page</a> and send it as <code>Authorization: Api-Key &lt;key&gt;</code>. Server keys come with Professional and Cluster subscriptions. Otherwise obtain a token pair on the same page and let the display renew its access token with the refresh token.{% endblocktranslate %}</p>
+  </div>
+
   <h2 id="limits">{% translate "How often to ask" %}</h2>
   <div class="mt-3 space-y-4 text-base-content/80">
     <ul class="list-disc space-y-1 pl-5">
-      <li>{% translate "Each address allows 60 requests a minute from one IP address. A display that asks once a minute uses one of them." %}</li>
+      <li>{% translate "Each free price address allows 60 requests a minute from one IP address. A display that asks once a minute uses one of them." %}</li>
+      <li>{% translate "Your portfolio's value changes with prices, so once every 5 or 10 minutes is enough, and it keeps well inside your subscription's API limits." %}</li>
       <li>{% translate "Prices change every few seconds at most, so once a minute, or every 5 or 10 minutes, is plenty. Ask for the daily candles once an hour." %}</li>
-      <li>{% translate "When an answer is not 200, keep showing the last price with its time, and try again at the next interval." %}</li>
+      <li>{% translate "When an answer is not 200, keep showing the last value with its time, and try again at the next interval." %}</li>
     </ul>
   </div>
 

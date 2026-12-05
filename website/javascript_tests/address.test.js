@@ -3360,3 +3360,17 @@ describe("restoreDisplayChoices (scoped to the swapped fragments)", () => {
     expect(span.innerHTML).toContain(" USD");
   });
 });
+
+describe("chartLabelText", function () {
+  it("shows a category key through gettext and leaves other labels alone", function () {
+    const spy = jest.spyOn(global, "gettext").mockImplementation((msgid) => "T:" + msgid);
+    try {
+      expect(address.chartLabelText("Stable & wrapped")).toBe("T:Stable & wrapped");
+      expect(address.chartLabelText("others")).toBe("T:Others");
+      expect(address.chartLabelText("USDC")).toBe("USDC");
+      expect(address.chartLabelText("toString")).toBe("toString");
+    } finally {
+      spy.mockRestore();
+    }
+  });
+});

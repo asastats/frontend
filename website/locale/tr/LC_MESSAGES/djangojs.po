@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 09:04+0000\n"
+"POT-Creation-Date: 2026-12-05 10:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,54 +18,78 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: static/js/address.js:1161 static/js/consolidated.js:540
+#: static/js/address.js:785 static/js/dynamic.js:293
+msgid "Balance"
+msgstr "Bakiye"
+
+#: static/js/address.js:786 static/js/dynamic.js:294 static/js/holders.js:184
+msgid "Staked"
+msgstr "Stake edilen"
+
+#: static/js/address.js:787 static/js/dynamic.js:295
+msgid "Liquidity"
+msgstr "Likidite"
+
+#: static/js/address.js:788 static/js/dynamic.js:296
+msgid "DeFi"
+msgstr "DeFi"
+
+#: static/js/address.js:789 static/js/dynamic.js:297
+msgid "Stable & wrapped"
+msgstr "Stabil ve wrapped"
+
+#: static/js/address.js:790 static/js/dynamic.js:298
+msgid "Others"
+msgstr "Diğerleri"
+
+#: static/js/address.js:1179 static/js/consolidated.js:540
 msgid "%(share)s of %(label)s"
 msgstr "%(label)s: %(share)s"
 
-#: static/js/address.js:1425
+#: static/js/address.js:1443
 #, javascript-format
 msgid "%s second"
 msgid_plural "%s seconds"
 msgstr[0] "%s saniye"
 msgstr[1] "%s saniye"
 
-#: static/js/address.js:1428
+#: static/js/address.js:1446
 #, javascript-format
 msgid "%s minute"
 msgid_plural "%s minutes"
 msgstr[0] "%s dakika"
 msgstr[1] "%s dakika"
 
-#: static/js/address.js:1431
+#: static/js/address.js:1449
 #, javascript-format
 msgid "%s hour"
 msgid_plural "%s hours"
 msgstr[0] "%s saat"
 msgstr[1] "%s saat"
 
-#: static/js/address.js:1434
+#: static/js/address.js:1452
 #, javascript-format
 msgid "%s day"
 msgid_plural "%s days"
 msgstr[0] "%s gün"
 msgstr[1] "%s gün"
 
-#: static/js/address.js:1453
+#: static/js/address.js:1471
 #, javascript-format
 msgid "Ended %s ago on "
 msgstr "%s önce sona erdi: "
 
-#: static/js/address.js:1456
+#: static/js/address.js:1474
 #, javascript-format
 msgid "%s to expire on "
 msgstr "%s sonra sona erecek: "
 
-#: static/js/address.js:1458
+#: static/js/address.js:1476
 #, javascript-format
 msgid "Expired %s ago on "
 msgstr "%s önce süresi doldu: "
 
-#: static/js/address.js:1487
+#: static/js/address.js:1505
 #, javascript-format
 msgid "%s ago on "
 msgstr "%s önce: "
@@ -74,7 +98,9 @@ msgstr "%s önce: "
 msgid ""
 "The By address table is part of the Asastatser, Professional and Cluster "
 "subscriptions."
-msgstr "Adrese göre tablosu Asastatser, Professional ve Cluster aboneliklerine dahildir."
+msgstr ""
+"Adrese göre tablosu Asastatser, Professional ve Cluster aboneliklerine "
+"dahildir."
 
 #: static/js/byaddress.js:15 static/js/bywallet.js:16 static/js/holders.js:24
 #: static/js/watchlist.js:17
@@ -108,7 +134,8 @@ msgstr "Cüzdana göre"
 #: static/js/bywallet.js:15
 msgid ""
 "By wallet is part of the Asastatser, Professional and Cluster subscriptions."
-msgstr "Cüzdana göre Asastatser, Professional ve Cluster aboneliklerine dahildir."
+msgstr ""
+"Cüzdana göre Asastatser, Professional ve Cluster aboneliklerine dahildir."
 
 #: static/js/bywallet.js:17
 msgid "Wallet values are unavailable right now."
@@ -118,7 +145,9 @@ msgstr "Cüzdan değerleri şu anda kullanılamıyor."
 msgid ""
 "Each wallet is valued on its own, so together they can differ slightly from "
 "the bundle total."
-msgstr "Her cüzdan kendi başına değerlenir, bu yüzden toplamları grup toplamından biraz farklı olabilir."
+msgstr ""
+"Her cüzdan kendi başına değerlenir, bu yüzden toplamları grup toplamından "
+"biraz farklı olabilir."
 
 #: static/js/bywallet.js:204
 msgid "Valuing the first wallet…"
@@ -254,7 +283,7 @@ msgstr "Borçlar hariç: %(rest)s ALGO (%(borrowed)s ALGO borç alındı)"
 msgid "%s ALGO borrowed"
 msgstr "%s ALGO borç alındı"
 
-#: static/js/dynamic.js:46 static/js/dynamic.js:527 static/js/dynamic.js:534
+#: static/js/dynamic.js:46 static/js/dynamic.js:545 static/js/dynamic.js:552
 msgid "Allocation"
 msgstr "Dağılım"
 
@@ -274,17 +303,17 @@ msgstr "NFT koleksiyonları"
 msgid "NFT floor value"
 msgstr "NFT taban değeri"
 
-#: static/js/dynamic.js:377
+#: static/js/dynamic.js:395
 #, javascript-format
 msgid "Include %s"
 msgstr "Dahil et: %s"
 
-#: static/js/dynamic.js:377
+#: static/js/dynamic.js:395
 #, javascript-format
 msgid "Exclude %s"
 msgstr "Hariç tut: %s"
 
-#: static/js/dynamic.js:492
+#: static/js/dynamic.js:510
 msgid "Nothing to chart for this address yet."
 msgstr "Bu adres için henüz çizilecek bir şey yok."
 
@@ -299,7 +328,9 @@ msgstr "Doğrulama e-postasını yeniden göndermek istediğinden emin misin?"
 #: static/js/holders.js:16
 msgid ""
 "Sign in with a Professional or Cluster subscription to see the top holders."
-msgstr "En büyük sahipleri görmek için Professional veya Cluster aboneliğiyle giriş yap."
+msgstr ""
+"En büyük sahipleri görmek için Professional veya Cluster aboneliğiyle giriş "
+"yap."
 
 #: static/js/holders.js:17
 msgid "Top holders come with the Professional and Cluster subscriptions."
@@ -313,7 +344,9 @@ msgstr "Bu hafta kimse bu tokenin en büyük sahiplerine bakmadı."
 msgid ""
 "Finding the top holders. It can take a few minutes; this page updates by "
 "itself."
-msgstr "En büyük sahipler bulunuyor. Birkaç dakika sürebilir; bu sayfa kendiliğinden güncellenir."
+msgstr ""
+"En büyük sahipler bulunuyor. Birkaç dakika sürebilir; bu sayfa kendiliğinden "
+"güncellenir."
 
 #: static/js/holders.js:20
 msgid ""
@@ -340,7 +373,9 @@ msgstr "En büyük sahipler şu anda kullanılamıyor."
 msgid ""
 "The accounts with the most staked in this app, as each account's page shows "
 "it. Share is of the total these accounts stake."
-msgstr "Bu uygulamada en çok stake eden hesaplar, her hesabın sayfasında gösterildiği gibi. Pay, bu hesapların stake ettiği toplama göredir."
+msgstr ""
+"Bu uygulamada en çok stake eden hesaplar, her hesabın sayfasında "
+"gösterildiği gibi. Pay, bu hesapların stake ettiği toplama göredir."
 
 #: static/js/holders.js:96
 #, javascript-format
@@ -368,10 +403,6 @@ msgstr "(sahiplerinin yalnızca bir kısmı okundu)"
 #: static/js/holders.js:180
 msgid "Top stakers"
 msgstr "En çok stake edenler"
-
-#: static/js/holders.js:184
-msgid "Staked"
-msgstr "Stake edilen"
 
 #: static/js/holders.js:193
 #, javascript-format
@@ -415,7 +446,8 @@ msgstr "Duyuruyu kapat"
 
 #: static/js/optins.js:13
 msgid "Sign in to see the apps and the ALGO their opt-ins lock."
-msgstr "Uygulamaları ve opt-in'lerinin kilitlediği ALGO'yu görmek için giriş yap."
+msgstr ""
+"Uygulamaları ve opt-in'lerinin kilitlediği ALGO'yu görmek için giriş yap."
 
 #: static/js/optins.js:14
 msgid "No app opt-ins."
@@ -528,11 +560,15 @@ msgstr "yok"
 msgid ""
 "Some of this LP token is in the wallet, earning nothing, and a farm below "
 "takes it"
-msgstr "Bu LP tokenin bir kısmı cüzdanda hiçbir şey kazanmadan duruyor ve aşağıdaki bir farm onu kabul ediyor"
+msgstr ""
+"Bu LP tokenin bir kısmı cüzdanda hiçbir şey kazanmadan duruyor ve aşağıdaki "
+"bir farm onu kabul ediyor"
 
 #: static/js/staking.js:23
 msgid "This farm no longer pays: no open farm of its name takes this LP token"
-msgstr "Bu farm artık ödeme yapmıyor: aynı adlı açık bir farm bu LP tokeni kabul etmiyor"
+msgstr ""
+"Bu farm artık ödeme yapmıyor: aynı adlı açık bir farm bu LP tokeni kabul "
+"etmiyor"
 
 #: static/js/staking.js:38
 msgid "liquidity token farm"
@@ -572,7 +608,9 @@ msgstr "Tokenin ARC-62 dolaşımdaki arz uygulamasından."
 msgid ""
 "Total supply minus the reserve address' balance (%(reserve)s) and burned "
 "tokens (%(burned)s), as ARC-62 defines it."
-msgstr "ARC-62'nin tanımladığı şekilde, toplam arz eksi rezerv adresinin bakiyesi (%(reserve)s) ve yakılmış tokenler (%(burned)s)."
+msgstr ""
+"ARC-62'nin tanımladığı şekilde, toplam arz eksi rezerv adresinin bakiyesi "
+"(%(reserve)s) ve yakılmış tokenler (%(burned)s)."
 
 #: static/js/toolbar.js:349
 msgid "Could not load the collections' items; press to try again"
@@ -616,7 +654,8 @@ msgstr[1] "Gösterilen token: %(shown)s / %(total)s."
 
 #: static/js/watchlist.js:14
 msgid "Nothing watched yet. Add an asset by its name, unit or asset ID."
-msgstr "Henüz izlenen bir şey yok. Adı, birimi veya token ID'siyle bir token ekle."
+msgstr ""
+"Henüz izlenen bir şey yok. Adı, birimi veya token ID'siyle bir token ekle."
 
 #: static/js/watchlist.js:15
 msgid "Your watchlist is full; remove an asset to add another."
@@ -663,7 +702,10 @@ msgstr "Bildirimler etkinleştirilemedi."
 msgid ""
 "Social sign-in in the app needs iOS 17.4 or later, or Chrome 137 or later on "
 "Android. Sign in with email or a wallet, or link this sign-in on the website."
-msgstr "Uygulamada sosyal girişi kullanmak için iOS 17.4 veya üzeri ya da Android'de Chrome 137 veya üzeri gerekir. E-posta veya cüzdanla giriş yap ya da bu giriş yöntemini web sitesinde bağla."
+msgstr ""
+"Uygulamada sosyal girişi kullanmak için iOS 17.4 veya üzeri ya da Android'de "
+"Chrome 137 veya üzeri gerekir. E-posta veya cüzdanla giriş yap ya da bu "
+"giriş yöntemini web sitesinde bağla."
 
 #: wallet_i18n/app/signIn.js:38
 msgid "Sign-in did not finish. Try again."
@@ -672,14 +714,17 @@ msgstr "Giriş tamamlanmadı. Tekrar dene."
 #: wallet_i18n/app/signIn.js:41
 msgid ""
 "Add a Google account to this phone first, or connect Google on the website."
-msgstr "Önce bu telefona bir Google hesabı ekle veya Google'ı web sitesinde bağla."
+msgstr ""
+"Önce bu telefona bir Google hesabı ekle veya Google'ı web sitesinde bağla."
 
 #. Translators: wallet is a wallet name such as Pera.
 #: wallet_i18n/app/walletHandoff.js:131
 msgid ""
 "Your phone closed ASA Stats while %(wallet)s was open, so that step did not "
 "finish. Please connect again."
-msgstr "%(wallet)s açıkken telefonun ASA Stats'i kapattı, bu yüzden o adım tamamlanmadı. Lütfen yeniden bağlan."
+msgstr ""
+"%(wallet)s açıkken telefonun ASA Stats'i kapattı, bu yüzden o adım "
+"tamamlanmadı. Lütfen yeniden bağlan."
 
 #: wallet_i18n/evmWalletComponent.js:261 wallet_i18n/walletComponent.js:158
 #: wallet_i18n/walletResume.js:516
@@ -704,7 +749,9 @@ msgstr "%(wallet)s bağlandı. Tamamlamak için %(next)s düğmesine dokun."
 msgid ""
 "%(wallet)s did not answer in time, so that step did not finish. Please "
 "connect again."
-msgstr "%(wallet)s zamanında yanıt vermedi, bu yüzden o adım tamamlanmadı. Lütfen yeniden bağlan."
+msgstr ""
+"%(wallet)s zamanında yanıt vermedi, bu yüzden o adım tamamlanmadı. Lütfen "
+"yeniden bağlan."
 
 #: wallet_i18n/manageAdapters.js:20
 msgid "No EVM wallet available"
@@ -722,7 +769,9 @@ msgstr "Desteklenen cüzdanlar yüklenemedi"
 msgid ""
 "Connect your primary Algorand wallet (the one you sign in with) and make it "
 "the active account, then try again"
-msgstr "Birincil Algorand cüzdanını (giriş yaptığın cüzdan) bağla ve etkin hesap yap, ardından tekrar dene"
+msgstr ""
+"Birincil Algorand cüzdanını (giriş yaptığın cüzdan) bağla ve etkin hesap "
+"yap, ardından tekrar dene"
 
 #: wallet_i18n/manageAdapters.js:66 wallet_i18n/walletComponent.js:146
 msgid "No signed transaction returned"
@@ -794,7 +843,9 @@ msgstr "Cüzdanının imzalaması bekleniyor…"
 msgid ""
 "Vote for Option %(option)s confirmed in transaction %(txid)s. The ballots "
 "below update within a minute."
-msgstr "Seçenek %(option)s için verilen oy %(txid)s işleminde onaylandı. Aşağıdaki oy pusulaları bir dakika içinde güncellenir."
+msgstr ""
+"Seçenek %(option)s için verilen oy %(txid)s işleminde onaylandı. Aşağıdaki "
+"oy pusulaları bir dakika içinde güncellenir."
 
 #: wallet_i18n/voteBootstrap.js:302
 msgid "The wallet could not be loaded on this page."
@@ -816,7 +867,9 @@ msgstr "Hesap yok"
 #: wallet_i18n/walletResume.js:491 wallet_i18n/walletResumeEvm.js:395
 msgid ""
 "%(wallet)s signed before your phone closed ASA Stats. Finish signing in?"
-msgstr "%(wallet)s, telefonun ASA Stats'i kapatmadan önce imzaladı. Girişi tamamlamak istiyor musun?"
+msgstr ""
+"%(wallet)s, telefonun ASA Stats'i kapatmadan önce imzaladı. Girişi "
+"tamamlamak istiyor musun?"
 
 #: wallet_i18n/walletResume.js:497 wallet_i18n/walletResumeEvm.js:367
 #: wallet_i18n/walletResumeEvm.js:395
@@ -839,7 +892,9 @@ msgstr "Cüzdanının yanıtı kontrol ediliyor…"
 #: wallet_i18n/walletResumeEvm.js:367
 msgid ""
 "%(wallet)s connected before your phone closed ASA Stats. Finish signing in?"
-msgstr "%(wallet)s, telefonun ASA Stats'i kapatmadan önce bağlandı. Girişi tamamlamak istiyor musun?"
+msgstr ""
+"%(wallet)s, telefonun ASA Stats'i kapatmadan önce bağlandı. Girişi "
+"tamamlamak istiyor musun?"
 
 #: wallet_i18n/walletResumeEvm.js:368 wallet_i18n/walletResumeEvm.js:384
 msgid "Open %(wallet)s and sign the message."
@@ -852,7 +907,9 @@ msgstr "Bu tamamlanmadı. Lütfen yeniden bağlan."
 #: wallet_i18n/walletResumeEvm.js:383
 msgid ""
 "%(wallet)s did not answer before your phone closed ASA Stats. Sign in again?"
-msgstr "%(wallet)s, telefonun ASA Stats'i kapatmadan önce yanıt vermedi. Tekrar giriş yapmak istiyor musun?"
+msgstr ""
+"%(wallet)s, telefonun ASA Stats'i kapatmadan önce yanıt vermedi. Tekrar "
+"giriş yapmak istiyor musun?"
 
 #: wallet_i18n/walletResumeEvm.js:383
 msgid "Sign in with %(wallet)s"
@@ -862,4 +919,6 @@ msgstr "%(wallet)s ile giriş yap"
 msgid ""
 "Your wallet did not answer in time, so that step did not finish. Please "
 "connect again."
-msgstr "Cüzdanın zamanında yanıt vermedi, bu yüzden o adım tamamlanmadı. Lütfen yeniden bağlan."
+msgstr ""
+"Cüzdanın zamanında yanıt vermedi, bu yüzden o adım tamamlanmadı. Lütfen "
+"yeniden bağlan."

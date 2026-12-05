@@ -1484,3 +1484,20 @@ describe("redrawLive branch coverage", () => {
     expect(asaChart.hasAttribute("data-unit")).toBe(false);
   });
 });
+
+describe("shownLabel", function () {
+  it("translates category keys for display while data-key keeps the English key", function () {
+    const spy = jest.spyOn(global, "gettext").mockImplementation((msgid) => "T:" + msgid);
+    try {
+      const api = window.asastatsDynamic;
+      expect(api.shownLabel("Balance")).toBe("T:Balance");
+      expect(api.shownLabel("ALGO")).toBe("ALGO");
+      const element = api.chart("Allocation", [{ label: "Staked", value: 2, color: "#1" }], 1);
+      expect(element.querySelector(".kn").textContent).toBe("T:Staked");
+      expect(element.querySelector(".key").getAttribute("data-key")).toBe("Staked");
+      expect(element.querySelector("path title").textContent.startsWith("T:Staked")).toBe(true);
+    } finally {
+      spy.mockRestore();
+    }
+  });
+});

@@ -28,13 +28,19 @@ from collections import defaultdict
 HERE = pathlib.Path(__file__).parent
 FONT_DIR = HERE / "static" / "fonts"
 OUT = HERE / "static" / "css" / "typefaces.css"
+PAIRINGS = HERE / "static" / "css" / "typefaces.json"
+#: Written by fetch-font-subsets.py: {filename: unicode-range}.
+RANGES = FONT_DIR / "unicode-ranges.json"
 ANALYSIS = [
     pathlib.Path("/home/ipaleka/claude/theme-fonts/daisyui-theme-fonts.css"),
     pathlib.Path("/home/ipaleka/claude/theme-fonts/daisyui-custom-theme-fonts.css"),
 ]
 
 #: gwfh writes `<slug>-v<N>-<subsets>-<variant>.woff2`.
-FILENAME = re.compile(r"^(?P<slug>.+)-v\d+-(?P<subsets>[\w_]+)-(?P<variant>\w+)\.woff2$")
+#: A variable file shared by several weights joins them: `-regular_700`.
+FILENAME = re.compile(
+    r"^(?P<slug>.+)-v\d+-(?P<subsets>[\w-]+?)-(?P<variant>[a-z0-9_]+)\.woff2$"
+)
 
 #: The brand pair, which is not a DaisyUI theme and so has no entry upstream.
 BRAND = {"display": "Oswald", "sans": "Nunito"}
@@ -58,8 +64,14 @@ def font_files():
 
 
 def pairings():
-    """Return {theme: {display, sans, mono}} from the analysis stylesheets."""
+    """Return {theme: {display, sans, mono}} from the analysis stylesheets.
+
+    Without them (they live outside the repository), the last generated
+    typefaces.json is the source.
+    """
     out = {}
+    if not any(source.is_file() for source in ANALYSIS) and PAIRINGS.is_file():
+        return json.loads(PAIRINGS.read_text())
     for source in ANALYSIS:
         if not source.is_file():
             continue
@@ -108,22 +120,29 @@ def main():
         "",
     ]
 
+    ranges = json.loads(RANGES.read_text()) if RANGES.is_file() else {}
     used_slugs = sorted({slugify(f) for f in wanted if slugify(f) in files})
     for slug in used_slugs:
         family = next(f for f in wanted if slugify(f) == slug)
         for variant, filename in sorted(files[slug]):
-            weight, style = WEIGHTS.get(variant, (variant, "normal"))
-            if not weight.isdigit():
+            parts = [WEIGHTS.get(v, (v, "normal")) for v in variant.split("_")]
+            numbers = sorted({int(w) for w, _ in parts if w.isdigit()})
+            if not numbers:
                 continue
+            weight = " ".join(str(n) for n in (numbers[0], numbers[-1]))
+            if numbers[0] == numbers[-1]:
+                weight = str(numbers[0])
             lines += [
                 "@font-face {",
                 f'  font-family: "{family}";',
-                f"  font-style: {style};",
+                f"  font-style: {parts[0][1]};",
                 f"  font-weight: {weight};",
                 "  font-display: swap;",
                 f'  src: url("../fonts/{filename}") format("woff2");',
-                "}",
             ]
+            if filename in ranges:
+                lines.append(f"  unicode-range: {ranges[filename]};")
+            lines.append("}")
 
     lines += ["", "/* Each theme's own pairing, applied unless a reader overrides it. */"]
     for theme in sorted(pairs):

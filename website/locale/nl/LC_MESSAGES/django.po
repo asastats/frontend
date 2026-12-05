@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 12:32+0000\n"
+"POT-Creation-Date: 2026-12-05 09:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1077,7 +1077,8 @@ msgstr "Versturen"
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: languages/templates/languages/switch.html:5
+#: languages/templates/languages/switch.html:6
+#: languages/templates/languages/switch.html:14
 #: templates/profile_settings.html:13
 msgid "Language"
 msgstr "Taal"
@@ -2591,8 +2592,8 @@ msgid "Developers"
 msgstr "Ontwikkelaars"
 
 #: templates/base.html:180
-msgid "Desk price display"
-msgstr "Desk-prijsweergave"
+msgid "Desk display"
+msgstr "Bureauscherm"
 
 #: templates/base.html:186
 msgid "Token"
@@ -3323,24 +3324,24 @@ msgstr ""
 "verwijderd en kunnen niet worden hersteld."
 
 #: templates/desk_display.html:3 templates/desk_display.html:8
-msgid "A desk price display"
-msgstr "Een desk-prijsweergave"
+msgid "A desk display"
+msgstr "Een bureauscherm"
 
 #: templates/desk_display.html:4
 msgid ""
-"Build a small wifi display that shows an Algorand asset's price from ASA "
-"Stats' free price endpoints."
+"Build a small wifi display that shows your Algorand portfolio's value or an "
+"asset's price from ASA Stats."
 msgstr ""
-"Bouw een klein wifi-scherm dat de prijs van een Algorand-token toont via de "
-"gratis prijs-endpoints van ASA Stats."
+"Bouw een klein wifi-scherm dat de waarde van je Algorand-portfolio of de "
+"prijs van een token van ASA Stats toont."
 
 #: templates/desk_display.html:9
 msgid ""
-"A small screen on your desk or shelf that shows one asset's price, powered "
-"by ASA Stats."
+"A small screen on your desk or shelf that shows your portfolio's value, an "
+"asset's price, or both, powered by ASA Stats."
 msgstr ""
-"Een klein scherm op je bureau of plank dat de prijs van één token toont, "
-"aangedreven door ASA Stats."
+"Een klein scherm op je bureau of plank dat de waarde van je portfolio, de "
+"prijs van een token of allebei toont, met gegevens van ASA Stats."
 
 #: templates/desk_display.html:13
 msgid "Ready-made firmware already exists"
@@ -3350,20 +3351,21 @@ msgstr "Er bestaat al kant-en-klare firmware"
 #, python-format
 msgid ""
 "Our community member <strong>@dragmz</strong> has built firmware for such a "
-"display. Before you write your own, ask about it in the <a class=\"link font-"
-"medium\" href=\"https://discord.com/"
+"display: it shows your portfolio's value. Before you write your own, ask "
+"about it in the <a class=\"link font-medium\" href=\"https://discord.com/"
 "channels/906917846754418770/1327626448290316371\" target=\"_blank\" "
 "rel=\"noopener\">#gadgets channel</a> of our Discord (not a member yet? <a "
 "class=\"link\" href=\"https://discord.gg/%(discord_invite)s\" "
 "target=\"_blank\" rel=\"noopener\">join here</a> first)."
 msgstr ""
 "Ons communitylid <strong>@dragmz</strong> heeft firmware voor zo'n scherm "
-"gebouwd. Vraag ernaar in het <a class=\"link font-medium\" href=\"https://"
-"discord.com/channels/906917846754418770/1327626448290316371\" "
-"target=\"_blank\" rel=\"noopener\">kanaal #gadgets</a> van onze Discord "
-"voordat je je eigen schrijft (nog geen lid? <a class=\"link\" href=\"https://"
-"discord.gg/%(discord_invite)s\" target=\"_blank\" rel=\"noopener\">word hier "
-"eerst lid</a>)."
+"gebouwd: die toont de waarde van je portfolio. Vraag ernaar in het <a "
+"class=\"link font-medium\" href=\"https://discord.com/"
+"channels/906917846754418770/1327626448290316371\" target=\"_blank\" "
+"rel=\"noopener\">kanaal #gadgets</a> van onze Discord voordat je je eigen "
+"schrijft (nog geen lid? <a class=\"link\" href=\"https://discord.gg/"
+"%(discord_invite)s\" target=\"_blank\" rel=\"noopener\">word hier eerst lid</"
+"a>)."
 
 #: templates/desk_display.html:18
 msgid "What you need"
@@ -3383,16 +3385,41 @@ msgstr ""
 #: templates/desk_display.html:21
 msgid ""
 "ASA Stats does not sell hardware. Builders help each other in #gadgets; this "
-"page lists the two addresses your display reads and the limits that apply."
+"page lists the addresses your display reads and the limits that apply."
 msgstr ""
 "ASA Stats verkoopt geen hardware. Bouwers helpen elkaar in #gadgets; deze "
-"pagina noemt de twee adressen die je scherm leest en de limieten die gelden."
+"pagina noemt de adressen die je scherm leest en de limieten die gelden."
 
 #: templates/desk_display.html:24
+msgid "What it can show"
+msgstr "Wat het kan tonen"
+
+#: templates/desk_display.html:27
+msgid ""
+"<strong>Prices, for everyone.</strong> The price endpoints below are free "
+"and need no key and no account."
+msgstr ""
+"<strong>Prijzen, voor iedereen.</strong> De prijs-endpoints hieronder zijn "
+"gratis en vragen geen sleutel en geen account."
+
+#: templates/desk_display.html:28
+#, python-format
+msgid ""
+"<strong>Anything in the ASA Stats API, for <a class=\"link\" "
+"href=\"%(url1)s\">subscribers</a> from Asastatser up and for DAO governors.</"
+"strong> Your portfolio's value is the usual choice, but an address or "
+"bundle's assets, NFTs and positions are there too."
+msgstr ""
+"<strong>Alles uit de ASA Stats API, voor <a class=\"link\" "
+"href=\"%(url1)s\">abonnees</a> vanaf Asastatser en voor DAO-governors.</"
+"strong> Meestal is dat de waarde van je portfolio, maar ook de tokens, NFT's "
+"en posities van een adres of groep zijn beschikbaar."
+
+#: templates/desk_display.html:32
 msgid "The current price"
 msgstr "De huidige prijs"
 
-#: templates/desk_display.html:26
+#: templates/desk_display.html:34
 msgid ""
 "No key and no account are needed. Ask for one asset, or for up to 100 "
 "separated by commas, in ALGO (<code>0</code>) or in USDC (<code>31566704</"
@@ -3402,7 +3429,7 @@ msgstr ""
 "maximaal 100 gescheiden door komma's, in ALGO (<code>0</code>) of in USDC "
 "(<code>31566704</code>):"
 
-#: templates/desk_display.html:27
+#: templates/desk_display.html:35
 msgid ""
 "https://www.asastats.com/api/vestige/assets/price?asset_ids=393537671&amp;"
 "denominating_asset_id=31566704"
@@ -3410,7 +3437,7 @@ msgstr ""
 "https://www.asastats.com/api/vestige/assets/price?asset_ids=393537671&amp;"
 "denominating_asset_id=31566704"
 
-#: templates/desk_display.html:28
+#: templates/desk_display.html:36
 msgid ""
 "The answer is a list with one object per asset. Read <code>price</code> from "
 "it:"
@@ -3418,7 +3445,7 @@ msgstr ""
 "Het antwoord is een lijst met één object per token. Lees daaruit "
 "<code>price</code>:"
 
-#: templates/desk_display.html:29
+#: templates/desk_display.html:37
 msgid ""
 "[{\"network_id\": 0, \"asset_id\": 393537671, \"denominating_asset_id\": "
 "31566704, \"price\": 0.0123, \"confidence\": 1.0, \"total_lockup\": "
@@ -3428,7 +3455,7 @@ msgstr ""
 "31566704, \"price\": 0.0123, \"confidence\": 1.0, \"total_lockup\": "
 "123456.7}]"
 
-#: templates/desk_display.html:30
+#: templates/desk_display.html:38
 msgid ""
 "An asset with no price answers <code>0</code> for both <code>price</code> "
 "and <code>confidence</code>; show a dash rather than zero."
@@ -3436,11 +3463,11 @@ msgstr ""
 "Een token zonder prijs geeft <code>0</code> voor zowel <code>price</code> "
 "als <code>confidence</code>; toon dan een streepje in plaats van nul."
 
-#: templates/desk_display.html:33
+#: templates/desk_display.html:41
 msgid "A small chart"
 msgstr "Een kleine grafiek"
 
-#: templates/desk_display.html:35
+#: templates/desk_display.html:43
 msgid ""
 "The daily candles of the last 30 days, also free, for a sparkline or the 24 "
 "hour change. Use <code>quote=usd</code>, <code>algo</code> or <code>eur</"
@@ -3450,23 +3477,72 @@ msgstr ""
 "verandering over 24 uur. Gebruik <code>quote=usd</code>, <code>algo</code> "
 "of <code>eur</code>:"
 
-#: templates/desk_display.html:36
+#: templates/desk_display.html:44
 msgid "https://www.asastats.com/api/v2/prices/393537671/daily/?quote=usd"
 msgstr "https://www.asastats.com/api/v2/prices/393537671/daily/?quote=usd"
 
-#: templates/desk_display.html:39
+#: templates/desk_display.html:47
+msgid "Your portfolio's value"
+msgstr "De waarde van je portfolio"
+
+#: templates/desk_display.html:49
+msgid ""
+"Ask for an address, a bundle or an NFD name. The values sit in <code>total</"
+"code>: <code>total</code> in ALGO and <code>totalusdc</code> in USDC:"
+msgstr ""
+"Vraag een adres, een groep of een NFD-naam op. De waarden staan in "
+"<code>total</code>: <code>total</code> in ALGO en <code>totalusdc</code> in "
+"USDC:"
+
+#: templates/desk_display.html:50
+msgid "https://www.asastats.com/api/v2/yourname.algo/"
+msgstr "https://www.asastats.com/api/v2/jouwnaam.algo/"
+
+#: templates/desk_display.html:51
+msgid ""
+"{\"total\": {\"total\": 12345.678901, \"totalusdc\": 2469.135780, ...}, ...}"
+msgstr ""
+"{\"total\": {\"total\": 12345.678901, \"totalusdc\": 2469.135780, ...}, ...}"
+
+#: templates/desk_display.html:52
+#, python-format
+msgid ""
+"A <strong>server key</strong> suits a display best, because it does not "
+"expire: create one on your <a class=\"link\" href=\"%(url1)s\">API page</a> "
+"and send it as <code>Authorization: Api-Key &lt;key&gt;</code>. Server keys "
+"come with Professional and Cluster subscriptions. Otherwise obtain a token "
+"pair on the same page and let the display renew its access token with the "
+"refresh token."
+msgstr ""
+"Een <strong>serversleutel</strong> past het best bij een scherm, omdat die "
+"niet verloopt: maak er een aan op je <a class=\"link\" href=\"%(url1)s\">API-"
+"pagina</a> en stuur hem mee als <code>Authorization: Api-Key &lt;key&gt;</"
+"code>. Serversleutels horen bij de abonnementen Professional en Cluster. "
+"Vraag anders op dezelfde pagina een tokenpaar aan en laat het scherm zijn "
+"toegangstoken vernieuwen met het refresh-token."
+
+#: templates/desk_display.html:55
 msgid "How often to ask"
 msgstr "Hoe vaak je het vraagt"
 
-#: templates/desk_display.html:42
+#: templates/desk_display.html:58
 msgid ""
-"Each address allows 60 requests a minute from one IP address. A display that "
-"asks once a minute uses one of them."
+"Each free price address allows 60 requests a minute from one IP address. A "
+"display that asks once a minute uses one of them."
 msgstr ""
-"Elk adres staat 60 verzoeken per minuut toe vanaf één IP-adres. Een scherm "
-"dat eens per minuut vraagt, gebruikt er één van."
+"Elk gratis prijsadres staat 60 verzoeken per minuut toe vanaf één IP-adres. "
+"Een scherm dat één keer per minuut vraagt, gebruikt er daar één van."
 
-#: templates/desk_display.html:43
+#: templates/desk_display.html:59
+msgid ""
+"Your portfolio's value changes with prices, so once every 5 or 10 minutes is "
+"enough, and it keeps well inside your subscription's API limits."
+msgstr ""
+"De waarde van je portfolio verandert met de prijzen, dus één keer per 5 of "
+"10 minuten is genoeg, en zo blijf je ruim binnen de API-limieten van je "
+"abonnement."
+
+#: templates/desk_display.html:60
 msgid ""
 "Prices change every few seconds at most, so once a minute, or every 5 or 10 "
 "minutes, is plenty. Ask for the daily candles once an hour."
@@ -3474,19 +3550,19 @@ msgstr ""
 "Prijzen veranderen hoogstens om de paar seconden, dus eens per minuut, of "
 "elke 5 of 10 minuten, is ruim genoeg. Vraag de dagcandles eens per uur op."
 
-#: templates/desk_display.html:44
+#: templates/desk_display.html:61
 msgid ""
-"When an answer is not 200, keep showing the last price with its time, and "
+"When an answer is not 200, keep showing the last value with its time, and "
 "try again at the next interval."
 msgstr ""
-"Als een antwoord geen 200 is, blijf dan de laatste prijs met haar tijd tonen "
+"Als een antwoord niet 200 is, blijf dan de laatste waarde met de tijd tonen "
 "en probeer het bij het volgende interval opnieuw."
 
-#: templates/desk_display.html:48
+#: templates/desk_display.html:65
 msgid "Credit"
 msgstr "Vermelding"
 
-#: templates/desk_display.html:50
+#: templates/desk_display.html:67
 msgid ""
 "Show \"Powered by ASA Stats\" somewhere on the screen or the case. If you "
 "build one, show it in <a class=\"link\" href=\"https://discord.com/"
@@ -3903,22 +3979,24 @@ msgstr ""
 "indexpagina van de ASA Stats API\">Redoc</a>"
 
 #: templates/faq.html:70
-msgid "Can I build a desk price display?"
-msgstr "Kan ik een desk-prijsweergave bouwen?"
+msgid "Can I build a desk display?"
+msgstr "Kan ik een bureauscherm bouwen?"
 
 #: templates/faq.html:71
 #, python-format
 msgid ""
-"Yes. A small wifi screen can show an asset's price from our <strong>free "
+"Yes. A small wifi screen can show your portfolio's value through the API, "
+"for subscribers and DAO governors, or an asset's price from our <strong>free "
 "price endpoints</strong>, with no key. Community member @dragmz has already "
 "built firmware for one. See the <a href=\"%(url1)s\" title=\"How to build a "
-"desk price display\">desk price display how-to</a>."
+"desk display\">desk display how-to</a>."
 msgstr ""
-"Ja. Een klein wifi-scherm kan de prijs van een token tonen via onze "
+"Ja. Een klein wifi-scherm kan de waarde van je portfolio tonen via de API, "
+"voor abonnees en DAO-governors, of de prijs van een token via onze "
 "<strong>gratis prijs-endpoints</strong>, zonder sleutel. Communitylid "
 "@dragmz heeft er al firmware voor gebouwd. Zie de <a href=\"%(url1)s\" "
-"title=\"Hoe je een desk-prijsweergave bouwt\">handleiding voor de desk-"
-"prijsweergave</a>."
+"title=\"Hoe je een bureauscherm bouwt\">handleiding voor het bureauscherm</"
+"a>."
 
 #: templates/faq.html:74
 msgid "How do I get an API key?"
@@ -4179,11 +4257,13 @@ msgstr ""
 #: templates/features.html:44
 #, python-format
 msgid ""
-"Build a <strong>desk price display</strong> from the free endpoints: see the "
-"<a class=\"link\" href=\"%(url1)s\">how-to</a>"
+"Build a <strong>desk display</strong> that shows prices from the free "
+"endpoints, or your portfolio's value with API access: see the <a "
+"class=\"link\" href=\"%(url1)s\">how-to</a>"
 msgstr ""
-"Bouw een <strong>desk-prijsweergave</strong> met de gratis endpoints: zie de "
-"<a class=\"link\" href=\"%(url1)s\">handleiding</a>"
+"Bouw een <strong>bureauscherm</strong> dat prijzen toont via de gratis "
+"endpoints, of de waarde van je portfolio met API-toegang: zie de <a "
+"class=\"link\" href=\"%(url1)s\">handleiding</a>"
 
 #: templates/features.html:45
 msgid ""
@@ -4825,26 +4905,26 @@ msgstr "Komt in een latere release"
 msgid "Feature Requests & Community Input"
 msgstr "Functieverzoeken en inbreng van de community"
 
-#: templates/features.html:223
+#: templates/features.html:224
 #, python-format
 msgid "Most new %(website_name)s features start as requests from users:"
 msgstr ""
 "De meeste nieuwe functies van %(website_name)s beginnen als verzoeken van "
 "gebruikers:"
 
-#: templates/features.html:225
+#: templates/features.html:226
 msgid "GitHub issues"
 msgstr "GitHub-issues"
 
-#: templates/features.html:226
+#: templates/features.html:227
 msgid "Community proposals"
 msgstr "Voorstellen van de community"
 
-#: templates/features.html:227
+#: templates/features.html:228
 msgid "Rewarded contributions (via ASASTATS tokens)"
 msgstr "Beloonde bijdragen (via ASASTATS-tokens)"
 
-#: templates/features.html:229
+#: templates/features.html:230
 msgid ""
 "To ask for a feature or an improvement, open a <a href=\"https://github.com/"
 "asastats/channel/issues\" target=\"_blank\" rel=\"noopener\" title=\"Visit "
@@ -5363,7 +5443,7 @@ msgstr "De regels achter de widget voor winst en verlies en het PDF-rapport"
 msgid "What is counted"
 msgstr "Wat wordt geteld"
 
-#: templates/methodology.html:14
+#: templates/methodology.html:15
 #, python-format
 msgid ""
 "%(website_name)s reads every transaction of your addresses from the Algorand "
@@ -5376,7 +5456,7 @@ msgstr ""
 "stortingen in en opnames uit dApps (lending, farms, staking), beloningen, "
 "aan- en verkopen van NFT's, overboekingen, kosten en netwerkkosten."
 
-#: templates/methodology.html:15
+#: templates/methodology.html:16
 msgid ""
 "A transfer between the addresses of one bundle moves the units and keeps "
 "their cost basis. A transfer to any other address takes the units out at "
@@ -5388,11 +5468,11 @@ msgstr ""
 "eenheden eruit tegen hun kostprijs; een overboeking van zo'n adres brengt ze "
 "binnen tegen hun marktwaarde bij aankomst."
 
-#: templates/methodology.html:17
+#: templates/methodology.html:19
 msgid "Prices"
 msgstr "Prijzen"
 
-#: templates/methodology.html:18
+#: templates/methodology.html:21
 msgid ""
 "Each event is valued at the time it happened, from the Algorand DEX pools "
 "that held the asset at that moment. ALGO is valued in US dollars through "
@@ -5404,7 +5484,7 @@ msgstr ""
 "Amerikaanse dollars gewaardeerd via USDC. Andere valuta gebruiken de koers "
 "van de Europese Centrale Bank op de dag van de gebeurtenis."
 
-#: templates/methodology.html:19
+#: templates/methodology.html:22
 msgid ""
 "Current values use today's prices, or, with the MVE valuation, what selling "
 "each holding would fetch from its pools now. ALGO and LP tokens are valued "
@@ -5415,7 +5495,7 @@ msgstr ""
 "tokens worden in beide gevallen tegen de spotprijs gewaardeerd; een LP-token "
 "wordt gewaardeerd via de reserves van zijn pool."
 
-#: templates/methodology.html:20
+#: templates/methodology.html:23
 #, python-format
 msgid ""
 "An NFT without a pool is valued at its %(website_name)s appraisal, capped by "
@@ -5428,11 +5508,11 @@ msgstr ""
 "De grafiek door de tijd heeft geen NFT-waarden en laat ze weg. De niveaus "
 "Professional en hoger kunnen NFT's helemaal buiten de totalen laten."
 
-#: templates/methodology.html:22
+#: templates/methodology.html:26
 msgid "Cost basis"
 msgstr "Kostprijs"
 
-#: templates/methodology.html:23
+#: templates/methodology.html:28
 msgid ""
 "With average cost, units leaving an asset take the average cost of the units "
 "held at that moment. With FIFO the oldest units held leave first, with LIFO "
@@ -5445,7 +5525,7 @@ msgstr ""
 "hoogste kostprijs per eenheid. Gemiddelde kostprijs is de standaard; FIFO, "
 "LIFO en HIFO zijn beschikbaar op het niveau Cluster."
 
-#: templates/methodology.html:24
+#: templates/methodology.html:29
 msgid ""
 "Realized profit or loss is what a disposal fetched minus that cost; "
 "unrealized is what the units held are worth now minus their cost. Income "
@@ -5458,11 +5538,11 @@ msgstr ""
 "waarde bij ontvangst en worden de kostprijs van die eenheden. Kosten en "
 "netwerkkosten zijn uitgaven."
 
-#: templates/methodology.html:26
+#: templates/methodology.html:32
 msgid "Where figures are incomplete"
 msgstr "Waar getallen onvolledig zijn"
 
-#: templates/methodology.html:27
+#: templates/methodology.html:34
 msgid ""
 "When a sale is larger than the holding the known history shows, the part "
 "without a known cost realizes nothing; its proceeds are noted. An event "
@@ -5483,11 +5563,11 @@ msgstr ""
 "buiten de bekende geschiedenis en de gebeurtenissen zonder prijs onder \"De "
 "betrokken tokens tonen\"."
 
-#: templates/methodology.html:29
+#: templates/methodology.html:37
 msgid "Your own figures"
 msgstr "Je eigen getallen"
 
-#: templates/methodology.html:30
+#: templates/methodology.html:39
 msgid ""
 "On the Asastatser tier and higher you can enter what you paid for a deposit "
 "from outside your addresses, for example an asset bought on an exchange and "
@@ -5499,7 +5579,7 @@ msgstr ""
 "exchange kocht en opnam. Die prijs wordt de kostprijs van de storting in "
 "plaats van de marktwaarde bij aankomst."
 
-#: templates/methodology.html:31
+#: templates/methodology.html:40
 msgid ""
 "You can also enter a value per unit for a holding without a current price. "
 "It is used only while the asset has no market price, is marked \"set by "
@@ -5510,7 +5590,7 @@ msgstr ""
 "gemarkeerd als \"door jou ingesteld\" en blijft buiten de grafiek door de "
 "tijd."
 
-#: templates/methodology.html:32
+#: templates/methodology.html:41
 msgid ""
 "You can list your other wallets too. Units you send to one and later bring "
 "back keep the cost they left with, instead of taking their market value on "
@@ -5523,7 +5603,7 @@ msgstr ""
 "als geld uit en in, omdat de widget niet kan zien wat de eenheden deden "
 "terwijl ze weg waren."
 
-#: templates/methodology.html:33
+#: templates/methodology.html:42
 msgid ""
 "Your figures are kept with your account, apply to you alone, and change "
 "nothing in the classified history."
@@ -5531,11 +5611,11 @@ msgstr ""
 "Je getallen worden bij je account bewaard, gelden alleen voor jou en "
 "veranderen niets aan de ingedeelde geschiedenis."
 
-#: templates/methodology.html:35
+#: templates/methodology.html:45
 msgid "What is decoded"
 msgstr "Wat wordt gedecodeerd"
 
-#: templates/methodology.html:36
+#: templates/methodology.html:47
 msgid ""
 "Besides plain payments and asset transfers, the classifier recognizes "
 "transactions with these Algorand protocols:"
@@ -5543,7 +5623,7 @@ msgstr ""
 "Naast gewone betalingen en tokenoverboekingen herkent de classificatie "
 "transacties met deze Algorand-protocollen:"
 
-#: templates/methodology.html:38
+#: templates/methodology.html:49
 msgid ""
 "<strong>Swaps and liquidity:</strong> Tinyman (1.0, 1.1 and 2), Pact, "
 "Humble, Algofi, STAMM, Vestige, Folks Router, and Tinyman recurring orders"
@@ -5552,7 +5632,7 @@ msgstr ""
 "Humble, Algofi, STAMM, Vestige, Folks Router en terugkerende orders van "
 "Tinyman"
 
-#: templates/methodology.html:39
+#: templates/methodology.html:50
 msgid ""
 "<strong>Lending and borrowing:</strong> Folks Finance (v1 and v2), Algofi, "
 "Goanna Lending"
@@ -5560,12 +5640,12 @@ msgstr ""
 "<strong>Lenen en uitlenen:</strong> Folks Finance (v1 en v2), Algofi, Goanna "
 "Lending"
 
-#: templates/methodology.html:40
+#: templates/methodology.html:51
 msgid "<strong>Liquid staking:</strong> xALGO, mALGO, Tinyman liquid staking"
 msgstr ""
 "<strong>Liquid staking:</strong> xALGO, mALGO, liquid staking van Tinyman"
 
-#: templates/methodology.html:41
+#: templates/methodology.html:52
 msgid ""
 "<strong>Staking and farms:</strong> Réti pooling, CompX, Pact farms, Cometa, "
 "Algofund, Gard, Gainify, Haystack, and farm and staking rewards generally"
@@ -5574,7 +5654,7 @@ msgstr ""
 "Cometa, Algofund, Gard, Gainify, Haystack, en farm- en stakingbeloningen in "
 "het algemeen"
 
-#: templates/methodology.html:42
+#: templates/methodology.html:53
 msgid ""
 "<strong>NFT markets:</strong> ALGOxNFT, Rand Gallery, EXA Market, Shufl, "
 "Algogems, AB2 Gallery, Downbad, Asalytic, Dartroom, THC, NFDomains; a listed "
@@ -5584,7 +5664,7 @@ msgstr ""
 "Algogems, AB2 Gallery, Downbad, Asalytic, Dartroom, THC, NFDomains; een NFT "
 "die te koop staat blijft bij je bezit tot hij verkocht is"
 
-#: templates/methodology.html:43
+#: templates/methodology.html:54
 msgid ""
 "<strong>Trading and markets:</strong> Alpha Arcade, FXDX, Deridex, Lofty "
 "limit orders"
@@ -5592,11 +5672,11 @@ msgstr ""
 "<strong>Handel en markten:</strong> Alpha Arcade, FXDX, Deridex, "
 "limietorders van Lofty"
 
-#: templates/methodology.html:44
+#: templates/methodology.html:55
 msgid "<strong>Bridges:</strong> Wormhole, Allbridge"
 msgstr "<strong>Bridges:</strong> Wormhole, Allbridge"
 
-#: templates/methodology.html:45
+#: templates/methodology.html:56
 msgid ""
 "<strong>Governance:</strong> Algorand governance, Folks Finance and Tinyman "
 "governance"
@@ -5604,30 +5684,30 @@ msgstr ""
 "<strong>Governance:</strong> Algorand-governance, governance van Folks "
 "Finance en Tinyman"
 
-#: templates/methodology.html:46
+#: templates/methodology.html:57
 msgid ""
 "<strong>Airdrops and rewards</strong> from projects and dApps, as income"
 msgstr ""
 "<strong>Airdrops en beloningen</strong> van projecten en dApps, als inkomsten"
 
-#: templates/methodology.html:49
+#: templates/methodology.html:61
 msgid "Known gaps"
 msgstr "Bekende hiaten"
 
-#: templates/methodology.html:51
+#: templates/methodology.html:64
 msgid ""
 "AlgoDEX order executions and some Mallow settlements are not fully decoded."
 msgstr ""
 "Uitvoeringen van AlgoDEX-orders en sommige afwikkelingen van Mallow worden "
 "niet volledig gedecodeerd."
 
-#: templates/methodology.html:52
+#: templates/methodology.html:65
 msgid "LP tokens of small pools without ALGO on either side may have no price."
 msgstr ""
 "LP-tokens van kleine pools zonder ALGO aan een van beide kanten hebben "
 "mogelijk geen prijs."
 
-#: templates/methodology.html:53
+#: templates/methodology.html:66
 msgid ""
 "An NFT swapped for another NFT has no price at the time of the swap, so the "
 "swap counts as zero."
@@ -5635,7 +5715,7 @@ msgstr ""
 "Een NFT die tegen een andere NFT is geruild, heeft op het moment van de ruil "
 "geen prijs, dus de ruil telt als nul."
 
-#: templates/methodology.html:54
+#: templates/methodology.html:67
 msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
@@ -5645,7 +5725,7 @@ msgstr ""
 "komen binnen tegen hun marktwaarde, tenzij je invult wat je betaald hebt "
 "(zie <a href=\"#own-figures\" class=\"link\">Je eigen getallen</a>)."
 
-#: templates/methodology.html:57
+#: templates/methodology.html:71
 msgid ""
 "<strong>This is not tax advice.</strong> Tax rules differ between countries "
 "and may require a particular cost basis method, treatment of income or of "
@@ -6472,7 +6552,7 @@ msgstr ""
 msgid "Available from the %(tier)s tier — open subscriptions"
 msgstr "Beschikbaar vanaf het niveau %(tier)s — abonnementen openen"
 
-#: templates/profile_settings.html:305
+#: templates/profile_settings.html:305 utils/constants/core.py:250
 msgid "Classic"
 msgstr "Klassiek"
 
@@ -6576,8 +6656,8 @@ msgid "P&amp;L methodology"
 msgstr "P&amp;L-methode"
 
 #: templates/sitemap.html:38
-msgid "Desk price display how-to"
-msgstr "Handleiding desk-prijsweergave"
+msgid "Desk display how-to"
+msgstr "Handleiding voor het bureauscherm"
 
 #: templates/sitemap.html:42
 msgid "Terms of Use"
@@ -8856,9 +8936,74 @@ msgstr "Transparantierapporten van ASA Stats downloaden:"
 msgid "Download %(name)s Transparency Report for %(month)s %(year)s"
 msgstr "Transparantierapport van %(name)s voor %(month)s %(year)s downloaden"
 
+#: utils/constants/core.py:34
+msgid "All your Algorand assets on one dashboard"
+msgstr "Al je Algorand-tokens op één dashboard"
+
+#: utils/constants/core.py:35
+msgid "Your entire Algorand portfolio in one place"
+msgstr "Je hele Algorand-portfolio op één plek"
+
+#: utils/constants/core.py:36
+msgid "The maximum value of your assets across all Algorand liquidity"
+msgstr "De maximale waarde van je tokens over alle Algorand-liquiditeit"
+
+#: utils/constants/core.py:37
+msgid "Real-time valuations for your ASAs, NFTs, and liquidity pool positions"
+msgstr ""
+"Realtime waarderingen van je ASA's, NFT's en posities in liquiditeitspools"
+
+#: utils/constants/core.py:38
+msgid "See what your Algorand holdings are worth across every protocol"
+msgstr "Zie wat je Algorand-bezit waard is in elk protocol"
+
+#: utils/constants/core.py:39
+msgid "See any Algorand wallet without connecting a thing"
+msgstr "Bekijk elke Algorand-wallet zonder iets te koppelen"
+
+#: utils/constants/core.py:40
+msgid "The community-built portfolio visualizer for Algorand"
+msgstr "De portfoliovisualisatie voor Algorand, gebouwd door de community"
+
+#: utils/constants/core.py:41
+msgid "Live asset prices from Algorand's decentralized exchanges"
+msgstr "Live tokenprijzen van de gedecentraliseerde exchanges op Algorand"
+
+#: utils/constants/core.py:42
+msgid "Algorand analytics built by the community, for the community"
+msgstr "Algorand-analyses door de community, voor de community"
+
+#: utils/constants/core.py:43
+msgid "Keep an eye on your Algorand wealth"
+msgstr "Houd je Algorand-vermogen in de gaten"
+
+#: utils/constants/core.py:44
+msgid "Track multiple Algorand accounts as one portfolio"
+msgstr "Volg meerdere Algorand-accounts als één portfolio"
+
 #: utils/constants/core.py:79
 msgid "Invalid Algorand address!"
 msgstr "Ongeldig Algorand-adres!"
+
+#: utils/constants/core.py:251
+msgid "One asset per row, breakdown beside the figure."
+msgstr "Eén token per rij, de uitsplitsing naast het bedrag."
+
+#: utils/constants/core.py:257
+msgid "Dynamic"
+msgstr "Dynamic"
+
+#: utils/constants/core.py:258
+msgid "Grouped by where the money is, with charts and filters."
+msgstr "Gegroepeerd naar waar het geld zit, met grafieken en filters."
+
+#: utils/constants/core.py:264
+msgid "Dynamic compact"
+msgstr "Dynamic compact"
+
+#: utils/constants/core.py:265
+msgid "The Dynamic layout as tiles, for narrow screens."
+msgstr "De Dynamic-indeling als tegels, voor smalle schermen."
 
 #: utils/constants/tax.py:13
 msgid "Only Koinly and CoinTracking are available for now."

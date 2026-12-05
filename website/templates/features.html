@@ -41,7 +41,7 @@
       <li>{% blocktranslate trimmed %}A <strong>price chart in every asset row</strong> of an address page: the last 7 days hourly or the last year daily, in your currency{% endblocktranslate %}</li>
       <li>{% translate "Free for everyone, with no account needed" %}</li>
       <li>{% blocktranslate trimmed %}<strong>Free price history API</strong>: daily candles for the last 30 days, no key, 60 calls a minute{% endblocktranslate %}</li>
-      {% url 'desk_display' as url1 %}<li>{% blocktranslate trimmed %}Build a <strong>desk price display</strong> from the free endpoints: see the <a class="link" href="{{ url1 }}">how-to</a>{% endblocktranslate %}</li>
+      {% url 'desk_display' as url1 %}<li>{% blocktranslate trimmed %}Build a <strong>desk display</strong> that shows prices from the free endpoints, or your portfolio's value with API access: see the <a class="link" href="{{ url1 }}">how-to</a>{% endblocktranslate %}</li>
       <li>{% blocktranslate trimmed %}Any interval from 5 minutes to a week, over any range, with an API key: <strong>Asastatser</strong> 30 calls a minute, <strong>Professional</strong> 120, <strong>Cluster</strong> 1,000{% endblocktranslate %}</li>
     </ul>
   </div>
@@ -220,14 +220,15 @@ the page reloads itself every minute and you lose your place.{% endblocktranslat
     </ul>
   </div>
   <h2>{% translate "Feature Requests & Community Input" %}</h2>
-  <p>{% blocktranslate trimmed with website_name=WEBSITE_NAME %}Most new {{ website_name }} features start as requests from users:{% endblocktranslate %}</p>
-  <ul class="list-disc space-y-1 pl-5">
-    <li>{% translate "GitHub issues" %}</li>
-    <li>{% translate "Community proposals" %}</li>
-    <li>{% translate "Rewarded contributions (via ASASTATS tokens)" %}</li>
-  </ul>
-  <p>{% blocktranslate trimmed %}To ask for a feature or an improvement, open a <a href="https://github.com/asastats/channel/issues" target="_blank" rel="noopener" title="Visit issues section of our GitHub">GitHub Issue</a>.{% endblocktranslate %}</p>
-  
+  <div class="mt-3 space-y-4 text-base-content/80">
+    <p>{% blocktranslate trimmed with website_name=WEBSITE_NAME %}Most new {{ website_name }} features start as requests from users:{% endblocktranslate %}</p>
+    <ul class="list-disc space-y-1 pl-5">
+      <li>{% translate "GitHub issues" %}</li>
+      <li>{% translate "Community proposals" %}</li>
+      <li>{% translate "Rewarded contributions (via ASASTATS tokens)" %}</li>
+    </ul>
+    <p>{% blocktranslate trimmed %}To ask for a feature or an improvement, open a <a href="https://github.com/asastats/channel/issues" target="_blank" rel="noopener" title="Visit issues section of our GitHub">GitHub Issue</a>.{% endblocktranslate %}</p>
+  </div>
 </article>
 {% endblock %}
 {% block otherfooter %}<script type="application/ld+json">{% include "jsonld/features.jsonld" %}</script>{% endblock %}

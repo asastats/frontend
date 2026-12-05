@@ -143,6 +143,12 @@ class TestLanguagesBaseTemplate:
         assert content.count('aria-current="true"') >= 1
         assert 'name="next" value="/faq/"' in content
 
+    def test_languages_base_template_footer_switch_has_two_rows(self, client):
+        content = client.get(reverse("faq")).content.decode()
+        form = content.split('id="id-language-switch"', 1)[1].split("</form>", 1)[0]
+        assert form.count("<ul ") == 2
+        assert form.count('name="language"') == 15
+
     def test_languages_base_template_saved_language_beats_the_browser(
         self, client, signed_in
     ):

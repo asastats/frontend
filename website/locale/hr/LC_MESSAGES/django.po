@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 12:32+0000\n"
+"POT-Creation-Date: 2026-12-05 09:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1093,7 +1093,8 @@ msgstr "Pošalji"
 msgid "Cancel"
 msgstr "Odustani"
 
-#: languages/templates/languages/switch.html:5
+#: languages/templates/languages/switch.html:6
+#: languages/templates/languages/switch.html:14
 #: templates/profile_settings.html:13
 msgid "Language"
 msgstr "Jezik"
@@ -2597,8 +2598,8 @@ msgid "Developers"
 msgstr "Programeri"
 
 #: templates/base.html:180
-msgid "Desk price display"
-msgstr "Stolni prikaz cijena"
+msgid "Desk display"
+msgstr "Stolni zaslon"
 
 #: templates/base.html:186
 msgid "Token"
@@ -3322,24 +3323,24 @@ msgstr ""
 "njegovi podaci trajno se brišu u roku od 7 dana i ne mogu se vratiti."
 
 #: templates/desk_display.html:3 templates/desk_display.html:8
-msgid "A desk price display"
-msgstr "Stolni prikaz cijena"
+msgid "A desk display"
+msgstr "Stolni zaslon"
 
 #: templates/desk_display.html:4
 msgid ""
-"Build a small wifi display that shows an Algorand asset's price from ASA "
-"Stats' free price endpoints."
+"Build a small wifi display that shows your Algorand portfolio's value or an "
+"asset's price from ASA Stats."
 msgstr ""
-"Izradi mali wifi zaslon koji prikazuje cijenu Algorand tokena s besplatnih "
-"ASA Stats endpointa za cijene."
+"Izradi mali wifi zaslon koji prikazuje vrijednost tvog Algorand portfelja "
+"ili cijenu tokena s ASA Stats."
 
 #: templates/desk_display.html:9
 msgid ""
-"A small screen on your desk or shelf that shows one asset's price, powered "
-"by ASA Stats."
+"A small screen on your desk or shelf that shows your portfolio's value, an "
+"asset's price, or both, powered by ASA Stats."
 msgstr ""
-"Mali zaslon na stolu ili polici koji prikazuje cijenu jednog tokena, uz "
-"podatke s ASA Stats."
+"Mali zaslon na stolu ili polici koji prikazuje vrijednost tvog portfelja, "
+"cijenu tokena ili oboje, uz podatke s ASA Stats."
 
 #: templates/desk_display.html:13
 msgid "Ready-made firmware already exists"
@@ -3349,17 +3350,17 @@ msgstr "Gotov firmver već postoji"
 #, python-format
 msgid ""
 "Our community member <strong>@dragmz</strong> has built firmware for such a "
-"display. Before you write your own, ask about it in the <a class=\"link font-"
-"medium\" href=\"https://discord.com/"
+"display: it shows your portfolio's value. Before you write your own, ask "
+"about it in the <a class=\"link font-medium\" href=\"https://discord.com/"
 "channels/906917846754418770/1327626448290316371\" target=\"_blank\" "
 "rel=\"noopener\">#gadgets channel</a> of our Discord (not a member yet? <a "
 "class=\"link\" href=\"https://discord.gg/%(discord_invite)s\" "
 "target=\"_blank\" rel=\"noopener\">join here</a> first)."
 msgstr ""
 "Član naše zajednice <strong>@dragmz</strong> izradio je firmver za takav "
-"zaslon. Prije nego što napišeš svoj, raspitaj se o njemu na <a class=\"link "
-"font-medium\" href=\"https://discord.com/"
-"channels/906917846754418770/1327626448290316371\" target=\"_blank\" "
+"zaslon: prikazuje vrijednost tvog portfelja. Prije nego što napišeš svoj, "
+"raspitaj se o njemu na <a class=\"link font-medium\" href=\"https://discord."
+"com/channels/906917846754418770/1327626448290316371\" target=\"_blank\" "
 "rel=\"noopener\">kanalu #gadgets</a> na našem Discordu (još nisi član? "
 "Najprije se <a class=\"link\" href=\"https://discord.gg/%(discord_invite)s\" "
 "target=\"_blank\" rel=\"noopener\">pridruži ovdje</a>)."
@@ -3382,17 +3383,41 @@ msgstr ""
 #: templates/desk_display.html:21
 msgid ""
 "ASA Stats does not sell hardware. Builders help each other in #gadgets; this "
-"page lists the two addresses your display reads and the limits that apply."
+"page lists the addresses your display reads and the limits that apply."
 msgstr ""
 "ASA Stats ne prodaje hardver. Graditelji si međusobno pomažu na #gadgets; "
-"ova stranica navodi dvije adrese koje tvoj zaslon čita i ograničenja koja "
-"vrijede."
+"ova stranica navodi adrese koje tvoj zaslon čita i ograničenja koja vrijede."
 
 #: templates/desk_display.html:24
+msgid "What it can show"
+msgstr "Što može prikazivati"
+
+#: templates/desk_display.html:27
+msgid ""
+"<strong>Prices, for everyone.</strong> The price endpoints below are free "
+"and need no key and no account."
+msgstr ""
+"<strong>Cijene, za svakoga.</strong> Endpointi za cijene u nastavku "
+"besplatni su i ne traže ni ključ ni račun."
+
+#: templates/desk_display.html:28
+#, python-format
+msgid ""
+"<strong>Anything in the ASA Stats API, for <a class=\"link\" "
+"href=\"%(url1)s\">subscribers</a> from Asastatser up and for DAO governors.</"
+"strong> Your portfolio's value is the usual choice, but an address or "
+"bundle's assets, NFTs and positions are there too."
+msgstr ""
+"<strong>Sve što daje ASA Stats API, za <a class=\"link\" "
+"href=\"%(url1)s\">pretplatnike</a> od razine Asastatser naviše i za DAO "
+"guvernere.</strong> Vrijednost portfelja uobičajen je izbor, ali tu su i "
+"tokeni, NFT-ovi i pozicije adrese ili skupine."
+
+#: templates/desk_display.html:32
 msgid "The current price"
 msgstr "Trenutna cijena"
 
-#: templates/desk_display.html:26
+#: templates/desk_display.html:34
 msgid ""
 "No key and no account are needed. Ask for one asset, or for up to 100 "
 "separated by commas, in ALGO (<code>0</code>) or in USDC (<code>31566704</"
@@ -3402,7 +3427,7 @@ msgstr ""
 "odvojenih zarezima, u ALGO (<code>0</code>) ili u USDC (<code>31566704</"
 "code>):"
 
-#: templates/desk_display.html:27
+#: templates/desk_display.html:35
 msgid ""
 "https://www.asastats.com/api/vestige/assets/price?asset_ids=393537671&amp;"
 "denominating_asset_id=31566704"
@@ -3410,7 +3435,7 @@ msgstr ""
 "https://www.asastats.com/api/vestige/assets/price?asset_ids=393537671&amp;"
 "denominating_asset_id=31566704"
 
-#: templates/desk_display.html:28
+#: templates/desk_display.html:36
 msgid ""
 "The answer is a list with one object per asset. Read <code>price</code> from "
 "it:"
@@ -3418,7 +3443,7 @@ msgstr ""
 "Odgovor je popis s jednim objektom po tokenu. Iz njega pročitaj <code>price</"
 "code>:"
 
-#: templates/desk_display.html:29
+#: templates/desk_display.html:37
 msgid ""
 "[{\"network_id\": 0, \"asset_id\": 393537671, \"denominating_asset_id\": "
 "31566704, \"price\": 0.0123, \"confidence\": 1.0, \"total_lockup\": "
@@ -3428,7 +3453,7 @@ msgstr ""
 "31566704, \"price\": 0.0123, \"confidence\": 1.0, \"total_lockup\": "
 "123456.7}]"
 
-#: templates/desk_display.html:30
+#: templates/desk_display.html:38
 msgid ""
 "An asset with no price answers <code>0</code> for both <code>price</code> "
 "and <code>confidence</code>; show a dash rather than zero."
@@ -3436,11 +3461,11 @@ msgstr ""
 "Token bez cijene vraća <code>0</code> i za <code>price</code> i za "
 "<code>confidence</code>; tada prikaži crticu umjesto nule."
 
-#: templates/desk_display.html:33
+#: templates/desk_display.html:41
 msgid "A small chart"
 msgstr "Mali grafikon"
 
-#: templates/desk_display.html:35
+#: templates/desk_display.html:43
 msgid ""
 "The daily candles of the last 30 days, also free, for a sparkline or the 24 "
 "hour change. Use <code>quote=usd</code>, <code>algo</code> or <code>eur</"
@@ -3450,23 +3475,70 @@ msgstr ""
 "promjenu u 24 sata. Koristi <code>quote=usd</code>, <code>algo</code> ili "
 "<code>eur</code>:"
 
-#: templates/desk_display.html:36
+#: templates/desk_display.html:44
 msgid "https://www.asastats.com/api/v2/prices/393537671/daily/?quote=usd"
 msgstr "https://www.asastats.com/api/v2/prices/393537671/daily/?quote=usd"
 
-#: templates/desk_display.html:39
+#: templates/desk_display.html:47
+msgid "Your portfolio's value"
+msgstr "Vrijednost tvog portfelja"
+
+#: templates/desk_display.html:49
+msgid ""
+"Ask for an address, a bundle or an NFD name. The values sit in <code>total</"
+"code>: <code>total</code> in ALGO and <code>totalusdc</code> in USDC:"
+msgstr ""
+"Zatraži adresu, skupinu ili NFD ime. Vrijednosti su u <code>total</code>: "
+"<code>total</code> u ALGO i <code>totalusdc</code> u USDC:"
+
+#: templates/desk_display.html:50
+msgid "https://www.asastats.com/api/v2/yourname.algo/"
+msgstr "https://www.asastats.com/api/v2/tvojeime.algo/"
+
+#: templates/desk_display.html:51
+msgid ""
+"{\"total\": {\"total\": 12345.678901, \"totalusdc\": 2469.135780, ...}, ...}"
+msgstr ""
+"{\"total\": {\"total\": 12345.678901, \"totalusdc\": 2469.135780, ...}, ...}"
+
+#: templates/desk_display.html:52
+#, python-format
+msgid ""
+"A <strong>server key</strong> suits a display best, because it does not "
+"expire: create one on your <a class=\"link\" href=\"%(url1)s\">API page</a> "
+"and send it as <code>Authorization: Api-Key &lt;key&gt;</code>. Server keys "
+"come with Professional and Cluster subscriptions. Otherwise obtain a token "
+"pair on the same page and let the display renew its access token with the "
+"refresh token."
+msgstr ""
+"Zaslonu najbolje odgovara <strong>poslužiteljski ključ</strong> jer ne "
+"istječe: izradi ga na svojoj <a class=\"link\" href=\"%(url1)s\">API "
+"stranici</a> i šalji ga kao <code>Authorization: Api-Key &lt;key&gt;</code>. "
+"Poslužiteljski ključevi dolaze uz pretplate Professional i Cluster. Inače na "
+"istoj stranici dohvati par tokena i neka zaslon obnavlja pristupni token "
+"tokenom za osvježavanje."
+
+#: templates/desk_display.html:55
 msgid "How often to ask"
 msgstr "Koliko često pitati"
 
-#: templates/desk_display.html:42
+#: templates/desk_display.html:58
 msgid ""
-"Each address allows 60 requests a minute from one IP address. A display that "
-"asks once a minute uses one of them."
+"Each free price address allows 60 requests a minute from one IP address. A "
+"display that asks once a minute uses one of them."
 msgstr ""
-"Svaka adresa dopušta 60 zahtjeva u minuti s jedne IP adrese. Zaslon koji "
-"pita jednom u minuti koristi jedan od njih."
+"Svaka besplatna adresa za cijene dopušta 60 zahtjeva u minuti s jedne IP "
+"adrese. Zaslon koji pita jednom u minuti koristi jedan od njih."
 
-#: templates/desk_display.html:43
+#: templates/desk_display.html:59
+msgid ""
+"Your portfolio's value changes with prices, so once every 5 or 10 minutes is "
+"enough, and it keeps well inside your subscription's API limits."
+msgstr ""
+"Vrijednost portfelja mijenja se s cijenama, pa je dovoljno jednom svakih 5 "
+"ili 10 minuta, a tako ostaješ duboko unutar API ograničenja svoje pretplate."
+
+#: templates/desk_display.html:60
 msgid ""
 "Prices change every few seconds at most, so once a minute, or every 5 or 10 "
 "minutes, is plenty. Ask for the daily candles once an hour."
@@ -3475,19 +3547,19 @@ msgstr ""
 "ili svakih 5 ili 10 minuta, sasvim dovoljno. Dnevne svijeće traži jednom na "
 "sat."
 
-#: templates/desk_display.html:44
+#: templates/desk_display.html:61
 msgid ""
-"When an answer is not 200, keep showing the last price with its time, and "
+"When an answer is not 200, keep showing the last value with its time, and "
 "try again at the next interval."
 msgstr ""
-"Kad odgovor nije 200, nastavi prikazivati zadnju cijenu s njezinim vremenom "
-"i pokušaj ponovno u sljedećem intervalu."
+"Kad odgovor nije 200, nastavi prikazivati zadnju vrijednost s njezinim "
+"vremenom i pokušaj ponovno u sljedećem intervalu."
 
-#: templates/desk_display.html:48
+#: templates/desk_display.html:65
 msgid "Credit"
 msgstr "Navođenje izvora"
 
-#: templates/desk_display.html:50
+#: templates/desk_display.html:67
 msgid ""
 "Show \"Powered by ASA Stats\" somewhere on the screen or the case. If you "
 "build one, show it in <a class=\"link\" href=\"https://discord.com/"
@@ -3898,22 +3970,23 @@ msgstr ""
 "ASA Stats API-ja\">Redoc</a>"
 
 #: templates/faq.html:70
-msgid "Can I build a desk price display?"
-msgstr "Mogu li izraditi stolni prikaz cijena?"
+msgid "Can I build a desk display?"
+msgstr "Mogu li izraditi stolni zaslon?"
 
 #: templates/faq.html:71
 #, python-format
 msgid ""
-"Yes. A small wifi screen can show an asset's price from our <strong>free "
+"Yes. A small wifi screen can show your portfolio's value through the API, "
+"for subscribers and DAO governors, or an asset's price from our <strong>free "
 "price endpoints</strong>, with no key. Community member @dragmz has already "
 "built firmware for one. See the <a href=\"%(url1)s\" title=\"How to build a "
-"desk price display\">desk price display how-to</a>."
+"desk display\">desk display how-to</a>."
 msgstr ""
-"Da. Mali wifi zaslon može prikazivati cijenu tokena s naših "
+"Da. Mali wifi zaslon može prikazivati vrijednost tvog portfelja preko API-"
+"ja, za pretplatnike i DAO guvernere, ili cijenu tokena s naših "
 "<strong>besplatnih endpointa za cijene</strong>, bez ključa. Član zajednice "
 "@dragmz već je izradio firmver za jedan takav. Pogledaj <a href=\"%(url1)s\" "
-"title=\"Kako izraditi stolni prikaz cijena\">upute za stolni prikaz cijena</"
-"a>."
+"title=\"Kako izraditi stolni zaslon\">upute za stolni zaslon</a>."
 
 #: templates/faq.html:74
 msgid "How do I get an API key?"
@@ -4166,11 +4239,13 @@ msgstr ""
 #: templates/features.html:44
 #, python-format
 msgid ""
-"Build a <strong>desk price display</strong> from the free endpoints: see the "
-"<a class=\"link\" href=\"%(url1)s\">how-to</a>"
+"Build a <strong>desk display</strong> that shows prices from the free "
+"endpoints, or your portfolio's value with API access: see the <a "
+"class=\"link\" href=\"%(url1)s\">how-to</a>"
 msgstr ""
-"Izradi <strong>stolni prikaz cijena</strong> pomoću besplatnih endpointa: "
-"pogledaj <a class=\"link\" href=\"%(url1)s\">upute</a>"
+"Izradi <strong>stolni zaslon</strong> koji prikazuje cijene s besplatnih "
+"endpointa ili vrijednost tvog portfelja uz pristup API-ju: pogledaj <a "
+"class=\"link\" href=\"%(url1)s\">upute</a>"
 
 #: templates/features.html:45
 msgid ""
@@ -4806,24 +4881,24 @@ msgstr "Stiže u jednoj od sljedećih verzija"
 msgid "Feature Requests & Community Input"
 msgstr "Zahtjevi za značajke i doprinos zajednice"
 
-#: templates/features.html:223
+#: templates/features.html:224
 #, python-format
 msgid "Most new %(website_name)s features start as requests from users:"
 msgstr "Većina novih značajki %(website_name)s nastaje iz zahtjeva korisnika:"
 
-#: templates/features.html:225
+#: templates/features.html:226
 msgid "GitHub issues"
 msgstr "GitHub issues"
 
-#: templates/features.html:226
+#: templates/features.html:227
 msgid "Community proposals"
 msgstr "Prijedlozi zajednice"
 
-#: templates/features.html:227
+#: templates/features.html:228
 msgid "Rewarded contributions (via ASASTATS tokens)"
 msgstr "Nagrađeni doprinosi (u ASASTATS tokenima)"
 
-#: templates/features.html:229
+#: templates/features.html:230
 msgid ""
 "To ask for a feature or an improvement, open a <a href=\"https://github.com/"
 "asastats/channel/issues\" target=\"_blank\" rel=\"noopener\" title=\"Visit "
@@ -5336,7 +5411,7 @@ msgstr ""
 msgid "What is counted"
 msgstr "Što se računa"
 
-#: templates/methodology.html:14
+#: templates/methodology.html:15
 #, python-format
 msgid ""
 "%(website_name)s reads every transaction of your addresses from the Algorand "
@@ -5349,7 +5424,7 @@ msgstr ""
 "ove i povlačenja iz njih (posuđivanje, farme, staking), nagrade, kupnje i "
 "prodaje NFT-ova, prijenose, troškove i mrežne naknade."
 
-#: templates/methodology.html:15
+#: templates/methodology.html:16
 msgid ""
 "A transfer between the addresses of one bundle moves the units and keeps "
 "their cost basis. A transfer to any other address takes the units out at "
@@ -5361,11 +5436,11 @@ msgstr ""
 "njihovu trošku; prijenos s takve adrese unosi ih po tržišnoj vrijednosti u "
 "trenutku dolaska."
 
-#: templates/methodology.html:17
+#: templates/methodology.html:19
 msgid "Prices"
 msgstr "Cijene"
 
-#: templates/methodology.html:18
+#: templates/methodology.html:21
 msgid ""
 "Each event is valued at the time it happened, from the Algorand DEX pools "
 "that held the asset at that moment. ALGO is valued in US dollars through "
@@ -5377,7 +5452,7 @@ msgstr ""
 "putem USDC-a. Ostale valute koriste tečaj Europske središnje banke za dan "
 "događaja."
 
-#: templates/methodology.html:19
+#: templates/methodology.html:22
 msgid ""
 "Current values use today's prices, or, with the MVE valuation, what selling "
 "each holding would fetch from its pools now. ALGO and LP tokens are valued "
@@ -5388,7 +5463,7 @@ msgstr ""
 "u oba se slučaja procjenjuju po promptnoj cijeni; LP token procjenjuje se iz "
 "rezervi svog bazena."
 
-#: templates/methodology.html:20
+#: templates/methodology.html:23
 #, python-format
 msgid ""
 "An NFT without a pool is valued at its %(website_name)s appraisal, capped by "
@@ -5401,11 +5476,11 @@ msgstr ""
 "vrijednosti NFT-ova i izostavlja ih. Razina Professional i više mogu potpuno "
 "izostaviti NFT-ove iz ukupnih iznosa."
 
-#: templates/methodology.html:22
+#: templates/methodology.html:26
 msgid "Cost basis"
 msgstr "Troškovna osnovica"
 
-#: templates/methodology.html:23
+#: templates/methodology.html:28
 msgid ""
 "With average cost, units leaving an asset take the average cost of the units "
 "held at that moment. With FIFO the oldest units held leave first, with LIFO "
@@ -5418,7 +5493,7 @@ msgstr ""
 "koštale. Prosječni trošak je zadani; FIFO, LIFO i HIFO dostupni su na razini "
 "Cluster."
 
-#: templates/methodology.html:24
+#: templates/methodology.html:29
 msgid ""
 "Realized profit or loss is what a disposal fetched minus that cost; "
 "unrealized is what the units held are worth now minus their cost. Income "
@@ -5431,11 +5506,11 @@ msgstr ""
 "u trenutku primitka i postaje troškovna osnovica tih jedinica. Troškovi i "
 "mrežne naknade su rashodi."
 
-#: templates/methodology.html:26
+#: templates/methodology.html:32
 msgid "Where figures are incomplete"
 msgstr "Gdje su iznosi nepotpuni"
 
-#: templates/methodology.html:27
+#: templates/methodology.html:34
 msgid ""
 "When a sale is larger than the holding the known history shows, the part "
 "without a known cost realizes nothing; its proceeds are noted. An event "
@@ -5455,11 +5530,11 @@ msgstr ""
 "navodi stanja bez trenutne cijene, prodaje izvan poznate povijesti i "
 "događaje bez cijene."
 
-#: templates/methodology.html:29
+#: templates/methodology.html:37
 msgid "Your own figures"
 msgstr "Tvoji vlastiti iznosi"
 
-#: templates/methodology.html:30
+#: templates/methodology.html:39
 msgid ""
 "On the Asastatser tier and higher you can enter what you paid for a deposit "
 "from outside your addresses, for example an asset bought on an exchange and "
@@ -5470,7 +5545,7 @@ msgstr ""
 "izvana, na primjer token kupljen na mjenjačnici i povučen. Ta cijena postaje "
 "trošak polaganja umjesto tržišne vrijednosti u trenutku dolaska."
 
-#: templates/methodology.html:31
+#: templates/methodology.html:40
 msgid ""
 "You can also enter a value per unit for a holding without a current price. "
 "It is used only while the asset has no market price, is marked \"set by "
@@ -5480,7 +5555,7 @@ msgstr ""
 "Koristi se samo dok token nema tržišnu cijenu, označena je s „postavio ti“ i "
 "izostavlja se iz grafikona kroz vrijeme."
 
-#: templates/methodology.html:32
+#: templates/methodology.html:41
 msgid ""
 "You can list your other wallets too. Units you send to one and later bring "
 "back keep the cost they left with, instead of taking their market value on "
@@ -5493,7 +5568,7 @@ msgstr ""
 "kao izlaz i ulaz novca, jer widget ne vidi što su jedinice radile dok ih "
 "nije bilo."
 
-#: templates/methodology.html:33
+#: templates/methodology.html:42
 msgid ""
 "Your figures are kept with your account, apply to you alone, and change "
 "nothing in the classified history."
@@ -5501,11 +5576,11 @@ msgstr ""
 "Tvoji iznosi čuvaju se uz tvoj račun, vrijede samo za tebe i ne mijenjaju "
 "ništa u razvrstanoj povijesti."
 
-#: templates/methodology.html:35
+#: templates/methodology.html:45
 msgid "What is decoded"
 msgstr "Što se dekodira"
 
-#: templates/methodology.html:36
+#: templates/methodology.html:47
 msgid ""
 "Besides plain payments and asset transfers, the classifier recognizes "
 "transactions with these Algorand protocols:"
@@ -5513,7 +5588,7 @@ msgstr ""
 "Osim običnih plaćanja i prijenosa tokena, klasifikator prepoznaje "
 "transakcije s ovim Algorand protokolima:"
 
-#: templates/methodology.html:38
+#: templates/methodology.html:49
 msgid ""
 "<strong>Swaps and liquidity:</strong> Tinyman (1.0, 1.1 and 2), Pact, "
 "Humble, Algofi, STAMM, Vestige, Folks Router, and Tinyman recurring orders"
@@ -5521,7 +5596,7 @@ msgstr ""
 "<strong>Zamjene i likvidnost:</strong> Tinyman (1.0, 1.1 i 2), Pact, Humble, "
 "Algofi, STAMM, Vestige, Folks Router i Tinyman ponavljajući nalozi"
 
-#: templates/methodology.html:39
+#: templates/methodology.html:50
 msgid ""
 "<strong>Lending and borrowing:</strong> Folks Finance (v1 and v2), Algofi, "
 "Goanna Lending"
@@ -5529,12 +5604,12 @@ msgstr ""
 "<strong>Posuđivanje i zaduživanje:</strong> Folks Finance (v1 i v2), Algofi, "
 "Goanna Lending"
 
-#: templates/methodology.html:40
+#: templates/methodology.html:51
 msgid "<strong>Liquid staking:</strong> xALGO, mALGO, Tinyman liquid staking"
 msgstr ""
 "<strong>Likvidni staking:</strong> xALGO, mALGO, Tinyman likvidni staking"
 
-#: templates/methodology.html:41
+#: templates/methodology.html:52
 msgid ""
 "<strong>Staking and farms:</strong> Réti pooling, CompX, Pact farms, Cometa, "
 "Algofund, Gard, Gainify, Haystack, and farm and staking rewards generally"
@@ -5542,7 +5617,7 @@ msgstr ""
 "<strong>Staking i farme:</strong> Réti pooling, CompX, Pact farme, Cometa, "
 "Algofund, Gard, Gainify, Haystack te općenito nagrade iz farmi i stakinga"
 
-#: templates/methodology.html:42
+#: templates/methodology.html:53
 msgid ""
 "<strong>NFT markets:</strong> ALGOxNFT, Rand Gallery, EXA Market, Shufl, "
 "Algogems, AB2 Gallery, Downbad, Asalytic, Dartroom, THC, NFDomains; a listed "
@@ -5552,7 +5627,7 @@ msgstr ""
 "Algogems, AB2 Gallery, Downbad, Asalytic, Dartroom, THC, NFDomains; "
 "izlistani NFT ostaje u tvojoj imovini dok se ne proda"
 
-#: templates/methodology.html:43
+#: templates/methodology.html:54
 msgid ""
 "<strong>Trading and markets:</strong> Alpha Arcade, FXDX, Deridex, Lofty "
 "limit orders"
@@ -5560,11 +5635,11 @@ msgstr ""
 "<strong>Trgovanje i tržišta:</strong> Alpha Arcade, FXDX, Deridex, Lofty "
 "limitni nalozi"
 
-#: templates/methodology.html:44
+#: templates/methodology.html:55
 msgid "<strong>Bridges:</strong> Wormhole, Allbridge"
 msgstr "<strong>Mostovi:</strong> Wormhole, Allbridge"
 
-#: templates/methodology.html:45
+#: templates/methodology.html:56
 msgid ""
 "<strong>Governance:</strong> Algorand governance, Folks Finance and Tinyman "
 "governance"
@@ -5572,28 +5647,28 @@ msgstr ""
 "<strong>Upravljanje:</strong> Algorand governance, upravljanje na Folks "
 "Financeu i Tinymanu"
 
-#: templates/methodology.html:46
+#: templates/methodology.html:57
 msgid ""
 "<strong>Airdrops and rewards</strong> from projects and dApps, as income"
 msgstr ""
 "<strong>Airdropovi i nagrade</strong> od projekata i dApp-ova, kao prihod"
 
-#: templates/methodology.html:49
+#: templates/methodology.html:61
 msgid "Known gaps"
 msgstr "Poznati nedostaci"
 
-#: templates/methodology.html:51
+#: templates/methodology.html:64
 msgid ""
 "AlgoDEX order executions and some Mallow settlements are not fully decoded."
 msgstr ""
 "Izvršenja naloga na AlgoDEX-u i neke Mallow namire nisu potpuno dekodirani."
 
-#: templates/methodology.html:52
+#: templates/methodology.html:65
 msgid "LP tokens of small pools without ALGO on either side may have no price."
 msgstr ""
 "LP tokeni malih bazena bez ALGO ni na jednoj strani možda nemaju cijenu."
 
-#: templates/methodology.html:53
+#: templates/methodology.html:66
 msgid ""
 "An NFT swapped for another NFT has no price at the time of the swap, so the "
 "swap counts as zero."
@@ -5601,7 +5676,7 @@ msgstr ""
 "NFT zamijenjen za drugi NFT nema cijenu u trenutku zamjene, pa se zamjena "
 "računa kao nula."
 
-#: templates/methodology.html:54
+#: templates/methodology.html:67
 msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
@@ -5611,7 +5686,7 @@ msgstr ""
 "vrijednosti, osim ako ne uneseš koliko si platio (pogledaj <a href=\"#own-"
 "figures\" class=\"link\">Tvoji vlastiti iznosi</a>)."
 
-#: templates/methodology.html:57
+#: templates/methodology.html:71
 msgid ""
 "<strong>This is not tax advice.</strong> Tax rules differ between countries "
 "and may require a particular cost basis method, treatment of income or of "
@@ -6436,7 +6511,7 @@ msgstr ""
 msgid "Available from the %(tier)s tier — open subscriptions"
 msgstr "Dostupno od razine %(tier)s — otvori pretplate"
 
-#: templates/profile_settings.html:305
+#: templates/profile_settings.html:305 utils/constants/core.py:250
 msgid "Classic"
 msgstr "Klasični"
 
@@ -6539,8 +6614,8 @@ msgid "P&amp;L methodology"
 msgstr "Metodologija dobiti i gubitka"
 
 #: templates/sitemap.html:38
-msgid "Desk price display how-to"
-msgstr "Upute za stolni prikaz cijena"
+msgid "Desk display how-to"
+msgstr "Upute za stolni zaslon"
 
 #: templates/sitemap.html:42
 msgid "Terms of Use"
@@ -8816,9 +8891,75 @@ msgstr "Preuzmi ASA Stats izvješća o transparentnosti:"
 msgid "Download %(name)s Transparency Report for %(month)s %(year)s"
 msgstr "Preuzmi %(name)s izvješće o transparentnosti za %(month)s %(year)s."
 
+#: utils/constants/core.py:34
+msgid "All your Algorand assets on one dashboard"
+msgstr "Svi tvoji Algorand tokeni na jednoj nadzornoj ploči"
+
+#: utils/constants/core.py:35
+msgid "Your entire Algorand portfolio in one place"
+msgstr "Cijeli tvoj Algorand portfelj na jednom mjestu"
+
+#: utils/constants/core.py:36
+msgid "The maximum value of your assets across all Algorand liquidity"
+msgstr "Najveća vrijednost tvojih tokena kroz svu Algorand likvidnost"
+
+#: utils/constants/core.py:37
+msgid "Real-time valuations for your ASAs, NFTs, and liquidity pool positions"
+msgstr ""
+"Vrijednosti tvojih ASA-ova, NFT-ova i pozicija u bazenima likvidnosti u "
+"stvarnom vremenu"
+
+#: utils/constants/core.py:38
+msgid "See what your Algorand holdings are worth across every protocol"
+msgstr "Pogledaj koliko vrijede tvoji Algorand tokeni u svakom protokolu"
+
+#: utils/constants/core.py:39
+msgid "See any Algorand wallet without connecting a thing"
+msgstr "Pogledaj bilo koji Algorand novčanik bez ikakvog spajanja"
+
+#: utils/constants/core.py:40
+msgid "The community-built portfolio visualizer for Algorand"
+msgstr "Prikaz portfelja za Algorand koji je izgradila zajednica"
+
+#: utils/constants/core.py:41
+msgid "Live asset prices from Algorand's decentralized exchanges"
+msgstr "Cijene tokena uživo s Algorand decentraliziranih mjenjačnica"
+
+#: utils/constants/core.py:42
+msgid "Algorand analytics built by the community, for the community"
+msgstr "Algorand analitika koju gradi zajednica, za zajednicu"
+
+#: utils/constants/core.py:43
+msgid "Keep an eye on your Algorand wealth"
+msgstr "Prati svoje Algorand bogatstvo"
+
+#: utils/constants/core.py:44
+msgid "Track multiple Algorand accounts as one portfolio"
+msgstr "Prati više Algorand računa kao jedan portfelj"
+
 #: utils/constants/core.py:79
 msgid "Invalid Algorand address!"
 msgstr "Neispravna Algorand adresa!"
+
+#: utils/constants/core.py:251
+msgid "One asset per row, breakdown beside the figure."
+msgstr "Jedan token po retku, raščlamba uz iznos."
+
+#: utils/constants/core.py:257
+msgid "Dynamic"
+msgstr "Dinamični"
+
+#: utils/constants/core.py:258
+msgid "Grouped by where the money is, with charts and filters."
+msgstr "Grupirano prema tome gdje je novac, s grafikonima i filtrima."
+
+#: utils/constants/core.py:264
+msgid "Dynamic compact"
+msgstr "Dinamični kompaktni"
+
+#: utils/constants/core.py:265
+msgid "The Dynamic layout as tiles, for narrow screens."
+msgstr "Dinamični raspored u pločicama, za uske zaslone."
 
 #: utils/constants/tax.py:13
 msgid "Only Koinly and CoinTracking are available for now."

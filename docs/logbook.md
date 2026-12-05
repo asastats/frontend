@@ -9003,3 +9003,86 @@ never excluded anything here. The pragma is gone from the generator's `HEADER` a
 that line changed); `test_engine_text.py` calls `_engine_msgids()` (gettext_noop and ngettext run fine in
 the tests) and drives `main()` in write mode and `--check` (up to date, stale, missing target), with `TARGET`
 pointed at `tmp_path`. Both files at 100%.
+
+## website/templates/desk_display.html, base.html, faq.html, features.html, sitemap.html - "Desk display", not "Desk price display" (2026-12-05)
+
+User (translations review): the device is not only a price display. @dragmz's firmware shows the portfolio's
+value; the free price endpoints stay the point for everyone, but subscribers (Asastatser and up, the
+`CanAccessApiPermission` tiers) and DAO governors can show anything the API returns. Title, footer link,
+sitemap, FAQ and features drop "price"; the page gains "What it can show" and "Your portfolio's value"
+(`/api/v2/<address|bundle|name>/`, `total.total` in ALGO, `total.totalusdc`; a server key suits a device because
+it does not expire, Professional and Cluster only, otherwise a token pair refreshed by the device). The URL and
+the `desk_display` name stay. All 14 catalogues drafted (workspace `drafts/LANG/18.json`).
+
+## website/languages/context_processors.py, languages/templates/languages/switch.html - the footer's languages in two rows (2026-12-05)
+
+User: the single row of 15 language names was wider than the footer grid and stood out. `language_rows` is
+`offered()` split in two halves (first half one longer when odd); the footer includes the switch with
+`rows=True` and gets two `<ul>`s inside one `role="group"`; the profile settings page keeps one wrapping list.
+The button markup moved to `_switch_button.html` so both forms share it (ids `id-language<suffix>-<code>`
+unchanged for the functional tests).
+
+## website/templates/features.html, methodology.html - paragraphs and lists spaced (2026-12-05)
+
+User: "Feature Requests & Community Input" ran its paragraphs and list together, unlike "Live Refresh".
+Preflight zeroes `p`/`ul` margins and only `article` headings get spacing (`input.css`), so prose needs the
+same wrapper the other sections use: `<div class="mt-3 space-y-4 text-base-content/80">`. A scan of every
+template for adjacent block siblings without spacing (scratch script, not kept) found the same in all of
+`methodology.html`; each section is now wrapped. The other hits were components with their own CSS classes
+(widgets' `pnl-*`, `alerts-*`, the dynamic page) or data cards (DAO pages), left alone. No new utility class,
+so `style.tw.css` did not change for this.
+
+## website/utils/constants/core.py - slogans and layout names translated (2026-12-05)
+
+User: constants in `utils.constants` are to be translated like `users.py` and `tax.py` (not `nameservice.py`).
+`ASASTATS_SLOGANS` and `ADDRESS_LAYOUTS` `name`/`summary` are `gettext_lazy`; `random_slogan()` returns
+`str(...)` so the index gets the reader's language at render. `/api/v2/settings/` still serves the slogans in
+English (`/api/` is English-only). Not translated: `apiv2.py` and `api.py` (API texts, English until D8),
+error texts raised only by the API (`INVALID_BUNDLE_TEXT` & co.), `REDUCED_ACCOUNT_WARNING_MESSAGE` (unused),
+explorer names. `charts.py` labels ("Balance", "Staked", ...) are keys the scripts match on (`RATIO_KEYS`,
+`BAND_LABELS`, historic's `label === "NFT"`) and the API returns them, so they wait for a display-side
+translation in the scripts (asked of the user). Layout names follow each language's features page: English
+"Dynamic"/"Dynamic compact" in most, translated in hr, ja, ko and tr.
+
+## website/fetch-font-subsets.py, build-typefaces.py, static/fonts - every typeface in latin-ext and cyrillic (2026-12-05)
+
+User (screenshot of the Croatian features page): š, č and ć showed in another face than the rest of the word.
+Every shipped woff2 came from gwfh with `subsets=latin` only (`fetch-regular.sh`), so any letter outside
+U+0000-00FF fell back per glyph to the next font in the stack. That hit hr, pl, tr and id on every theme,
+and uk (Cyrillic) entirely.
+
+`fetch-font-subsets.py` asks Google Fonts' css2 API (Chrome user agent, else no woff2) for each family in
+`typefaces.json` at the weights already on disk, keeps `latin`, `latin-ext` and `cyrillic`, saves one file per
+family, subset and distinct url, and records each file's `unicode-range` in `static/fonts/unicode-ranges.json`.
+A browser downloads a subset only when the page has a character in its range, so an English reader still
+fetches only the latin file. Variable families answer the same url for several weights; the file is then
+named `-regular_700` and `build-typefaces.py` writes `font-weight: 400 700`. The gwfh files of each family are
+deleted once the family is fetched. Result: 225 files, 5.7 MB on disk (was 146, 2.8 MB); `style.tw.css`
+(which inlines `typefaces.css`) 409 KB to 455 KB, identical outside the `@font-face` rules; a rebuild of the
+previous `input.css` reproduced the committed file exactly before the new one was built.
+
+`build-typefaces.py` reads its theme pairings from `/home/ipaleka/claude/theme-fonts/*.css`, which no longer
+exist; it fell back to nothing, so a rerun would have dropped every theme pairing. It now falls back to the
+committed `typefaces.json`.
+
+Left as they are (glyph check with fontTools over every downloaded file):
+- No cyrillic in Google Fonts for 44 families (Lato, Poppins, DM Sans, Space Grotesk, ...): Ukrainian text in a
+  theme using one falls back to the system face as a whole, which reads consistently.
+- No latin-ext at all: Creepster (halloween display), Orbitron (synthwave display).
+- Files that claim latin-ext but lack letters: Lato (garden body) lacks č đ ğ ş İ; Architects Daughter
+  (wireframe display) lacks đ; Zen Kaku Gothic New and Zen Old Mincho (kanagawa) lack all the Central European
+  letters; Jost (luxury body, nord display) and the Zen pair lack Ukrainian ґ є і ї. Those letters still fall
+  back per glyph on those themes; the brand pair (Oswald, Nunito) and the other themes are complete.
+- CJK (zh-hans, ja, ko): no web font. Google slices CJK families into about a hundred files per weight; the
+  stack's `ui-sans-serif, system-ui` gives every reader's own CJK face, as before.
+
+## website/static/js/address.js, static/js/dynamic.js - chart category labels translated at display (2026-12-05)
+
+User chose the display-side route for the `utils/constants/charts.py` labels. The payloads keep the English
+keys ("Balance", "Staked", "Liquidity", "DeFi", "Stable & wrapped", "others"), because `RATIO_KEYS`,
+`BAND_LABELS`, the dynamic legend's `data-key`/crossed map and the API all match on them. `chartLabelText`
+(classic: the HTML legend and the distribution tooltip footer) and `shownLabel` (dynamic: slice title, legend
+name, the Include/Exclude aria-label) map them to `gettext` strings at the moment they are shown; any other label
+(an asset unit) passes through. The table is written twice, once per script, because each page loads only one of
+them and each Jest suite loads its script alone. The four category names reuse each language's template
+translations; "Others" is new.

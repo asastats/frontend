@@ -958,7 +958,7 @@ class NftMarketView(BaseStaticPageView):
 
 
 class DeskDisplayView(BaseStaticPageView):
-    """How to build a desk price display from the free price endpoints (#58)."""
+    """How to build a desk display: portfolio value or free prices (#58)."""
 
     template_name = "desk_display.html"
 

@@ -283,6 +283,24 @@
   }
 
   /**
+   * Return the shown name of a slice label. Labels stay English keys (data-key,
+   * crossed, BAND_LABELS, the API); same table in address.js.
+   * @param {string} label
+   * @returns {string}
+   */
+  function shownLabel(label) {
+    var shown = {
+      Balance: gettext("Balance"),
+      Staked: gettext("Staked"),
+      Liquidity: gettext("Liquidity"),
+      DeFi: gettext("DeFi"),
+      "Stable & wrapped": gettext("Stable & wrapped"),
+      others: gettext("Others"),
+    };
+    return Object.prototype.hasOwnProperty.call(shown, label) ? shown[label] : label;
+  }
+
+  /**
    * Draw a chart's donut, centre readout and legend into `wrap`.
    * Separate from chart(): runs again on every legend press.
    * Arcs re-normalise on what is left (crossing out = "what does rest look like").
@@ -329,7 +347,7 @@
       });
       var label = svg("title", {});
       label.textContent =
-        part.label + " — " + Numbers.format(fraction * 100, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+        shownLabel(part.label) + " — " + Numbers.format(fraction * 100, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
       path.appendChild(label);
       ring.appendChild(path);
       at += fraction;
@@ -374,14 +392,14 @@
       key.setAttribute("aria-pressed", off ? "false" : "true");
       key.setAttribute(
         "aria-label",
-        interpolate(off ? gettext("Include %s") : gettext("Exclude %s"), [part.label])
+        interpolate(off ? gettext("Include %s") : gettext("Exclude %s"), [shownLabel(part.label)])
       );
       key.setAttribute("data-key", part.label);
 
       var swatch = document.createElement("i");
       var name = document.createElement("span");
       name.className = "kn";
-      name.textContent = part.label;
+      name.textContent = shownLabel(part.label);
       var value = document.createElement("span");
       value.className = "kv num" + (part.value < 0 ? " neg" : "");
       value.textContent = money(part.value * scale);
@@ -725,6 +743,7 @@
     scaleFor: scaleFor,
     chart: chart,
     paint: paint,
+    shownLabel: shownLabel,
     toggleKey: toggleKey,
     draw: draw,
     init: init,

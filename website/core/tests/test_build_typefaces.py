@@ -28,6 +28,8 @@ def typefaces(tmp_path, monkeypatch):
     monkeypatch.setattr(module, "FONT_DIR", root / "static" / "fonts")
     monkeypatch.setattr(module, "OUT", root / "static" / "css" / "typefaces.css")
     monkeypatch.setattr(module, "ANALYSIS", [tmp_path / "analysis.css"])
+    monkeypatch.setattr(module, "PAIRINGS", root / "static" / "css" / "typefaces.json")
+    monkeypatch.setattr(module, "RANGES", root / "static" / "fonts" / "unicode-ranges.json")
     module.root = root
     return module
 
@@ -74,6 +76,20 @@ class TestBuildTypefacesHelpers:
 
     def test_build_typefaces_pairings_without_a_source_file_is_empty(self, typefaces):
         assert typefaces.pairings() == {}
+
+    def test_build_typefaces_pairings_falls_back_to_the_last_json(self, typefaces):
+        typefaces.PAIRINGS.write_text('{"night": {"display": "Inter", "sans": "Lato"}}')
+
+        assert typefaces.pairings() == {"night": {"display": "Inter", "sans": "Lato"}}
+
+    def test_build_typefaces_font_files_reads_subset_and_joined_weights(
+        self, typefaces
+    ):
+        _font(typefaces, "nunito-v32-latin-ext-regular_700.woff2")
+
+        assert typefaces.font_files()["nunito"] == [
+            ("regular_700", "nunito-v32-latin-ext-regular_700.woff2")
+        ]
 
     def test_build_typefaces_shipped_themes_reads_quoted_and_bare_selectors(
         self, typefaces
@@ -181,3 +197,20 @@ class TestBuildTypefacesMain:
             "mono": "JetBrains Mono",
         }
         assert written["asastats"] == {"display": "Oswald", "sans": "Nunito"}
+
+    def test_build_typefaces_main_writes_a_weight_range_and_unicode_range(
+        self, typefaces, tmp_path, capsys
+    ):
+        _font(typefaces, "oswald-v57-latin-ext-regular_700.woff2")
+        typefaces.RANGES.write_text(
+            '{"oswald-v57-latin-ext-regular_700.woff2": "U+0100-02BA"}'
+        )
+        self._run(typefaces, tmp_path, capsys)
+
+        css = typefaces.OUT.read_text()
+        face = css.split('oswald-v57-latin-ext-regular_700.woff2")', 1)
+        assert "font-weight: 400 700;" in face[0].rsplit("@font-face", 1)[1]
+        assert face[1].startswith(' format("woff2");\n  unicode-range: U+0100-02BA;')
+        # a file the manifest does not name gets no range
+        plain = css.split('oswald-v57-latin-regular.woff2")', 1)[1]
+        assert plain.startswith(' format("woff2");\n}')

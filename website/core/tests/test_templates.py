@@ -129,7 +129,7 @@ class FooterLinksTest(TestCase):
             ["Product", "Explore", "Developers", "Token", "Community", "About"],
         )
         self.assertEqual(columns["Explore"], ["NFT market statistics", "P&L methodology", "FAQ", "Sitemap"])
-        self.assertEqual(columns["Developers"], ["API", "Desk price display", "GitHub"])
+        self.assertEqual(columns["Developers"], ["API", "Desk display", "GitHub"])
         self.assertEqual(columns["Community"], ["X", "Discord", "Reddit", "Medium"])
         footer = self._footer(self.client.get(self.url))
         self.assertIn(reverse("nft_market"), footer)

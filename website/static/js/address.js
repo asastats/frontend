@@ -509,7 +509,7 @@ var htmlLegendPlugin = {
       textContainer.style.padding = 0;
       textContainer.style.textDecoration = item.hidden ? 'line-through' : '';
       textContainer.className = "truncate";
-      var text = document.createTextNode(item.text);
+      var text = document.createTextNode(chartLabelText(item.text));
       textContainer.appendChild(text);
       li.appendChild(boxSpan);
       li.appendChild(textContainer);
@@ -772,6 +772,24 @@ function updateConsolidatedData(totals) {
     stored[index] = totals[category];
   });
   consolidated.textContent = JSON.stringify(stored);
+}
+
+/**
+ * Return the shown name of a chart label. Category labels stay English keys
+ * (RATIO_KEYS, the API); same table in dynamic.js.
+ * @param {string} label
+ * @returns {string}
+ */
+function chartLabelText(label) {
+  var shown = {
+    Balance: gettext("Balance"),
+    Staked: gettext("Staked"),
+    Liquidity: gettext("Liquidity"),
+    DeFi: gettext("DeFi"),
+    "Stable & wrapped": gettext("Stable & wrapped"),
+    others: gettext("Others"),
+  };
+  return Object.prototype.hasOwnProperty.call(shown, label) ? shown[label] : label;
 }
 
 /** Ratio chart labels that do not lower-case to their category key. */
@@ -1158,7 +1176,7 @@ function populateDistChart() {
               return " " + percentDistAsset(context) + " | " + valueDistSection(context);
             },
             footer: function (context) {
-              return interpolate(gettext("%(share)s of %(label)s"), { share: percentDistSection(context[0]), label: context[0].dataset.label }, true);
+              return interpolate(gettext("%(share)s of %(label)s"), { share: percentDistSection(context[0]), label: chartLabelText(context[0].dataset.label) }, true);
             }
           }
         },
@@ -1905,6 +1923,7 @@ function toggleRefresh() {
 if (typeof exports !== 'undefined') {
   module.exports = {
     mainAddress,
+    chartLabelText,
     timerIncrement,
     noteActivity,
     refreshOnReturn,

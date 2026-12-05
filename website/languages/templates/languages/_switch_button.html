@@ -1,0 +1,2 @@
+<li><button type="submit" name="language" value="{{ info.code }}" id="id-language{{ suffix }}-{{ info.code }}" lang="{{ info.code }}" title="{{ info.name }}"
+  class="link {% if info.code == language_current %}font-semibold{% else %}link-hover{% endif %}"{% if info.code == language_current %} aria-current="true"{% endif %}>{{ info.name_local|capfirst }}</button></li>
