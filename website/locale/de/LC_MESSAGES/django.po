@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:53+0000\n"
+"POT-Creation-Date: 2026-12-05 14:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,156 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: api/authentication.py:76
+msgid ""
+"This API token has been revoked. Issue a new one from your profile's API "
+"token page."
+msgstr ""
+"Dieses API-Token wurde widerrufen. Stelle auf der API-Token-Seite deines "
+"Profils ein neues aus."
+
+#: api/authentication.py:103
+#, python-format
+msgid "Send the key as `Authorization: %(keyword)s <key>`."
+msgstr "Sende den Schlüssel als `Authorization: %(keyword)s <key>`."
+
+#: api/authentication.py:142
+msgid ""
+"This server key has been revoked. Create a new one from your profile's API "
+"token page."
+msgstr ""
+"Dieser Server-Schlüssel wurde widerrufen. Erstelle auf der API-Token-Seite "
+"deines Profils einen neuen."
+
+#: api/authentication.py:151
+msgid ""
+"Server keys come with Professional and Cluster subscriptions. This key works "
+"again once the subscription is renewed."
+msgstr ""
+"Server-Schlüssel gibt es mit den Abos Professional und Cluster. Dieser "
+"Schlüssel funktioniert wieder, sobald das Abo verlängert ist."
+
+#: api/authentication.py:176
+msgid "Unknown or revoked server key."
+msgstr "Unbekannter oder widerrufener Server-Schlüssel."
+
+#: api/main.py:42
+#, python-format
+msgid "One of %(choices)s."
+msgstr "Einer von: %(choices)s."
+
+#: api/main.py:78
+#, python-format
+msgid "No %(code)s rate is available right now."
+msgstr "Für %(code)s ist gerade kein Kurs verfügbar."
+
+#: api/prices.py:128
+#, python-format
+msgid "%(name)s must be a whole number."
+msgstr "%(name)s muss eine ganze Zahl sein."
+
+#: api/prices.py:131
+#, python-format
+msgid "%(name)s must be from %(low)s to %(high)s."
+msgstr "%(name)s muss zwischen %(low)s und %(high)s liegen."
+
+#: api/prices.py:159
+#, python-format
+msgid "%(name)s must be one of: %(choices)s."
+msgstr "%(name)s muss einer dieser Werte sein: %(choices)s."
+
+#: api/prices.py:178
+msgid "fill must be true or false."
+msgstr "fill muss true oder false sein."
+
+#: api/prices.py:258
+#, python-format
+msgid "No market price history for asset %(asset_id)s."
+msgstr "Kein Marktpreisverlauf für den Token %(asset_id)s."
+
+#: api/staking.py:104 api/supply.py:127 api/supply.py:136
+#, python-format
+msgid "No asset %(asset_id)s."
+msgstr "Kein Token %(asset_id)s."
+
+#: api/stream.py:196
+msgid "The WebSocket API comes with Professional and Cluster subscriptions."
+msgstr "Die WebSocket-API gibt es mit den Abos Professional und Cluster."
+
+#: api/stream.py:203
+msgid "Live data is not available right now; use the REST API."
+msgstr "Live-Daten sind gerade nicht verfügbar; nutze die REST-API."
+
+#: api/stream.py:276 api/stream.py:281
+msgid "`page` is an address or a bundle hash."
+msgstr "`page` ist eine Adresse oder ein Gruppen-Hash."
+
+#: api/stream.py:301
+msgid "`limit` is a positive integer."
+msgstr "`limit` ist eine positive ganze Zahl."
+
+#: api/stream.py:409
+msgid ""
+"Send `Authorization: Bearer <token>` or `Authorization: Api-Key <key>` with "
+"the handshake."
+msgstr ""
+"Sende beim Handshake `Authorization: Bearer <token>` oder `Authorization: "
+"Api-Key <key>`."
+
+#: api/stream.py:421
+#, python-format
+msgid "Your subscription allows %(limit)s open connections."
+msgstr "Offene Verbindungen, die dein Abo erlaubt: %(limit)s."
+
+#: api/stream.py:460
+msgid "`action` is one of subscribe, unsubscribe, ping."
+msgstr "`action` ist einer dieser Werte: subscribe, unsubscribe, ping."
+
+#: api/stream.py:468
+msgid "Send JSON text frames."
+msgstr "Sende JSON-Textframes."
+
+#: api/stream.py:477
+#, python-format
+msgid "At most %(count)s subscribes a minute."
+msgstr "Höchstens so viele subscribe-Nachrichten pro Minute: %(count)s."
+
+#: api/stream.py:499
+msgid "The account could not be valued; try again."
+msgstr "Das Konto konnte nicht bewertet werden; versuch es noch einmal."
+
+#: api/stream.py:507
+msgid ""
+"This account is too large for one frame; subscribe with `headers` or `limit`."
+msgstr ""
+"Dieses Konto ist zu groß für einen Frame; abonniere mit `headers` oder "
+"`limit`."
+
+#: api/stream.py:532
+msgid ""
+"This page does not fit the addresses your subscription keeps live; "
+"unsubscribe elsewhere or use the REST API."
+msgstr ""
+"Diese Seite passt nicht in die Adressen, die dein Abo live hält; beende ein "
+"Abonnement anderswo oder nutze die REST-API."
+
+#: api/tiers.py:124
+#, python-format
+msgid ""
+"This bundle has %(asked)s addresses and your subscription allows %(allowed)s "
+"per request."
+msgstr ""
+"Adressen in dieser Gruppe: %(asked)s; dein Abo erlaubt %(allowed)s pro "
+"Anfrage."
+
+#: api/value.py:70
+msgid "amount must be a positive whole number of base units."
+msgstr "amount muss eine positive ganze Zahl von Basiseinheiten sein."
+
+#: api/value.py:77
+msgid "currency must be algo or usd."
+msgstr "currency muss algo oder usd sein."
 
 #: assetfeedback/forms.py:20
 msgid "What can you tell us?"
@@ -8968,6 +9118,44 @@ msgstr "Transparenzberichte von ASA Stats herunterladen:"
 msgid "Download %(name)s Transparency Report for %(month)s %(year)s"
 msgstr "Transparenzbericht von %(name)s für %(month)s %(year)s herunterladen"
 
+#: utils/constants/api.py:97
+msgid "Bundle names are not available through the API yet."
+msgstr "Gruppennamen sind über die API noch nicht verfügbar."
+
+#: utils/constants/apiv2.py:13
+msgid ""
+"Collection of public Algorand addresses and/or NFD .algo names is required!"
+msgstr ""
+"Öffentliche Algorand-Adressen und/oder NFD-.algo-Namen sind erforderlich!"
+
+#: utils/constants/apiv2.py:15
+msgid "Address is required!"
+msgstr "Eine Adresse ist erforderlich!"
+
+#: utils/constants/apiv2.py:16
+msgid "Bundle or address is required!"
+msgstr "Eine Gruppe oder Adresse ist erforderlich!"
+
+#: utils/constants/apiv2.py:17
+msgid "NFD .algo name is required!"
+msgstr "Ein NFD-.algo-Name ist erforderlich!"
+
+#: utils/constants/apiv2.py:410
+msgid "Price service unavailable."
+msgstr "Der Preisdienst ist nicht verfügbar."
+
+#: utils/constants/apiv2.py:505
+msgid "Supply service unavailable."
+msgstr "Der Angebotsdienst ist nicht verfügbar."
+
+#: utils/constants/apiv2.py:530
+msgid "Values are unavailable."
+msgstr "Werte sind nicht verfügbar."
+
+#: utils/constants/apiv2.py:567
+msgid "Staking options are unavailable."
+msgstr "Staking-Optionen sind nicht verfügbar."
+
 #: utils/constants/core.py:34
 msgid "All your Algorand assets on one dashboard"
 msgstr "Alle deine Algorand-Token in einem Dashboard"
@@ -9015,6 +9203,10 @@ msgstr "Verfolge mehrere Algorand-Konten als ein Portfolio"
 #: utils/constants/core.py:79
 msgid "Invalid Algorand address!"
 msgstr "Ungültige Algorand-Adresse!"
+
+#: utils/constants/core.py:96
+msgid "Bundle doesn't exist!"
+msgstr "Die Gruppe existiert nicht!"
 
 #: utils/constants/core.py:251
 msgid "One asset per row, breakdown beside the figure."
@@ -9275,3 +9467,99 @@ msgstr ".algo-Namen von NFDomains sind als Gruppennamen nicht erlaubt"
 #: utils/constants/users.py:132
 msgid "Make bundle name unique and publicly accessible by anyone"
 msgstr "Gruppennamen eindeutig und für alle öffentlich zugänglich machen"
+
+#: walletauth/gating_views.py:42
+msgid "addresses must be a list"
+msgstr "addresses muss eine Liste sein"
+
+#: walletauth/link_views.py:108 walletauth/link_views.py:155
+#: walletauth/link_views.py:159 walletauth/login_views.py:147
+#: walletauth/login_views.py:210 walletauth/views.py:85 walletauth/views.py:144
+msgid "Unsupported chain"
+msgstr "Nicht unterstützte Chain"
+
+#: walletauth/link_views.py:111 walletauth/login_views.py:150
+#: walletauth/views.py:76
+msgid "Invalid or missing address"
+msgstr "Ungültige oder fehlende Adresse"
+
+#: walletauth/link_views.py:153 walletauth/login_views.py:206
+#: walletauth/views.py:140
+msgid "Missing nonce"
+msgstr "Signaturanfrage fehlt"
+
+#: walletauth/link_views.py:171 walletauth/login_views.py:228
+#: walletauth/views.py:174
+msgid "Signature verification failed"
+msgstr "Signaturprüfung fehlgeschlagen"
+
+#: walletauth/link_views.py:184 walletauth/views.py:155
+msgid "Nonce not found or already used"
+msgstr "Signaturanfrage nicht gefunden oder bereits verwendet"
+
+#: walletauth/link_views.py:188 walletauth/login_views.py:249
+#: walletauth/views.py:160
+msgid "Nonce expired"
+msgstr "Signaturanfrage abgelaufen"
+
+#: walletauth/link_views.py:190 walletauth/login_views.py:254
+#: walletauth/views.py:180
+msgid "Nonce already used"
+msgstr "Signaturanfrage bereits verwendet"
+
+#: walletauth/link_views.py:205 walletauth/views.py:195
+msgid "This address is already linked to another account."
+msgstr "Diese Adresse ist bereits mit einem anderen Konto verknüpft."
+
+#: walletauth/link_views.py:213
+msgid "You have reached the maximum number of connected addresses."
+msgstr "Du hast die Höchstzahl verbundener Adressen erreicht."
+
+#: walletauth/login_views.py:159
+msgid "Invalid binding"
+msgstr "Ungültige Anfragebindung"
+
+#: walletauth/login_views.py:222
+msgid "Sign-in for this chain is not yet enabled"
+msgstr "Die Anmeldung für diese Chain ist noch nicht aktiviert"
+
+#: walletauth/login_views.py:237 walletauth/login_views.py:246
+msgid "Invalid or used nonce"
+msgstr "Ungültige oder bereits verwendete Signaturanfrage"
+
+#: walletauth/login_views.py:264
+msgid ""
+"This wallet is linked to more than one account, so it can't be used to sign "
+"in. Please log in with your email and password or a social account."
+msgstr ""
+"Diese Wallet ist mit mehr als einem Konto verknüpft und kann deshalb nicht "
+"zur Anmeldung genutzt werden. Melde dich mit E-Mail und Passwort oder einem "
+"Social-Media-Konto an."
+
+#: walletauth/login_views.py:276
+msgid ""
+"No account is linked to this wallet. Sign in another way first, then link "
+"this wallet from your profile."
+msgstr ""
+"Mit dieser Wallet ist kein Konto verknüpft. Melde dich zuerst auf anderem "
+"Weg an und verknüpfe die Wallet dann in deinem Profil."
+
+#: walletauth/management.py:191
+msgid "Set another address as primary before removing it"
+msgstr "Lege vor dem Entfernen eine andere Adresse als primär fest"
+
+#: walletauth/management.py:209
+msgid "The primary address must remain login-capable"
+msgstr "Die primäre Adresse muss für die Anmeldung aktiviert bleiben"
+
+#: walletauth/management_views.py:50
+msgid "No primary address to authorize with"
+msgstr "Keine primäre Adresse für die Autorisierung"
+
+#: walletauth/views.py:81
+msgid "Address does not match your profile address"
+msgstr "Die Adresse stimmt nicht mit der Adresse deines Profils überein"
+
+#: walletauth/views.py:136
+msgid "Your profile has no valid address"
+msgstr "Dein Profil hat keine gültige Adresse"

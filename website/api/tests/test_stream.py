@@ -8,6 +8,7 @@ import msgpack
 import pytest
 from channels.testing import WebsocketCommunicator
 from django.contrib.auth.models import User
+from django.utils import translation
 from rest_framework.exceptions import ValidationError
 from rest_framework_simplejwt.tokens import AccessToken
 
@@ -633,3 +634,74 @@ class TestWebsocketApplication:
         await application({"path": stream.STREAM_PATH}, None, None)
         await application({"path": "/widgets/historic/x/"}, None, None)
         assert calls == [("stream", stream.STREAM_PATH), ("site", "/widgets/historic/x/")]
+
+
+# # ?lang= (D8)
+async def _connect_app(header, query=""):
+    headers = [(b"authorization", header.encode())] if header else []
+    communicator = WebsocketCommunicator(
+        stream.WebsocketApplication(None), f"{stream.STREAM_PATH}{query}", headers=headers
+    )
+    connected, _ = await communicator.connect()
+    assert connected
+    return communicator
+
+
+class TestStreamLanguage:
+    @pytest.mark.parametrize(
+        "query,code",
+        [(b"lang=hr", "hr"), (b"lang=pt_BR&x=1", "pt-br"), (b"lang=zu", "en"), (b"", "en")],
+    )
+    def test_api_stream_stream_language(self, query, code):
+        assert stream.stream_language({"query_string": query}) == code
+
+    def test_api_stream_stream_language_without_query_string(self):
+        assert stream.stream_language({}) == "en"
+
+    def test_api_stream_document_from_translates_the_programs(self):
+        account = _account()
+        account["asaitems"][0]["programs"] = [
+            {"program": {"type": "Staked", "name": "Pact farm"}, "amount": 1}
+        ]
+        with translation.override("hr"):
+            document = stream.document_from(account, {})
+        program = document["asaitems"]["31566704"]["programs"][0]["program"]
+        assert program == {"type": "U stakingu", "name": "Pact farma"}
+
+    def test_api_stream_messages_follow_the_language(self, settings):
+        with translation.override("hr"):
+            with pytest.raises(ValidationError) as raised:
+                stream.resolve(None, 0)
+            assert stream._detail(raised.value) == "`page` je adresa ili hash skupine."
+        with translation.override("de"):
+            with pytest.raises(ValidationError) as raised:
+                stream.checked_options({"limit": 0})
+            assert stream._detail(raised.value) == "`limit` ist eine positive ganze Zahl."
+
+
+@pytest.mark.django_db(transaction=True)
+class TestLiveConsumerLanguage:
+    async def test_api_stream_consumer_refusal_in_lang(self, live_world):
+        communicator = await _connect_app("", "?lang=hr")
+        frame = await _closed_with(
+            communicator, stream.CLOSE_UNAUTHENTICATED, "not_authenticated"
+        )
+        assert frame["detail"].startswith("Pošalji `Authorization: Bearer <token>`")
+
+    async def test_api_stream_consumer_later_frames_in_lang(self, live_world):
+        _, secret = await _keyed_user("ws_lang")
+        communicator = await _connect_app(f"Api-Key {secret}", "?lang=de")
+        assert (await communicator.receive_json_from())["type"] == "ready"
+        await communicator.send_json_to({"action": "dance"})
+        frame = await communicator.receive_json_from()
+        assert frame["detail"] == (
+            "`action` ist einer dieser Werte: subscribe, unsubscribe, ping."
+        )
+        await communicator.disconnect()
+
+    async def test_api_stream_consumer_without_lang_is_english(self, live_world):
+        communicator = await _connect_app("")
+        frame = await _closed_with(
+            communicator, stream.CLOSE_UNAUTHENTICATED, "not_authenticated"
+        )
+        assert frame["detail"].startswith("Send `Authorization: Bearer <token>`")

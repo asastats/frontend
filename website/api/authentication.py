@@ -9,6 +9,7 @@ attribute read, on a profile this path already loads.
 from datetime import datetime, timedelta, timezone
 
 from django.utils import timezone as django_timezone
+from django.utils.translation import gettext
 from drf_spectacular.contrib.rest_framework_simplejwt import SimpleJWTScheme
 from drf_spectacular.extensions import OpenApiAuthenticationExtension
 from rest_framework.authentication import BaseAuthentication, get_authorization_header
@@ -71,8 +72,10 @@ class RevocableJWTAuthentication(JWTAuthentication):
         from rest_framework_simplejwt.exceptions import AuthenticationFailed
 
         return AuthenticationFailed(
-            "This API token has been revoked. Issue a new one from your "
-            "profile's API token page.",
+            gettext(
+                "This API token has been revoked. Issue a new one from your "
+                "profile's API token page."
+            ),
             code="token_revoked",
         )
 
@@ -97,7 +100,8 @@ class ApiKeyAuthentication(BaseAuthentication):
 
         if len(parts) != 2:
             raise AuthenticationFailed(
-                f"Send the key as `Authorization: {API_KEY_KEYWORD} <key>`."
+                gettext("Send the key as `Authorization: %(keyword)s <key>`.")
+                % {"keyword": API_KEY_KEYWORD}
             )
 
         try:
@@ -134,15 +138,19 @@ class ApiKeyAuthentication(BaseAuthentication):
         cutoff = profile.api_tokens_valid_from
         if cutoff is not None and key.created < cutoff:
             raise AuthenticationFailed(
-                "This server key has been revoked. Create a new one from your "
-                "profile's API token page.",
+                gettext(
+                    "This server key has been revoked. Create a new one from your "
+                    "profile's API token page."
+                ),
                 code="token_revoked",
             )
 
         if not profile.can_use_server_keys():
             raise PermissionDenied(
-                "Server keys come with Professional and Cluster subscriptions. "
-                "This key works again once the subscription is renewed."
+                gettext(
+                    "Server keys come with Professional and Cluster subscriptions. "
+                    "This key works again once the subscription is renewed."
+                )
             )
 
         now = django_timezone.now()
@@ -165,7 +173,7 @@ class ApiKeyAuthentication(BaseAuthentication):
     def _unknown():
         """Return the error raised for a key that authenticates nobody."""
         return AuthenticationFailed(
-            "Unknown or revoked server key.", code="token_not_valid"
+            gettext("Unknown or revoked server key."), code="token_not_valid"
         )
 
 

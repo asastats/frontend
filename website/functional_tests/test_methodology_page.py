@@ -39,7 +39,7 @@ class MethodologyPageTest(FunctionalTest):
         for section in ("coverage", "gaps"):
             with self.subTest(section=section):
                 items = self.browser.find_elements(
-                    By.XPATH, f"//h2[@id='{section}']/following-sibling::ul[1]/li"
+                    By.XPATH, f"//h2[@id='{section}']/following-sibling::div[1]/ul/li"
                 )
                 self.assertGreater(len(items), 2)
 

@@ -1,8 +1,10 @@
 """Testing module for :py:mod:`walletauth.login_views` module."""
 
 import pytest
+from django.conf import settings
 from django.contrib.auth import get_user_model
-from rest_framework.test import APIRequestFactory
+from django.utils import translation
+from rest_framework.test import APIClient, APIRequestFactory
 
 from utils.constants.core import WALLET_CONNECT_NONCE_PREFIX
 from walletauth.login_views import (
@@ -625,3 +627,28 @@ class TestPerformLogin:
         url = _perform_login(request, object())
 
         assert url == "/home/"
+
+
+@pytest.mark.django_db
+class TestWalletErrorsFollowTheReader:
+    """/api/v2/wallet/ is the site's own: errors in the reader's language."""
+
+    def _post(self, language=None):
+        client = APIClient()
+        if language:
+            client.cookies[settings.LANGUAGE_COOKIE_NAME] = language
+        try:
+            return client.post(
+                "/api/v2/wallet/login/nonce/", {"address": "not-an-address"}, format="json"
+            )
+        finally:
+            translation.activate("en")
+
+    def test_login_nonce_error_in_the_cookie_language(self):
+        response = self._post("hr")
+        assert response.status_code == 400
+        assert response.json()["error"] == "Neispravna ili nedostajuća adresa"
+
+    def test_login_nonce_error_without_a_language_is_english(self):
+        response = self._post()
+        assert response.json()["error"] == "Invalid or missing address"

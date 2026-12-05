@@ -14,6 +14,8 @@ Invariants preserved here:
 
 import logging
 
+from django.utils.translation import gettext
+
 from utils.constants.core import WALLET_CONNECT_NONCE_PREFIX
 from walletauth.models import LinkedAddress, WalletNonce
 from walletauth.verifiers import VERIFIERS, NotSupported
@@ -185,7 +187,9 @@ def remove_address(profile, linked):
     :raises CannotRemovePrimary: when ``linked`` is the primary
     """
     if linked.is_primary:
-        raise CannotRemovePrimary("Set another address as primary before removing it")
+        raise CannotRemovePrimary(
+            gettext("Set another address as primary before removing it")
+        )
     linked.delete()
 
 
@@ -201,6 +205,8 @@ def set_login_enabled(profile, linked, enabled):
     :raises CannotDisablePrimaryLogin: when disabling login on the primary
     """
     if linked.is_primary and not enabled:
-        raise CannotDisablePrimaryLogin("The primary address must remain login-capable")
+        raise CannotDisablePrimaryLogin(
+            gettext("The primary address must remain login-capable")
+        )
     linked.login_enabled = enabled
     linked.save(update_fields=["login_enabled"])

@@ -6,6 +6,7 @@ Design and the reasons for the limits: docs/logbook.md, api/prices.py.
 import logging
 
 from django.core.cache import cache
+from django.utils.translation import gettext
 from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import status
 from rest_framework.exceptions import ValidationError
@@ -124,10 +125,11 @@ def _whole_number(params, name, low, high):
 
     # isdecimal alone accepts digits of other scripts
     if not (raw.isascii() and raw.isdecimal() and len(raw) <= 20):
-        raise ValidationError({"detail": f"{name} must be a whole number."})
+        raise ValidationError({"detail": gettext("%(name)s must be a whole number.") % {"name": name}})
 
     if not low <= int(raw) <= high:
-        raise ValidationError({"detail": f"{name} must be from {low} to {high}."})
+        raise ValidationError({"detail": gettext("%(name)s must be from %(low)s to %(high)s.")
+            % {"name": name, "low": low, "high": high}})
 
     return int(raw)
 
@@ -152,7 +154,12 @@ def _choice(params, name, choices, default):
         value = value.lower()
 
     if value not in choices:
-        raise ValidationError({"detail": f"{name} must be one of: {', '.join(choices)}."})
+        raise ValidationError(
+            {
+                "detail": gettext("%(name)s must be one of: %(choices)s.")
+                % {"name": name, "choices": ", ".join(choices)}
+            }
+        )
 
     return value
 
@@ -168,7 +175,7 @@ def _fill(params):
     """
     raw = (params.get("fill") or "false").strip().lower()
     if raw not in ("true", "false", "1", "0"):
-        raise ValidationError({"detail": "fill must be true or false."})
+        raise ValidationError({"detail": gettext("fill must be true or false.")})
 
     return "true" if raw in ("true", "1") else "false"
 
@@ -247,7 +254,10 @@ def candles_response(request, asset_id, params):
     """
     if asset_id > PRICES_MAX_ASSET_ID:
         return Response(
-            {"detail": f"No market price history for asset {asset_id}."},
+            {
+                "detail": gettext("No market price history for asset %(asset_id)s.")
+                % {"asset_id": asset_id}
+            },
             status=status.HTTP_404_NOT_FOUND,
         )
 

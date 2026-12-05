@@ -5,6 +5,7 @@ front-end widget can decide whether to render a Swap button. Self-scoped:
 anonymous callers (and addresses belonging to other accounts) yield nothing.
 """
 
+from django.utils.translation import gettext
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
@@ -38,7 +39,11 @@ class SwapGateAPIView(APIView):
             addresses = [single] if single else []
         if not isinstance(addresses, list):
             return Response(
-                {"success": False, "error": "addresses must be a list"}, status=400
+                {
+                    "success": False,
+                    "error": gettext("addresses must be a list"),
+                },
+                status=400,
             )
 
         linked = linked_addresses_for_user(request.user, addresses)

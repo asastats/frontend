@@ -1,6 +1,7 @@
 """Module containing public functions for API v2 package."""
 
 from django.conf import settings
+from django.utils.translation import gettext
 from rest_framework.exceptions import ValidationError
 
 from api import live
@@ -36,6 +37,11 @@ from utils.helpers import bundle_from_addresses
 
 
 
+def fiat_choices_text():
+    """Return the refusal of an unknown `fiat`, in the active language."""
+    return gettext("One of %(choices)s.") % {"choices": list(settings.FIAT_CURRENCIES)}
+
+
 def values_price(query_params, serialized_data):
     """Return the currency `query_params` ask values in and ALGO's price in it.
 
@@ -60,7 +66,7 @@ def values_price(query_params, serialized_data):
         code = "USD"
 
     if code not in settings.FIAT_CURRENCIES:
-        raise ValidationError({"fiat": f"One of {list(settings.FIAT_CURRENCIES)}."})
+        raise ValidationError({"fiat": fiat_choices_text()})
 
     pricealgo = serialized_data.get("total").get("pricealgo")
     if code == "USD":
@@ -68,7 +74,10 @@ def values_price(query_params, serialized_data):
 
     rate = latest_rates().get(code)
     if not rate:
-        raise ValidationError({"fiat": f"No {code} rate is available right now."})
+        raise ValidationError({
+                "fiat": gettext("No %(code)s rate is available right now.")
+                % {"code": code}
+            })
 
     return code, str(float(pricealgo) * rate)
 

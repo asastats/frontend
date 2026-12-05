@@ -6,6 +6,10 @@ from django.utils.translation.trans_real import parse_accept_lang_header
 
 #: Paths always served in the default language; see docs/logbook.md.
 ENGLISH_ONLY_PREFIXES = ("/api/",)
+#: The site's own wallet sign-in endpoints: they follow the reader like pages do.
+READER_LANGUAGE_PREFIXES = ("/api/v2/wallet/",)
+#: API paths that ignore `?lang=` (the OpenAPI schema and its docs stay English).
+SCHEMA_PREFIXES = ("/api/v2/schema/",)
 
 
 def language_info(code):
@@ -74,7 +78,26 @@ def is_english_only(path):
     :type path: str
     :return: bool
     """
-    return path.startswith(ENGLISH_ONLY_PREFIXES)
+    return path.startswith(ENGLISH_ONLY_PREFIXES) and not path.startswith(
+        READER_LANGUAGE_PREFIXES
+    )
+
+
+def api_language(path, lang):
+    """Return the language of an API response: `lang` when offered, else English.
+
+    :param path: the request's path
+    :type path: str
+    :param lang: the `lang` query parameter, or None
+    :type lang: str or None
+    :var code: `lang` in the form ``settings.LANGUAGES`` uses
+    :type code: str
+    :return: str
+    """
+    if not lang or path.startswith(SCHEMA_PREFIXES):
+        return settings.LANGUAGE_CODE
+    code = lang.strip().lower().replace("_", "-")
+    return code if code in offered_codes() else settings.LANGUAGE_CODE
 
 
 def _supported(code):

@@ -74,6 +74,29 @@ class TestLanguagesMiddlewareUserLanguageMiddleware:
             assert UserLanguageMiddleware(respond)(request).content == b"en"
         assert request.LANGUAGE_CODE == "en"
 
+    def test_languages_middleware_api_follows_lang(self, rf, settings):
+        request = _request(rf, settings, path="/api/v2/asas/1/?lang=hr")
+        with translation.override("de"):
+            assert UserLanguageMiddleware(respond)(request).content == b"hr"
+        assert request.LANGUAGE_CODE == "hr"
+
+    def test_languages_middleware_api_unknown_lang_is_english(self, rf, settings):
+        request = _request(rf, settings, path="/api/v2/asas/1/?lang=zu")
+        with translation.override("de"):
+            assert UserLanguageMiddleware(respond)(request).content == b"en"
+
+    def test_languages_middleware_api_schema_ignores_lang(self, rf, settings):
+        request = _request(rf, settings, path="/api/v2/schema/redoc/?lang=hr")
+        with translation.override("de"):
+            assert UserLanguageMiddleware(respond)(request).content == b"en"
+
+    def test_languages_middleware_wallet_sign_in_follows_the_reader(
+        self, rf, settings
+    ):
+        request = _request(rf, settings, path="/api/v2/wallet/nonce/", user=self._user("hr"))
+        with translation.override("de"):
+            assert UserLanguageMiddleware(respond)(request).content == b"hr"
+
     def test_languages_middleware_widgets_follow_the_reader(self, rf, settings):
         request = _request(rf, settings, path="/widgets/pnl/x/", user=self._user("hr"))
         with translation.override("de"):

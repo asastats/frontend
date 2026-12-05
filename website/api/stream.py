@@ -11,6 +11,7 @@ import hashlib
 import json
 import logging
 import time
+from urllib.parse import parse_qs
 
 import msgpack
 from algosdk.encoding import is_valid_address
@@ -19,6 +20,8 @@ from channels.generic.websocket import AsyncJsonWebsocketConsumer
 from django.conf import settings
 from django.core.serializers.json import DjangoJSONEncoder
 from django.http import HttpRequest
+from django.utils import translation
+from django.utils.translation import gettext
 from rest_framework.exceptions import (
     AuthenticationFailed,
     PermissionDenied,
@@ -30,11 +33,14 @@ from api.authentication import ApiKeyAuthentication, RevocableJWTAuthentication
 from api.main import (
     annotated_account,
     fetch_and_serialize_account,
+    fiat_choices_text,
     processed_account,
     resolved_nft_links,
 )
-from api.tiers import max_addresses
+from api.tiers import bundle_limit_text, max_addresses
+from api.translation import translated_engine_text
 from utils.clients import redis_instance
+from languages.services import api_language
 from utils.helpers import check_bundle_addresses
 
 logger = logging.getLogger(__name__)
@@ -186,13 +192,15 @@ def entitlement(user):
         return permission, 0, (
             CLOSE_FORBIDDEN,
             "forbidden",
-            "The WebSocket API comes with Professional and Cluster subscriptions.",
+            gettext(
+                "The WebSocket API comes with Professional and Cluster subscriptions."
+            ),
         )
     if not live.subscribing_enabled():
         return permission, limit, (
             CLOSE_UNAVAILABLE,
             "unavailable",
-            "Live data is not available right now; use the REST API.",
+            gettext("Live data is not available right now; use the REST API."),
         )
     return permission, limit, None
 
@@ -265,19 +273,16 @@ def resolve(page, permission):
     :return: str, "" for a single address
     """
     if not isinstance(page, str):
-        raise ValidationError("`page` is an address or a bundle hash.")
+        raise ValidationError(gettext("`page` is an address or a bundle hash."))
     if is_valid_address(page):
         return ""
     addresses = check_bundle_addresses(page) if len(page) == 40 else ""
     if not addresses:
-        raise ValidationError("`page` is an address or a bundle hash.")
+        raise ValidationError(gettext("`page` is an address or a bundle hash."))
     allowed = max_addresses(permission)
     asked = len(addresses.split())
     if asked > allowed:
-        raise ValidationError(
-            f"This bundle has {asked} addresses and your subscription allows "
-            f"{allowed} per request."
-        )
+        raise ValidationError(bundle_limit_text(asked, allowed))
     return addresses
 
 
@@ -293,10 +298,10 @@ def checked_options(content):
     if "limit" in options:
         limit = options["limit"]
         if not isinstance(limit, int) or isinstance(limit, bool) or limit < 1:
-            raise ValidationError("`limit` is a positive integer.")
+            raise ValidationError(gettext("`limit` is a positive integer."))
     fiat = str(options.get("fiat") or "").upper()
     if fiat and fiat not in settings.FIAT_CURRENCIES:
-        raise ValidationError({"fiat": f"One of {list(settings.FIAT_CURRENCIES)}."})
+        raise ValidationError({"fiat": fiat_choices_text()})
     return options
 
 
@@ -309,9 +314,8 @@ def document_from(serialized, options):
     :type options: dict
     :return: dict
     """
-    return normalized(
-        keyed(processed_account(resolved_nft_links(serialized), options))
-    )
+    processed = processed_account(resolved_nft_links(serialized), options)
+    return normalized(keyed(translated_engine_text(processed)))
 
 
 def first_document(page, addresses, options):
@@ -401,8 +405,10 @@ class LiveConsumer(AsyncJsonWebsocketConsumer):
             return await self.refuse(
                 CLOSE_UNAUTHENTICATED,
                 "not_authenticated",
-                "Send `Authorization: Bearer <token>` or `Authorization: Api-Key "
-                "<key>` with the handshake.",
+                gettext(
+                    "Send `Authorization: Bearer <token>` or `Authorization: "
+                    "Api-Key <key>` with the handshake."
+                ),
             )
 
         permission, limit, refusal = await sync_to_async(entitlement)(user)
@@ -412,7 +418,8 @@ class LiveConsumer(AsyncJsonWebsocketConsumer):
             return await self.refuse(
                 CLOSE_TOO_MANY,
                 "too_many_connections",
-                f"Your subscription allows {limit} open connections.",
+                gettext("Your subscription allows %(limit)s open connections.")
+                % {"limit": limit},
             )
 
         self.user = user
@@ -450,7 +457,7 @@ class LiveConsumer(AsyncJsonWebsocketConsumer):
         if action == "subscribe":
             return await self.subscribe(content)
         await self.error(
-            "bad_request", "`action` is one of subscribe, unsubscribe, ping."
+            "bad_request", gettext("`action` is one of subscribe, unsubscribe, ping.")
         )
 
     async def receive(self, text_data=None, bytes_data=None, **kwargs):
@@ -458,7 +465,7 @@ class LiveConsumer(AsyncJsonWebsocketConsumer):
         try:
             return await super().receive(text_data, bytes_data, **kwargs)
         except (ValueError, TypeError):
-            await self.error("bad_request", "Send JSON text frames.")
+            await self.error("bad_request", gettext("Send JSON text frames."))
 
     async def subscribe(self, content):
         """Watch the page `content` names, starting with the whole account."""
@@ -466,7 +473,9 @@ class LiveConsumer(AsyncJsonWebsocketConsumer):
         self.subscribes = [moment for moment in self.subscribes if now - moment < 60]
         if len(self.subscribes) >= SUBSCRIBES_PER_MINUTE:
             return await self.error(
-                "throttled", f"At most {SUBSCRIBES_PER_MINUTE} subscribes a minute."
+                "throttled",
+                gettext("At most %(count)s subscribes a minute.")
+                % {"count": SUBSCRIBES_PER_MINUTE},
             )
         self.subscribes.append(now)
 
@@ -487,15 +496,17 @@ class LiveConsumer(AsyncJsonWebsocketConsumer):
         except Exception as error:  # noqa: BLE001 - the engine may be down
             logger.warning("api stream first document failed: %s", error)
             return await self.error(
-                "unavailable", "The account could not be valued; try again."
+                "unavailable", gettext("The account could not be valued; try again.")
             )
 
         frame = {"type": "snapshot", "page": page, "data": document}
         if len(encoded(frame)) > MAX_FRAME:
             return await self.error(
                 "too_large",
-                "This account is too large for one frame; subscribe with "
-                "`headers` or `limit`.",
+                gettext(
+                    "This account is too large for one frame; subscribe with "
+                    "`headers` or `limit`."
+                ),
             )
         self.subscription = {
             "page": page,
@@ -517,8 +528,10 @@ class LiveConsumer(AsyncJsonWebsocketConsumer):
             self.subscription = None
             await self.error(
                 "live_set_full",
-                "This page does not fit the addresses your subscription keeps "
-                "live; unsubscribe elsewhere or use the REST API.",
+                gettext(
+                    "This page does not fit the addresses your subscription keeps "
+                    "live; unsubscribe elsewhere or use the REST API."
+                ),
             )
         return fresh
 
@@ -577,6 +590,19 @@ def _detail(error):
     return str(detail)
 
 
+def stream_language(scope):
+    """Return the handshake's `?lang=` language, else English.
+
+    :param scope: the ASGI scope
+    :type scope: dict
+    :var query: the handshake's query parameters
+    :type query: dict
+    :return: str
+    """
+    query = parse_qs((scope.get("query_string") or b"").decode("latin-1"))
+    return api_language(STREAM_PATH, (query.get("lang") or [None])[0])
+
+
 class WebsocketApplication:
     """The WebSocket app: the API stream at `STREAM_PATH`, else `site`.
 
@@ -593,5 +619,7 @@ class WebsocketApplication:
     async def __call__(self, scope, receive, send):
         """Dispatch on the path."""
         if scope.get("path") == STREAM_PATH:
-            return await self.stream(scope, receive, send)
+            # The consumer's tasks and threads inherit the language.
+            with translation.override(stream_language(scope)):
+                return await self.stream(scope, receive, send)
         return await self.site(scope, receive, send)

@@ -3,11 +3,16 @@
 from django.conf import settings
 from django.utils import translation
 
-from languages.services import is_english_only, offered_codes, set_language_cookie
+from languages.services import (
+    api_language,
+    is_english_only,
+    offered_codes,
+    set_language_cookie,
+)
 
 
 class UserLanguageMiddleware:
-    """English on the API, else ``Profile.language`` over the browser's choice.
+    """``?lang=`` or English on the API, else ``Profile.language`` over the browser's choice.
 
     Copies the saved language into the cookie, which nginx reads; see docs/logbook.md.
     Must come after LocaleMiddleware and AuthenticationMiddleware.
@@ -36,7 +41,7 @@ class UserLanguageMiddleware:
         """
         code = saved = None
         if is_english_only(request.path_info):
-            code = settings.LANGUAGE_CODE
+            code = api_language(request.path_info, request.GET.get("lang"))
         elif settings.SESSION_COOKIE_NAME in request.COOKIES:
             code = saved = self._saved_language(request)
         if code:

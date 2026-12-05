@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:53+0000\n"
+"POT-Creation-Date: 2026-12-05 14:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,146 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#: api/authentication.py:76
+msgid ""
+"This API token has been revoked. Issue a new one from your profile's API "
+"token page."
+msgstr "此 API 令牌已被撤销。请在个人资料的 API 令牌页面签发新令牌。"
+
+#: api/authentication.py:103
+#, python-format
+msgid "Send the key as `Authorization: %(keyword)s <key>`."
+msgstr "请以 `Authorization: %(keyword)s <key>` 的形式发送密钥。"
+
+#: api/authentication.py:142
+msgid ""
+"This server key has been revoked. Create a new one from your profile's API "
+"token page."
+msgstr "此服务器密钥已被撤销。请在个人资料的 API 令牌页面创建新密钥。"
+
+#: api/authentication.py:151
+msgid ""
+"Server keys come with Professional and Cluster subscriptions. This key works "
+"again once the subscription is renewed."
+msgstr ""
+"Professional 和 Cluster 订阅包含服务器密钥。订阅续订后，此密钥即可再次使用。"
+
+#: api/authentication.py:176
+msgid "Unknown or revoked server key."
+msgstr "未知或已撤销的服务器密钥。"
+
+#: api/main.py:42
+#, python-format
+msgid "One of %(choices)s."
+msgstr "可选值：%(choices)s。"
+
+#: api/main.py:78
+#, python-format
+msgid "No %(code)s rate is available right now."
+msgstr "目前没有 %(code)s 汇率。"
+
+#: api/prices.py:128
+#, python-format
+msgid "%(name)s must be a whole number."
+msgstr "%(name)s 必须是整数。"
+
+#: api/prices.py:131
+#, python-format
+msgid "%(name)s must be from %(low)s to %(high)s."
+msgstr "%(name)s 必须在 %(low)s 到 %(high)s 之间。"
+
+#: api/prices.py:159
+#, python-format
+msgid "%(name)s must be one of: %(choices)s."
+msgstr "%(name)s 必须是以下之一：%(choices)s。"
+
+#: api/prices.py:178
+msgid "fill must be true or false."
+msgstr "fill 必须是 true 或 false。"
+
+#: api/prices.py:258
+#, python-format
+msgid "No market price history for asset %(asset_id)s."
+msgstr "代币 %(asset_id)s 没有市场价格历史。"
+
+#: api/staking.py:104 api/supply.py:127 api/supply.py:136
+#, python-format
+msgid "No asset %(asset_id)s."
+msgstr "没有代币 %(asset_id)s。"
+
+#: api/stream.py:196
+msgid "The WebSocket API comes with Professional and Cluster subscriptions."
+msgstr "Professional 和 Cluster 订阅包含 WebSocket API。"
+
+#: api/stream.py:203
+msgid "Live data is not available right now; use the REST API."
+msgstr "实时数据目前不可用；请使用 REST API。"
+
+#: api/stream.py:276 api/stream.py:281
+msgid "`page` is an address or a bundle hash."
+msgstr "`page` 是地址或地址组哈希。"
+
+#: api/stream.py:301
+msgid "`limit` is a positive integer."
+msgstr "`limit` 是正整数。"
+
+#: api/stream.py:409
+msgid ""
+"Send `Authorization: Bearer <token>` or `Authorization: Api-Key <key>` with "
+"the handshake."
+msgstr ""
+"请在握手时发送 `Authorization: Bearer <token>` 或 `Authorization: Api-Key "
+"<key>`。"
+
+#: api/stream.py:421
+#, python-format
+msgid "Your subscription allows %(limit)s open connections."
+msgstr "你的订阅允许的打开连接数：%(limit)s。"
+
+#: api/stream.py:460
+msgid "`action` is one of subscribe, unsubscribe, ping."
+msgstr "`action` 是 subscribe、unsubscribe、ping 之一。"
+
+#: api/stream.py:468
+msgid "Send JSON text frames."
+msgstr "请发送 JSON 文本帧。"
+
+#: api/stream.py:477
+#, python-format
+msgid "At most %(count)s subscribes a minute."
+msgstr "每分钟最多 subscribe 消息数：%(count)s。"
+
+#: api/stream.py:499
+msgid "The account could not be valued; try again."
+msgstr "无法估值该账户；请重试。"
+
+#: api/stream.py:507
+msgid ""
+"This account is too large for one frame; subscribe with `headers` or `limit`."
+msgstr "该账户太大，无法放入一帧；请使用 `headers` 或 `limit` 订阅。"
+
+#: api/stream.py:532
+msgid ""
+"This page does not fit the addresses your subscription keeps live; "
+"unsubscribe elsewhere or use the REST API."
+msgstr ""
+"此页面超出了你的订阅保持实时的地址数；请在别处取消订阅，或使用 REST API。"
+
+#: api/tiers.py:124
+#, python-format
+msgid ""
+"This bundle has %(asked)s addresses and your subscription allows %(allowed)s "
+"per request."
+msgstr "此地址组的地址数：%(asked)s；你的订阅每次请求允许 %(allowed)s 个。"
+
+#: api/value.py:70
+msgid "amount must be a positive whole number of base units."
+msgstr "amount 必须是基本单位的正整数。"
+
+#: api/value.py:77
+msgid "currency must be algo or usd."
+msgstr "currency 必须是 algo 或 usd。"
 
 #: assetfeedback/forms.py:20
 msgid "What can you tell us?"
@@ -8355,6 +8495,43 @@ msgstr "下载 ASA Stats 透明度报告："
 msgid "Download %(name)s Transparency Report for %(month)s %(year)s"
 msgstr "下载 %(name)s %(year)s 年 %(month)s 透明度报告"
 
+#: utils/constants/api.py:97
+msgid "Bundle names are not available through the API yet."
+msgstr "目前还不能通过 API 使用地址组名称。"
+
+#: utils/constants/apiv2.py:13
+msgid ""
+"Collection of public Algorand addresses and/or NFD .algo names is required!"
+msgstr "需要 Algorand 公开地址和/或 NFD .algo 名称！"
+
+#: utils/constants/apiv2.py:15
+msgid "Address is required!"
+msgstr "需要地址！"
+
+#: utils/constants/apiv2.py:16
+msgid "Bundle or address is required!"
+msgstr "需要地址组或地址！"
+
+#: utils/constants/apiv2.py:17
+msgid "NFD .algo name is required!"
+msgstr "需要 NFD .algo 名称！"
+
+#: utils/constants/apiv2.py:410
+msgid "Price service unavailable."
+msgstr "价格服务不可用。"
+
+#: utils/constants/apiv2.py:505
+msgid "Supply service unavailable."
+msgstr "供应量服务不可用。"
+
+#: utils/constants/apiv2.py:530
+msgid "Values are unavailable."
+msgstr "价值数据不可用。"
+
+#: utils/constants/apiv2.py:567
+msgid "Staking options are unavailable."
+msgstr "质押选项不可用。"
+
 #: utils/constants/core.py:34
 msgid "All your Algorand assets on one dashboard"
 msgstr "你的所有 Algorand 代币尽在一个仪表板"
@@ -8402,6 +8579,10 @@ msgstr "将多个 Algorand 账户作为一个投资组合跟踪"
 #: utils/constants/core.py:79
 msgid "Invalid Algorand address!"
 msgstr "无效的 Algorand 地址！"
+
+#: utils/constants/core.py:96
+msgid "Bundle doesn't exist!"
+msgstr "地址组不存在！"
 
 #: utils/constants/core.py:251
 msgid "One asset per row, breakdown beside the figure."
@@ -8636,3 +8817,95 @@ msgstr "不允许使用 NFDomains .algo 名称作为地址组名称"
 #: utils/constants/users.py:132
 msgid "Make bundle name unique and publicly accessible by anyone"
 msgstr "使地址组名称唯一，并对所有人公开"
+
+#: walletauth/gating_views.py:42
+msgid "addresses must be a list"
+msgstr "addresses 必须是列表"
+
+#: walletauth/link_views.py:108 walletauth/link_views.py:155
+#: walletauth/link_views.py:159 walletauth/login_views.py:147
+#: walletauth/login_views.py:210 walletauth/views.py:85 walletauth/views.py:144
+msgid "Unsupported chain"
+msgstr "不支持的区块链"
+
+#: walletauth/link_views.py:111 walletauth/login_views.py:150
+#: walletauth/views.py:76
+msgid "Invalid or missing address"
+msgstr "地址无效或缺失"
+
+#: walletauth/link_views.py:153 walletauth/login_views.py:206
+#: walletauth/views.py:140
+msgid "Missing nonce"
+msgstr "缺少签名请求"
+
+#: walletauth/link_views.py:171 walletauth/login_views.py:228
+#: walletauth/views.py:174
+msgid "Signature verification failed"
+msgstr "签名验证失败"
+
+#: walletauth/link_views.py:184 walletauth/views.py:155
+msgid "Nonce not found or already used"
+msgstr "未找到签名请求或已被使用"
+
+#: walletauth/link_views.py:188 walletauth/login_views.py:249
+#: walletauth/views.py:160
+msgid "Nonce expired"
+msgstr "签名请求已过期"
+
+#: walletauth/link_views.py:190 walletauth/login_views.py:254
+#: walletauth/views.py:180
+msgid "Nonce already used"
+msgstr "签名请求已被使用"
+
+#: walletauth/link_views.py:205 walletauth/views.py:195
+msgid "This address is already linked to another account."
+msgstr "此地址已关联到另一个账户。"
+
+#: walletauth/link_views.py:213
+msgid "You have reached the maximum number of connected addresses."
+msgstr "你已达到关联地址的数量上限。"
+
+#: walletauth/login_views.py:159
+msgid "Invalid binding"
+msgstr "请求绑定无效"
+
+#: walletauth/login_views.py:222
+msgid "Sign-in for this chain is not yet enabled"
+msgstr "此区块链的登录尚未启用"
+
+#: walletauth/login_views.py:237 walletauth/login_views.py:246
+msgid "Invalid or used nonce"
+msgstr "签名请求无效或已被使用"
+
+#: walletauth/login_views.py:264
+msgid ""
+"This wallet is linked to more than one account, so it can't be used to sign "
+"in. Please log in with your email and password or a social account."
+msgstr ""
+"此钱包关联了多个账户，因此不能用于登录。请使用邮箱和密码或社交账户登录。"
+
+#: walletauth/login_views.py:276
+msgid ""
+"No account is linked to this wallet. Sign in another way first, then link "
+"this wallet from your profile."
+msgstr "没有账户关联此钱包。请先用其他方式登录，再在个人资料中关联此钱包。"
+
+#: walletauth/management.py:191
+msgid "Set another address as primary before removing it"
+msgstr "移除前请先将另一个地址设为主地址"
+
+#: walletauth/management.py:209
+msgid "The primary address must remain login-capable"
+msgstr "主地址必须保持可登录"
+
+#: walletauth/management_views.py:50
+msgid "No primary address to authorize with"
+msgstr "没有可用于授权的主地址"
+
+#: walletauth/views.py:81
+msgid "Address does not match your profile address"
+msgstr "地址与你个人资料中的地址不一致"
+
+#: walletauth/views.py:136
+msgid "Your profile has no valid address"
+msgstr "你的个人资料没有有效地址"

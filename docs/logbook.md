@@ -9096,3 +9096,53 @@ engine, its API and the deploy order are untouched; an unknown sentence passes t
 `WHY_*` needs a row in the `WHY` table. The row's "can be left" badge was not marked; now it is. The dynamic
 design's NFT lines ("Last purchase on …") appended a literal `" ago"` to `timeEntry`; now `gettext("%s ago")`
 (the classic design's "%s ago on " carries the market name and does not fit there).
+
+## website/api/translation.py, languages/services.py, languages/middleware.py, api/views.py - `/api/?lang=` (D8, 2026-12-05)
+
+The API stays English unless the caller passes `?lang=<code>` with a code from `LANGUAGES` (case and `_` are
+forgiven: `pt_BR` reads as `pt-br`); any other value means English. Accept-Language, the language cookie and
+the saved profile language are still ignored on `/api/`, so an existing client never changes language by
+accident. `api_language` decides in `UserLanguageMiddleware`, so DRF's own `detail` messages (401, 403,
+throttling) come out in DRF's catalogue for that language. `/api/v2/schema/` (schema, Swagger, Redoc) ignores
+`lang`: the docs stay English and only document the parameter (`LANG_PARAMETER`, listed first in each account
+parameter list because the `*_ASSET_PARAMETERS` lists slice off the last entry).
+
+`translated_engine_text` runs on the account endpoints only, after the filters (`program=` and `type=` match the
+English) and before the ETag (a language gets its own ETag). It copies the payload (it may be a shared cache) and
+translates the same fields the templates do, with the same filters from `languages/templatetags/engine_text.py`:
+a position's `program.type`/`name`, the entities' programs, `linked[].text`/`info`, the asset's `links[].title`.
+The `*_phrase` objects, codes, numbers and every other field stay as the engine sent them. The entities branch
+translates before extraction, because `_extract_account_programs` drops `name_phrase`.
+
+Our own API error texts (`utils/constants/apiv2.py`, `api.py`, the prices/staking/stream validation messages)
+are not in the catalogue and stay English: marking them means new msgids in all 14 languages.
+
+## website/api/*.py, utils/constants/apiv2.py, api.py, core.py - our API error texts translated (2026-12-05)
+
+Correction to the entry above: the user asked for our own API error texts too, the same day. The module constants
+(`INVALID_*_TEXT`, `*_UNAVAILABLE_TEXT`, `BUNDLE_NAME_NOT_AVAILABLE`, `INVALID_BUNDLE_TEXT`) are `gettext_lazy`;
+the texts built at the raise site (prices, value, staking, supply, fiat, the tier limit, server keys) use
+`gettext` with named placeholders. Parameter names and values (`fill`, `amount`, `algo`, `true`) stay as they
+are inside the sentence. Counts are written as "<noun phrase>: %(n)s" in every language so no placeholder needs
+a plural noun. `fiat_choices_text` (`api/main.py`) and `bundle_limit_text` (`api/tiers.py`) are shared with the
+stream.
+
+The WebSocket stream takes `?lang=` on the handshake URL: `WebsocketApplication` wraps the consumer in
+`translation.override(stream_language(scope))`, and the consumer's tasks and `sync_to_async` threads inherit
+it (Django's active language is an asgiref Local). Its error frames and its documents (`document_from` runs
+`translated_engine_text`) follow it.
+
+Left English: the Vestige-compatible endpoint (`api/vestige.py`), whose error shapes copy Vestige's for drop-in
+clients, and engine `detail` texts passed through by prices and value.
+
+## website/languages/services.py, walletauth/*_views.py, walletauth/management.py - wallet errors in the reader's language (2026-12-05)
+
+User asked for the wallet errors translated too. `/api/v2/wallet/` is the site's own sign-in, link and
+manage back end, and the wallet package (`wallet/src/walletComponent.ts`, `evmWalletComponent.ts`,
+`walletResume.ts`, `manageBridge.ts`) shows the server's `error` text to the reader as it is. So
+`READER_LANGUAGE_PREFIXES` exempts it from `ENGLISH_ONLY_PREFIXES`: it follows the profile language, the cookie
+and Accept-Language, exactly like a page, and needs no script change or bundle rebuild (`?lang=` does not
+apply there). Every `"error"` literal goes through `gettext`; "nonce" is translated as "signing request". The
+two `management.py` refusals were English on the translated connected-addresses page; now `gettext` too. The
+`linking.py` exception texts never reach a reader (the views send their own) and stay English. No script
+compares these strings (checked 2026-12-05); a new check of that kind would break in other languages.

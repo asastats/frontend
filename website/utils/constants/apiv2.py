@@ -1,5 +1,6 @@
 """Module containing API v2 constants."""
 
+from django.utils.translation import gettext_lazy as _
 from drf_spectacular.utils import (
     OpenApiExample,
     OpenApiParameter,
@@ -8,14 +9,28 @@ from drf_spectacular.utils import (
 
 BASE_API_URL = "https://www.asastats.com/api/v2/"
 
-INVALID_RAW_TEXT = (
+INVALID_RAW_TEXT = _(
     "Collection of public Algorand addresses and/or NFD .algo names is required!"
 )
-INVALID_ADDRESS_INPUT_TEXT = "Address is required!"
-INVALID_INPUT_TEXT = "Bundle or address is required!"
-INVALID_NFD_NAME_TEXT = "NFD .algo name is required!"
+INVALID_ADDRESS_INPUT_TEXT = _("Address is required!")
+INVALID_INPUT_TEXT = _("Bundle or address is required!")
+INVALID_NFD_NAME_TEXT = _("NFD .algo name is required!")
+
+LANG_PARAMETER = OpenApiParameter(
+    name="lang",
+    description=(
+        "Language of the program types and names, linked data texts and info, "
+        "link titles and error messages: one of en, hr, de, es, fr, zh-hans, uk, "
+        "nl, pl, it, pt-br, ja, ko, id, tr. Any other value means English. "
+        "Codes, field names, numbers and the *_phrase objects never change."
+    ),
+    location=OpenApiParameter.QUERY,
+    type=OpenApiTypes.STR,
+    required=False,
+)
 
 ACCOUNT_PARAMETERS = [
+    LANG_PARAMETER,
     # * values in USD
     OpenApiParameter(
         name="usd",
@@ -57,6 +72,7 @@ ACCOUNT_PARAMETERS = [
 ]
 
 ACCOUNT_ASAS_PARAMETERS = [
+    LANG_PARAMETER,
     # * dApp provider
     OpenApiParameter(
         name="provider",
@@ -185,6 +201,7 @@ ACCOUNT_ASAS_PARAMETERS = [
 ACCOUNT_ASAS_ASSET_PARAMETERS = ACCOUNT_ASAS_PARAMETERS[:-1]
 
 ACCOUNT_NFTS_PARAMETERS = [
+    LANG_PARAMETER,
     # * NFT market
     OpenApiParameter(
         name="market",
@@ -390,7 +407,7 @@ PRICES_CHART_RANGES = {"7d": ("1h", 168), "1y": ("1d", 365)}
 #: A range ending at or before `as_of` cannot change; docs/logbook.md, api/prices.py.
 PRICES_CLOSED_CACHE_SECONDS = 3600
 PRICES_OPEN_CACHE_SECONDS = 60
-PRICES_UNAVAILABLE_TEXT = "Price service unavailable."
+PRICES_UNAVAILABLE_TEXT = _("Price service unavailable.")
 _PRICES_CANDLE_RULES = (
     "Prices are per whole token. `quote` is `algo`, `usd` (USDC on Algorand) "
     "or `eur` (USD converted at that day's exchange rate). Timestamps are unix "
@@ -485,7 +502,7 @@ PRICES_DAILY_PARAMETERS = [
 ASSETS_TAG = "Assets"
 #: The engine asks the node; supply moves slowly (docs/logbook.md, api/supply.py).
 SUPPLY_CACHE_SECONDS = 3600
-SUPPLY_UNAVAILABLE_TEXT = "Supply service unavailable."
+SUPPLY_UNAVAILABLE_TEXT = _("Supply service unavailable.")
 SUPPLY_DESCRIPTION = (
     "Return an asset's total and circulating supply, in whole tokens, as "
     "decimal strings. No token is needed. Calls are limited per IP address; the "
@@ -510,7 +527,7 @@ SUPPLY_PARAMETERS = [
 ]
 
 VALUE_CURRENCIES = ("algo", "usd")
-VALUE_UNAVAILABLE_TEXT = "Values are unavailable."
+VALUE_UNAVAILABLE_TEXT = _("Values are unavailable.")
 VALUE_DESCRIPTION = (
     "Return what selling `amount` of an asset is worth now, through the Maximum "
     "Value Engine: the amount is split across the asset's pools so the total "
@@ -547,7 +564,7 @@ VALUE_PARAMETERS = [
 
 #: The engine rebuilds its index hourly (docs/logbook.md, api/staking.py).
 STAKING_CACHE_SECONDS = 900
-STAKING_UNAVAILABLE_TEXT = "Staking options are unavailable."
+STAKING_UNAVAILABLE_TEXT = _("Staking options are unavailable.")
 STAKING_DESCRIPTION = (
     "Return the open staking pools and farms that accept an asset; asset 0 is "
     "ALGO. No token is needed. Calls are limited per IP address; the limit and "
@@ -622,6 +639,8 @@ one address or bundle at a time:
 
 A followed page counts against the addresses your tier keeps live, as a REST
 call does. Errors arrive as `{"type": "error", "error": ..., "detail": ...}`.
+Add `?lang=<code>` to the URL for the program texts and the `detail` messages
+in another language, as `lang` does on the REST endpoints.
 A refused connection is closed with 4401 (bad credentials), 4403 (tier),
 4429 (too many connections) or 4503 (live data unavailable).
 

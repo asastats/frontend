@@ -13,6 +13,7 @@ from secrets import token_hex
 from algosdk.encoding import is_valid_address
 from django.db import transaction
 from django.urls import reverse
+from django.utils.translation import gettext
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -72,16 +73,19 @@ class WalletNonceAPIView(APIView):
         chain = request.data.get("chain", "algorand")
 
         if not is_valid_address(address):
-            return Response({"error": "Invalid or missing address"}, status=400)
+            return Response({"error": gettext("Invalid or missing address")}, status=400)
 
         profile_address = request.user.profile.address
         if not profile_address or address != profile_address:
             return Response(
-                {"error": "Address does not match your profile address"}, status=400
+                {
+                    "error": gettext("Address does not match your profile address"),
+                },
+                status=400,
             )
 
         if chain not in VERIFIERS:
-            return Response({"error": "Unsupported chain"}, status=400)
+            return Response({"error": gettext("Unsupported chain")}, status=400)
 
         nonce = token_hex(16)
         WalletNonce.objects.create(
@@ -132,15 +136,19 @@ class WalletVerifyAPIView(APIView):
 
         if not address or not is_valid_address(address):
             return Response(
-                {"success": False, "error": "Your profile has no valid address"},
+                {"success": False, "error": gettext("Your profile has no valid address")},
                 status=400,
             )
         if not nonce_str:
-            return Response({"success": False, "error": "Missing nonce"}, status=400)
+            return Response(
+                {"success": False, "error": gettext("Missing nonce")}, status=400
+            )
 
         verifier = VERIFIERS.get(chain)
         if verifier is None:
-            return Response({"success": False, "error": "Unsupported chain"}, status=400)
+            return Response(
+                {"success": False, "error": gettext("Unsupported chain")}, status=400
+            )
 
         try:
             nonce_obj = WalletNonce.objects.get(
@@ -151,12 +159,14 @@ class WalletVerifyAPIView(APIView):
                 "walletauth: nonce not found or used for an authenticated user"
             )
             return Response(
-                {"success": False, "error": "Nonce not found or already used"},
+                {"success": False, "error": gettext("Nonce not found or already used")},
                 status=400,
             )
 
         if nonce_obj.is_expired():
-            return Response({"success": False, "error": "Nonce expired"}, status=400)
+            return Response(
+                {"success": False, "error": gettext("Nonce expired")}, status=400
+            )
 
         try:
             proven = verifier.verify(
@@ -170,13 +180,15 @@ class WalletVerifyAPIView(APIView):
 
         if not proven or proven != address:
             return Response(
-                {"success": False, "error": "Signature verification failed"},
+                {"success": False, "error": gettext("Signature verification failed")},
                 status=400,
             )
 
         if not nonce_obj.claim():
             # A concurrent request already consumed this nonce.
-            return Response({"success": False, "error": "Nonce already used"}, status=400)
+            return Response(
+                {"success": False, "error": gettext("Nonce already used")}, status=400
+            )
         try:
             with transaction.atomic():
                 refreshed = profile.update_authorized(
@@ -191,7 +203,9 @@ class WalletVerifyAPIView(APIView):
             return Response(
                 {
                     "success": False,
-                    "error": "This address is already linked to another account.",
+                    "error": gettext(
+                        "This address is already linked to another account."
+                    ),
                 },
                 status=409,
             )

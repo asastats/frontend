@@ -6,6 +6,7 @@ Providers, rules and reasons: docs/logbook.md, api/staking.py.
 import logging
 
 from django.core.cache import cache
+from django.utils.translation import gettext
 from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import status
 from rest_framework.response import Response
@@ -100,7 +101,7 @@ class AssetStakingView(KeylessPricesView):
         """
         if not 0 <= asset_id <= PRICES_MAX_ASSET_ID:
             return Response(
-                {"detail": f"No asset {asset_id}."}, status=status.HTTP_404_NOT_FOUND
+                {"detail": gettext("No asset %(asset_id)s.") % {"asset_id": asset_id}}, status=status.HTTP_404_NOT_FOUND
             )
 
         try:

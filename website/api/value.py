@@ -5,6 +5,7 @@ Rules and reasons: docs/logbook.md, api/value.py.
 
 import logging
 
+from django.utils.translation import gettext
 from drf_spectacular.utils import extend_schema, extend_schema_view
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
@@ -64,12 +65,16 @@ class AssetValueView(APIView):
         currency = request.query_params.get("currency", "algo")
         if not raw.isdigit() or not 0 < int(raw) < 2**64:
             return Response(
-                {"detail": "amount must be a positive whole number of base units."},
+                {
+                    "detail": gettext(
+                        "amount must be a positive whole number of base units."
+                    )
+                },
                 status=status.HTTP_400_BAD_REQUEST,
             )
         if currency not in VALUE_CURRENCIES:
             return Response(
-                {"detail": "currency must be algo or usd."},
+                {"detail": gettext("currency must be algo or usd.")},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 

@@ -1,5 +1,7 @@
 """Module containing API constants."""
 
+from django.utils.translation import gettext_lazy as _
+
 from utils.constants.core import ASASTATS_SLOGANS
 
 API_ENTRY_VALUE_CODE = "value"
@@ -92,4 +94,4 @@ API_GLOBAL_SETTINGS = {
 }
 
 #: `api.views.BundleNameView` detail; a test asserts it.
-BUNDLE_NAME_NOT_AVAILABLE = "Bundle names are not available through the API yet."
+BUNDLE_NAME_NOT_AVAILABLE = _("Bundle names are not available through the API yet.")

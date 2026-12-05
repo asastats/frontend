@@ -47,6 +47,7 @@ from api.serializers import (
     NftSaleTypeQuerySerializer,
 )
 from api.tiers import enforce_address_limit
+from api.translation import translated_engine_text
 from utils.constants.api import API_GLOBAL_SETTINGS, BUNDLE_NAME_NOT_AVAILABLE
 from utils.constants.apiv2 import (
     ACCOUNT_ASAS_ASSET_PARAMETERS,
@@ -70,6 +71,7 @@ from utils.constants.apiv2 import (
     BUNDLE_NFTCOLLECTIONS_DESCRIPTION,
     BUNDLE_NFTS_ASSET_DESCRIPTION,
     BUNDLE_NFTS_DESCRIPTION,
+    LANG_PARAMETER,
     NFD_NAME_ASAS_ASSET_DESCRIPTION,
     NFD_NAME_ASAS_DESCRIPTION,
     NFD_NAME_DESCRIPTION,
@@ -207,11 +209,16 @@ class BaseAddressView(APIView):
                 collection, serialized_data, request.GET  # noqa: F821
             )
         elif entities is not None:
-            serialized_data = account_entities(serialized_data)  # noqa: F821
+            # Before: entities drop `name_phrase`.
+            serialized_data = account_entities(translated_engine_text(serialized_data))
         else:
             serialized_data = processed_account(
                 serialized_data, request.GET
             )  # noqa: F821
+
+        # After the filters, which match the English `program` and `type`.
+        if entities is None:
+            serialized_data = translated_engine_text(serialized_data)
 
         # **A bound on the caller who polls faster than blocks**, not a
         # compression scheme: a re-price moves some figure most blocks, so what
@@ -444,6 +451,7 @@ class AddressViewNftCollectionsCollection(AddressViewNftCollections):
     get=extend_schema(
         operation_id="AddressEntities",
         description=ADDRESS_ENTITIES_DESCRIPTION,
+        parameters=[LANG_PARAMETER],
         summary="Return all address' entities",
         request=BundleHashSerializer,
         responses={200: EntitiesSerializer},
@@ -690,6 +698,7 @@ class BundleViewNftCollectionsCollection(BaseAddressView):
     get=extend_schema(
         operation_id="BundleEntities",
         description=BUNDLE_ENTITIES_DESCRIPTION,
+        parameters=[LANG_PARAMETER],
         summary="Return all bundle's entities",
         request=BundleHashSerializer,
         responses={200: EntitiesSerializer},
@@ -913,6 +922,7 @@ class NfdNameViewNftCollectionsCollection(BaseAddressView):
     get=extend_schema(
         operation_id="NfdNameEntities",
         description=NFD_NAME_ENTITIES_DESCRIPTION,
+        parameters=[LANG_PARAMETER],
         summary="Return all .algo name entities",
         request=BundleHashSerializer,
         responses={200: EntitiesSerializer},

@@ -5,6 +5,7 @@ from django.contrib.auth.models import AnonymousUser, User
 from django.http import HttpResponse
 
 from languages.services import (
+    api_language,
     is_english_only,
     language_from_scope,
     language_info,
@@ -12,6 +13,7 @@ from languages.services import (
     offered_codes,
     set_language_cookie,
 )
+from utils.constants.apiv2 import LANG_PARAMETER
 
 
 class TestLanguagesServices:
@@ -47,9 +49,35 @@ class TestLanguagesServices:
         assert cookie["path"] == settings.LANGUAGE_COOKIE_PATH
         assert cookie["samesite"] == "Lax"
 
+    # # api_language
+    @pytest.mark.parametrize(
+        "lang,code",
+        [
+            ("hr", "hr"),
+            ("zh-hans", "zh-hans"),
+            ("pt_BR", "pt-br"),
+            (" DE ", "de"),
+            ("zu", "en"),
+            ("", "en"),
+            (None, "en"),
+        ],
+    )
+    def test_languages_services_api_language(self, lang, code):
+        assert api_language("/api/v2/asas/1/", lang) == code
+
+    def test_languages_services_api_language_schema_is_english(self):
+        assert api_language("/api/v2/schema/", "hr") == "en"
+
+    def test_languages_services_api_language_parameter_lists_offered(self):
+        listed = LANG_PARAMETER.description.split(": one of ")[1].split(".")[0]
+        assert set(listed.split(", ")) == offered_codes()
+
     # # is_english_only
     def test_languages_services_is_english_only_api(self):
         assert is_english_only("/api/v2/asas/1/")
+
+    def test_languages_services_is_english_only_not_wallet_sign_in(self):
+        assert not is_english_only("/api/v2/wallet/nonce/")
 
     def test_languages_services_is_english_only_not_widgets(self):
         assert not is_english_only("/widgets/pnl/x/")

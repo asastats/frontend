@@ -11,6 +11,7 @@ are rendered/handled as server HTML (htmx), so there is no JSON manage API.
 import logging
 from secrets import token_hex
 
+from django.utils.translation import gettext
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -46,7 +47,10 @@ class ManageNonceAPIView(APIView):
         primary = _current_primary(request.user.profile)
         if primary is None:
             return Response(
-                {"success": False, "error": "No primary address to authorize with"},
+                {
+                    "success": False,
+                    "error": gettext("No primary address to authorize with"),
+                },
                 status=400,
             )
         nonce = token_hex(16)

@@ -22,6 +22,7 @@ from django.conf import settings
 from django.contrib.auth import authenticate
 from django.shortcuts import resolve_url
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -143,10 +144,16 @@ class WalletLoginNonceAPIView(APIView):
         address = (request.data.get("address") or "").strip()
         chain = request.data.get("chain", "algorand")
         if chain not in VERIFIERS:
-            return Response({"success": False, "error": "Unsupported chain"}, status=400)
+            return Response(
+                {"success": False, "error": gettext("Unsupported chain")}, status=400
+            )
         if not address or not is_valid_chain_address(chain, address):
             return Response(
-                {"success": False, "error": "Invalid or missing address"}, status=400
+                {
+                    "success": False,
+                    "error": gettext("Invalid or missing address"),
+                },
+                status=400,
             )
         # EVM addresses are case-insensitive; store lowercase so the nonce binds
         # to the same form the verifier recovers. Algorand base32 is left as-is.
@@ -155,7 +162,9 @@ class WalletLoginNonceAPIView(APIView):
 
         binding = request.data.get("binding") or ""
         if binding and not (isinstance(binding, str) and BINDING_RE.match(binding)):
-            return Response({"success": False, "error": "Invalid binding"}, status=400)
+            return Response(
+                {"success": False, "error": gettext("Invalid binding")}, status=400
+            )
 
         WalletLoginNonce.purge_stale()
         nonce = token_hex(16)
@@ -202,11 +211,15 @@ class WalletLoginVerifyAPIView(APIView):
         chain = request.data.get("chain", "algorand")
         nonce_str = request.data.get("nonce")
         if not nonce_str:
-            return Response({"success": False, "error": "Missing nonce"}, status=400)
+            return Response(
+                {"success": False, "error": gettext("Missing nonce")}, status=400
+            )
 
         verifier = VERIFIERS.get(chain)
         if verifier is None:
-            return Response({"success": False, "error": "Unsupported chain"}, status=400)
+            return Response(
+                {"success": False, "error": gettext("Unsupported chain")}, status=400
+            )
 
         try:
             proven = verifier.recover(
@@ -218,13 +231,17 @@ class WalletLoginVerifyAPIView(APIView):
             return Response(
                 {
                     "success": False,
-                    "error": "Sign-in for this chain is not yet enabled",
+                    "error": gettext("Sign-in for this chain is not yet enabled"),
                 },
                 status=400,
             )
         if not proven:
             return Response(
-                {"success": False, "error": "Signature verification failed"}, status=400
+                {
+                    "success": False,
+                    "error": gettext("Signature verification failed"),
+                },
+                status=400,
             )
 
         try:
@@ -233,7 +250,7 @@ class WalletLoginVerifyAPIView(APIView):
             )
         except WalletLoginNonce.DoesNotExist:
             return Response(
-                {"success": False, "error": "Invalid or used nonce"}, status=400
+                {"success": False, "error": gettext("Invalid or used nonce")}, status=400
             )
         # A proof without the page's secret is refused, and the nonce kept for it.
         binding = request.data.get("binding")
@@ -242,15 +259,19 @@ class WalletLoginVerifyAPIView(APIView):
             and compare_digest(nonce_obj.binding, _binding_hash(binding))
         ):
             return Response(
-                {"success": False, "error": "Invalid or used nonce"}, status=400
+                {"success": False, "error": gettext("Invalid or used nonce")}, status=400
             )
         if nonce_obj.is_expired():
-            return Response({"success": False, "error": "Nonce expired"}, status=400)
+            return Response(
+                {"success": False, "error": gettext("Nonce expired")}, status=400
+            )
 
         # Consume the proof atomically up front: a valid proof is strictly
         # single-use whether or not an account turns out to be linked.
         if not nonce_obj.claim():
-            return Response({"success": False, "error": "Nonce already used"}, status=400)
+            return Response(
+                {"success": False, "error": gettext("Nonce already used")}, status=400
+            )
 
         # Resolve the account from the PROVEN address only.
         try:
@@ -259,7 +280,7 @@ class WalletLoginVerifyAPIView(APIView):
             return Response(
                 {
                     "success": False,
-                    "error": (
+                    "error": gettext(
                         "This wallet is linked to more than one account, so it "
                         "can't be used to sign in. Please log in with your email "
                         "and password or a social account."
@@ -271,7 +292,7 @@ class WalletLoginVerifyAPIView(APIView):
             return Response(
                 {
                     "success": False,
-                    "error": (
+                    "error": gettext(
                         "No account is linked to this wallet. Sign in another way "
                         "first, then link this wallet from your profile."
                     ),

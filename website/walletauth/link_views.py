@@ -15,6 +15,7 @@ from secrets import token_hex
 
 from django.conf import settings
 from django.urls import NoReverseMatch, reverse
+from django.utils.translation import gettext
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -104,10 +105,16 @@ class WalletLinkNonceAPIView(APIView):
         chain = request.data.get("chain", "evm")
 
         if chain not in LINKABLE_CHAINS:
-            return Response({"success": False, "error": "Unsupported chain"}, status=400)
+            return Response(
+                {"success": False, "error": gettext("Unsupported chain")}, status=400
+            )
         if not address or not is_valid_chain_address(chain, address):
             return Response(
-                {"success": False, "error": "Invalid or missing address"}, status=400
+                {
+                    "success": False,
+                    "error": gettext("Invalid or missing address"),
+                },
+                status=400,
             )
 
         address = _normalized(chain, address)
@@ -149,13 +156,19 @@ class WalletLinkVerifyAPIView(APIView):
         nonce_str = request.data.get("nonce")
 
         if not nonce_str:
-            return Response({"success": False, "error": "Missing nonce"}, status=400)
+            return Response(
+                {"success": False, "error": gettext("Missing nonce")}, status=400
+            )
         if chain not in LINKABLE_CHAINS:
-            return Response({"success": False, "error": "Unsupported chain"}, status=400)
+            return Response(
+                {"success": False, "error": gettext("Unsupported chain")}, status=400
+            )
 
         verifier = VERIFIERS.get(chain)
         if verifier is None:
-            return Response({"success": False, "error": "Unsupported chain"}, status=400)
+            return Response(
+                {"success": False, "error": gettext("Unsupported chain")}, status=400
+            )
 
         try:
             proven = verifier.recover(
@@ -167,7 +180,11 @@ class WalletLinkVerifyAPIView(APIView):
             return Response({"success": False, "error": str(exc)}, status=400)
         if not proven:
             return Response(
-                {"success": False, "error": "Signature verification failed"}, status=400
+                {
+                    "success": False,
+                    "error": gettext("Signature verification failed"),
+                },
+                status=400,
             )
 
         try:
@@ -180,13 +197,17 @@ class WalletLinkVerifyAPIView(APIView):
             )
         except WalletNonce.DoesNotExist:
             return Response(
-                {"success": False, "error": "Nonce not found or already used"},
+                {"success": False, "error": gettext("Nonce not found or already used")},
                 status=400,
             )
         if nonce_obj.is_expired():
-            return Response({"success": False, "error": "Nonce expired"}, status=400)
+            return Response(
+                {"success": False, "error": gettext("Nonce expired")}, status=400
+            )
         if not nonce_obj.claim():
-            return Response({"success": False, "error": "Nonce already used"}, status=400)
+            return Response(
+                {"success": False, "error": gettext("Nonce already used")}, status=400
+            )
 
         profile = request.user.profile
         try:
@@ -201,7 +222,9 @@ class WalletLinkVerifyAPIView(APIView):
             return Response(
                 {
                     "success": False,
-                    "error": "This address is already linked to another account.",
+                    "error": gettext(
+                        "This address is already linked to another account."
+                    ),
                 },
                 status=409,
             )
@@ -209,7 +232,9 @@ class WalletLinkVerifyAPIView(APIView):
             return Response(
                 {
                     "success": False,
-                    "error": "You have reached the maximum number of connected addresses.",
+                    "error": gettext(
+                        "You have reached the maximum number of connected addresses."
+                    ),
                 },
                 status=400,
             )

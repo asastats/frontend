@@ -22,6 +22,7 @@ that decides which tiers get it.
 import logging
 
 from django.conf import settings
+from django.utils.translation import gettext
 from rest_framework.exceptions import ValidationError
 
 from utils.constants.users import SUBSCRIPTION_TIER_PERMISSIONS
@@ -110,6 +111,21 @@ def block_time(permission):
     return band_for(permission).get("block_time", False)
 
 
+def bundle_limit_text(asked, allowed):
+    """Return the refusal of a bundle over the tier's addresses per request.
+
+    :param asked: the bundle's addresses
+    :type asked: int
+    :param allowed: the tier's addresses per request
+    :type allowed: int
+    :return: str
+    """
+    return gettext(
+        "This bundle has %(asked)s addresses and your subscription allows "
+        "%(allowed)s per request."
+    ) % {"asked": asked, "allowed": allowed}
+
+
 def enforce_address_limit(request, addresses):
     """Refuse a bundle wider than the caller's tier allows - once enforcing.
 
@@ -149,7 +165,4 @@ def enforce_address_limit(request, addresses):
         )
         return
 
-    raise ValidationError(
-        f"This bundle has {asked} addresses and your subscription allows "
-        f"{allowed} per request."
-    )
+    raise ValidationError(bundle_limit_text(asked, allowed))

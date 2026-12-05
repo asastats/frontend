@@ -93,7 +93,7 @@ MAX_VALUE_SKIP_POOL_PERCENTAGE = 0.1
 ASC_DUST_LIMIT = 0.001
 
 MISSING_RAW_TEXT = "'raw' object is missing!"
-INVALID_BUNDLE_TEXT = "Bundle doesn't exist!"
+INVALID_BUNDLE_TEXT = _("Bundle doesn't exist!")
 MISSING_ASSET_TEXT = "'asset' object is missing!"
 
 ALGOD_EXCEPTIONS = (
