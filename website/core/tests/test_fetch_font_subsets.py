@@ -217,3 +217,44 @@ class TestFetchFontSubsetsMain:
         out = capsys.readouterr().out
         assert "Nunito                   FAILED: <urlopen error down>" in out
         assert "failed families: 1" in out
+
+
+class TestFetchFontSubsetsFetch:
+    """Testing class for the one function that reaches the network."""
+
+    @pytest.fixture
+    def module(self, monkeypatch):
+        spec = importlib.util.spec_from_file_location("fetch_font_subsets", SCRIPT)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        module.opened = []
+
+        class Response:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def read(self):
+                return "/* latin */ ž".encode()
+
+        def fake_urlopen(request, timeout):
+            module.opened.append((request, timeout))
+            return Response()
+
+        monkeypatch.setattr(module.urllib.request, "urlopen", fake_urlopen)
+        return module
+
+    def test_fetch_font_subsets_fetch_decodes_text_with_the_browser_agent(self, module):
+        assert module.fetch("https://example.test/css2") == "/* latin */ ž"
+
+        request, timeout = module.opened[0]
+        assert request.full_url == "https://example.test/css2"
+        assert request.get_header("User-agent") == module.USER_AGENT
+        assert timeout == 60
+
+    def test_fetch_font_subsets_fetch_returns_bytes_when_binary(self, module):
+        assert module.fetch("https://example.test/a.woff2", binary=True) == (
+            "/* latin */ ž".encode()
+        )

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:20+0000\n"
+"POT-Creation-Date: 2026-12-05 10:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -133,7 +133,7 @@ msgstr "Suma"
 msgid "Loading…"
 msgstr "Ładowanie…"
 
-#: static/js/byaddress.js:264 static/js/optins.js:149
+#: static/js/byaddress.js:264 static/js/optins.js:165
 msgid "The first %(count)s addresses of %(total)s."
 msgstr "Pierwsze %(count)s adresów z %(total)s."
 
@@ -335,6 +335,11 @@ msgstr "Wyklucz %s"
 msgid "Nothing to chart for this address yet."
 msgstr "Na razie brak danych do wykresu dla tego adresu."
 
+#: static/js/dynamic.js:644
+#, javascript-format
+msgid "%s ago"
+msgstr "%s temu"
+
 #: static/js/emails.js:41
 msgid "Are you sure you want to remove the selected email address?"
 msgstr "Czy na pewno chcesz usunąć wybrany adres e-mail?"
@@ -487,15 +492,39 @@ msgstr "Zbyt wiele żądań, spróbuj ponownie za minutę."
 msgid "Unavailable right now, try again later."
 msgstr "Teraz niedostępne, spróbuj później."
 
-#: static/js/optins.js:44
+#: static/js/optins.js:23
+msgid "the app no longer exists, so nothing can be held in it"
+msgstr "aplikacja już nie istnieje, więc nic nie może w niej być"
+
+#: static/js/optins.js:25
+msgid "nothing staked and no rewards left"
+msgstr "nic w stakingu i brak pozostałych nagród"
+
+#: static/js/optins.js:26
+msgid "still holds a stake or unclaimed rewards"
+msgstr "wciąż ma stake lub nagrody do odebrania"
+
+#: static/js/optins.js:28
+msgid "ASA Stats cannot yet tell whether something is held in it"
+msgstr "ASA Stats nie potrafi jeszcze stwierdzić, czy coś w niej jest"
+
+#: static/js/optins.js:30
+msgid "not an app ASA Stats knows"
+msgstr "aplikacja nieznana ASA Stats"
+
+#: static/js/optins.js:32
+msgid "the node did not say whether the app still exists"
+msgstr "węzeł nie podał, czy aplikacja nadal istnieje"
+
+#: static/js/optins.js:60
 msgid "Deleted app"
 msgstr "Usunięta aplikacja"
 
-#: static/js/optins.js:44
+#: static/js/optins.js:60
 msgid "Unknown app"
 msgstr "Nieznana aplikacja"
 
-#: static/js/optins.js:68
+#: static/js/optins.js:84
 msgid "%(apps)s app, %(minimum)s locked"
 msgid_plural "%(apps)s apps, %(minimum)s locked"
 msgstr[0] "%(apps)s aplikacja, %(minimum)s zablokowane"
@@ -503,7 +532,7 @@ msgstr[1] "%(apps)s aplikacje, %(minimum)s zablokowane"
 msgstr[2] "%(apps)s aplikacji, %(minimum)s zablokowane"
 msgstr[3] "%(apps)s aplikacji, %(minimum)s zablokowane"
 
-#: static/js/optins.js:72
+#: static/js/optins.js:88
 #, javascript-format
 msgid "%s can be recovered"
 msgstr "Można odzyskać %s"

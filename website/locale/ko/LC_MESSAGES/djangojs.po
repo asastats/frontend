@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:20+0000\n"
+"POT-Creation-Date: 2026-12-05 10:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -117,7 +117,7 @@ msgstr "합계"
 msgid "Loading…"
 msgstr "불러오는 중…"
 
-#: static/js/byaddress.js:264 static/js/optins.js:149
+#: static/js/byaddress.js:264 static/js/optins.js:165
 msgid "The first %(count)s addresses of %(total)s."
 msgstr "주소 %(total)s개 중 처음 %(count)s개."
 
@@ -305,6 +305,11 @@ msgstr "제외: %s"
 msgid "Nothing to chart for this address yet."
 msgstr "이 주소에는 아직 차트로 보여줄 것이 없어요."
 
+#: static/js/dynamic.js:644
+#, javascript-format
+msgid "%s ago"
+msgstr "%s 전"
+
 #: static/js/emails.js:41
 msgid "Are you sure you want to remove the selected email address?"
 msgstr "선택한 이메일 주소를 삭제할까요?"
@@ -452,20 +457,44 @@ msgstr "요청이 너무 많아요. 1분 후에 다시 시도해 주세요."
 msgid "Unavailable right now, try again later."
 msgstr "지금은 사용할 수 없어요. 나중에 다시 시도해 주세요."
 
-#: static/js/optins.js:44
+#: static/js/optins.js:23
+msgid "the app no longer exists, so nothing can be held in it"
+msgstr "앱이 더 이상 존재하지 않아 아무것도 보관될 수 없어요"
+
+#: static/js/optins.js:25
+msgid "nothing staked and no rewards left"
+msgstr "스테이킹도 남은 보상도 없어요"
+
+#: static/js/optins.js:26
+msgid "still holds a stake or unclaimed rewards"
+msgstr "아직 스테이크나 청구 가능한 보상이 있어요"
+
+#: static/js/optins.js:28
+msgid "ASA Stats cannot yet tell whether something is held in it"
+msgstr "보관된 것이 있는지 ASA Stats에서 아직 알 수 없어요"
+
+#: static/js/optins.js:30
+msgid "not an app ASA Stats knows"
+msgstr "ASA Stats에서 알지 못하는 앱이에요"
+
+#: static/js/optins.js:32
+msgid "the node did not say whether the app still exists"
+msgstr "앱이 아직 존재하는지 노드가 알려 주지 않았어요"
+
+#: static/js/optins.js:60
 msgid "Deleted app"
 msgstr "삭제된 앱"
 
-#: static/js/optins.js:44
+#: static/js/optins.js:60
 msgid "Unknown app"
 msgstr "알 수 없는 앱"
 
-#: static/js/optins.js:68
+#: static/js/optins.js:84
 msgid "%(apps)s app, %(minimum)s locked"
 msgid_plural "%(apps)s apps, %(minimum)s locked"
 msgstr[0] "앱 %(apps)s개, %(minimum)s 묶임"
 
-#: static/js/optins.js:72
+#: static/js/optins.js:88
 #, javascript-format
 msgid "%s can be recovered"
 msgstr "회수 가능: %s"

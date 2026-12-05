@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 09:59+0000\n"
+"POT-Creation-Date: 2026-12-05 10:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -7435,6 +7435,10 @@ msgstr ""
 msgid "Apps this address has opted in to, and the ALGO each opt-in locks."
 msgstr ""
 "Bu adresin opt-in yaptığı uygulamalar ve her opt-in'in kilitlediği ALGO."
+
+#: templates/snippets/optins.html:22
+msgid "can be left"
+msgstr "çıkılabilir"
 
 #: templates/snippets/show_more.html:27
 #, python-format

@@ -84,6 +84,21 @@ describe("optins.js", () => {
     expect(Optins.label(UNKNOWN)).toBe("Unknown app");
   });
 
+  test("shows the engine's why sentence translated, an unknown one as sent", () => {
+    const original = global.gettext;
+    const shared = window.Optins;
+    global.gettext = (text) => "hr: " + text;
+    jest.isolateModules(() => require("../static/js/optins.js"));
+    const translated = window.Optins;
+    global.gettext = original;
+    window.Optins = shared;
+    const section = page();
+    translated.fill(section, single([YIELDLY, DELETED]), { apps: 0, minimum: 0, recoverable: 0 });
+    const whys = section.querySelectorAll("[data-optin-why]");
+    expect(whys[0].textContent).toBe("hr: nothing staked and no rewards left");
+    expect(whys[1].textContent).toBe("gone");
+  });
+
   test("lists one address's opt-ins with the totals", async () => {
     global.fetch = jest.fn(() => answer(single([YIELDLY, DELETED, UNKNOWN])));
     const section = page();

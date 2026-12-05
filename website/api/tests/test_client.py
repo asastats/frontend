@@ -14,6 +14,7 @@ from api.client import (
     asset_holders,
     asset_staking,
     asset_supply,
+    asset_value,
     download_export,
     engine_request,
     export_status,
@@ -212,6 +213,17 @@ class TestApiClientFunctions:
         assert asset_supply(386192725) == {"total": 1}
         mocked_request.assert_called_once_with(
             "GET", "/api/v2/internal/assets/386192725/supply/"
+        )
+
+    # # asset_value
+    def test_api_client_asset_value_functionality(self, mocker):
+        mocked_request = mocker.patch("api.client._request")
+        mocked_request.return_value.json.return_value = {"value": 2.5}
+        assert asset_value("386192725", "1000000") == {"value": 2.5}
+        mocked_request.assert_called_once_with(
+            "GET",
+            "/api/v2/internal/assets/386192725/value/",
+            params={"amount": 1000000},
         )
 
     # # asset_staking

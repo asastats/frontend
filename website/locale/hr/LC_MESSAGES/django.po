@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 09:59+0000\n"
+"POT-Creation-Date: 2026-12-05 10:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2350,7 +2350,7 @@ msgstr "%(total)s %(code)s po %(price)s %(code)s/ALGO"
 
 #: templates/address_dynamic.html:99
 msgid "Everything this address holds."
-msgstr "Sve što ova adresa drži."
+msgstr "Sve što ova adresa sadrži."
 
 #: templates/address_dynamic.html:106
 #, python-format
@@ -7466,6 +7466,10 @@ msgid "Apps this address has opted in to, and the ALGO each opt-in locks."
 msgstr ""
 "Aplikacije u koje je ova adresa uključena (opt-in) i ALGO koji svaki opt-in "
 "zaključava."
+
+#: templates/snippets/optins.html:22
+msgid "can be left"
+msgstr "može se odjaviti"
 
 #: templates/snippets/show_more.html:27
 #, python-format

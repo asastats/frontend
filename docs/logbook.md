@@ -9086,3 +9086,13 @@ name, the Include/Exclude aria-label) map them to `gettext` strings at the momen
 (an asset unit) passes through. The table is written twice, once per script, because each page loads only one of
 them and each Jest suite loads its script alone. The four category names reuse each language's template
 translations; "Others" is new.
+
+## website/static/js/optins.js, static/js/dynamic.js, templates/snippets/optins.html - English left on the address page (2026-12-05)
+
+From the second Croatian review (`corrections/croatian-corrections2.md` in the workspace). The "Applications"
+rows showed the engine's `why` in English (`core/optins.py` `WHY_*`, six fixed sentences): `optins.js` now maps
+them to `gettext` strings where they are shown, the same display-side route as the chart labels above, so the
+engine, its API and the deploy order are untouched; an unknown sentence passes through as sent. A new engine
+`WHY_*` needs a row in the `WHY` table. The row's "can be left" badge was not marked; now it is. The dynamic
+design's NFT lines ("Last purchase on …") appended a literal `" ago"` to `timeEntry`; now `gettext("%s ago")`
+(the classic design's "%s ago on " carries the market name and does not fit there).

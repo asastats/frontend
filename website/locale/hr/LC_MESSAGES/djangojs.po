@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:20+0000\n"
+"POT-Creation-Date: 2026-12-05 10:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -126,7 +126,7 @@ msgstr "Ukupno"
 msgid "Loading…"
 msgstr "Učitavanje…"
 
-#: static/js/byaddress.js:264 static/js/optins.js:149
+#: static/js/byaddress.js:264 static/js/optins.js:165
 msgid "The first %(count)s addresses of %(total)s."
 msgstr "Prvih %(count)s adresa od %(total)s."
 
@@ -295,7 +295,7 @@ msgstr "Raspodjela"
 
 #: static/js/dynamic.js:47
 msgid "Top assets"
-msgstr "Najveći tokeni"
+msgstr "Najvrjedniji tokeni"
 
 #: static/js/dynamic.js:48
 msgid "Assets by value"
@@ -322,6 +322,11 @@ msgstr "Isključi %s"
 #: static/js/dynamic.js:510
 msgid "Nothing to chart for this address yet."
 msgstr "Za ovu adresu još nema ničega za grafikon."
+
+#: static/js/dynamic.js:644
+#, javascript-format
+msgid "%s ago"
+msgstr "prije %s"
 
 #: static/js/emails.js:41
 msgid "Are you sure you want to remove the selected email address?"
@@ -475,22 +480,46 @@ msgstr "Previše zahtjeva, pokušaj ponovno za minutu."
 msgid "Unavailable right now, try again later."
 msgstr "Trenutno nije dostupno, pokušaj ponovno kasnije."
 
-#: static/js/optins.js:44
+#: static/js/optins.js:23
+msgid "the app no longer exists, so nothing can be held in it"
+msgstr "aplikacija više ne postoji, pa u njoj ništa ne može biti"
+
+#: static/js/optins.js:25
+msgid "nothing staked and no rewards left"
+msgstr "ništa u stakingu i nema preostalih nagrada"
+
+#: static/js/optins.js:26
+msgid "still holds a stake or unclaimed rewards"
+msgstr "još ima sredstva u stakingu ili nagrade za preuzimanje"
+
+#: static/js/optins.js:28
+msgid "ASA Stats cannot yet tell whether something is held in it"
+msgstr "ASA Stats još ne može utvrditi ima li u njoj nečega"
+
+#: static/js/optins.js:30
+msgid "not an app ASA Stats knows"
+msgstr "aplikacija koju ASA Stats ne poznaje"
+
+#: static/js/optins.js:32
+msgid "the node did not say whether the app still exists"
+msgstr "čvor nije javio postoji li aplikacija još"
+
+#: static/js/optins.js:60
 msgid "Deleted app"
 msgstr "Izbrisana aplikacija"
 
-#: static/js/optins.js:44
+#: static/js/optins.js:60
 msgid "Unknown app"
 msgstr "Nepoznata aplikacija"
 
-#: static/js/optins.js:68
+#: static/js/optins.js:84
 msgid "%(apps)s app, %(minimum)s locked"
 msgid_plural "%(apps)s apps, %(minimum)s locked"
 msgstr[0] "%(apps)s aplikacija, zaključano %(minimum)s"
 msgstr[1] "%(apps)s aplikacije, zaključano %(minimum)s"
 msgstr[2] "%(apps)s aplikacija, zaključano %(minimum)s"
 
-#: static/js/optins.js:72
+#: static/js/optins.js:88
 #, javascript-format
 msgid "%s can be recovered"
 msgstr "%s se može vratiti"
@@ -633,11 +662,11 @@ msgstr "Nije bilo moguće učitati stavke kolekcija; pritisni za ponovni pokuša
 
 #: static/js/toolbar.js:875
 msgid "Everything this address holds, except the NFTs."
-msgstr "Sve što ova adresa drži, osim NFT-ova."
+msgstr "Sve što ova adresa sadrži, osim NFT-ova."
 
 #: static/js/toolbar.js:876
 msgid "Everything this address holds."
-msgstr "Sve što ova adresa drži."
+msgstr "Sve što ova adresa sadrži."
 
 #: static/js/toolbar.js:921
 msgid "Showing %(shown)s %(currency)s of %(whole)s %(currency)s"

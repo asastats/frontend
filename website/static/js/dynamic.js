@@ -641,7 +641,7 @@
         if (!isFinite(at)) return;
         element.textContent =
           typeof window.timeEntry === "function"
-            ? window.timeEntry(now - at) + " ago"
+            ? interpolate(gettext("%s ago"), [window.timeEntry(now - at)])
             : new Date(at * 1000).toLocaleDateString();
       }
     );

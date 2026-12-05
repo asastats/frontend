@@ -17,6 +17,22 @@
     error: gettext("Unavailable right now, try again later."),
   };
 
+  /** The engine's `why` sentences (core/optins.py WHY_*), translated where shown. */
+  var WHY = {
+    "the app no longer exists, so nothing can be held in it": gettext(
+      "the app no longer exists, so nothing can be held in it"
+    ),
+    "nothing staked and no rewards left": gettext("nothing staked and no rewards left"),
+    "still holds a stake or unclaimed rewards": gettext("still holds a stake or unclaimed rewards"),
+    "ASA Stats cannot yet tell whether something is held in it": gettext(
+      "ASA Stats cannot yet tell whether something is held in it"
+    ),
+    "not an app ASA Stats knows": gettext("not an app ASA Stats knows"),
+    "the node did not say whether the app still exists": gettext(
+      "the node did not say whether the app still exists"
+    ),
+  };
+
   /**
    * @param {number} micro - microALGO.
    * @returns {string} ALGO with up to three decimals.
@@ -53,7 +69,7 @@
     var node = section.querySelector("#optins-row").content.firstElementChild.cloneNode(true);
     node.querySelector("[data-optin-name]").textContent = label(app);
     node.querySelector("[data-optin-id]").textContent = "#" + app.id;
-    node.querySelector("[data-optin-why]").textContent = app.why || "";
+    node.querySelector("[data-optin-why]").textContent = WHY[app.why] || app.why || "";
     node.querySelector("[data-optin-leavable]").hidden = !app.action;
     node.querySelector("[data-optin-minimum]").textContent = algo(app.minimum);
     return node;
