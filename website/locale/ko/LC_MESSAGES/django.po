@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 11:13+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2326,14 +2326,29 @@ msgstr "%(explorer)s에서 주소 열기"
 
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
-msgid "Process and show historic data for address(es)"
-msgstr "주소의 과거 데이터 처리 및 표시"
+msgid "Process and show historic data for the addresses on this page"
+msgstr "이 페이지 주소의 과거 데이터 처리 및 표시"
 
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
 #: templates/index.html:110
 msgid "Historic data"
 msgstr "과거 데이터"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Profit and loss report is ready"
+msgstr "손익 보고서가 준비됐어요"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Your profit and loss report is being processed"
+msgstr "손익 보고서를 처리하고 있어요"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Profit and loss for the addresses on this page"
+msgstr "이 페이지 주소의 손익"
 
 #: templates/address.html:130 templates/address.html:146
 #: templates/address_dynamic.html:130 templates/address_dynamic.html:146
@@ -2753,7 +2768,7 @@ msgstr "개발자"
 
 #: templates/base.html:180
 msgid "Desk display"
-msgstr "데스크 디스플레이"
+msgstr "책상용 디스플레이"
 
 #: templates/base.html:186
 msgid "Token"
@@ -3443,7 +3458,7 @@ msgstr ""
 
 #: templates/desk_display.html:3 templates/desk_display.html:8
 msgid "A desk display"
-msgstr "데스크 디스플레이"
+msgstr "책상용 디스플레이"
 
 #: templates/desk_display.html:4
 msgid ""
@@ -3602,13 +3617,11 @@ msgstr "포트폴리오 가치"
 msgid ""
 "Ask for an address, a bundle or an NFD name. The values sit in <code>total</"
 "code>: <code>total</code> in ALGO and <code>totalusdc</code> in USDC:"
-msgstr ""
-"주소, 주소 그룹 또는 NFD 이름을 요청하세요. 값은 <code>total</code>에 있어"
-"요. <code>total</code>는 ALGO 기준, <code>totalusdc</code>는 USDC 기준이에요:"
+msgstr "주소, 주소 그룹 또는 NFD 이름을 요청하세요. 값은 <code>total</code>에 있어요. <code>total</code>은 ALGO 기준, <code>totalusdc</code>는 USDC 기준이에요:"
 
 #: templates/desk_display.html:50
 msgid "https://www.asastats.com/api/v2/yourname.algo/"
-msgstr "https://www.asastats.com/api/v2/yourname.algo/"
+msgstr "https://www.asastats.com/api/v2/naeireum.algo/"
 
 #: templates/desk_display.html:51
 msgid ""
@@ -3969,9 +3982,7 @@ msgstr "ASASTATS 토큰은 어디에 쓰이나요?"
 #: templates/faq.html:37
 msgid ""
 "ASASTATS (Asset ID: 393537671) is the platform’s utility token. It’s used to:"
-msgstr ""
-"ASASTATS(에셋 ID: 393537671)는 플랫폼의 유틸리티 토큰이에요. 이런 용도로 쓰여"
-"요:"
+msgstr "ASASTATS(토큰 ID: 393537671)는 플랫폼의 유틸리티 토큰이에요. 이런 용도로 쓰여요:"
 
 #: templates/faq.html:39
 msgid "Pay for subscriptions"
@@ -4069,7 +4080,7 @@ msgstr ""
 
 #: templates/faq.html:70
 msgid "Can I build a desk display?"
-msgstr "데스크 디스플레이를 만들 수 있나요?"
+msgstr "책상용 디스플레이를 만들 수 있나요?"
 
 #: templates/faq.html:71
 #, python-format
@@ -4079,12 +4090,7 @@ msgid ""
 "price endpoints</strong>, with no key. Community member @dragmz has already "
 "built firmware for one. See the <a href=\"%(url1)s\" title=\"How to build a "
 "desk display\">desk display how-to</a>."
-msgstr ""
-"네. 작은 Wi-Fi 화면에서 구독자와 DAO 거버너는 API로 포트폴리오 가치를, 누구"
-"나 키 없이 <strong>무료 가격 엔드포인트</strong>로 토큰 가격을 보여줄 수 있어"
-"요. 커뮤니티 회원 @dragmz가 이미 펌웨어를 만들었어요. <a href=\"%(url1)s\" "
-"title=\"데스크 디스플레이 만드는 법\">데스크 디스플레이 사용법</a>을 참고하세"
-"요."
+msgstr "네. 작은 Wi-Fi 화면에서 구독자와 DAO 거버너는 API로 포트폴리오 가치를, 누구나 키 없이 <strong>무료 가격 엔드포인트</strong>로 토큰 가격을 보여줄 수 있어요. 커뮤니티 회원 @dragmz가 이미 펌웨어를 만들었어요. <a href=\"%(url1)s\" title=\"책상용 디스플레이 만드는 법\">책상용 디스플레이 사용법</a>을 참고하세요."
 
 #: templates/faq.html:74
 msgid "How do I get an API key?"
@@ -4331,10 +4337,7 @@ msgid ""
 "Build a <strong>desk display</strong> that shows prices from the free "
 "endpoints, or your portfolio's value with API access: see the <a "
 "class=\"link\" href=\"%(url1)s\">how-to</a>"
-msgstr ""
-"무료 엔드포인트의 가격이나 API 접근이 있으면 포트폴리오 가치를 보여주는 "
-"<strong>데스크 디스플레이</strong>를 만들어 보세요: <a class=\"link\" "
-"href=\"%(url1)s\">사용법</a> 보기"
+msgstr "무료 엔드포인트의 가격이나 API 접근이 있으면 포트폴리오 가치를 보여주는 <strong>책상용 디스플레이</strong>를 만들어 보세요: <a class=\"link\" href=\"%(url1)s\">사용법</a> 보기"
 
 #: templates/features.html:45
 msgid ""
@@ -4970,15 +4973,13 @@ msgstr ""
 #: templates/holders.html:4
 #, python-format
 msgid "Top holders of asset %(asset_id)s - %(name)s"
-msgstr "에셋 %(asset_id)s 상위 보유자 - %(name)s"
+msgstr "토큰 %(asset_id)s 상위 보유자 - %(name)s"
 
 #: templates/holders.html:5
 msgid ""
 "The largest holders of an Algorand asset, counting what each holds in pools, "
 "farms, staking and lending."
-msgstr ""
-"Algorand 에셋의 최대 보유자. 각자 풀, 팜, 스테이킹, 대출에 보유한 양도 포함해"
-"요."
+msgstr "Algorand 토큰의 최대 보유자. 각자 풀, 팜, 스테이킹, 대출에 보유한 양도 포함해요."
 
 #: templates/holders.html:17 templates/snippets/asas/meta.html:42
 #: templates/snippets/dynamic/asset.html:121
@@ -5038,9 +5039,7 @@ msgid ""
 "These accounts are not ranked. What they hold counts for the accounts behind "
 "them, in the table above. The reserve is the asset's own and is not in "
 "circulation."
-msgstr ""
-"이 계정들은 순위에 넣지 않아요. 이들이 보유한 양은 위 표에서 뒤에 있는 계정"
-"의 몫으로 집계돼요. 리저브는 에셋 자체의 것이며 유통되지 않아요."
+msgstr "이 계정들은 순위에 넣지 않아요. 이들이 보유한 양은 위 표에서 뒤에 있는 계정의 몫으로 집계돼요. 리저브는 토큰 자체의 것이며 유통되지 않아요."
 
 #: templates/holders.html:64
 msgid "Stakers"
@@ -5067,9 +5066,7 @@ msgstr "프로필 열기 →"
 msgid ""
 "To use the rest of the site, add and authorise your subscription address on "
 "the <a class=\"link\" href=\"%(profile_url)s\">profile page</a>."
-msgstr ""
-"사이트의 나머지 기능을 사용하려면 <a class=\"link\" href=\"%(profile_url)s\">"
-"프로필 페이지</a>에서 구독 주소를 추가하고 인증해 주세요."
+msgstr "사이트의 나머지 기능을 사용하려면 <a class=\"link\" href=\"%(profile_url)s\">프로필 페이지</a>에서 구독 주소를 추가하고 소유 인증을 해 주세요."
 
 #: templates/home.html:61
 msgid "Bundles"
@@ -5823,12 +5820,12 @@ msgstr "구독 주소"
 
 #: templates/profile.html:70
 msgid "Authorized"
-msgstr "인증됨"
+msgstr "소유 인증됨"
 
 #: templates/profile.html:71
 #, python-format
 msgid "Address authorization transaction in %(explorer)s"
-msgstr "%(explorer)s의 주소 인증 트랜잭션"
+msgstr "%(explorer)s의 주소 소유 인증 트랜잭션"
 
 #: templates/profile.html:71
 msgid "view transaction"
@@ -5836,11 +5833,11 @@ msgstr "트랜잭션 보기"
 
 #: templates/profile.html:75
 msgid "Not authorized"
-msgstr "미인증"
+msgstr "소유 미인증"
 
 #: templates/profile.html:76
 msgid "Authorize"
-msgstr "인증"
+msgstr "소유 인증"
 
 #: templates/profile.html:81
 msgid "Permission"
@@ -5899,7 +5896,7 @@ msgstr "현재 등급"
 
 #: templates/profile_account.html:37
 msgid "Your tier follows the ASA Stats token held by your authorized address."
-msgstr "등급은 인증된 주소가 보유한 ASA Stats 토큰에 따라 정해져요."
+msgstr "등급은 소유 인증된 주소가 보유한 ASA Stats 토큰에 따라 정해져요."
 
 #: templates/profile_account.html:38
 msgid "See what each tier includes"
@@ -6098,14 +6095,12 @@ msgstr "키 만들기"
 #: templates/profile_api.html:138
 #, python-format
 msgid ""
-"You hold the %(limit)s key your subscription allows. Revoke it to create "
-"another."
+"You hold %(limit)s key, the most your subscription allows. Revoke it to "
+"create another."
 msgid_plural ""
 "You hold all %(limit)s keys your subscription allows. Revoke one to create "
 "another."
-msgstr[0] ""
-"구독으로 쓸 수 있는 키 %(limit)s개를 모두 보유하고 있어요. 새 키를 만들려면 "
-"하나를 폐기해 주세요."
+msgstr[0] "구독으로 쓸 수 있는 최대 개수인 키 %(limit)s개를 보유하고 있어요. 새 키를 만들려면 하나를 폐기해 주세요."
 
 #: templates/profile_api.html:142
 #, python-format
@@ -6192,24 +6187,22 @@ msgstr ""
 
 #: templates/profile_authorize.html:18
 msgid "Authorize user address"
-msgstr "사용자 주소 인증"
+msgstr "사용자 주소 소유 인증"
 
 #: templates/profile_authorize.html:19
 msgid ""
 "Authorize your public Algorand address by connecting your wallet, or with a "
 "manual 0 ALGO transaction, to receive your permission value from the ASA "
 "Stats Permission dApp."
-msgstr ""
-"지갑을 연결하거나 수동 0 ALGO 트랜잭션으로 공개 Algorand 주소를 인증하면 ASA "
-"Stats Permission dApp에서 퍼미션 값을 받을 수 있어요."
+msgstr "지갑을 연결하거나 수동 0 ALGO 트랜잭션으로 공개 Algorand 주소를 소유 인증하면 ASA Stats Permission dApp에서 퍼미션 값을 받을 수 있어요."
 
 #: templates/profile_authorize.html:21
 msgid "Algorand/EVM address authorization"
-msgstr "Algorand/EVM 주소 인증"
+msgstr "Algorand/EVM 주소 소유 인증"
 
 #: templates/profile_authorize.html:29
 msgid "Address to authorize"
-msgstr "인증할 주소"
+msgstr "소유 인증할 주소"
 
 #: templates/profile_authorize.html:36
 msgid ""
@@ -6217,10 +6210,7 @@ msgid ""
 "Permission dApp reads your token holding and sets your tier. Connect the "
 "wallet below, or use the manual transaction if your wallet cannot connect "
 "here."
-msgstr ""
-"인증은 주소가 내 것임을 증명해요. 인증되면 ASA Stats Permission dApp이 토큰 "
-"보유량을 읽고 등급을 정해요. 아래에서 지갑을 연결하거나, 여기서 지갑을 연결"
-"할 수 없다면 수동 트랜잭션을 사용해 주세요."
+msgstr "소유 인증은 주소가 내 것임을 증명해요. 인증되면 ASA Stats Permission dApp이 토큰 보유량을 읽고 등급을 정해요. 아래에서 지갑을 연결하거나, 여기서 지갑을 연결할 수 없다면 수동 트랜잭션을 사용해 주세요."
 
 #: templates/profile_authorize.html:50
 msgid "Connect a wallet"
@@ -6228,7 +6218,7 @@ msgstr "지갑 연결"
 
 #: templates/profile_authorize.html:67
 msgid "Authorize with a manual transaction instead"
-msgstr "대신 수동 트랜잭션으로 인증"
+msgstr "대신 수동 트랜잭션으로 소유 인증"
 
 #: templates/profile_authorize.html:72
 msgid ""
@@ -6275,7 +6265,7 @@ msgstr "블록체인에서 트랜잭션이 확정되면 클릭해 주세요."
 
 #: templates/profile_authorize.html:113
 msgid "Authorize&nbsp;address"
-msgstr "주소&nbsp;인증"
+msgstr "주소&nbsp;소유 인증"
 
 #: templates/profile_link_address.html:21
 #: templates/profile_link_address.html:24
@@ -6613,7 +6603,7 @@ msgstr "손익 계산 방법"
 
 #: templates/sitemap.html:38
 msgid "Desk display how-to"
-msgstr "데스크 디스플레이 사용법"
+msgstr "책상용 디스플레이 사용법"
 
 #: templates/sitemap.html:42
 msgid "Terms of Use"
@@ -6670,7 +6660,7 @@ msgstr "토큰 숨기기"
 
 #: templates/snippets/asas/meta.html:22
 msgid "Asset id"
-msgstr "에셋 ID"
+msgstr "토큰 ID"
 
 #: templates/snippets/asas/meta.html:28 templates/snippets/dynamic/nft.html:49
 #: templates/snippets/nfts/item.html:23 templates/snippets/nonval.html:26
@@ -6681,7 +6671,7 @@ msgstr "%(explorer)s에서 보기"
 #: templates/snippets/asas/meta.html:28 templates/snippets/dynamic/nft.html:49
 #: templates/snippets/nfts/item.html:23 templates/snippets/nonval.html:26
 msgid "Copy asset id"
-msgstr "에셋 ID 복사"
+msgstr "토큰 ID 복사"
 
 #: templates/snippets/asas/meta.html:31
 msgid "Unit name"
@@ -6793,12 +6783,12 @@ msgstr "이 섹션 맨 위에 고정: %(unit)s"
 
 #: templates/snippets/dynamic/asset.html:109
 msgid "Asset ID"
-msgstr "에셋 ID"
+msgstr "토큰 ID"
 
 #: templates/snippets/dynamic/asset.html:109
 #, python-format
 msgid "Open asset %(id)s in the explorer"
-msgstr "탐색기에서 에셋 %(id)s 열기"
+msgstr "탐색기에서 토큰 %(id)s 열기"
 
 #: templates/snippets/dynamic/asset.html:110
 msgid "Price"
@@ -7081,17 +7071,17 @@ msgstr "보고한 마켓이 없어요"
 
 #: templates/snippets/dynamic/nft.html:94
 msgid "claim"
-msgstr "받기"
+msgstr "수령"
 
 #: templates/snippets/dynamic/nft.html:94 templates/snippets/nfts/item.html:46
 #, python-format
 msgid "Claim the NFT from your %(market)s offer wallet"
-msgstr "%(market)s 오퍼 지갑에서 NFT 받기"
+msgstr "%(market)s 오퍼 지갑에서 NFT 수령"
 
 #: templates/snippets/dynamic/nft.html:94
 #, python-format
 msgid "claim on %(market)s"
-msgstr "%(market)s에서 받기"
+msgstr "%(market)s에서 수령"
 
 #: templates/snippets/dynamic/nft.html:97
 msgid "accepted offer"
@@ -7262,12 +7252,16 @@ msgstr "다른 체인 (EVM)"
 msgid ""
 "Connect an Ethereum-compatible wallet and prove control by signing a "
 "message. Nothing is sent on-chain and there is no fee."
-msgstr "이더리움 호환 지갑을 연결하고 메시지에 서명해 소유자임을 증명해요. 블록체인에는 아무것도 전송되지 않고 수수료도 없어요."
+msgstr ""
+"이더리움 호환 지갑을 연결하고 메시지에 서명해 소유자임을 증명해요. 블록체인에"
+"는 아무것도 전송되지 않고 수수료도 없어요."
 
 #: templates/snippets/evm_signing.html:14
 msgid ""
 "No EVM wallet found. Install a browser wallet, or configure WalletConnect."
-msgstr "EVM 지갑을 찾을 수 없어요. 브라우저 지갑을 설치하거나 WalletConnect를 설정해 주세요."
+msgstr ""
+"EVM 지갑을 찾을 수 없어요. 브라우저 지갑을 설치하거나 WalletConnect를 설정해 "
+"주세요."
 
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
@@ -7377,7 +7371,7 @@ msgstr "추정 가치"
 #: templates/snippets/nfts/item.html:46
 #, python-format
 msgid "Claim on %(market)s"
-msgstr "%(market)s에서 받기"
+msgstr "%(market)s에서 수령"
 
 #: templates/snippets/nfts/item.html:50
 msgid "Escrowed by"
@@ -7622,11 +7616,11 @@ msgstr "계정 없음"
 
 #: templates/snippets/wallet_cards.html:35
 msgid "Select the account to authorize"
-msgstr "인증할 계정 선택"
+msgstr "소유 인증할 계정 선택"
 
 #: templates/snippets/wallet_cards.html:40
 msgid "Authorize address"
-msgstr "주소 인증"
+msgstr "주소 소유 인증"
 
 #: templates/snippets/wallet_cards.html:45
 #: templates/snippets/wallet_signing.html:60
@@ -7665,7 +7659,7 @@ msgstr "토큰 추가"
 
 #: templates/snippets/watchlist.html:13
 msgid "Add: name, unit or asset ID"
-msgstr "추가: 이름, 단위 또는 에셋 ID"
+msgstr "추가: 이름, 단위 또는 토큰 ID"
 
 #: templates/snippets/watchlist.html:29
 msgid "Alert me"
@@ -8178,7 +8172,7 @@ msgstr "과거 데이터 위젯: 단일 주소"
 msgid ""
 "Profit and loss widget: single address, periods, ALGO view, drill-down, "
 "winners and losers"
-msgstr "손익 위젯: 단일 주소, 기간, ALGO 보기, 상세 분석, 수익 및 손실 종목"
+msgstr "손익 위젯: 단일 주소, 기간, ALGO 보기, 상세 분석, 수익이 큰 토큰과 손실이 큰 토큰"
 
 #: templates/subscriptions.html:132 templates/subscriptions.html:178
 #: templates/subscriptions.html:227
@@ -8367,9 +8361,7 @@ msgid ""
 "From %(start)s, an address you have authorized on your profile gets the same "
 "permission as a subscription while it holds the amounts below. Nothing is "
 "locked."
-msgstr ""
-"%(start)s부터 프로필에서 인증한 주소가 아래 수량을 보유하는 동안 구독과 같은 "
-"퍼미션을 받아요. 아무것도 잠기지 않아요."
+msgstr "%(start)s부터 프로필에서 소유 인증한 주소가 아래 수량을 보유하는 동안 구독과 같은 퍼미션을 받아요. 아무것도 잠기지 않아요."
 
 #: templates/subscriptions.html:264
 msgid "Permission equal to"
@@ -8661,7 +8653,7 @@ msgstr "토큰 이름"
 
 #: templates/tokenomics.html:21
 msgid "<strong>Asset ID</strong>: 393537671"
-msgstr "<strong>에셋 ID</strong>: 393537671"
+msgstr "<strong>토큰 ID</strong>: 393537671"
 
 #: templates/tokenomics.html:22
 msgid "<strong>Total Supply</strong>: 1,000,000,000 (fixed, non-mintable)"
@@ -9128,11 +9120,11 @@ msgstr "구독 등급에 맞도록 주소 그룹 이름 수나 크기를 줄여 
 
 #: utils/constants/users.py:122
 msgid "Address is authorized!"
-msgstr "주소가 인증됐어요!"
+msgstr "주소 소유 인증이 완료됐어요!"
 
 #: utils/constants/users.py:124
 msgid "Authorization transaction to our escrow not found!"
-msgstr "에스크로로 보낸 인증 트랜잭션을 찾을 수 없어요!"
+msgstr "에스크로로 보낸 소유 인증 트랜잭션을 찾을 수 없어요!"
 
 #: utils/constants/users.py:127
 msgid "The name is a reserved system URL"
@@ -9231,7 +9223,7 @@ msgstr "기본 주소는 로그인할 수 있는 상태로 유지해야 해요"
 
 #: walletauth/management_views.py:52
 msgid "No primary address to authorize with"
-msgstr "인증에 사용할 기본 주소가 없어요"
+msgstr "소유 인증에 사용할 기본 주소가 없어요"
 
 #: walletauth/views.py:82
 msgid "Address does not match your profile address"

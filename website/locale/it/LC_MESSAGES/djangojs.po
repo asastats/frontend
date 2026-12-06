@@ -676,11 +676,11 @@ msgstr "Piattaforme"
 
 #: static/js/toolbar.js:1257
 msgid "↓ Desc"
-msgstr "↓ Decr"
+msgstr "↓ Decresc."
 
 #: static/js/toolbar.js:1257
 msgid "↑ Asc"
-msgstr "↑ Cresc"
+msgstr "↑ Cresc."
 
 #: static/js/toolbar.js:1275
 msgid "Showing %(shown)s of %(total)s venue."

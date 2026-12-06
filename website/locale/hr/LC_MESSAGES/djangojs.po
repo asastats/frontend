@@ -37,7 +37,7 @@ msgstr "DeFi"
 
 #: static/js/address.js:789 static/js/dynamic.js:297
 msgid "Stable & wrapped"
-msgstr "Stabilni i omotani"
+msgstr "Stabilni i wrapped tokeni"
 
 #: static/js/address.js:790 static/js/dynamic.js:298
 msgid "Others"
@@ -307,7 +307,7 @@ msgstr "NFT kolekcije"
 
 #: static/js/dynamic.js:50
 msgid "NFT floor value"
-msgstr "Najniža vrijednost NFT-ova"
+msgstr "Najniža cijena NFT-ova"
 
 #: static/js/dynamic.js:395
 #, javascript-format
@@ -502,7 +502,7 @@ msgstr "aplikacija koju ASA Stats ne poznaje"
 
 #: static/js/optins.js:32
 msgid "the node did not say whether the app still exists"
-msgstr "čvor nije javio postoji li aplikacija još"
+msgstr "čvor nije javio postoji li aplikacija i dalje"
 
 #: static/js/optins.js:60
 msgid "Deleted app"
@@ -552,14 +552,12 @@ msgstr "U ovom razdoblju nema dovoljno promjena cijene za crtanje."
 #: static/js/pricechart.js:229
 msgid ""
 "Thin market: the price changed in %(count)s of the last %(buckets)s hours."
-msgstr ""
-"Slabo tržište: cijena se promijenila u %(count)s od zadnjih %(buckets)s sati."
+msgstr "Plitko tržište: cijena se promijenila u %(count)s od zadnjih %(buckets)s sati."
 
 #: static/js/pricechart.js:230
 msgid ""
 "Thin market: the price changed in %(count)s of the last %(buckets)s days."
-msgstr ""
-"Slabo tržište: cijena se promijenila u %(count)s od zadnjih %(buckets)s dana."
+msgstr "Plitko tržište: cijena se promijenila u %(count)s od zadnjih %(buckets)s dana."
 
 #: static/js/showmore.js:115 static/js/toolbar.js:715
 #, javascript-format

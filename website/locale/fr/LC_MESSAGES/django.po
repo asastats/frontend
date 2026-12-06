@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 11:13+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -205,11 +205,11 @@ msgstr "Ce qu'est ce token"
 
 #: assetfeedback/models.py:14
 msgid "I know of no market for it"
-msgstr "Je ne connais aucun marché pour lui"
+msgstr "Je ne connais aucun marché pour ce token"
 
 #: assetfeedback/models.py:15
 msgid "Where it can be staked or farmed"
-msgstr "Où il peut être staké ou farmé"
+msgstr "Où le placer en staking ou en farm"
 
 #: assetfeedback/models.py:16 templates/holders.html:38
 msgid "Other"
@@ -217,7 +217,7 @@ msgstr "Autre"
 
 #: core/appclient.py:13
 msgid "Not included in your current plan."
-msgstr "Non inclus dans ton offre actuelle."
+msgstr "Non inclus dans ta formule actuelle."
 
 #: core/context_processors.py:38 templates/account/account_inactive.html:21
 #: templates/account/email.html:80 templates/account/password_change.html:36
@@ -1429,9 +1429,7 @@ msgstr "ASA Stats - À propos"
 msgid ""
 "Real-Time Asset Tracking. Community-Governed. Built for the Algorand "
 "Ecosystem."
-msgstr ""
-"Suivi des actifs en temps réel. Gouverné par la communauté. Conçu pour "
-"l'écosystème Algorand."
+msgstr "Suivi des tokens en temps réel. Gouverné par la communauté. Conçu pour l'écosystème Algorand."
 
 #: templates/about.html:8
 msgid "About us"
@@ -1446,11 +1444,7 @@ msgid ""
 "To deliver real-time valuations and complete asset visibility for every ASA "
 "and NFT on Algorand — empowering users, developers, and investors to manage "
 "portfolios with confidence, transparency, and full data sovereignty."
-msgstr ""
-"Fournir des évaluations en temps réel et une visibilité complète sur chaque "
-"ASA et NFT d'Algorand, pour que les utilisateurs, les développeurs et les "
-"investisseurs gèrent leurs portefeuilles en toute confiance, avec "
-"transparence et une pleine souveraineté sur leurs données."
+msgstr "Fournir des évaluations en temps réel et une visibilité complète sur chaque ASA et NFT d'Algorand, pour que les utilisateurs, les développeurs et les investisseurs gèrent leurs portfolios en toute confiance, avec transparence et une pleine souveraineté sur leurs données."
 
 #: templates/about.html:16
 msgid "What We Offer"
@@ -1465,9 +1459,7 @@ msgstr ""
 msgid ""
 "✅ Comprehensive portfolio tracking across wallets, DeFi protocols, and "
 "smart contracts"
-msgstr ""
-"✅ Suivi complet du portefeuille à travers portefeuilles, protocoles DeFi et "
-"contrats intelligents"
+msgstr "✅ Suivi complet du portfolio à travers les portefeuilles, les protocoles DeFi et les contrats intelligents"
 
 #: templates/about.html:21
 msgid ""
@@ -2419,14 +2411,29 @@ msgstr "Ouvrir l'adresse dans %(explorer)s"
 
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
-msgid "Process and show historic data for address(es)"
-msgstr "Traiter et afficher les données historiques de la ou des adresses"
+msgid "Process and show historic data for the addresses on this page"
+msgstr "Traiter et afficher les données historiques des adresses de cette page"
 
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
 #: templates/index.html:110
 msgid "Historic data"
 msgstr "Données historiques"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Profit and loss report is ready"
+msgstr "Le rapport de gains et pertes est prêt"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Your profit and loss report is being processed"
+msgstr "Ton rapport de gains et pertes est en cours de traitement"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Profit and loss for the addresses on this page"
+msgstr "Gains et pertes des adresses de cette page"
 
 #: templates/address.html:130 templates/address.html:146
 #: templates/address_dynamic.html:130 templates/address_dynamic.html:146
@@ -2569,7 +2576,7 @@ msgstr "Sans emprunts"
 
 #: templates/address.html:329 templates/snippets/dynamic/toolbar.html:93
 msgid "Hide assets worth less than this, in ALGO"
-msgstr "Masquer les tokens valant moins que ceci, en ALGO"
+msgstr "Masquer les tokens valant moins de ce montant, en ALGO"
 
 #: templates/address.html:330 templates/snippets/dynamic/toolbar.html:94
 msgid "Hide under"
@@ -2579,9 +2586,7 @@ msgstr "Masquer sous"
 msgid ""
 "With live refresh, flash a row whose value moves more than this; 0 turns it "
 "off"
-msgstr ""
-"Avec l'actualisation en direct, faire clignoter une ligne dont la valeur "
-"bouge de plus que ceci ; 0 désactive"
+msgstr "Avec l'actualisation en direct, faire clignoter une ligne dont la valeur varie de plus de ce pourcentage ; 0 désactive"
 
 #: templates/address.html:335
 msgid "Flash moves over"
@@ -2593,7 +2598,7 @@ msgstr "Remonter en haut"
 
 #: templates/address_dynamic.html:59
 msgid "Portfolio value"
-msgstr "Valeur du portefeuille"
+msgstr "Valeur du portfolio"
 
 #: templates/address_dynamic.html:96
 #, python-format
@@ -2784,10 +2789,7 @@ msgid ""
 "%(name)s evaluates and presents ASA and NFT price information on the "
 "Algorand blockchain. Portfolio Tracker, API and Feature-Driven Development. "
 "Check it out."
-msgstr ""
-"%(name)s évalue et présente les prix des ASA et des NFT sur la blockchain "
-"Algorand. Suivi de portefeuille, API et développement piloté par les "
-"fonctionnalités. Jette un œil."
+msgstr "%(name)s évalue et présente les prix des ASA et des NFT sur la blockchain Algorand. Suivi de portfolio, API et développement piloté par les fonctionnalités. Jette un œil."
 
 #: templates/base.html:60
 #, python-format
@@ -2809,7 +2811,7 @@ msgstr "Menu"
 
 #: templates/base.html:138
 msgid "Portfolio tracking and analytics for the Algorand blockchain."
-msgstr "Suivi et analyse de portefeuille pour la blockchain Algorand."
+msgstr "Suivi et analyse de portfolio pour la blockchain Algorand."
 
 #: templates/base.html:147
 msgid "Footer"
@@ -2854,7 +2856,7 @@ msgstr "Développeurs"
 
 #: templates/base.html:180
 msgid "Desk display"
-msgstr "Écran de bureau"
+msgstr "Afficheur de bureau"
 
 #: templates/base.html:186
 msgid "Token"
@@ -3461,10 +3463,7 @@ msgstr "Le fichier"
 msgid ""
 "Governors: sign in to vote here with a linked seat. Any wallet can also call "
 "the Voting dApp directly; that vote counts the same."
-msgstr ""
-"Gouverneurs : connectez-vous pour voter ici avec un siège lié. N'importe "
-"quel portefeuille peut aussi appeler directement la Voting dApp ; ce vote "
-"compte de la même façon."
+msgstr "Si tu es gouverneur, connecte-toi pour voter ici avec un siège lié. N'importe quel portefeuille peut aussi appeler directement la Voting dApp ; ce vote compte de la même façon."
 
 #: templates/daovoting/session.html:45
 msgid "Totals"
@@ -3575,23 +3574,19 @@ msgstr ""
 
 #: templates/desk_display.html:3 templates/desk_display.html:8
 msgid "A desk display"
-msgstr "Un écran de bureau"
+msgstr "Un afficheur de bureau"
 
 #: templates/desk_display.html:4
 msgid ""
 "Build a small wifi display that shows your Algorand portfolio's value or an "
 "asset's price from ASA Stats."
-msgstr ""
-"Fabrique un petit écran wifi qui affiche la valeur de ton portefeuille "
-"Algorand ou le prix d'un token depuis ASA Stats."
+msgstr "Fabrique un petit écran wifi qui affiche la valeur de ton portfolio Algorand ou le prix d'un token depuis ASA Stats."
 
 #: templates/desk_display.html:9
 msgid ""
 "A small screen on your desk or shelf that shows your portfolio's value, an "
 "asset's price, or both, powered by ASA Stats."
-msgstr ""
-"Un petit écran sur ton bureau ou une étagère qui affiche la valeur de ton "
-"portefeuille, le prix d'un token, ou les deux, grâce à ASA Stats."
+msgstr "Un petit écran sur ton bureau ou une étagère qui affiche la valeur de ton portfolio, le prix d'un token, ou les deux, grâce à ASA Stats."
 
 #: templates/desk_display.html:13
 msgid "Ready-made firmware already exists"
@@ -3607,15 +3602,7 @@ msgid ""
 "rel=\"noopener\">#gadgets channel</a> of our Discord (not a member yet? <a "
 "class=\"link\" href=\"https://discord.gg/%(discord_invite)s\" "
 "target=\"_blank\" rel=\"noopener\">join here</a> first)."
-msgstr ""
-"Un membre de notre communauté, <strong>@dragmz</strong>, a créé un firmware "
-"pour ce type d'écran : il affiche la valeur de ton portefeuille. Avant "
-"d'écrire le tien, demande-le dans le <a class=\"link font-medium\" "
-"href=\"https://discord.com/channels/906917846754418770/1327626448290316371\" "
-"target=\"_blank\" rel=\"noopener\">canal #gadgets</a> de notre Discord (pas "
-"encore membre ? <a class=\"link\" href=\"https://discord.gg/"
-"%(discord_invite)s\" target=\"_blank\" rel=\"noopener\">rejoins-nous ici</a> "
-"d'abord)."
+msgstr "Un membre de notre communauté, <strong>@dragmz</strong>, a créé un firmware pour ce type d'écran : il affiche la valeur de ton portfolio. Avant d'écrire le tien, demande-le dans le <a class=\"link font-medium\" href=\"https://discord.com/channels/906917846754418770/1327626448290316371\" target=\"_blank\" rel=\"noopener\">canal #gadgets</a> de notre Discord (pas encore membre ? <a class=\"link\" href=\"https://discord.gg/%(discord_invite)s\" target=\"_blank\" rel=\"noopener\">rejoins-nous ici</a> d'abord)."
 
 #: templates/desk_display.html:18
 msgid "What you need"
@@ -3660,12 +3647,7 @@ msgid ""
 "href=\"%(url1)s\">subscribers</a> from Asastatser up and for DAO governors.</"
 "strong> Your portfolio's value is the usual choice, but an address or "
 "bundle's assets, NFTs and positions are there too."
-msgstr ""
-"<strong>Tout ce que donne l'API ASA Stats, pour les <a class=\"link\" "
-"href=\"%(url1)s\">abonnés</a> à partir d'Asastatser et pour les gouverneurs "
-"de la DAO.</strong> La valeur de ton portefeuille est le choix habituel, "
-"mais les tokens, NFT et positions d'une adresse ou d'un groupe sont aussi "
-"disponibles."
+msgstr "<strong>Tout ce que donne l'API ASA Stats, pour les <a class=\"link\" href=\"%(url1)s\">abonnés</a> à partir d'Asastatser et pour les gouverneurs de la DAO.</strong> La valeur de ton portfolio est le choix habituel, mais les tokens, NFT et positions d'une adresse ou d'un groupe sont aussi disponibles."
 
 #: templates/desk_display.html:32
 msgid "The current price"
@@ -3676,10 +3658,7 @@ msgid ""
 "No key and no account are needed. Ask for one asset, or for up to 100 "
 "separated by commas, in ALGO (<code>0</code>) or in USDC (<code>31566704</"
 "code>):"
-msgstr ""
-"Aucune clé ni aucun compte n'est nécessaire. Demande un actif, ou jusqu'à "
-"100 séparés par des virgules, en ALGO (<code>0</code>) ou en USDC "
-"(<code>31566704</code>) :"
+msgstr "Aucune clé ni aucun compte n'est nécessaire. Demande un token, ou jusqu'à 100 séparés par des virgules, en ALGO (<code>0</code>) ou en USDC (<code>31566704</code>) :"
 
 #: templates/desk_display.html:35
 msgid ""
@@ -3693,8 +3672,7 @@ msgstr ""
 msgid ""
 "The answer is a list with one object per asset. Read <code>price</code> from "
 "it:"
-msgstr ""
-"La réponse est une liste avec un objet par actif. Lis-y <code>price</code> :"
+msgstr "La réponse est une liste avec un objet par token. Lis-y <code>price</code> :"
 
 #: templates/desk_display.html:37
 msgid ""
@@ -3710,9 +3688,7 @@ msgstr ""
 msgid ""
 "An asset with no price answers <code>0</code> for both <code>price</code> "
 "and <code>confidence</code>; show a dash rather than zero."
-msgstr ""
-"Un actif sans prix renvoie <code>0</code> pour <code>price</code> et pour "
-"<code>confidence</code> ; affiche un tiret plutôt que zéro."
+msgstr "Un token sans prix renvoie <code>0</code> pour <code>price</code> et pour <code>confidence</code> ; affiche un tiret plutôt que zéro."
 
 #: templates/desk_display.html:41
 msgid "A small chart"
@@ -3734,7 +3710,7 @@ msgstr "https://www.asastats.com/api/v2/prices/393537671/daily/?quote=usd"
 
 #: templates/desk_display.html:47
 msgid "Your portfolio's value"
-msgstr "La valeur de ton portefeuille"
+msgstr "La valeur de ton portfolio"
 
 #: templates/desk_display.html:49
 msgid ""
@@ -3788,10 +3764,7 @@ msgstr ""
 msgid ""
 "Your portfolio's value changes with prices, so once every 5 or 10 minutes is "
 "enough, and it keeps well inside your subscription's API limits."
-msgstr ""
-"La valeur de ton portefeuille change avec les prix, donc une fois toutes les "
-"5 ou 10 minutes suffit, et tu restes bien en dessous des limites d'API de "
-"ton abonnement."
+msgstr "La valeur de ton portfolio change avec les prix, donc une fois toutes les 5 ou 10 minutes suffit, et tu restes bien en dessous des limites d'API de ton abonnement."
 
 #: templates/desk_display.html:60
 msgid ""
@@ -4054,12 +4027,7 @@ msgid ""
 "Standard Assets (ASAs) and NFTs. It calculates live valuations, tracks "
 "assets across wallets, DeFi platforms, and smart contracts, and supports "
 "analytics via API and mobile apps."
-msgstr ""
-"ASA Stats est un <strong>suivi de portefeuille en temps réel</strong> pour "
-"tous les Algorand Standard Assets (ASA) et NFT. Il calcule des évaluations "
-"en direct, suit les tokens à travers portefeuilles, plateformes DeFi et "
-"contrats intelligents, et permet l'analyse via l'API et les applications "
-"mobiles."
+msgstr "ASA Stats est un <strong>suivi de portfolio en temps réel</strong> pour tous les Algorand Standard Assets (ASA) et NFT. Il calcule des évaluations en direct, suit les tokens à travers les portefeuilles, les plateformes DeFi et les contrats intelligents, et permet l'analyse via l'API et les applications mobiles."
 
 #: templates/faq.html:19
 msgid "Is ASA Stats free?"
@@ -4070,10 +4038,7 @@ msgid ""
 "Yes. Basic portfolio tracking is always free — no login or wallet connection "
 "is required. Premium features are available via <strong>subscription</"
 "strong>."
-msgstr ""
-"Oui. Le suivi de portefeuille de base est toujours gratuit, sans connexion "
-"ni portefeuille à connecter. Les fonctionnalités premium sont disponibles "
-"avec un <strong>abonnement</strong>."
+msgstr "Oui. Le suivi de portfolio de base est toujours gratuit, sans connexion ni portefeuille à connecter. Les fonctionnalités premium sont disponibles avec un <strong>abonnement</strong>."
 
 #: templates/faq.html:23
 msgid "Do I need to connect my wallet?"
@@ -4111,11 +4076,7 @@ msgid ""
 "Bundles let you <strong>group multiple addresses</strong> into one portfolio "
 "view. You can create and name bundles (e.g. “My Wallets”, “NFT Treasury”) "
 "and track them as one unit. Bundle limits depend on your subscription tier."
-msgstr ""
-"Les groupes te permettent de <strong>rassembler plusieurs adresses</strong> "
-"dans une seule vue de portefeuille. Tu peux créer et nommer des groupes (p. "
-"ex. « Mes portefeuilles », « Trésor NFT ») et les suivre comme une seule "
-"unité. Le nombre de groupes dépend de ton niveau d'abonnement."
+msgstr "Les groupes te permettent de <strong>rassembler plusieurs adresses</strong> dans une seule vue de portfolio. Tu peux créer et nommer des groupes (p. ex. « Mes portefeuilles », « Trésor NFT ») et les suivre comme une seule unité. Le nombre de groupes dépend de ton niveau d'abonnement."
 
 #: templates/faq.html:33
 msgid "Token Holders"
@@ -4233,7 +4194,7 @@ msgstr ""
 
 #: templates/faq.html:70
 msgid "Can I build a desk display?"
-msgstr "Puis-je fabriquer un écran de bureau ?"
+msgstr "Puis-je fabriquer un afficheur de bureau ?"
 
 #: templates/faq.html:71
 #, python-format
@@ -4243,13 +4204,7 @@ msgid ""
 "price endpoints</strong>, with no key. Community member @dragmz has already "
 "built firmware for one. See the <a href=\"%(url1)s\" title=\"How to build a "
 "desk display\">desk display how-to</a>."
-msgstr ""
-"Oui. Un petit écran wifi peut afficher la valeur de ton portefeuille via "
-"l'API, pour les abonnés et les gouverneurs de la DAO, ou le prix d'un token "
-"grâce à nos <strong>endpoints de prix gratuits</strong>, sans clé. Un membre "
-"de la communauté, @dragmz, a déjà créé un firmware pour cela. Consulte le <a "
-"href=\"%(url1)s\" title=\"Comment fabriquer un écran de bureau\">guide de "
-"l'écran de bureau</a>."
+msgstr "Oui. Un petit écran wifi peut afficher la valeur de ton portfolio via l'API, pour les abonnés et les gouverneurs de la DAO, ou le prix d'un token grâce à nos <strong>endpoints de prix gratuits</strong>, sans clé. Un membre de la communauté, @dragmz, a déjà créé un firmware pour cela. Consulte le <a href=\"%(url1)s\" title=\"Comment fabriquer un afficheur de bureau\">guide de l'afficheur de bureau</a>."
 
 #: templates/faq.html:74
 msgid "How do I get an API key?"
@@ -4386,7 +4341,7 @@ msgstr ""
 
 #: templates/features.html:4 templates/features.html:9
 msgid "Tools for Tracking, Evaluating, and Acting on Your Algorand Portfolio"
-msgstr "Des outils pour suivre, évaluer et gérer ton portefeuille Algorand"
+msgstr "Des outils pour suivre, évaluer et gérer ton portfolio Algorand"
 
 #: templates/features.html:8
 #, python-format
@@ -4417,7 +4372,7 @@ msgstr ""
 
 #: templates/features.html:15
 msgid "Portfolio Tracker"
-msgstr "Suivi de portefeuille"
+msgstr "Suivi de portfolio"
 
 #: templates/features.html:18
 msgid "View full ASA & NFT holdings for any <strong>Algorand address</strong>"
@@ -4452,9 +4407,7 @@ msgstr "Groupes utilisateur"
 msgid ""
 "Combine multiple addresses (or .algo names) into one <strong>portfolio view</"
 "strong>"
-msgstr ""
-"Regroupe plusieurs adresses (ou noms .algo) dans une seule <strong>vue de "
-"portefeuille</strong>"
+msgstr "Regroupe plusieurs adresses (ou noms .algo) dans une seule <strong>vue de portfolio</strong>"
 
 #: templates/features.html:27
 msgid "Up to 38 bundles on the Cluster tier; free users always get 3"
@@ -4473,8 +4426,7 @@ msgstr ""
 
 #: templates/features.html:34
 msgid "Swaps, vaults and liquidity pools counted in the same portfolio"
-msgstr ""
-"Échanges, coffres et pools de liquidité comptés dans le même portefeuille"
+msgstr "Échanges, coffres et pools de liquidité comptés dans le même portfolio"
 
 #: templates/features.html:35
 msgid ""
@@ -4514,10 +4466,7 @@ msgid ""
 "Build a <strong>desk display</strong> that shows prices from the free "
 "endpoints, or your portfolio's value with API access: see the <a "
 "class=\"link\" href=\"%(url1)s\">how-to</a>"
-msgstr ""
-"Fabrique un <strong>écran de bureau</strong> qui affiche les prix des "
-"endpoints gratuits, ou la valeur de ton portefeuille avec un accès à l'API : "
-"consulte le <a class=\"link\" href=\"%(url1)s\">guide</a>"
+msgstr "Fabrique un <strong>afficheur de bureau</strong> qui affiche les prix des endpoints gratuits, ou la valeur de ton portfolio avec un accès à l'API : consulte le <a class=\"link\" href=\"%(url1)s\">guide</a>"
 
 #: templates/features.html:45
 msgid ""
@@ -4609,10 +4558,7 @@ msgstr ""
 msgid ""
 "If we miss a pool, press <strong>Missing a pool?</strong> in the asset row "
 "and tell us; accepted reports are eligible for community rewards"
-msgstr ""
-"S'il nous manque un pool, clique sur <strong>Un pool manque ?</strong> sur "
-"la ligne du token et préviens-nous ; les signalements acceptés peuvent "
-"donner droit à des récompenses de la communauté"
+msgstr "S'il nous manque un pool, clique sur <strong>Il manque un pool ?</strong> sur la ligne du token et préviens-nous ; les signalements acceptés peuvent donner droit à des récompenses de la communauté"
 
 #: templates/features.html:65
 #, python-brace-format
@@ -4875,10 +4821,7 @@ msgstr ""
 msgid ""
 "Free for everyone, remembered in your browser. From <strong>Intro</strong> "
 "up, they are saved to your account and follow you to other devices"
-msgstr ""
-"Gratuit pour tous, mémorisé dans ton navigateur. À partir d'<strong>Intro</"
-"strong>, elles sont enregistrées dans ton compte et te suivent sur tes "
-"autres appareils"
+msgstr "Gratuit pour tous, mémorisées dans ton navigateur. À partir d'<strong>Intro</strong>, elles sont enregistrées dans ton compte et te suivent sur tes autres appareils"
 
 #: templates/features.html:127
 msgid "Direct ALGO Pool Prices"
@@ -5128,11 +5071,11 @@ msgstr "En bêta / aperçu"
 
 #: templates/features.html:200
 msgid "Historical Portfolio Charts"
-msgstr "Graphiques historiques du portefeuille"
+msgstr "Graphiques historiques du portfolio"
 
 #: templates/features.html:203
 msgid "Portfolio value over time"
-msgstr "La valeur du portefeuille dans le temps"
+msgstr "La valeur du portfolio dans le temps"
 
 #: templates/features.html:204
 msgid "Rolling out as the <strong>“Historic Data” widget</strong>"
@@ -5504,12 +5447,7 @@ msgid ""
 "only if you give them, a contact and an Algorand address, so we can evaluate "
 "the asset, ask you about your report, and consider it for community rewards. "
 "We do not store your IP address with a report."
-msgstr ""
-"<strong>Si tu envoies un signalement sur un actif :</strong> ce que tu écris "
-"et, seulement si tu les indiques, un contact et une adresse Algorand, pour "
-"que nous puissions évaluer l'actif, te poser des questions sur ton "
-"signalement et l'examiner pour les récompenses de la communauté. Nous ne "
-"conservons pas ton adresse IP avec un signalement."
+msgstr "<strong>Si tu envoies un signalement sur un token :</strong> ce que tu écris et, seulement si tu les indiques, un contact et une adresse Algorand, pour que nous puissions évaluer le token, te poser des questions sur ton signalement et l'examiner pour les récompenses de la communauté. Nous ne conservons pas ton adresse IP avec un signalement."
 
 #: templates/legal/auth_privacy.html:37
 msgid ""
@@ -5615,9 +5553,7 @@ msgstr ""
 msgid ""
 "We clear the contact on an asset report when we have resolved it, and after "
 "12 months at the latest, or when you delete your account."
-msgstr ""
-"Nous effaçons le contact d'un signalement d'actif une fois celui-ci traité, "
-"et au plus tard après 12 mois, ou lorsque tu supprimes ton compte."
+msgstr "Nous effaçons le contact d'un signalement de token une fois celui-ci traité, et au plus tard après 12 mois, ou lorsque tu supprimes ton compte."
 
 #: templates/legal/auth_privacy.html:66
 msgid "Deleting your account"
@@ -5809,12 +5745,7 @@ msgid ""
 "unrealized is what the units held are worth now minus their cost. Income "
 "(rewards, airdrops, interest) is counted at its value on receipt and becomes "
 "the cost basis of those units. Costs and network fees are expenses."
-msgstr ""
-"Le gain ou la perte réalisé est ce qu'a rapporté une cession moins ce coût ; "
-"le latent est ce que valent maintenant les unités détenues moins leur coût. "
-"Les revenus (récompenses, airdrops, intérêts) sont comptés à leur valeur à "
-"la réception et deviennent le prix de revient de ces unités. Les coûts et "
-"les frais de réseau sont des dépenses."
+msgstr "Le gain ou la perte réalisé est ce qu'a rapporté une cession moins ce coût ; la plus-value ou moins-value latente est ce que valent maintenant les unités détenues moins leur coût. Les revenus (récompenses, airdrops, intérêts) sont comptés à leur valeur à la réception et deviennent le prix de revient de ces unités. Les coûts et les frais de réseau sont des dépenses."
 
 #: templates/methodology.html:32
 msgid "Where figures are incomplete"
@@ -6397,17 +6328,13 @@ msgstr "Créer une clé"
 #: templates/profile_api.html:138
 #, python-format
 msgid ""
-"You hold the %(limit)s key your subscription allows. Revoke it to create "
-"another."
+"You hold %(limit)s key, the most your subscription allows. Revoke it to "
+"create another."
 msgid_plural ""
 "You hold all %(limit)s keys your subscription allows. Revoke one to create "
 "another."
-msgstr[0] ""
-"Tu as la %(limit)s clé que permet ton abonnement. Révoque-la pour en créer "
-"une autre."
-msgstr[1] ""
-"Tu as les %(limit)s clés que permet ton abonnement. Révoques-en une pour en "
-"créer une autre."
+msgstr[0] "Tu as %(limit)s clé, le maximum que permet ton abonnement. Révoque-la pour en créer une autre."
+msgstr[1] "Tu as les %(limit)s clés que permet ton abonnement. Révoques-en une pour en créer une autre."
 
 #: templates/profile_api.html:142
 #, python-format
@@ -6540,9 +6467,7 @@ msgstr "Autoriser plutôt avec une transaction manuelle"
 msgid ""
 "Send a 0 ALGO transaction from your address to the ASA Stats Administration "
 "pool address:"
-msgstr ""
-"Envoie une transaction de 0 ALGO depuis ton adresse vers l'adresse du pool "
-"d'administration d'ASA Stats :"
+msgstr "Envoie une transaction de 0 ALGO depuis ton adresse vers l'adresse du pool ASA Stats Administration :"
 
 #: templates/profile_authorize.html:76
 msgid "Copy pool address"
@@ -6550,7 +6475,7 @@ msgstr "Copier l'adresse du pool"
 
 #: templates/profile_authorize.html:76
 msgid "Copy Administration pool address"
-msgstr "Copier l'adresse du pool d'administration"
+msgstr "Copier l'adresse du pool Administration"
 
 #: templates/profile_authorize.html:82
 msgid ""
@@ -6570,7 +6495,7 @@ msgstr "Copier la note de la transaction"
 
 #: templates/profile_authorize.html:98
 msgid "QR code of the ASA Stats Administration pool address"
-msgstr "QR code de l'adresse du pool d'administration d'ASA Stats"
+msgstr "QR code de l'adresse du pool ASA Stats Administration"
 
 #: templates/profile_authorize.html:102
 msgid "Check transaction"
@@ -6783,19 +6708,14 @@ msgid ""
 "Your plan includes <span class=\"text-primary\">%(hours_text)s</span> of "
 "real-time refresh per connected address, topping up by %(minutes_text)s a "
 "week."
-msgstr ""
-"Ton offre comprend <span class=\"text-primary\">%(hours_text)s</span> "
-"d'actualisation en temps réel par adresse connectée, qui augmente de "
-"%(minutes_text)s par semaine."
+msgstr "Ta formule comprend <span class=\"text-primary\">%(hours_text)s</span> d'actualisation en temps réel par adresse connectée, qui augmente de %(minutes_text)s par semaine."
 
 #: templates/profile_settings.html:227
 #, python-format
 msgid ""
 "Your plan includes <span class=\"text-primary\">%(hours_text)s</span> of "
 "real-time refresh, topping up by %(minutes_text)s a week."
-msgstr ""
-"Ton offre comprend <span class=\"text-primary\">%(hours_text)s</span> "
-"d'actualisation en temps réel, qui augmente de %(minutes_text)s par semaine."
+msgstr "Ta formule comprend <span class=\"text-primary\">%(hours_text)s</span> d'actualisation en temps réel, qui augmente de %(minutes_text)s par semaine."
 
 #: templates/profile_settings.html:230
 #, python-format
@@ -6940,7 +6860,7 @@ msgstr "Méthode gains et pertes"
 
 #: templates/sitemap.html:38
 msgid "Desk display how-to"
-msgstr "Guide de l'écran de bureau"
+msgstr "Guide de l'afficheur de bureau"
 
 #: templates/sitemap.html:42
 msgid "Terms of Use"
@@ -7037,7 +6957,7 @@ msgstr "Signaler"
 #: templates/snippets/asas/meta.html:50
 #: templates/snippets/dynamic/asset.html:125
 msgid "Missing a pool?"
-msgstr "Un pool manque ?"
+msgstr "Il manque un pool ?"
 
 #: templates/snippets/asas/meta.html:54
 #: templates/snippets/dynamic/asset.html:128
@@ -7159,9 +7079,7 @@ msgstr "Graphiques"
 msgid ""
 "the same numbers, drawn &mdash; cross a legend entry out to take it off the "
 "total"
-msgstr ""
-"les mêmes chiffres, en dessin &mdash; barre une entrée de la légende pour la "
-"retirer du total"
+msgstr "les mêmes chiffres, en graphique &mdash; barre une entrée de la légende pour la retirer du total"
 
 #: templates/snippets/dynamic/collection.html:78
 #, python-format
@@ -7564,7 +7482,7 @@ msgstr "Sans NFT"
 
 #: templates/snippets/dynamic/toolbar.html:96
 msgid "Hide assets worth less than this many ALGO"
-msgstr "Masquer les tokens valant moins que ce nombre d'ALGO"
+msgstr "Masquer les tokens valant moins de ce nombre d'ALGO"
 
 #: templates/snippets/dynamic/toolbar.html:99
 msgid "Flash over"
@@ -7574,9 +7492,7 @@ msgstr "Clignoter au-delà"
 msgid ""
 "With live refresh, flash a row whose value moves more than this many "
 "percent; 0 turns it off"
-msgstr ""
-"Avec l'actualisation en direct, faire clignoter une ligne dont la valeur "
-"bouge de plus que ce pourcentage ; 0 désactive"
+msgstr "Avec l'actualisation en direct, faire clignoter une ligne dont la valeur varie de plus de ce pourcentage ; 0 désactive"
 
 #: templates/snippets/dynamic/toolbar.html:104
 msgid "Reset view"
@@ -7598,12 +7514,17 @@ msgstr "Autres blockchains (EVM)"
 msgid ""
 "Connect an Ethereum-compatible wallet and prove control by signing a "
 "message. Nothing is sent on-chain and there is no fee."
-msgstr "Connecte un portefeuille compatible Ethereum et prouve que tu le contrôles en signant un message. Rien n'est envoyé sur la blockchain et il n'y a aucuns frais."
+msgstr ""
+"Connecte un portefeuille compatible Ethereum et prouve que tu le contrôles "
+"en signant un message. Rien n'est envoyé sur la blockchain et il n'y a "
+"aucuns frais."
 
 #: templates/snippets/evm_signing.html:14
 msgid ""
 "No EVM wallet found. Install a browser wallet, or configure WalletConnect."
-msgstr "Aucun portefeuille EVM trouvé. Installe un portefeuille de navigateur ou configure WalletConnect."
+msgstr ""
+"Aucun portefeuille EVM trouvé. Installe un portefeuille de navigateur ou "
+"configure WalletConnect."
 
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
@@ -7653,9 +7574,7 @@ msgstr "Aucun groupe pour l'instant."
 
 #: templates/snippets/home_bundlenames.html:62
 msgid "A bundle is a group of addresses evaluated together as one portfolio."
-msgstr ""
-"Un groupe est un ensemble d'adresses évaluées ensemble comme un seul "
-"portefeuille."
+msgstr "Un groupe est un ensemble d'adresses évaluées ensemble comme un seul portfolio."
 
 #: templates/snippets/messages.html:44
 #: templates/snippets/messages_section.html:22
@@ -8184,12 +8103,7 @@ msgid ""
 "add more bundles, address layouts, user widgets and API access. "
 "Subscriptions are paid in <strong>ASASTATS tokens</strong> and run through "
 "Subtopia's <strong>on-chain smart contracts</strong>."
-msgstr ""
-"Le suivi de portefeuille ASA Stats est gratuit, avec des évaluations en "
-"direct. Les niveaux payants ajoutent plus de groupes, de dispositions "
-"d'adresse, de widgets utilisateur et l'accès à l'API. Les abonnements se "
-"paient en <strong>tokens ASASTATS</strong> et passent par les "
-"<strong>contrats intelligents on-chain</strong> de Subtopia."
+msgstr "Le suivi de portfolio ASA Stats est gratuit, avec des évaluations en direct. Les niveaux payants ajoutent plus de groupes, de dispositions d'adresse, de widgets utilisateur et l'accès à l'API. Les abonnements se paient en <strong>tokens ASASTATS</strong> et passent par les <strong>contrats intelligents on-chain</strong> de Subtopia."
 
 #: templates/subscriptions.html:12
 msgid ""
@@ -8197,11 +8111,7 @@ msgid ""
 "add more bundles, address layouts, user widgets and API access. "
 "Subscriptions are run through Subtopia's <strong>on-chain smart contracts</"
 "strong>."
-msgstr ""
-"Le suivi de portefeuille ASA Stats est gratuit, avec des évaluations en "
-"direct. Les niveaux payants ajoutent plus de groupes, de dispositions "
-"d'adresse, de widgets utilisateur et l'accès à l'API. Les abonnements "
-"passent par les <strong>contrats intelligents on-chain</strong> de Subtopia."
+msgstr "Le suivi de portfolio ASA Stats est gratuit, avec des évaluations en direct. Les niveaux payants ajoutent plus de groupes, de dispositions d'adresse, de widgets utilisateur et l'accès à l'API. Les abonnements passent par les <strong>contrats intelligents on-chain</strong> de Subtopia."
 
 #: templates/subscriptions.html:13
 msgid "Always Free for Everyone"
@@ -8230,13 +8140,11 @@ msgstr "✅ Voir jusqu'à 5 adresses combinées"
 msgid ""
 "✅ Consolidated portfolio view of assets across wallets, DeFi protocols, and "
 "smart contracts"
-msgstr ""
-"✅ Vue consolidée des tokens à travers portefeuilles, protocoles DeFi et "
-"contrats intelligents"
+msgstr "✅ Vue consolidée des tokens à travers les portefeuilles, les protocoles DeFi et les contrats intelligents"
 
 #: templates/subscriptions.html:21
 msgid "✅ CSV Export transactions up to 5 addresses"
-msgstr "✅ Export CSV des transactions pour jusqu'à 5 adresses"
+msgstr "✅ Export CSV des transactions pour 5 adresses au maximum"
 
 #: templates/subscriptions.html:22
 msgid "✅ NFT collection summaries"
@@ -8439,7 +8347,7 @@ msgstr "URL du groupe : privée"
 
 #: templates/subscriptions.html:83
 msgid "Address layout: Dynamic"
-msgstr "Disposition d'adresse : Dynamic"
+msgstr "Disposition d'adresse : Dynamique"
 
 #: templates/subscriptions.html:84 templates/subscriptions.html:126
 #: templates/subscriptions.html:171 templates/subscriptions.html:220
@@ -8535,7 +8443,7 @@ msgstr "URL du groupe : publique"
 #: templates/subscriptions.html:121 templates/subscriptions.html:166
 #: templates/subscriptions.html:215
 msgid "Address layouts: Dynamic and Dynamic compact"
-msgstr "Dispositions d'adresse : Dynamic et Dynamic compact"
+msgstr "Dispositions d'adresse : Dynamique et Dynamique compact"
 
 #: templates/subscriptions.html:122 templates/subscriptions.html:167
 #: templates/subscriptions.html:216
@@ -9301,7 +9209,7 @@ msgstr "Tous tes tokens Algorand sur un seul tableau de bord"
 
 #: utils/constants/core.py:35
 msgid "Your entire Algorand portfolio in one place"
-msgstr "Tout ton portefeuille Algorand au même endroit"
+msgstr "Tout ton portfolio Algorand au même endroit"
 
 #: utils/constants/core.py:36
 msgid "The maximum value of your assets across all Algorand liquidity"
@@ -9323,8 +9231,7 @@ msgstr "Consulte n'importe quel portefeuille Algorand sans rien connecter"
 
 #: utils/constants/core.py:40
 msgid "The community-built portfolio visualizer for Algorand"
-msgstr ""
-"Le visualiseur de portefeuille pour Algorand construit par la communauté"
+msgstr "Le visualiseur de portfolio pour Algorand construit par la communauté"
 
 #: utils/constants/core.py:41
 msgid "Live asset prices from Algorand's decentralized exchanges"
@@ -9341,7 +9248,7 @@ msgstr "Garde un œil sur ta fortune Algorand"
 
 #: utils/constants/core.py:44
 msgid "Track multiple Algorand accounts as one portfolio"
-msgstr "Suis plusieurs comptes Algorand comme un seul portefeuille"
+msgstr "Suis plusieurs comptes Algorand comme un seul portfolio"
 
 #: utils/constants/core.py:79
 msgid "Invalid Algorand address!"
@@ -9357,7 +9264,7 @@ msgstr "Un token par ligne, le détail à côté du montant."
 
 #: utils/constants/core.py:257
 msgid "Dynamic"
-msgstr "Dynamic"
+msgstr "Dynamique"
 
 #: utils/constants/core.py:258
 msgid "Grouped by where the money is, with charts and filters."
@@ -9366,11 +9273,11 @@ msgstr ""
 
 #: utils/constants/core.py:264
 msgid "Dynamic compact"
-msgstr "Dynamic compact"
+msgstr "Dynamique compact"
 
 #: utils/constants/core.py:265
 msgid "The Dynamic layout as tiles, for narrow screens."
-msgstr "La disposition Dynamic en tuiles, pour les écrans étroits."
+msgstr "La disposition Dynamique en tuiles, pour les écrans étroits."
 
 #: utils/constants/tax.py:13
 msgid "Only Koinly and CoinTracking are available for now."
@@ -9383,22 +9290,13 @@ msgid ""
 "below. Algorand assets other than ALGO, USDC and a few majors are named by "
 "ASA ID (such as A13OCV6K) so CoinTracking cannot mistake them for other "
 "coins; the assets file in the archive lists each one"
-msgstr ""
-"CoinTracking : choisis UTC comme fuseau horaire lors de l'import, et garde "
-"la devise de ton compte CoinTracking identique à celle des montants de "
-"valeur ci-dessous. Les actifs Algorand autres que l'ALGO, l'USDC et quelques "
-"grands tokens sont nommés par leur ID d'ASA (comme A13OCV6K) pour que "
-"CoinTracking ne les confonde pas avec d'autres cryptos ; le fichier des "
-"actifs dans l'archive les liste un par un"
+msgstr "CoinTracking : choisis UTC comme fuseau horaire lors de l'import, et garde la devise de ton compte CoinTracking identique à celle des montants de valeur ci-dessous. Les tokens Algorand autres que l'ALGO, l'USDC et quelques grands tokens sont nommés par leur ID d'ASA (comme A13OCV6K) pour que CoinTracking ne les confonde pas avec d'autres cryptos ; le fichier des tokens dans l'archive les liste un par un"
 
 #: utils/constants/tax.py:22
 msgid ""
 "Select to calculate fiat values concerning available asset AMM liquidity at "
 "that time or leave it unselected for applying asset price per unit only"
-msgstr ""
-"Coche pour calculer les valeurs en monnaie fiduciaire selon la liquidité AMM "
-"disponible de l'actif à ce moment, ou laisse décoché pour appliquer "
-"seulement le prix unitaire de l'actif"
+msgstr "Coche pour calculer les valeurs en monnaie fiduciaire selon la liquidité AMM disponible du token à ce moment, ou laisse décoché pour appliquer seulement le prix unitaire du token"
 
 #: utils/constants/tax.py:26
 msgid ""
@@ -9426,12 +9324,7 @@ msgid ""
 "own, and rewards, airdrops and other income that only arrive, become one row "
 "per week or month for each kind and asset. Trades and pool moves are never "
 "grouped."
-msgstr ""
-"Moins de lignes pour les logiciels fiscaux qui facturent à la ligne : les "
-"frais de réseau payés seuls, ainsi que les récompenses, airdrops et autres "
-"revenus qui ne font qu'arriver, deviennent une ligne par semaine ou par mois "
-"pour chaque type et chaque actif. Les échanges et les mouvements de pool ne "
-"sont jamais regroupés."
+msgstr "Moins de lignes pour les logiciels fiscaux qui facturent à la ligne : les frais de réseau payés seuls, ainsi que les récompenses, airdrops et autres revenus qui ne font qu'arriver, deviennent une ligne par semaine ou par mois pour chaque type et chaque token. Les échanges et les mouvements de pool ne sont jamais regroupés."
 
 #: utils/constants/tax.py:44
 msgid ""

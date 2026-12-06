@@ -107,7 +107,7 @@ msgstr "部分地址无法估值；其列为空。"
 
 #: static/js/byaddress.js:164
 msgid "Asset"
-msgstr "资产"
+msgstr "代币"
 
 #: static/js/byaddress.js:170
 msgid "Total"
@@ -238,16 +238,16 @@ msgstr "，全部低于 %s ALGO"
 
 #: static/js/display.js:444
 msgid "Unhide asset"
-msgstr "取消隐藏资产"
+msgstr "取消隐藏代币"
 
 #: static/js/display.js:444
 msgid "Hide asset"
-msgstr "隐藏资产"
+msgstr "隐藏代币"
 
 #: static/js/display.js:455
 msgid "%(count)s asset hidden (%(value)s ALGO)"
 msgid_plural "%(count)s assets hidden (%(value)s ALGO)"
-msgstr[0] "已隐藏 %(count)s 个资产（%(value)s ALGO）"
+msgstr[0] "已隐藏 %(count)s 个代币（%(value)s ALGO）"
 
 #: static/js/display.js:466
 msgid "Hide them again"
@@ -276,11 +276,11 @@ msgstr "分配"
 
 #: static/js/dynamic.js:47
 msgid "Top assets"
-msgstr "主要资产"
+msgstr "主要代币"
 
 #: static/js/dynamic.js:48
 msgid "Assets by value"
-msgstr "按价值排列的资产"
+msgstr "按价值排列的代币"
 
 #: static/js/dynamic.js:49
 msgid "NFT collections"
@@ -328,7 +328,7 @@ msgstr "Professional 和 Cluster 订阅包含主要持有者功能。"
 
 #: static/js/holders.js:18
 msgid "Nobody has looked up this asset's top holders this week."
-msgstr "本周还没有人查询过此资产的主要持有者。"
+msgstr "本周还没有人查询过此代币的主要持有者。"
 
 #: static/js/holders.js:19
 msgid ""
@@ -339,7 +339,7 @@ msgstr "正在查找主要持有者。这可能需要几分钟；此页面会自
 #: static/js/holders.js:20
 msgid ""
 "You have looked up as many new assets as your subscription allows today."
-msgstr "你今天查询的新资产已达到订阅允许的上限。"
+msgstr "你今天查询的新代币已达到订阅允许的上限。"
 
 #: static/js/holders.js:21
 msgid "All your bundle slots are taken; delete a bundle to create this one."
@@ -351,7 +351,7 @@ msgstr "主要持有者尚未就绪。"
 
 #: static/js/holders.js:23
 msgid "Top holders are for assets, not ALGO."
-msgstr "主要持有者适用于资产，而不是 ALGO。"
+msgstr "主要持有者适用于代币，而不是 ALGO。"
 
 #: static/js/holders.js:25
 msgid "Top holders are unavailable right now."
@@ -369,11 +369,11 @@ msgstr ""
 #, javascript-format
 msgid "%s new asset left today"
 msgid_plural "%s new assets left today"
-msgstr[0] "今天还剩 %s 个新资产"
+msgstr[0] "今天还剩 %s 个新代币"
 
 #: static/js/holders.js:127
 msgid "the asset's reserve, not in circulation"
-msgstr "资产的储备地址，不在流通中"
+msgstr "代币的储备地址，不在流通中"
 
 #: static/js/holders.js:129
 msgid "(only part of its accounts read)"
@@ -504,7 +504,7 @@ msgstr "现在 %(at)s / %(of)s。"
 
 #: static/js/pricechart.js:30
 msgid "No price history for this asset yet."
-msgstr "此资产暂无价格历史。"
+msgstr "此代币暂无价格历史。"
 
 #: static/js/pricechart.js:31
 msgid "Too many chart requests; try again in a minute."
@@ -538,7 +538,7 @@ msgstr[0] "再显示 %s 个合集"
 #, javascript-format
 msgid "Show %s more asset"
 msgid_plural "Show %s more assets"
-msgstr[0] "再显示 %s 个资产"
+msgstr[0] "再显示 %s 个代币"
 
 #: static/js/showmore.js:118
 #, javascript-format
@@ -604,7 +604,7 @@ msgstr "未知"
 
 #: static/js/supply.js:27
 msgid "From the asset's ARC-62 circulating supply app."
-msgstr "来自该资产的 ARC-62 流通供应量应用。"
+msgstr "来自该代币的 ARC-62 流通供应量应用。"
 
 #: static/js/supply.js:30
 msgid ""
@@ -650,19 +650,19 @@ msgstr[0] "显示 %(shown)s / %(total)s 个平台。"
 #: static/js/toolbar.js:1276
 msgid "Showing %(shown)s of %(total)s asset."
 msgid_plural "Showing %(shown)s of %(total)s assets."
-msgstr[0] "显示 %(shown)s / %(total)s 个资产。"
+msgstr[0] "显示 %(shown)s / %(total)s 个代币。"
 
 #: static/js/watchlist.js:14
 msgid "Nothing watched yet. Add an asset by its name, unit or asset ID."
-msgstr "还没有关注任何内容。按名称、单位或资产 ID 添加资产。"
+msgstr "还没有关注任何内容。按名称、单位或代币 ID 添加代币。"
 
 #: static/js/watchlist.js:15
 msgid "Your watchlist is full; remove an asset to add another."
-msgstr "你的关注列表已满；移除一个资产才能添加新的。"
+msgstr "你的关注列表已满；移除一个代币才能添加新的。"
 
 #: static/js/watchlist.js:16
 msgid "No such asset."
-msgstr "没有这个资产。"
+msgstr "没有这个代币。"
 
 #: static/js/watchlist.js:18
 msgid "The watchlist is unavailable right now."

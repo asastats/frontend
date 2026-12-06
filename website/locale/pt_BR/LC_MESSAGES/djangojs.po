@@ -77,22 +77,22 @@ msgstr[1] "%s dias"
 #: static/js/address.js:1471
 #, javascript-format
 msgid "Ended %s ago on "
-msgstr "Terminou há %s na "
+msgstr "Terminou há %s em "
 
 #: static/js/address.js:1474
 #, javascript-format
 msgid "%s to expire on "
-msgstr "Expira em %s na "
+msgstr "Expira em %s em "
 
 #: static/js/address.js:1476
 #, javascript-format
 msgid "Expired %s ago on "
-msgstr "Expirou há %s na "
+msgstr "Expirou há %s em "
 
 #: static/js/address.js:1505
 #, javascript-format
 msgid "%s ago on "
-msgstr "Há %s na "
+msgstr "Há %s em "
 
 #: static/js/byaddress.js:14
 msgid ""
@@ -450,7 +450,7 @@ msgstr "Mais"
 
 #: static/js/notices.js:74
 msgid "Dismiss notice"
-msgstr "Dispensar o aviso"
+msgstr "Fechar o aviso"
 
 #: static/js/optins.js:13
 msgid "Sign in to see the apps and the ALGO their opt-ins lock."
@@ -670,11 +670,11 @@ msgstr "Plataformas"
 
 #: static/js/toolbar.js:1257
 msgid "↓ Desc"
-msgstr "↓ Decr"
+msgstr "↓ Decresc."
 
 #: static/js/toolbar.js:1257
 msgid "↑ Asc"
-msgstr "↑ Cresc"
+msgstr "↑ Cresc."
 
 #: static/js/toolbar.js:1275
 msgid "Showing %(shown)s of %(total)s venue."

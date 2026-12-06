@@ -585,7 +585,7 @@ msgstr "Swappen is niet beschikbaar."
 
 #: static/js/staking.js:13
 msgid "none known"
-msgstr "geen bekend"
+msgstr "geen bekende"
 
 #: static/js/staking.js:14
 msgid "none"

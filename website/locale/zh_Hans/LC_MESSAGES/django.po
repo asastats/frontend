@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 11:13+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -129,7 +129,7 @@ msgstr "每分钟最多 subscribe 消息数：%(count)s。"
 
 #: api/stream.py:499
 msgid "The account could not be valued; try again."
-msgstr "无法估值该账户；请重试。"
+msgstr "无法计算该账户的价值；请重试。"
 
 #: api/stream.py:507
 msgid ""
@@ -164,7 +164,7 @@ msgstr "你能告诉我们什么？"
 
 #: assetfeedback/forms.py:25
 msgid "Link (market, pool or announcement)"
-msgstr "链接（市场、池或挂单）"
+msgstr "链接（市场、池或公告）"
 
 #: assetfeedback/forms.py:33
 msgid "Details"
@@ -204,7 +204,7 @@ msgstr "其他"
 
 #: core/appclient.py:13
 msgid "Not included in your current plan."
-msgstr "你当前的套餐不包含此功能。"
+msgstr "你当前的等级不包含此功能。"
 
 #: core/context_processors.py:38 templates/account/account_inactive.html:21
 #: templates/account/email.html:80 templates/account/password_change.html:36
@@ -1383,7 +1383,7 @@ msgstr "ASA Stats - 关于我们"
 msgid ""
 "Real-Time Asset Tracking. Community-Governed. Built for the Algorand "
 "Ecosystem."
-msgstr "实时资产追踪。社区治理。为 Algorand 生态而建。"
+msgstr "实时代币追踪。社区治理。为 Algorand 生态而建。"
 
 #: templates/about.html:8
 msgid "About us"
@@ -1398,9 +1398,7 @@ msgid ""
 "To deliver real-time valuations and complete asset visibility for every ASA "
 "and NFT on Algorand — empowering users, developers, and investors to manage "
 "portfolios with confidence, transparency, and full data sovereignty."
-msgstr ""
-"为 Algorand 上的每个 ASA 和 NFT 提供实时估值和完整的资产可见性，让用户、开发"
-"者和投资者能够自信、透明地管理投资组合，并完全掌握自己的数据。"
+msgstr "为 Algorand 上的每个 ASA 和 NFT 提供实时估值和完整的代币可见性，让用户、开发者和投资者能够自信、透明地管理投资组合，并完全掌握自己的数据。"
 
 #: templates/about.html:16
 msgid "What We Offer"
@@ -2287,14 +2285,29 @@ msgstr "在 %(explorer)s 中打开地址"
 
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
-msgid "Process and show historic data for address(es)"
-msgstr "处理并显示地址的历史数据"
+msgid "Process and show historic data for the addresses on this page"
+msgstr "处理并显示此页面上地址的历史数据"
 
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
 #: templates/index.html:110
 msgid "Historic data"
 msgstr "历史数据"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Profit and loss report is ready"
+msgstr "盈亏报告已就绪"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Your profit and loss report is being processed"
+msgstr "你的盈亏报告正在处理中"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Profit and loss for the addresses on this page"
+msgstr "此页面上地址的盈亏"
 
 #: templates/address.html:130 templates/address.html:146
 #: templates/address_dynamic.html:130 templates/address_dynamic.html:146
@@ -2483,7 +2496,7 @@ msgstr "已置顶"
 
 #: templates/address_dynamic.html:194
 msgid "Drag to reorder. A pin remembers the position, not the number."
-msgstr "拖动以重新排序。置顶保存的是头寸，而不是金额。"
+msgstr "拖动以重新排序。置顶保存的是位置，而不是金额。"
 
 #: templates/address_dynamic.html:203 templates/snippets/asas.html:23
 msgid "Assets"
@@ -3483,9 +3496,7 @@ msgid ""
 "No key and no account are needed. Ask for one asset, or for up to 100 "
 "separated by commas, in ALGO (<code>0</code>) or in USDC (<code>31566704</"
 "code>):"
-msgstr ""
-"无需密钥和账户。查询一种资产，或最多 100 种（用逗号分隔），以 ALGO（<code>0</"
-"code>）或 USDC（<code>31566704</code>）计价："
+msgstr "无需密钥和账户。查询一种代币，或最多 100 种（用逗号分隔），以 ALGO（<code>0</code>）或 USDC（<code>31566704</code>）计价："
 
 #: templates/desk_display.html:35
 msgid ""
@@ -3499,7 +3510,7 @@ msgstr ""
 msgid ""
 "The answer is a list with one object per asset. Read <code>price</code> from "
 "it:"
-msgstr "返回结果是一个列表，每种资产一个对象。从中读取 <code>price</code>："
+msgstr "返回结果是一个列表，每种代币一个对象。从中读取 <code>price</code>："
 
 #: templates/desk_display.html:37
 msgid ""
@@ -3515,9 +3526,7 @@ msgstr ""
 msgid ""
 "An asset with no price answers <code>0</code> for both <code>price</code> "
 "and <code>confidence</code>; show a dash rather than zero."
-msgstr ""
-"没有价格的资产，其 <code>price</code> 和 <code>confidence</code> 都返回 "
-"<code>0</code>；请显示短横线而不是零。"
+msgstr "没有价格的代币，其 <code>price</code> 和 <code>confidence</code> 都返回 <code>0</code>；请显示短横线而不是零。"
 
 #: templates/desk_display.html:41
 msgid "A small chart"
@@ -3550,7 +3559,7 @@ msgstr ""
 
 #: templates/desk_display.html:50
 msgid "https://www.asastats.com/api/v2/yourname.algo/"
-msgstr "https://www.asastats.com/api/v2/yourname.algo/"
+msgstr "https://www.asastats.com/api/v2/nidemingzi.algo/"
 
 #: templates/desk_display.html:51
 msgid ""
@@ -4486,13 +4495,11 @@ msgid ""
 "Empty holdings are closed; dust worth less than the 0.1 ALGO it locks goes "
 "back to the asset's creator; dust worth more is converted to ASASTATS with "
 "no router fee"
-msgstr ""
-"空持仓会被关闭；价值低于其锁定的 0.1 ALGO 的粉尘退回给代币创建者；价值更高的"
-"则兑换为 ASASTATS，不收路由费"
+msgstr "空持仓会被关闭；价值低于其锁定的 0.1 ALGO 的小额资产退回给代币创建者；价值更高的则兑换为 ASASTATS，不收路由费"
 
 #: templates/features.html:109
 msgid "You choose what counts as dust, from 0.1 to 10 ALGO (1 by default)"
-msgstr "你可以选择多少算粉尘，从 0.1 到 10 ALGO（默认为 1）"
+msgstr "你可以选择多少算小额资产，从 0.1 到 10 ALGO（默认为 1）"
 
 #: templates/features.html:110
 msgid ""
@@ -4532,7 +4539,7 @@ msgstr ""
 #: templates/features.html:119
 msgid ""
 "<strong>Hide everything under a value</strong> you choose, to clear out dust"
-msgstr "<strong>隐藏低于</strong>你选择的价值的所有内容，以清理粉尘"
+msgstr "<strong>隐藏低于</strong>你选择的价值的所有内容，以清理小额资产"
 
 #: templates/features.html:120
 msgid "<strong>Mask values</strong> before you share a screenshot"
@@ -5135,10 +5142,7 @@ msgid ""
 "only if you give them, a contact and an Algorand address, so we can evaluate "
 "the asset, ask you about your report, and consider it for community rewards. "
 "We do not store your IP address with a report."
-msgstr ""
-"<strong>如果你提交关于某个资产的报告：</strong>你写的内容，以及仅在你提供时的"
-"联系方式和 Algorand 地址，以便我们评估该资产、就你的报告向你询问，并考虑给予"
-"社区奖励。我们不会将你的 IP 地址与报告一起保存。"
+msgstr "<strong>如果你提交关于某个代币的报告：</strong>你写的内容，以及仅在你提供时的联系方式和 Algorand 地址，以便我们评估该代币、就你的报告向你询问，并考虑给予社区奖励。我们不会将你的 IP 地址与报告一起保存。"
 
 #: templates/legal/auth_privacy.html:37
 msgid ""
@@ -5232,9 +5236,7 @@ msgstr ""
 msgid ""
 "We clear the contact on an asset report when we have resolved it, and after "
 "12 months at the latest, or when you delete your account."
-msgstr ""
-"资产报告中的联系方式在我们处理完毕后清除，最迟 12 个月后，或在你删除账户时清"
-"除。"
+msgstr "代币报告中的联系方式在我们处理完毕后清除，最迟 12 个月后，或在你删除账户时清除。"
 
 #: templates/legal/auth_privacy.html:66
 msgid "Deleting your account"
@@ -5444,9 +5446,7 @@ msgid ""
 "from outside your addresses, for example an asset bought on an exchange and "
 "withdrawn. That price becomes the deposit's cost in place of its market "
 "value on arrival."
-msgstr ""
-"从 Asastatser 等级起，你可以为来自你地址之外的存入输入你支付的金额，例如在交"
-"易所购买后提出的代币。该金额将取代其到达时的市场价值，成为这笔存入的成本。"
+msgstr "从 Asastatser 等级起，你可以为来自你地址之外的存入输入你支付的金额，例如在交易所购买后提取的代币。该金额将取代其到达时的市场价值，成为这笔存入的成本。"
 
 #: templates/methodology.html:40
 msgid ""
@@ -5945,12 +5945,12 @@ msgstr "创建密钥"
 #: templates/profile_api.html:138
 #, python-format
 msgid ""
-"You hold the %(limit)s key your subscription allows. Revoke it to create "
-"another."
+"You hold %(limit)s key, the most your subscription allows. Revoke it to "
+"create another."
 msgid_plural ""
 "You hold all %(limit)s keys your subscription allows. Revoke one to create "
 "another."
-msgstr[0] "你已拥有订阅允许的全部 %(limit)s 个密钥。撤销一个才能创建新的。"
+msgstr[0] "你已拥有 %(limit)s 个密钥，这是订阅允许的上限。撤销一个才能创建新的。"
 
 #: templates/profile_api.html:142
 #, python-format
@@ -6077,7 +6077,7 @@ msgstr "改用手动交易授权"
 msgid ""
 "Send a 0 ALGO transaction from your address to the ASA Stats Administration "
 "pool address:"
-msgstr "从你的地址向 ASA Stats 管理池地址发送一笔 0 ALGO 的交易："
+msgstr "从你的地址向 ASA Stats Administration 池地址发送一笔 0 ALGO 的交易："
 
 #: templates/profile_authorize.html:76
 msgid "Copy pool address"
@@ -6085,7 +6085,7 @@ msgstr "复制池地址"
 
 #: templates/profile_authorize.html:76
 msgid "Copy Administration pool address"
-msgstr "复制管理池地址"
+msgstr "复制 Administration 池地址"
 
 #: templates/profile_authorize.html:82
 msgid ""
@@ -6103,7 +6103,7 @@ msgstr "复制交易备注"
 
 #: templates/profile_authorize.html:98
 msgid "QR code of the ASA Stats Administration pool address"
-msgstr "ASA Stats 管理池地址的二维码"
+msgstr "ASA Stats Administration 池地址的二维码"
 
 #: templates/profile_authorize.html:102
 msgid "Check transaction"
@@ -6229,7 +6229,7 @@ msgstr "从 <span class=\"text-primary\">%(tier)s</span> 等级起可选择价�
 #: templates/profile_settings.html:249 templates/profile_settings.html:307
 #: templates/profile_settings.html:376
 msgid "Tap to upgrade."
-msgstr "点按以升级。"
+msgstr "点按以升级订阅。"
 
 #: templates/profile_settings.html:149
 msgid "The blockchain explorer used for address, asset, and transaction links."
@@ -6296,18 +6296,14 @@ msgid ""
 "Your plan includes <span class=\"text-primary\">%(hours_text)s</span> of "
 "real-time refresh per connected address, topping up by %(minutes_text)s a "
 "week."
-msgstr ""
-"你的套餐包含每个已连接地址 <span class=\"text-primary\">%(hours_text)s</"
-"span> 的实时刷新，每周增加 %(minutes_text)s。"
+msgstr "你的订阅包含每个已连接地址 <span class=\"text-primary\">%(hours_text)s</span> 的实时刷新，每周增加 %(minutes_text)s。"
 
 #: templates/profile_settings.html:227
 #, python-format
 msgid ""
 "Your plan includes <span class=\"text-primary\">%(hours_text)s</span> of "
 "real-time refresh, topping up by %(minutes_text)s a week."
-msgstr ""
-"你的套餐包含 <span class=\"text-primary\">%(hours_text)s</span> 的实时刷新，"
-"每周增加 %(minutes_text)s。"
+msgstr "你的订阅包含 <span class=\"text-primary\">%(hours_text)s</span> 的实时刷新，每周增加 %(minutes_text)s。"
 
 #: templates/profile_settings.html:230
 #, python-format
@@ -6368,7 +6364,7 @@ msgstr "全部"
 
 #: templates/profile_settings.html:362
 msgid "Reset to defaults"
-msgstr "默认值"
+msgstr "恢复默认值"
 
 #: templates/profile_settings.html:369
 msgid ""
@@ -6976,7 +6972,7 @@ msgstr "已支付"
 #: templates/snippets/dynamic/nft.html:136
 #, python-format
 msgid "Best purchase on %(market)s"
-msgstr "%(market)s 上的最高购买"
+msgstr "%(market)s 上的最高出价"
 
 #: templates/snippets/dynamic/nfts.html:21 templates/snippets/nfts.html:16
 msgid "NFT collections"
@@ -7084,7 +7080,9 @@ msgstr "其他链（EVM）"
 msgid ""
 "Connect an Ethereum-compatible wallet and prove control by signing a "
 "message. Nothing is sent on-chain and there is no fee."
-msgstr "连接一个兼容以太坊的钱包，并签署一条消息以证明你控制它。不会向区块链发送任何内容，也没有费用。"
+msgstr ""
+"连接一个兼容以太坊的钱包，并签署一条消息以证明你控制它。不会向区块链发送任何"
+"内容，也没有费用。"
 
 #: templates/snippets/evm_signing.html:14
 msgid ""
@@ -7215,7 +7213,7 @@ msgstr "最近购买"
 
 #: templates/snippets/nfts/item.html:70
 msgid "Max purchase"
-msgstr "最高购买"
+msgstr "最高出价"
 
 #: templates/snippets/nfts/item.html:81
 msgid "Floor price on"
@@ -7797,7 +7795,7 @@ msgstr "在钱包中持有足够的 ASASTATS"
 msgid ""
 "Select your tier from the Subscription Model below and confirm payment via "
 "WalletConnect"
-msgstr "从下方套餐中选择等级，并通过 WalletConnect 确认付款"
+msgstr "从下方选择订阅等级，并通过 WalletConnect 确认付款"
 
 #: templates/subscriptions.html:56
 msgid "Your permission level updates automatically"
@@ -7856,7 +7854,7 @@ msgstr "地址组网址：私密"
 
 #: templates/subscriptions.html:83
 msgid "Address layout: Dynamic"
-msgstr "地址页面布局：Dynamic"
+msgstr "地址页面布局：动态"
 
 #: templates/subscriptions.html:84 templates/subscriptions.html:126
 #: templates/subscriptions.html:171 templates/subscriptions.html:220
@@ -7952,7 +7950,7 @@ msgstr "地址组网址：公开"
 #: templates/subscriptions.html:121 templates/subscriptions.html:166
 #: templates/subscriptions.html:215
 msgid "Address layouts: Dynamic and Dynamic compact"
-msgstr "地址页面布局：Dynamic 和 Dynamic compact"
+msgstr "地址页面布局：动态和动态紧凑"
 
 #: templates/subscriptions.html:122 templates/subscriptions.html:167
 #: templates/subscriptions.html:216
@@ -8701,7 +8699,7 @@ msgstr "每行一个代币，明细显示在金额旁边。"
 
 #: utils/constants/core.py:257
 msgid "Dynamic"
-msgstr "Dynamic"
+msgstr "动态"
 
 #: utils/constants/core.py:258
 msgid "Grouped by where the money is, with charts and filters."
@@ -8709,11 +8707,11 @@ msgstr "按资金所在位置分组，附带图表和筛选。"
 
 #: utils/constants/core.py:264
 msgid "Dynamic compact"
-msgstr "Dynamic compact"
+msgstr "动态紧凑"
 
 #: utils/constants/core.py:265
 msgid "The Dynamic layout as tiles, for narrow screens."
-msgstr "以卡片形式呈现的 Dynamic 布局，适合窄屏。"
+msgstr "以卡片形式呈现的动态布局，适合窄屏。"
 
 #: utils/constants/tax.py:13
 msgid "Only Koinly and CoinTracking are available for now."
@@ -8726,18 +8724,13 @@ msgid ""
 "below. Algorand assets other than ALGO, USDC and a few majors are named by "
 "ASA ID (such as A13OCV6K) so CoinTracking cannot mistake them for other "
 "coins; the assets file in the archive lists each one"
-msgstr ""
-"CoinTracking：导入时请选择 UTC 作为时区，并让你的 CoinTracking 账户货币与下方"
-"价值金额的货币保持一致。除 ALGO、USDC 和少数主流代币外，Algorand 资产以 ASA "
-"ID 命名（例如 A13OCV6K），以免 CoinTracking 将其误认为其他币种；压缩包中的资"
-"产文件逐一列出了它们"
+msgstr "CoinTracking：导入时请选择 UTC 作为时区，并让你的 CoinTracking 账户货币与下方价值金额的货币保持一致。除 ALGO、USDC 和少数主流代币外，Algorand 代币以 ASA ID 命名（例如 A13OCV6K），以免 CoinTracking 将其误认为其他币种；压缩包中的代币文件逐一列出了它们"
 
 #: utils/constants/tax.py:22
 msgid ""
 "Select to calculate fiat values concerning available asset AMM liquidity at "
 "that time or leave it unselected for applying asset price per unit only"
-msgstr ""
-"勾选后将根据当时该资产可用的 AMM 流动性计算法币价值，不勾选则只按资产单价计算"
+msgstr "勾选后将根据当时该代币可用的 AMM 流动性计算法币价值，不勾选则只按代币单价计算"
 
 #: utils/constants/tax.py:26
 msgid ""
@@ -8763,9 +8756,7 @@ msgid ""
 "own, and rewards, airdrops and other income that only arrive, become one row "
 "per week or month for each kind and asset. Trades and pool moves are never "
 "grouped."
-msgstr ""
-"为按行收费的税务软件减少行数：单独支付的网络手续费，以及只有收入的奖励、空投"
-"和其他收入，按每种类型和资产合并为每周或每月一行。交易和池操作从不合并。"
+msgstr "为按行收费的税务软件减少行数：单独支付的网络手续费，以及只有收入的奖励、空投和其他收入，按每种类型和代币合并为每周或每月一行。交易和池操作从不合并。"
 
 #: utils/constants/tax.py:44
 msgid ""

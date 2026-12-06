@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 11:13+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,9 +22,7 @@ msgstr ""
 msgid ""
 "This API token has been revoked. Issue a new one from your profile's API "
 "token page."
-msgstr ""
-"Dit API-token is ingetrokken. Maak een nieuw aan op de API-tokenpagina van "
-"je profiel."
+msgstr "Deze API-token is ingetrokken. Maak een nieuwe aan op de API-tokenpagina van je profiel."
 
 #: api/authentication.py:103
 #, python-format
@@ -139,16 +137,13 @@ msgstr "Het account kon niet worden gewaardeerd; probeer het opnieuw."
 #: api/stream.py:507
 msgid ""
 "This account is too large for one frame; subscribe with `headers` or `limit`."
-msgstr ""
-"Dit account is te groot voor één frame; abonneer met `headers` of `limit`."
+msgstr "Dit account is te groot voor één frame; meld je aan met `headers` of `limit`."
 
 #: api/stream.py:532
 msgid ""
 "This page does not fit the addresses your subscription keeps live; "
 "unsubscribe elsewhere or use the REST API."
-msgstr ""
-"Deze pagina past niet in de adressen die je abonnement live houdt; zeg "
-"ergens anders een abonnement op of gebruik de REST-API."
+msgstr "Deze pagina past niet binnen het aantal adressen dat je abonnement live houdt; meld je op een andere pagina af of gebruik de REST-API."
 
 #: api/tiers.py:124
 #, python-format
@@ -2404,14 +2399,29 @@ msgstr "Adres openen in %(explorer)s"
 
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
-msgid "Process and show historic data for address(es)"
-msgstr "Historische gegevens voor adres(sen) verwerken en tonen"
+msgid "Process and show historic data for the addresses on this page"
+msgstr "Historische gegevens voor de adressen op deze pagina verwerken en tonen"
 
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
 #: templates/index.html:110
 msgid "Historic data"
 msgstr "Historische gegevens"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Profit and loss report is ready"
+msgstr "Het winst-en-verliesrapport is klaar"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Your profit and loss report is being processed"
+msgstr "Je winst-en-verliesrapport wordt verwerkt"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Profit and loss for the addresses on this page"
+msgstr "Winst en verlies voor de adressen op deze pagina"
 
 #: templates/address.html:130 templates/address.html:146
 #: templates/address_dynamic.html:130 templates/address_dynamic.html:146
@@ -3759,13 +3769,7 @@ msgid ""
 "come with Professional and Cluster subscriptions. Otherwise obtain a token "
 "pair on the same page and let the display renew its access token with the "
 "refresh token."
-msgstr ""
-"Een <strong>serversleutel</strong> past het best bij een scherm, omdat die "
-"niet verloopt: maak er een aan op je <a class=\"link\" href=\"%(url1)s\">API-"
-"pagina</a> en stuur hem mee als <code>Authorization: Api-Key &lt;key&gt;</"
-"code>. Serversleutels horen bij de abonnementen Professional en Cluster. "
-"Vraag anders op dezelfde pagina een tokenpaar aan en laat het scherm zijn "
-"toegangstoken vernieuwen met het refresh-token."
+msgstr "Een <strong>serversleutel</strong> past het best bij een scherm, omdat die niet verloopt: maak er een aan op je <a class=\"link\" href=\"%(url1)s\">API-pagina</a> en stuur hem mee als <code>Authorization: Api-Key &lt;key&gt;</code>. Serversleutels horen bij de abonnementen Professional en Cluster. Vraag anders op dezelfde pagina een tokenpaar aan en laat het scherm zijn toegangstoken vernieuwen met de refresh-token."
 
 #: templates/desk_display.html:55
 msgid "How often to ask"
@@ -4774,14 +4778,11 @@ msgid ""
 "Empty holdings are closed; dust worth less than the 0.1 ALGO it locks goes "
 "back to the asset's creator; dust worth more is converted to ASASTATS with "
 "no router fee"
-msgstr ""
-"Lege posities worden gesloten; stof dat minder waard is dan de 0,1 ALGO die "
-"het vastzet, gaat terug naar de maker van de token; stof dat meer waard is, "
-"wordt zonder routerkosten omgezet in ASASTATS"
+msgstr "Lege posities worden gesloten; kleine saldi die minder waard zijn dan de 0,1 ALGO die ze vastzetten, gaan terug naar de maker van de token; saldi die meer waard zijn, worden zonder routerkosten omgezet in ASASTATS"
 
 #: templates/features.html:109
 msgid "You choose what counts as dust, from 0.1 to 10 ALGO (1 by default)"
-msgstr "Je kiest zelf wat als stof telt, van 0,1 tot 10 ALGO (standaard 1)"
+msgstr "Je kiest zelf wat als klein saldo telt, van 0,1 tot 10 ALGO (standaard 1)"
 
 #: templates/features.html:110
 msgid ""
@@ -4825,9 +4826,7 @@ msgstr ""
 #: templates/features.html:119
 msgid ""
 "<strong>Hide everything under a value</strong> you choose, to clear out dust"
-msgstr ""
-"<strong>Verberg alles onder een waarde</strong> die je kiest, om stof op te "
-"ruimen"
+msgstr "<strong>Verberg alles onder een waarde</strong> die je kiest, om kleine saldi op te ruimen"
 
 #: templates/features.html:120
 msgid "<strong>Mask values</strong> before you share a screenshot"
@@ -5423,12 +5422,7 @@ msgid ""
 "as your email address. With Sign in with Apple you can hide your email "
 "address, and we keep the token Apple issues only to revoke it when you "
 "delete your account."
-msgstr ""
-"<b>Inloggen met Google, Apple, GitHub, Discord, Reddit of X:</b> de "
-"identificatie en de basisprofielgegevens die die dienst met ons deelt, zoals "
-"je e-mailadres. Met Inloggen met Apple kun je je e-mailadres verbergen, en "
-"het token dat Apple uitgeeft bewaren we alleen om het in te trekken als je "
-"je account verwijdert."
+msgstr "<b>Inloggen met Google, Apple, GitHub, Discord, Reddit of X:</b> de identificatie en de basisprofielgegevens die die dienst met ons deelt, zoals je e-mailadres. Met Inloggen met Apple kun je je e-mailadres verbergen, en de token die Apple uitgeeft bewaren we alleen om het in te trekken als je je account verwijdert."
 
 #: templates/legal/auth_privacy.html:30
 msgid ""
@@ -5453,10 +5447,7 @@ msgid ""
 "<b>Browser notifications:</b> if you turn alerts on in a browser, the "
 "subscription your browser gives us (an address at its push service and the "
 "keys to encrypt for it), so alerts reach that browser."
-msgstr ""
-"<b>Browsermeldingen:</b> als je alerts in een browser inschakelt, het "
-"abonnement dat je browser ons geeft (een adres bij zijn pushdienst en de "
-"sleutels om ervoor te versleutelen), zodat alerts die browser bereiken."
+msgstr "<b>Browsermeldingen:</b> als je alerts in een browser inschakelt, de pushregistratie die je browser ons geeft (een adres bij zijn pushdienst en de sleutels om ervoor te versleutelen), zodat alerts die browser bereiken."
 
 #: templates/legal/auth_privacy.html:33
 msgid ""
@@ -6254,8 +6245,7 @@ msgstr "Refresh-token kopiëren"
 
 #: templates/profile_api.html:44
 msgid "Use this one to obtain a new access token when the current one expires."
-msgstr ""
-"Gebruik deze om een nieuw toegangstoken te krijgen als het huidige verloopt."
+msgstr "Gebruik deze om een nieuwe toegangstoken te krijgen als de huidige verloopt."
 
 #: templates/profile_api.html:50
 msgid "Access token"
@@ -6365,17 +6355,13 @@ msgstr "Sleutel aanmaken"
 #: templates/profile_api.html:138
 #, python-format
 msgid ""
-"You hold the %(limit)s key your subscription allows. Revoke it to create "
-"another."
+"You hold %(limit)s key, the most your subscription allows. Revoke it to "
+"create another."
 msgid_plural ""
 "You hold all %(limit)s keys your subscription allows. Revoke one to create "
 "another."
-msgstr[0] ""
-"Je hebt de %(limit)s sleutel die je abonnement toestaat. Trek hem in om een "
-"andere aan te maken."
-msgstr[1] ""
-"Je hebt alle %(limit)s sleutels die je abonnement toestaat. Trek er een in "
-"om een andere aan te maken."
+msgstr[0] "Je hebt %(limit)s sleutel, het maximum dat je abonnement toestaat. Trek hem in om een andere aan te maken."
+msgstr[1] "Je hebt alle %(limit)s sleutels die je abonnement toestaat. Trek er een in om een andere aan te maken."
 
 #: templates/profile_api.html:142
 #, python-format
@@ -7562,12 +7548,17 @@ msgstr "Andere blockchains (EVM)"
 msgid ""
 "Connect an Ethereum-compatible wallet and prove control by signing a "
 "message. Nothing is sent on-chain and there is no fee."
-msgstr "Verbind een Ethereum-compatibele wallet en bewijs dat je hem beheert door een bericht te ondertekenen. Er wordt niets naar de blockchain gestuurd en er zijn geen kosten."
+msgstr ""
+"Verbind een Ethereum-compatibele wallet en bewijs dat je hem beheert door "
+"een bericht te ondertekenen. Er wordt niets naar de blockchain gestuurd en "
+"er zijn geen kosten."
 
 #: templates/snippets/evm_signing.html:14
 msgid ""
 "No EVM wallet found. Install a browser wallet, or configure WalletConnect."
-msgstr "Geen EVM-wallet gevonden. Installeer een browserwallet of stel WalletConnect in."
+msgstr ""
+"Geen EVM-wallet gevonden. Installeer een browserwallet of stel WalletConnect "
+"in."
 
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
@@ -8396,7 +8387,7 @@ msgstr "Groeps-URL: privé"
 
 #: templates/subscriptions.html:83
 msgid "Address layout: Dynamic"
-msgstr "Adresindeling: Dynamic"
+msgstr "Adresindeling: Dynamisch"
 
 #: templates/subscriptions.html:84 templates/subscriptions.html:126
 #: templates/subscriptions.html:171 templates/subscriptions.html:220
@@ -8492,7 +8483,7 @@ msgstr "Groeps-URL: openbaar"
 #: templates/subscriptions.html:121 templates/subscriptions.html:166
 #: templates/subscriptions.html:215
 msgid "Address layouts: Dynamic and Dynamic compact"
-msgstr "Adresindelingen: Dynamic en Dynamic compact"
+msgstr "Adresindelingen: Dynamisch en Dynamisch compact"
 
 #: templates/subscriptions.html:122 templates/subscriptions.html:167
 #: templates/subscriptions.html:216
@@ -8880,12 +8871,7 @@ msgid ""
 "is\". ASA Stats makes no warranties, expressed or implied, and hereby "
 "disclaims and negates all other warranties or non-infringement of "
 "intellectual property or other violation of rights."
-msgstr ""
-"Het materiaal en de diensten op de website www.asastats.com worden verstrekt "
-"\"zoals ze zijn\". ASA Stats geeft geen garanties, uitdrukkelijk of "
-"stilzwijgend, en wijst hierbij alle andere garanties af, waaronder die van "
-"het niet inbreuk maken op intellectueel eigendom of andere schending van "
-"rechten."
+msgstr "Het materiaal en de diensten op de website www.asastats.com worden verstrekt \"zoals ze zijn\". ASA Stats geeft geen garanties, uitdrukkelijk of stilzwijgend, en wijst hierbij alle andere garanties af, waaronder garanties dat er geen inbreuk wordt gemaakt op intellectueel eigendom of andere schending van rechten."
 
 #: templates/terms.html:21
 msgid ""
@@ -9301,7 +9287,7 @@ msgstr "Eén token per rij, de uitsplitsing naast het bedrag."
 
 #: utils/constants/core.py:257
 msgid "Dynamic"
-msgstr "Dynamic"
+msgstr "Dynamisch"
 
 #: utils/constants/core.py:258
 msgid "Grouped by where the money is, with charts and filters."
@@ -9309,11 +9295,11 @@ msgstr "Gegroepeerd naar waar het geld zit, met grafieken en filters."
 
 #: utils/constants/core.py:264
 msgid "Dynamic compact"
-msgstr "Dynamic compact"
+msgstr "Dynamisch compact"
 
 #: utils/constants/core.py:265
 msgid "The Dynamic layout as tiles, for narrow screens."
-msgstr "De Dynamic-indeling als tegels, voor smalle schermen."
+msgstr "De indeling Dynamisch als tegels, voor smalle schermen."
 
 #: utils/constants/tax.py:13
 msgid "Only Koinly and CoinTracking are available for now."

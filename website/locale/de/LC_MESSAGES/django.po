@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 11:13+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,9 +22,7 @@ msgstr ""
 msgid ""
 "This API token has been revoked. Issue a new one from your profile's API "
 "token page."
-msgstr ""
-"Dieses API-Token wurde widerrufen. Stelle auf der API-Token-Seite deines "
-"Profils ein neues aus."
+msgstr "Dieser API-Token wurde widerrufen. Stelle auf der API-Token-Seite deines Profils ein neues aus."
 
 #: api/authentication.py:103
 #, python-format
@@ -147,9 +145,7 @@ msgstr ""
 msgid ""
 "This page does not fit the addresses your subscription keeps live; "
 "unsubscribe elsewhere or use the REST API."
-msgstr ""
-"Diese Seite passt nicht in die Adressen, die dein Abo live hält; beende ein "
-"Abonnement anderswo oder nutze die REST-API."
+msgstr "Diese Seite gehört nicht zu den Adressen, die dein Abo live hält; beende das Abonnieren einer anderen Seite oder nutze die REST-API."
 
 #: api/tiers.py:124
 #, python-format
@@ -2416,14 +2412,29 @@ msgstr "Adresse in %(explorer)s öffnen"
 
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
-msgid "Process and show historic data for address(es)"
-msgstr "Historische Daten für Adresse(n) verarbeiten und anzeigen"
+msgid "Process and show historic data for the addresses on this page"
+msgstr "Historische Daten für die Adressen auf dieser Seite verarbeiten und anzeigen"
 
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
 #: templates/index.html:110
 msgid "Historic data"
 msgstr "Historische Daten"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Profit and loss report is ready"
+msgstr "Der Gewinn-und-Verlust-Bericht ist fertig"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Your profit and loss report is being processed"
+msgstr "Dein Gewinn-und-Verlust-Bericht wird verarbeitet"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Profit and loss for the addresses on this page"
+msgstr "Gewinn und Verlust für die Adressen auf dieser Seite"
 
 #: templates/address.html:130 templates/address.html:146
 #: templates/address_dynamic.html:130 templates/address_dynamic.html:146
@@ -3464,10 +3475,7 @@ msgstr "Die Datei"
 msgid ""
 "Governors: sign in to vote here with a linked seat. Any wallet can also call "
 "the Voting dApp directly; that vote counts the same."
-msgstr ""
-"Governors: Melde dich an, um hier mit einem verknüpften Sitz abzustimmen. "
-"Jede Wallet kann die Voting dApp auch direkt aufrufen; diese Stimme zählt "
-"genauso."
+msgstr "Wenn du Governor bist, melde dich an, um hier mit einem verknüpften Sitz abzustimmen. Jede Wallet kann die Voting dApp auch direkt aufrufen; diese Stimme zählt genauso."
 
 #: templates/daovoting/session.html:45
 msgid "Totals"
@@ -3798,9 +3806,7 @@ msgstr ""
 msgid ""
 "Your portfolio's value changes with prices, so once every 5 or 10 minutes is "
 "enough, and it keeps well inside your subscription's API limits."
-msgstr ""
-"Der Wert deines Portfolios ändert sich mit den Preisen, daher reicht alle 5 "
-"oder 10 Minuten, und so bleibst du weit innerhalb der API-Limits deines Abos."
+msgstr "Der Wert deines Portfolios ändert sich mit den Preisen, daher genügt es, alle 5 oder 10 Minuten zu fragen; so bleibst du weit innerhalb der API-Limits deines Abos."
 
 #: templates/desk_display.html:60
 msgid ""
@@ -3958,10 +3964,7 @@ msgid ""
 "This is a service that is continually under development. While we try to "
 "keep the information timely and accurate, we make no guarantees. We will "
 "make an effort to correct errors brought to our attention."
-msgstr ""
-"Dieser Dienst wird laufend weiterentwickelt. Wir bemühen uns, die "
-"Informationen aktuell und richtig zu halten, übernehmen aber keine Garantie. "
-"Wir bemühen uns, Fehler zu korrigieren, auf die wir hingewiesen werden."
+msgstr "Dieser Dienst wird laufend weiterentwickelt. Wir bemühen uns, die Informationen aktuell und richtig zu halten, übernehmen aber keine Garantie. Gemeldete Fehler versuchen wir zu korrigieren."
 
 #: templates/disclaimer.html:45
 msgid "Fair Use Notice"
@@ -4341,15 +4344,13 @@ msgstr ""
 
 #: templates/faq.html:99
 msgid "Can I upgrade or cancel my subscription?"
-msgstr "Kann ich mein Abo upgraden oder kündigen?"
+msgstr "Kann ich in eine höhere Stufe wechseln oder mein Abo kündigen?"
 
 #: templates/faq.html:100
 msgid ""
 "Yes. Subscriptions are month-to-month. Cancel or upgrade anytime by stopping "
 "payment or selecting a higher tier."
-msgstr ""
-"Ja. Abos laufen monatlich. Kündige oder upgrade jederzeit, indem du die "
-"Zahlung einstellst oder eine höhere Stufe wählst."
+msgstr "Ja. Abos laufen monatlich. Du kannst jederzeit kündigen, indem du die Zahlung einstellst, oder in eine höhere Stufe wechseln."
 
 #: templates/faq.html:104
 msgid "I’m stuck or found a bug. What should I do?"
@@ -4517,10 +4518,7 @@ msgid ""
 "Build a <strong>desk display</strong> that shows prices from the free "
 "endpoints, or your portfolio's value with API access: see the <a "
 "class=\"link\" href=\"%(url1)s\">how-to</a>"
-msgstr ""
-"Bau ein <strong>Schreibtisch-Display</strong>, das Preise über die "
-"kostenlosen Endpoints oder mit API-Zugang den Wert deines Portfolios zeigt: "
-"siehe die <a class=\"link\" href=\"%(url1)s\">Anleitung</a>"
+msgstr "Bau ein <strong>Schreibtisch-Display</strong>, das über die kostenlosen Endpoints Preise zeigt oder, mit API-Zugang, den Wert deines Portfolios: siehe die <a class=\"link\" href=\"%(url1)s\">Anleitung</a>"
 
 #: templates/features.html:45
 msgid ""
@@ -5731,11 +5729,7 @@ msgid ""
 "their cost basis. A transfer to any other address takes the units out at "
 "their cost; a transfer in from one brings them in at their market value on "
 "arrival."
-msgstr ""
-"Eine Überweisung zwischen Adressen derselben Gruppe verschiebt die Einheiten "
-"und behält ihren Einstandswert. Eine Überweisung an jede andere Adresse "
-"nimmt die Einheiten zu ihren Kosten heraus; eine Überweisung von einer "
-"solchen bringt sie zu ihrem Marktwert bei Eingang hinein."
+msgstr "Eine Übertragung zwischen Adressen derselben Gruppe verschiebt die Einheiten und behält ihren Einstandswert. Eine Übertragung an jede andere Adresse nimmt die Einheiten zu ihrem Einstandswert aus dem Bestand; eine Übertragung von einer solchen Adresse nimmt sie zu ihrem Marktwert bei Eingang auf."
 
 #: templates/methodology.html:19
 msgid "Prices"
@@ -6390,17 +6384,13 @@ msgstr "Schlüssel erstellen"
 #: templates/profile_api.html:138
 #, python-format
 msgid ""
-"You hold the %(limit)s key your subscription allows. Revoke it to create "
-"another."
+"You hold %(limit)s key, the most your subscription allows. Revoke it to "
+"create another."
 msgid_plural ""
 "You hold all %(limit)s keys your subscription allows. Revoke one to create "
 "another."
-msgstr[0] ""
-"Du hast den %(limit)s Schlüssel, den dein Abo erlaubt. Widerrufe ihn, um "
-"einen anderen zu erstellen."
-msgstr[1] ""
-"Du hast alle %(limit)s Schlüssel, die dein Abo erlaubt. Widerrufe einen, um "
-"einen weiteren zu erstellen."
+msgstr[0] "Du hast %(limit)s Schlüssel, mehr erlaubt dein Abo nicht. Widerrufe ihn, um einen anderen zu erstellen."
+msgstr[1] "Du hast alle %(limit)s Schlüssel, die dein Abo erlaubt. Widerrufe einen, um einen weiteren zu erstellen."
 
 #: templates/profile_api.html:142
 #, python-format
@@ -6701,7 +6691,7 @@ msgstr ""
 #: templates/profile_settings.html:249 templates/profile_settings.html:307
 #: templates/profile_settings.html:376
 msgid "Tap to upgrade."
-msgstr "Zum Upgraden tippen."
+msgstr "Tippe, um die Stufe zu wechseln."
 
 #: templates/profile_settings.html:149
 msgid "The blockchain explorer used for address, asset, and transaction links."
@@ -7450,7 +7440,7 @@ msgstr "dein Angebotspreis auf %(market)s"
 
 #: templates/snippets/dynamic/nft.html:110
 msgid "escrowed at"
-msgstr "im Escrow zu"
+msgstr "im Escrow für"
 
 #: templates/snippets/dynamic/nft.html:110
 msgid "asking"
@@ -7587,12 +7577,17 @@ msgstr "Andere Blockchains (EVM)"
 msgid ""
 "Connect an Ethereum-compatible wallet and prove control by signing a "
 "message. Nothing is sent on-chain and there is no fee."
-msgstr "Verbinde eine Ethereum-kompatible Wallet und beweise die Kontrolle, indem du eine Nachricht signierst. Es wird nichts an die Blockchain gesendet und es fallen keine Gebühren an."
+msgstr ""
+"Verbinde eine Ethereum-kompatible Wallet und beweise die Kontrolle, indem du "
+"eine Nachricht signierst. Es wird nichts an die Blockchain gesendet und es "
+"fallen keine Gebühren an."
 
 #: templates/snippets/evm_signing.html:14
 msgid ""
 "No EVM wallet found. Install a browser wallet, or configure WalletConnect."
-msgstr "Keine EVM-Wallet gefunden. Installiere eine Browser-Wallet oder richte WalletConnect ein."
+msgstr ""
+"Keine EVM-Wallet gefunden. Installiere eine Browser-Wallet oder richte "
+"WalletConnect ein."
 
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
@@ -7713,7 +7708,7 @@ msgstr "Im Escrow bei"
 
 #: templates/snippets/nfts/item.html:50
 msgid "Listed at"
-msgstr "Gelistet zu"
+msgstr "Gelistet für"
 
 #: templates/snippets/nfts/item.html:59
 msgid "Last purchase"
@@ -8425,7 +8420,7 @@ msgstr "Gruppen-URL: privat"
 
 #: templates/subscriptions.html:83
 msgid "Address layout: Dynamic"
-msgstr "Adresslayout: Dynamic"
+msgstr "Adresslayout: Dynamisch"
 
 #: templates/subscriptions.html:84 templates/subscriptions.html:126
 #: templates/subscriptions.html:171 templates/subscriptions.html:220
@@ -8521,7 +8516,7 @@ msgstr "Gruppen-URL: öffentlich"
 #: templates/subscriptions.html:121 templates/subscriptions.html:166
 #: templates/subscriptions.html:215
 msgid "Address layouts: Dynamic and Dynamic compact"
-msgstr "Adresslayouts: Dynamic und Dynamic compact"
+msgstr "Adresslayouts: Dynamisch und Dynamisch kompakt"
 
 #: templates/subscriptions.html:122 templates/subscriptions.html:167
 #: templates/subscriptions.html:216
@@ -8963,9 +8958,7 @@ msgid ""
 "You are specifically restricted from engaging in any data mining, data "
 "harvesting, data extracting or any other similar activity in relation to ASA "
 "Stats."
-msgstr ""
-"Es ist dir ausdrücklich untersagt, in Bezug auf ASA Stats Data Mining, "
-"Datenernte, Datenextraktion oder ähnliche Tätigkeiten zu betreiben."
+msgstr "Es ist dir ausdrücklich untersagt, in Bezug auf ASA Stats Data Mining, Data Harvesting, Datenextraktion oder ähnliche Tätigkeiten zu betreiben."
 
 #: templates/terms.html:30
 msgid ""
@@ -9295,7 +9288,7 @@ msgstr "Sieh, was deine Algorand-Bestände in jedem Protokoll wert sind"
 
 #: utils/constants/core.py:39
 msgid "See any Algorand wallet without connecting a thing"
-msgstr "Sieh dir jedes Algorand-Wallet an, ohne etwas zu verbinden"
+msgstr "Sieh dir jede Algorand-Wallet an, ohne etwas zu verbinden"
 
 #: utils/constants/core.py:40
 msgid "The community-built portfolio visualizer for Algorand"
@@ -9331,7 +9324,7 @@ msgstr "Ein Token pro Zeile, die Aufschlüsselung neben dem Betrag."
 
 #: utils/constants/core.py:257
 msgid "Dynamic"
-msgstr "Dynamic"
+msgstr "Dynamisch"
 
 #: utils/constants/core.py:258
 msgid "Grouped by where the money is, with charts and filters."
@@ -9339,11 +9332,11 @@ msgstr "Gruppiert danach, wo das Geld liegt, mit Diagrammen und Filtern."
 
 #: utils/constants/core.py:264
 msgid "Dynamic compact"
-msgstr "Dynamic compact"
+msgstr "Dynamisch kompakt"
 
 #: utils/constants/core.py:265
 msgid "The Dynamic layout as tiles, for narrow screens."
-msgstr "Das Dynamic-Layout als Kacheln, für schmale Bildschirme."
+msgstr "Das Layout „Dynamisch“ als Kacheln, für schmale Bildschirme."
 
 #: utils/constants/tax.py:13
 msgid "Only Koinly and CoinTracking are available for now."

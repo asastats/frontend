@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 11:13+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -139,16 +139,13 @@ msgstr "Hesap değerlendirilemedi; tekrar dene."
 #: api/stream.py:507
 msgid ""
 "This account is too large for one frame; subscribe with `headers` or `limit`."
-msgstr ""
-"Bu hesap tek bir çerçeve için çok büyük; `headers` veya `limit` ile abone ol."
+msgstr "Bu hesap tek bir çerçeve için çok büyük; `headers` veya `limit` ile kaydol."
 
 #: api/stream.py:532
 msgid ""
 "This page does not fit the addresses your subscription keeps live; "
 "unsubscribe elsewhere or use the REST API."
-msgstr ""
-"Bu sayfa, aboneliğinin canlı tuttuğu adreslere sığmıyor; başka bir yerde "
-"aboneliği bırak veya REST API'yi kullan."
+msgstr "Bu sayfa, aboneliğinin canlı tuttuğu adres sayısını aşıyor; başka bir sayfanın takibini bırak veya REST API'yi kullan."
 
 #: api/tiers.py:124
 #, python-format
@@ -633,7 +630,7 @@ msgstr "Choice Coin oylaması"
 
 #: languages/engine_msgids.py:50
 msgid "Claimable"
-msgstr "Talep edilebilir"
+msgstr "Alınabilir"
 
 #: languages/engine_msgids.py:51
 msgid "Collateral"
@@ -2388,14 +2385,29 @@ msgstr "Adresi %(explorer)s üzerinde aç"
 
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
-msgid "Process and show historic data for address(es)"
-msgstr "Adres(ler) için geçmiş verileri işle ve göster"
+msgid "Process and show historic data for the addresses on this page"
+msgstr "Bu sayfadaki adresler için geçmiş verileri işle ve göster"
 
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
 #: templates/index.html:110
 msgid "Historic data"
 msgstr "Geçmiş veriler"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Profit and loss report is ready"
+msgstr "Kâr/zarar raporu hazır"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Your profit and loss report is being processed"
+msgstr "Kâr/zarar raporun işleniyor"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Profit and loss for the addresses on this page"
+msgstr "Bu sayfadaki adresler için kâr/zarar"
 
 #: templates/address.html:130 templates/address.html:146
 #: templates/address_dynamic.html:130 templates/address_dynamic.html:146
@@ -2455,7 +2467,7 @@ msgstr "NFT tahmini"
 
 #: templates/address.html:218
 msgid "NFT floor"
-msgstr "NFT tabanı"
+msgstr "NFT taban fiyatı"
 
 #: templates/address.html:222
 msgid "Click totals to show charts"
@@ -2820,7 +2832,7 @@ msgstr "Geliştiriciler"
 
 #: templates/base.html:180
 msgid "Desk display"
-msgstr "Masaüstü ekranı"
+msgstr "Masa ekranı"
 
 #: templates/base.html:186
 msgid "Token"
@@ -3541,7 +3553,7 @@ msgstr ""
 
 #: templates/desk_display.html:3 templates/desk_display.html:8
 msgid "A desk display"
-msgstr "Masaüstü ekranı"
+msgstr "Masa ekranı"
 
 #: templates/desk_display.html:4
 msgid ""
@@ -4190,7 +4202,7 @@ msgstr ""
 
 #: templates/faq.html:70
 msgid "Can I build a desk display?"
-msgstr "Masaüstü ekranı yapabilir miyim?"
+msgstr "Masa ekranı yapabilir miyim?"
 
 #: templates/faq.html:71
 #, python-format
@@ -4200,13 +4212,7 @@ msgid ""
 "price endpoints</strong>, with no key. Community member @dragmz has already "
 "built firmware for one. See the <a href=\"%(url1)s\" title=\"How to build a "
 "desk display\">desk display how-to</a>."
-msgstr ""
-"Evet. Küçük bir wifi ekranı, aboneler ve DAO governor'ları için API "
-"üzerinden portföyünün değerini ya da <strong>ücretsiz fiyat "
-"endpoint'lerimizden</strong> anahtar gerekmeden bir tokenin fiyatını "
-"gösterebilir. Topluluk üyesi @dragmz bunun için bir firmware bile yazdı. <a "
-"href=\"%(url1)s\" title=\"Masaüstü ekranı nasıl yapılır\">Masaüstü ekranı "
-"rehberine</a> göz at."
+msgstr "Evet. Küçük bir wifi ekranı, aboneler ve DAO governor'ları için API üzerinden portföyünün değerini ya da <strong>ücretsiz fiyat endpoint'lerimizden</strong> anahtar gerekmeden bir tokenin fiyatını gösterebilir. Topluluk üyesi @dragmz bunun için bir firmware bile yazdı. <a href=\"%(url1)s\" title=\"Masa ekranı nasıl yapılır\">Masa ekranı rehberine</a> göz at."
 
 #: templates/faq.html:74
 msgid "How do I get an API key?"
@@ -4434,9 +4440,7 @@ msgstr "Swap'lar, kasalar ve likidite havuzları aynı portföyde sayılır"
 #: templates/features.html:35
 msgid ""
 "<strong>NFTs grouped by collection</strong>, with floor and estimated value"
-msgstr ""
-"Taban ve tahmini değerle birlikte <strong>koleksiyona göre gruplanmış "
-"NFT'ler</strong>"
+msgstr "Taban fiyat ve tahmini değerle birlikte <strong>koleksiyona göre gruplanmış NFT'ler</strong>"
 
 #: templates/features.html:38
 msgid "Price History"
@@ -4468,20 +4472,14 @@ msgid ""
 "Build a <strong>desk display</strong> that shows prices from the free "
 "endpoints, or your portfolio's value with API access: see the <a "
 "class=\"link\" href=\"%(url1)s\">how-to</a>"
-msgstr ""
-"Ücretsiz endpoint'lerden fiyatları ya da API erişimiyle portföyünün değerini "
-"gösteren bir <strong>masaüstü ekranı</strong> yap: <a class=\"link\" "
-"href=\"%(url1)s\">rehbere</a> göz at"
+msgstr "Ücretsiz endpoint'lerden fiyatları ya da API erişimiyle portföyünün değerini gösteren bir <strong>masa ekranı</strong> yap: <a class=\"link\" href=\"%(url1)s\">rehbere</a> göz at"
 
 #: templates/features.html:45
 msgid ""
 "Any interval from 5 minutes to a week, over any range, with an API key: "
 "<strong>Asastatser</strong> 30 calls a minute, <strong>Professional</strong> "
 "120, <strong>Cluster</strong> 1,000"
-msgstr ""
-"API anahtarıyla, herhangi bir aralıkta 5 dakikadan bir haftaya kadar her "
-"zaman dilimi: <strong>Asastatser</strong> dakikada 30 çağrı, "
-"<strong>Professional</strong> 120, <strong>Cluster</strong> 1.000"
+msgstr "API anahtarıyla, herhangi bir tarih aralığında 5 dakikadan bir haftaya kadar her aralık: <strong>Asastatser</strong> dakikada 30 çağrı, <strong>Professional</strong> 120, <strong>Cluster</strong> 1.000"
 
 #: templates/features.html:48
 msgid "Circulating Supply"
@@ -4651,10 +4649,7 @@ msgstr ""
 msgid ""
 "Apps with nothing staked or owed, and deleted apps, are marked; <strong>Dust "
 "Sweep</strong> can leave them and return that ALGO"
-msgstr ""
-"Hiçbir şeyin stake edilmediği veya borçlu olunmadığı uygulamalar ve silinmiş "
-"uygulamalar işaretlenir; <strong>Dust Sweep</strong> bunlardan çıkıp o "
-"ALGO'yu geri verebilir"
+msgstr "Stake edilmiş ya da alınacak hiçbir şeyi olmayan uygulamalar ve silinmiş uygulamalar işaretlenir; <strong>Dust Sweep</strong> bunlardan çıkıp o ALGO'yu geri verebilir"
 
 #: templates/features.html:90
 msgid "Free; sign in to see it"
@@ -4734,15 +4729,11 @@ msgid ""
 "Empty holdings are closed; dust worth less than the 0.1 ALGO it locks goes "
 "back to the asset's creator; dust worth more is converted to ASASTATS with "
 "no router fee"
-msgstr ""
-"Boş varlıklar kapatılır; kilitlediği 0,1 ALGO'dan daha az değerli toz, "
-"tokenin yaratıcısına geri gider; daha değerli toz, yönlendirici ücreti "
-"olmadan ASASTATS'a çevrilir"
+msgstr "Boş bakiyeler kapatılır; kilitlediği 0,1 ALGO'dan daha az değerli küçük bakiyeler tokenin yaratıcısına geri gider; daha değerli olanlar yönlendirici ücreti olmadan ASASTATS'a çevrilir"
 
 #: templates/features.html:109
 msgid "You choose what counts as dust, from 0.1 to 10 ALGO (1 by default)"
-msgstr ""
-"Neyin toz sayılacağını 0,1 ile 10 ALGO arasında sen seçersin (varsayılan 1)"
+msgstr "Neyin küçük bakiye sayılacağını 0,1 ile 10 ALGO arasında sen seçersin (varsayılan 1)"
 
 #: templates/features.html:110
 msgid ""
@@ -4785,9 +4776,7 @@ msgstr ""
 #: templates/features.html:119
 msgid ""
 "<strong>Hide everything under a value</strong> you choose, to clear out dust"
-msgstr ""
-"Tozdan kurtulmak için seçtiğin <strong>bir değerin altındaki her şeyi gizle</"
-"strong>"
+msgstr "Küçük bakiyelerden kurtulmak için seçtiğin <strong>bir değerin altındaki her şeyi gizle</strong>"
 
 #: templates/features.html:120
 msgid "<strong>Mask values</strong> before you share a screenshot"
@@ -6305,17 +6294,13 @@ msgstr "Anahtar oluştur"
 #: templates/profile_api.html:138
 #, python-format
 msgid ""
-"You hold the %(limit)s key your subscription allows. Revoke it to create "
-"another."
+"You hold %(limit)s key, the most your subscription allows. Revoke it to "
+"create another."
 msgid_plural ""
 "You hold all %(limit)s keys your subscription allows. Revoke one to create "
 "another."
-msgstr[0] ""
-"Aboneliğinin izin verdiği %(limit)s anahtara sahipsin. Başka bir tane "
-"oluşturmak için onu iptal et."
-msgstr[1] ""
-"Aboneliğinin izin verdiği %(limit)s anahtarın tamamına sahipsin. Başka bir "
-"tane oluşturmak için birini iptal et."
+msgstr[0] "Aboneliğinin izin verdiği %(limit)s anahtara sahipsin. Başka bir tane oluşturmak için onu iptal et."
+msgstr[1] "Aboneliğinin izin verdiği %(limit)s anahtarın tamamına sahipsin. Başka bir tane oluşturmak için birini iptal et."
 
 #: templates/profile_api.html:142
 #, python-format
@@ -6838,7 +6823,7 @@ msgstr "Kâr/zarar metodolojisi"
 
 #: templates/sitemap.html:38
 msgid "Desk display how-to"
-msgstr "Masaüstü ekranı rehberi"
+msgstr "Masa ekranı rehberi"
 
 #: templates/sitemap.html:42
 msgid "Terms of Use"
@@ -7313,17 +7298,17 @@ msgstr "hiçbir pazar yeri bildirmiyor"
 
 #: templates/snippets/dynamic/nft.html:94
 msgid "claim"
-msgstr "talep et"
+msgstr "teslim al"
 
 #: templates/snippets/dynamic/nft.html:94 templates/snippets/nfts/item.html:46
 #, python-format
 msgid "Claim the NFT from your %(market)s offer wallet"
-msgstr "NFT'yi %(market)s teklif cüzdanından talep et"
+msgstr "NFT'yi %(market)s teklif cüzdanından teslim al"
 
 #: templates/snippets/dynamic/nft.html:94
 #, python-format
 msgid "claim on %(market)s"
-msgstr "%(market)s üzerinde talep et"
+msgstr "%(market)s üzerinde teslim al"
 
 #: templates/snippets/dynamic/nft.html:97
 msgid "accepted offer"
@@ -7495,12 +7480,16 @@ msgstr "Diğer zincirler (EVM)"
 msgid ""
 "Connect an Ethereum-compatible wallet and prove control by signing a "
 "message. Nothing is sent on-chain and there is no fee."
-msgstr "Ethereum uyumlu bir cüzdan bağla ve bir mesaj imzalayarak kontrolün sende olduğunu kanıtla. Blockchain'e hiçbir şey gönderilmez ve ücret alınmaz."
+msgstr ""
+"Ethereum uyumlu bir cüzdan bağla ve bir mesaj imzalayarak kontrolün sende "
+"olduğunu kanıtla. Blockchain'e hiçbir şey gönderilmez ve ücret alınmaz."
 
 #: templates/snippets/evm_signing.html:14
 msgid ""
 "No EVM wallet found. Install a browser wallet, or configure WalletConnect."
-msgstr "EVM cüzdanı bulunamadı. Bir tarayıcı cüzdanı kur veya WalletConnect'i yapılandır."
+msgstr ""
+"EVM cüzdanı bulunamadı. Bir tarayıcı cüzdanı kur veya WalletConnect'i "
+"yapılandır."
 
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
@@ -7612,7 +7601,7 @@ msgstr "Tahmini değer"
 #: templates/snippets/nfts/item.html:46
 #, python-format
 msgid "Claim on %(market)s"
-msgstr "%(market)s üzerinde talep et"
+msgstr "%(market)s üzerinde teslim al"
 
 #: templates/snippets/nfts/item.html:50
 msgid "Escrowed by"
@@ -7774,7 +7763,7 @@ msgstr[1] "Belirtilen adreslerden %(counter)s tanesinde dosya hatası oluştu."
 
 #: templates/snippets/taxfinished.html:24
 msgid "Our team is looking into the issue(s)."
-msgstr "Ekibimiz sorun(lar)u inceliyor."
+msgstr "Ekibimiz sorunları inceliyor."
 
 #: templates/snippets/taxprepare.html:32
 msgid "Not implemented yet"

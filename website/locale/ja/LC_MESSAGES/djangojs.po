@@ -677,9 +677,7 @@ msgstr[0] "%(total)s 件中 %(shown)s 件のトークンを表示。"
 
 #: static/js/watchlist.js:14
 msgid "Nothing watched yet. Add an asset by its name, unit or asset ID."
-msgstr ""
-"ウォッチ中のものはまだありません。名前、ユニット、アセット ID でトークンを追"
-"加してください。"
+msgstr "ウォッチ中のものはまだありません。名前、ユニット、トークン ID でトークンを追加してください。"
 
 #: static/js/watchlist.js:15
 msgid "Your watchlist is full; remove an asset to add another."

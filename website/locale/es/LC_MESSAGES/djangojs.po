@@ -409,7 +409,7 @@ msgstr[2] "Te quedan %s tokens nuevos hoy"
 
 #: static/js/holders.js:127
 msgid "the asset's reserve, not in circulation"
-msgstr "la reserva del token, no está en circulación"
+msgstr "la reserva del token; no está en circulación"
 
 #: static/js/holders.js:129
 msgid "(only part of its accounts read)"
@@ -668,9 +668,7 @@ msgstr ""
 
 #: static/js/toolbar.js:349
 msgid "Could not load the collections' items; press to try again"
-msgstr ""
-"No se pudieron cargar los elementos de las colecciones; pulsa para "
-"reintentarlo"
+msgstr "No se pudieron cargar los elementos de las colecciones; presiona para reintentarlo"
 
 #: static/js/toolbar.js:875
 msgid "Everything this address holds, except the NFTs."

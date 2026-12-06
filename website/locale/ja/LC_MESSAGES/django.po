@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 11:13+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1374,7 +1374,7 @@ msgstr[0] ""
 
 #: templates/_swap_entry.html:134
 msgid "Subscribe for unlimited"
-msgstr "購読して無制限に"
+msgstr "サブスクリプションで無制限に"
 
 #: templates/_swap_entry.html:145
 msgid "Live log"
@@ -2353,14 +2353,29 @@ msgstr "%(explorer)s でアドレスを開く"
 
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
-msgid "Process and show historic data for address(es)"
-msgstr "アドレスの履歴データを処理して表示"
+msgid "Process and show historic data for the addresses on this page"
+msgstr "このページのアドレスの履歴データを処理して表示"
 
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
 #: templates/index.html:110
 msgid "Historic data"
 msgstr "履歴データ"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Profit and loss report is ready"
+msgstr "損益レポートの準備ができました"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Your profit and loss report is being processed"
+msgstr "損益レポートを処理しています"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Profit and loss for the addresses on this page"
+msgstr "このページのアドレスの損益"
 
 #: templates/address.html:130 templates/address.html:146
 #: templates/address_dynamic.html:130 templates/address_dynamic.html:146
@@ -3645,7 +3660,7 @@ msgstr ""
 
 #: templates/desk_display.html:50
 msgid "https://www.asastats.com/api/v2/yourname.algo/"
-msgstr "https://www.asastats.com/api/v2/yourname.algo/"
+msgstr "https://www.asastats.com/api/v2/anatanonamae.algo/"
 
 #: templates/desk_display.html:51
 msgid ""
@@ -4011,9 +4026,7 @@ msgstr "ASASTATS トークンは何に使いますか？"
 #: templates/faq.html:37
 msgid ""
 "ASASTATS (Asset ID: 393537671) is the platform’s utility token. It’s used to:"
-msgstr ""
-"ASASTATS（アセット ID：393537671）はプラットフォームのユーティリティトークン"
-"です。用途："
+msgstr "ASASTATS（トークン ID：393537671）はプラットフォームのユーティリティトークンです。用途："
 
 #: templates/faq.html:39
 msgid "Pay for subscriptions"
@@ -4211,15 +4224,13 @@ msgstr ""
 
 #: templates/faq.html:99
 msgid "Can I upgrade or cancel my subscription?"
-msgstr "サブスクリプションのアップグレードや解約はできますか？"
+msgstr "上位プランへの変更や解約はできますか？"
 
 #: templates/faq.html:100
 msgid ""
 "Yes. Subscriptions are month-to-month. Cancel or upgrade anytime by stopping "
 "payment or selecting a higher tier."
-msgstr ""
-"はい。サブスクリプションは月ごとです。支払いを止めるか上位のプランを選べば、"
-"いつでも解約・アップグレードできます。"
+msgstr "はい。サブスクリプションは月ごとです。支払いを止めるか上位のプランを選べば、いつでも解約や上位プランへの変更ができます。"
 
 #: templates/faq.html:104
 msgid "I’m stuck or found a bug. What should I do?"
@@ -5044,15 +5055,13 @@ msgstr ""
 #: templates/holders.html:4
 #, python-format
 msgid "Top holders of asset %(asset_id)s - %(name)s"
-msgstr "アセット %(asset_id)s の上位保有者 - %(name)s"
+msgstr "トークン %(asset_id)s の上位保有者 - %(name)s"
 
 #: templates/holders.html:5
 msgid ""
 "The largest holders of an Algorand asset, counting what each holds in pools, "
 "farms, staking and lending."
-msgstr ""
-"Algorand アセットの最大保有者。プール、ファーム、ステーキング、レンディングで"
-"の保有分も含みます。"
+msgstr "Algorand トークンの最大保有者。プール、ファーム、ステーキング、レンディングでの保有分も含みます。"
 
 #: templates/holders.html:17 templates/snippets/asas/meta.html:42
 #: templates/snippets/dynamic/asset.html:121
@@ -5113,9 +5122,7 @@ msgid ""
 "These accounts are not ranked. What they hold counts for the accounts behind "
 "them, in the table above. The reserve is the asset's own and is not in "
 "circulation."
-msgstr ""
-"これらのアカウントはランキングに入りません。保有分は上の表で、背後のアカウン"
-"トの分として数えられます。リザーブはアセット自体のもので、流通していません。"
+msgstr "これらのアカウントはランキングに入りません。保有分は上の表で、背後のアカウントの分として数えられます。リザーブはトークン自体のもので、流通していません。"
 
 #: templates/holders.html:64
 msgid "Stakers"
@@ -5310,10 +5317,7 @@ msgid ""
 "<b>Browser notifications:</b> if you turn alerts on in a browser, the "
 "subscription your browser gives us (an address at its push service and the "
 "keys to encrypt for it), so alerts reach that browser."
-msgstr ""
-"<b>ブラウザーの通知：</b>ブラウザーでアラートをオンにした場合、ブラウザーから"
-"受け取る購読情報（プッシュサービス上のアドレスと、暗号化に使う鍵）。アラート"
-"をそのブラウザーに届けるためです。"
+msgstr "<b>ブラウザーの通知：</b>ブラウザーでアラートをオンにした場合、ブラウザーから受け取るプッシュ通知の登録情報（プッシュサービス上のアドレスと、暗号化に使う鍵）。アラートをそのブラウザーに届けるためです。"
 
 #: templates/legal/auth_privacy.html:33
 msgid ""
@@ -6057,7 +6061,7 @@ msgstr "アドレスを追加"
 
 #: templates/profile_addresses.html:124
 msgid "Linked&nbsp;addresses"
-msgstr "連携&nbsp;アドレス"
+msgstr "連携アドレス"
 
 #: templates/profile_api.html:12
 msgid "API token data - ASA Stats"
@@ -6196,14 +6200,12 @@ msgstr "キーを作成"
 #: templates/profile_api.html:138
 #, python-format
 msgid ""
-"You hold the %(limit)s key your subscription allows. Revoke it to create "
-"another."
+"You hold %(limit)s key, the most your subscription allows. Revoke it to "
+"create another."
 msgid_plural ""
 "You hold all %(limit)s keys your subscription allows. Revoke one to create "
 "another."
-msgstr[0] ""
-"サブスクリプションで使えるキー %(limit)s 個をすべて保有しています。新しく作成"
-"するには、いずれかを取り消してください。"
+msgstr[0] "サブスクリプションで使えるキーの上限（%(limit)s 個）に達しています。新しく作成するには、いずれかを取り消してください。"
 
 #: templates/profile_api.html:142
 #, python-format
@@ -6376,7 +6378,7 @@ msgstr "ブロックチェーンでトランザクションが確定したらク
 
 #: templates/profile_authorize.html:113
 msgid "Authorize&nbsp;address"
-msgstr "アドレスを&nbsp;認証"
+msgstr "アドレスを認証"
 
 #: templates/profile_link_address.html:21
 #: templates/profile_link_address.html:24
@@ -6407,7 +6409,7 @@ msgstr "EVM ウォレット"
 
 #: templates/profile_link_address.html:69
 msgid "Link&nbsp;address"
-msgstr "アドレスを&nbsp;連携"
+msgstr "アドレスを連携"
 
 #: templates/profile_settings.html:5 templates/profile_settings.html:8
 msgid "User settings"
@@ -6501,7 +6503,7 @@ msgstr ""
 #: templates/profile_settings.html:249 templates/profile_settings.html:307
 #: templates/profile_settings.html:376
 msgid "Tap to upgrade."
-msgstr "タップしてアップグレード。"
+msgstr "タップして上位プランに変更。"
 
 #: templates/profile_settings.html:149
 msgid "The blockchain explorer used for address, asset, and transaction links."
@@ -6780,7 +6782,7 @@ msgstr "トークンを非表示"
 
 #: templates/snippets/asas/meta.html:22
 msgid "Asset id"
-msgstr "アセット ID"
+msgstr "トークン ID"
 
 #: templates/snippets/asas/meta.html:28 templates/snippets/dynamic/nft.html:49
 #: templates/snippets/nfts/item.html:23 templates/snippets/nonval.html:26
@@ -6791,7 +6793,7 @@ msgstr "%(explorer)s で表示"
 #: templates/snippets/asas/meta.html:28 templates/snippets/dynamic/nft.html:49
 #: templates/snippets/nfts/item.html:23 templates/snippets/nonval.html:26
 msgid "Copy asset id"
-msgstr "アセット ID をコピー"
+msgstr "トークン ID をコピー"
 
 #: templates/snippets/asas/meta.html:31
 msgid "Unit name"
@@ -6903,12 +6905,12 @@ msgstr "%(unit)s をこのセクションの先頭に固定"
 
 #: templates/snippets/dynamic/asset.html:109
 msgid "Asset ID"
-msgstr "アセット ID"
+msgstr "トークン ID"
 
 #: templates/snippets/dynamic/asset.html:109
 #, python-format
 msgid "Open asset %(id)s in the explorer"
-msgstr "エクスプローラーでアセット %(id)s を開く"
+msgstr "エクスプローラーでトークン %(id)s を開く"
 
 #: templates/snippets/dynamic/asset.html:110
 msgid "Price"
@@ -7372,12 +7374,16 @@ msgstr "その他のチェーン（EVM）"
 msgid ""
 "Connect an Ethereum-compatible wallet and prove control by signing a "
 "message. Nothing is sent on-chain and there is no fee."
-msgstr "Ethereum 互換のウォレットを接続し、メッセージに署名して管理者であることを証明します。ブロックチェーンには何も送信されず、手数料もかかりません。"
+msgstr ""
+"Ethereum 互換のウォレットを接続し、メッセージに署名して管理者であることを証明"
+"します。ブロックチェーンには何も送信されず、手数料もかかりません。"
 
 #: templates/snippets/evm_signing.html:14
 msgid ""
 "No EVM wallet found. Install a browser wallet, or configure WalletConnect."
-msgstr "EVM ウォレットが見つかりません。ブラウザウォレットをインストールするか、WalletConnect を設定してください。"
+msgstr ""
+"EVM ウォレットが見つかりません。ブラウザウォレットをインストールするか、"
+"WalletConnect を設定してください。"
 
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
@@ -7785,7 +7791,7 @@ msgstr "トークンを追加"
 
 #: templates/snippets/watchlist.html:13
 msgid "Add: name, unit or asset ID"
-msgstr "追加：名前、ユニット、アセット ID"
+msgstr "追加：名前、ユニット、トークン ID"
 
 #: templates/snippets/watchlist.html:29
 msgid "Alert me"
@@ -8312,9 +8318,7 @@ msgstr "履歴ウィジェット：単一アドレス"
 msgid ""
 "Profit and loss widget: single address, periods, ALGO view, drill-down, "
 "winners and losers"
-msgstr ""
-"損益ウィジェット：単一アドレス、期間、ALGO 表示、ドリルダウン、勝ち銘柄と負け"
-"銘柄"
+msgstr "損益ウィジェット：単一アドレス、期間、ALGO 表示、ドリルダウン、値上がり上位と値下がり上位"
 
 #: templates/subscriptions.html:132 templates/subscriptions.html:178
 #: templates/subscriptions.html:227
@@ -8801,7 +8805,7 @@ msgstr "トークン名"
 
 #: templates/tokenomics.html:21
 msgid "<strong>Asset ID</strong>: 393537671"
-msgstr "<strong>アセット ID</strong>：393537671"
+msgstr "<strong>トークン ID</strong>：393537671"
 
 #: templates/tokenomics.html:22
 msgid "<strong>Total Supply</strong>: 1,000,000,000 (fixed, non-mintable)"

@@ -132,7 +132,7 @@ an access token for the ASA Stats API.{% endblocktranslate %}
           <button type="submit" class="btn btn-primary btn-sm">{% translate "Create key" %}</button>
         </form>
         {% else %}
-        <p class="text-xs text-base-content/60">{% blocktranslate trimmed count limit=server_keys_limit|default:0 %}You hold the {{ limit }} key your subscription allows. Revoke it to create another.{% plural %}You hold all {{ limit }} keys your subscription allows. Revoke one to create another.{% endblocktranslate %}</p>
+        <p class="text-xs text-base-content/60">{% blocktranslate trimmed count limit=server_keys_limit|default:0 %}You hold {{ limit }} key, the most your subscription allows. Revoke it to create another.{% plural %}You hold all {{ limit }} keys your subscription allows. Revoke one to create another.{% endblocktranslate %}</p>
         {% endif %}
       {% else %}
       {% url 'subscriptions' as url1 %}<p class="text-sm text-base-content/60">

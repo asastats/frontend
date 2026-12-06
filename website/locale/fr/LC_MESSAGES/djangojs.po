@@ -252,17 +252,17 @@ msgstr ", tous sous %s ALGO"
 
 #: static/js/display.js:444
 msgid "Unhide asset"
-msgstr "Réafficher l'actif"
+msgstr "Réafficher le token"
 
 #: static/js/display.js:444
 msgid "Hide asset"
-msgstr "Masquer l'actif"
+msgstr "Masquer le token"
 
 #: static/js/display.js:455
 msgid "%(count)s asset hidden (%(value)s ALGO)"
 msgid_plural "%(count)s assets hidden (%(value)s ALGO)"
-msgstr[0] "%(count)s actif masqué (%(value)s ALGO)"
-msgstr[1] "%(count)s actifs masqués (%(value)s ALGO)"
+msgstr[0] "%(count)s token masqué (%(value)s ALGO)"
+msgstr[1] "%(count)s tokens masqués (%(value)s ALGO)"
 
 #: static/js/display.js:466
 msgid "Hide them again"
@@ -291,11 +291,11 @@ msgstr "Répartition"
 
 #: static/js/dynamic.js:47
 msgid "Top assets"
-msgstr "Principaux actifs"
+msgstr "Principaux tokens"
 
 #: static/js/dynamic.js:48
 msgid "Assets by value"
-msgstr "Actifs par valeur"
+msgstr "Tokens par valeur"
 
 #: static/js/dynamic.js:49
 msgid "NFT collections"
@@ -347,8 +347,7 @@ msgstr ""
 
 #: static/js/holders.js:18
 msgid "Nobody has looked up this asset's top holders this week."
-msgstr ""
-"Personne n'a consulté les principaux détenteurs de cet actif cette semaine."
+msgstr "Personne n'a consulté les principaux détenteurs de ce token cette semaine."
 
 #: static/js/holders.js:19
 msgid ""
@@ -361,9 +360,7 @@ msgstr ""
 #: static/js/holders.js:20
 msgid ""
 "You have looked up as many new assets as your subscription allows today."
-msgstr ""
-"Tu as consulté aujourd'hui autant de nouveaux actifs que ton abonnement le "
-"permet."
+msgstr "Tu as consulté aujourd'hui autant de nouveaux tokens que ton abonnement le permet."
 
 #: static/js/holders.js:21
 msgid "All your bundle slots are taken; delete a bundle to create this one."
@@ -377,7 +374,7 @@ msgstr "Les principaux détenteurs ne sont pas encore prêts."
 
 #: static/js/holders.js:23
 msgid "Top holders are for assets, not ALGO."
-msgstr "Les principaux détenteurs concernent les actifs, pas l'ALGO."
+msgstr "Les principaux détenteurs concernent les tokens, pas l'ALGO."
 
 #: static/js/holders.js:25
 msgid "Top holders are unavailable right now."
@@ -396,12 +393,12 @@ msgstr ""
 #, javascript-format
 msgid "%s new asset left today"
 msgid_plural "%s new assets left today"
-msgstr[0] "%s nouvel actif restant aujourd'hui"
-msgstr[1] "%s nouveaux actifs restants aujourd'hui"
+msgstr[0] "%s nouveau token restant aujourd'hui"
+msgstr[1] "%s nouveaux tokens restants aujourd'hui"
 
 #: static/js/holders.js:127
 msgid "the asset's reserve, not in circulation"
-msgstr "la réserve de l'actif, hors circulation"
+msgstr "la réserve du token, hors circulation"
 
 #: static/js/holders.js:129
 msgid "(only part of its accounts read)"
@@ -531,11 +528,11 @@ msgstr "Désépingler %s"
 
 #: static/js/pins.js:724
 msgid "Now %(at)s of %(of)s."
-msgstr "Maintenant %(at)s sur %(of)s."
+msgstr "Position %(at)s sur %(of)s."
 
 #: static/js/pricechart.js:30
 msgid "No price history for this asset yet."
-msgstr "Pas encore d'historique de prix pour cet actif."
+msgstr "Pas encore d'historique de prix pour ce token."
 
 #: static/js/pricechart.js:31
 msgid "Too many chart requests; try again in a minute."
@@ -575,8 +572,8 @@ msgstr[1] "Afficher %s collections de plus"
 #, javascript-format
 msgid "Show %s more asset"
 msgid_plural "Show %s more assets"
-msgstr[0] "Afficher %s actif de plus"
-msgstr[1] "Afficher %s actifs de plus"
+msgstr[0] "Afficher %s token de plus"
+msgstr[1] "Afficher %s tokens de plus"
 
 #: static/js/showmore.js:118
 #, javascript-format
@@ -646,7 +643,7 @@ msgstr "inconnu"
 
 #: static/js/supply.js:27
 msgid "From the asset's ARC-62 circulating supply app."
-msgstr "Depuis l'application ARC-62 d'offre en circulation de l'actif."
+msgstr "Depuis l'application ARC-62 d'offre en circulation du token."
 
 #: static/js/supply.js:30
 msgid ""
@@ -694,19 +691,16 @@ msgstr[1] "Affichage de %(shown)s plateformes sur %(total)s."
 #: static/js/toolbar.js:1276
 msgid "Showing %(shown)s of %(total)s asset."
 msgid_plural "Showing %(shown)s of %(total)s assets."
-msgstr[0] "Affichage de %(shown)s actif sur %(total)s."
-msgstr[1] "Affichage de %(shown)s actifs sur %(total)s."
+msgstr[0] "Affichage de %(shown)s token sur %(total)s."
+msgstr[1] "Affichage de %(shown)s tokens sur %(total)s."
 
 #: static/js/watchlist.js:14
 msgid "Nothing watched yet. Add an asset by its name, unit or asset ID."
-msgstr ""
-"Rien n'est suivi pour l'instant. Ajoute un actif par son nom, son unité ou "
-"son ID."
+msgstr "Rien n'est suivi pour l'instant. Ajoute un token par son nom, son unité ou son ID."
 
 #: static/js/watchlist.js:15
 msgid "Your watchlist is full; remove an asset to add another."
-msgstr ""
-"Ta liste de suivi est pleine ; retire un actif pour en ajouter un autre."
+msgstr "Ta liste de suivi est pleine ; retire un token pour en ajouter un autre."
 
 #: static/js/watchlist.js:16
 msgid "No such asset."
@@ -718,7 +712,7 @@ msgstr "La liste de suivi est indisponible pour le moment."
 
 #: static/js/watchlist.js:19
 msgid "no price"
-msgstr "pas de prix"
+msgstr "sans prix"
 
 #: static/js/watchlist.js:96
 msgid "Change over 24 hours"

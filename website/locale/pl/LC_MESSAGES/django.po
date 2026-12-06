@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 11:13+0000\n"
+"POT-Creation-Date: 2026-12-06 16:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -148,9 +148,7 @@ msgstr ""
 msgid ""
 "This page does not fit the addresses your subscription keeps live; "
 "unsubscribe elsewhere or use the REST API."
-msgstr ""
-"Ta strona nie mieści się w adresach, które twoja subskrypcja utrzymuje na "
-"żywo; anuluj subskrypcję gdzie indziej lub użyj REST API."
+msgstr "Ta strona przekracza liczbę adresów, które twoja subskrypcja utrzymuje na żywo; przestań śledzić inną stronę lub użyj REST API."
 
 #: api/tiers.py:124
 #, python-format
@@ -793,7 +791,7 @@ msgstr "Uprawnienie do governance {0}"
 #: languages/engine_msgids.py:86
 #, python-brace-format
 msgid "Eligible {0} governor"
-msgstr "Uprawnienie gubernatora w {0}"
+msgstr "Uprawnienie governora w {0}"
 
 #: languages/engine_msgids.py:87
 #, python-brace-format
@@ -1111,7 +1109,7 @@ msgstr "Brak uprawnień do governance {0}"
 #: languages/engine_msgids.py:148
 #, python-brace-format
 msgid "Non-eligible {0} governor"
-msgstr "Brak uprawnień gubernatora w {0}"
+msgstr "Brak uprawnień governora w {0}"
 
 #: languages/engine_msgids.py:149
 msgid "Octorand vault"
@@ -1343,7 +1341,7 @@ msgstr "Nie znaleziono strony"
 
 #: templates/404.html:20
 msgid "Sorry, but the page you were trying to view does not exist."
-msgstr "Niestety strona, którą próbowałeś otworzyć, nie istnieje."
+msgstr "Niestety strona, którą próbujesz otworzyć, nie istnieje."
 
 #: templates/404.html:21 templates/500.html:18
 msgid "Go to the home page"
@@ -1455,7 +1453,7 @@ msgstr "Skopiuj dziennik jako CSV"
 
 #: templates/_swap_entry.html:152
 msgid "Nothing has changed since you started watching."
-msgstr "Nic się nie zmieniło, odkąd zacząłeś obserwować."
+msgstr "Nic się nie zmieniło od początku obserwowania."
 
 #: templates/about.html:3
 msgid "ASA Stats - About us"
@@ -1881,9 +1879,7 @@ msgstr "Witaj w %(name)s!"
 msgid ""
 "We're glad to have you here. After clicking on the link below, you'll be "
 "redirected to your home page on our website."
-msgstr ""
-"Cieszymy się, że jesteś z nami. Po kliknięciu linku poniżej zostaniesz "
-"przekierowany na swoją stronę główną w naszym serwisie."
+msgstr "Cieszymy się, że jesteś z nami. Po kliknięciu linku poniżej przejdziesz na swoją stronę główną w naszym serwisie."
 
 #: templates/account/email/email_confirmation_message.html:106
 #: templates/account/email/email_confirmation_message.html:143
@@ -2270,7 +2266,7 @@ msgstr ""
 #: templates/account/snippets/already_logged_in.html:5
 #, python-format
 msgid "<strong>Note:</strong> You are already logged in as %(user_display)s."
-msgstr "<strong>Uwaga:</strong> jesteś już zalogowany jako %(user_display)s."
+msgstr "<strong>Uwaga:</strong> konto %(user_display)s jest już zalogowane."
 
 #: templates/account/snippets/bottom_buttons.html:12
 #: templates/base_bundlename.html:46 templates/bundlename_delete.html:22
@@ -2345,8 +2341,7 @@ msgstr ""
 #: templates/account_deletion.html:20
 msgid ""
 "You are signed out at once, and the account can no longer be used to sign in."
-msgstr ""
-"Zostaniesz od razu wylogowany i nie będzie można już logować się na to konto."
+msgstr "Nastąpi natychmiastowe wylogowanie i nie będzie można już logować się na to konto."
 
 #: templates/account_deletion.html:25
 msgid "When it is deleted"
@@ -2439,14 +2434,29 @@ msgstr "Otwórz adres w %(explorer)s"
 
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
-msgid "Process and show historic data for address(es)"
-msgstr "Przetwórz i pokaż dane historyczne adresu (adresów)"
+msgid "Process and show historic data for the addresses on this page"
+msgstr "Przetwórz i pokaż dane historyczne adresów na tej stronie"
 
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
 #: templates/index.html:110
 msgid "Historic data"
 msgstr "Dane historyczne"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Profit and loss report is ready"
+msgstr "Raport zysków i strat jest gotowy"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Your profit and loss report is being processed"
+msgstr "Twój raport zysków i strat jest przetwarzany"
+
+#: templates/address.html:130 templates/address.html:146
+#: templates/address_dynamic.html:130 templates/address_dynamic.html:146
+msgid "Profit and loss for the addresses on this page"
+msgstr "Zyski i straty dla adresów na tej stronie"
 
 #: templates/address.html:130 templates/address.html:146
 #: templates/address_dynamic.html:130 templates/address_dynamic.html:146
@@ -3608,10 +3618,7 @@ msgid ""
 "After you submit this form you are signed out and your account is closed. "
 "The account and all its data are permanently deleted within 7 days and "
 "cannot be restored."
-msgstr ""
-"Po wysłaniu tego formularza zostaniesz wylogowany, a twoje konto zamknięte. "
-"Konto i wszystkie jego dane zostaną trwale usunięte w ciągu 7 dni i nie "
-"będzie można ich przywrócić."
+msgstr "Po wysłaniu tego formularza nastąpi wylogowanie, a twoje konto zostanie zamknięte. Konto i wszystkie jego dane zostaną trwale usunięte w ciągu 7 dni i nie będzie można ich przywrócić."
 
 #: templates/desk_display.html:3 templates/desk_display.html:8
 msgid "A desk display"
@@ -3959,10 +3966,7 @@ msgid ""
 "%(website_name)s strongly recommends that you perform your own independent "
 "research and/or speak with a qualified investment professional before making "
 "any financial decisions."
-msgstr ""
-"%(website_name)s zdecydowanie zaleca, abyś przed podjęciem decyzji "
-"finansowych przeprowadził własne niezależne badania i/lub skonsultował się z "
-"wykwalifikowanym specjalistą ds. inwestycji."
+msgstr "%(website_name)s zdecydowanie zaleca przeprowadzenie własnych niezależnych badań i/lub konsultację z wykwalifikowanym specjalistą ds. inwestycji przed podjęciem decyzji finansowych."
 
 #: templates/disclaimer.html:37
 msgid "No Guarantee Disclaimer"
@@ -4366,13 +4370,11 @@ msgstr "Czy mogę zmienić plan na wyższy lub zrezygnować?"
 msgid ""
 "Yes. Subscriptions are month-to-month. Cancel or upgrade anytime by stopping "
 "payment or selecting a higher tier."
-msgstr ""
-"Tak. Subskrypcje są miesięczne. Zrezygnuj lub przejdź wyżej w każdej chwili, "
-"przestając płacić lub wybierając wyższy poziom."
+msgstr "Tak. Subskrypcje są miesięczne. Zrezygnuj w każdej chwili, przestając płacić, lub przejdź na wyższy poziom."
 
 #: templates/faq.html:104
 msgid "I’m stuck or found a bug. What should I do?"
-msgstr "Utknąłem lub znalazłem błąd. Co robić?"
+msgstr "Coś nie działa albo jest błąd? Co robić?"
 
 #: templates/faq.html:106
 msgid ""
@@ -4605,9 +4607,7 @@ msgstr ""
 msgid ""
 "An <strong>idle</strong> badge marks an LP token left in the wallet while a "
 "farm for it is open. You need to be signed in; a free account is enough"
-msgstr ""
-"Plakietka <strong>bezczynny</strong> oznacza token LP leżący w portfelu, gdy "
-"jest dla niego otwarta farma. Musisz być zalogowany; wystarczy darmowe konto"
+msgstr "Plakietka <strong>bezczynny</strong> oznacza token LP leżący w portfelu, gdy jest dla niego otwarta farma. Wymagane jest zalogowanie; wystarczy darmowe konto"
 
 #: templates/features.html:62
 msgid ""
@@ -4798,14 +4798,11 @@ msgid ""
 "Empty holdings are closed; dust worth less than the 0.1 ALGO it locks goes "
 "back to the asset's creator; dust worth more is converted to ASASTATS with "
 "no router fee"
-msgstr ""
-"Puste pozycje są zamykane; pył wart mniej niż blokowane przez niego 0,1 ALGO "
-"wraca do twórcy tokena; pył wart więcej jest zamieniany na ASASTATS bez "
-"opłaty routera"
+msgstr "Puste pozycje są zamykane; drobne salda warte mniej niż blokowane przez nie 0,1 ALGO wracają do twórcy tokena; warte więcej są zamieniane na ASASTATS bez opłaty routera"
 
 #: templates/features.html:109
 msgid "You choose what counts as dust, from 0.1 to 10 ALGO (1 by default)"
-msgstr "Sam wybierasz, co jest pyłem, od 0,1 do 10 ALGO (domyślnie 1)"
+msgstr "Wybierasz, co uznać za drobne salda, od 0,1 do 10 ALGO (domyślnie 1)"
 
 #: templates/features.html:110
 msgid ""
@@ -4848,9 +4845,7 @@ msgstr ""
 #: templates/features.html:119
 msgid ""
 "<strong>Hide everything under a value</strong> you choose, to clear out dust"
-msgstr ""
-"<strong>Ukryj wszystko poniżej wartości</strong>, którą wybierzesz, aby "
-"usunąć pył"
+msgstr "<strong>Ukryj wszystko poniżej wartości</strong>, którą wybierzesz, aby usunąć drobne salda"
 
 #: templates/features.html:120
 msgid "<strong>Mask values</strong> before you share a screenshot"
@@ -5009,11 +5004,7 @@ msgid ""
 "A row whose value moves more than <strong>2%%</strong> between two updates "
 "flashes green or red, so you can find the asset that moved the total; set "
 "another percent, or 0 to turn it off, in the display choices"
-msgstr ""
-"Wiersz, którego wartość zmieni się o więcej niż <strong>2%%</strong> między "
-"dwiema aktualizacjami, miga na zielono lub czerwono, żebyś znalazł token, "
-"który ruszył sumę; ustaw inny procent lub 0, aby wyłączyć, w opcjach "
-"wyświetlania"
+msgstr "Wiersz, którego wartość zmieni się o więcej niż <strong>2%%</strong> między dwiema aktualizacjami, miga na zielono lub czerwono, żeby łatwo znaleźć token, który ruszył sumę; ustaw inny procent lub 0, aby wyłączyć, w opcjach wyświetlania"
 
 #: templates/features.html:164
 msgid ""
@@ -5519,16 +5510,7 @@ msgid ""
 "your wallet connections in your browser's local storage, where only your "
 "browser reads them. There are no advertising or tracking cookies. If you "
 "block cookies, you can still look up addresses but cannot sign in."
-msgstr ""
-"Serwis ustawia dwa pliki cookie: cookie sesji, które utrzymuje cię "
-"zalogowanym (do czterech tygodni), i cookie bezpieczeństwa, które chroni "
-"formularze przed żądaniami z innych stron. Jeśli wybierzesz język, trzecie "
-"cookie zapamiętuje go na rok, a gdy jesteś zalogowany, twoje konto zachowuje "
-"ten wybór wśród ustawień. Twoje preferencje wyświetlania (motyw, krój pisma, "
-"zwinięte sekcje) i połączenia portfeli są przechowywane w lokalnej pamięci "
-"przeglądarki, gdzie odczytuje je tylko twoja przeglądarka. Nie ma plików "
-"cookie reklamowych ani śledzących. Jeśli zablokujesz pliki cookie, nadal "
-"możesz wyszukiwać adresy, ale nie możesz się zalogować."
+msgstr "Serwis ustawia dwa pliki cookie: cookie sesji, które podtrzymuje logowanie (do czterech tygodni), i cookie bezpieczeństwa, które chroni formularze przed żądaniami z innych stron. Jeśli wybierzesz język, trzecie cookie zapamiętuje go na rok, a po zalogowaniu twoje konto zachowuje ten wybór wśród ustawień. Twoje preferencje wyświetlania (motyw, krój pisma, zwinięte sekcje) i połączenia portfeli są przechowywane w lokalnej pamięci przeglądarki, gdzie odczytuje je tylko twoja przeglądarka. Nie ma plików cookie reklamowych ani śledzących. Jeśli zablokujesz pliki cookie, nadal możesz wyszukiwać adresy, ale nie możesz się zalogować."
 
 #: templates/legal/auth_privacy.html:48
 msgid "Who else processes it"
@@ -5566,9 +5548,7 @@ msgstr ""
 msgid ""
 "<b>Your browser's push service</b> (Apple, Google or Mozilla) delivers alert "
 "notifications to the browsers you turned them on in."
-msgstr ""
-"<b>Usługa push twojej przeglądarki</b> (Apple, Google lub Mozilla) dostarcza "
-"powiadomienia o alertach do przeglądarek, w których je włączyłeś."
+msgstr "<b>Usługa push twojej przeglądarki</b> (Apple, Google lub Mozilla) dostarcza powiadomienia o alertach do przeglądarek, w których je włączono."
 
 #: templates/legal/auth_privacy.html:54
 msgid ""
@@ -5831,10 +5811,7 @@ msgid ""
 "from outside your addresses, for example an asset bought on an exchange and "
 "withdrawn. That price becomes the deposit's cost in place of its market "
 "value on arrival."
-msgstr ""
-"Na poziomie Asastatser i wyższym możesz wpisać, ile zapłaciłeś za wpłatę "
-"spoza swoich adresów, na przykład token kupiony na giełdzie i wypłacony. Ta "
-"cena staje się kosztem wpłaty zamiast wartości rynkowej w chwili otrzymania."
+msgstr "Na poziomie Asastatser i wyższym możesz wpisać kwotę zapłaconą za wpłatę spoza swoich adresów, na przykład token kupiony na giełdzie i wypłacony. Ta cena staje się kosztem wpłaty zamiast wartości rynkowej w chwili otrzymania."
 
 #: templates/methodology.html:40
 msgid ""
@@ -5912,10 +5889,7 @@ msgid ""
 "<strong>NFT markets:</strong> ALGOxNFT, Rand Gallery, EXA Market, Shufl, "
 "Algogems, AB2 Gallery, Downbad, Asalytic, Dartroom, THC, NFDomains; a listed "
 "NFT stays among your holdings until it sells"
-msgstr ""
-"<strong>Rynki NFT:</strong> ALGOxNFT, Rand Gallery, EXA Market, Shufl, "
-"Algogems, AB2 Gallery, Downbad, Asalytic, Dartroom, THC, NFDomains; "
-"wystawione NFT pozostaje w twoich aktywach do sprzedaży"
+msgstr "<strong>Rynki NFT:</strong> ALGOxNFT, Rand Gallery, EXA Market, Shufl, Algogems, AB2 Gallery, Downbad, Asalytic, Dartroom, THC, NFDomains; wystawione NFT pozostaje wśród twoich pozycji do czasu sprzedaży"
 
 #: templates/methodology.html:54
 msgid ""
@@ -5970,10 +5944,7 @@ msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
 "class=\"link link-hover\">Your own figures</a>)."
-msgstr ""
-"Tokeny kupione na giełdzie i wypłacone na twój adres trafiają po wartości "
-"rynkowej, chyba że wpiszesz, ile zapłaciłeś (zobacz <a href=\"#own-figures\" "
-"class=\"link link-hover\">Twoje własne liczby</a>)."
+msgstr "Tokeny kupione na giełdzie i wypłacone na twój adres trafiają po wartości rynkowej, chyba że podasz zapłaconą kwotę (zobacz <a href=\"#own-figures\" class=\"link link-hover\">Twoje własne liczby</a>)."
 
 #: templates/methodology.html:71
 msgid ""
@@ -6107,7 +6078,7 @@ msgstr "Permission"
 
 #: templates/profile.html:86
 msgid "Holding"
-msgstr "Posiadanie"
+msgstr "Saldo"
 
 #: templates/profile.html:87
 #, python-format
@@ -6367,23 +6338,15 @@ msgstr "Utwórz klucz"
 #: templates/profile_api.html:138
 #, python-format
 msgid ""
-"You hold the %(limit)s key your subscription allows. Revoke it to create "
-"another."
+"You hold %(limit)s key, the most your subscription allows. Revoke it to "
+"create another."
 msgid_plural ""
 "You hold all %(limit)s keys your subscription allows. Revoke one to create "
 "another."
-msgstr[0] ""
-"Masz %(limit)s klucz, na który pozwala twoja subskrypcja. Unieważnij go, aby "
-"utworzyć inny."
-msgstr[1] ""
-"Masz wszystkie %(limit)s klucze, na które pozwala twoja subskrypcja. "
-"Unieważnij jeden, aby utworzyć inny."
-msgstr[2] ""
-"Masz wszystkie %(limit)s kluczy, na które pozwala twoja subskrypcja. "
-"Unieważnij jeden, aby utworzyć inny."
-msgstr[3] ""
-"Masz wszystkie %(limit)s klucza, na które pozwala twoja subskrypcja. "
-"Unieważnij jeden, aby utworzyć inny."
+msgstr[0] "Masz %(limit)s klucz, na który pozwala twoja subskrypcja. Unieważnij go, aby utworzyć inny."
+msgstr[1] "Masz wszystkie %(limit)s klucze, na które pozwala twoja subskrypcja. Unieważnij jeden, aby utworzyć inny."
+msgstr[2] "Masz wszystkie %(limit)s kluczy, na które pozwala twoja subskrypcja. Unieważnij jeden, aby utworzyć inny."
+msgstr[3] "Masz wszystkie %(limit)s klucza, na które pozwala twoja subskrypcja. Unieważnij jeden, aby utworzyć inny."
 
 #: templates/profile_api.html:142
 #, python-format
@@ -6680,7 +6643,7 @@ msgstr ""
 #: templates/profile_settings.html:249 templates/profile_settings.html:307
 #: templates/profile_settings.html:376
 msgid "Tap to upgrade."
-msgstr "Stuknij, aby przejść wyżej."
+msgstr "Stuknij, aby przejść na wyższy plan."
 
 #: templates/profile_settings.html:149
 msgid "The blockchain explorer used for address, asset, and transaction links."
@@ -7016,7 +6979,7 @@ msgstr "Konsensus"
 #: templates/snippets/asas/meta.html:58
 #: templates/snippets/dynamic/asset.html:111
 msgid "Decimals"
-msgstr "Miejsca dziesiętne"
+msgstr "Miejsca po przecinku"
 
 #: templates/snippets/asas/meta.html:62
 msgid "Price for unit"
@@ -7517,7 +7480,7 @@ msgstr "Według platformy"
 
 #: templates/snippets/dynamic/toolbar.html:41
 msgid "Holdings"
-msgstr "Aktywa"
+msgstr "Salda"
 
 #: templates/snippets/dynamic/toolbar.html:43
 msgid "Positions"
@@ -7575,12 +7538,16 @@ msgstr "Inne blockchainy (EVM)"
 msgid ""
 "Connect an Ethereum-compatible wallet and prove control by signing a "
 "message. Nothing is sent on-chain and there is no fee."
-msgstr "Połącz portfel zgodny z Ethereum i udowodnij kontrolę, podpisując wiadomość. Nic nie jest wysyłane do blockchaina i nie ma opłaty."
+msgstr ""
+"Połącz portfel zgodny z Ethereum i udowodnij kontrolę, podpisując wiadomość. "
+"Nic nie jest wysyłane do blockchaina i nie ma opłaty."
 
 #: templates/snippets/evm_signing.html:14
 msgid ""
 "No EVM wallet found. Install a browser wallet, or configure WalletConnect."
-msgstr "Nie znaleziono portfela EVM. Zainstaluj portfel w przeglądarce lub skonfiguruj WalletConnect."
+msgstr ""
+"Nie znaleziono portfela EVM. Zainstaluj portfel w przeglądarce lub "
+"skonfiguruj WalletConnect."
 
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
@@ -7755,7 +7722,7 @@ msgstr "Całkowita podaż: %(total)s"
 #: templates/snippets/nonval.html:46
 #, python-format
 msgid "Decimals: %(decimals)s"
-msgstr "Miejsca dziesiętne: %(decimals)s"
+msgstr "Miejsca po przecinku: %(decimals)s"
 
 #: templates/snippets/nonval.html:47
 msgid "Not checked: reported as suspicious"
@@ -7998,10 +7965,7 @@ msgid ""
 "Connect a wallet you have already linked to your account and prove control "
 "by signing a 0&nbsp;ALGO message. Nothing is sent to the blockchain and "
 "there is no fee."
-msgstr ""
-"Połącz portfel, który już powiązałeś z kontem, i udowodnij kontrolę, "
-"podpisując wiadomość na 0&nbsp;ALGO. Nic nie jest wysyłane do blockchaina i "
-"nie ma opłaty."
+msgstr "Połącz portfel, który jest już powiązany z kontem, i udowodnij kontrolę, podpisując wiadomość na 0&nbsp;ALGO. Nic nie jest wysyłane do blockchaina i nie ma opłaty."
 
 #: templates/snippets/wallet_signing.html:21
 msgid "Wallet connector failed to load. Please reload the page and try again."
@@ -8121,9 +8085,7 @@ msgid ""
 "You decided to cancel logging in to our site using one of your existing "
 "accounts. If this was a mistake, please proceed to <a "
 "href=\"%(login_url)s\">sign in</a>."
-msgstr ""
-"Anulowałeś logowanie do naszego serwisu przez jedno z istniejących kont. "
-"Jeśli to pomyłka, przejdź do <a href=\"%(login_url)s\">logowania</a>."
+msgstr "Logowanie do naszego serwisu przez jedno z istniejących kont zostało anulowane. Jeśli to pomyłka, przejdź do <a href=\"%(login_url)s\">logowania</a>."
 
 #: templates/socialaccount/messages/account_connected.txt:2
 msgid "The social account has been connected."
@@ -8424,7 +8386,7 @@ msgstr "URL grupy: prywatny"
 
 #: templates/subscriptions.html:83
 msgid "Address layout: Dynamic"
-msgstr "Układ adresu: Dynamic"
+msgstr "Układ adresu: Dynamiczny"
 
 #: templates/subscriptions.html:84 templates/subscriptions.html:126
 #: templates/subscriptions.html:171 templates/subscriptions.html:220
@@ -8520,7 +8482,7 @@ msgstr "URL grupy: publiczny"
 #: templates/subscriptions.html:121 templates/subscriptions.html:166
 #: templates/subscriptions.html:215
 msgid "Address layouts: Dynamic and Dynamic compact"
-msgstr "Układy adresu: Dynamic i Dynamic compact"
+msgstr "Układy adresu: Dynamiczny i Dynamiczny kompaktowy"
 
 #: templates/subscriptions.html:122 templates/subscriptions.html:167
 #: templates/subscriptions.html:216
@@ -8746,7 +8708,7 @@ msgstr "Zacznij korzystać z ASA Stats"
 
 #: templates/subscriptions.html:258
 msgid "Holding instead of subscribing"
-msgstr "Posiadanie zamiast subskrypcji"
+msgstr "Trzymanie ASASTATS zamiast subskrypcji"
 
 #: templates/subscriptions.html:259
 #, python-format
@@ -8781,10 +8743,7 @@ msgstr "%(pool)s + około %(pool_algo)s"
 msgid ""
 "<strong>No wait in the first week.</strong> A holding that already exists, "
 "or that starts by %(last_no_wait_day)s (UTC), counts immediately."
-msgstr ""
-"<strong>Bez czekania w pierwszym tygodniu.</strong> Posiadanie, które już "
-"istnieje lub zacznie się najpóźniej %(last_no_wait_day)s (UTC), liczy się od "
-"razu."
+msgstr "<strong>Bez czekania w pierwszym tygodniu.</strong> Saldo ASASTATS, które już istnieje lub pojawi się najpóźniej %(last_no_wait_day)s (UTC), liczy się od razu."
 
 #: templates/subscriptions.html:282
 #, python-format
@@ -8796,18 +8755,10 @@ msgid_plural ""
 "<strong>%(waiting_days)s days after that.</strong> A holding that starts "
 "later gives its permission after %(waiting_days)s days without falling below "
 "the amount."
-msgstr[0] ""
-"<strong>Potem %(waiting_days)s dzień.</strong> Posiadanie rozpoczęte później "
-"daje uprawnienia po %(waiting_days)s dniu bez spadku poniżej ilości."
-msgstr[1] ""
-"<strong>Potem %(waiting_days)s dni.</strong> Posiadanie rozpoczęte później "
-"daje uprawnienia po %(waiting_days)s dniach bez spadku poniżej ilości."
-msgstr[2] ""
-"<strong>Potem %(waiting_days)s dni.</strong> Posiadanie rozpoczęte później "
-"daje uprawnienia po %(waiting_days)s dniach bez spadku poniżej ilości."
-msgstr[3] ""
-"<strong>Potem %(waiting_days)s dnia.</strong> Posiadanie rozpoczęte później "
-"daje uprawnienia po %(waiting_days)s dnia bez spadku poniżej ilości."
+msgstr[0] "<strong>Potem %(waiting_days)s dzień.</strong> Saldo, które pojawi się później, daje uprawnienia po %(waiting_days)s dniu bez spadku poniżej ilości."
+msgstr[1] "<strong>Potem %(waiting_days)s dni.</strong> Saldo, które pojawi się później, daje uprawnienia po %(waiting_days)s dniach bez spadku poniżej ilości."
+msgstr[2] "<strong>Potem %(waiting_days)s dni.</strong> Saldo, które pojawi się później, daje uprawnienia po %(waiting_days)s dniach bez spadku poniżej ilości."
+msgstr[3] "<strong>Potem %(waiting_days)s dnia.</strong> Saldo, które pojawi się później, daje uprawnienia po %(waiting_days)s dnia bez spadku poniżej ilości."
 
 #: templates/subscriptions.html:283
 msgid ""
@@ -9072,7 +9023,7 @@ msgstr ""
 
 #: templates/tokenomics.html:23
 msgid "<strong>Decimals</strong>: 6"
-msgstr "<strong>Miejsca dziesiętne</strong>: 6"
+msgstr "<strong>Miejsca po przecinku</strong>: 6"
 
 #: templates/tokenomics.html:24
 msgid "<strong>Immutable</strong>: No freeze or clawback functions"
@@ -9282,7 +9233,7 @@ msgstr ""
 
 #: utils/constants/core.py:38
 msgid "See what your Algorand holdings are worth across every protocol"
-msgstr "Zobacz, ile są warte twoje aktywa Algorand w każdym protokole"
+msgstr "Zobacz, ile są warte twoje tokeny Algorand w każdym protokole"
 
 #: utils/constants/core.py:39
 msgid "See any Algorand wallet without connecting a thing"
@@ -9294,7 +9245,7 @@ msgstr "Wizualizator portfolio dla Algorand zbudowany przez społeczność"
 
 #: utils/constants/core.py:41
 msgid "Live asset prices from Algorand's decentralized exchanges"
-msgstr "Ceny tokenów na żywo z zdecentralizowanych giełd Algorand"
+msgstr "Ceny tokenów na żywo ze zdecentralizowanych giełd Algorand"
 
 #: utils/constants/core.py:42
 msgid "Algorand analytics built by the community, for the community"
@@ -9322,7 +9273,7 @@ msgstr "Jeden token w wierszu, rozbicie obok kwoty."
 
 #: utils/constants/core.py:257
 msgid "Dynamic"
-msgstr "Dynamic"
+msgstr "Dynamiczny"
 
 #: utils/constants/core.py:258
 msgid "Grouped by where the money is, with charts and filters."
@@ -9330,11 +9281,11 @@ msgstr "Pogrupowane według tego, gdzie są pieniądze, z wykresami i filtrami."
 
 #: utils/constants/core.py:264
 msgid "Dynamic compact"
-msgstr "Dynamic compact"
+msgstr "Dynamiczny kompaktowy"
 
 #: utils/constants/core.py:265
 msgid "The Dynamic layout as tiles, for narrow screens."
-msgstr "Układ Dynamic w kafelkach, na wąskie ekrany."
+msgstr "Układ Dynamiczny w kafelkach, na wąskie ekrany."
 
 #: utils/constants/tax.py:13
 msgid "Only Koinly and CoinTracking are available for now."

@@ -9189,3 +9189,27 @@ class is part of the msgid in 14 catalogues. Left as they were: menus, footer, c
 buttons, where the context already says "link". `style.tw.css` rebuilt with the pinned toolchain (user
 approved); the only difference from the previous build is this rule. The privacy policy page is unstyled
 HTML, so the browser underlines its links already.
+
+## utils/helpers.py `month_name`, templates/address*.html, templates/profile_api.html — fluency source fixes (2026-12-06)
+
+- `load_transparency_reports` used `calendar.month_name`, always English, so the tokenomics report tooltip read
+  "…za December 2026." in every language (decision X1). It now gives a lazy `month_name` from Django's
+  translated `MONTHS`, lower-cased for languages that write months in lower case mid-sentence
+  (`LOWER_CASE_MONTHS`; Django's hr and uk names are capitalised).
+- E2: the historic button title "…for address(es)" became "…for the addresses on this page"; the P&L button's
+  three titles were plain English in every language (a step 2 miss) and are now marked.
+- E1: the singular "You hold the %(limit)s key your subscription allows." read "the 1 key" and was copied as
+  "den 1 Schlüssel", "la 1 clave"; now "You hold %(limit)s key, the most your subscription allows."
+All in 14 languages (asastats_work/translations/drafts/fluency/LANG-e.json, applied with fluency_apply.py).
+
+## website/locale/*/LC_MESSAGES — fluency batch (2026-12-06)
+
+The reviewed fluency proposals applied in all 14 languages (frontend and widgets catalogues), from
+asastats_work/translations/DECISIONS-FLUENCY.md with the corrections in REVIEW-FLUENCY-PROPOSALS.md: the real
+errors of its section 6, C1 (fr wallet "portefeuille", portfolio "portfolio"), C2 (es neutral Latin American),
+C4 ("Administration" kept as the pool's name), C5 (Dynamic layout names translated), C6 (localised
+`yourname.algo` slug), B3b (nl "de token"), B6 (only where the context is the same), B7/B8 (pl), D2–D16.
+Records: drafts/fluency/LANG.json, LANG-c.json, LANG-b6.json there. Left as they were: the pangram samples (the
+theme swatch truncates the line, so a full pangram would be cut), the "Sweep dust" button labels, and pl
+taxfinished forms 2–4 (the plural verb after "2 z podanych adresów" is correct Polish). pt_BR "…há %s na "
+became "em": a venue name follows, and "na" fixed it as feminine.

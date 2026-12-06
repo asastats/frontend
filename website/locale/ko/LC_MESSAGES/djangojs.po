@@ -667,8 +667,7 @@ msgstr[0] "토큰 %(total)s개 중 %(shown)s개 표시."
 
 #: static/js/watchlist.js:14
 msgid "Nothing watched yet. Add an asset by its name, unit or asset ID."
-msgstr ""
-"아직 지켜보는 토큰이 없어요. 이름, 단위 또는 에셋 ID로 토큰을 추가하세요."
+msgstr "아직 지켜보는 토큰이 없어요. 이름, 단위 또는 토큰 ID로 토큰을 추가하세요."
 
 #: static/js/watchlist.js:15
 msgid "Your watchlist is full; remove an asset to add another."

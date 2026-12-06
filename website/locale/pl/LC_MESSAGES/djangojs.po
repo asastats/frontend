@@ -375,8 +375,7 @@ msgstr ""
 #: static/js/holders.js:20
 msgid ""
 "You have looked up as many new assets as your subscription allows today."
-msgstr ""
-"Dziś sprawdziłeś już tyle nowych tokenów, na ile pozwala twoja subskrypcja."
+msgstr "Dzisiejszy limit nowych tokenów w twojej subskrypcji został wykorzystany."
 
 #: static/js/holders.js:21
 msgid "All your bundle slots are taken; delete a bundle to create this one."
@@ -406,7 +405,7 @@ msgstr ""
 #, javascript-format
 msgid "%s new asset left today"
 msgid_plural "%s new assets left today"
-msgstr[0] "Dziś zostało %s nowy token"
+msgstr[0] "Dziś został %s nowy token"
 msgstr[1] "Dziś zostały %s nowe tokeny"
 msgstr[2] "Dziś zostało %s nowych tokenów"
 msgstr[3] "Dziś zostało %s nowego tokena"

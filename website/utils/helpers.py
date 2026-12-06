@@ -7,7 +7,6 @@
 """
 
 import base64
-import calendar
 import hashlib
 import json
 import logging
@@ -21,6 +20,9 @@ from pathlib import Path
 from algosdk.encoding import is_valid_address
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured, ValidationError
+from django.utils.dates import MONTHS
+from django.utils.functional import lazy
+from django.utils.translation import get_language
 from django.utils.http import url_has_allowed_host_and_scheme
 
 from nameservice.main import check_name
@@ -308,6 +310,18 @@ def create_bundle(addresses):
     return bundle
 
 
+#: Languages that write month names in lower case inside a sentence.
+LOWER_CASE_MONTHS = {"es", "fr", "hr", "it", "nl", "pl", "pt-br", "uk"}
+
+
+def _month_name(month):
+    """Return the month's name in the active language, cased for the middle of a sentence."""
+    name = str(MONTHS[month])
+    return name.lower() if get_language() in LOWER_CASE_MONTHS else name
+
+
+month_name = lazy(_month_name, str)
+
 def load_transparency_reports():
     """Scan the static assets directory for ASA Stats transparency reports.
 
@@ -338,7 +352,7 @@ def load_transparency_reports():
                         "year": match.group(1),
                         "month": match.group(2),
                         "short_year": match.group(1)[-2:],
-                        "month_name": calendar.month_name[month_int],
+                        "month_name": month_name(month_int),
                     }
                 )
 

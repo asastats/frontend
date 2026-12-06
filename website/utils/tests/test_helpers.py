@@ -562,6 +562,18 @@ class TestUtilsHelpersGeneralPublicFunctions:
         assert reports[1]["months"][1]["month"] == "05"
         assert reports[1]["months"][1]["short_year"] == "24"
 
+    def test_utils_helpers_load_transparency_reports_month_in_reader_language(self, mocker):
+        from django.utils import translation
+
+        mocker.patch("os.path.exists", return_value=True)
+        mocker.patch("os.listdir", return_value=["asastats-transparency-report-2026-12.pdf"])
+        reports = load_transparency_reports()
+        mocker.stopall()  # gettext needs the real os.path.exists
+        with translation.override("hr"):
+            assert str(reports[0]["months"][0]["month_name"]) == "prosinac"
+        with translation.override("de"):
+            assert str(reports[0]["months"][0]["month_name"]) == "Dezember"
+
     def test_utils_helpers_load_transparency_reports_directory_missing(self, mocker):
         mocker.patch("os.path.exists", return_value=False)
         reports = load_transparency_reports()
