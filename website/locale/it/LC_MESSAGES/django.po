@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:51+0000\n"
+"POT-Creation-Date: 2026-12-06 11:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -436,7 +436,9 @@ msgstr "Preferenza dello smart router salvata."
 
 #: languages/django_msgids.py:12
 msgid "Your password can’t be too similar to your other personal information."
-msgstr "La tua password non può essere troppo simile alle altre tue informazioni personali."
+msgstr ""
+"La tua password non può essere troppo simile alle altre tue informazioni "
+"personali."
 
 #: languages/django_msgids.py:14
 #, python-format
@@ -1599,7 +1601,10 @@ msgid ""
 "Founded by Ivica Paleka, a senior software engineer with 30+ years of "
 "experience. ASA Stats is now transitioning into its second phase of "
 "decentralized development."
-msgstr "Fondato da Ivica Paleka, ingegnere software senior con oltre 30 anni di esperienza. ASA Stats sta ora passando alla seconda fase di sviluppo decentralizzato."
+msgstr ""
+"Fondato da Ivica Paleka, ingegnere software senior con oltre 30 anni di "
+"esperienza. ASA Stats sta ora passando alla seconda fase di sviluppo "
+"decentralizzato."
 
 #: templates/about.html:54
 msgid "Received three grants from the Algorand Foundation"
@@ -2008,6 +2013,51 @@ msgstr "Vuoi davvero uscire?"
 #: templates/account/logout.html:15
 msgid "Logout"
 msgstr "Esci"
+
+#: templates/account/messages/cannot_delete_primary_email.txt:2
+#, python-format
+msgid "You cannot remove your primary email address (%(email)s)."
+msgstr "Non puoi rimuovere il tuo indirizzo email principale (%(email)s)."
+
+#: templates/account/messages/email_confirmation_sent.txt:2
+#, python-format
+msgid "Confirmation email sent to %(email)s."
+msgstr "Email di conferma inviata a %(email)s."
+
+#: templates/account/messages/email_confirmed.txt:2
+#, python-format
+msgid "You have confirmed %(email)s."
+msgstr "Hai confermato %(email)s."
+
+#: templates/account/messages/email_deleted.txt:2
+#, python-format
+msgid "Removed email address %(email)s."
+msgstr "Indirizzo email %(email)s rimosso."
+
+#: templates/account/messages/logged_in.txt:4
+#, python-format
+msgid "Successfully signed in as %(name)s."
+msgstr "Accesso effettuato come %(name)s."
+
+#: templates/account/messages/logged_out.txt:2
+msgid "You have signed out."
+msgstr "Disconnessione effettuata."
+
+#: templates/account/messages/password_changed.txt:2
+msgid "Password successfully changed."
+msgstr "Password modificata."
+
+#: templates/account/messages/password_set.txt:2
+msgid "Password successfully set."
+msgstr "Password impostata."
+
+#: templates/account/messages/primary_email_set.txt:2
+msgid "Primary email address set."
+msgstr "Indirizzo email principale impostato."
+
+#: templates/account/messages/unverified_primary_email.txt:2
+msgid "Your primary email address must be verified."
+msgstr "Il tuo indirizzo email principale deve essere verificato."
 
 #: templates/account/password_change.html:4
 #: templates/account/password_change.html:8
@@ -5908,7 +5958,10 @@ msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
 "class=\"link link-hover\">Your own figures</a>)."
-msgstr "I token acquistati su un exchange e prelevati sul tuo indirizzo arrivano al loro valore di mercato, a meno che tu non inserisca quanto hai pagato (vedi <a href=\"#own-figures\" class=\"link link-hover\">I tuoi dati</a>)."
+msgstr ""
+"I token acquistati su un exchange e prelevati sul tuo indirizzo arrivano al "
+"loro valore di mercato, a meno che tu non inserisca quanto hai pagato (vedi "
+"<a href=\"#own-figures\" class=\"link link-hover\">I tuoi dati</a>)."
 
 #: templates/methodology.html:71
 msgid ""
@@ -7490,6 +7543,21 @@ msgstr ""
 "Questa è una traduzione. Se differisce dalla versione inglese, prevale la "
 "versione inglese."
 
+#: templates/snippets/evm_signing.html:7
+msgid "Other chains (EVM)"
+msgstr "Altre blockchain (EVM)"
+
+#: templates/snippets/evm_signing.html:8
+msgid ""
+"Connect an Ethereum-compatible wallet and prove control by signing a "
+"message. Nothing is sent on-chain and there is no fee."
+msgstr "Connetti un wallet compatibile con Ethereum e dimostra di controllarlo firmando un messaggio. Non viene inviato nulla alla blockchain e non ci sono commissioni."
+
+#: templates/snippets/evm_signing.html:14
+msgid ""
+"No EVM wallet found. Install a browser wallet, or configure WalletConnect."
+msgstr "Nessun wallet EVM trovato. Installa un wallet nel browser o configura WalletConnect."
+
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
 msgstr "Mostra"
@@ -8261,7 +8329,8 @@ msgstr "Il tuo livello di permesso si aggiorna automaticamente"
 
 #: templates/subscriptions.html:58
 msgid "You can view your tier at any time on your profile page."
-msgstr "Puoi vedere il tuo livello in qualsiasi momento nella pagina del profilo."
+msgstr ""
+"Puoi vedere il tuo livello in qualsiasi momento nella pagina del profilo."
 
 #: templates/subscriptions.html:61
 msgid "Subscription Models"
@@ -8708,7 +8777,12 @@ msgid ""
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
 "tokens in a Tinyman farm or another contract do not count. If you hold LP "
 "tokens of another ASASTATS pool, contact us and we can add that pool."
-msgstr "<strong>I pool che contano</strong> sono i pool ALGO/ASASTATS su Pact e Tinyman v2, con i token LP nel tuo wallet o in staking in una farm di Pact. I token LP in una farm di Tinyman o in un altro contratto non contano. Se hai token LP di un altro pool ASASTATS, contattaci e possiamo aggiungere quel pool."
+msgstr ""
+"<strong>I pool che contano</strong> sono i pool ALGO/ASASTATS su Pact e "
+"Tinyman v2, con i token LP nel tuo wallet o in staking in una farm di Pact. "
+"I token LP in una farm di Tinyman o in un altro contratto non contano. Se "
+"hai token LP di un altro pool ASASTATS, contattaci e possiamo aggiungere "
+"quel pool."
 
 #: templates/subscriptions.html:285
 #, python-format

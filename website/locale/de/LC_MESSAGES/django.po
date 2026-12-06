@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:51+0000\n"
+"POT-Creation-Date: 2026-12-06 11:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -436,7 +436,8 @@ msgstr "Smart Router gespeichert."
 
 #: languages/django_msgids.py:12
 msgid "Your password can’t be too similar to your other personal information."
-msgstr "Dein Passwort darf deinen anderen persönlichen Daten nicht zu ähnlich sein."
+msgstr ""
+"Dein Passwort darf deinen anderen persönlichen Daten nicht zu ähnlich sein."
 
 #: languages/django_msgids.py:14
 #, python-format
@@ -455,8 +456,10 @@ msgstr[1] "Dein Passwort muss mindestens %(min_length)d Zeichen enthalten."
 msgid "This password is too short. It must contain at least %d character."
 msgid_plural ""
 "This password is too short. It must contain at least %d characters."
-msgstr[0] "Dieses Passwort ist zu kurz. Es muss mindestens %d Zeichen enthalten."
-msgstr[1] "Dieses Passwort ist zu kurz. Es muss mindestens %d Zeichen enthalten."
+msgstr[0] ""
+"Dieses Passwort ist zu kurz. Es muss mindestens %d Zeichen enthalten."
+msgstr[1] ""
+"Dieses Passwort ist zu kurz. Es muss mindestens %d Zeichen enthalten."
 
 #: languages/django_msgids.py:25
 msgid "Your password can’t be a commonly used password."
@@ -1599,7 +1602,10 @@ msgid ""
 "Founded by Ivica Paleka, a senior software engineer with 30+ years of "
 "experience. ASA Stats is now transitioning into its second phase of "
 "decentralized development."
-msgstr "Gegründet von Ivica Paleka, einem Senior-Softwareentwickler mit über 30 Jahren Erfahrung. ASA Stats geht jetzt in seine zweite Phase der dezentralen Entwicklung über."
+msgstr ""
+"Gegründet von Ivica Paleka, einem Senior-Softwareentwickler mit über 30 "
+"Jahren Erfahrung. ASA Stats geht jetzt in seine zweite Phase der dezentralen "
+"Entwicklung über."
 
 #: templates/about.html:54
 msgid "Received three grants from the Algorand Foundation"
@@ -2007,6 +2013,51 @@ msgstr "Willst du dich wirklich abmelden?"
 #: templates/account/logout.html:15
 msgid "Logout"
 msgstr "Abmelden"
+
+#: templates/account/messages/cannot_delete_primary_email.txt:2
+#, python-format
+msgid "You cannot remove your primary email address (%(email)s)."
+msgstr "Du kannst deine primäre E-Mail-Adresse (%(email)s) nicht entfernen."
+
+#: templates/account/messages/email_confirmation_sent.txt:2
+#, python-format
+msgid "Confirmation email sent to %(email)s."
+msgstr "Bestätigungs-E-Mail an %(email)s gesendet."
+
+#: templates/account/messages/email_confirmed.txt:2
+#, python-format
+msgid "You have confirmed %(email)s."
+msgstr "Du hast %(email)s bestätigt."
+
+#: templates/account/messages/email_deleted.txt:2
+#, python-format
+msgid "Removed email address %(email)s."
+msgstr "E-Mail-Adresse %(email)s entfernt."
+
+#: templates/account/messages/logged_in.txt:4
+#, python-format
+msgid "Successfully signed in as %(name)s."
+msgstr "Erfolgreich als %(name)s angemeldet."
+
+#: templates/account/messages/logged_out.txt:2
+msgid "You have signed out."
+msgstr "Du hast dich abgemeldet."
+
+#: templates/account/messages/password_changed.txt:2
+msgid "Password successfully changed."
+msgstr "Passwort erfolgreich geändert."
+
+#: templates/account/messages/password_set.txt:2
+msgid "Password successfully set."
+msgstr "Passwort erfolgreich festgelegt."
+
+#: templates/account/messages/primary_email_set.txt:2
+msgid "Primary email address set."
+msgstr "Primäre E-Mail-Adresse festgelegt."
+
+#: templates/account/messages/unverified_primary_email.txt:2
+msgid "Your primary email address must be verified."
+msgstr "Deine primäre E-Mail-Adresse muss bestätigt sein."
 
 #: templates/account/password_change.html:4
 #: templates/account/password_change.html:8
@@ -5938,7 +5989,10 @@ msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
 "class=\"link link-hover\">Your own figures</a>)."
-msgstr "An einer Börse gekaufte und an deine Adresse abgehobene Token kommen zu ihrem Marktwert an, außer du gibst ein, was du bezahlt hast (siehe <a href=\"#own-figures\" class=\"link link-hover\">Deine eigenen Zahlen</a>)."
+msgstr ""
+"An einer Börse gekaufte und an deine Adresse abgehobene Token kommen zu "
+"ihrem Marktwert an, außer du gibst ein, was du bezahlt hast (siehe <a "
+"href=\"#own-figures\" class=\"link link-hover\">Deine eigenen Zahlen</a>)."
 
 #: templates/methodology.html:71
 msgid ""
@@ -7525,6 +7579,21 @@ msgstr ""
 "Dies ist eine Übersetzung. Weicht sie von der englischen Fassung ab, gilt "
 "die englische Fassung."
 
+#: templates/snippets/evm_signing.html:7
+msgid "Other chains (EVM)"
+msgstr "Andere Blockchains (EVM)"
+
+#: templates/snippets/evm_signing.html:8
+msgid ""
+"Connect an Ethereum-compatible wallet and prove control by signing a "
+"message. Nothing is sent on-chain and there is no fee."
+msgstr "Verbinde eine Ethereum-kompatible Wallet und beweise die Kontrolle, indem du eine Nachricht signierst. Es wird nichts an die Blockchain gesendet und es fallen keine Gebühren an."
+
+#: templates/snippets/evm_signing.html:14
+msgid ""
+"No EVM wallet found. Install a browser wallet, or configure WalletConnect."
+msgstr "Keine EVM-Wallet gefunden. Installiere eine Browser-Wallet oder richte WalletConnect ein."
+
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
 msgstr "Anzeigen"
@@ -8752,7 +8821,12 @@ msgid ""
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
 "tokens in a Tinyman farm or another contract do not count. If you hold LP "
 "tokens of another ASASTATS pool, contact us and we can add that pool."
-msgstr "<strong>Zählende Pools</strong> sind die ALGO/ASASTATS-Pools auf Pact und Tinyman v2, mit LP-Token in deiner Wallet oder gestakt in einer Pact-Farm. LP-Token in einer Tinyman-Farm oder einem anderen Vertrag zählen nicht. Wenn du LP-Token eines anderen ASASTATS-Pools hältst, melde dich bei uns, dann können wir diesen Pool hinzufügen."
+msgstr ""
+"<strong>Zählende Pools</strong> sind die ALGO/ASASTATS-Pools auf Pact und "
+"Tinyman v2, mit LP-Token in deiner Wallet oder gestakt in einer Pact-Farm. "
+"LP-Token in einer Tinyman-Farm oder einem anderen Vertrag zählen nicht. Wenn "
+"du LP-Token eines anderen ASASTATS-Pools hältst, melde dich bei uns, dann "
+"können wir diesen Pool hinzufügen."
 
 #: templates/subscriptions.html:285
 #, python-format

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:51+0000\n"
+"POT-Creation-Date: 2026-12-06 11:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -443,7 +443,8 @@ msgstr "Розумний маршрутизатор збережено."
 
 #: languages/django_msgids.py:12
 msgid "Your password can’t be too similar to your other personal information."
-msgstr "Твій пароль не може бути надто схожим на іншу твою особисту інформацію."
+msgstr ""
+"Твій пароль не може бути надто схожим на іншу твою особисту інформацію."
 
 #: languages/django_msgids.py:14
 #, python-format
@@ -1633,7 +1634,10 @@ msgid ""
 "Founded by Ivica Paleka, a senior software engineer with 30+ years of "
 "experience. ASA Stats is now transitioning into its second phase of "
 "decentralized development."
-msgstr "Засновник — Ivica Paleka, старший інженер-програміст із понад 30-річним досвідом. ASA Stats зараз переходить до другої фази децентралізованої розробки."
+msgstr ""
+"Засновник — Ivica Paleka, старший інженер-програміст із понад 30-річним "
+"досвідом. ASA Stats зараз переходить до другої фази децентралізованої "
+"розробки."
 
 #: templates/about.html:54
 msgid "Received three grants from the Algorand Foundation"
@@ -2035,6 +2039,51 @@ msgstr "Ти справді хочеш вийти?"
 #: templates/account/logout.html:15
 msgid "Logout"
 msgstr "Вихід"
+
+#: templates/account/messages/cannot_delete_primary_email.txt:2
+#, python-format
+msgid "You cannot remove your primary email address (%(email)s)."
+msgstr "Ти не можеш видалити свою основну адресу пошти (%(email)s)."
+
+#: templates/account/messages/email_confirmation_sent.txt:2
+#, python-format
+msgid "Confirmation email sent to %(email)s."
+msgstr "Лист для підтвердження надіслано на %(email)s."
+
+#: templates/account/messages/email_confirmed.txt:2
+#, python-format
+msgid "You have confirmed %(email)s."
+msgstr "Ти підтвердив %(email)s."
+
+#: templates/account/messages/email_deleted.txt:2
+#, python-format
+msgid "Removed email address %(email)s."
+msgstr "Адресу пошти %(email)s видалено."
+
+#: templates/account/messages/logged_in.txt:4
+#, python-format
+msgid "Successfully signed in as %(name)s."
+msgstr "Ти увійшов як %(name)s."
+
+#: templates/account/messages/logged_out.txt:2
+msgid "You have signed out."
+msgstr "Ти вийшов із системи."
+
+#: templates/account/messages/password_changed.txt:2
+msgid "Password successfully changed."
+msgstr "Пароль змінено."
+
+#: templates/account/messages/password_set.txt:2
+msgid "Password successfully set."
+msgstr "Пароль встановлено."
+
+#: templates/account/messages/primary_email_set.txt:2
+msgid "Primary email address set."
+msgstr "Основну адресу пошти встановлено."
+
+#: templates/account/messages/unverified_primary_email.txt:2
+msgid "Your primary email address must be verified."
+msgstr "Твоя основна адреса пошти має бути підтверджена."
 
 #: templates/account/password_change.html:4
 #: templates/account/password_change.html:8
@@ -5918,7 +5967,10 @@ msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
 "class=\"link link-hover\">Your own figures</a>)."
-msgstr "Токени, куплені на біржі й виведені на твою адресу, надходять за ринковою вартістю, якщо ти не вкажеш, скільки заплатив (дивись <a href=\"#own-figures\" class=\"link link-hover\">Твої власні цифри</a>)."
+msgstr ""
+"Токени, куплені на біржі й виведені на твою адресу, надходять за ринковою "
+"вартістю, якщо ти не вкажеш, скільки заплатив (дивись <a href=\"#own-"
+"figures\" class=\"link link-hover\">Твої власні цифри</a>)."
 
 #: templates/methodology.html:71
 msgid ""
@@ -7512,6 +7564,21 @@ msgstr ""
 "Це переклад. Якщо він відрізняється від англійської версії, переважає "
 "англійська версія."
 
+#: templates/snippets/evm_signing.html:7
+msgid "Other chains (EVM)"
+msgstr "Інші блокчейни (EVM)"
+
+#: templates/snippets/evm_signing.html:8
+msgid ""
+"Connect an Ethereum-compatible wallet and prove control by signing a "
+"message. Nothing is sent on-chain and there is no fee."
+msgstr "Підключи гаманець, сумісний з Ethereum, і доведи, що контролюєш його, підписавши повідомлення. Нічого не надсилається в блокчейн, і комісії немає."
+
+#: templates/snippets/evm_signing.html:14
+msgid ""
+"No EVM wallet found. Install a browser wallet, or configure WalletConnect."
+msgstr "Гаманець EVM не знайдено. Встанови браузерний гаманець або налаштуй WalletConnect."
+
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
 msgstr "Показати"
@@ -8738,7 +8805,11 @@ msgid ""
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
 "tokens in a Tinyman farm or another contract do not count. If you hold LP "
 "tokens of another ASASTATS pool, contact us and we can add that pool."
-msgstr "<strong>Враховуються пули</strong> ALGO/ASASTATS на Pact і Tinyman v2, з LP-токенами в гаманці або в стейкінгу на фермі Pact. LP-токени на фермі Tinyman чи в іншому контракті не враховуються. Якщо в тебе є LP-токени іншого пулу ASASTATS, напиши нам, і ми можемо додати цей пул."
+msgstr ""
+"<strong>Враховуються пули</strong> ALGO/ASASTATS на Pact і Tinyman v2, з LP-"
+"токенами в гаманці або в стейкінгу на фермі Pact. LP-токени на фермі Tinyman "
+"чи в іншому контракті не враховуються. Якщо в тебе є LP-токени іншого пулу "
+"ASASTATS, напиши нам, і ми можемо додати цей пул."
 
 #: templates/subscriptions.html:285
 #, python-format

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:51+0000\n"
+"POT-Creation-Date: 2026-12-06 11:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -439,7 +439,9 @@ msgstr "Routeur intelligent enregistré."
 
 #: languages/django_msgids.py:12
 msgid "Your password can’t be too similar to your other personal information."
-msgstr "Ton mot de passe ne peut pas trop ressembler à tes autres informations personnelles."
+msgstr ""
+"Ton mot de passe ne peut pas trop ressembler à tes autres informations "
+"personnelles."
 
 #: languages/django_msgids.py:14
 #, python-format
@@ -451,15 +453,18 @@ msgstr "Le mot de passe est trop semblable au champ « %(verbose_name)s »."
 msgid "Your password must contain at least %(min_length)d character."
 msgid_plural "Your password must contain at least %(min_length)d characters."
 msgstr[0] "Ton mot de passe doit contenir au minimum %(min_length)d caractère."
-msgstr[1] "Ton mot de passe doit contenir au minimum %(min_length)d caractères."
+msgstr[1] ""
+"Ton mot de passe doit contenir au minimum %(min_length)d caractères."
 
 #: languages/django_msgids.py:21
 #, python-format
 msgid "This password is too short. It must contain at least %d character."
 msgid_plural ""
 "This password is too short. It must contain at least %d characters."
-msgstr[0] "Ce mot de passe est trop court. Il doit contenir au minimum %d caractère."
-msgstr[1] "Ce mot de passe est trop court. Il doit contenir au minimum %d caractères."
+msgstr[0] ""
+"Ce mot de passe est trop court. Il doit contenir au minimum %d caractère."
+msgstr[1] ""
+"Ce mot de passe est trop court. Il doit contenir au minimum %d caractères."
 
 #: languages/django_msgids.py:25
 msgid "Your password can’t be a commonly used password."
@@ -1453,7 +1458,8 @@ msgstr "Ce que nous proposons"
 
 #: templates/about.html:19
 msgid "✅ Real-time ASA & NFT valuations from all Algorand DEXs"
-msgstr "✅ Évaluations en temps réel des ASA et NFT à partir de tous les DEX Algorand"
+msgstr ""
+"✅ Évaluations en temps réel des ASA et NFT à partir de tous les DEX Algorand"
 
 #: templates/about.html:20
 msgid ""
@@ -1599,7 +1605,10 @@ msgid ""
 "Founded by Ivica Paleka, a senior software engineer with 30+ years of "
 "experience. ASA Stats is now transitioning into its second phase of "
 "decentralized development."
-msgstr "Fondé par Ivica Paleka, ingénieur logiciel senior avec plus de 30 ans d'expérience. ASA Stats entre maintenant dans sa deuxième phase de développement décentralisé."
+msgstr ""
+"Fondé par Ivica Paleka, ingénieur logiciel senior avec plus de 30 ans "
+"d'expérience. ASA Stats entre maintenant dans sa deuxième phase de "
+"développement décentralisé."
 
 #: templates/about.html:54
 msgid "Received three grants from the Algorand Foundation"
@@ -2006,6 +2015,51 @@ msgstr "Veux-tu vraiment te déconnecter ?"
 #: templates/account/logout.html:15
 msgid "Logout"
 msgstr "Déconnexion"
+
+#: templates/account/messages/cannot_delete_primary_email.txt:2
+#, python-format
+msgid "You cannot remove your primary email address (%(email)s)."
+msgstr "Tu ne peux pas supprimer ton adresse e-mail principale (%(email)s)."
+
+#: templates/account/messages/email_confirmation_sent.txt:2
+#, python-format
+msgid "Confirmation email sent to %(email)s."
+msgstr "E-mail de confirmation envoyé à %(email)s."
+
+#: templates/account/messages/email_confirmed.txt:2
+#, python-format
+msgid "You have confirmed %(email)s."
+msgstr "Tu as confirmé %(email)s."
+
+#: templates/account/messages/email_deleted.txt:2
+#, python-format
+msgid "Removed email address %(email)s."
+msgstr "Adresse e-mail %(email)s supprimée."
+
+#: templates/account/messages/logged_in.txt:4
+#, python-format
+msgid "Successfully signed in as %(name)s."
+msgstr "Connexion réussie en tant que %(name)s."
+
+#: templates/account/messages/logged_out.txt:2
+msgid "You have signed out."
+msgstr "Déconnexion réussie."
+
+#: templates/account/messages/password_changed.txt:2
+msgid "Password successfully changed."
+msgstr "Mot de passe modifié."
+
+#: templates/account/messages/password_set.txt:2
+msgid "Password successfully set."
+msgstr "Mot de passe défini."
+
+#: templates/account/messages/primary_email_set.txt:2
+msgid "Primary email address set."
+msgstr "Adresse e-mail principale définie."
+
+#: templates/account/messages/unverified_primary_email.txt:2
+msgid "Your primary email address must be verified."
+msgstr "Ton adresse e-mail principale doit être vérifiée."
 
 #: templates/account/password_change.html:4
 #: templates/account/password_change.html:8
@@ -5942,7 +5996,11 @@ msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
 "class=\"link link-hover\">Your own figures</a>)."
-msgstr "Les tokens achetés sur une plateforme d'échange puis retirés vers ton adresse arrivent à leur valeur de marché, sauf si tu saisis ce que tu as payé (voir <a href=\"#own-figures\" class=\"link link-hover\">Tes propres chiffres</a>)."
+msgstr ""
+"Les tokens achetés sur une plateforme d'échange puis retirés vers ton "
+"adresse arrivent à leur valeur de marché, sauf si tu saisis ce que tu as "
+"payé (voir <a href=\"#own-figures\" class=\"link link-hover\">Tes propres "
+"chiffres</a>)."
 
 #: templates/methodology.html:71
 msgid ""
@@ -7532,6 +7590,21 @@ msgstr ""
 "Ceci est une traduction. En cas de divergence avec la version anglaise, la "
 "version anglaise prévaut."
 
+#: templates/snippets/evm_signing.html:7
+msgid "Other chains (EVM)"
+msgstr "Autres blockchains (EVM)"
+
+#: templates/snippets/evm_signing.html:8
+msgid ""
+"Connect an Ethereum-compatible wallet and prove control by signing a "
+"message. Nothing is sent on-chain and there is no fee."
+msgstr "Connecte un portefeuille compatible Ethereum et prouve que tu le contrôles en signant un message. Rien n'est envoyé sur la blockchain et il n'y a aucuns frais."
+
+#: templates/snippets/evm_signing.html:14
+msgid ""
+"No EVM wallet found. Install a browser wallet, or configure WalletConnect."
+msgstr "Aucun portefeuille EVM trouvé. Installe un portefeuille de navigateur ou configure WalletConnect."
+
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
 msgstr "Afficher"
@@ -8765,7 +8838,12 @@ msgid ""
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
 "tokens in a Tinyman farm or another contract do not count. If you hold LP "
 "tokens of another ASASTATS pool, contact us and we can add that pool."
-msgstr "<strong>Les pools qui comptent</strong> sont les pools ALGO/ASASTATS sur Pact et Tinyman v2, avec les tokens LP dans ton portefeuille ou stakés dans une farm Pact. Les tokens LP dans une farm Tinyman ou un autre contrat ne comptent pas. Si tu détiens des tokens LP d'un autre pool ASASTATS, contacte-nous et nous pourrons ajouter ce pool."
+msgstr ""
+"<strong>Les pools qui comptent</strong> sont les pools ALGO/ASASTATS sur "
+"Pact et Tinyman v2, avec les tokens LP dans ton portefeuille ou stakés dans "
+"une farm Pact. Les tokens LP dans une farm Tinyman ou un autre contrat ne "
+"comptent pas. Si tu détiens des tokens LP d'un autre pool ASASTATS, contacte-"
+"nous et nous pourrons ajouter ce pool."
 
 #: templates/subscriptions.html:285
 #, python-format

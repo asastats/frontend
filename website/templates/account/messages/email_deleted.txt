@@ -1,2 +1,2 @@
 {% load i18n %}
-Removed email address {{email}}.
+{% blocktrans %}Removed email address {{email}}.{% endblocktrans %}

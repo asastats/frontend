@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:51+0000\n"
+"POT-Creation-Date: 2026-12-06 11:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1442,7 +1442,9 @@ msgstr "ASA Stats - o nama"
 msgid ""
 "Real-Time Asset Tracking. Community-Governed. Built for the Algorand "
 "Ecosystem."
-msgstr "Praćenje imovine u stvarnom vremenu. Zajednica upravlja. Izrađeno za Algorand ekosustav."
+msgstr ""
+"Praćenje imovine u stvarnom vremenu. Zajednica upravlja. Izrađeno za "
+"Algorand ekosustav."
 
 #: templates/about.html:8
 msgid "About us"
@@ -1457,7 +1459,10 @@ msgid ""
 "To deliver real-time valuations and complete asset visibility for every ASA "
 "and NFT on Algorand — empowering users, developers, and investors to manage "
 "portfolios with confidence, transparency, and full data sovereignty."
-msgstr "Pružati procjene u stvarnom vremenu i potpun uvid u imovinu za svaki ASA token i NFT na Algorandu, kako bi korisnici, programeri i ulagači upravljali portfeljima sigurno, transparentno i uz potpunu kontrolu nad svojim podacima."
+msgstr ""
+"Pružati procjene u stvarnom vremenu i potpun uvid u imovinu za svaki ASA "
+"token i NFT na Algorandu, kako bi korisnici, programeri i ulagači upravljali "
+"portfeljima sigurno, transparentno i uz potpunu kontrolu nad svojim podacima."
 
 #: templates/about.html:16
 msgid "What We Offer"
@@ -1465,7 +1470,8 @@ msgstr "Što nudimo"
 
 #: templates/about.html:19
 msgid "✅ Real-time ASA & NFT valuations from all Algorand DEXs"
-msgstr "✅ Procjene ASA tokena i NFT-ova u stvarnom vremenu sa svih Algorand DEX-ova"
+msgstr ""
+"✅ Procjene ASA tokena i NFT-ova u stvarnom vremenu sa svih Algorand DEX-ova"
 
 #: templates/about.html:20
 msgid ""
@@ -1478,7 +1484,8 @@ msgstr ""
 #: templates/about.html:21
 msgid ""
 "✅ Bundle management — group and label multiple addresses with custom names"
-msgstr "✅ Upravljanje skupinama — grupiranje više adresa pod jedinstvenim nazivom"
+msgstr ""
+"✅ Upravljanje skupinama — grupiranje više adresa pod jedinstvenim nazivom"
 
 #: templates/about.html:22
 msgid "✅ Mobile apps for iOS and Android"
@@ -1487,7 +1494,9 @@ msgstr "✅ Mobilne aplikacije za iOS i Android"
 #: templates/about.html:23
 msgid ""
 "✅ Developer API (v2) — fetch valuations, bundle data, NFT pricing, and more"
-msgstr "✅ API za programere (v2) — dohvaćanje procjena, podataka o skupinama, cijena NFT-ova i više"
+msgstr ""
+"✅ API za programere (v2) — dohvaćanje procjena, podataka o skupinama, "
+"cijena NFT-ova i više"
 
 #: templates/about.html:24
 msgid ""
@@ -1505,7 +1514,9 @@ msgstr "DAO upravljanje (2026.)"
 msgid ""
 "The ASA Stats DAO is live, with core infrastructure and treasury now "
 "operating under a limited-governor model."
-msgstr "ASA Stats DAO je ustanovljen, a temeljna infrastruktura i riznica sada djeluju po modelu ograničenog broja guvernera."
+msgstr ""
+"ASA Stats DAO je ustanovljen, a temeljna infrastruktura i riznica sada "
+"djeluju po modelu ograničenog broja guvernera."
 
 #: templates/about.html:30
 msgid "Current State"
@@ -1607,7 +1618,9 @@ msgid ""
 "Founded by Ivica Paleka, a senior software engineer with 30+ years of "
 "experience. ASA Stats is now transitioning into its second phase of "
 "decentralized development."
-msgstr "Osnivač je Ivica Paleka, viši softverski inženjer s više od 30 godina iskustva. ASA Stats sada prelazi u drugu fazu decentraliziranog razvoja."
+msgstr ""
+"Osnivač je Ivica Paleka, viši softverski inženjer s više od 30 godina "
+"iskustva. ASA Stats sada prelazi u drugu fazu decentraliziranog razvoja."
 
 #: templates/about.html:54
 msgid "Received three grants from the Algorand Foundation"
@@ -1615,7 +1628,8 @@ msgstr "Dobio tri potpore od Algorand Foundationa"
 
 #: templates/about.html:55
 msgid "Completed a presale to fund core infrastructure and DAO formation"
-msgstr "Proveo pretprodaju za financiranje temeljne infrastrukture i osnivanje DAO-a"
+msgstr ""
+"Proveo pretprodaju za financiranje temeljne infrastrukture i osnivanje DAO-a"
 
 #: templates/about.html:56
 msgid ""
@@ -2007,6 +2021,51 @@ msgstr "Sigurno se želiš odjaviti?"
 #: templates/account/logout.html:15
 msgid "Logout"
 msgstr "Odjava"
+
+#: templates/account/messages/cannot_delete_primary_email.txt:2
+#, python-format
+msgid "You cannot remove your primary email address (%(email)s)."
+msgstr "Ne možeš ukloniti svoju primarnu adresu e-pošte (%(email)s)."
+
+#: templates/account/messages/email_confirmation_sent.txt:2
+#, python-format
+msgid "Confirmation email sent to %(email)s."
+msgstr "Poruka za potvrdu poslana je na %(email)s."
+
+#: templates/account/messages/email_confirmed.txt:2
+#, python-format
+msgid "You have confirmed %(email)s."
+msgstr "Potvrdio si adresu %(email)s."
+
+#: templates/account/messages/email_deleted.txt:2
+#, python-format
+msgid "Removed email address %(email)s."
+msgstr "Uklonjena je adresa e-pošte %(email)s."
+
+#: templates/account/messages/logged_in.txt:4
+#, python-format
+msgid "Successfully signed in as %(name)s."
+msgstr "Prijavljen si kao %(name)s."
+
+#: templates/account/messages/logged_out.txt:2
+msgid "You have signed out."
+msgstr "Odjavio si se."
+
+#: templates/account/messages/password_changed.txt:2
+msgid "Password successfully changed."
+msgstr "Lozinka je promijenjena."
+
+#: templates/account/messages/password_set.txt:2
+msgid "Password successfully set."
+msgstr "Lozinka je postavljena."
+
+#: templates/account/messages/primary_email_set.txt:2
+msgid "Primary email address set."
+msgstr "Primarna adresa e-pošte je postavljena."
+
+#: templates/account/messages/unverified_primary_email.txt:2
+msgid "Your primary email address must be verified."
+msgstr "Tvoja primarna adresa e-pošte mora biti potvrđena."
 
 #: templates/account/password_change.html:4
 #: templates/account/password_change.html:8
@@ -5867,7 +5926,10 @@ msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
 "class=\"link link-hover\">Your own figures</a>)."
-msgstr "Tokeni kupljeni na mjenjačnici i povučeni na tvoju adresu stižu po tržišnoj vrijednosti, osim ako ne uneseš koliko si platio (pogledaj <a href=\"#own-figures\" class=\"link link-hover\">Tvoji vlastiti iznosi</a>)."
+msgstr ""
+"Tokeni kupljeni na mjenjačnici i povučeni na tvoju adresu stižu po tržišnoj "
+"vrijednosti, osim ako ne uneseš koliko si platio (pogledaj <a href=\"#own-"
+"figures\" class=\"link link-hover\">Tvoji vlastiti iznosi</a>)."
 
 #: templates/methodology.html:71
 msgid ""
@@ -6171,7 +6233,9 @@ msgstr ""
 msgid ""
 "You have no tokens yet. Obtaining a pair gives you a refresh token and an "
 "access token for the ASA Stats API."
-msgstr "Još nemaš tokene. Par tokena daje ti token za osvježavanje i pristupni token za ASA Stats API."
+msgstr ""
+"Još nemaš tokene. Par tokena daje ti token za osvježavanje i pristupni token "
+"za ASA Stats API."
 
 #: templates/profile_api.html:70
 msgid "Obtain a new pair"
@@ -7450,6 +7514,21 @@ msgstr ""
 "Ovo je prijevod. Ako se razlikuje od engleske verzije, mjerodavna je "
 "engleska verzija."
 
+#: templates/snippets/evm_signing.html:7
+msgid "Other chains (EVM)"
+msgstr "Ostali blockchaini (EVM)"
+
+#: templates/snippets/evm_signing.html:8
+msgid ""
+"Connect an Ethereum-compatible wallet and prove control by signing a "
+"message. Nothing is sent on-chain and there is no fee."
+msgstr "Poveži novčanik kompatibilan s Ethereumom i dokaži kontrolu potpisivanjem poruke. Ništa se ne šalje na blockchain i nema naknade."
+
+#: templates/snippets/evm_signing.html:14
+msgid ""
+"No EVM wallet found. Install a browser wallet, or configure WalletConnect."
+msgstr "Nije pronađen nijedan EVM novčanik. Instaliraj novčanik u pregledniku ili postavi WalletConnect."
+
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
 msgstr "Prikaži"
@@ -7947,12 +8026,12 @@ msgstr "Prijavi se putem %(name)s"
 #: templates/socialaccount/login.html:14
 #, python-format
 msgid "You are about to connect a new third-party account from %(name)s."
-msgstr "Upravo ćeš povezati novi vanjski račun s %(name)s."
+msgstr "Povezat ćeš svoj račun na usluzi %(name)s."
 
 #: templates/socialaccount/login.html:16
 #, python-format
 msgid "You are about to sign in using a third-party account from %(name)s."
-msgstr "Upravo ćeš se prijaviti vanjskim računom s %(name)s."
+msgstr "Prijavit ćeš se svojim računom na usluzi %(name)s."
 
 #: templates/socialaccount/login.html:25
 msgid "Continue"
@@ -8032,7 +8111,11 @@ msgid ""
 "add more bundles, address layouts, user widgets and API access. "
 "Subscriptions are paid in <strong>ASASTATS tokens</strong> and run through "
 "Subtopia's <strong>on-chain smart contracts</strong>."
-msgstr "Praćenje portfelja na ASA Stats je besplatno, uključujući procjene uživo. Plaćene razine dodaju više skupina, izgleda adresa, korisničkih widgeta i pristup API-ju. Pretplate se plaćaju u <strong>ASASTATS tokenima</strong> i obrađuju putem Subtopijinih <strong>pametnih ugovora na blockchainu</strong>."
+msgstr ""
+"Praćenje portfelja na ASA Stats je besplatno, uključujući procjene uživo. "
+"Plaćene razine dodaju više skupina, izgleda adresa, korisničkih widgeta i "
+"pristup API-ju. Pretplate se plaćaju u <strong>ASASTATS tokenima</strong> i "
+"obrađuju putem Subtopijinih <strong>pametnih ugovora na blockchainu</strong>."
 
 #: templates/subscriptions.html:12
 msgid ""
@@ -8040,7 +8123,11 @@ msgid ""
 "add more bundles, address layouts, user widgets and API access. "
 "Subscriptions are run through Subtopia's <strong>on-chain smart contracts</"
 "strong>."
-msgstr "Praćenje portfelja na ASA Stats je besplatno, uključujući procjene uživo. Plaćene razine dodaju više skupina, izgleda adresa, korisničkih widgeta i pristup API-ju. Pretplate se obrađuju putem Subtopijinih <strong>pametnih ugovora na blockchainu</strong>."
+msgstr ""
+"Praćenje portfelja na ASA Stats je besplatno, uključujući procjene uživo. "
+"Plaćene razine dodaju više skupina, izgleda adresa, korisničkih widgeta i "
+"pristup API-ju. Pretplate se obrađuju putem Subtopijinih <strong>pametnih "
+"ugovora na blockchainu</strong>."
 
 #: templates/subscriptions.html:13
 msgid "Always Free for Everyone"
@@ -8664,7 +8751,11 @@ msgid ""
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
 "tokens in a Tinyman farm or another contract do not count. If you hold LP "
 "tokens of another ASASTATS pool, contact us and we can add that pool."
-msgstr "<strong>Računaju se bazeni</strong> ALGO/ASASTATS na Pactu i Tinymanu v2, s LP tokenima u tvom novčaniku ili u stakingu u Pact farmi. LP tokeni u Tinyman farmi ili drugom ugovoru ne računaju se. Ako imaš LP tokene nekog drugog ASASTATS bazena, javi nam se i možemo dodati taj bazen."
+msgstr ""
+"<strong>Računaju se bazeni</strong> ALGO/ASASTATS na Pactu i Tinymanu v2, s "
+"LP tokenima u tvom novčaniku ili u stakingu u Pact farmi. LP tokeni u "
+"Tinyman farmi ili drugom ugovoru ne računaju se. Ako imaš LP tokene nekog "
+"drugog ASASTATS bazena, javi nam se i možemo dodati taj bazen."
 
 #: templates/subscriptions.html:285
 #, python-format

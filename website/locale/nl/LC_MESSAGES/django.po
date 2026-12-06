@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:51+0000\n"
+"POT-Creation-Date: 2026-12-06 11:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -435,7 +435,8 @@ msgstr "Voorkeur voor smart router opgeslagen."
 
 #: languages/django_msgids.py:12
 msgid "Your password can’t be too similar to your other personal information."
-msgstr "Je wachtwoord mag niet te veel op je andere persoonlijke gegevens lijken."
+msgstr ""
+"Je wachtwoord mag niet te veel op je andere persoonlijke gegevens lijken."
 
 #: languages/django_msgids.py:14
 #, python-format
@@ -1596,7 +1597,10 @@ msgid ""
 "Founded by Ivica Paleka, a senior software engineer with 30+ years of "
 "experience. ASA Stats is now transitioning into its second phase of "
 "decentralized development."
-msgstr "Opgericht door Ivica Paleka, een senior software-engineer met meer dan 30 jaar ervaring. ASA Stats gaat nu over naar de tweede fase van gedecentraliseerde ontwikkeling."
+msgstr ""
+"Opgericht door Ivica Paleka, een senior software-engineer met meer dan 30 "
+"jaar ervaring. ASA Stats gaat nu over naar de tweede fase van "
+"gedecentraliseerde ontwikkeling."
 
 #: templates/about.html:54
 msgid "Received three grants from the Algorand Foundation"
@@ -2001,6 +2005,51 @@ msgstr "Weet je zeker dat je wilt uitloggen?"
 #: templates/account/logout.html:15
 msgid "Logout"
 msgstr "Uitloggen"
+
+#: templates/account/messages/cannot_delete_primary_email.txt:2
+#, python-format
+msgid "You cannot remove your primary email address (%(email)s)."
+msgstr "Je kunt je primaire e-mailadres (%(email)s) niet verwijderen."
+
+#: templates/account/messages/email_confirmation_sent.txt:2
+#, python-format
+msgid "Confirmation email sent to %(email)s."
+msgstr "Bevestigingsmail verstuurd naar %(email)s."
+
+#: templates/account/messages/email_confirmed.txt:2
+#, python-format
+msgid "You have confirmed %(email)s."
+msgstr "Je hebt %(email)s bevestigd."
+
+#: templates/account/messages/email_deleted.txt:2
+#, python-format
+msgid "Removed email address %(email)s."
+msgstr "E-mailadres %(email)s verwijderd."
+
+#: templates/account/messages/logged_in.txt:4
+#, python-format
+msgid "Successfully signed in as %(name)s."
+msgstr "Ingelogd als %(name)s."
+
+#: templates/account/messages/logged_out.txt:2
+msgid "You have signed out."
+msgstr "Je bent uitgelogd."
+
+#: templates/account/messages/password_changed.txt:2
+msgid "Password successfully changed."
+msgstr "Wachtwoord gewijzigd."
+
+#: templates/account/messages/password_set.txt:2
+msgid "Password successfully set."
+msgstr "Wachtwoord ingesteld."
+
+#: templates/account/messages/primary_email_set.txt:2
+msgid "Primary email address set."
+msgstr "Primair e-mailadres ingesteld."
+
+#: templates/account/messages/unverified_primary_email.txt:2
+msgid "Your primary email address must be verified."
+msgstr "Je primaire e-mailadres moet geverifieerd zijn."
 
 #: templates/account/password_change.html:4
 #: templates/account/password_change.html:8
@@ -5917,7 +5966,11 @@ msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
 "class=\"link link-hover\">Your own figures</a>)."
-msgstr "Tokens die op een exchange zijn gekocht en naar je adres zijn opgenomen, komen binnen tegen hun marktwaarde, tenzij je invult wat je betaald hebt (zie <a href=\"#own-figures\" class=\"link link-hover\">Je eigen getallen</a>)."
+msgstr ""
+"Tokens die op een exchange zijn gekocht en naar je adres zijn opgenomen, "
+"komen binnen tegen hun marktwaarde, tenzij je invult wat je betaald hebt "
+"(zie <a href=\"#own-figures\" class=\"link link-hover\">Je eigen getallen</"
+"a>)."
 
 #: templates/methodology.html:71
 msgid ""
@@ -7501,6 +7554,21 @@ msgstr ""
 "Dit is een vertaling. Als ze afwijkt van de Engelse versie, gaat de Engelse "
 "versie voor."
 
+#: templates/snippets/evm_signing.html:7
+msgid "Other chains (EVM)"
+msgstr "Andere blockchains (EVM)"
+
+#: templates/snippets/evm_signing.html:8
+msgid ""
+"Connect an Ethereum-compatible wallet and prove control by signing a "
+"message. Nothing is sent on-chain and there is no fee."
+msgstr "Verbind een Ethereum-compatibele wallet en bewijs dat je hem beheert door een bericht te ondertekenen. Er wordt niets naar de blockchain gestuurd en er zijn geen kosten."
+
+#: templates/snippets/evm_signing.html:14
+msgid ""
+"No EVM wallet found. Install a browser wallet, or configure WalletConnect."
+msgstr "Geen EVM-wallet gevonden. Installeer een browserwallet of stel WalletConnect in."
+
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
 msgstr "Tonen"
@@ -8723,7 +8791,12 @@ msgid ""
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
 "tokens in a Tinyman farm or another contract do not count. If you hold LP "
 "tokens of another ASASTATS pool, contact us and we can add that pool."
-msgstr "<strong>Pools die meetellen</strong> zijn de ALGO/ASASTATS-pools op Pact en Tinyman v2, met LP-tokens in je wallet of gestaket in een farm van Pact. LP-tokens in een farm van Tinyman of een ander contract tellen niet mee. Heb je LP-tokens van een andere ASASTATS-pool, neem dan contact met ons op, dan kunnen we die pool toevoegen."
+msgstr ""
+"<strong>Pools die meetellen</strong> zijn de ALGO/ASASTATS-pools op Pact en "
+"Tinyman v2, met LP-tokens in je wallet of gestaket in een farm van Pact. LP-"
+"tokens in een farm van Tinyman of een ander contract tellen niet mee. Heb je "
+"LP-tokens van een andere ASASTATS-pool, neem dan contact met ons op, dan "
+"kunnen we die pool toevoegen."
 
 #: templates/subscriptions.html:285
 #, python-format

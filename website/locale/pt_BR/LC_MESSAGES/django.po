@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:51+0000\n"
+"POT-Creation-Date: 2026-12-06 11:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -436,7 +436,8 @@ msgstr "Preferência de roteador inteligente salva."
 
 #: languages/django_msgids.py:12
 msgid "Your password can’t be too similar to your other personal information."
-msgstr "Sua senha não pode ser muito parecida com suas outras informações pessoais."
+msgstr ""
+"Sua senha não pode ser muito parecida com suas outras informações pessoais."
 
 #: languages/django_msgids.py:14
 #, python-format
@@ -455,8 +456,10 @@ msgstr[1] "Sua senha precisa conter pelo menos %(min_length)d caracteres."
 msgid "This password is too short. It must contain at least %d character."
 msgid_plural ""
 "This password is too short. It must contain at least %d characters."
-msgstr[0] "Esta senha é muito curta. Ela precisa conter pelo menos %d caractere."
-msgstr[1] "Esta senha é muito curta. Ela precisa conter pelo menos %d caracteres."
+msgstr[0] ""
+"Esta senha é muito curta. Ela precisa conter pelo menos %d caractere."
+msgstr[1] ""
+"Esta senha é muito curta. Ela precisa conter pelo menos %d caracteres."
 
 #: languages/django_msgids.py:25
 msgid "Your password can’t be a commonly used password."
@@ -1451,7 +1454,8 @@ msgstr "O que oferecemos"
 
 #: templates/about.html:19
 msgid "✅ Real-time ASA & NFT valuations from all Algorand DEXs"
-msgstr "✅ Avaliações em tempo real de ASAs e NFTs de todas as DEXs da Algorand"
+msgstr ""
+"✅ Avaliações em tempo real de ASAs e NFTs de todas as DEXs da Algorand"
 
 #: templates/about.html:20
 msgid ""
@@ -1600,7 +1604,10 @@ msgid ""
 "Founded by Ivica Paleka, a senior software engineer with 30+ years of "
 "experience. ASA Stats is now transitioning into its second phase of "
 "decentralized development."
-msgstr "Fundado por Ivica Paleka, engenheiro de software sênior com mais de 30 anos de experiência. O ASA Stats está agora entrando na segunda fase de desenvolvimento descentralizado."
+msgstr ""
+"Fundado por Ivica Paleka, engenheiro de software sênior com mais de 30 anos "
+"de experiência. O ASA Stats está agora entrando na segunda fase de "
+"desenvolvimento descentralizado."
 
 #: templates/about.html:54
 msgid "Received three grants from the Algorand Foundation"
@@ -2003,6 +2010,51 @@ msgstr "Tem certeza de que deseja sair?"
 #: templates/account/logout.html:15
 msgid "Logout"
 msgstr "Sair"
+
+#: templates/account/messages/cannot_delete_primary_email.txt:2
+#, python-format
+msgid "You cannot remove your primary email address (%(email)s)."
+msgstr "Você não pode remover seu e-mail principal (%(email)s)."
+
+#: templates/account/messages/email_confirmation_sent.txt:2
+#, python-format
+msgid "Confirmation email sent to %(email)s."
+msgstr "E-mail de confirmação enviado para %(email)s."
+
+#: templates/account/messages/email_confirmed.txt:2
+#, python-format
+msgid "You have confirmed %(email)s."
+msgstr "Você confirmou %(email)s."
+
+#: templates/account/messages/email_deleted.txt:2
+#, python-format
+msgid "Removed email address %(email)s."
+msgstr "E-mail %(email)s removido."
+
+#: templates/account/messages/logged_in.txt:4
+#, python-format
+msgid "Successfully signed in as %(name)s."
+msgstr "Login feito como %(name)s."
+
+#: templates/account/messages/logged_out.txt:2
+msgid "You have signed out."
+msgstr "Você saiu da conta."
+
+#: templates/account/messages/password_changed.txt:2
+msgid "Password successfully changed."
+msgstr "Senha alterada."
+
+#: templates/account/messages/password_set.txt:2
+msgid "Password successfully set."
+msgstr "Senha definida."
+
+#: templates/account/messages/primary_email_set.txt:2
+msgid "Primary email address set."
+msgstr "E-mail principal definido."
+
+#: templates/account/messages/unverified_primary_email.txt:2
+msgid "Your primary email address must be verified."
+msgstr "Seu e-mail principal precisa ser verificado."
 
 #: templates/account/password_change.html:4
 #: templates/account/password_change.html:8
@@ -5879,7 +5931,10 @@ msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
 "class=\"link link-hover\">Your own figures</a>)."
-msgstr "Tokens comprados em uma corretora e sacados para o seu endereço chegam pelo valor de mercado, a menos que você informe quanto pagou (veja <a href=\"#own-figures\" class=\"link link-hover\">Seus próprios números</a>)."
+msgstr ""
+"Tokens comprados em uma corretora e sacados para o seu endereço chegam pelo "
+"valor de mercado, a menos que você informe quanto pagou (veja <a href=\"#own-"
+"figures\" class=\"link link-hover\">Seus próprios números</a>)."
 
 #: templates/methodology.html:71
 msgid ""
@@ -7464,6 +7519,21 @@ msgstr ""
 "Esta é uma tradução. Se houver diferença em relação à versão em inglês, "
 "prevalece a versão em inglês."
 
+#: templates/snippets/evm_signing.html:7
+msgid "Other chains (EVM)"
+msgstr "Outras blockchains (EVM)"
+
+#: templates/snippets/evm_signing.html:8
+msgid ""
+"Connect an Ethereum-compatible wallet and prove control by signing a "
+"message. Nothing is sent on-chain and there is no fee."
+msgstr "Conecte uma carteira compatível com Ethereum e prove que a controla assinando uma mensagem. Nada é enviado para a blockchain e não há taxa."
+
+#: templates/snippets/evm_signing.html:14
+msgid ""
+"No EVM wallet found. Install a browser wallet, or configure WalletConnect."
+msgstr "Nenhuma carteira EVM encontrada. Instale uma carteira no navegador ou configure o WalletConnect."
+
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
 msgstr "Mostrar"
@@ -8676,7 +8746,12 @@ msgid ""
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
 "tokens in a Tinyman farm or another contract do not count. If you hold LP "
 "tokens of another ASASTATS pool, contact us and we can add that pool."
-msgstr "<strong>Os pools que contam</strong> são os pools ALGO/ASASTATS na Pact e na Tinyman v2, com os tokens LP na sua carteira ou em staking em uma farm da Pact. Tokens LP em uma farm da Tinyman ou em outro contrato não contam. Se você tem tokens LP de outro pool de ASASTATS, fale conosco e podemos adicionar esse pool."
+msgstr ""
+"<strong>Os pools que contam</strong> são os pools ALGO/ASASTATS na Pact e na "
+"Tinyman v2, com os tokens LP na sua carteira ou em staking em uma farm da "
+"Pact. Tokens LP em uma farm da Tinyman ou em outro contrato não contam. Se "
+"você tem tokens LP de outro pool de ASASTATS, fale conosco e podemos "
+"adicionar esse pool."
 
 #: templates/subscriptions.html:285
 #, python-format

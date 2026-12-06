@@ -1,2 +1,2 @@
 {% load i18n %}
-You have confirmed {{email}}.
+{% blocktrans %}You have confirmed {{email}}.{% endblocktrans %}

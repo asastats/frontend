@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:51+0000\n"
+"POT-Creation-Date: 2026-12-06 11:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1531,7 +1531,9 @@ msgid ""
 "Founded by Ivica Paleka, a senior software engineer with 30+ years of "
 "experience. ASA Stats is now transitioning into its second phase of "
 "decentralized development."
-msgstr "由拥有 30 年以上经验的资深软件工程师 Ivica Paleka 创立。ASA Stats 现正进入去中心化开发的第二阶段。"
+msgstr ""
+"由拥有 30 年以上经验的资深软件工程师 Ivica Paleka 创立。ASA Stats 现正进入去"
+"中心化开发的第二阶段。"
 
 #: templates/about.html:54
 msgid "Received three grants from the Algorand Foundation"
@@ -1909,6 +1911,51 @@ msgstr "确定要退出登录吗？"
 #: templates/account/logout.html:15
 msgid "Logout"
 msgstr "退出登录"
+
+#: templates/account/messages/cannot_delete_primary_email.txt:2
+#, python-format
+msgid "You cannot remove your primary email address (%(email)s)."
+msgstr "你不能删除你的主邮箱（%(email)s）。"
+
+#: templates/account/messages/email_confirmation_sent.txt:2
+#, python-format
+msgid "Confirmation email sent to %(email)s."
+msgstr "确认邮件已发送至 %(email)s。"
+
+#: templates/account/messages/email_confirmed.txt:2
+#, python-format
+msgid "You have confirmed %(email)s."
+msgstr "你已确认 %(email)s。"
+
+#: templates/account/messages/email_deleted.txt:2
+#, python-format
+msgid "Removed email address %(email)s."
+msgstr "已删除邮箱 %(email)s。"
+
+#: templates/account/messages/logged_in.txt:4
+#, python-format
+msgid "Successfully signed in as %(name)s."
+msgstr "已以 %(name)s 的身份登录。"
+
+#: templates/account/messages/logged_out.txt:2
+msgid "You have signed out."
+msgstr "你已退出登录。"
+
+#: templates/account/messages/password_changed.txt:2
+msgid "Password successfully changed."
+msgstr "密码已修改。"
+
+#: templates/account/messages/password_set.txt:2
+msgid "Password successfully set."
+msgstr "密码已设置。"
+
+#: templates/account/messages/primary_email_set.txt:2
+msgid "Primary email address set."
+msgstr "主邮箱已设置。"
+
+#: templates/account/messages/unverified_primary_email.txt:2
+msgid "Your primary email address must be verified."
+msgstr "你的主邮箱必须经过验证。"
 
 #: templates/account/password_change.html:4
 #: templates/account/password_change.html:8
@@ -5519,7 +5566,9 @@ msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
 "class=\"link link-hover\">Your own figures</a>)."
-msgstr "在交易所购买后提到你地址的代币按市场价值到达，除非你输入支付的金额（参见<a href=\"#own-figures\" class=\"link link-hover\">你自己的数据</a>）。"
+msgstr ""
+"在交易所购买后提到你地址的代币按市场价值到达，除非你输入支付的金额（参见<a "
+"href=\"#own-figures\" class=\"link link-hover\">你自己的数据</a>）。"
 
 #: templates/methodology.html:71
 msgid ""
@@ -7027,6 +7076,21 @@ msgid ""
 "version prevails."
 msgstr "这是译文。如与英文版本不一致，以英文版本为准。"
 
+#: templates/snippets/evm_signing.html:7
+msgid "Other chains (EVM)"
+msgstr "其他链（EVM）"
+
+#: templates/snippets/evm_signing.html:8
+msgid ""
+"Connect an Ethereum-compatible wallet and prove control by signing a "
+"message. Nothing is sent on-chain and there is no fee."
+msgstr "连接一个兼容以太坊的钱包，并签署一条消息以证明你控制它。不会向区块链发送任何内容，也没有费用。"
+
+#: templates/snippets/evm_signing.html:14
+msgid ""
+"No EVM wallet found. Install a browser wallet, or configure WalletConnect."
+msgstr "未找到 EVM 钱包。请安装浏览器钱包，或配置 WalletConnect。"
+
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
 msgstr "显示"
@@ -8172,7 +8236,10 @@ msgid ""
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
 "tokens in a Tinyman farm or another contract do not count. If you hold LP "
 "tokens of another ASASTATS pool, contact us and we can add that pool."
-msgstr "<strong>计入的池</strong>是 Pact 和 Tinyman v2 上的 ALGO/ASASTATS 池，LP 代币需在你的钱包中或质押在 Pact 农场中。在 Tinyman 农场或其他合约中的 LP 代币不计入。如果你持有其他 ASASTATS 池的 LP 代币，请联系我们，我们可以添加该池。"
+msgstr ""
+"<strong>计入的池</strong>是 Pact 和 Tinyman v2 上的 ALGO/ASASTATS 池，LP 代币"
+"需在你的钱包中或质押在 Pact 农场中。在 Tinyman 农场或其他合约中的 LP 代币不计"
+"入。如果你持有其他 ASASTATS 池的 LP 代币，请联系我们，我们可以添加该池。"
 
 #: templates/subscriptions.html:285
 #, python-format

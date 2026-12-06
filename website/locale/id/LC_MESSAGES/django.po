@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:51+0000\n"
+"POT-Creation-Date: 2026-12-06 11:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -433,7 +433,8 @@ msgstr "Preferensi smart router disimpan."
 
 #: languages/django_msgids.py:12
 msgid "Your password can’t be too similar to your other personal information."
-msgstr "Kata sandimu tidak boleh terlalu mirip dengan informasi pribadimu yang lain."
+msgstr ""
+"Kata sandimu tidak boleh terlalu mirip dengan informasi pribadimu yang lain."
 
 #: languages/django_msgids.py:14
 #, python-format
@@ -1579,7 +1580,10 @@ msgid ""
 "Founded by Ivica Paleka, a senior software engineer with 30+ years of "
 "experience. ASA Stats is now transitioning into its second phase of "
 "decentralized development."
-msgstr "Didirikan oleh Ivica Paleka, seorang insinyur perangkat lunak senior dengan pengalaman lebih dari 30 tahun. ASA Stats kini beralih ke fase kedua pengembangan terdesentralisasi."
+msgstr ""
+"Didirikan oleh Ivica Paleka, seorang insinyur perangkat lunak senior dengan "
+"pengalaman lebih dari 30 tahun. ASA Stats kini beralih ke fase kedua "
+"pengembangan terdesentralisasi."
 
 #: templates/about.html:54
 msgid "Received three grants from the Algorand Foundation"
@@ -1982,6 +1986,51 @@ msgstr "Yakin ingin keluar?"
 #: templates/account/logout.html:15
 msgid "Logout"
 msgstr "Keluar"
+
+#: templates/account/messages/cannot_delete_primary_email.txt:2
+#, python-format
+msgid "You cannot remove your primary email address (%(email)s)."
+msgstr "Kamu tidak bisa menghapus alamat email utamamu (%(email)s)."
+
+#: templates/account/messages/email_confirmation_sent.txt:2
+#, python-format
+msgid "Confirmation email sent to %(email)s."
+msgstr "Email konfirmasi dikirim ke %(email)s."
+
+#: templates/account/messages/email_confirmed.txt:2
+#, python-format
+msgid "You have confirmed %(email)s."
+msgstr "Kamu telah mengonfirmasi %(email)s."
+
+#: templates/account/messages/email_deleted.txt:2
+#, python-format
+msgid "Removed email address %(email)s."
+msgstr "Alamat email %(email)s dihapus."
+
+#: templates/account/messages/logged_in.txt:4
+#, python-format
+msgid "Successfully signed in as %(name)s."
+msgstr "Berhasil masuk sebagai %(name)s."
+
+#: templates/account/messages/logged_out.txt:2
+msgid "You have signed out."
+msgstr "Kamu telah keluar."
+
+#: templates/account/messages/password_changed.txt:2
+msgid "Password successfully changed."
+msgstr "Kata sandi berhasil diubah."
+
+#: templates/account/messages/password_set.txt:2
+msgid "Password successfully set."
+msgstr "Kata sandi berhasil diatur."
+
+#: templates/account/messages/primary_email_set.txt:2
+msgid "Primary email address set."
+msgstr "Alamat email utama diatur."
+
+#: templates/account/messages/unverified_primary_email.txt:2
+msgid "Your primary email address must be verified."
+msgstr "Alamat email utamamu harus diverifikasi."
 
 #: templates/account/password_change.html:4
 #: templates/account/password_change.html:8
@@ -5874,7 +5923,10 @@ msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
 "class=\"link link-hover\">Your own figures</a>)."
-msgstr "Token yang dibeli di bursa dan ditarik ke alamatmu masuk dengan nilai pasarnya kecuali kamu memasukkan berapa yang kamu bayar (lihat <a href=\"#own-figures\" class=\"link link-hover\">Angka milikmu sendiri</a>)."
+msgstr ""
+"Token yang dibeli di bursa dan ditarik ke alamatmu masuk dengan nilai "
+"pasarnya kecuali kamu memasukkan berapa yang kamu bayar (lihat <a "
+"href=\"#own-figures\" class=\"link link-hover\">Angka milikmu sendiri</a>)."
 
 #: templates/methodology.html:71
 msgid ""
@@ -7444,6 +7496,21 @@ msgstr ""
 "Ini adalah terjemahan. Jika berbeda dari versi bahasa Inggris, versi bahasa "
 "Inggris yang berlaku."
 
+#: templates/snippets/evm_signing.html:7
+msgid "Other chains (EVM)"
+msgstr "Chain lain (EVM)"
+
+#: templates/snippets/evm_signing.html:8
+msgid ""
+"Connect an Ethereum-compatible wallet and prove control by signing a "
+"message. Nothing is sent on-chain and there is no fee."
+msgstr "Hubungkan dompet yang kompatibel dengan Ethereum dan buktikan kendali dengan menandatangani pesan. Tidak ada yang dikirim ke blockchain dan tidak ada biaya."
+
+#: templates/snippets/evm_signing.html:14
+msgid ""
+"No EVM wallet found. Install a browser wallet, or configure WalletConnect."
+msgstr "Dompet EVM tidak ditemukan. Pasang dompet browser atau atur WalletConnect."
+
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
 msgstr "Tampilkan"
@@ -8635,7 +8702,11 @@ msgid ""
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
 "tokens in a Tinyman farm or another contract do not count. If you hold LP "
 "tokens of another ASASTATS pool, contact us and we can add that pool."
-msgstr "<strong>Pool yang dihitung</strong> adalah pool ALGO/ASASTATS di Pact dan Tinyman v2, dengan token LP di dompetmu atau di-stake di farm Pact. Token LP di farm Tinyman atau kontrak lain tidak dihitung. Jika kamu memegang token LP dari pool ASASTATS lain, hubungi kami dan kami bisa menambahkan pool itu."
+msgstr ""
+"<strong>Pool yang dihitung</strong> adalah pool ALGO/ASASTATS di Pact dan "
+"Tinyman v2, dengan token LP di dompetmu atau di-stake di farm Pact. Token LP "
+"di farm Tinyman atau kontrak lain tidak dihitung. Jika kamu memegang token "
+"LP dari pool ASASTATS lain, hubungi kami dan kami bisa menambahkan pool itu."
 
 #: templates/subscriptions.html:285
 #, python-format

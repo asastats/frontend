@@ -1,2 +1,2 @@
 {% load i18n %}
-You have signed out.
+{% blocktrans %}You have signed out.{% endblocktrans %}

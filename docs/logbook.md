@@ -9165,3 +9165,13 @@ Same review: the methodology "Your own figures" link was `class="link"` (daisyUI
 the `link link-hover` of the tokenomics page; it is `link link-hover` now. Other `class="link"` links remain
 in desk_display, features, terms, home, profile_api, profile_appearance, profile_settings, the theme picker,
 assetfeedback and daovoting (counted 2026-12-06, 24 in all), not changed without the user.
+
+## website/templates/account/messages/*.txt, templates/snippets/evm_signing.html - left English in every language (2026-12-06)
+
+The ten allauth message overrides (signed in/out, password changed/set, email confirmed/removed...) came from
+the initial commit with allauth's `{% blocktrans %}` stripped, so they stayed English in every language. They
+are allauth's own files again (same text, same msgids as allauth's catalogue), and our catalogue carries them
+in the site's register. The EVM block of `evm_signing.html` (sign-in, authorize and link pages) was missed in
+step 2; marked now. Found by rendering every allauth page in en and hr with the test client and listing text
+that came out the same; what remained were brand names, tier names (product names, English on purpose) and
+"API token" (correct Croatian). `account/email/template/*` are unused design sources (nothing includes them).

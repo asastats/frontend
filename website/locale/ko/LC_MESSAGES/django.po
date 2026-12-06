@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:51+0000\n"
+"POT-Creation-Date: 2026-12-06 11:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1552,7 +1552,9 @@ msgid ""
 "Founded by Ivica Paleka, a senior software engineer with 30+ years of "
 "experience. ASA Stats is now transitioning into its second phase of "
 "decentralized development."
-msgstr "30년 이상의 경력을 가진 시니어 소프트웨어 엔지니어 Ivica Paleka가 설립했어요. ASA Stats는 이제 탈중앙 개발의 두 번째 단계로 넘어가고 있어요."
+msgstr ""
+"30년 이상의 경력을 가진 시니어 소프트웨어 엔지니어 Ivica Paleka가 설립했어"
+"요. ASA Stats는 이제 탈중앙 개발의 두 번째 단계로 넘어가고 있어요."
 
 #: templates/about.html:54
 msgid "Received three grants from the Algorand Foundation"
@@ -1943,6 +1945,51 @@ msgstr "정말 로그아웃할까요?"
 #: templates/account/logout.html:15
 msgid "Logout"
 msgstr "로그아웃"
+
+#: templates/account/messages/cannot_delete_primary_email.txt:2
+#, python-format
+msgid "You cannot remove your primary email address (%(email)s)."
+msgstr "기본 이메일 주소는 삭제할 수 없어요 (%(email)s)."
+
+#: templates/account/messages/email_confirmation_sent.txt:2
+#, python-format
+msgid "Confirmation email sent to %(email)s."
+msgstr "확인 이메일을 보냈어요: %(email)s"
+
+#: templates/account/messages/email_confirmed.txt:2
+#, python-format
+msgid "You have confirmed %(email)s."
+msgstr "이메일 주소를 확인했어요: %(email)s"
+
+#: templates/account/messages/email_deleted.txt:2
+#, python-format
+msgid "Removed email address %(email)s."
+msgstr "이메일 주소를 삭제했어요: %(email)s"
+
+#: templates/account/messages/logged_in.txt:4
+#, python-format
+msgid "Successfully signed in as %(name)s."
+msgstr "로그인했어요: %(name)s"
+
+#: templates/account/messages/logged_out.txt:2
+msgid "You have signed out."
+msgstr "로그아웃했어요."
+
+#: templates/account/messages/password_changed.txt:2
+msgid "Password successfully changed."
+msgstr "비밀번호를 변경했어요."
+
+#: templates/account/messages/password_set.txt:2
+msgid "Password successfully set."
+msgstr "비밀번호를 설정했어요."
+
+#: templates/account/messages/primary_email_set.txt:2
+msgid "Primary email address set."
+msgstr "기본 이메일 주소를 설정했어요."
+
+#: templates/account/messages/unverified_primary_email.txt:2
+msgid "Your primary email address must be verified."
+msgstr "기본 이메일 주소를 인증해야 해요."
 
 #: templates/account/password_change.html:4
 #: templates/account/password_change.html:8
@@ -5668,7 +5715,10 @@ msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
 "class=\"link link-hover\">Your own figures</a>)."
-msgstr "거래소에서 사서 내 주소로 출금한 토큰은 낸 금액을 입력하지 않으면 도착 시점의 시장 가치로 들어와요 (<a href=\"#own-figures\" class=\"link link-hover\">직접 입력하는 숫자</a> 참고)."
+msgstr ""
+"거래소에서 사서 내 주소로 출금한 토큰은 낸 금액을 입력하지 않으면 도착 시점"
+"의 시장 가치로 들어와요 (<a href=\"#own-figures\" class=\"link link-hover\">"
+"직접 입력하는 숫자</a> 참고)."
 
 #: templates/methodology.html:71
 msgid ""
@@ -7204,6 +7254,21 @@ msgid ""
 "version prevails."
 msgstr "이 문서는 번역본이에요. 영어판과 다른 경우 영어판이 우선해요."
 
+#: templates/snippets/evm_signing.html:7
+msgid "Other chains (EVM)"
+msgstr "다른 체인 (EVM)"
+
+#: templates/snippets/evm_signing.html:8
+msgid ""
+"Connect an Ethereum-compatible wallet and prove control by signing a "
+"message. Nothing is sent on-chain and there is no fee."
+msgstr "이더리움 호환 지갑을 연결하고 메시지에 서명해 소유자임을 증명해요. 블록체인에는 아무것도 전송되지 않고 수수료도 없어요."
+
+#: templates/snippets/evm_signing.html:14
+msgid ""
+"No EVM wallet found. Install a browser wallet, or configure WalletConnect."
+msgstr "EVM 지갑을 찾을 수 없어요. 브라우저 지갑을 설치하거나 WalletConnect를 설정해 주세요."
+
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
 msgstr "표시"
@@ -8360,7 +8425,11 @@ msgid ""
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
 "tokens in a Tinyman farm or another contract do not count. If you hold LP "
 "tokens of another ASASTATS pool, contact us and we can add that pool."
-msgstr "<strong>인정되는 풀</strong>은 Pact와 Tinyman v2의 ALGO/ASASTATS 풀이며, LP 토큰이 지갑에 있거나 Pact 팜에 스테이킹되어 있어야 해요. Tinyman 팜이나 다른 컨트랙트에 있는 LP 토큰은 인정되지 않아요. 다른 ASASTATS 풀의 LP 토큰이 있다면 문의해 주세요. 그 풀을 추가할 수 있어요."
+msgstr ""
+"<strong>인정되는 풀</strong>은 Pact와 Tinyman v2의 ALGO/ASASTATS 풀이며, LP "
+"토큰이 지갑에 있거나 Pact 팜에 스테이킹되어 있어야 해요. Tinyman 팜이나 다른 "
+"컨트랙트에 있는 LP 토큰은 인정되지 않아요. 다른 ASASTATS 풀의 LP 토큰이 있다"
+"면 문의해 주세요. 그 풀을 추가할 수 있어요."
 
 #: templates/subscriptions.html:285
 #, python-format

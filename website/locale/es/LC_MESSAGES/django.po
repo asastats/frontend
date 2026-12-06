@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 10:51+0000\n"
+"POT-Creation-Date: 2026-12-06 11:13+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -441,7 +441,8 @@ msgstr "Enrutador inteligente guardado."
 
 #: languages/django_msgids.py:12
 msgid "Your password can’t be too similar to your other personal information."
-msgstr "Tu contraseña no puede parecerse demasiado a tu otra información personal."
+msgstr ""
+"Tu contraseña no puede parecerse demasiado a tu otra información personal."
 
 #: languages/django_msgids.py:14
 #, python-format
@@ -461,9 +462,12 @@ msgstr[2] "Tu contraseña debe contener al menos %(min_length)d caracteres."
 msgid "This password is too short. It must contain at least %d character."
 msgid_plural ""
 "This password is too short. It must contain at least %d characters."
-msgstr[0] "Esta contraseña es demasiado corta. Debe contener al menos %d carácter."
-msgstr[1] "Esta contraseña es demasiado corta. Debe contener al menos %d caracteres."
-msgstr[2] "Esta contraseña es demasiado corta. Debe contener al menos %d caracteres."
+msgstr[0] ""
+"Esta contraseña es demasiado corta. Debe contener al menos %d carácter."
+msgstr[1] ""
+"Esta contraseña es demasiado corta. Debe contener al menos %d caracteres."
+msgstr[2] ""
+"Esta contraseña es demasiado corta. Debe contener al menos %d caracteres."
 
 #: languages/django_msgids.py:25
 msgid "Your password can’t be a commonly used password."
@@ -1473,7 +1477,8 @@ msgstr "Qué ofrecemos"
 
 #: templates/about.html:19
 msgid "✅ Real-time ASA & NFT valuations from all Algorand DEXs"
-msgstr "✅ Valoraciones de ASA y NFT en tiempo real de todos los DEX de Algorand"
+msgstr ""
+"✅ Valoraciones de ASA y NFT en tiempo real de todos los DEX de Algorand"
 
 #: templates/about.html:20
 msgid ""
@@ -1622,7 +1627,10 @@ msgid ""
 "Founded by Ivica Paleka, a senior software engineer with 30+ years of "
 "experience. ASA Stats is now transitioning into its second phase of "
 "decentralized development."
-msgstr "Fundado por Ivica Paleka, ingeniero de software sénior con más de 30 años de experiencia. ASA Stats está pasando ahora a su segunda fase de desarrollo descentralizado."
+msgstr ""
+"Fundado por Ivica Paleka, ingeniero de software sénior con más de 30 años de "
+"experiencia. ASA Stats está pasando ahora a su segunda fase de desarrollo "
+"descentralizado."
 
 #: templates/about.html:54
 msgid "Received three grants from the Algorand Foundation"
@@ -2031,6 +2039,51 @@ msgstr "¿Seguro que quieres cerrar sesión?"
 #: templates/account/logout.html:15
 msgid "Logout"
 msgstr "Cerrar sesión"
+
+#: templates/account/messages/cannot_delete_primary_email.txt:2
+#, python-format
+msgid "You cannot remove your primary email address (%(email)s)."
+msgstr "No puedes eliminar tu correo principal (%(email)s)."
+
+#: templates/account/messages/email_confirmation_sent.txt:2
+#, python-format
+msgid "Confirmation email sent to %(email)s."
+msgstr "Correo de confirmación enviado a %(email)s."
+
+#: templates/account/messages/email_confirmed.txt:2
+#, python-format
+msgid "You have confirmed %(email)s."
+msgstr "Has confirmado %(email)s."
+
+#: templates/account/messages/email_deleted.txt:2
+#, python-format
+msgid "Removed email address %(email)s."
+msgstr "Correo %(email)s eliminado."
+
+#: templates/account/messages/logged_in.txt:4
+#, python-format
+msgid "Successfully signed in as %(name)s."
+msgstr "Has iniciado sesión como %(name)s."
+
+#: templates/account/messages/logged_out.txt:2
+msgid "You have signed out."
+msgstr "Has cerrado sesión."
+
+#: templates/account/messages/password_changed.txt:2
+msgid "Password successfully changed."
+msgstr "Contraseña cambiada correctamente."
+
+#: templates/account/messages/password_set.txt:2
+msgid "Password successfully set."
+msgstr "Contraseña establecida correctamente."
+
+#: templates/account/messages/primary_email_set.txt:2
+msgid "Primary email address set."
+msgstr "Correo principal establecido."
+
+#: templates/account/messages/unverified_primary_email.txt:2
+msgid "Your primary email address must be verified."
+msgstr "Tu correo principal debe estar verificado."
 
 #: templates/account/password_change.html:4
 #: templates/account/password_change.html:8
@@ -5960,7 +6013,10 @@ msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
 "class=\"link link-hover\">Your own figures</a>)."
-msgstr "Los tokens comprados en un exchange y retirados a tu dirección llegan a su valor de mercado salvo que introduzcas lo que pagaste (consulta <a href=\"#own-figures\" class=\"link link-hover\">Tus propias cifras</a>)."
+msgstr ""
+"Los tokens comprados en un exchange y retirados a tu dirección llegan a su "
+"valor de mercado salvo que introduzcas lo que pagaste (consulta <a "
+"href=\"#own-figures\" class=\"link link-hover\">Tus propias cifras</a>)."
 
 #: templates/methodology.html:71
 msgid ""
@@ -7552,6 +7608,21 @@ msgstr ""
 "Esto es una traducción. Si difiere de la versión en inglés, prevalece la "
 "versión en inglés."
 
+#: templates/snippets/evm_signing.html:7
+msgid "Other chains (EVM)"
+msgstr "Otras blockchains (EVM)"
+
+#: templates/snippets/evm_signing.html:8
+msgid ""
+"Connect an Ethereum-compatible wallet and prove control by signing a "
+"message. Nothing is sent on-chain and there is no fee."
+msgstr "Conecta una billetera compatible con Ethereum y demuestra que la controlas firmando un mensaje. No se envía nada a la blockchain y no hay comisión."
+
+#: templates/snippets/evm_signing.html:14
+msgid ""
+"No EVM wallet found. Install a browser wallet, or configure WalletConnect."
+msgstr "No se encontró ninguna billetera EVM. Instala una billetera en el navegador o configura WalletConnect."
+
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
 msgstr "Mostrar"
@@ -8797,7 +8868,12 @@ msgid ""
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
 "tokens in a Tinyman farm or another contract do not count. If you hold LP "
 "tokens of another ASASTATS pool, contact us and we can add that pool."
-msgstr "<strong>Los pools que cuentan</strong> son los pools ALGO/ASASTATS de Pact y Tinyman v2, con los tokens LP en tu billetera o en staking en una farm de Pact. Los tokens LP en una farm de Tinyman u otro contrato no cuentan. Si tienes tokens LP de otro pool de ASASTATS, contáctanos y podemos añadir ese pool."
+msgstr ""
+"<strong>Los pools que cuentan</strong> son los pools ALGO/ASASTATS de Pact y "
+"Tinyman v2, con los tokens LP en tu billetera o en staking en una farm de "
+"Pact. Los tokens LP en una farm de Tinyman u otro contrato no cuentan. Si "
+"tienes tokens LP de otro pool de ASASTATS, contáctanos y podemos añadir ese "
+"pool."
 
 #: templates/subscriptions.html:285
 #, python-format

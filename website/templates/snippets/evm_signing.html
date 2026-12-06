@@ -1,17 +1,17 @@
-<div id="evm-wallet-connect"
+{% load i18n %}<div id="evm-wallet-connect"
      data-api-base="{{ evm_api_base|default:'/api/v2/wallet/login' }}"
      data-wc-project-id="{{ WALLET_CONNECT_PROJECT_ID|default:'' }}"
      class="">
   {% csrf_token %}
 
-  <h5>Other chains (EVM)</h5>
-  <p>Connect an Ethereum-compatible wallet and prove control by signing a
-    message. Nothing is sent on-chain and there is no fee.</p>
+  <h5>{% translate "Other chains (EVM)" %}</h5>
+  <p>{% blocktranslate trimmed %}Connect an Ethereum-compatible wallet and prove control by signing a
+    message. Nothing is sent on-chain and there is no fee.{% endblocktranslate %}</p>
 
 {# data-notice is styled by the shared theme tokens, so this snippet is the #}
 {# one EVM container and both the authorize and link pages include it.      #}
   <div id="evm-app-error" data-notice="error" role="alert" style="display:none">
-    No EVM wallet found. Install a browser wallet, or configure WalletConnect.
+    {% translate "No EVM wallet found. Install a browser wallet, or configure WalletConnect." %}
   </div>
 
   <div id="evm-wallet-list" class="evm-wallet-list">
