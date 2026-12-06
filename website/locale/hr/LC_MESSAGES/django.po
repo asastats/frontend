@@ -1759,7 +1759,7 @@ msgstr "Discord logotip"
 #: templates/socialaccount/snippets/apple_button.html:8
 #, python-format
 msgid "Sign in with %(provider)s"
-msgstr "Prijavi se putem %(provider)s"
+msgstr "Prijavi se putem usluge %(provider)s"
 
 #: templates/account/base_auth.html:63
 msgid "X logo"
@@ -2681,7 +2681,7 @@ msgstr "Vrati se u aplikaciju %(website_name)s i pokušaj ponovno."
 #: templates/appauth/start.html:4
 #, python-format
 msgid "%(name)s - Sign in with %(provider_name)s"
-msgstr "%(name)s - prijava putem %(provider_name)s"
+msgstr "%(name)s - prijava putem usluge %(provider_name)s"
 
 #: templates/appauth/start.html:7
 #, python-format
@@ -2691,7 +2691,7 @@ msgstr "Prijavi se u aplikaciju %(website_name)s"
 #: templates/appauth/start.html:13
 #, python-format
 msgid "Continue with %(provider_name)s"
-msgstr "Nastavi putem %(provider_name)s"
+msgstr "Nastavi putem usluge %(provider_name)s"
 
 #: templates/assetfeedback/_modal.html:7
 #, python-format
@@ -8021,7 +8021,7 @@ msgstr "Poveži %(name)s"
 #: templates/socialaccount/login.html:9
 #, python-format
 msgid "Sign in via %(name)s"
-msgstr "Prijavi se putem %(name)s"
+msgstr "Prijavi se putem usluge %(name)s"
 
 #: templates/socialaccount/login.html:14
 #, python-format

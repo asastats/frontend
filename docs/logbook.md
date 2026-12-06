@@ -9175,3 +9175,17 @@ in the site's register. The EVM block of `evm_signing.html` (sign-in, authorize 
 step 2; marked now. Found by rendering every allauth page in en and hr with the test client and listing text
 that came out the same; what remained were brand names, tier names (product names, English on purpose) and
 "API token" (correct Croatian). `account/email/template/*` are unused design sources (nothing includes them).
+
+## website/static/css/input.css - links in running text underlined (2026-12-06)
+
+User: links should stand out from the text without hovering. Tailwind's preflight gives every `a` the text
+colour and no underline; daisyUI's `link-hover` (118 uses) underlines only on hover, which a phone never has,
+and a bare `<a>` (the about page's Medium, GitHub and roadmap links) never. So inside running text the links
+looked like the words around them (WCAG 1.4.1 asks for a cue other than hover). One unlayered rule,
+`article :is(p, li, blockquote, dd) a:not(.btn)`, underlines them on every prose page (about, tokenomics,
+terms, methodology, features, faq, disclaimer, desk display, subscriptions, account deletion, DAO voting,
+appauth). Chosen over editing classes because most of these links sit inside `blocktranslate`, where the
+class is part of the msgid in 14 catalogues. Left as they were: menus, footer, cards, tables (`td`) and
+buttons, where the context already says "link". `style.tw.css` rebuilt with the pinned toolchain (user
+approved); the only difference from the previous build is this rule. The privacy policy page is unstyled
+HTML, so the browser underlines its links already.
