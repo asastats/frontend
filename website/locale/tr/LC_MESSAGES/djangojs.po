@@ -109,7 +109,7 @@ msgstr "Çok fazla istek; bir dakika sonra tekrar dene."
 
 #: static/js/byaddress.js:16
 msgid "Some addresses could not be valued; their columns are empty."
-msgstr "Bazı adresler değerlenemedi; sütunları boş."
+msgstr "Bazı adreslerin değeri hesaplanamadı; sütunları boş."
 
 #: static/js/byaddress.js:164
 msgid "Asset"
@@ -157,8 +157,8 @@ msgstr "İlk cüzdan değerleniyor…"
 #, javascript-format
 msgid "%s could not be valued."
 msgid_plural "%s could not be valued."
-msgstr[0] "%s cüzdan değerlenemedi."
-msgstr[1] "%s cüzdan değerlenemedi."
+msgstr[0] "%s cüzdanın değeri hesaplanamadı."
+msgstr[1] "%s cüzdanın değeri hesaplanamadı."
 
 #: static/js/bywallet.js:215
 msgid "The first %(count)s of %(total)s addresses."
@@ -170,7 +170,7 @@ msgstr "Aboneliklere göz at."
 
 #: static/js/bywallet.js:246
 msgid "Valued %(done)s of %(count)s wallets…"
-msgstr "%(count)s cüzdandan %(done)s tanesi değerlendi…"
+msgstr "%(count)s cüzdandan %(done)s tanesinin değeri hesaplandı…"
 
 #: static/js/consensus.js:16
 msgid "not participating"

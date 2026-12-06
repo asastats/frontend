@@ -556,7 +556,7 @@ msgstr "兑换不可用。"
 
 #: static/js/staking.js:13
 msgid "none known"
-msgstr "未知"
+msgstr "暂无已知"
 
 #: static/js/staking.js:14
 msgid "none"

@@ -474,7 +474,7 @@ msgstr "Op dit moment niet beschikbaar, probeer het later opnieuw."
 
 #: static/js/optins.js:23
 msgid "the app no longer exists, so nothing can be held in it"
-msgstr "de app bestaat niet meer, dus er kan niets in staan"
+msgstr "de app bestaat niet meer, dus er kan niets in zitten"
 
 #: static/js/optins.js:25
 msgid "nothing staked and no rewards left"
@@ -486,7 +486,7 @@ msgstr "bevat nog een stake of niet-opgehaalde beloningen"
 
 #: static/js/optins.js:28
 msgid "ASA Stats cannot yet tell whether something is held in it"
-msgstr "ASA Stats kan nog niet zien of er iets in staat"
+msgstr "ASA Stats kan nog niet zien of er iets in zit"
 
 #: static/js/optins.js:30
 msgid "not an app ASA Stats knows"

@@ -606,7 +606,7 @@ msgstr "Обмін недоступний."
 
 #: static/js/staking.js:13
 msgid "none known"
-msgstr "невідомо"
+msgstr "немає відомих"
 
 #: static/js/staking.js:14
 msgid "none"

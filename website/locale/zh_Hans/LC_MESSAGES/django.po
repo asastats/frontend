@@ -6600,7 +6600,7 @@ msgstr[0] "%(counter)s 个头寸"
 #, python-format
 msgid "%(counter)s program"
 msgid_plural "%(counter)s programs"
-msgstr[0] "%(counter)s 个项目"
+msgstr[0] "%(counter)s 个程序"
 
 #: templates/snippets/dynamic/asset.html:98
 msgid "Pin to the top of this section"
@@ -8498,7 +8498,7 @@ msgstr "<strong>获得 DAO 治理权限</strong>（基于质押，现已关闭�
 msgid ""
 "<strong>Developer access</strong> to advanced API endpoints and publishing "
 "widgets"
-msgstr "<strong>开发者访问</strong>高级 API 端点和发布小组件"
+msgstr "<strong>开发者权限</strong>：使用高级 API 端点并发布小组件"
 
 #: templates/tokenomics.html:35
 msgid ""

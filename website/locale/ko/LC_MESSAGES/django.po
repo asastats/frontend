@@ -1085,7 +1085,7 @@ msgstr "Orange 보상"
 
 #: languages/engine_msgids.py:155
 msgid "Outbid refund on Dartroom"
-msgstr "Dartroom 상회 입찰 환불"
+msgstr "Dartroom 상위 입찰에 따른 환불"
 
 #: languages/engine_msgids.py:156
 msgid "PEX liquidity"
@@ -1268,7 +1268,7 @@ msgstr "언어"
 
 #: languages/views.py:95
 msgid "Thank you. The report was sent."
-msgstr "감사합니다. 신고를 보냈어요."
+msgstr "고마워요. 신고를 보냈어요."
 
 #: templates/401.html:5 templates/401.html:56
 msgid "Authorization Required"
@@ -2943,12 +2943,7 @@ msgid ""
 "Defly: More → Preferences → Advanced → Developer mode Enabled), otherwise it "
 "refuses to sign with \"invalid testnet genesis\". If it still refuses, click "
 "Disconnect and connect again."
-msgstr ""
-"이 세션은 TestNet에서 진행돼요. 연결하기 전에 지갑 앱을 TestNet으로 바꿔 주세"
-"요 (Pera: Settings → Developer Settings → Node Settings → TestNet, Defly: "
-"More → Preferences → Advanced → Developer mode Enabled). 그렇지 않으면 "
-"\"invalid testnet genesis\" 오류로 서명이 거부돼요. 그래도 거부되면 연결 해제"
-"를 누르고 다시 연결해 주세요."
+msgstr "이 세션은 TestNet에서 진행돼요. 연결하기 전에 지갑 앱을 TestNet으로 바꿔 주세요 (Pera: Settings → Developer Settings → Node Settings → TestNet, Defly: More → Preferences → Advanced → Developer mode Enabled). 그렇지 않으면 “invalid testnet genesis” 오류로 서명이 거부돼요. 그래도 거부되면 연결 해제를 누르고 다시 연결해 주세요."
 
 #: templates/daovoting/_vote_panel.html:22
 #: templates/daovoting/governors.html:20 templates/daovoting/session.html:69
@@ -4009,10 +4004,7 @@ msgid ""
 "Yes. The ASA Stats DAO is active and manages treasury access and "
 "permissions. <strong>DAO membership is currently closed</strong> — it was "
 "issued to those who staked 500,000 ASASTATS over a 10-month period."
-msgstr ""
-"네. ASA Stats DAO는 운영 중이며 트레저리 접근과 퍼미션을 관리해요. "
-"<strong>DAO 멤버십은 현재 닫혀 있어요</strong> — 10개월 동안 500,000 ASASTATS"
-"를 스테이킹한 사람들에게 발급됐어요."
+msgstr "네. ASA Stats DAO는 운영 중이며 트레저리 접근과 권한을 관리해요. <strong>DAO 멤버십은 현재 닫혀 있어요</strong> — 10개월 동안 500,000 ASASTATS를 스테이킹한 사람들에게 발급됐어요."
 
 #: templates/faq.html:50
 msgid "Can I still become a governor?"
@@ -4107,9 +4099,7 @@ msgstr ""
 msgid ""
 "Once subscribed, log in and your <strong>API key is auto-generated</strong> "
 "based on your wallet’s permissions."
-msgstr ""
-"구독한 뒤 로그인하면 지갑의 퍼미션에 따라 <strong>API 키가 자동으로 생성</"
-"strong>돼요."
+msgstr "구독한 뒤 로그인하면 지갑의 권한에 따라 <strong>API 키가 자동으로 생성</strong>돼요."
 
 #: templates/faq.html:79
 msgid "Can I publish widgets or apps?"
@@ -4137,9 +4127,7 @@ msgstr "구독은 어떻게 처리되나요?"
 msgid ""
 "Subscriptions are managed through <strong>Subtopia smart contracts</strong> "
 "on-chain, and your wallet’s permission level is updated automatically."
-msgstr ""
-"구독은 온체인 <strong>Subtopia 스마트 컨트랙트</strong>로 관리되며, 지갑의 퍼"
-"미션 수준은 자동으로 갱신돼요."
+msgstr "구독은 온체인 <strong>Subtopia 스마트 컨트랙트</strong>로 관리되며, 지갑의 권한 수준은 자동으로 갱신돼요."
 
 #: templates/faq.html:92
 msgid ""
@@ -4153,7 +4141,7 @@ msgstr ""
 msgid ""
 "Once you pay for a tier, your wallet’s permission level is automatically "
 "updated."
-msgstr "등급 요금을 내면 지갑의 퍼미션 수준이 자동으로 갱신돼요."
+msgstr "등급 요금을 내면 지갑의 권한 수준이 자동으로 갱신돼요."
 
 #: templates/faq.html:95
 #, python-format
@@ -4510,9 +4498,7 @@ msgstr ""
 msgid ""
 "Apps with nothing staked or owed, and deleted apps, are marked; <strong>Dust "
 "Sweep</strong> can leave them and return that ALGO"
-msgstr ""
-"스테이킹이나 채무가 없는 앱과 삭제된 앱은 표시돼요. <strong>Dust Sweep</"
-"strong>으로 이 앱에서 나가고 그 ALGO를 돌려받을 수 있어요"
+msgstr "스테이킹한 것이나 받을 보상이 없는 앱과 삭제된 앱은 표시돼요. <strong>Dust Sweep</strong>으로 이 앱에서 나가고 그 ALGO를 돌려받을 수 있어요"
 
 #: templates/features.html:90
 msgid "Free; sign in to see it"
@@ -4689,9 +4675,7 @@ msgstr ""
 msgid ""
 "Assets without a direct ALGO pool show \"no direct price\" instead of a "
 "routed figure; limit orders still count"
-msgstr ""
-"ALGO 직접 풀이 없는 토큰은 우회한 숫자 대신 “직접 가격 없음”으로 표시돼요. 지"
-"정가 주문은 계속 반영돼요"
+msgstr "ALGO 직접 풀이 없는 토큰은 다른 토큰을 거쳐 계산한 가격 대신 “직접 가격 없음”으로 표시돼요. 지정가 주문은 계속 반영돼요"
 
 #: templates/features.html:132
 msgid ""
@@ -5841,7 +5825,7 @@ msgstr "소유 인증"
 
 #: templates/profile.html:81
 msgid "Permission"
-msgstr "퍼미션"
+msgstr "권한"
 
 #: templates/profile.html:86
 msgid "Holding"
@@ -5928,9 +5912,7 @@ msgid ""
 "Your primary address carries your subscription, governance and permissions. "
 "Making an address primary, or enabling sign-in for one, asks you to sign "
 "with your current primary wallet."
-msgstr ""
-"기본 주소에는 구독, 거버넌스, 퍼미션이 연결돼요. 주소를 기본으로 설정하거나 "
-"로그인을 켜려면 현재 기본 지갑으로 서명해야 해요."
+msgstr "기본 주소에는 구독, 거버넌스, 권한이 연결돼요. 주소를 기본으로 설정하거나 로그인을 켜려면 현재 기본 지갑으로 서명해야 해요."
 
 #: templates/profile_addresses.html:46
 msgid "Linked addresses"
@@ -6194,7 +6176,7 @@ msgid ""
 "Authorize your public Algorand address by connecting your wallet, or with a "
 "manual 0 ALGO transaction, to receive your permission value from the ASA "
 "Stats Permission dApp."
-msgstr "지갑을 연결하거나 수동 0 ALGO 트랜잭션으로 공개 Algorand 주소를 소유 인증하면 ASA Stats Permission dApp에서 퍼미션 값을 받을 수 있어요."
+msgstr "지갑을 연결하거나 수동 0 ALGO 트랜잭션으로 공개 Algorand 주소를 소유 인증하면 ASA Stats Permission dApp에서 권한 값을 받을 수 있어요."
 
 #: templates/profile_authorize.html:21
 msgid "Algorand/EVM address authorization"
@@ -6281,9 +6263,7 @@ msgid ""
 "Connect another wallet to add it to your account. Linked addresses can sign "
 "in and be used in user widgets; they do not change your primary address or "
 "its permissions."
-msgstr ""
-"다른 지갑을 연결해 계정에 추가해요. 연결된 주소로 로그인하고 사용자 위젯에서 "
-"쓸 수 있지만, 기본 주소나 그 퍼미션은 바뀌지 않아요."
+msgstr "다른 지갑을 연결해 계정에 추가해요. 연결된 주소로 로그인하고 사용자 위젯에서 쓸 수 있지만, 기본 주소나 그 권한은 바뀌지 않아요."
 
 #: templates/profile_link_address.html:37
 msgid "Algorand wallets"
@@ -7982,7 +7962,7 @@ msgstr "아래 구독 모델에서 등급을 고르고 WalletConnect로 결제�
 
 #: templates/subscriptions.html:56
 msgid "Your permission level updates automatically"
-msgstr "퍼미션 수준이 자동으로 갱신돼요"
+msgstr "권한 수준이 자동으로 갱신돼요"
 
 #: templates/subscriptions.html:58
 msgid "You can view your tier at any time on your profile page."
@@ -8361,11 +8341,11 @@ msgid ""
 "From %(start)s, an address you have authorized on your profile gets the same "
 "permission as a subscription while it holds the amounts below. Nothing is "
 "locked."
-msgstr "%(start)s부터 프로필에서 소유 인증한 주소가 아래 수량을 보유하는 동안 구독과 같은 퍼미션을 받아요. 아무것도 잠기지 않아요."
+msgstr "%(start)s부터 프로필에서 소유 인증한 주소가 아래 수량을 보유하는 동안 구독과 같은 권한을 받아요. 아무것도 잠기지 않아요."
 
 #: templates/subscriptions.html:264
 msgid "Permission equal to"
-msgstr "해당하는 퍼미션"
+msgstr "해당하는 권한"
 
 #: templates/subscriptions.html:265
 msgid "ASASTATS in your wallet"
@@ -8399,17 +8379,13 @@ msgid_plural ""
 "<strong>%(waiting_days)s days after that.</strong> A holding that starts "
 "later gives its permission after %(waiting_days)s days without falling below "
 "the amount."
-msgstr[0] ""
-"<strong>그 이후에는 %(waiting_days)s일.</strong> 그 뒤에 시작한 보유는 수량 "
-"아래로 떨어지지 않고 %(waiting_days)s일이 지나면 퍼미션을 받아요."
+msgstr[0] "<strong>그 이후에는 %(waiting_days)s일.</strong> 그 뒤에 시작한 보유는 수량 아래로 떨어지지 않고 %(waiting_days)s일이 지나면 권한을 받아요."
 
 #: templates/subscriptions.html:283
 msgid ""
 "<strong>Falling below the amount</strong> ends the permission and restarts "
 "the wait."
-msgstr ""
-"<strong>수량 아래로 떨어지면</strong> 퍼미션이 끝나고 대기 기간이 다시 시작돼"
-"요."
+msgstr "<strong>수량 아래로 떨어지면</strong> 권한이 끝나고 대기 기간이 다시 시작돼요."
 
 #: templates/subscriptions.html:284
 msgid ""

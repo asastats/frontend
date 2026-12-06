@@ -9219,3 +9219,20 @@ became "em": a venue name follows, and "na" fixed it as feminine.
 The widgets' alerts webhook (`widgets/inhouse/alerts/views.py:push_language`) builds each push notification in
 the rule owner's `Profile.language`, falling back to `LANGUAGE_CODE` when it is "" or not offered. Removing or
 renaming the field breaks the widgets; see the widgets logbook entry of the same date.
+
+## website/locale/*/LC_MESSAGES — fluency batch 25 remainder and single errors (2026-12-06)
+
+User approved parts A, B, F and the Croatian lines of C in asastats_work/translations/REMAINING-FLUENCY.md.
+- A: what batch 25 (eeb19bb1, reverted in 52a48977) still had open, re-applied as substring edits taken from
+  that commit's diff, so later batches' wording in the same entries stays: fr/es "on-chain", uk "у блокчейні",
+  de "Transfer", nl "transfer" and "rechten-", ja/ko 権限/권한, language quotes in prose, U+00A0 in thousands
+  (fr, uk, pl), S1–S7. Two entries left out because later batches had reworded them (de transfer sentence
+  already "Übertragung", es bug bounties).
+- B: 61 single errors from FLUENCY-FINDINGS.md (zh, uk, pl, it, pt_BR, nl, ja, ko, id, tr), each checked against
+  the catalogue; "最高购买" and the uk stream.py sentence were already gone. pl also got the devices-only sibling
+  of the alerts sentence. The "%(counter)s largest holding" singular forms (pl, it, pt_BR, nl) drop the number
+  ("the largest holding"); msgfmt --check accepts it.
+- C: only G2 (hr "izuzima jedinice") was left; the other three hr lines were in the catalogue already.
+- F5: `languages/tests/test_time_units.py` (from eeb19bb1, extended) pins the uk accusative for 1/21 and the
+  forms for 2/5 of seconds, minutes and hours.
+Records: drafts/fluency/LANG-a.json, LANG-b2.json, hr-g2.json in the workspace.

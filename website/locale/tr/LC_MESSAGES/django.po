@@ -347,7 +347,7 @@ msgstr "Akıllı yönlendirici"
 #: core/forms.py:439 templates/profile_settings.html:146
 #: templates/profile_settings.html:159 templates/snippets/asas/meta.html:22
 msgid "Explorer"
-msgstr "Gezgin"
+msgstr "Blok gezgini"
 
 #: core/forms.py:487 templates/profile_settings.html:56
 #: templates/profile_settings.html:68
@@ -424,7 +424,7 @@ msgstr "Para birimi tercihi kaydedildi."
 
 #: core/views.py:1766
 msgid "Explorer preference saved."
-msgstr "Gezgin tercihi kaydedildi."
+msgstr "Blok gezgini tercihi kaydedildi."
 
 #: core/views.py:1777
 msgid "Smart router preference saved."
@@ -727,7 +727,7 @@ msgstr "Defly/CompX limit emirleri"
 
 #: languages/engine_msgids.py:74
 msgid "Delegated"
-msgstr "Devredilen"
+msgstr "Delege edilen"
 
 #: languages/engine_msgids.py:75
 msgid "Deposited"
@@ -2141,7 +2141,7 @@ msgstr ""
 #: templates/account/password_reset_from_key.html:35
 #: templates/account/password_reset_from_key_done.html:10
 msgid "Your password is now changed."
-msgstr "Şifren artık değiştirildi."
+msgstr "Şifren değiştirildi."
 
 #: templates/account/password_reset_from_key_done.html:4
 msgid "Password change done"
@@ -2587,7 +2587,7 @@ msgstr "Bu adresin sahip olduğu her şey."
 #: templates/address_dynamic.html:106
 #, python-format
 msgid "Open %(address)s in the explorer"
-msgstr "%(address)s adresini gezginde aç"
+msgstr "%(address)s adresini blok gezgininde aç"
 
 #: templates/address_dynamic.html:178
 msgid "Your tax report is being processed."
@@ -3008,12 +3008,7 @@ msgid ""
 "Defly: More → Preferences → Advanced → Developer mode Enabled), otherwise it "
 "refuses to sign with \"invalid testnet genesis\". If it still refuses, click "
 "Disconnect and connect again."
-msgstr ""
-"Bu oturum TestNet üzerinde çalışıyor. Bağlanmadan önce cüzdan uygulamanı "
-"TestNet'e geçir (Pera: Settings → Developer Settings → Node Settings → "
-"TestNet; Defly: More → Preferences → Advanced → Developer mode Enabled); "
-"aksi hâlde \"invalid testnet genesis\" hatasıyla imzalamayı reddeder. Yine "
-"reddederse Bağlantıyı kes'e tıkla ve yeniden bağlan."
+msgstr "Bu oturum TestNet üzerinde çalışıyor. Bağlanmadan önce cüzdan uygulamanı TestNet'e geçir (Pera: Settings → Developer Settings → Node Settings → TestNet; Defly: More → Preferences → Advanced → Developer mode Enabled); aksi hâlde “invalid testnet genesis” hatasıyla imzalamayı reddeder. Yine reddederse Bağlantıyı kes'e tıkla ve yeniden bağlan."
 
 #: templates/daovoting/_vote_panel.html:22
 #: templates/daovoting/governors.html:20 templates/daovoting/session.html:69
@@ -3834,15 +3829,7 @@ msgid ""
 "warranty of any kind, express or implied regarding the accuracy, adequacy, "
 "validity, reliability, availability or completeness of any information on "
 "the Site."
-msgstr ""
-"%(website_name)s tarafından <a class=\"link link-hover\" "
-"href=\"%(website_url)s\" target=\"_blank\" rel=\"noopener\" "
-"title=\"%(website_name)s web sitesi\">%(website_url)s</a> (\"Site\") "
-"üzerinde sağlanan bilgiler yalnızca genel bilgilendirme amaçlıdır. Sitedeki "
-"tüm bilgiler iyi niyetle sağlanır; ancak %(website_name)s, Sitedeki herhangi "
-"bir bilginin doğruluğu, yeterliliği, geçerliliği, güvenilirliği, "
-"kullanılabilirliği veya eksiksizliği konusunda açık ya da örtülü hiçbir "
-"beyan veya garanti vermez."
+msgstr "%(website_name)s tarafından <a class=\"link link-hover\" href=\"%(website_url)s\" target=\"_blank\" rel=\"noopener\" title=\"%(website_name)s web sitesi\">%(website_url)s</a> (“Site”) üzerinde sağlanan bilgiler yalnızca genel bilgilendirme amaçlıdır. Sitedeki tüm bilgiler iyi niyetle sağlanır; ancak %(website_name)s, Sitedeki herhangi bir bilginin doğruluğu, yeterliliği, geçerliliği, güvenilirliği, kullanılabilirliği veya eksiksizliği konusunda açık ya da örtülü hiçbir beyan veya garanti vermez."
 
 #: templates/disclaimer.html:21
 msgid "No Responsibility Disclaimer"
@@ -3947,14 +3934,7 @@ msgid ""
 "of the copyrighted material as provided for in section 107 of the US "
 "Copyright Law. If your copyrighted material appears on the Site and you "
 "disagree with our assessment that it constitutes \"fair use\", contact us."
-msgstr ""
-"%(website_name)s, bu bilgileri Algorand blockchain'indeki ASA fiyat "
-"bilgilerinin anlaşılmasını ilerletme çabalarımız kapsamında sunmaktadır. "
-"%(website_name)s, bunun ABD Telif Hakkı Yasası'nın 107. maddesinde öngörülen "
-"şekilde telif hakkıyla korunan materyalin \"adil kullanımı\" olduğuna "
-"inanır. Telif hakkıyla korunan materyaliniz Sitede yer alıyorsa ve bunun "
-"\"adil kullanım\" olduğu yönündeki değerlendirmemize katılmıyorsanız bizimle "
-"iletişime geçin."
+msgstr "%(website_name)s, bu bilgileri Algorand blockchain'indeki ASA fiyat bilgilerinin anlaşılmasını ilerletme çabalarımız kapsamında sunmaktadır. %(website_name)s, bunun ABD Telif Hakkı Yasası'nın 107. maddesinde öngörülen şekilde telif hakkıyla korunan materyalin “adil kullanımı” olduğuna inanır. Telif hakkıyla korunan materyaliniz Sitede yer alıyorsa ve bunun “adil kullanım” olduğu yönündeki değerlendirmemize katılmıyorsanız bizimle iletişime geçin."
 
 #: templates/disclaimer.html:53
 msgid "Privacy Policy and Terms of Use"
@@ -4830,9 +4810,7 @@ msgstr ""
 msgid ""
 "Assets without a direct ALGO pool show \"no direct price\" instead of a "
 "routed figure; limit orders still count"
-msgstr ""
-"Doğrudan ALGO havuzu olmayan tokenler, yönlendirilmiş bir rakam yerine "
-"\"doğrudan fiyat yok\" gösterir; limit emirler yine sayılır"
+msgstr "Doğrudan ALGO havuzu olmayan tokenler, yönlendirilmiş bir rakam yerine “doğrudan fiyat yok” gösterir; limit emirler yine sayılır"
 
 #: templates/features.html:132
 msgid ""
@@ -5145,11 +5123,7 @@ msgid ""
 "farms, staking and lending. Pools, apps and the reserve are never ranked. "
 "Their tokens count for the accounts behind them, and they are listed under "
 "\"Contracts and the reserve\"."
-msgstr ""
-"Her sahibin miktarı, cüzdan bakiyesi ile havuzlarda, farmlarda, staking ve "
-"borç vermede tuttuklarının toplamıdır. Havuzlar, uygulamalar ve rezerv asla "
-"sıralanmaz. Onların tokenleri arkalarındaki hesaplara sayılır ve "
-"\"Sözleşmeler ve rezerv\" altında listelenir."
+msgstr "Her sahibin miktarı, cüzdan bakiyesi ile havuzlarda, farmlarda, staking ve borç vermede tuttuklarının toplamıdır. Havuzlar, uygulamalar ve rezerv asla sıralanmaz. Onların tokenleri arkalarındaki hesaplara sayılır ve “Sözleşmeler ve rezerv” altında listelenir."
 
 #: templates/holders.html:21
 msgid "Loading&hellip;"
@@ -5734,16 +5708,7 @@ msgid ""
 "NFT without an appraisal has no current price. The widget lists the holdings "
 "without a current price, the sales beyond the known history and the events "
 "without a price under \"Show the affected assets\"."
-msgstr ""
-"Bir satış, bilinen geçmişin gösterdiği varlıktan büyükse, maliyeti "
-"bilinmeyen kısım hiçbir şey gerçekleştirmez; getirisi not edilir. Fiyatı "
-"olmayan bir olay sıfır sayılır ve tokenini eksik olarak işaretler. Güncel "
-"fiyatı olmayan bir varlık değere ve gerçekleşmemişe dahil edilmez. Hiç "
-"piyasa fiyatı olmamış tokenler, genellikle istenmeden gönderilen tokenler, "
-"hiçbir şey sayılmaz. Değerlemesi olmayan bir NFT'nin güncel fiyatı yoktur. "
-"Widget, güncel fiyatı olmayan varlıkları, bilinen geçmişin ötesindeki "
-"satışları ve fiyatı olmayan olayları \"Etkilenen tokenleri göster\" altında "
-"listeler."
+msgstr "Bir satış, bilinen geçmişin gösterdiği varlıktan büyükse, maliyeti bilinmeyen kısım hiçbir şey gerçekleştirmez; getirisi not edilir. Fiyatı olmayan bir olay sıfır sayılır ve tokenini eksik olarak işaretler. Güncel fiyatı olmayan bir varlık değere ve gerçekleşmemişe dahil edilmez. Hiç piyasa fiyatı olmamış tokenler, genellikle istenmeden gönderilen tokenler, hiçbir şey sayılmaz. Değerlemesi olmayan bir NFT'nin güncel fiyatı yoktur. Widget, güncel fiyatı olmayan varlıkları, bilinen geçmişin ötesindeki satışları ve fiyatı olmayan olayları “Etkilenen tokenleri göster” altında listeler."
 
 #: templates/methodology.html:37
 msgid "Your own figures"
@@ -5766,11 +5731,7 @@ msgid ""
 "You can also enter a value per unit for a holding without a current price. "
 "It is used only while the asset has no market price, is marked \"set by "
 "you\", and is left out of the chart over time."
-msgstr ""
-"Güncel fiyatı olmayan bir varlık için birim başına bir değer de "
-"girebilirsin. Bu değer yalnızca tokenin piyasa fiyatı yokken kullanılır, "
-"\"senin belirlediğin\" olarak işaretlenir ve zaman içindeki grafiğe dahil "
-"edilmez."
+msgstr "Güncel fiyatı olmayan bir varlık için birim başına bir değer de girebilirsin. Bu değer yalnızca tokenin piyasa fiyatı yokken kullanılır, “senin belirlediğin” olarak işaretlenir ve zaman içindeki grafiğe dahil edilmez."
 
 #: templates/methodology.html:41
 msgid ""
@@ -6623,9 +6584,7 @@ msgstr "Intro"
 msgid ""
 "Choosing an explorer is available from the <span class=\"text-"
 "primary\">%(tier)s</span> tier."
-msgstr ""
-"Gezgin seçimi <span class=\"text-primary\">%(tier)s</span> seviyesinden "
-"itibaren kullanılabilir."
+msgstr "Blok gezgini seçimi <span class=\"text-primary\">%(tier)s</span> seviyesinden itibaren kullanılabilir."
 
 #: templates/profile_settings.html:189
 msgid "Real-time refresh"
@@ -7011,7 +6970,7 @@ msgstr "Token ID"
 #: templates/snippets/dynamic/asset.html:109
 #, python-format
 msgid "Open asset %(id)s in the explorer"
-msgstr "Token %(id)s gezginde aç"
+msgstr "%(id)s tokenini blok gezgininde aç"
 
 #: templates/snippets/dynamic/asset.html:110
 msgid "Price"
@@ -8307,7 +8266,7 @@ msgstr "Adres düzeni: dinamik"
 #: templates/subscriptions.html:84 templates/subscriptions.html:126
 #: templates/subscriptions.html:171 templates/subscriptions.html:220
 msgid "Explorer selection"
-msgstr "Gezgin seçimi"
+msgstr "Blok gezgini seçimi"
 
 #: templates/subscriptions.html:85 templates/subscriptions.html:127
 #: templates/subscriptions.html:172 templates/subscriptions.html:221
@@ -8782,11 +8741,7 @@ msgid ""
 "is\". ASA Stats makes no warranties, expressed or implied, and hereby "
 "disclaims and negates all other warranties or non-infringement of "
 "intellectual property or other violation of rights."
-msgstr ""
-"www.asastats.com web sitesindeki materyaller ve hizmetler \"olduğu gibi\" "
-"sunulur. ASA Stats, açık veya örtülü hiçbir garanti vermez ve fikrî "
-"mülkiyetin ihlal edilmemesine veya diğer hak ihlallerine ilişkin diğer tüm "
-"garantileri işbu belgeyle reddeder ve geçersiz kılar."
+msgstr "www.asastats.com web sitesindeki materyaller ve hizmetler “olduğu gibi” sunulur. ASA Stats, açık veya örtülü hiçbir garanti vermez ve fikrî mülkiyetin ihlal edilmemesine veya diğer hak ihlallerine ilişkin diğer tüm garantileri işbu belgeyle reddeder ve geçersiz kılar."
 
 #: templates/terms.html:21
 msgid ""

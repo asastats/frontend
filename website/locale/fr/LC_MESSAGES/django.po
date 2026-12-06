@@ -1505,9 +1505,7 @@ msgstr "Situation actuelle"
 msgid ""
 "DAO governance was established through long-term staking of ≥500,000 "
 "ASASTATS over 10 months."
-msgstr ""
-"La gouvernance de la DAO a été établie par le staking à long terme d'au "
-"moins 500 000 ASASTATS pendant 10 mois."
+msgstr "La gouvernance de la DAO a été établie par le staking à long terme d'au moins 500 000 ASASTATS pendant 10 mois."
 
 #: templates/about.html:33
 msgid ""
@@ -2946,10 +2944,7 @@ msgstr "Supprimer <strong>%(bundle)s</strong> ? Cette action est irréversible.
 msgid ""
 "The addresses stay on the chain and can be looked up without this bundle. "
 "What goes is the name, the grouping, and any historic data processed for it."
-msgstr ""
-"Les adresses restent sur la chaîne et peuvent être consultées sans ce "
-"groupe. Ce qui disparaît, c'est le nom, le regroupement et les données "
-"historiques traitées pour lui."
+msgstr "Les adresses restent sur la blockchain et peuvent être consultées sans ce groupe. Ce qui disparaît, c'est le nom, le regroupement et les données historiques traitées pour lui."
 
 #: templates/bundlename_delete.html:20 templates/bundlename_delete.html:24
 msgid "Delete"
@@ -2972,9 +2967,7 @@ msgstr "Modifié"
 msgid ""
 "Deleting a bundle removes the name and the grouping. The addresses stay on "
 "the chain and can be looked up without it."
-msgstr ""
-"Supprimer un groupe retire le nom et le regroupement. Les adresses restent "
-"sur la chaîne et peuvent être consultées sans lui."
+msgstr "Supprimer un groupe retire le nom et le regroupement. Les adresses restent sur la blockchain et peuvent être consultées sans lui."
 
 #: templates/bundlename_edit.html:33
 msgid "Delete bundle"
@@ -2986,11 +2979,11 @@ msgstr "Mettre à jour"
 
 #: templates/daovoting/_hash_badge.html:2
 msgid "matches the hash on chain"
-msgstr "correspond au hash sur la chaîne"
+msgstr "correspond au hash sur la blockchain"
 
 #: templates/daovoting/_hash_badge.html:2
 msgid "differs from the hash on chain"
-msgstr "diffère du hash sur la chaîne"
+msgstr "diffère du hash sur la blockchain"
 
 #: templates/daovoting/_hash_badge.html:2
 msgid "file not published on this site"
@@ -2998,7 +2991,7 @@ msgstr "fichier non publié sur ce site"
 
 #: templates/daovoting/_hash_badge.html:2
 msgid "no hash on chain yet"
-msgstr "pas encore de hash sur la chaîne"
+msgstr "pas encore de hash sur la blockchain"
 
 #: templates/daovoting/_vote_panel.html:3
 msgid "Your seat"
@@ -3348,7 +3341,7 @@ msgstr "Proposition"
 #: templates/daovoting/session.html:24
 #, python-format
 msgid "sha256 on chain: %(proposal_hash)s"
-msgstr "sha256 sur la chaîne : %(proposal_hash)s"
+msgstr "sha256 sur la blockchain : %(proposal_hash)s"
 
 #: templates/daovoting/session.html:27
 msgid "The proposal file as published"
@@ -3431,7 +3424,7 @@ msgstr "Poids définitifs"
 #: templates/daovoting/session.html:35
 #, python-format
 msgid "sha256 on chain: %(final_hash)s"
-msgstr "sha256 sur la chaîne : %(final_hash)s"
+msgstr "sha256 sur la blockchain : %(final_hash)s"
 
 #: templates/daovoting/session.html:36
 msgid "The final file as published"
@@ -3535,11 +3528,7 @@ msgid ""
 "Weight is min(votes × 1,000,000, lowest ASASTATS). Until a seat's final "
 "amount is written it uses the lowest amount so far, as an upper bound; for a "
 "seat that has not voted it is the weight it would have."
-msgstr ""
-"Le poids vaut min(votes × 1 000 000, ASASTATS minimum). Tant que le montant "
-"définitif d'un siège n'est pas écrit, on utilise comme plafond le montant le "
-"plus bas jusqu'ici ; pour un siège qui n'a pas voté, c'est le poids qu'il "
-"aurait."
+msgstr "Le poids vaut min(votes × 1 000 000, ASASTATS minimum). Tant que le montant définitif d'un siège n'est pas écrit, on utilise comme plafond le montant le plus bas jusqu'ici ; pour un siège qui n'a pas voté, c'est le poids qu'il aurait."
 
 #: templates/daovoting/session.html:77
 msgid "at most"
@@ -4120,10 +4109,7 @@ msgid ""
 "Yes. The ASA Stats DAO is active and manages treasury access and "
 "permissions. <strong>DAO membership is currently closed</strong> — it was "
 "issued to those who staked 500,000 ASASTATS over a 10-month period."
-msgstr ""
-"Oui. La DAO d'ASA Stats est active et gère l'accès à la trésorerie et les "
-"permissions. <strong>L'adhésion à la DAO est actuellement fermée</strong> : "
-"elle a été accordée à ceux qui ont staké 500 000 ASASTATS pendant 10 mois."
+msgstr "Oui. La DAO d'ASA Stats est active et gère l'accès à la trésorerie et les permissions. <strong>L'adhésion à la DAO est actuellement fermée</strong> : elle a été accordée à ceux qui ont staké 500 000 ASASTATS pendant 10 mois."
 
 #: templates/faq.html:50
 msgid "Can I still become a governor?"
@@ -4254,18 +4240,13 @@ msgstr "Comment les abonnements sont-ils gérés ?"
 msgid ""
 "Subscriptions are managed through <strong>Subtopia smart contracts</strong> "
 "on-chain, and your wallet’s permission level is updated automatically."
-msgstr ""
-"Les abonnements sont gérés par les <strong>contrats intelligents de "
-"Subtopia</strong> sur la chaîne, et le niveau de permission de ton "
-"portefeuille est mis à jour automatiquement."
+msgstr "Les abonnements sont gérés on-chain par les <strong>contrats intelligents de Subtopia</strong>, et le niveau de permission de ton portefeuille est mis à jour automatiquement."
 
 #: templates/faq.html:92
 msgid ""
 "Subscriptions are powered by <strong>ASASTATS tokens</strong> and managed "
 "through <strong>Subtopia smart contracts</strong> on-chain."
-msgstr ""
-"Les abonnements se paient en <strong>tokens ASASTATS</strong> et sont gérés "
-"par les <strong>contrats intelligents de Subtopia</strong> sur la chaîne."
+msgstr "Les abonnements se paient en <strong>tokens ASASTATS</strong> et sont gérés on-chain par les <strong>contrats intelligents de Subtopia</strong>."
 
 #: templates/faq.html:93
 msgid ""
@@ -4473,10 +4454,7 @@ msgid ""
 "Any interval from 5 minutes to a week, over any range, with an API key: "
 "<strong>Asastatser</strong> 30 calls a minute, <strong>Professional</strong> "
 "120, <strong>Cluster</strong> 1,000"
-msgstr ""
-"N'importe quel intervalle de 5 minutes à une semaine, sur n'importe quelle "
-"période, avec une clé d'API : <strong>Asastatser</strong> 30 appels par "
-"minute, <strong>Professional</strong> 120, <strong>Cluster</strong> 1 000"
+msgstr "N'importe quel intervalle de 5 minutes à une semaine, sur n'importe quelle période, avec une clé d'API : <strong>Asastatser</strong> 30 appels par minute, <strong>Professional</strong> 120, <strong>Cluster</strong> 1 000"
 
 #: templates/features.html:48
 msgid "Circulating Supply"
@@ -4594,9 +4572,7 @@ msgstr ""
 
 #: templates/features.html:73
 msgid "Votes aren't shown, because Algorand does not record them on chain"
-msgstr ""
-"Les votes ne sont pas affichés, car Algorand ne les enregistre pas sur la "
-"chaîne"
+msgstr "Les votes ne sont pas affichés, car Algorand ne les enregistre pas sur la blockchain"
 
 #: templates/features.html:79
 msgid ""
@@ -4797,9 +4773,7 @@ msgstr ""
 msgid ""
 "<strong>Short totals</strong> (1.23M instead of 1,234,567) and the "
 "<strong>total in the browser tab</strong>"
-msgstr ""
-"<strong>Totaux courts</strong> (1,23 M au lieu de 1 234 567) et le "
-"<strong>total dans l'onglet du navigateur</strong>"
+msgstr "<strong>Totaux courts</strong> (1,23 M au lieu de 1 234 567) et le <strong>total dans l'onglet du navigateur</strong>"
 
 #: templates/features.html:122
 msgid ""
@@ -6132,10 +6106,7 @@ msgid ""
 "Your account and its data are permanently deleted within 7 days and cannot "
 "be restored. Your addresses stay on the chain and can be looked up without "
 "an account."
-msgstr ""
-"Ton compte et ses données sont définitivement supprimés sous 7 jours et ne "
-"peuvent pas être restaurés. Tes adresses restent sur la chaîne et peuvent "
-"être consultées sans compte."
+msgstr "Ton compte et ses données sont définitivement supprimés sous 7 jours et ne peuvent pas être restaurés. Tes adresses restent sur la blockchain et peuvent être consultées sans compte."
 
 #: templates/profile_addresses.html:6
 msgid "Manage addresses linked to profile"
@@ -8233,9 +8204,7 @@ msgstr ""
 msgid ""
 "Your subscription is recorded <strong>on chain</strong>, and it sets which "
 "features you can use."
-msgstr ""
-"Ton abonnement est enregistré <strong>sur la chaîne</strong> et détermine "
-"les fonctionnalités que tu peux utiliser."
+msgstr "Ton abonnement est enregistré <strong>sur la blockchain</strong> et détermine les fonctionnalités que tu peux utiliser."
 
 #: templates/subscriptions.html:40
 msgid "How Subscriptions Work (Under the Hood)"
@@ -8268,8 +8237,7 @@ msgstr ""
 
 #: templates/subscriptions.html:48
 msgid "All verification is on-chain and permissionless."
-msgstr ""
-"Toute la vérification se fait sur la chaîne, sans autorisation préalable."
+msgstr "Toute la vérification se fait on-chain, sans autorisation préalable."
 
 #: templates/subscriptions.html:51
 msgid "How to Subscribe"
@@ -8306,7 +8274,7 @@ msgstr ""
 
 #: templates/subscriptions.html:70
 msgid "2,500 ASASTATS / Month"
-msgstr "2 500 ASASTATS / mois"
+msgstr "2 500 ASASTATS / mois"
 
 #: templates/subscriptions.html:71
 msgid "Subscribe to Intro tier on Subtopia.io"
@@ -8417,7 +8385,7 @@ msgstr "Pour les pionniers et les passionnés d'Algorand"
 
 #: templates/subscriptions.html:108
 msgid "18,000 ASASTATS / Month"
-msgstr "18 000 ASASTATS / mois"
+msgstr "18 000 ASASTATS / mois"
 
 #: templates/subscriptions.html:109
 msgid "Subscribe to Asastatser tier on Subtopia.io"
@@ -8516,7 +8484,7 @@ msgstr ""
 
 #: templates/subscriptions.html:152
 msgid "38,000 ASASTATS / Month"
-msgstr "38 000 ASASTATS / mois"
+msgstr "38 000 ASASTATS / mois"
 
 #: templates/subscriptions.html:153
 msgid "Subscribe to Professional tier on Subtopia.io"
@@ -8601,7 +8569,7 @@ msgstr ""
 
 #: templates/subscriptions.html:201
 msgid "500,000 ASASTATS / Month"
-msgstr "500 000 ASASTATS / mois"
+msgstr "500 000 ASASTATS / mois"
 
 #: templates/subscriptions.html:202
 msgid "Subscribe to Cluster tier on Subtopia.io"
@@ -8649,7 +8617,7 @@ msgstr "Accès à l'API : illimité"
 
 #: templates/subscriptions.html:233
 msgid "Price history API: 1,000 calls a minute"
-msgstr "API d'historique des prix : 1 000 appels par minute"
+msgstr "API d'historique des prix : 1 000 appels par minute"
 
 #: templates/subscriptions.html:238
 msgid "Watchlist of 200 assets"
@@ -8998,8 +8966,7 @@ msgstr "<strong>ID du token</strong> : 393537671"
 
 #: templates/tokenomics.html:22
 msgid "<strong>Total Supply</strong>: 1,000,000,000 (fixed, non-mintable)"
-msgstr ""
-"<strong>Offre totale</strong> : 1 000 000 000 (fixe, sans émission possible)"
+msgstr "<strong>Offre totale</strong> : 1 000 000 000 (fixe, sans émission possible)"
 
 #: templates/tokenomics.html:23
 msgid "<strong>Decimals</strong>: 6"

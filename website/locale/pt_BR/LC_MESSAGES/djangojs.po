@@ -513,7 +513,7 @@ msgstr[1] "%(apps)s apps, %(minimum)s bloqueados"
 #: static/js/optins.js:88
 #, javascript-format
 msgid "%s can be recovered"
-msgstr "%s podem ser recuperados"
+msgstr "É possível recuperar %s"
 
 #: static/js/pins.js:596
 #, javascript-format

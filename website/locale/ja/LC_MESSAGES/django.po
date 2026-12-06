@@ -1488,7 +1488,7 @@ msgstr ""
 #: templates/about.html:33
 msgid ""
 "The initial governor cohort is fixed; no new seats are currently being added."
-msgstr "初期のガバナーは確定しており、現在新しい議席は追加されていません。"
+msgstr "初期のガバナーは固定されており、現在新しい議席は追加されていません。"
 
 #: templates/about.html:34
 msgid ""
@@ -1594,8 +1594,7 @@ msgstr "DAO の投票とトレジャリーの拡大は、次の開発段階に�
 msgid ""
 "“ASA Stats no longer belongs to one person — it belongs to its governors and "
 "users.”"
-msgstr ""
-"「ASA Stats はもう一人のものではありません。ガバナーとユーザーのものです。」"
+msgstr "「ASA Stats はもはや一人のものではありません。ガバナーとユーザーのものです。」"
 
 #: templates/about.html:61
 msgid "Community-Driven, Feature-Led"
@@ -1639,7 +1638,7 @@ msgstr ""
 
 #: templates/account/account_inactive.html:4
 msgid "Inactive account"
-msgstr "無効なアカウント"
+msgstr "非アクティブなアカウント"
 
 #: templates/account/account_inactive.html:5
 #, python-format
@@ -2972,12 +2971,7 @@ msgid ""
 "Defly: More → Preferences → Advanced → Developer mode Enabled), otherwise it "
 "refuses to sign with \"invalid testnet genesis\". If it still refuses, click "
 "Disconnect and connect again."
-msgstr ""
-"このセッションは TestNet で行われます。接続する前に、ウォレットアプリを "
-"TestNet に切り替えてください（Pera：Settings → Developer Settings → Node "
-"Settings → TestNet、Defly：More → Preferences → Advanced → Developer mode "
-"Enabled）。切り替えないと \"invalid testnet genesis\" で署名が拒否されます。"
-"それでも拒否される場合は、切断してから再接続してください。"
+msgstr "このセッションは TestNet で行われます。接続する前に、ウォレットアプリを TestNet に切り替えてください（Pera：Settings → Developer Settings → Node Settings → TestNet、Defly：More → Preferences → Advanced → Developer mode Enabled）。切り替えないと 「invalid testnet genesis」 で署名が拒否されます。それでも拒否される場合は、切断してから再接続してください。"
 
 #: templates/daovoting/_vote_panel.html:22
 #: templates/daovoting/governors.html:20 templates/daovoting/session.html:69
@@ -4055,11 +4049,7 @@ msgid ""
 "Yes. The ASA Stats DAO is active and manages treasury access and "
 "permissions. <strong>DAO membership is currently closed</strong> — it was "
 "issued to those who staked 500,000 ASASTATS over a 10-month period."
-msgstr ""
-"はい。ASA Stats DAO は稼働しており、トレジャリーへのアクセスとパーミッション"
-"を管理しています。<strong>DAO メンバーシップは現在受け付けていません</"
-"strong>。10 か月間にわたり 500,000 ASASTATS をステーキングした人に発行されま"
-"した。"
+msgstr "はい。ASA Stats DAO は稼働しており、トレジャリーへのアクセスと権限を管理しています。<strong>DAO メンバーシップは現在受け付けていません</strong>。10 か月間にわたり 500,000 ASASTATS をステーキングした人に発行されました。"
 
 #: templates/faq.html:50
 msgid "Can I still become a governor?"
@@ -4160,9 +4150,7 @@ msgstr ""
 msgid ""
 "Once subscribed, log in and your <strong>API key is auto-generated</strong> "
 "based on your wallet’s permissions."
-msgstr ""
-"購読後にログインすると、ウォレットのパーミッションに基づいて<strong>API キー"
-"が自動的に生成</strong>されます。"
+msgstr "購読後にログインすると、ウォレットの権限に基づいて<strong>API キーが自動的に生成</strong>されます。"
 
 #: templates/faq.html:79
 msgid "Can I publish widgets or apps?"
@@ -4191,9 +4179,7 @@ msgstr "サブスクリプションはどのように扱われますか？"
 msgid ""
 "Subscriptions are managed through <strong>Subtopia smart contracts</strong> "
 "on-chain, and your wallet’s permission level is updated automatically."
-msgstr ""
-"サブスクリプションはオンチェーンの <strong>Subtopia スマートコントラクト</"
-"strong>で管理され、ウォレットのパーミッションレベルは自動的に更新されます。"
+msgstr "サブスクリプションはオンチェーンの <strong>Subtopia スマートコントラクト</strong>で管理され、ウォレットの権限レベルは自動的に更新されます。"
 
 #: templates/faq.html:92
 msgid ""
@@ -4207,9 +4193,7 @@ msgstr ""
 msgid ""
 "Once you pay for a tier, your wallet’s permission level is automatically "
 "updated."
-msgstr ""
-"プランの支払いが済むと、ウォレットのパーミッションレベルは自動的に更新されま"
-"す。"
+msgstr "プランの支払いが済むと、ウォレットの権限レベルは自動的に更新されます。"
 
 #: templates/faq.html:95
 #, python-format
@@ -4489,10 +4473,7 @@ msgstr ""
 msgid ""
 "If we miss a pool, press <strong>Missing a pool?</strong> in the asset row "
 "and tell us; accepted reports are eligible for community rewards"
-msgstr ""
-"掲載漏れのプールがあれば、トークン行の<strong>プールが見つかりませんか？</"
-"strong>を押してお知らせください。採用された報告はコミュニティ報酬の対象になり"
-"ます"
+msgstr "掲載漏れのプールがあれば、トークン行の<strong>掲載されていないプールがありますか？</strong>を押してお知らせください。採用された報告はコミュニティ報酬の対象になります"
 
 #: templates/features.html:65
 #, python-brace-format
@@ -5936,7 +5917,7 @@ msgstr "認証"
 
 #: templates/profile.html:81
 msgid "Permission"
-msgstr "パーミッション"
+msgstr "権限"
 
 #: templates/profile.html:86
 msgid "Holding"
@@ -6026,10 +6007,7 @@ msgid ""
 "Your primary address carries your subscription, governance and permissions. "
 "Making an address primary, or enabling sign-in for one, asks you to sign "
 "with your current primary wallet."
-msgstr ""
-"メインアドレスには、サブスクリプション、ガバナンス、パーミッションが紐づきま"
-"す。アドレスをメインにする、またはログインを有効にするには、現在のメインウォ"
-"レットでの署名が必要です。"
+msgstr "メインアドレスには、サブスクリプション、ガバナンス、権限が紐づきます。アドレスをメインにする、またはログインを有効にするには、現在のメインウォレットでの署名が必要です。"
 
 #: templates/profile_addresses.html:46
 msgid "Linked addresses"
@@ -6299,10 +6277,7 @@ msgid ""
 "Authorize your public Algorand address by connecting your wallet, or with a "
 "manual 0 ALGO transaction, to receive your permission value from the ASA "
 "Stats Permission dApp."
-msgstr ""
-"ウォレットを接続するか、手動の 0 ALGO トランザクションで公開 Algorand アドレ"
-"スを認証すると、ASA Stats Permission dApp からパーミッション値を受け取れま"
-"す。"
+msgstr "ウォレットを接続するか、手動の 0 ALGO トランザクションで公開 Algorand アドレスを認証すると、ASA Stats Permission dApp から権限値を受け取れます。"
 
 #: templates/profile_authorize.html:21
 msgid "Algorand/EVM address authorization"
@@ -6394,10 +6369,7 @@ msgid ""
 "Connect another wallet to add it to your account. Linked addresses can sign "
 "in and be used in user widgets; they do not change your primary address or "
 "its permissions."
-msgstr ""
-"別のウォレットを接続してアカウントに追加します。連携アドレスはログインやユー"
-"ザーウィジェットに使えますが、メインアドレスやそのパーミッションは変わりませ"
-"ん。"
+msgstr "別のウォレットを接続してアカウントに追加します。連携アドレスはログインやユーザーウィジェットに使えますが、メインアドレスやその権限は変わりません。"
 
 #: templates/profile_link_address.html:37
 msgid "Algorand wallets"
@@ -6822,7 +6794,7 @@ msgstr "報告"
 #: templates/snippets/asas/meta.html:50
 #: templates/snippets/dynamic/asset.html:125
 msgid "Missing a pool?"
-msgstr "プールが見つかりませんか？"
+msgstr "掲載されていないプールがありますか？"
 
 #: templates/snippets/asas/meta.html:54
 #: templates/snippets/dynamic/asset.html:128
@@ -7381,9 +7353,7 @@ msgstr ""
 #: templates/snippets/evm_signing.html:14
 msgid ""
 "No EVM wallet found. Install a browser wallet, or configure WalletConnect."
-msgstr ""
-"EVM ウォレットが見つかりません。ブラウザウォレットをインストールするか、"
-"WalletConnect を設定してください。"
+msgstr "EVM ウォレットが見つかりません。ブラウザーウォレットをインストールするか、WalletConnect を設定してください。"
 
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
@@ -8128,7 +8098,7 @@ msgstr ""
 
 #: templates/subscriptions.html:56
 msgid "Your permission level updates automatically"
-msgstr "パーミッションレベルが自動的に更新されます"
+msgstr "権限レベルが自動的に更新されます"
 
 #: templates/subscriptions.html:58
 msgid "You can view your tier at any time on your profile page."
@@ -8508,13 +8478,11 @@ msgid ""
 "From %(start)s, an address you have authorized on your profile gets the same "
 "permission as a subscription while it holds the amounts below. Nothing is "
 "locked."
-msgstr ""
-"%(start)s から、プロフィールで認証したアドレスが下の量を保有している間は、サ"
-"ブスクリプションと同じパーミッションが得られます。何もロックされません。"
+msgstr "%(start)s から、プロフィールで認証したアドレスが下の量を保有している間は、サブスクリプションと同じ権限が得られます。何もロックされません。"
 
 #: templates/subscriptions.html:264
 msgid "Permission equal to"
-msgstr "相当するパーミッション"
+msgstr "相当する権限"
 
 #: templates/subscriptions.html:265
 msgid "ASASTATS in your wallet"
@@ -8548,17 +8516,13 @@ msgid_plural ""
 "<strong>%(waiting_days)s days after that.</strong> A holding that starts "
 "later gives its permission after %(waiting_days)s days without falling below "
 "the amount."
-msgstr[0] ""
-"<strong>その後は %(waiting_days)s 日。</strong>それ以降に始めた保有は、量を下"
-"回ることなく %(waiting_days)s 日経つとパーミッションが得られます。"
+msgstr[0] "<strong>その後は %(waiting_days)s 日。</strong>それ以降に始めた保有は、量を下回ることなく %(waiting_days)s 日経つと権限が得られます。"
 
 #: templates/subscriptions.html:283
 msgid ""
 "<strong>Falling below the amount</strong> ends the permission and restarts "
 "the wait."
-msgstr ""
-"<strong>量を下回る</strong>とパーミッションが終了し、待機期間がやり直しになり"
-"ます。"
+msgstr "<strong>量を下回る</strong>と権限が終了し、待機期間がやり直しになります。"
 
 #: templates/subscriptions.html:284
 msgid ""

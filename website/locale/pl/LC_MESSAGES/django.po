@@ -1546,9 +1546,7 @@ msgstr "Stan obecny"
 msgid ""
 "DAO governance was established through long-term staking of ≥500,000 "
 "ASASTATS over 10 months."
-msgstr ""
-"Governance DAO powstało dzięki długoterminowemu stakowaniu ≥500 000 ASASTATS "
-"przez 10 miesięcy."
+msgstr "Governance DAO powstało dzięki długoterminowemu stakowaniu ≥500 000 ASASTATS przez 10 miesięcy."
 
 #: templates/about.html:33
 msgid ""
@@ -3059,12 +3057,7 @@ msgid ""
 "Defly: More → Preferences → Advanced → Developer mode Enabled), otherwise it "
 "refuses to sign with \"invalid testnet genesis\". If it still refuses, click "
 "Disconnect and connect again."
-msgstr ""
-"Ta sesja działa w TestNecie. Przełącz aplikację portfela na TestNet przed "
-"połączeniem (Pera: Settings → Developer Settings → Node Settings → TestNet; "
-"Defly: More → Preferences → Advanced → Developer mode Enabled), inaczej "
-"odmówi podpisu z komunikatem \"invalid testnet genesis\". Jeśli nadal "
-"odmawia, kliknij Rozłącz i połącz ponownie."
+msgstr "Ta sesja działa w TestNecie. Przełącz aplikację portfela na TestNet przed połączeniem (Pera: Settings → Developer Settings → Node Settings → TestNet; Defly: More → Preferences → Advanced → Developer mode Enabled), inaczej odmówi podpisu z komunikatem „invalid testnet genesis”. Jeśli nadal odmawia, kliknij Rozłącz i połącz ponownie."
 
 #: templates/daovoting/_vote_panel.html:22
 #: templates/daovoting/governors.html:20 templates/daovoting/session.html:69
@@ -3587,10 +3580,7 @@ msgid ""
 "Weight is min(votes × 1,000,000, lowest ASASTATS). Until a seat's final "
 "amount is written it uses the lowest amount so far, as an upper bound; for a "
 "seat that has not voted it is the weight it would have."
-msgstr ""
-"Waga to min(głosy × 1 000 000, najniższe ASASTATS). Dopóki ostateczna ilość "
-"miejsca nie zostanie zapisana, używana jest najniższa ilość dotąd jako górna "
-"granica; dla miejsca, które nie głosowało, to waga, jaką by miało."
+msgstr "Waga to min(głosy × 1 000 000, najniższe ASASTATS). Dopóki ostateczna ilość miejsca nie zostanie zapisana, używana jest najniższa ilość dotąd jako górna granica; dla miejsca, które nie głosowało, to waga, jaką by miało."
 
 #: templates/daovoting/session.html:77
 msgid "at most"
@@ -3854,7 +3844,7 @@ msgstr ""
 
 #: templates/desk_display.html:65
 msgid "Credit"
-msgstr "Uznanie"
+msgstr "Podziękowanie"
 
 #: templates/desk_display.html:67
 msgid ""
@@ -3902,15 +3892,7 @@ msgid ""
 "warranty of any kind, express or implied regarding the accuracy, adequacy, "
 "validity, reliability, availability or completeness of any information on "
 "the Site."
-msgstr ""
-"Informacje udostępniane przez %(website_name)s w serwisie <a class=\"link "
-"link-hover\" href=\"%(website_url)s\" target=\"_blank\" rel=\"noopener\" "
-"title=\"Serwis %(website_name)s\">%(website_url)s</a> (\"Serwis\") służą "
-"wyłącznie celom ogólnoinformacyjnym. Wszystkie informacje w Serwisie są "
-"udostępniane w dobrej wierze, jednak %(website_name)s nie składa żadnych "
-"oświadczeń ani nie udziela żadnych gwarancji, wyraźnych ani dorozumianych, "
-"co do dokładności, adekwatności, ważności, wiarygodności, dostępności ani "
-"kompletności jakichkolwiek informacji w Serwisie."
+msgstr "Informacje udostępniane przez %(website_name)s w serwisie <a class=\"link link-hover\" href=\"%(website_url)s\" target=\"_blank\" rel=\"noopener\" title=\"Serwis %(website_name)s\">%(website_url)s</a> („Serwis”) służą wyłącznie celom ogólnoinformacyjnym. Wszystkie informacje w Serwisie są udostępniane w dobrej wierze, jednak %(website_name)s nie składa żadnych oświadczeń ani nie udziela żadnych gwarancji, wyraźnych ani dorozumianych, co do dokładności, adekwatności, ważności, wiarygodności, dostępności ani kompletności jakichkolwiek informacji w Serwisie."
 
 #: templates/disclaimer.html:21
 msgid "No Responsibility Disclaimer"
@@ -3937,13 +3919,7 @@ msgid ""
 "are provided to assist visitors to the Information presented on "
 "%(website_name)s Site and the inclusion of a link does not imply that "
 "%(website_name)s endorses or has approved the linked site."
-msgstr ""
-"Serwis zawiera linki do innych stron, dzięki którym możesz opuścić Serwis i "
-"przejść bezpośrednio na stronę docelową. %(website_name)s nie odpowiada za "
-"treść żadnej strony docelowej ani linków na niej. Linki mają pomóc "
-"odwiedzającym w korzystaniu z informacji prezentowanych w Serwisie "
-"%(website_name)s, a umieszczenie linku nie oznacza, że %(website_name)s "
-"popiera lub zatwierdził stronę docelową."
+msgstr "Serwis zawiera linki do innych stron, dzięki którym możesz opuścić Serwis i przejść bezpośrednio na stronę docelową. %(website_name)s nie odpowiada za treść żadnej strony docelowej ani linków na niej. Linki mają pomóc odwiedzającym w korzystaniu z informacji prezentowanych w Serwisie %(website_name)s, a umieszczenie linku nie oznacza, że %(website_name)s popiera lub zatwierdza stronę docelową."
 
 #: templates/disclaimer.html:29
 msgid "Investment Disclaimer"
@@ -3955,10 +3931,7 @@ msgid ""
 "Nothing provided by %(website_name)s constitutes an investment "
 "recommendation, nor should any data or Content published by %(website_name)s "
 "be relied upon for any investment activities."
-msgstr ""
-"Nic, co udostępnia %(website_name)s, nie stanowi rekomendacji inwestycyjnej, "
-"a żadne dane ani Treści publikowane przez %(website_name)s nie powinny być "
-"podstawą działań inwestycyjnych."
+msgstr "Nic, co udostępnia %(website_name)s, nie stanowi rekomendacji inwestycyjnej, a żadne dane ani treści publikowane przez %(website_name)s nie powinny być podstawą działań inwestycyjnych."
 
 #: templates/disclaimer.html:32
 #, python-format
@@ -4012,14 +3985,7 @@ msgid ""
 "of the copyrighted material as provided for in section 107 of the US "
 "Copyright Law. If your copyrighted material appears on the Site and you "
 "disagree with our assessment that it constitutes \"fair use\", contact us."
-msgstr ""
-"%(website_name)s udostępnia te informacje, aby przyczynić się do lepszego "
-"zrozumienia informacji o cenach ASA na blockchainie Algorand. "
-"%(website_name)s uważa, że stanowi to \"dozwolony użytek\" (fair use) "
-"materiałów chronionych prawem autorskim w rozumieniu sekcji 107 "
-"amerykańskiej ustawy o prawie autorskim. Jeśli twoje materiały chronione "
-"prawem autorskim pojawiają się w Serwisie i nie zgadzasz się z naszą oceną, "
-"że stanowi to \"dozwolony użytek\", skontaktuj się z nami."
+msgstr "%(website_name)s udostępnia te informacje, aby przyczynić się do lepszego zrozumienia informacji o cenach ASA na blockchainie Algorand. %(website_name)s uważa, że stanowi to „dozwolony użytek” (fair use) materiałów chronionych prawem autorskim w rozumieniu sekcji 107 amerykańskiej ustawy o prawie autorskim. Jeśli twoje materiały chronione prawem autorskim pojawiają się w Serwisie i nie zgadzasz się z naszą oceną, że stanowi to „dozwolony użytek”, skontaktuj się z nami."
 
 #: templates/disclaimer.html:53
 msgid "Privacy Policy and Terms of Use"
@@ -4081,7 +4047,7 @@ msgstr "Najczęściej zadawane pytania"
 
 #: templates/faq.html:12
 msgid "General Users"
-msgstr "Użytkownicy ogólnie"
+msgstr "Dla wszystkich użytkowników"
 
 #: templates/faq.html:15
 msgid "What is ASA Stats?"
@@ -4193,10 +4159,7 @@ msgid ""
 "Yes. The ASA Stats DAO is active and manages treasury access and "
 "permissions. <strong>DAO membership is currently closed</strong> — it was "
 "issued to those who staked 500,000 ASASTATS over a 10-month period."
-msgstr ""
-"Tak. ASA Stats DAO działa i zarządza dostępem do skarbca i uprawnieniami. "
-"<strong>Członkostwo w DAO jest obecnie zamknięte</strong> — przyznano je "
-"osobom, które stakowały 500 000 ASASTATS przez 10 miesięcy."
+msgstr "Tak. ASA Stats DAO działa i zarządza dostępem do skarbca i uprawnieniami. <strong>Członkostwo w DAO jest obecnie zamknięte</strong> — przyznano je osobom, które stakowały 500 000 ASASTATS przez 10 miesięcy."
 
 #: templates/faq.html:50
 msgid "Can I still become a governor?"
@@ -4855,9 +4818,7 @@ msgstr "<strong>Maskuj wartości</strong>, zanim udostępnisz zrzut ekranu"
 msgid ""
 "<strong>Short totals</strong> (1.23M instead of 1,234,567) and the "
 "<strong>total in the browser tab</strong>"
-msgstr ""
-"<strong>Krótkie sumy</strong> (1,23 mln zamiast 1 234 567) i <strong>suma na "
-"karcie przeglądarki</strong>"
+msgstr "<strong>Krótkie sumy</strong> (1,23 mln zamiast 1 234 567) i <strong>suma na karcie przeglądarki</strong>"
 
 #: templates/features.html:122
 msgid ""
@@ -4898,9 +4859,7 @@ msgstr ""
 msgid ""
 "Assets without a direct ALGO pool show \"no direct price\" instead of a "
 "routed figure; limit orders still count"
-msgstr ""
-"Tokeny bez bezpośredniej puli ALGO pokazują \"brak bezpośredniej ceny\" "
-"zamiast wartości z routingu; zlecenia z limitem nadal się liczą"
+msgstr "Tokeny bez bezpośredniej puli ALGO pokazują „brak bezpośredniej ceny” zamiast wartości z routingu; zlecenia z limitem nadal się liczą"
 
 #: templates/features.html:132
 msgid ""
@@ -5212,11 +5171,7 @@ msgid ""
 "farms, staking and lending. Pools, apps and the reserve are never ranked. "
 "Their tokens count for the accounts behind them, and they are listed under "
 "\"Contracts and the reserve\"."
-msgstr ""
-"Ilość każdego posiadacza to saldo portfela plus to, co ma w pulach, farmach, "
-"stakingu i pożyczkach. Pule, aplikacje i rezerwa nigdy nie są klasyfikowane. "
-"Ich tokeny liczą się dla kont za nimi, a one same są wymienione w sekcji "
-"\"Kontrakty i rezerwa\"."
+msgstr "Ilość każdego posiadacza to saldo portfela plus to, co ma w pulach, farmach, stakingu i pożyczkach. Pule, aplikacje i rezerwa nigdy nie są klasyfikowane. Ich tokeny liczą się dla kont za nimi, a one same są wymienione w sekcji „Kontrakty i rezerwa”."
 
 #: templates/holders.html:21
 msgid "Loading&hellip;"
@@ -5791,15 +5746,7 @@ msgid ""
 "NFT without an appraisal has no current price. The widget lists the holdings "
 "without a current price, the sales beyond the known history and the events "
 "without a price under \"Show the affected assets\"."
-msgstr ""
-"Gdy sprzedaż jest większa niż stan wynikający ze znanej historii, część bez "
-"znanego kosztu niczego nie realizuje; jej przychód jest odnotowywany. "
-"Zdarzenie bez ceny liczy się jako zero i oznacza swój token jako niepełny. "
-"Pozycja bez bieżącej ceny jest pomijana w wartości i niezrealizowanym. "
-"Tokeny, które nigdy nie miały ceny rynkowej, zwykle niechciane, nie liczą "
-"się wcale. NFT bez szacunku nie ma bieżącej ceny. Widżet wymienia pozycje "
-"bez bieżącej ceny, sprzedaże poza znaną historią i zdarzenia bez ceny w "
-"sekcji \"Pokaż dotknięte tokeny\"."
+msgstr "Gdy sprzedaż jest większa niż stan wynikający ze znanej historii, część bez znanego kosztu niczego nie realizuje; jej przychód jest odnotowywany. Zdarzenie bez ceny liczy się jako zero i oznacza swój token jako niepełny. Pozycja bez bieżącej ceny jest pomijana w wartości i niezrealizowanym. Tokeny, które nigdy nie miały ceny rynkowej, zwykle niechciane, nie liczą się wcale. NFT bez szacunku nie ma bieżącej ceny. Widżet wymienia pozycje bez bieżącej ceny, sprzedaże poza znaną historią i zdarzenia bez ceny w sekcji „Pokaż dotknięte tokeny”."
 
 #: templates/methodology.html:37
 msgid "Your own figures"
@@ -5818,10 +5765,7 @@ msgid ""
 "You can also enter a value per unit for a holding without a current price. "
 "It is used only while the asset has no market price, is marked \"set by "
 "you\", and is left out of the chart over time."
-msgstr ""
-"Możesz też wpisać wartość jednostkową dla pozycji bez bieżącej ceny. Jest "
-"używana tylko, dopóki token nie ma ceny rynkowej, oznaczana jako \"ustawione "
-"przez ciebie\" i pomijana na wykresie w czasie."
+msgstr "Możesz też wpisać wartość jednostkową dla pozycji bez bieżącej ceny. Jest używana tylko, dopóki token nie ma ceny rynkowej, oznaczana jako „ustawione przez ciebie” i pomijana na wykresie w czasie."
 
 #: templates/methodology.html:41
 msgid ""
@@ -6130,8 +6074,7 @@ msgstr "Aktywny poziom"
 
 #: templates/profile_account.html:37
 msgid "Your tier follows the ASA Stats token held by your authorized address."
-msgstr ""
-"Twój poziom zależy od tokenów ASA Stats na twoim autoryzowanym adresie."
+msgstr "Twój poziom zależy od tokenów ASASTATS na twoim autoryzowanym adresie."
 
 #: templates/profile_account.html:38
 msgid "See what each tier includes"
@@ -8448,7 +8391,7 @@ msgstr "Dedykowany klaster Kubernetes"
 #: templates/subscriptions.html:97 templates/subscriptions.html:141
 #: templates/subscriptions.html:189 templates/subscriptions.html:237
 msgid "Order Development of a user widget"
-msgstr "Zamówienie widżetu użytkownika"
+msgstr "Zamówienie stworzenia widżetu użytkownika"
 
 #: templates/subscriptions.html:104
 msgid "For early adopters and Algorand enthusiasts"
@@ -8456,7 +8399,7 @@ msgstr "Dla wczesnych użytkowników i entuzjastów Algorand"
 
 #: templates/subscriptions.html:108
 msgid "18,000 ASASTATS / Month"
-msgstr "18 000 ASASTATS / miesiąc"
+msgstr "18 000 ASASTATS / miesiąc"
 
 #: templates/subscriptions.html:109
 msgid "Subscribe to Asastatser tier on Subtopia.io"
@@ -8555,7 +8498,7 @@ msgstr ""
 
 #: templates/subscriptions.html:152
 msgid "38,000 ASASTATS / Month"
-msgstr "38 000 ASASTATS / miesiąc"
+msgstr "38 000 ASASTATS / miesiąc"
 
 #: templates/subscriptions.html:153
 msgid "Subscribe to Professional tier on Subtopia.io"
@@ -8638,7 +8581,7 @@ msgstr ""
 
 #: templates/subscriptions.html:201
 msgid "500,000 ASASTATS / Month"
-msgstr "500 000 ASASTATS / miesiąc"
+msgstr "500 000 ASASTATS / miesiąc"
 
 #: templates/subscriptions.html:202
 msgid "Subscribe to Cluster tier on Subtopia.io"
@@ -8857,11 +8800,7 @@ msgid ""
 "is\". ASA Stats makes no warranties, expressed or implied, and hereby "
 "disclaims and negates all other warranties or non-infringement of "
 "intellectual property or other violation of rights."
-msgstr ""
-"Materiały i usługi w serwisie www.asastats.com są udostępniane \"w stanie, w "
-"jakim są\". ASA Stats nie udziela żadnych gwarancji, wyraźnych ani "
-"dorozumianych, i niniejszym wyłącza wszelkie inne gwarancje, w tym "
-"nienaruszania własności intelektualnej lub innych praw."
+msgstr "Materiały i usługi w serwisie www.asastats.com są udostępniane „w stanie, w jakim są”. ASA Stats nie udziela żadnych gwarancji, wyraźnych ani dorozumianych, i niniejszym wyłącza wszelkie inne gwarancje, w tym nienaruszania własności intelektualnej lub innych praw."
 
 #: templates/terms.html:21
 msgid ""
@@ -9017,9 +8956,7 @@ msgstr "<strong>ID tokena</strong>: 393537671"
 
 #: templates/tokenomics.html:22
 msgid "<strong>Total Supply</strong>: 1,000,000,000 (fixed, non-mintable)"
-msgstr ""
-"<strong>Całkowita podaż</strong>: 1 000 000 000 (stała, bez możliwości "
-"dodruku)"
+msgstr "<strong>Całkowita podaż</strong>: 1 000 000 000 (stała, bez możliwości dodruku)"
 
 #: templates/tokenomics.html:23
 msgid "<strong>Decimals</strong>: 6"

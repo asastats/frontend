@@ -5658,11 +5658,7 @@ msgid ""
 "their cost basis. A transfer to any other address takes the units out at "
 "their cost; a transfer in from one brings them in at their market value on "
 "arrival."
-msgstr ""
-"Prijenos između adresa iste skupine premješta jedinice i zadržava njihovu "
-"troškovnu osnovicu. Prijenos na bilo koju drugu adresu iznosi jedinice po "
-"njihovu trošku; prijenos s takve adrese unosi ih po tržišnoj vrijednosti u "
-"trenutku dolaska."
+msgstr "Prijenos između adresa iste skupine premješta jedinice i zadržava njihovu troškovnu osnovicu. Prijenos na bilo koju drugu adresu izuzima jedinice po njihovu trošku; prijenos s takve adrese unosi ih po tržišnoj vrijednosti u trenutku dolaska."
 
 #: templates/methodology.html:19
 msgid "Prices"

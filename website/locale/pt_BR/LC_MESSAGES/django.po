@@ -2032,7 +2032,7 @@ msgstr "E-mail %(email)s removido."
 #: templates/account/messages/logged_in.txt:4
 #, python-format
 msgid "Successfully signed in as %(name)s."
-msgstr "Login feito como %(name)s."
+msgstr "Você entrou como %(name)s."
 
 #: templates/account/messages/logged_out.txt:2
 msgid "You have signed out."
@@ -3025,12 +3025,7 @@ msgid ""
 "Defly: More → Preferences → Advanced → Developer mode Enabled), otherwise it "
 "refuses to sign with \"invalid testnet genesis\". If it still refuses, click "
 "Disconnect and connect again."
-msgstr ""
-"Esta sessão roda na TestNet. Mude seu app de carteira para a TestNet antes "
-"de conectar (Pera: Settings → Developer Settings → Node Settings → TestNet; "
-"Defly: More → Preferences → Advanced → Developer mode Enabled); caso "
-"contrário, ele se recusa a assinar com \"invalid testnet genesis\". Se ainda "
-"recusar, clique em Desconectar e conecte de novo."
+msgstr "Esta sessão roda na TestNet. Mude seu app de carteira para a TestNet antes de conectar (Pera: Settings → Developer Settings → Node Settings → TestNet; Defly: More → Preferences → Advanced → Developer mode Enabled); caso contrário, ele se recusa a assinar com “invalid testnet genesis”. Se ainda recusar, clique em Desconectar e conecte de novo."
 
 #: templates/daovoting/_vote_panel.html:22
 #: templates/daovoting/governors.html:20 templates/daovoting/session.html:69
@@ -4330,7 +4325,7 @@ msgstr ""
 
 #: templates/faq.html:104
 msgid "I’m stuck or found a bug. What should I do?"
-msgstr "Estou com problema ou encontrei um bug. O que faço?"
+msgstr "Estou com um problema ou encontrei um bug. O que faço?"
 
 #: templates/faq.html:106
 msgid ""
@@ -4858,9 +4853,7 @@ msgstr ""
 msgid ""
 "Assets without a direct ALGO pool show \"no direct price\" instead of a "
 "routed figure; limit orders still count"
-msgstr ""
-"Tokens sem pool direto com ALGO mostram \"sem preço direto\" em vez de um "
-"valor roteado; ordens limitadas continuam contando"
+msgstr "Tokens sem pool direto com ALGO mostram “sem preço direto” em vez de um valor roteado; ordens limitadas continuam contando"
 
 #: templates/features.html:132
 msgid ""
@@ -5177,11 +5170,7 @@ msgid ""
 "farms, staking and lending. Pools, apps and the reserve are never ranked. "
 "Their tokens count for the accounts behind them, and they are listed under "
 "\"Contracts and the reserve\"."
-msgstr ""
-"O valor de cada detentor é o saldo da carteira mais o que ele tem em pools, "
-"farms, staking e empréstimos. Pools, apps e a reserva nunca entram no "
-"ranking. Os tokens deles contam para as contas por trás deles, e eles "
-"aparecem em \"Contratos e a reserva\"."
+msgstr "O valor de cada detentor é o saldo da carteira mais o que ele tem em pools, farms, staking e empréstimos. Pools, apps e a reserva nunca entram no ranking. Os tokens deles contam para as contas por trás deles, e eles aparecem em “Contratos e a reserva”."
 
 #: templates/holders.html:21
 msgid "Loading&hellip;"
@@ -5766,15 +5755,7 @@ msgid ""
 "NFT without an appraisal has no current price. The widget lists the holdings "
 "without a current price, the sales beyond the known history and the events "
 "without a price under \"Show the affected assets\"."
-msgstr ""
-"Quando uma venda é maior que a posição que o histórico conhecido mostra, a "
-"parte sem custo conhecido não realiza nada; o valor obtido é anotado. Um "
-"evento sem preço conta como zero e marca o token como incompleto. Uma "
-"posição sem preço atual fica fora do valor e do não realizado. Tokens que "
-"nunca tiveram preço de mercado, geralmente tokens não solicitados, não "
-"contam nada. Um NFT sem estimativa não tem preço atual. O widget lista as "
-"posições sem preço atual, as vendas além do histórico conhecido e os eventos "
-"sem preço em \"Mostrar os tokens afetados\"."
+msgstr "Quando uma venda é maior que a posição que o histórico conhecido mostra, a parte sem custo conhecido não realiza nada; o valor obtido é anotado. Um evento sem preço conta como zero e marca o token como incompleto. Uma posição sem preço atual fica fora do valor e do não realizado. Tokens que nunca tiveram preço de mercado, geralmente tokens não solicitados, não contam nada. Um NFT sem estimativa não tem preço atual. O widget lista as posições sem preço atual, as vendas além do histórico conhecido e os eventos sem preço em “Mostrar os tokens afetados”."
 
 #: templates/methodology.html:37
 msgid "Your own figures"
@@ -5797,10 +5778,7 @@ msgid ""
 "You can also enter a value per unit for a holding without a current price. "
 "It is used only while the asset has no market price, is marked \"set by "
 "you\", and is left out of the chart over time."
-msgstr ""
-"Você também pode informar um valor por unidade para uma posição sem preço "
-"atual. Ele só é usado enquanto o token não tem preço de mercado, aparece "
-"como \"definido por você\" e fica fora do gráfico ao longo do tempo."
+msgstr "Você também pode informar um valor por unidade para uma posição sem preço atual. Ele só é usado enquanto o token não tem preço de mercado, aparece como “definido por você” e fica fora do gráfico ao longo do tempo."
 
 #: templates/methodology.html:41
 msgid ""

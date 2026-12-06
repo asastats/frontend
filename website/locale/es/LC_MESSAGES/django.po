@@ -1549,17 +1549,13 @@ msgstr ""
 msgid ""
 "DAO privileges are active via on-chain smart contracts (Permission, "
 "Subtopia)."
-msgstr ""
-"Los privilegios de la DAO funcionan mediante contratos inteligentes en la "
-"cadena (Permission, Subtopia)."
+msgstr "Los privilegios de la DAO funcionan mediante contratos inteligentes on-chain (Permission, Subtopia)."
 
 #: templates/about.html:35
 msgid ""
 "On-chain proposal voting is in development and planned for release in a "
 "future update."
-msgstr ""
-"La votación de propuestas en la cadena está en desarrollo y se lanzará en "
-"una actualización futura."
+msgstr "La votación de propuestas on-chain está en desarrollo y se lanzará en una actualización futura."
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"
@@ -1577,18 +1573,7 @@ msgid ""
 "discussions\" target=\"_blank\" rel=\"noopener\" title=\"Visit discussions "
 "section in our GitHub\">DAO Governance discussions</a> are all publicly "
 "available on GitHub."
-msgstr ""
-"«La DAO está pensada para mantenerse estable. Solo se añadirán nuevos "
-"puestos mediante propuestas concretas votadas por los gobernadores actuales. "
-"La membresía es intencionadamente exclusiva, transparente y cerrada salvo "
-"que se amplíe mediante una gobernanza formal en la cadena.» — <a "
-"href=\"https://medium.com/@asastats/dao-subscription-and-governance-staking-"
-"updates-c2d3244f4c03\" target=\"_blank\" rel=\"noopener\" title=\"Read the "
-"full article on Medium\">ASA Stats en Medium: nuevo modelo de puestos de la "
-"DAO</a> Los <a href=\"https://github.com/asastats/dao-discussion/"
-"discussions\" target=\"_blank\" rel=\"noopener\" title=\"Visit discussions "
-"section in our GitHub\">debates sobre la gobernanza de la DAO</a> son todos "
-"públicos en GitHub."
+msgstr "«La DAO está pensada para mantenerse estable. Solo se añadirán nuevos puestos mediante propuestas concretas votadas por los gobernadores actuales. La membresía es intencionadamente exclusiva, transparente y cerrada salvo que se amplíe mediante una gobernanza formal on-chain.» — <a href=\"https://medium.com/@asastats/dao-subscription-and-governance-staking-updates-c2d3244f4c03\" target=\"_blank\" rel=\"noopener\" title=\"Read the full article on Medium\">ASA Stats en Medium: nuevo modelo de puestos de la DAO</a> Los <a href=\"https://github.com/asastats/dao-discussion/discussions\" target=\"_blank\" rel=\"noopener\" title=\"Visit discussions section in our GitHub\">debates sobre la gobernanza de la DAO</a> son todos públicos en GitHub."
 
 #: templates/about.html:41
 msgid "Infrastructure & Design Principles"
@@ -1646,9 +1631,7 @@ msgstr ""
 msgid ""
 "Delivered its Phase 1 roadmap, with DAO infrastructure online and on-chain "
 "access models implemented"
-msgstr ""
-"Cumplió su hoja de ruta de la fase 1, con la infraestructura de la DAO en "
-"marcha y modelos de acceso en la cadena implementados"
+msgstr "Cumplió su hoja de ruta de la fase 1, con la infraestructura de la DAO en marcha y modelos de acceso on-chain implementados"
 
 #: templates/about.html:57
 msgid ""
@@ -2975,10 +2958,7 @@ msgstr "¿Eliminar <strong>%(bundle)s</strong>? No se puede deshacer."
 msgid ""
 "The addresses stay on the chain and can be looked up without this bundle. "
 "What goes is the name, the grouping, and any historic data processed for it."
-msgstr ""
-"Las direcciones siguen en la cadena y se pueden consultar sin este grupo. Lo "
-"que se elimina es el nombre, la agrupación y los datos históricos procesados "
-"para él."
+msgstr "Las direcciones siguen en la blockchain y se pueden consultar sin este grupo. Lo que se elimina es el nombre, la agrupación y los datos históricos procesados para él."
 
 #: templates/bundlename_delete.html:20 templates/bundlename_delete.html:24
 msgid "Delete"
@@ -3001,9 +2981,7 @@ msgstr "Modificado"
 msgid ""
 "Deleting a bundle removes the name and the grouping. The addresses stay on "
 "the chain and can be looked up without it."
-msgstr ""
-"Eliminar un grupo borra el nombre y la agrupación. Las direcciones siguen en "
-"la cadena y se pueden consultar sin él."
+msgstr "Eliminar un grupo borra el nombre y la agrupación. Las direcciones siguen en la blockchain y se pueden consultar sin él."
 
 #: templates/bundlename_edit.html:33
 msgid "Delete bundle"
@@ -3015,11 +2993,11 @@ msgstr "Actualizar"
 
 #: templates/daovoting/_hash_badge.html:2
 msgid "matches the hash on chain"
-msgstr "coincide con el hash en la cadena"
+msgstr "coincide con el hash en la blockchain"
 
 #: templates/daovoting/_hash_badge.html:2
 msgid "differs from the hash on chain"
-msgstr "difiere del hash en la cadena"
+msgstr "difiere del hash en la blockchain"
 
 #: templates/daovoting/_hash_badge.html:2
 msgid "file not published on this site"
@@ -3027,7 +3005,7 @@ msgstr "archivo no publicado en este sitio"
 
 #: templates/daovoting/_hash_badge.html:2
 msgid "no hash on chain yet"
-msgstr "aún no hay hash en la cadena"
+msgstr "aún no hay hash en la blockchain"
 
 #: templates/daovoting/_vote_panel.html:3
 msgid "Your seat"
@@ -3384,7 +3362,7 @@ msgstr "Propuesta"
 #: templates/daovoting/session.html:24
 #, python-format
 msgid "sha256 on chain: %(proposal_hash)s"
-msgstr "sha256 en la cadena: %(proposal_hash)s"
+msgstr "sha256 en la blockchain: %(proposal_hash)s"
 
 #: templates/daovoting/session.html:27
 msgid "The proposal file as published"
@@ -3468,7 +3446,7 @@ msgstr "Pesos finales"
 #: templates/daovoting/session.html:35
 #, python-format
 msgid "sha256 on chain: %(final_hash)s"
-msgstr "sha256 en la cadena: %(final_hash)s"
+msgstr "sha256 en la blockchain: %(final_hash)s"
 
 #: templates/daovoting/session.html:36
 msgid "The final file as published"
@@ -4335,19 +4313,13 @@ msgstr "¿Cómo se gestionan las suscripciones?"
 msgid ""
 "Subscriptions are managed through <strong>Subtopia smart contracts</strong> "
 "on-chain, and your wallet’s permission level is updated automatically."
-msgstr ""
-"Las suscripciones se gestionan con <strong>contratos inteligentes de "
-"Subtopia</strong> en la cadena, y el nivel de permiso de tu billetera se "
-"actualiza automáticamente."
+msgstr "Las suscripciones se gestionan on-chain con <strong>contratos inteligentes de Subtopia</strong>, y el nivel de permiso de tu billetera se actualiza automáticamente."
 
 #: templates/faq.html:92
 msgid ""
 "Subscriptions are powered by <strong>ASASTATS tokens</strong> and managed "
 "through <strong>Subtopia smart contracts</strong> on-chain."
-msgstr ""
-"Las suscripciones se pagan con <strong>tokens ASASTATS</strong> y se "
-"gestionan con <strong>contratos inteligentes de Subtopia</strong> en la "
-"cadena."
+msgstr "Las suscripciones se pagan con <strong>tokens ASASTATS</strong> y se gestionan on-chain con <strong>contratos inteligentes de Subtopia</strong>."
 
 #: templates/faq.html:93
 msgid ""
@@ -4678,7 +4650,7 @@ msgstr ""
 
 #: templates/features.html:73
 msgid "Votes aren't shown, because Algorand does not record them on chain"
-msgstr "Los votos no se muestran, porque Algorand no los registra en la cadena"
+msgstr "Los votos no se muestran, porque Algorand no los registra en la blockchain"
 
 #: templates/features.html:79
 msgid ""
@@ -6161,10 +6133,7 @@ msgid ""
 "Your account and its data are permanently deleted within 7 days and cannot "
 "be restored. Your addresses stay on the chain and can be looked up without "
 "an account."
-msgstr ""
-"Tu cuenta y sus datos se eliminan definitivamente en un plazo de 7 días y no "
-"se pueden recuperar. Tus direcciones siguen en la cadena y se pueden "
-"consultar sin cuenta."
+msgstr "Tu cuenta y sus datos se eliminan definitivamente en un plazo de 7 días y no se pueden recuperar. Tus direcciones siguen en la blockchain y se pueden consultar sin cuenta."
 
 #: templates/profile_addresses.html:6
 msgid "Manage addresses linked to profile"
@@ -7420,7 +7389,7 @@ msgstr "en escrow por"
 
 #: templates/snippets/dynamic/nft.html:110
 msgid "asking"
-msgstr "precio pedido"
+msgstr "precio de venta"
 
 #: templates/snippets/dynamic/nft.html:119
 #: templates/snippets/dynamic/nft.html:136 templates/snippets/nfts/item.html:63
@@ -8159,12 +8128,7 @@ msgid ""
 "add more bundles, address layouts, user widgets and API access. "
 "Subscriptions are paid in <strong>ASASTATS tokens</strong> and run through "
 "Subtopia's <strong>on-chain smart contracts</strong>."
-msgstr ""
-"El seguimiento de cartera de ASA Stats es gratuito, con valoraciones en "
-"vivo. Los niveles de pago añaden más grupos, diseños de dirección, widgets "
-"de usuario y acceso a la API. Las suscripciones se pagan en <strong>tokens "
-"ASASTATS</strong> y funcionan mediante los <strong>contratos inteligentes en "
-"la cadena</strong> de Subtopia."
+msgstr "El seguimiento de cartera de ASA Stats es gratuito, con valoraciones en vivo. Los niveles de pago añaden más grupos, diseños de dirección, widgets de usuario y acceso a la API. Las suscripciones se pagan en <strong>tokens ASASTATS</strong> y funcionan mediante los <strong>contratos inteligentes on-chain</strong> de Subtopia."
 
 #: templates/subscriptions.html:12
 msgid ""
@@ -8172,11 +8136,7 @@ msgid ""
 "add more bundles, address layouts, user widgets and API access. "
 "Subscriptions are run through Subtopia's <strong>on-chain smart contracts</"
 "strong>."
-msgstr ""
-"El seguimiento de cartera de ASA Stats es gratuito, con valoraciones en "
-"vivo. Los niveles de pago añaden más grupos, diseños de dirección, widgets "
-"de usuario y acceso a la API. Las suscripciones funcionan mediante los "
-"<strong>contratos inteligentes en la cadena</strong> de Subtopia."
+msgstr "El seguimiento de cartera de ASA Stats es gratuito, con valoraciones en vivo. Los niveles de pago añaden más grupos, diseños de dirección, widgets de usuario y acceso a la API. Las suscripciones funcionan mediante los <strong>contratos inteligentes on-chain</strong> de Subtopia."
 
 #: templates/subscriptions.html:13
 msgid "Always Free for Everyone"
@@ -8300,9 +8260,7 @@ msgstr ""
 msgid ""
 "Your subscription is recorded <strong>on chain</strong>, and it sets which "
 "features you can use."
-msgstr ""
-"Tu suscripción queda registrada <strong>en la cadena</strong> y determina "
-"qué funciones puedes usar."
+msgstr "Tu suscripción queda registrada <strong>en la blockchain</strong> y determina qué funciones puedes usar."
 
 #: templates/subscriptions.html:40
 msgid "How Subscriptions Work (Under the Hood)"
@@ -8335,7 +8293,7 @@ msgstr ""
 
 #: templates/subscriptions.html:48
 msgid "All verification is on-chain and permissionless."
-msgstr "Toda la verificación se hace en la cadena y no requiere permisos."
+msgstr "Toda la verificación se hace on-chain y no requiere permisos."
 
 #: templates/subscriptions.html:51
 msgid "How to Subscribe"
