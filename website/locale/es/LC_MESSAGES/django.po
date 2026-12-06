@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:06+0000\n"
+"POT-Creation-Date: 2026-12-06 10:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -333,23 +333,35 @@ msgstr "Introduce direcciones de Algorand y/o nombres .algo"
 msgid "Public URL"
 msgstr "URL pública"
 
-#: core/forms.py:413 templates/profile_settings.html:24
+#: core/forms.py:344
+msgid "First name"
+msgstr "Nombre"
+
+#: core/forms.py:345
+msgid "Last name"
+msgstr "Apellidos"
+
+#: core/forms.py:389
+msgid "Address"
+msgstr "Dirección"
+
+#: core/forms.py:414 templates/profile_settings.html:24
 #: templates/profile_settings.html:36
 msgid "Smart router"
 msgstr "Enrutador inteligente"
 
-#: core/forms.py:438 templates/profile_settings.html:146
+#: core/forms.py:439 templates/profile_settings.html:146
 #: templates/profile_settings.html:159 templates/snippets/asas/meta.html:22
 msgid "Explorer"
 msgstr "Explorador"
 
-#: core/forms.py:486 templates/profile_settings.html:56
+#: core/forms.py:487 templates/profile_settings.html:56
 #: templates/profile_settings.html:68
 #: templates/snippets/dynamic/toolbar.html:56
 msgid "Currency"
 msgstr "Moneda"
 
-#: core/forms.py:526 templates/profile_settings.html:258
+#: core/forms.py:527 templates/profile_settings.html:258
 #: templates/profile_settings.html:271
 msgid "Address page layout"
 msgstr "Diseño de la página de dirección"
@@ -426,6 +438,48 @@ msgstr "Explorador guardado."
 #: core/views.py:1777
 msgid "Smart router preference saved."
 msgstr "Enrutador inteligente guardado."
+
+#: languages/django_msgids.py:12
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "Tu contraseña no puede parecerse demasiado a tu otra información personal."
+
+#: languages/django_msgids.py:14
+#, python-format
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "La contraseña se parece demasiado al campo «%(verbose_name)s»."
+
+#: languages/django_msgids.py:16
+#, python-format
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "Tu contraseña debe contener al menos %(min_length)d carácter."
+msgstr[1] "Tu contraseña debe contener al menos %(min_length)d caracteres."
+msgstr[2] "Tu contraseña debe contener al menos %(min_length)d caracteres."
+
+#: languages/django_msgids.py:21
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural ""
+"This password is too short. It must contain at least %d characters."
+msgstr[0] "Esta contraseña es demasiado corta. Debe contener al menos %d carácter."
+msgstr[1] "Esta contraseña es demasiado corta. Debe contener al menos %d caracteres."
+msgstr[2] "Esta contraseña es demasiado corta. Debe contener al menos %d caracteres."
+
+#: languages/django_msgids.py:25
+msgid "Your password can’t be a commonly used password."
+msgstr "Tu contraseña no puede ser una contraseña de uso común."
+
+#: languages/django_msgids.py:26
+msgid "This password is too common."
+msgstr "Esta contraseña es demasiado común."
+
+#: languages/django_msgids.py:27
+msgid "Your password can’t be entirely numeric."
+msgstr "Tu contraseña no puede ser completamente numérica."
+
+#: languages/django_msgids.py:28
+msgid "This password is entirely numeric."
+msgstr "Esta contraseña es completamente numérica."
 
 #: languages/engine_msgids.py:11
 msgid "ALGO page on CoinMarketCap"
@@ -1418,10 +1472,8 @@ msgid "What We Offer"
 msgstr "Qué ofrecemos"
 
 #: templates/about.html:19
-msgid "✅ Real-time ASA & NFT valuations from all major Algorand DEXs"
-msgstr ""
-"✅ Valoraciones de ASA y NFT en tiempo real de todos los grandes DEX de "
-"Algorand"
+msgid "✅ Real-time ASA & NFT valuations from all Algorand DEXs"
+msgstr "✅ Valoraciones de ASA y NFT en tiempo real de todos los DEX de Algorand"
 
 #: templates/about.html:20
 msgid ""
@@ -1567,17 +1619,14 @@ msgstr "Equipo y financiación"
 
 #: templates/about.html:52
 msgid ""
-"Founded by Ivica Paleka, a senior software engineer with 25+ years of "
+"Founded by Ivica Paleka, a senior software engineer with 30+ years of "
 "experience. ASA Stats is now transitioning into its second phase of "
 "decentralized development."
-msgstr ""
-"Fundado por Ivica Paleka, ingeniero de software sénior con más de 25 años de "
-"experiencia. ASA Stats está pasando ahora a su segunda fase de desarrollo "
-"descentralizado."
+msgstr "Fundado por Ivica Paleka, ingeniero de software sénior con más de 30 años de experiencia. ASA Stats está pasando ahora a su segunda fase de desarrollo descentralizado."
 
 #: templates/about.html:54
-msgid "Received two grants from the Algorand Foundation"
-msgstr "Recibió dos subvenciones de la Algorand Foundation"
+msgid "Received three grants from the Algorand Foundation"
+msgstr "Recibió tres subvenciones de la Algorand Foundation"
 
 #: templates/about.html:55
 msgid "Completed a presale to fund core infrastructure and DAO formation"
@@ -5910,11 +5959,8 @@ msgstr ""
 msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
-"class=\"link\">Your own figures</a>)."
-msgstr ""
-"Los tokens comprados en un exchange y retirados a tu dirección llegan a su "
-"valor de mercado salvo que introduzcas lo que pagaste (consulta <a "
-"href=\"#own-figures\" class=\"link\">Tus propias cifras</a>)."
+"class=\"link link-hover\">Your own figures</a>)."
+msgstr "Los tokens comprados en un exchange y retirados a tu dirección llegan a su valor de mercado salvo que introduzcas lo que pagaste (consulta <a href=\"#own-figures\" class=\"link link-hover\">Tus propias cifras</a>)."
 
 #: templates/methodology.html:71
 msgid ""
@@ -8300,8 +8346,8 @@ msgid "Your permission level updates automatically"
 msgstr "Tu nivel de permiso se actualiza automáticamente"
 
 #: templates/subscriptions.html:58
-msgid "You can view or manage your tier at any time through the dashboard."
-msgstr "Puedes ver o gestionar tu nivel en cualquier momento desde el panel."
+msgid "You can view your tier at any time on your profile page."
+msgstr "Puedes ver tu nivel en cualquier momento en tu página de perfil."
 
 #: templates/subscriptions.html:61
 msgid "Subscription Models"
@@ -8749,11 +8795,9 @@ msgstr ""
 msgid ""
 "<strong>Pools that count</strong> are the ALGO/ASASTATS pools on Pact and "
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
-"tokens in a Tinyman farm or another contract do not count."
-msgstr ""
-"<strong>Los pools que cuentan</strong> son los pools ALGO/ASASTATS de Pact y "
-"Tinyman v2, con los tokens LP en tu billetera o en staking en una farm de "
-"Pact. Los tokens LP en una farm de Tinyman u otro contrato no cuentan."
+"tokens in a Tinyman farm or another contract do not count. If you hold LP "
+"tokens of another ASASTATS pool, contact us and we can add that pool."
+msgstr "<strong>Los pools que cuentan</strong> son los pools ALGO/ASASTATS de Pact y Tinyman v2, con los tokens LP en tu billetera o en staking en una farm de Pact. Los tokens LP en una farm de Tinyman u otro contrato no cuentan. Si tienes tokens LP de otro pool de ASASTATS, contáctanos y podemos añadir ese pool."
 
 #: templates/subscriptions.html:285
 #, python-format
@@ -9524,66 +9568,66 @@ msgstr ""
 "Hacer que el nombre del grupo sea único y accesible públicamente para "
 "cualquiera"
 
-#: walletauth/gating_views.py:42
+#: walletauth/gating_views.py:44
 msgid "addresses must be a list"
 msgstr "addresses debe ser una lista"
 
-#: walletauth/link_views.py:108 walletauth/link_views.py:155
-#: walletauth/link_views.py:159 walletauth/login_views.py:147
-#: walletauth/login_views.py:210 walletauth/views.py:85 walletauth/views.py:144
+#: walletauth/link_views.py:109 walletauth/link_views.py:164
+#: walletauth/link_views.py:170 walletauth/login_views.py:148
+#: walletauth/login_views.py:221 walletauth/views.py:88 walletauth/views.py:150
 msgid "Unsupported chain"
 msgstr "Cadena no compatible"
 
-#: walletauth/link_views.py:111 walletauth/login_views.py:150
+#: walletauth/link_views.py:115 walletauth/login_views.py:154
 #: walletauth/views.py:76
 msgid "Invalid or missing address"
 msgstr "Dirección no válida o ausente"
 
-#: walletauth/link_views.py:153 walletauth/login_views.py:206
-#: walletauth/views.py:140
+#: walletauth/link_views.py:160 walletauth/login_views.py:215
+#: walletauth/views.py:144
 msgid "Missing nonce"
 msgstr "Falta la solicitud de firma"
 
-#: walletauth/link_views.py:171 walletauth/login_views.py:228
-#: walletauth/views.py:174
+#: walletauth/link_views.py:185 walletauth/login_views.py:242
+#: walletauth/views.py:183
 msgid "Signature verification failed"
 msgstr "La verificación de la firma ha fallado"
 
-#: walletauth/link_views.py:184 walletauth/views.py:155
+#: walletauth/link_views.py:200 walletauth/views.py:162
 msgid "Nonce not found or already used"
 msgstr "Solicitud de firma no encontrada o ya usada"
 
-#: walletauth/link_views.py:188 walletauth/login_views.py:249
-#: walletauth/views.py:160
+#: walletauth/link_views.py:205 walletauth/login_views.py:266
+#: walletauth/views.py:168
 msgid "Nonce expired"
 msgstr "La solicitud de firma ha caducado"
 
-#: walletauth/link_views.py:190 walletauth/login_views.py:254
-#: walletauth/views.py:180
+#: walletauth/link_views.py:209 walletauth/login_views.py:273
+#: walletauth/views.py:190
 msgid "Nonce already used"
 msgstr "La solicitud de firma ya se ha usado"
 
-#: walletauth/link_views.py:205 walletauth/views.py:195
+#: walletauth/link_views.py:226 walletauth/views.py:207
 msgid "This address is already linked to another account."
 msgstr "Esta dirección ya está vinculada a otra cuenta."
 
-#: walletauth/link_views.py:213
+#: walletauth/link_views.py:236
 msgid "You have reached the maximum number of connected addresses."
 msgstr "Has alcanzado el número máximo de direcciones conectadas."
 
-#: walletauth/login_views.py:159
+#: walletauth/login_views.py:166
 msgid "Invalid binding"
 msgstr "Vinculación de la solicitud no válida"
 
-#: walletauth/login_views.py:222
+#: walletauth/login_views.py:234
 msgid "Sign-in for this chain is not yet enabled"
 msgstr "El inicio de sesión para esta cadena aún no está habilitado"
 
-#: walletauth/login_views.py:237 walletauth/login_views.py:246
+#: walletauth/login_views.py:253 walletauth/login_views.py:262
 msgid "Invalid or used nonce"
 msgstr "Solicitud de firma no válida o ya usada"
 
-#: walletauth/login_views.py:264
+#: walletauth/login_views.py:284
 msgid ""
 "This wallet is linked to more than one account, so it can't be used to sign "
 "in. Please log in with your email and password or a social account."
@@ -9592,7 +9636,7 @@ msgstr ""
 "para iniciar sesión. Inicia sesión con tu correo y contraseña o con una "
 "cuenta social."
 
-#: walletauth/login_views.py:276
+#: walletauth/login_views.py:296
 msgid ""
 "No account is linked to this wallet. Sign in another way first, then link "
 "this wallet from your profile."
@@ -9608,14 +9652,14 @@ msgstr "Establece otra dirección como principal antes de eliminar esta"
 msgid "The primary address must remain login-capable"
 msgstr "La dirección principal debe seguir pudiendo iniciar sesión"
 
-#: walletauth/management_views.py:50
+#: walletauth/management_views.py:52
 msgid "No primary address to authorize with"
 msgstr "No hay dirección principal con la que autorizar"
 
-#: walletauth/views.py:81
+#: walletauth/views.py:82
 msgid "Address does not match your profile address"
 msgstr "La dirección no coincide con la dirección de tu perfil"
 
-#: walletauth/views.py:136
+#: walletauth/views.py:139
 msgid "Your profile has no valid address"
 msgstr "Tu perfil no tiene una dirección válida"

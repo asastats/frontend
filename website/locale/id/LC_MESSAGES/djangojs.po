@@ -464,7 +464,8 @@ msgstr "Tidak tersedia saat ini, coba lagi nanti."
 
 #: static/js/optins.js:23
 msgid "the app no longer exists, so nothing can be held in it"
-msgstr "aplikasi sudah tidak ada, jadi tidak ada yang bisa tersimpan di dalamnya"
+msgstr ""
+"aplikasi sudah tidak ada, jadi tidak ada yang bisa tersimpan di dalamnya"
 
 #: static/js/optins.js:25
 msgid "nothing staked and no rewards left"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:06+0000\n"
+"POT-Creation-Date: 2026-12-06 10:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -331,23 +331,35 @@ msgstr "Masukkan alamat Algorand dan/atau nama .algo"
 msgid "Public URL"
 msgstr "URL publik"
 
-#: core/forms.py:413 templates/profile_settings.html:24
+#: core/forms.py:344
+msgid "First name"
+msgstr "Nama depan"
+
+#: core/forms.py:345
+msgid "Last name"
+msgstr "Nama belakang"
+
+#: core/forms.py:389
+msgid "Address"
+msgstr "Alamat"
+
+#: core/forms.py:414 templates/profile_settings.html:24
 #: templates/profile_settings.html:36
 msgid "Smart router"
 msgstr "Smart router"
 
-#: core/forms.py:438 templates/profile_settings.html:146
+#: core/forms.py:439 templates/profile_settings.html:146
 #: templates/profile_settings.html:159 templates/snippets/asas/meta.html:22
 msgid "Explorer"
 msgstr "Block explorer"
 
-#: core/forms.py:486 templates/profile_settings.html:56
+#: core/forms.py:487 templates/profile_settings.html:56
 #: templates/profile_settings.html:68
 #: templates/snippets/dynamic/toolbar.html:56
 msgid "Currency"
 msgstr "Mata uang"
 
-#: core/forms.py:526 templates/profile_settings.html:258
+#: core/forms.py:527 templates/profile_settings.html:258
 #: templates/profile_settings.html:271
 msgid "Address page layout"
 msgstr "Tata letak halaman alamat"
@@ -418,6 +430,44 @@ msgstr "Preferensi block explorer disimpan."
 #: core/views.py:1777
 msgid "Smart router preference saved."
 msgstr "Preferensi smart router disimpan."
+
+#: languages/django_msgids.py:12
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "Kata sandimu tidak boleh terlalu mirip dengan informasi pribadimu yang lain."
+
+#: languages/django_msgids.py:14
+#, python-format
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "Kata sandi terlalu mirip dengan %(verbose_name)s."
+
+#: languages/django_msgids.py:16
+#, python-format
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "Kata sandimu harus berisi setidaknya %(min_length)d karakter."
+
+#: languages/django_msgids.py:21
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural ""
+"This password is too short. It must contain at least %d characters."
+msgstr[0] "Kata sandi terlalu pendek. Harus berisi setidaknya %d karakter."
+
+#: languages/django_msgids.py:25
+msgid "Your password can’t be a commonly used password."
+msgstr "Kata sandimu tidak boleh berupa kata sandi yang umum dipakai."
+
+#: languages/django_msgids.py:26
+msgid "This password is too common."
+msgstr "Kata sandi ini terlalu umum."
+
+#: languages/django_msgids.py:27
+msgid "Your password can’t be entirely numeric."
+msgstr "Kata sandimu tidak boleh hanya berisi angka."
+
+#: languages/django_msgids.py:28
+msgid "This password is entirely numeric."
+msgstr "Kata sandi ini hanya berisi angka."
 
 #: languages/engine_msgids.py:11
 msgid "ALGO page on CoinMarketCap"
@@ -1380,8 +1430,8 @@ msgid "What We Offer"
 msgstr "Apa yang kami tawarkan"
 
 #: templates/about.html:19
-msgid "✅ Real-time ASA & NFT valuations from all major Algorand DEXs"
-msgstr "✅ Penilaian ASA & NFT real-time dari semua DEX utama Algorand"
+msgid "✅ Real-time ASA & NFT valuations from all Algorand DEXs"
+msgstr "✅ Penilaian ASA & NFT real-time dari semua DEX Algorand"
 
 #: templates/about.html:20
 msgid ""
@@ -1526,17 +1576,14 @@ msgstr "Tim & pendanaan"
 
 #: templates/about.html:52
 msgid ""
-"Founded by Ivica Paleka, a senior software engineer with 25+ years of "
+"Founded by Ivica Paleka, a senior software engineer with 30+ years of "
 "experience. ASA Stats is now transitioning into its second phase of "
 "decentralized development."
-msgstr ""
-"Didirikan oleh Ivica Paleka, seorang insinyur perangkat lunak senior dengan "
-"pengalaman lebih dari 25 tahun. ASA Stats kini beralih ke fase kedua "
-"pengembangan terdesentralisasi."
+msgstr "Didirikan oleh Ivica Paleka, seorang insinyur perangkat lunak senior dengan pengalaman lebih dari 30 tahun. ASA Stats kini beralih ke fase kedua pengembangan terdesentralisasi."
 
 #: templates/about.html:54
-msgid "Received two grants from the Algorand Foundation"
-msgstr "Menerima dua hibah dari Algorand Foundation"
+msgid "Received three grants from the Algorand Foundation"
+msgstr "Menerima tiga hibah dari Algorand Foundation"
 
 #: templates/about.html:55
 msgid "Completed a presale to fund core infrastructure and DAO formation"
@@ -5826,11 +5873,8 @@ msgstr ""
 msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
-"class=\"link\">Your own figures</a>)."
-msgstr ""
-"Token yang dibeli di bursa dan ditarik ke alamatmu masuk dengan nilai "
-"pasarnya kecuali kamu memasukkan berapa yang kamu bayar (lihat <a "
-"href=\"#own-figures\" class=\"link\">Angka milikmu sendiri</a>)."
+"class=\"link link-hover\">Your own figures</a>)."
+msgstr "Token yang dibeli di bursa dan ditarik ke alamatmu masuk dengan nilai pasarnya kecuali kamu memasukkan berapa yang kamu bayar (lihat <a href=\"#own-figures\" class=\"link link-hover\">Angka milikmu sendiri</a>)."
 
 #: templates/methodology.html:71
 msgid ""
@@ -8148,8 +8192,8 @@ msgid "Your permission level updates automatically"
 msgstr "Tingkat izinmu diperbarui secara otomatis"
 
 #: templates/subscriptions.html:58
-msgid "You can view or manage your tier at any time through the dashboard."
-msgstr "Kamu bisa melihat atau mengelola tingkatmu kapan saja melalui dasbor."
+msgid "You can view your tier at any time on your profile page."
+msgstr "Kamu bisa melihat tingkatmu kapan saja di halaman profil."
 
 #: templates/subscriptions.html:61
 msgid "Subscription Models"
@@ -8589,11 +8633,9 @@ msgstr ""
 msgid ""
 "<strong>Pools that count</strong> are the ALGO/ASASTATS pools on Pact and "
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
-"tokens in a Tinyman farm or another contract do not count."
-msgstr ""
-"<strong>Pool yang dihitung</strong> adalah pool ALGO/ASASTATS di Pact dan "
-"Tinyman v2, dengan token LP di dompetmu atau di-stake di farm Pact. Token LP "
-"di farm Tinyman atau kontrak lain tidak dihitung."
+"tokens in a Tinyman farm or another contract do not count. If you hold LP "
+"tokens of another ASASTATS pool, contact us and we can add that pool."
+msgstr "<strong>Pool yang dihitung</strong> adalah pool ALGO/ASASTATS di Pact dan Tinyman v2, dengan token LP di dompetmu atau di-stake di farm Pact. Token LP di farm Tinyman atau kontrak lain tidak dihitung. Jika kamu memegang token LP dari pool ASASTATS lain, hubungi kami dan kami bisa menambahkan pool itu."
 
 #: templates/subscriptions.html:285
 #, python-format
@@ -9342,66 +9384,66 @@ msgstr "Nama .algo NFDomains tidak diizinkan sebagai nama grup"
 msgid "Make bundle name unique and publicly accessible by anyone"
 msgstr "Jadikan nama grup unik dan bisa diakses publik oleh siapa pun"
 
-#: walletauth/gating_views.py:42
+#: walletauth/gating_views.py:44
 msgid "addresses must be a list"
 msgstr "addresses harus berupa daftar"
 
-#: walletauth/link_views.py:108 walletauth/link_views.py:155
-#: walletauth/link_views.py:159 walletauth/login_views.py:147
-#: walletauth/login_views.py:210 walletauth/views.py:85 walletauth/views.py:144
+#: walletauth/link_views.py:109 walletauth/link_views.py:164
+#: walletauth/link_views.py:170 walletauth/login_views.py:148
+#: walletauth/login_views.py:221 walletauth/views.py:88 walletauth/views.py:150
 msgid "Unsupported chain"
 msgstr "Blockchain tidak didukung"
 
-#: walletauth/link_views.py:111 walletauth/login_views.py:150
+#: walletauth/link_views.py:115 walletauth/login_views.py:154
 #: walletauth/views.py:76
 msgid "Invalid or missing address"
 msgstr "Alamat tidak valid atau tidak ada"
 
-#: walletauth/link_views.py:153 walletauth/login_views.py:206
-#: walletauth/views.py:140
+#: walletauth/link_views.py:160 walletauth/login_views.py:215
+#: walletauth/views.py:144
 msgid "Missing nonce"
 msgstr "Permintaan tanda tangan tidak ada"
 
-#: walletauth/link_views.py:171 walletauth/login_views.py:228
-#: walletauth/views.py:174
+#: walletauth/link_views.py:185 walletauth/login_views.py:242
+#: walletauth/views.py:183
 msgid "Signature verification failed"
 msgstr "Verifikasi tanda tangan gagal"
 
-#: walletauth/link_views.py:184 walletauth/views.py:155
+#: walletauth/link_views.py:200 walletauth/views.py:162
 msgid "Nonce not found or already used"
 msgstr "Permintaan tanda tangan tidak ditemukan atau sudah digunakan"
 
-#: walletauth/link_views.py:188 walletauth/login_views.py:249
-#: walletauth/views.py:160
+#: walletauth/link_views.py:205 walletauth/login_views.py:266
+#: walletauth/views.py:168
 msgid "Nonce expired"
 msgstr "Permintaan tanda tangan sudah kedaluwarsa"
 
-#: walletauth/link_views.py:190 walletauth/login_views.py:254
-#: walletauth/views.py:180
+#: walletauth/link_views.py:209 walletauth/login_views.py:273
+#: walletauth/views.py:190
 msgid "Nonce already used"
 msgstr "Permintaan tanda tangan sudah digunakan"
 
-#: walletauth/link_views.py:205 walletauth/views.py:195
+#: walletauth/link_views.py:226 walletauth/views.py:207
 msgid "This address is already linked to another account."
 msgstr "Alamat ini sudah tertaut ke akun lain."
 
-#: walletauth/link_views.py:213
+#: walletauth/link_views.py:236
 msgid "You have reached the maximum number of connected addresses."
 msgstr "Kamu sudah mencapai jumlah maksimum alamat yang terhubung."
 
-#: walletauth/login_views.py:159
+#: walletauth/login_views.py:166
 msgid "Invalid binding"
 msgstr "Pengikatan permintaan tidak valid"
 
-#: walletauth/login_views.py:222
+#: walletauth/login_views.py:234
 msgid "Sign-in for this chain is not yet enabled"
 msgstr "Masuk untuk blockchain ini belum diaktifkan"
 
-#: walletauth/login_views.py:237 walletauth/login_views.py:246
+#: walletauth/login_views.py:253 walletauth/login_views.py:262
 msgid "Invalid or used nonce"
 msgstr "Permintaan tanda tangan tidak valid atau sudah digunakan"
 
-#: walletauth/login_views.py:264
+#: walletauth/login_views.py:284
 msgid ""
 "This wallet is linked to more than one account, so it can't be used to sign "
 "in. Please log in with your email and password or a social account."
@@ -9409,7 +9451,7 @@ msgstr ""
 "Dompet ini tertaut ke lebih dari satu akun, jadi tidak bisa dipakai untuk "
 "masuk. Masuk dengan email dan kata sandi atau akun media sosial."
 
-#: walletauth/login_views.py:276
+#: walletauth/login_views.py:296
 msgid ""
 "No account is linked to this wallet. Sign in another way first, then link "
 "this wallet from your profile."
@@ -9425,14 +9467,14 @@ msgstr "Jadikan alamat lain sebagai alamat utama sebelum menghapus yang ini"
 msgid "The primary address must remain login-capable"
 msgstr "Alamat utama harus tetap bisa dipakai untuk masuk"
 
-#: walletauth/management_views.py:50
+#: walletauth/management_views.py:52
 msgid "No primary address to authorize with"
 msgstr "Tidak ada alamat utama untuk otorisasi"
 
-#: walletauth/views.py:81
+#: walletauth/views.py:82
 msgid "Address does not match your profile address"
 msgstr "Alamat tidak cocok dengan alamat profilmu"
 
-#: walletauth/views.py:136
+#: walletauth/views.py:139
 msgid "Your profile has no valid address"
 msgstr "Profilmu tidak memiliki alamat yang valid"

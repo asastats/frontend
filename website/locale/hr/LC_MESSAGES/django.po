@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:06+0000\n"
+"POT-Creation-Date: 2026-12-06 10:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -330,23 +330,35 @@ msgstr "Unesi Algorand adrese i/ili .algo imena"
 msgid "Public URL"
 msgstr "Javni URL"
 
-#: core/forms.py:413 templates/profile_settings.html:24
+#: core/forms.py:344
+msgid "First name"
+msgstr "Ime"
+
+#: core/forms.py:345
+msgid "Last name"
+msgstr "Prezime"
+
+#: core/forms.py:389
+msgid "Address"
+msgstr "Adresa"
+
+#: core/forms.py:414 templates/profile_settings.html:24
 #: templates/profile_settings.html:36
 msgid "Smart router"
 msgstr "Pametni usmjerivač"
 
-#: core/forms.py:438 templates/profile_settings.html:146
+#: core/forms.py:439 templates/profile_settings.html:146
 #: templates/profile_settings.html:159 templates/snippets/asas/meta.html:22
 msgid "Explorer"
 msgstr "Preglednik blokova"
 
-#: core/forms.py:486 templates/profile_settings.html:56
+#: core/forms.py:487 templates/profile_settings.html:56
 #: templates/profile_settings.html:68
 #: templates/snippets/dynamic/toolbar.html:56
 msgid "Currency"
 msgstr "Valuta"
 
-#: core/forms.py:526 templates/profile_settings.html:258
+#: core/forms.py:527 templates/profile_settings.html:258
 #: templates/profile_settings.html:271
 msgid "Address page layout"
 msgstr "Izgled stranice adrese"
@@ -423,6 +435,48 @@ msgstr "Preglednik blokova je spremljen."
 #: core/views.py:1777
 msgid "Smart router preference saved."
 msgstr "Postavka pametnog usmjerivača je spremljena."
+
+#: languages/django_msgids.py:12
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "Lozinka ne smije biti previše slična tvojim ostalim osobnim podacima."
+
+#: languages/django_msgids.py:14
+#, python-format
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "Lozinka je previše slična polju „%(verbose_name)s“."
+
+#: languages/django_msgids.py:16
+#, python-format
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "Lozinka mora imati najmanje %(min_length)d znak."
+msgstr[1] "Lozinka mora imati najmanje %(min_length)d znaka."
+msgstr[2] "Lozinka mora imati najmanje %(min_length)d znakova."
+
+#: languages/django_msgids.py:21
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural ""
+"This password is too short. It must contain at least %d characters."
+msgstr[0] "Lozinka je prekratka. Mora imati najmanje %d znak."
+msgstr[1] "Lozinka je prekratka. Mora imati najmanje %d znaka."
+msgstr[2] "Lozinka je prekratka. Mora imati najmanje %d znakova."
+
+#: languages/django_msgids.py:25
+msgid "Your password can’t be a commonly used password."
+msgstr "Lozinka ne smije biti neka od često korištenih lozinki."
+
+#: languages/django_msgids.py:26
+msgid "This password is too common."
+msgstr "Ova je lozinka previše uobičajena."
+
+#: languages/django_msgids.py:27
+msgid "Your password can’t be entirely numeric."
+msgstr "Lozinka se ne smije sastojati samo od brojki."
+
+#: languages/django_msgids.py:28
+msgid "This password is entirely numeric."
+msgstr "Ova se lozinka sastoji samo od brojki."
 
 #: languages/engine_msgids.py:11
 msgid "ALGO page on CoinMarketCap"
@@ -1388,9 +1442,7 @@ msgstr "ASA Stats - o nama"
 msgid ""
 "Real-Time Asset Tracking. Community-Governed. Built for the Algorand "
 "Ecosystem."
-msgstr ""
-"Praćenje imovine u stvarnom vremenu. Upravlja zajednica. Izrađeno za "
-"Algorand ekosustav."
+msgstr "Praćenje imovine u stvarnom vremenu. Zajednica upravlja. Izrađeno za Algorand ekosustav."
 
 #: templates/about.html:8
 msgid "About us"
@@ -1405,21 +1457,15 @@ msgid ""
 "To deliver real-time valuations and complete asset visibility for every ASA "
 "and NFT on Algorand — empowering users, developers, and investors to manage "
 "portfolios with confidence, transparency, and full data sovereignty."
-msgstr ""
-"Pružati procjene u stvarnom vremenu i potpun uvid u imovinu za svaki ASA "
-"token i NFT na Algorandu — kako bi korisnici, programeri i ulagači "
-"upravljali portfeljima sigurno, transparentno i uz potpunu kontrolu nad "
-"svojim podacima."
+msgstr "Pružati procjene u stvarnom vremenu i potpun uvid u imovinu za svaki ASA token i NFT na Algorandu, kako bi korisnici, programeri i ulagači upravljali portfeljima sigurno, transparentno i uz potpunu kontrolu nad svojim podacima."
 
 #: templates/about.html:16
 msgid "What We Offer"
 msgstr "Što nudimo"
 
 #: templates/about.html:19
-msgid "✅ Real-time ASA & NFT valuations from all major Algorand DEXs"
-msgstr ""
-"✅ Procjene ASA tokena i NFT-ova u stvarnom vremenu sa svih većih Algorand "
-"DEX-ova"
+msgid "✅ Real-time ASA & NFT valuations from all Algorand DEXs"
+msgstr "✅ Procjene ASA tokena i NFT-ova u stvarnom vremenu sa svih Algorand DEX-ova"
 
 #: templates/about.html:20
 msgid ""
@@ -1432,8 +1478,7 @@ msgstr ""
 #: templates/about.html:21
 msgid ""
 "✅ Bundle management — group and label multiple addresses with custom names"
-msgstr ""
-"✅ Upravljanje skupinama — grupiraj više adresa i daj im vlastite nazive"
+msgstr "✅ Upravljanje skupinama — grupiranje više adresa pod jedinstvenim nazivom"
 
 #: templates/about.html:22
 msgid "✅ Mobile apps for iOS and Android"
@@ -1442,9 +1487,7 @@ msgstr "✅ Mobilne aplikacije za iOS i Android"
 #: templates/about.html:23
 msgid ""
 "✅ Developer API (v2) — fetch valuations, bundle data, NFT pricing, and more"
-msgstr ""
-"✅ API za programere (v2) — dohvaćaj procjene, podatke o skupinama, cijene "
-"NFT-ova i više"
+msgstr "✅ API za programere (v2) — dohvaćanje procjena, podataka o skupinama, cijena NFT-ova i više"
 
 #: templates/about.html:24
 msgid ""
@@ -1462,9 +1505,7 @@ msgstr "DAO upravljanje (2026.)"
 msgid ""
 "The ASA Stats DAO is live, with core infrastructure and treasury now "
 "operating under a limited-governor model."
-msgstr ""
-"ASA Stats DAO radi, a temeljna infrastruktura i riznica sada djeluju po "
-"modelu ograničenog broja guvernera."
+msgstr "ASA Stats DAO je ustanovljen, a temeljna infrastruktura i riznica sada djeluju po modelu ograničenog broja guvernera."
 
 #: templates/about.html:30
 msgid "Current State"
@@ -1563,21 +1604,18 @@ msgstr "Tim i financiranje"
 
 #: templates/about.html:52
 msgid ""
-"Founded by Ivica Paleka, a senior software engineer with 25+ years of "
+"Founded by Ivica Paleka, a senior software engineer with 30+ years of "
 "experience. ASA Stats is now transitioning into its second phase of "
 "decentralized development."
-msgstr ""
-"Osnivač je Ivica Paleka, viši softverski inženjer s više od 25 godina "
-"iskustva. ASA Stats sada prelazi u drugu fazu decentraliziranog razvoja."
+msgstr "Osnivač je Ivica Paleka, viši softverski inženjer s više od 30 godina iskustva. ASA Stats sada prelazi u drugu fazu decentraliziranog razvoja."
 
 #: templates/about.html:54
-msgid "Received two grants from the Algorand Foundation"
-msgstr "Dobio dvije potpore od Algorand Foundationa"
+msgid "Received three grants from the Algorand Foundation"
+msgstr "Dobio tri potpore od Algorand Foundationa"
 
 #: templates/about.html:55
 msgid "Completed a presale to fund core infrastructure and DAO formation"
-msgstr ""
-"Proveo predprodaju za financiranje temeljne infrastrukture i osnivanje DAO-a"
+msgstr "Proveo pretprodaju za financiranje temeljne infrastrukture i osnivanje DAO-a"
 
 #: templates/about.html:56
 msgid ""
@@ -2739,7 +2777,7 @@ msgstr "Česta pitanja"
 
 #: templates/base.html:172 templates/sitemap.html:9
 msgid "Sitemap"
-msgstr "Karta stranice"
+msgstr "Karta web-mjesta"
 
 #: templates/base.html:177 templates/faq.html:62
 msgid "Developers"
@@ -5828,11 +5866,8 @@ msgstr ""
 msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
-"class=\"link\">Your own figures</a>)."
-msgstr ""
-"Tokeni kupljeni na mjenjačnici i povučeni na tvoju adresu stižu po tržišnoj "
-"vrijednosti, osim ako ne uneseš koliko si platio (pogledaj <a href=\"#own-"
-"figures\" class=\"link\">Tvoji vlastiti iznosi</a>)."
+"class=\"link link-hover\">Your own figures</a>)."
+msgstr "Tokeni kupljeni na mjenjačnici i povučeni na tvoju adresu stižu po tržišnoj vrijednosti, osim ako ne uneseš koliko si platio (pogledaj <a href=\"#own-figures\" class=\"link link-hover\">Tvoji vlastiti iznosi</a>)."
 
 #: templates/methodology.html:71
 msgid ""
@@ -6136,9 +6171,7 @@ msgstr ""
 msgid ""
 "You have no tokens yet. Obtaining a pair gives you a refresh token and an "
 "access token for the ASA Stats API."
-msgstr ""
-"Još nemaš tokena. Par tokena daje ti token za osvježavanje i pristupni token "
-"za ASA Stats API."
+msgstr "Još nemaš tokene. Par tokena daje ti token za osvježavanje i pristupni token za ASA Stats API."
 
 #: templates/profile_api.html:70
 msgid "Obtain a new pair"
@@ -6730,7 +6763,7 @@ msgstr ""
 #: templates/sitemap.html:3
 #, python-format
 msgid "%(name)s sitemap"
-msgstr "Karta stranice %(name)s"
+msgstr "Karta web-mjesta %(name)s"
 
 #: templates/sitemap.html:4
 #, python-format
@@ -7999,11 +8032,7 @@ msgid ""
 "add more bundles, address layouts, user widgets and API access. "
 "Subscriptions are paid in <strong>ASASTATS tokens</strong> and run through "
 "Subtopia's <strong>on-chain smart contracts</strong>."
-msgstr ""
-"Praćenje portfelja na ASA Stats besplatno je, s procjenama uživo. Plaćene "
-"razine dodaju više skupina, izgleda adresa, korisničkih widgeta i pristup "
-"API-ju. Pretplate se plaćaju u <strong>ASASTATS tokenima</strong> i rade "
-"putem Subtopijinih <strong>pametnih ugovora na blockchainu</strong>."
+msgstr "Praćenje portfelja na ASA Stats je besplatno, uključujući procjene uživo. Plaćene razine dodaju više skupina, izgleda adresa, korisničkih widgeta i pristup API-ju. Pretplate se plaćaju u <strong>ASASTATS tokenima</strong> i obrađuju putem Subtopijinih <strong>pametnih ugovora na blockchainu</strong>."
 
 #: templates/subscriptions.html:12
 msgid ""
@@ -8011,11 +8040,7 @@ msgid ""
 "add more bundles, address layouts, user widgets and API access. "
 "Subscriptions are run through Subtopia's <strong>on-chain smart contracts</"
 "strong>."
-msgstr ""
-"Praćenje portfelja na ASA Stats besplatno je, s procjenama uživo. Plaćene "
-"razine dodaju više skupina, izgleda adresa, korisničkih widgeta i pristup "
-"API-ju. Pretplate rade putem Subtopijinih <strong>pametnih ugovora na "
-"blockchainu</strong>."
+msgstr "Praćenje portfelja na ASA Stats je besplatno, uključujući procjene uživo. Plaćene razine dodaju više skupina, izgleda adresa, korisničkih widgeta i pristup API-ju. Pretplate se obrađuju putem Subtopijinih <strong>pametnih ugovora na blockchainu</strong>."
 
 #: templates/subscriptions.html:13
 msgid "Always Free for Everyone"
@@ -8193,10 +8218,8 @@ msgid "Your permission level updates automatically"
 msgstr "Tvoja razina dopuštenja ažurira se automatski"
 
 #: templates/subscriptions.html:58
-msgid "You can view or manage your tier at any time through the dashboard."
-msgstr ""
-"Svoju razinu možeš u bilo kojem trenutku pregledati ili promijeniti na "
-"nadzornoj ploči."
+msgid "You can view your tier at any time on your profile page."
+msgstr "Svoju razinu možeš u bilo kojem trenutku vidjeti na stranici profila."
 
 #: templates/subscriptions.html:61
 msgid "Subscription Models"
@@ -8639,11 +8662,9 @@ msgstr ""
 msgid ""
 "<strong>Pools that count</strong> are the ALGO/ASASTATS pools on Pact and "
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
-"tokens in a Tinyman farm or another contract do not count."
-msgstr ""
-"<strong>Računaju se bazeni</strong> ALGO/ASASTATS na Pactu i Tinymanu v2, s "
-"LP tokenima u tvom novčaniku ili u stakingu u Pact farmi. LP tokeni u "
-"Tinyman farmi ili drugom ugovoru ne računaju se."
+"tokens in a Tinyman farm or another contract do not count. If you hold LP "
+"tokens of another ASASTATS pool, contact us and we can add that pool."
+msgstr "<strong>Računaju se bazeni</strong> ALGO/ASASTATS na Pactu i Tinymanu v2, s LP tokenima u tvom novčaniku ili u stakingu u Pact farmi. LP tokeni u Tinyman farmi ili drugom ugovoru ne računaju se. Ako imaš LP tokene nekog drugog ASASTATS bazena, javi nam se i možemo dodati taj bazen."
 
 #: templates/subscriptions.html:285
 #, python-format
@@ -9393,66 +9414,66 @@ msgstr "NFDomains .algo imena nisu dopuštena kao nazivi skupina"
 msgid "Make bundle name unique and publicly accessible by anyone"
 msgstr "Neka naziv skupine bude jedinstven i javno dostupan svima"
 
-#: walletauth/gating_views.py:42
+#: walletauth/gating_views.py:44
 msgid "addresses must be a list"
 msgstr "addresses mora biti popis"
 
-#: walletauth/link_views.py:108 walletauth/link_views.py:155
-#: walletauth/link_views.py:159 walletauth/login_views.py:147
-#: walletauth/login_views.py:210 walletauth/views.py:85 walletauth/views.py:144
+#: walletauth/link_views.py:109 walletauth/link_views.py:164
+#: walletauth/link_views.py:170 walletauth/login_views.py:148
+#: walletauth/login_views.py:221 walletauth/views.py:88 walletauth/views.py:150
 msgid "Unsupported chain"
 msgstr "Nepodržan blockchain"
 
-#: walletauth/link_views.py:111 walletauth/login_views.py:150
+#: walletauth/link_views.py:115 walletauth/login_views.py:154
 #: walletauth/views.py:76
 msgid "Invalid or missing address"
 msgstr "Neispravna ili nedostajuća adresa"
 
-#: walletauth/link_views.py:153 walletauth/login_views.py:206
-#: walletauth/views.py:140
+#: walletauth/link_views.py:160 walletauth/login_views.py:215
+#: walletauth/views.py:144
 msgid "Missing nonce"
 msgstr "Nedostaje zahtjev za potpis"
 
-#: walletauth/link_views.py:171 walletauth/login_views.py:228
-#: walletauth/views.py:174
+#: walletauth/link_views.py:185 walletauth/login_views.py:242
+#: walletauth/views.py:183
 msgid "Signature verification failed"
 msgstr "Provjera potpisa nije uspjela"
 
-#: walletauth/link_views.py:184 walletauth/views.py:155
+#: walletauth/link_views.py:200 walletauth/views.py:162
 msgid "Nonce not found or already used"
 msgstr "Zahtjev za potpis nije pronađen ili je već iskorišten"
 
-#: walletauth/link_views.py:188 walletauth/login_views.py:249
-#: walletauth/views.py:160
+#: walletauth/link_views.py:205 walletauth/login_views.py:266
+#: walletauth/views.py:168
 msgid "Nonce expired"
 msgstr "Zahtjev za potpis je istekao"
 
-#: walletauth/link_views.py:190 walletauth/login_views.py:254
-#: walletauth/views.py:180
+#: walletauth/link_views.py:209 walletauth/login_views.py:273
+#: walletauth/views.py:190
 msgid "Nonce already used"
 msgstr "Zahtjev za potpis je već iskorišten"
 
-#: walletauth/link_views.py:205 walletauth/views.py:195
+#: walletauth/link_views.py:226 walletauth/views.py:207
 msgid "This address is already linked to another account."
 msgstr "Ova je adresa već povezana s drugim računom."
 
-#: walletauth/link_views.py:213
+#: walletauth/link_views.py:236
 msgid "You have reached the maximum number of connected addresses."
 msgstr "Dosegnuo si najveći broj povezanih adresa."
 
-#: walletauth/login_views.py:159
+#: walletauth/login_views.py:166
 msgid "Invalid binding"
 msgstr "Neispravno povezivanje zahtjeva"
 
-#: walletauth/login_views.py:222
+#: walletauth/login_views.py:234
 msgid "Sign-in for this chain is not yet enabled"
 msgstr "Prijava za ovaj blockchain još nije omogućena"
 
-#: walletauth/login_views.py:237 walletauth/login_views.py:246
+#: walletauth/login_views.py:253 walletauth/login_views.py:262
 msgid "Invalid or used nonce"
 msgstr "Neispravan ili iskorišten zahtjev za potpis"
 
-#: walletauth/login_views.py:264
+#: walletauth/login_views.py:284
 msgid ""
 "This wallet is linked to more than one account, so it can't be used to sign "
 "in. Please log in with your email and password or a social account."
@@ -9460,7 +9481,7 @@ msgstr ""
 "Ovaj je novčanik povezan s više računa pa se njime ne možeš prijaviti. "
 "Prijavi se e-poštom i lozinkom ili društvenim računom."
 
-#: walletauth/login_views.py:276
+#: walletauth/login_views.py:296
 msgid ""
 "No account is linked to this wallet. Sign in another way first, then link "
 "this wallet from your profile."
@@ -9476,14 +9497,14 @@ msgstr "Prije uklanjanja postavi drugu adresu kao primarnu"
 msgid "The primary address must remain login-capable"
 msgstr "Primarna adresa mora ostati omogućena za prijavu"
 
-#: walletauth/management_views.py:50
+#: walletauth/management_views.py:52
 msgid "No primary address to authorize with"
 msgstr "Nema primarne adrese za autorizaciju"
 
-#: walletauth/views.py:81
+#: walletauth/views.py:82
 msgid "Address does not match your profile address"
 msgstr "Adresa se ne podudara s adresom tvog profila"
 
-#: walletauth/views.py:136
+#: walletauth/views.py:139
 msgid "Your profile has no valid address"
 msgstr "Tvoj profil nema ispravnu adresu"

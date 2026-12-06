@@ -341,8 +341,8 @@ class UpdateUserForm(ModelForm):
         model = User
         fields = ("first_name", "last_name")
         labels = {
-            "first_name": "First name",
-            "last_name": "Last name",
+            "first_name": _("First name"),
+            "last_name": _("Last name"),
         }
         error_messages = {
             "first_name": {
@@ -386,6 +386,7 @@ ProfileFormSet = inlineformset_factory(
     Profile,
     formset=ProfileInlineForm,
     fields=("address",),
+    labels={"address": _("Address")},
 )
 """Formset for editing profile's data.
 It is instantiated together with :class:`UpdateUserForm` form instance

@@ -841,6 +841,7 @@ class TestProfileFormSet:
         formset = ProfileFormSet()
         assert "address" in formset.form.base_fields
         assert isinstance(formset.address, CharField)
+        assert formset.form.base_fields["address"].label == "Address"
         assert formset.address.widget.attrs == {"maxlength": "58"}
         assert formset.address.error_messages.get("required")
 

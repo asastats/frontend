@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:06+0000\n"
+"POT-Creation-Date: 2026-12-06 10:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -332,23 +332,35 @@ msgstr "Algorand アドレスまたは .algo 名を入力"
 msgid "Public URL"
 msgstr "公開 URL"
 
-#: core/forms.py:413 templates/profile_settings.html:24
+#: core/forms.py:344
+msgid "First name"
+msgstr "名"
+
+#: core/forms.py:345
+msgid "Last name"
+msgstr "姓"
+
+#: core/forms.py:389
+msgid "Address"
+msgstr "アドレス"
+
+#: core/forms.py:414 templates/profile_settings.html:24
 #: templates/profile_settings.html:36
 msgid "Smart router"
 msgstr "スマートルーター"
 
-#: core/forms.py:438 templates/profile_settings.html:146
+#: core/forms.py:439 templates/profile_settings.html:146
 #: templates/profile_settings.html:159 templates/snippets/asas/meta.html:22
 msgid "Explorer"
 msgstr "エクスプローラー"
 
-#: core/forms.py:486 templates/profile_settings.html:56
+#: core/forms.py:487 templates/profile_settings.html:56
 #: templates/profile_settings.html:68
 #: templates/snippets/dynamic/toolbar.html:56
 msgid "Currency"
 msgstr "通貨"
 
-#: core/forms.py:526 templates/profile_settings.html:258
+#: core/forms.py:527 templates/profile_settings.html:258
 #: templates/profile_settings.html:271
 msgid "Address page layout"
 msgstr "アドレスページのレイアウト"
@@ -419,6 +431,44 @@ msgstr "エクスプローラーの設定を保存しました。"
 #: core/views.py:1777
 msgid "Smart router preference saved."
 msgstr "スマートルーターの設定を保存しました。"
+
+#: languages/django_msgids.py:12
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "ほかの個人情報と似すぎたパスワードは使えません。"
+
+#: languages/django_msgids.py:14
+#, python-format
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "パスワードが %(verbose_name)s と似すぎています。"
+
+#: languages/django_msgids.py:16
+#, python-format
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "パスワードは %(min_length)d 文字以上にしてください。"
+
+#: languages/django_msgids.py:21
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural ""
+"This password is too short. It must contain at least %d characters."
+msgstr[0] "このパスワードは短すぎます。%d 文字以上にしてください。"
+
+#: languages/django_msgids.py:25
+msgid "Your password can’t be a commonly used password."
+msgstr "よく使われるパスワードは使えません。"
+
+#: languages/django_msgids.py:26
+msgid "This password is too common."
+msgstr "このパスワードはよく使われすぎています。"
+
+#: languages/django_msgids.py:27
+msgid "Your password can’t be entirely numeric."
+msgstr "数字だけのパスワードは使えません。"
+
+#: languages/django_msgids.py:28
+msgid "This password is entirely numeric."
+msgstr "このパスワードは数字だけです。"
 
 #: languages/engine_msgids.py:11
 msgid "ALGO page on CoinMarketCap"
@@ -1377,8 +1427,8 @@ msgid "What We Offer"
 msgstr "提供しているもの"
 
 #: templates/about.html:19
-msgid "✅ Real-time ASA & NFT valuations from all major Algorand DEXs"
-msgstr "✅ Algorand の主要 DEX すべてからの ASA と NFT のリアルタイム評価"
+msgid "✅ Real-time ASA & NFT valuations from all Algorand DEXs"
+msgstr "✅ Algorand のすべての DEX からの ASA と NFT のリアルタイム評価"
 
 #: templates/about.html:20
 msgid ""
@@ -1512,16 +1562,14 @@ msgstr "チームと資金"
 
 #: templates/about.html:52
 msgid ""
-"Founded by Ivica Paleka, a senior software engineer with 25+ years of "
+"Founded by Ivica Paleka, a senior software engineer with 30+ years of "
 "experience. ASA Stats is now transitioning into its second phase of "
 "decentralized development."
-msgstr ""
-"25 年以上の経験を持つシニアソフトウェアエンジニア、Ivica Paleka が創業しまし"
-"た。ASA Stats は現在、分散型開発の第 2 段階へ移行しつつあります。"
+msgstr "30 年以上の経験を持つシニアソフトウェアエンジニア、Ivica Paleka が創業しました。ASA Stats は現在、分散型開発の第 2 段階へ移行しつつあります。"
 
 #: templates/about.html:54
-msgid "Received two grants from the Algorand Foundation"
-msgstr "Algorand Foundation から 2 回の助成金を受けました"
+msgid "Received three grants from the Algorand Foundation"
+msgstr "Algorand Foundation から 3 回の助成金を受けました"
 
 #: templates/about.html:55
 msgid "Completed a presale to fund core infrastructure and DAO formation"
@@ -5707,11 +5755,8 @@ msgstr ""
 msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
-"class=\"link\">Your own figures</a>)."
-msgstr ""
-"取引所で購入してアドレスに出金したトークンは、支払った額を入力しない限り、到"
-"着時の時価で計上されます（<a href=\"#own-figures\" class=\"link\">ご自身で入"
-"力する数値</a>を参照）。"
+"class=\"link link-hover\">Your own figures</a>)."
+msgstr "取引所で購入してアドレスに出金したトークンは、支払った額を入力しない限り、到着時の時価で計上されます（<a href=\"#own-figures\" class=\"link link-hover\">ご自身で入力する数値</a>を参照）。"
 
 #: templates/methodology.html:71
 msgid ""
@@ -8015,8 +8060,8 @@ msgid "Your permission level updates automatically"
 msgstr "パーミッションレベルが自動的に更新されます"
 
 #: templates/subscriptions.html:58
-msgid "You can view or manage your tier at any time through the dashboard."
-msgstr "プランはダッシュボードからいつでも確認・管理できます。"
+msgid "You can view your tier at any time on your profile page."
+msgstr "プランはプロフィールページでいつでも確認できます。"
 
 #: templates/subscriptions.html:61
 msgid "Subscription Models"
@@ -8450,12 +8495,9 @@ msgstr ""
 msgid ""
 "<strong>Pools that count</strong> are the ALGO/ASASTATS pools on Pact and "
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
-"tokens in a Tinyman farm or another contract do not count."
-msgstr ""
-"<strong>対象となるプール</strong>は、Pact と Tinyman v2 の ALGO/ASASTATS プー"
-"ルで、LP トークンがウォレット内にあるか Pact のファームでステーキングされてい"
-"るものです。Tinyman のファームや他のコントラクトにある LP トークンは対象外で"
-"す。"
+"tokens in a Tinyman farm or another contract do not count. If you hold LP "
+"tokens of another ASASTATS pool, contact us and we can add that pool."
+msgstr "<strong>対象となるプール</strong>は、Pact と Tinyman v2 の ALGO/ASASTATS プールで、LP トークンがウォレット内にあるか Pact のファームでステーキングされているものです。Tinyman のファームや他のコントラクトにある LP トークンは対象外です。ほかの ASASTATS プールの LP トークンをお持ちの場合は、ご連絡ください。そのプールを追加できます。"
 
 #: templates/subscriptions.html:285
 #, python-format
@@ -9187,66 +9229,66 @@ msgstr "NFDomains の .algo 名はアドレスグループ名に使えません"
 msgid "Make bundle name unique and publicly accessible by anyone"
 msgstr "アドレスグループ名を一意にし、誰でもアクセスできるよう公開する"
 
-#: walletauth/gating_views.py:42
+#: walletauth/gating_views.py:44
 msgid "addresses must be a list"
 msgstr "addresses はリストで指定してください"
 
-#: walletauth/link_views.py:108 walletauth/link_views.py:155
-#: walletauth/link_views.py:159 walletauth/login_views.py:147
-#: walletauth/login_views.py:210 walletauth/views.py:85 walletauth/views.py:144
+#: walletauth/link_views.py:109 walletauth/link_views.py:164
+#: walletauth/link_views.py:170 walletauth/login_views.py:148
+#: walletauth/login_views.py:221 walletauth/views.py:88 walletauth/views.py:150
 msgid "Unsupported chain"
 msgstr "対応していないチェーンです"
 
-#: walletauth/link_views.py:111 walletauth/login_views.py:150
+#: walletauth/link_views.py:115 walletauth/login_views.py:154
 #: walletauth/views.py:76
 msgid "Invalid or missing address"
 msgstr "アドレスが無効か、ありません"
 
-#: walletauth/link_views.py:153 walletauth/login_views.py:206
-#: walletauth/views.py:140
+#: walletauth/link_views.py:160 walletauth/login_views.py:215
+#: walletauth/views.py:144
 msgid "Missing nonce"
 msgstr "署名リクエストがありません"
 
-#: walletauth/link_views.py:171 walletauth/login_views.py:228
-#: walletauth/views.py:174
+#: walletauth/link_views.py:185 walletauth/login_views.py:242
+#: walletauth/views.py:183
 msgid "Signature verification failed"
 msgstr "署名の確認に失敗しました"
 
-#: walletauth/link_views.py:184 walletauth/views.py:155
+#: walletauth/link_views.py:200 walletauth/views.py:162
 msgid "Nonce not found or already used"
 msgstr "署名リクエストが見つからないか、すでに使用されています"
 
-#: walletauth/link_views.py:188 walletauth/login_views.py:249
-#: walletauth/views.py:160
+#: walletauth/link_views.py:205 walletauth/login_views.py:266
+#: walletauth/views.py:168
 msgid "Nonce expired"
 msgstr "署名リクエストの期限が切れました"
 
-#: walletauth/link_views.py:190 walletauth/login_views.py:254
-#: walletauth/views.py:180
+#: walletauth/link_views.py:209 walletauth/login_views.py:273
+#: walletauth/views.py:190
 msgid "Nonce already used"
 msgstr "署名リクエストはすでに使用されています"
 
-#: walletauth/link_views.py:205 walletauth/views.py:195
+#: walletauth/link_views.py:226 walletauth/views.py:207
 msgid "This address is already linked to another account."
 msgstr "このアドレスはすでに別のアカウントに連携されています。"
 
-#: walletauth/link_views.py:213
+#: walletauth/link_views.py:236
 msgid "You have reached the maximum number of connected addresses."
 msgstr "連携できるアドレスの上限に達しました。"
 
-#: walletauth/login_views.py:159
+#: walletauth/login_views.py:166
 msgid "Invalid binding"
 msgstr "リクエストの紐付けが無効です"
 
-#: walletauth/login_views.py:222
+#: walletauth/login_views.py:234
 msgid "Sign-in for this chain is not yet enabled"
 msgstr "このチェーンでのログインはまだ有効になっていません"
 
-#: walletauth/login_views.py:237 walletauth/login_views.py:246
+#: walletauth/login_views.py:253 walletauth/login_views.py:262
 msgid "Invalid or used nonce"
 msgstr "署名リクエストが無効か、すでに使用されています"
 
-#: walletauth/login_views.py:264
+#: walletauth/login_views.py:284
 msgid ""
 "This wallet is linked to more than one account, so it can't be used to sign "
 "in. Please log in with your email and password or a social account."
@@ -9255,7 +9297,7 @@ msgstr ""
 "ん。メールアドレスとパスワード、またはソーシャルアカウントでログインしてくだ"
 "さい。"
 
-#: walletauth/login_views.py:276
+#: walletauth/login_views.py:296
 msgid ""
 "No account is linked to this wallet. Sign in another way first, then link "
 "this wallet from your profile."
@@ -9271,14 +9313,14 @@ msgstr "削除する前に、別のアドレスをメインに設定してくだ
 msgid "The primary address must remain login-capable"
 msgstr "メインアドレスはログインできる状態にしておく必要があります"
 
-#: walletauth/management_views.py:50
+#: walletauth/management_views.py:52
 msgid "No primary address to authorize with"
 msgstr "認証に使うメインアドレスがありません"
 
-#: walletauth/views.py:81
+#: walletauth/views.py:82
 msgid "Address does not match your profile address"
 msgstr "アドレスがプロフィールのアドレスと一致しません"
 
-#: walletauth/views.py:136
+#: walletauth/views.py:139
 msgid "Your profile has no valid address"
 msgstr "プロフィールに有効なアドレスがありません"

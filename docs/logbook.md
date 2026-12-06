@@ -9146,3 +9146,22 @@ apply there). Every `"error"` literal goes through `gettext`; "nonce" is transla
 two `management.py` refusals were English on the translated connected-addresses page; now `gettext` too. The
 `linking.py` exception texts never reach a reader (the views send their own) and stay English. No script
 compares these strings (checked 2026-12-05); a new check of that kind would break in other languages.
+
+## website/languages/django_msgids.py, core/forms.py - Django's password texts, profile labels (2026-12-06)
+
+The Croatian review (`corrections/croatian-corrections3.md` in the workspace) found the password change page
+half English. Django 5.2's own catalogues carry the curly-apostrophe msgids ("Your password can’t …") only in
+some languages: hr misses six validator texts, zh-hans, nl and it miss "This password is too short …". Our
+`LOCALE_PATHS` catalogue is searched before Django's, so `django_msgids.py` marks the eight validator texts
+(copied verbatim; a test checks each is still a string in `password_validation.py`) and every language now
+carries its own text, in the site's familiar register (Django's are formal in most languages). A Django
+upgrade that changes a validator text fails that test; copy the new text and translate it.
+
+`UpdateUserForm` labels were plain strings and the profile address label came from the model field name;
+both now go through `gettext_lazy` (the address label through `inlineformset_factory(labels=...)`, so no
+migration).
+
+Same review: the methodology "Your own figures" link was `class="link"` (daisyUI, always underlined), unlike
+the `link link-hover` of the tokenomics page; it is `link link-hover` now. Other `class="link"` links remain
+in desk_display, features, terms, home, profile_api, profile_appearance, profile_settings, the theme picker,
+assetfeedback and daovoting (counted 2026-12-06, 24 in all), not changed without the user.

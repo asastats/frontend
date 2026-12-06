@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:06+0000\n"
+"POT-Creation-Date: 2026-12-06 10:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -330,23 +330,35 @@ msgstr "Algorand adresleri ve/veya .algo adları gir"
 msgid "Public URL"
 msgstr "Herkese açık URL"
 
-#: core/forms.py:413 templates/profile_settings.html:24
+#: core/forms.py:344
+msgid "First name"
+msgstr "Ad"
+
+#: core/forms.py:345
+msgid "Last name"
+msgstr "Soyad"
+
+#: core/forms.py:389
+msgid "Address"
+msgstr "Adres"
+
+#: core/forms.py:414 templates/profile_settings.html:24
 #: templates/profile_settings.html:36
 msgid "Smart router"
 msgstr "Akıllı yönlendirici"
 
-#: core/forms.py:438 templates/profile_settings.html:146
+#: core/forms.py:439 templates/profile_settings.html:146
 #: templates/profile_settings.html:159 templates/snippets/asas/meta.html:22
 msgid "Explorer"
 msgstr "Gezgin"
 
-#: core/forms.py:486 templates/profile_settings.html:56
+#: core/forms.py:487 templates/profile_settings.html:56
 #: templates/profile_settings.html:68
 #: templates/snippets/dynamic/toolbar.html:56
 msgid "Currency"
 msgstr "Para birimi"
 
-#: core/forms.py:526 templates/profile_settings.html:258
+#: core/forms.py:527 templates/profile_settings.html:258
 #: templates/profile_settings.html:271
 msgid "Address page layout"
 msgstr "Adres sayfası düzeni"
@@ -420,6 +432,46 @@ msgstr "Gezgin tercihi kaydedildi."
 #: core/views.py:1777
 msgid "Smart router preference saved."
 msgstr "Akıllı yönlendirici tercihi kaydedildi."
+
+#: languages/django_msgids.py:12
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "Şifren diğer kişisel bilgilerine çok benzer olamaz."
+
+#: languages/django_msgids.py:14
+#, python-format
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "Şifre, %(verbose_name)s alanına çok benziyor."
+
+#: languages/django_msgids.py:16
+#, python-format
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "Şifren en az %(min_length)d karakter içermeli."
+msgstr[1] "Şifren en az %(min_length)d karakter içermeli."
+
+#: languages/django_msgids.py:21
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural ""
+"This password is too short. It must contain at least %d characters."
+msgstr[0] "Bu şifre çok kısa. En az %d karakter içermeli."
+msgstr[1] "Bu şifre çok kısa. En az %d karakter içermeli."
+
+#: languages/django_msgids.py:25
+msgid "Your password can’t be a commonly used password."
+msgstr "Şifren yaygın olarak kullanılan bir şifre olamaz."
+
+#: languages/django_msgids.py:26
+msgid "This password is too common."
+msgstr "Bu şifre çok yaygın."
+
+#: languages/django_msgids.py:27
+msgid "Your password can’t be entirely numeric."
+msgstr "Şifren yalnızca rakamlardan oluşamaz."
+
+#: languages/django_msgids.py:28
+msgid "This password is entirely numeric."
+msgstr "Bu şifre yalnızca rakamlardan oluşuyor."
 
 #: languages/engine_msgids.py:11
 msgid "ALGO page on CoinMarketCap"
@@ -1398,9 +1450,8 @@ msgid "What We Offer"
 msgstr "Neler sunuyoruz"
 
 #: templates/about.html:19
-msgid "✅ Real-time ASA & NFT valuations from all major Algorand DEXs"
-msgstr ""
-"✅ Tüm büyük Algorand DEX'lerinden gerçek zamanlı ASA ve NFT değerlemeleri"
+msgid "✅ Real-time ASA & NFT valuations from all Algorand DEXs"
+msgstr "✅ Tüm Algorand DEX'lerinden gerçek zamanlı ASA ve NFT değerlemeleri"
 
 #: templates/about.html:20
 msgid ""
@@ -1540,17 +1591,14 @@ msgstr "Ekip ve finansman"
 
 #: templates/about.html:52
 msgid ""
-"Founded by Ivica Paleka, a senior software engineer with 25+ years of "
+"Founded by Ivica Paleka, a senior software engineer with 30+ years of "
 "experience. ASA Stats is now transitioning into its second phase of "
 "decentralized development."
-msgstr ""
-"25 yılı aşkın deneyime sahip kıdemli yazılım mühendisi Ivica Paleka "
-"tarafından kuruldu. ASA Stats şimdi merkeziyetsiz geliştirmenin ikinci "
-"aşamasına geçiyor."
+msgstr "30 yılı aşkın deneyime sahip kıdemli yazılım mühendisi Ivica Paleka tarafından kuruldu. ASA Stats şimdi merkeziyetsiz geliştirmenin ikinci aşamasına geçiyor."
 
 #: templates/about.html:54
-msgid "Received two grants from the Algorand Foundation"
-msgstr "Algorand Foundation'dan iki hibe aldı"
+msgid "Received three grants from the Algorand Foundation"
+msgstr "Algorand Foundation'dan üç hibe aldı"
 
 #: templates/about.html:55
 msgid "Completed a presale to fund core infrastructure and DAO formation"
@@ -5814,11 +5862,8 @@ msgstr ""
 msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
-"class=\"link\">Your own figures</a>)."
-msgstr ""
-"Bir borsadan alınıp adresine çekilen tokenler, ne ödediğini girmediğin "
-"sürece piyasa değeriyle gelir (bkz. <a href=\"#own-figures\" "
-"class=\"link\">Kendi rakamların</a>)."
+"class=\"link link-hover\">Your own figures</a>)."
+msgstr "Bir borsadan alınıp adresine çekilen tokenler, ne ödediğini girmediğin sürece piyasa değeriyle gelir (bkz. <a href=\"#own-figures\" class=\"link link-hover\">Kendi rakamların</a>)."
 
 #: templates/methodology.html:71
 msgid ""
@@ -8150,10 +8195,8 @@ msgid "Your permission level updates automatically"
 msgstr "İzin seviyen otomatik olarak güncellenir"
 
 #: templates/subscriptions.html:58
-msgid "You can view or manage your tier at any time through the dashboard."
-msgstr ""
-"Seviyeni istediğin zaman panel üzerinden görüntüleyebilir veya "
-"yönetebilirsin."
+msgid "You can view your tier at any time on your profile page."
+msgstr "Seviyeni istediğin zaman profil sayfanda görebilirsin."
 
 #: templates/subscriptions.html:61
 msgid "Subscription Models"
@@ -8597,12 +8640,9 @@ msgstr ""
 msgid ""
 "<strong>Pools that count</strong> are the ALGO/ASASTATS pools on Pact and "
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
-"tokens in a Tinyman farm or another contract do not count."
-msgstr ""
-"<strong>Sayılan havuzlar</strong>, Pact ve Tinyman v2'deki ALGO/ASASTATS "
-"havuzlarıdır; LP tokenler cüzdanında veya bir Pact farm'ında stake edilmiş "
-"olmalıdır. Tinyman farm'ındaki veya başka bir sözleşmedeki LP tokenler "
-"sayılmaz."
+"tokens in a Tinyman farm or another contract do not count. If you hold LP "
+"tokens of another ASASTATS pool, contact us and we can add that pool."
+msgstr "<strong>Sayılan havuzlar</strong>, Pact ve Tinyman v2'deki ALGO/ASASTATS havuzlarıdır; LP tokenler cüzdanında veya bir Pact farm'ında stake edilmiş olmalıdır. Tinyman farm'ındaki veya başka bir sözleşmedeki LP tokenler sayılmaz. Başka bir ASASTATS havuzunun LP tokenlerine sahipsen bize ulaş, o havuzu ekleyebiliriz."
 
 #: templates/subscriptions.html:285
 #, python-format
@@ -9350,66 +9390,66 @@ msgid "Make bundle name unique and publicly accessible by anyone"
 msgstr ""
 "Grup adını benzersiz ve herkesin erişebileceği şekilde herkese açık yap"
 
-#: walletauth/gating_views.py:42
+#: walletauth/gating_views.py:44
 msgid "addresses must be a list"
 msgstr "addresses bir liste olmalı"
 
-#: walletauth/link_views.py:108 walletauth/link_views.py:155
-#: walletauth/link_views.py:159 walletauth/login_views.py:147
-#: walletauth/login_views.py:210 walletauth/views.py:85 walletauth/views.py:144
+#: walletauth/link_views.py:109 walletauth/link_views.py:164
+#: walletauth/link_views.py:170 walletauth/login_views.py:148
+#: walletauth/login_views.py:221 walletauth/views.py:88 walletauth/views.py:150
 msgid "Unsupported chain"
 msgstr "Desteklenmeyen zincir"
 
-#: walletauth/link_views.py:111 walletauth/login_views.py:150
+#: walletauth/link_views.py:115 walletauth/login_views.py:154
 #: walletauth/views.py:76
 msgid "Invalid or missing address"
 msgstr "Geçersiz veya eksik adres"
 
-#: walletauth/link_views.py:153 walletauth/login_views.py:206
-#: walletauth/views.py:140
+#: walletauth/link_views.py:160 walletauth/login_views.py:215
+#: walletauth/views.py:144
 msgid "Missing nonce"
 msgstr "İmza isteği eksik"
 
-#: walletauth/link_views.py:171 walletauth/login_views.py:228
-#: walletauth/views.py:174
+#: walletauth/link_views.py:185 walletauth/login_views.py:242
+#: walletauth/views.py:183
 msgid "Signature verification failed"
 msgstr "İmza doğrulaması başarısız oldu"
 
-#: walletauth/link_views.py:184 walletauth/views.py:155
+#: walletauth/link_views.py:200 walletauth/views.py:162
 msgid "Nonce not found or already used"
 msgstr "İmza isteği bulunamadı veya zaten kullanıldı"
 
-#: walletauth/link_views.py:188 walletauth/login_views.py:249
-#: walletauth/views.py:160
+#: walletauth/link_views.py:205 walletauth/login_views.py:266
+#: walletauth/views.py:168
 msgid "Nonce expired"
 msgstr "İmza isteğinin süresi doldu"
 
-#: walletauth/link_views.py:190 walletauth/login_views.py:254
-#: walletauth/views.py:180
+#: walletauth/link_views.py:209 walletauth/login_views.py:273
+#: walletauth/views.py:190
 msgid "Nonce already used"
 msgstr "İmza isteği zaten kullanıldı"
 
-#: walletauth/link_views.py:205 walletauth/views.py:195
+#: walletauth/link_views.py:226 walletauth/views.py:207
 msgid "This address is already linked to another account."
 msgstr "Bu adres zaten başka bir hesaba bağlı."
 
-#: walletauth/link_views.py:213
+#: walletauth/link_views.py:236
 msgid "You have reached the maximum number of connected addresses."
 msgstr "Bağlı adreslerin en fazla sayısına ulaştın."
 
-#: walletauth/login_views.py:159
+#: walletauth/login_views.py:166
 msgid "Invalid binding"
 msgstr "Geçersiz istek bağlantısı"
 
-#: walletauth/login_views.py:222
+#: walletauth/login_views.py:234
 msgid "Sign-in for this chain is not yet enabled"
 msgstr "Bu zincir için giriş henüz etkin değil"
 
-#: walletauth/login_views.py:237 walletauth/login_views.py:246
+#: walletauth/login_views.py:253 walletauth/login_views.py:262
 msgid "Invalid or used nonce"
 msgstr "Geçersiz veya kullanılmış imza isteği"
 
-#: walletauth/login_views.py:264
+#: walletauth/login_views.py:284
 msgid ""
 "This wallet is linked to more than one account, so it can't be used to sign "
 "in. Please log in with your email and password or a social account."
@@ -9417,7 +9457,7 @@ msgstr ""
 "Bu cüzdan birden fazla hesaba bağlı, bu yüzden girişte kullanılamaz. E-posta "
 "ve şifrenle veya bir sosyal hesapla giriş yap."
 
-#: walletauth/login_views.py:276
+#: walletauth/login_views.py:296
 msgid ""
 "No account is linked to this wallet. Sign in another way first, then link "
 "this wallet from your profile."
@@ -9433,14 +9473,14 @@ msgstr "Kaldırmadan önce başka bir adresi birincil yap"
 msgid "The primary address must remain login-capable"
 msgstr "Birincil adres girişe açık kalmalı"
 
-#: walletauth/management_views.py:50
+#: walletauth/management_views.py:52
 msgid "No primary address to authorize with"
 msgstr "Yetkilendirme için birincil adres yok"
 
-#: walletauth/views.py:81
+#: walletauth/views.py:82
 msgid "Address does not match your profile address"
 msgstr "Adres, profilindeki adresle eşleşmiyor"
 
-#: walletauth/views.py:136
+#: walletauth/views.py:139
 msgid "Your profile has no valid address"
 msgstr "Profilinde geçerli bir adres yok"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:06+0000\n"
+"POT-Creation-Date: 2026-12-06 10:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -332,23 +332,35 @@ msgstr "Введи адреси Algorand та/або імена .algo"
 msgid "Public URL"
 msgstr "Публічна URL-адреса"
 
-#: core/forms.py:413 templates/profile_settings.html:24
+#: core/forms.py:344
+msgid "First name"
+msgstr "Ім'я"
+
+#: core/forms.py:345
+msgid "Last name"
+msgstr "Прізвище"
+
+#: core/forms.py:389
+msgid "Address"
+msgstr "Адреса"
+
+#: core/forms.py:414 templates/profile_settings.html:24
 #: templates/profile_settings.html:36
 msgid "Smart router"
 msgstr "Розумний маршрутизатор"
 
-#: core/forms.py:438 templates/profile_settings.html:146
+#: core/forms.py:439 templates/profile_settings.html:146
 #: templates/profile_settings.html:159 templates/snippets/asas/meta.html:22
 msgid "Explorer"
 msgstr "Оглядач блоків"
 
-#: core/forms.py:486 templates/profile_settings.html:56
+#: core/forms.py:487 templates/profile_settings.html:56
 #: templates/profile_settings.html:68
 #: templates/snippets/dynamic/toolbar.html:56
 msgid "Currency"
 msgstr "Валюта"
 
-#: core/forms.py:526 templates/profile_settings.html:258
+#: core/forms.py:527 templates/profile_settings.html:258
 #: templates/profile_settings.html:271
 msgid "Address page layout"
 msgstr "Макет сторінки адреси"
@@ -428,6 +440,50 @@ msgstr "Оглядач блоків збережено."
 #: core/views.py:1777
 msgid "Smart router preference saved."
 msgstr "Розумний маршрутизатор збережено."
+
+#: languages/django_msgids.py:12
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "Твій пароль не може бути надто схожим на іншу твою особисту інформацію."
+
+#: languages/django_msgids.py:14
+#, python-format
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "Пароль надто схожий на поле «%(verbose_name)s»."
+
+#: languages/django_msgids.py:16
+#, python-format
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "Пароль має містити щонайменше %(min_length)d символ."
+msgstr[1] "Пароль має містити щонайменше %(min_length)d символи."
+msgstr[2] "Пароль має містити щонайменше %(min_length)d символів."
+msgstr[3] "Пароль має містити щонайменше %(min_length)d символу."
+
+#: languages/django_msgids.py:21
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural ""
+"This password is too short. It must contain at least %d characters."
+msgstr[0] "Пароль занадто короткий. Він має містити щонайменше %d символ."
+msgstr[1] "Пароль занадто короткий. Він має містити щонайменше %d символи."
+msgstr[2] "Пароль занадто короткий. Він має містити щонайменше %d символів."
+msgstr[3] "Пароль занадто короткий. Він має містити щонайменше %d символу."
+
+#: languages/django_msgids.py:25
+msgid "Your password can’t be a commonly used password."
+msgstr "Твій пароль не може бути одним із поширених паролів."
+
+#: languages/django_msgids.py:26
+msgid "This password is too common."
+msgstr "Цей пароль надто поширений."
+
+#: languages/django_msgids.py:27
+msgid "Your password can’t be entirely numeric."
+msgstr "Твій пароль не може складатися лише з цифр."
+
+#: languages/django_msgids.py:28
+msgid "This password is entirely numeric."
+msgstr "Цей пароль складається лише з цифр."
 
 #: languages/engine_msgids.py:11
 msgid "ALGO page on CoinMarketCap"
@@ -1435,8 +1491,8 @@ msgid "What We Offer"
 msgstr "Що ми пропонуємо"
 
 #: templates/about.html:19
-msgid "✅ Real-time ASA & NFT valuations from all major Algorand DEXs"
-msgstr "✅ Оцінка ASA і NFT у реальному часі з усіх основних DEX Algorand"
+msgid "✅ Real-time ASA & NFT valuations from all Algorand DEXs"
+msgstr "✅ Оцінка ASA і NFT у реальному часі з усіх DEX Algorand"
 
 #: templates/about.html:20
 msgid ""
@@ -1574,17 +1630,14 @@ msgstr "Команда й фінансування"
 
 #: templates/about.html:52
 msgid ""
-"Founded by Ivica Paleka, a senior software engineer with 25+ years of "
+"Founded by Ivica Paleka, a senior software engineer with 30+ years of "
 "experience. ASA Stats is now transitioning into its second phase of "
 "decentralized development."
-msgstr ""
-"Засновник — Ivica Paleka, старший інженер-програміст із понад 25-річним "
-"досвідом. ASA Stats зараз переходить до другої фази децентралізованої "
-"розробки."
+msgstr "Засновник — Ivica Paleka, старший інженер-програміст із понад 30-річним досвідом. ASA Stats зараз переходить до другої фази децентралізованої розробки."
 
 #: templates/about.html:54
-msgid "Received two grants from the Algorand Foundation"
-msgstr "Отримав два гранти від Algorand Foundation"
+msgid "Received three grants from the Algorand Foundation"
+msgstr "Отримав три гранти від Algorand Foundation"
 
 #: templates/about.html:55
 msgid "Completed a presale to fund core infrastructure and DAO formation"
@@ -5864,11 +5917,8 @@ msgstr ""
 msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
-"class=\"link\">Your own figures</a>)."
-msgstr ""
-"Токени, куплені на біржі й виведені на твою адресу, надходять за ринковою "
-"вартістю, якщо ти не вкажеш, скільки заплатив (дивись <a href=\"#own-"
-"figures\" class=\"link\">Твої власні цифри</a>)."
+"class=\"link link-hover\">Your own figures</a>)."
+msgstr "Токени, куплені на біржі й виведені на твою адресу, надходять за ринковою вартістю, якщо ти не вкажеш, скільки заплатив (дивись <a href=\"#own-figures\" class=\"link link-hover\">Твої власні цифри</a>)."
 
 #: templates/methodology.html:71
 msgid ""
@@ -8238,8 +8288,8 @@ msgid "Your permission level updates automatically"
 msgstr "Твій рівень дозволу оновиться автоматично"
 
 #: templates/subscriptions.html:58
-msgid "You can view or manage your tier at any time through the dashboard."
-msgstr "Переглянути чи змінити рівень можна будь-коли на панелі."
+msgid "You can view your tier at any time on your profile page."
+msgstr "Переглянути свій рівень можна будь-коли на сторінці профілю."
 
 #: templates/subscriptions.html:61
 msgid "Subscription Models"
@@ -8686,11 +8736,9 @@ msgstr ""
 msgid ""
 "<strong>Pools that count</strong> are the ALGO/ASASTATS pools on Pact and "
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
-"tokens in a Tinyman farm or another contract do not count."
-msgstr ""
-"<strong>Враховуються пули</strong> ALGO/ASASTATS на Pact і Tinyman v2, з LP-"
-"токенами в гаманці або в стейкінгу на фермі Pact. LP-токени на фермі Tinyman "
-"чи в іншому контракті не враховуються."
+"tokens in a Tinyman farm or another contract do not count. If you hold LP "
+"tokens of another ASASTATS pool, contact us and we can add that pool."
+msgstr "<strong>Враховуються пули</strong> ALGO/ASASTATS на Pact і Tinyman v2, з LP-токенами в гаманці або в стейкінгу на фермі Pact. LP-токени на фермі Tinyman чи в іншому контракті не враховуються. Якщо в тебе є LP-токени іншого пулу ASASTATS, напиши нам, і ми можемо додати цей пул."
 
 #: templates/subscriptions.html:285
 #, python-format
@@ -9436,66 +9484,66 @@ msgstr "Імена .algo від NFDomains не можна використову
 msgid "Make bundle name unique and publicly accessible by anyone"
 msgstr "Зробити назву групи унікальною й публічно доступною для всіх"
 
-#: walletauth/gating_views.py:42
+#: walletauth/gating_views.py:44
 msgid "addresses must be a list"
 msgstr "addresses має бути списком"
 
-#: walletauth/link_views.py:108 walletauth/link_views.py:155
-#: walletauth/link_views.py:159 walletauth/login_views.py:147
-#: walletauth/login_views.py:210 walletauth/views.py:85 walletauth/views.py:144
+#: walletauth/link_views.py:109 walletauth/link_views.py:164
+#: walletauth/link_views.py:170 walletauth/login_views.py:148
+#: walletauth/login_views.py:221 walletauth/views.py:88 walletauth/views.py:150
 msgid "Unsupported chain"
 msgstr "Непідтримувана мережа"
 
-#: walletauth/link_views.py:111 walletauth/login_views.py:150
+#: walletauth/link_views.py:115 walletauth/login_views.py:154
 #: walletauth/views.py:76
 msgid "Invalid or missing address"
 msgstr "Недійсна або відсутня адреса"
 
-#: walletauth/link_views.py:153 walletauth/login_views.py:206
-#: walletauth/views.py:140
+#: walletauth/link_views.py:160 walletauth/login_views.py:215
+#: walletauth/views.py:144
 msgid "Missing nonce"
 msgstr "Немає запиту на підпис"
 
-#: walletauth/link_views.py:171 walletauth/login_views.py:228
-#: walletauth/views.py:174
+#: walletauth/link_views.py:185 walletauth/login_views.py:242
+#: walletauth/views.py:183
 msgid "Signature verification failed"
 msgstr "Перевірка підпису не вдалася"
 
-#: walletauth/link_views.py:184 walletauth/views.py:155
+#: walletauth/link_views.py:200 walletauth/views.py:162
 msgid "Nonce not found or already used"
 msgstr "Запит на підпис не знайдено або вже використано"
 
-#: walletauth/link_views.py:188 walletauth/login_views.py:249
-#: walletauth/views.py:160
+#: walletauth/link_views.py:205 walletauth/login_views.py:266
+#: walletauth/views.py:168
 msgid "Nonce expired"
 msgstr "Термін дії запиту на підпис минув"
 
-#: walletauth/link_views.py:190 walletauth/login_views.py:254
-#: walletauth/views.py:180
+#: walletauth/link_views.py:209 walletauth/login_views.py:273
+#: walletauth/views.py:190
 msgid "Nonce already used"
 msgstr "Запит на підпис уже використано"
 
-#: walletauth/link_views.py:205 walletauth/views.py:195
+#: walletauth/link_views.py:226 walletauth/views.py:207
 msgid "This address is already linked to another account."
 msgstr "Ця адреса вже пов'язана з іншим обліковим записом."
 
-#: walletauth/link_views.py:213
+#: walletauth/link_views.py:236
 msgid "You have reached the maximum number of connected addresses."
 msgstr "Ти досяг найбільшої кількості під'єднаних адрес."
 
-#: walletauth/login_views.py:159
+#: walletauth/login_views.py:166
 msgid "Invalid binding"
 msgstr "Недійсна прив'язка запиту"
 
-#: walletauth/login_views.py:222
+#: walletauth/login_views.py:234
 msgid "Sign-in for this chain is not yet enabled"
 msgstr "Вхід для цієї мережі ще не ввімкнено"
 
-#: walletauth/login_views.py:237 walletauth/login_views.py:246
+#: walletauth/login_views.py:253 walletauth/login_views.py:262
 msgid "Invalid or used nonce"
 msgstr "Недійсний або використаний запит на підпис"
 
-#: walletauth/login_views.py:264
+#: walletauth/login_views.py:284
 msgid ""
 "This wallet is linked to more than one account, so it can't be used to sign "
 "in. Please log in with your email and password or a social account."
@@ -9504,7 +9552,7 @@ msgstr ""
 "увійти. Увійди за допомогою електронної пошти й пароля або облікового запису "
 "соцмережі."
 
-#: walletauth/login_views.py:276
+#: walletauth/login_views.py:296
 msgid ""
 "No account is linked to this wallet. Sign in another way first, then link "
 "this wallet from your profile."
@@ -9520,14 +9568,14 @@ msgstr "Перед видаленням зроби основною іншу а�
 msgid "The primary address must remain login-capable"
 msgstr "Основна адреса має залишатися доступною для входу"
 
-#: walletauth/management_views.py:50
+#: walletauth/management_views.py:52
 msgid "No primary address to authorize with"
 msgstr "Немає основної адреси для авторизації"
 
-#: walletauth/views.py:81
+#: walletauth/views.py:82
 msgid "Address does not match your profile address"
 msgstr "Адреса не збігається з адресою твого профілю"
 
-#: walletauth/views.py:136
+#: walletauth/views.py:139
 msgid "Your profile has no valid address"
 msgstr "У твоєму профілі немає дійсної адреси"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:06+0000\n"
+"POT-Creation-Date: 2026-12-06 10:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -321,23 +321,35 @@ msgstr "输入 Algorand 地址和/或 .algo 名称"
 msgid "Public URL"
 msgstr "公开网址"
 
-#: core/forms.py:413 templates/profile_settings.html:24
+#: core/forms.py:344
+msgid "First name"
+msgstr "名"
+
+#: core/forms.py:345
+msgid "Last name"
+msgstr "姓"
+
+#: core/forms.py:389
+msgid "Address"
+msgstr "地址"
+
+#: core/forms.py:414 templates/profile_settings.html:24
 #: templates/profile_settings.html:36
 msgid "Smart router"
 msgstr "智能路由"
 
-#: core/forms.py:438 templates/profile_settings.html:146
+#: core/forms.py:439 templates/profile_settings.html:146
 #: templates/profile_settings.html:159 templates/snippets/asas/meta.html:22
 msgid "Explorer"
 msgstr "区块浏览器"
 
-#: core/forms.py:486 templates/profile_settings.html:56
+#: core/forms.py:487 templates/profile_settings.html:56
 #: templates/profile_settings.html:68
 #: templates/snippets/dynamic/toolbar.html:56
 msgid "Currency"
 msgstr "货币"
 
-#: core/forms.py:526 templates/profile_settings.html:258
+#: core/forms.py:527 templates/profile_settings.html:258
 #: templates/profile_settings.html:271
 msgid "Address page layout"
 msgstr "地址页面布局"
@@ -408,6 +420,44 @@ msgstr "区块浏览器已保存。"
 #: core/views.py:1777
 msgid "Smart router preference saved."
 msgstr "智能路由已保存。"
+
+#: languages/django_msgids.py:12
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "你的密码不能与你的其他个人信息太相似。"
+
+#: languages/django_msgids.py:14
+#, python-format
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "密码与 %(verbose_name)s 太相似。"
+
+#: languages/django_msgids.py:16
+#, python-format
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "你的密码必须包含至少 %(min_length)d 个字符。"
+
+#: languages/django_msgids.py:21
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural ""
+"This password is too short. It must contain at least %d characters."
+msgstr[0] "密码太短，必须包含至少 %d 个字符。"
+
+#: languages/django_msgids.py:25
+msgid "Your password can’t be a commonly used password."
+msgstr "你的密码不能是常用密码。"
+
+#: languages/django_msgids.py:26
+msgid "This password is too common."
+msgstr "这个密码太常见了。"
+
+#: languages/django_msgids.py:27
+msgid "Your password can’t be entirely numeric."
+msgstr "你的密码不能全是数字。"
+
+#: languages/django_msgids.py:28
+msgid "This password is entirely numeric."
+msgstr "这个密码全是数字。"
 
 #: languages/engine_msgids.py:11
 msgid "ALGO page on CoinMarketCap"
@@ -1357,8 +1407,8 @@ msgid "What We Offer"
 msgstr "我们提供什么"
 
 #: templates/about.html:19
-msgid "✅ Real-time ASA & NFT valuations from all major Algorand DEXs"
-msgstr "✅ 来自所有主要 Algorand DEX 的 ASA 和 NFT 实时估值"
+msgid "✅ Real-time ASA & NFT valuations from all Algorand DEXs"
+msgstr "✅ 来自所有 Algorand DEX 的 ASA 和 NFT 实时估值"
 
 #: templates/about.html:20
 msgid ""
@@ -1478,16 +1528,14 @@ msgstr "团队与资金"
 
 #: templates/about.html:52
 msgid ""
-"Founded by Ivica Paleka, a senior software engineer with 25+ years of "
+"Founded by Ivica Paleka, a senior software engineer with 30+ years of "
 "experience. ASA Stats is now transitioning into its second phase of "
 "decentralized development."
-msgstr ""
-"由拥有 25 年以上经验的资深软件工程师 Ivica Paleka 创立。ASA Stats 现正进入去"
-"中心化开发的第二阶段。"
+msgstr "由拥有 30 年以上经验的资深软件工程师 Ivica Paleka 创立。ASA Stats 现正进入去中心化开发的第二阶段。"
 
 #: templates/about.html:54
-msgid "Received two grants from the Algorand Foundation"
-msgstr "获得 Algorand 基金会的两笔资助"
+msgid "Received three grants from the Algorand Foundation"
+msgstr "获得 Algorand 基金会的三笔资助"
 
 #: templates/about.html:55
 msgid "Completed a presale to fund core infrastructure and DAO formation"
@@ -5470,10 +5518,8 @@ msgstr "用一个 NFT 换另一个 NFT 时，交换时没有价格，因此该�
 msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
-"class=\"link\">Your own figures</a>)."
-msgstr ""
-"在交易所购买后提到你地址的代币按市场价值到达，除非你输入支付的金额（参见<a "
-"href=\"#own-figures\" class=\"link\">你自己的数据</a>）。"
+"class=\"link link-hover\">Your own figures</a>)."
+msgstr "在交易所购买后提到你地址的代币按市场价值到达，除非你输入支付的金额（参见<a href=\"#own-figures\" class=\"link link-hover\">你自己的数据</a>）。"
 
 #: templates/methodology.html:71
 msgid ""
@@ -7694,8 +7740,8 @@ msgid "Your permission level updates automatically"
 msgstr "你的权限等级会自动更新"
 
 #: templates/subscriptions.html:58
-msgid "You can view or manage your tier at any time through the dashboard."
-msgstr "你可以随时在仪表盘中查看或管理你的等级。"
+msgid "You can view your tier at any time on your profile page."
+msgstr "你可以随时在个人资料页面查看你的等级。"
 
 #: templates/subscriptions.html:61
 msgid "Subscription Models"
@@ -8124,11 +8170,9 @@ msgstr "<strong>低于该数量</strong>会终止权限并重新开始等待。"
 msgid ""
 "<strong>Pools that count</strong> are the ALGO/ASASTATS pools on Pact and "
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
-"tokens in a Tinyman farm or another contract do not count."
-msgstr ""
-"<strong>计入的池</strong>是 Pact 和 Tinyman v2 上的 ALGO/ASASTATS 池，LP 代币"
-"需在你的钱包中或质押在 Pact 农场中。在 Tinyman 农场或其他合约中的 LP 代币不计"
-"入。"
+"tokens in a Tinyman farm or another contract do not count. If you hold LP "
+"tokens of another ASASTATS pool, contact us and we can add that pool."
+msgstr "<strong>计入的池</strong>是 Pact 和 Tinyman v2 上的 ALGO/ASASTATS 池，LP 代币需在你的钱包中或质押在 Pact 农场中。在 Tinyman 农场或其他合约中的 LP 代币不计入。如果你持有其他 ASASTATS 池的 LP 代币，请联系我们，我们可以添加该池。"
 
 #: templates/subscriptions.html:285
 #, python-format
@@ -8818,73 +8862,73 @@ msgstr "不允许使用 NFDomains .algo 名称作为地址组名称"
 msgid "Make bundle name unique and publicly accessible by anyone"
 msgstr "使地址组名称唯一，并对所有人公开"
 
-#: walletauth/gating_views.py:42
+#: walletauth/gating_views.py:44
 msgid "addresses must be a list"
 msgstr "addresses 必须是列表"
 
-#: walletauth/link_views.py:108 walletauth/link_views.py:155
-#: walletauth/link_views.py:159 walletauth/login_views.py:147
-#: walletauth/login_views.py:210 walletauth/views.py:85 walletauth/views.py:144
+#: walletauth/link_views.py:109 walletauth/link_views.py:164
+#: walletauth/link_views.py:170 walletauth/login_views.py:148
+#: walletauth/login_views.py:221 walletauth/views.py:88 walletauth/views.py:150
 msgid "Unsupported chain"
 msgstr "不支持的区块链"
 
-#: walletauth/link_views.py:111 walletauth/login_views.py:150
+#: walletauth/link_views.py:115 walletauth/login_views.py:154
 #: walletauth/views.py:76
 msgid "Invalid or missing address"
 msgstr "地址无效或缺失"
 
-#: walletauth/link_views.py:153 walletauth/login_views.py:206
-#: walletauth/views.py:140
+#: walletauth/link_views.py:160 walletauth/login_views.py:215
+#: walletauth/views.py:144
 msgid "Missing nonce"
 msgstr "缺少签名请求"
 
-#: walletauth/link_views.py:171 walletauth/login_views.py:228
-#: walletauth/views.py:174
+#: walletauth/link_views.py:185 walletauth/login_views.py:242
+#: walletauth/views.py:183
 msgid "Signature verification failed"
 msgstr "签名验证失败"
 
-#: walletauth/link_views.py:184 walletauth/views.py:155
+#: walletauth/link_views.py:200 walletauth/views.py:162
 msgid "Nonce not found or already used"
 msgstr "未找到签名请求或已被使用"
 
-#: walletauth/link_views.py:188 walletauth/login_views.py:249
-#: walletauth/views.py:160
+#: walletauth/link_views.py:205 walletauth/login_views.py:266
+#: walletauth/views.py:168
 msgid "Nonce expired"
 msgstr "签名请求已过期"
 
-#: walletauth/link_views.py:190 walletauth/login_views.py:254
-#: walletauth/views.py:180
+#: walletauth/link_views.py:209 walletauth/login_views.py:273
+#: walletauth/views.py:190
 msgid "Nonce already used"
 msgstr "签名请求已被使用"
 
-#: walletauth/link_views.py:205 walletauth/views.py:195
+#: walletauth/link_views.py:226 walletauth/views.py:207
 msgid "This address is already linked to another account."
 msgstr "此地址已关联到另一个账户。"
 
-#: walletauth/link_views.py:213
+#: walletauth/link_views.py:236
 msgid "You have reached the maximum number of connected addresses."
 msgstr "你已达到关联地址的数量上限。"
 
-#: walletauth/login_views.py:159
+#: walletauth/login_views.py:166
 msgid "Invalid binding"
 msgstr "请求绑定无效"
 
-#: walletauth/login_views.py:222
+#: walletauth/login_views.py:234
 msgid "Sign-in for this chain is not yet enabled"
 msgstr "此区块链的登录尚未启用"
 
-#: walletauth/login_views.py:237 walletauth/login_views.py:246
+#: walletauth/login_views.py:253 walletauth/login_views.py:262
 msgid "Invalid or used nonce"
 msgstr "签名请求无效或已被使用"
 
-#: walletauth/login_views.py:264
+#: walletauth/login_views.py:284
 msgid ""
 "This wallet is linked to more than one account, so it can't be used to sign "
 "in. Please log in with your email and password or a social account."
 msgstr ""
 "此钱包关联了多个账户，因此不能用于登录。请使用邮箱和密码或社交账户登录。"
 
-#: walletauth/login_views.py:276
+#: walletauth/login_views.py:296
 msgid ""
 "No account is linked to this wallet. Sign in another way first, then link "
 "this wallet from your profile."
@@ -8898,14 +8942,14 @@ msgstr "移除前请先将另一个地址设为主地址"
 msgid "The primary address must remain login-capable"
 msgstr "主地址必须保持可登录"
 
-#: walletauth/management_views.py:50
+#: walletauth/management_views.py:52
 msgid "No primary address to authorize with"
 msgstr "没有可用于授权的主地址"
 
-#: walletauth/views.py:81
+#: walletauth/views.py:82
 msgid "Address does not match your profile address"
 msgstr "地址与你个人资料中的地址不一致"
 
-#: walletauth/views.py:136
+#: walletauth/views.py:139
 msgid "Your profile has no valid address"
 msgstr "你的个人资料没有有效地址"

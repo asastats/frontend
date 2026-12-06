@@ -55,7 +55,7 @@
       <li>{% translate "Select your tier from the Subscription Model below and confirm payment via WalletConnect" %}</li>
       <li>{% translate "Your permission level updates automatically" %}</li>
     </ol>
-    <p>{% translate "You can view or manage your tier at any time through the dashboard." %}</p>
+    <p>{% translate "You can view your tier at any time on your profile page." %}</p>
   </div>
   {% endif %}
   <h3 id="models">{% translate "Subscription Models" %}</h3>
@@ -281,7 +281,7 @@
     <li>{% blocktranslate trimmed with last_no_wait_day=holding_terms.last_no_wait_day|date:"F j, Y" %}<strong>No wait in the first week.</strong> A holding that already exists, or that starts by {{ last_no_wait_day }} (UTC), counts immediately.{% endblocktranslate %}</li>
     <li>{% blocktranslate trimmed count waiting_days=holding_terms.waiting_days|default:0 %}<strong>{{ waiting_days }} day after that.</strong> A holding that starts later gives its permission after {{ waiting_days }} day without falling below the amount.{% plural %}<strong>{{ waiting_days }} days after that.</strong> A holding that starts later gives its permission after {{ waiting_days }} days without falling below the amount.{% endblocktranslate %}</li>
     <li>{% blocktranslate trimmed %}<strong>Falling below the amount</strong> ends the permission and restarts the wait.{% endblocktranslate %}</li>
-    <li>{% blocktranslate trimmed %}<strong>Pools that count</strong> are the ALGO/ASASTATS pools on Pact and Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP tokens in a Tinyman farm or another contract do not count.{% endblocktranslate %}</li>
+    <li>{% blocktranslate trimmed %}<strong>Pools that count</strong> are the ALGO/ASASTATS pools on Pact and Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP tokens in a Tinyman farm or another contract do not count. If you hold LP tokens of another ASASTATS pool, contact us and we can add that pool.{% endblocktranslate %}</li>
     <li>{% blocktranslate trimmed with reference_price=holding_terms.reference_price|integer_comma %}<strong>Pool amounts</strong> use a rate of {{ reference_price }} ASASTATS per ALGO. The rate does not follow the market, and we will not lower it for a position you already hold. Your pool screen may show fewer tokens after a price rise, and that does not change what we count. If the pool price has moved when you deposit, the ASASTATS and ALGO you need will differ from the table.{% endblocktranslate %}</li>
     <li>{% blocktranslate trimmed %}<strong>All your verified addresses</strong> on one account are added together, and each address counts for one account only.{% endblocktranslate %}</li>
     <li>{% translate "A subscription and a holding do not add together. You get the higher of the two." %}</li>
