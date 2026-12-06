@@ -9213,3 +9213,9 @@ Records: drafts/fluency/LANG.json, LANG-c.json, LANG-b6.json there. Left as they
 theme swatch truncates the line, so a full pangram would be cut), the "Sweep dust" button labels, and pl
 taxfinished forms 2–4 (the plural verb after "2 z podanych adresów" is correct Polish). pt_BR "…há %s na "
 became "em": a venue name follows, and "na" fixed it as feminine.
+
+## core/models.py:Profile.language — also the language of alert pushes (2026-12-06)
+
+The widgets' alerts webhook (`widgets/inhouse/alerts/views.py:push_language`) builds each push notification in
+the rule owner's `Profile.language`, falling back to `LANGUAGE_CODE` when it is "" or not offered. Removing or
+renaming the field breaks the widgets; see the widgets logbook entry of the same date.
