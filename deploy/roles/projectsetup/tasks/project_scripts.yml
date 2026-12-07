@@ -156,6 +156,28 @@
   become: true
   tags: [project-setup, cronjobs]
 
+- name: Create the translation reports mail script
+  ansible.builtin.template:
+    src: translationreportsmailcron.sh
+    dest: "{{ site_path }}/scripts/translationreportsmailcron.sh"
+    owner: "{{ webapp_user }}"
+    group: "{{ webapp_group }}"
+    mode: "0700"
+  become: true
+  become_user: "{{ webapp_user }}"
+  tags: [project-setup, cronjobs]
+
+# Cron mails any output to the webapp user; the script is silent without open reports.
+- name: Create twice-daily translation reports cron job
+  ansible.builtin.cron:
+    hour: "8,20"
+    minute: "14"
+    name: "{{ project_name }} open translation reports (twice daily)"
+    user: "{{ webapp_user }}"
+    job: ": Open translation reports ; {{ site_path }}/scripts/translationreportsmailcron.sh"
+  become: true
+  tags: [project-setup, cronjobs]
+
 - name: Create output-checked management command cron scripts
   ansible.builtin.template:
     src: managementcommandoutputcron.sh

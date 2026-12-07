@@ -9263,3 +9263,11 @@ custody once on-chain voting is ready; "DAO privileges" became governors' privil
 as faq.html says); proposal voting "in development" became "being tested on testnet". 14 languages drafted,
 none reviewed. Not touched: about.html "Delivered its Phase 1 roadmap, with DAO infrastructure online".
 Records: asastats_work/translations/drafts/fluency/LANG-2026-12-07b.json.
+
+### `deploy/roles/projectsetup/tasks/project_scripts.yml` - translation reports mail (2026-12-07)
+
+User's request: mail open wrong-translation reports (`languages.TranslationReport`, /language/report/) the way asset feedback
+is mailed. Twice daily at 08:14 and 20:14, two minutes after the feedback mail. Cron mails stdout to the webapp user;
+`translation_reports` always prints its header, so `translationreportsmailcron.sh` prints only when a row follows it. Every open
+report repeats in each mail until `translation_reports --close ID`. The output has no reporter column, so no account or
+contact reaches the mailbox. `backend/scripts/gunicorn_check.sh` lists the same reports on demand.
