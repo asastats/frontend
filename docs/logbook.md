@@ -9236,3 +9236,30 @@ User approved parts A, B, F and the Croatian lines of C in asastats_work/transla
 - F5: `languages/tests/test_time_units.py` (from eeb19bb1, extended) pins the uk accusative for 1/21 and the
   forms for 2/5 of seconds, minutes and hours.
 Records: drafts/fluency/LANG-a.json, LANG-b2.json, hr-g2.json in the workspace.
+
+## templates/about.html, templates/address_dynamic.html, website/locale — DAO sentence, CSV note, hr terms (2026-12-07)
+
+- about.html: "The ASA Stats DAO is live, with core infrastructure and treasury now operating under a
+  limited-governor model." was false (user). The DAO is established but has not taken custody of the project;
+  the voting smart contract and other prerequisites are under test. New sentence says so, drafted in all 14
+  languages (none reviewed). The FAQ answer "Is the DAO live?" (faq.html:47) still says the DAO manages treasury
+  access and permissions; left for the user.
+- address_dynamic.html: the processing note said "tax report"; the export is the CSV report (the
+  taxprocessing/taxfinished snippets already say so). Translations taken from "Your CSV report is being
+  processed&hellip;" with a full stop.
+- hr (user's review of review-sheets/hr.md): "Stable & wrapped" = "Stabilni i omotani" (both domains);
+  features "Stabilne i omotane kriptovalute"; "…razina ASA Stats pretplate"; "Ove značajke rade već danas."
+- The two subscriptions.html intro paragraphs are deliberate: the second (no "paid in ASASTATS tokens") shows
+  when PURCHASE_HIDDEN. All 14 languages checked: each second paragraph is the first minus that clause.
+- makemessages rewrapped many msgstrs written on one line by fluency_apply.py; a babel comparison against HEAD
+  showed no content change besides these entries.
+Records: asastats_work/translations/drafts/fluency/LANG-2026-12-07.json.
+
+## templates/faq.html, templates/about.html — remaining DAO claims corrected (2026-12-07, later)
+
+Follows the entry above (user: "fix the FAQ and the about bullets too"). FAQ "Is the DAO live?" now says the
+DAO is established but has not taken custody; about.html "no central owner" bullet now says the DAO will take
+custody once on-chain voting is ready; "DAO privileges" became governors' privileges on the site (API access,
+as faq.html says); proposal voting "in development" became "being tested on testnet". 14 languages drafted,
+none reviewed. Not touched: about.html "Delivered its Phase 1 roadmap, with DAO infrastructure online".
+Records: asastats_work/translations/drafts/fluency/LANG-2026-12-07b.json.

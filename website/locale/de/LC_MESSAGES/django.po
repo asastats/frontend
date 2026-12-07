@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 16:29+0000\n"
+"POT-Creation-Date: 2026-12-07 09:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,7 +22,9 @@ msgstr ""
 msgid ""
 "This API token has been revoked. Issue a new one from your profile's API "
 "token page."
-msgstr "Dieser API-Token wurde widerrufen. Stelle auf der API-Token-Seite deines Profils ein neues aus."
+msgstr ""
+"Dieser API-Token wurde widerrufen. Stelle auf der API-Token-Seite deines "
+"Profils ein neues aus."
 
 #: api/authentication.py:103
 #, python-format
@@ -145,7 +147,9 @@ msgstr ""
 msgid ""
 "This page does not fit the addresses your subscription keeps live; "
 "unsubscribe elsewhere or use the REST API."
-msgstr "Diese Seite gehört nicht zu den Adressen, die dein Abo live hält; beende das Abonnieren einer anderen Seite oder nutze die REST-API."
+msgstr ""
+"Diese Seite gehört nicht zu den Adressen, die dein Abo live hält; beende das "
+"Abonnieren einer anderen Seite oder nutze die REST-API."
 
 #: api/tiers.py:124
 #, python-format
@@ -1481,11 +1485,9 @@ msgstr ""
 
 #: templates/about.html:24
 msgid ""
-"✅ DAO-backed governance — limited-access, decentralized structure with no "
-"central owner"
-msgstr ""
-"✅ DAO-gestützte Governance – dezentrale Struktur mit begrenztem Zugang und "
-"ohne zentralen Eigentümer"
+"✅ DAO governance — a limited-access, decentralized structure that will take "
+"custody of the project once on-chain voting is ready"
+msgstr "✅ DAO-Governance – eine dezentrale Struktur mit begrenztem Zugang, die die Verwaltung des Projekts übernimmt, sobald On-Chain-Abstimmungen bereit sind"
 
 #: templates/about.html:27
 msgid "DAO Governance (2026)"
@@ -1493,11 +1495,13 @@ msgstr "DAO-Governance (2026)"
 
 #: templates/about.html:29
 msgid ""
-"The ASA Stats DAO is live, with core infrastructure and treasury now "
-"operating under a limited-governor model."
+"The ASA Stats DAO has been established, but it has not yet taken custody of "
+"the project: before that happens, we are testing the on-chain voting smart "
+"contract and the other prerequisites."
 msgstr ""
-"Die ASA Stats DAO ist aktiv; Kerninfrastruktur und Treasury laufen jetzt "
-"nach einem Modell mit begrenzter Zahl von Governors."
+"Die ASA Stats DAO ist gegründet, hat die Verwaltung des Projekts aber noch "
+"nicht übernommen: Vorher testen wir den On-Chain-Smart-Contract für "
+"Abstimmungen und die übrigen Voraussetzungen."
 
 #: templates/about.html:30
 msgid "Current State"
@@ -1520,18 +1524,15 @@ msgstr ""
 
 #: templates/about.html:34
 msgid ""
-"DAO privileges are active via on-chain smart contracts (Permission, "
-"Subtopia)."
-msgstr ""
-"DAO-Rechte sind über On-Chain-Smart-Contracts (Permission, Subtopia) aktiv."
+"Governors' privileges on the site, such as API access, are active via on-"
+"chain smart contracts (Permission, Subtopia)."
+msgstr "Die Rechte der Governors auf der Website, etwa der API-Zugang, sind über On-Chain-Smart-Contracts (Permission, Subtopia) aktiv."
 
 #: templates/about.html:35
 msgid ""
-"On-chain proposal voting is in development and planned for release in a "
-"future update."
-msgstr ""
-"On-Chain-Abstimmungen über Vorschläge sind in Entwicklung und für ein "
-"künftiges Update geplant."
+"On-chain proposal voting is being tested on testnet and is planned for "
+"release in a future update."
+msgstr "On-Chain-Abstimmungen über Vorschläge werden im Testnet getestet und sind für ein künftiges Update geplant."
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"
@@ -2413,7 +2414,8 @@ msgstr "Adresse in %(explorer)s öffnen"
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
 msgid "Process and show historic data for the addresses on this page"
-msgstr "Historische Daten für die Adressen auf dieser Seite verarbeiten und anzeigen"
+msgstr ""
+"Historische Daten für die Adressen auf dieser Seite verarbeiten und anzeigen"
 
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
@@ -2618,8 +2620,8 @@ msgid "Open %(address)s in the explorer"
 msgstr "%(address)s im Explorer öffnen"
 
 #: templates/address_dynamic.html:178
-msgid "Your tax report is being processed."
-msgstr "Dein Steuerbericht wird verarbeitet."
+msgid "Your CSV report is being processed."
+msgstr "Dein CSV-Bericht wird verarbeitet."
 
 #: templates/address_dynamic.html:190
 msgid "Pinned"
@@ -3475,7 +3477,10 @@ msgstr "Die Datei"
 msgid ""
 "Governors: sign in to vote here with a linked seat. Any wallet can also call "
 "the Voting dApp directly; that vote counts the same."
-msgstr "Wenn du Governor bist, melde dich an, um hier mit einem verknüpften Sitz abzustimmen. Jede Wallet kann die Voting dApp auch direkt aufrufen; diese Stimme zählt genauso."
+msgstr ""
+"Wenn du Governor bist, melde dich an, um hier mit einem verknüpften Sitz "
+"abzustimmen. Jede Wallet kann die Voting dApp auch direkt aufrufen; diese "
+"Stimme zählt genauso."
 
 #: templates/daovoting/session.html:45
 msgid "Totals"
@@ -3806,7 +3811,10 @@ msgstr ""
 msgid ""
 "Your portfolio's value changes with prices, so once every 5 or 10 minutes is "
 "enough, and it keeps well inside your subscription's API limits."
-msgstr "Der Wert deines Portfolios ändert sich mit den Preisen, daher genügt es, alle 5 oder 10 Minuten zu fragen; so bleibst du weit innerhalb der API-Limits deines Abos."
+msgstr ""
+"Der Wert deines Portfolios ändert sich mit den Preisen, daher genügt es, "
+"alle 5 oder 10 Minuten zu fragen; so bleibst du weit innerhalb der API-"
+"Limits deines Abos."
 
 #: templates/desk_display.html:60
 msgid ""
@@ -3964,7 +3972,10 @@ msgid ""
 "This is a service that is continually under development. While we try to "
 "keep the information timely and accurate, we make no guarantees. We will "
 "make an effort to correct errors brought to our attention."
-msgstr "Dieser Dienst wird laufend weiterentwickelt. Wir bemühen uns, die Informationen aktuell und richtig zu halten, übernehmen aber keine Garantie. Gemeldete Fehler versuchen wir zu korrigieren."
+msgstr ""
+"Dieser Dienst wird laufend weiterentwickelt. Wir bemühen uns, die "
+"Informationen aktuell und richtig zu halten, übernehmen aber keine Garantie. "
+"Gemeldete Fehler versuchen wir zu korrigieren."
 
 #: templates/disclaimer.html:45
 msgid "Fair Use Notice"
@@ -4169,14 +4180,11 @@ msgstr "Ist die DAO aktiv?"
 
 #: templates/faq.html:47
 msgid ""
-"Yes. The ASA Stats DAO is active and manages treasury access and "
-"permissions. <strong>DAO membership is currently closed</strong> — it was "
-"issued to those who staked 500,000 ASASTATS over a 10-month period."
-msgstr ""
-"Ja. Die ASA Stats DAO ist aktiv und verwaltet den Zugriff auf die Treasury "
-"und die Berechtigungen. <strong>Die DAO-Mitgliedschaft ist derzeit "
-"geschlossen</strong> – sie wurde an diejenigen vergeben, die über 10 Monate "
-"500.000 ASASTATS gestakt haben."
+"Yes, it has been established, but it has not yet taken custody of the "
+"project: we are first testing the on-chain voting smart contract and the "
+"other prerequisites. <strong>DAO membership is currently closed</strong> — "
+"it was issued to those who staked 500,000 ASASTATS over a 10-month period."
+msgstr "Ja, sie ist gegründet, hat die Verwaltung des Projekts aber noch nicht übernommen: Zuerst testen wir den On-Chain-Smart-Contract für Abstimmungen und die übrigen Voraussetzungen. <strong>Die DAO-Mitgliedschaft ist derzeit geschlossen</strong> – sie wurde an diejenigen vergeben, die über 10 Monate 500.000 ASASTATS gestakt haben."
 
 #: templates/faq.html:50
 msgid "Can I still become a governor?"
@@ -4350,7 +4358,9 @@ msgstr "Kann ich in eine höhere Stufe wechseln oder mein Abo kündigen?"
 msgid ""
 "Yes. Subscriptions are month-to-month. Cancel or upgrade anytime by stopping "
 "payment or selecting a higher tier."
-msgstr "Ja. Abos laufen monatlich. Du kannst jederzeit kündigen, indem du die Zahlung einstellst, oder in eine höhere Stufe wechseln."
+msgstr ""
+"Ja. Abos laufen monatlich. Du kannst jederzeit kündigen, indem du die "
+"Zahlung einstellst, oder in eine höhere Stufe wechseln."
 
 #: templates/faq.html:104
 msgid "I’m stuck or found a bug. What should I do?"
@@ -4518,7 +4528,10 @@ msgid ""
 "Build a <strong>desk display</strong> that shows prices from the free "
 "endpoints, or your portfolio's value with API access: see the <a "
 "class=\"link\" href=\"%(url1)s\">how-to</a>"
-msgstr "Bau ein <strong>Schreibtisch-Display</strong>, das über die kostenlosen Endpoints Preise zeigt oder, mit API-Zugang, den Wert deines Portfolios: siehe die <a class=\"link\" href=\"%(url1)s\">Anleitung</a>"
+msgstr ""
+"Bau ein <strong>Schreibtisch-Display</strong>, das über die kostenlosen "
+"Endpoints Preise zeigt oder, mit API-Zugang, den Wert deines Portfolios: "
+"siehe die <a class=\"link\" href=\"%(url1)s\">Anleitung</a>"
 
 #: templates/features.html:45
 msgid ""
@@ -5716,7 +5729,11 @@ msgid ""
 "blockchain and sorts it into swaps, liquidity added and removed, deposits "
 "into and withdrawals from dApps (lending, farms, staking), rewards, NFT "
 "purchases and sales, transfers, costs and network fees."
-msgstr "%(website_name)s liest jede Transaktion deiner Adressen aus der Algorand-Blockchain und ordnet sie ein: Swaps, hinzugefügte und entfernte Liquidität, Einzahlungen in und Auszahlungen aus dApps (Lending, Farmen, Staking), Belohnungen, NFT-Käufe und -Verkäufe, Transfers, Kosten und Netzwerkgebühren."
+msgstr ""
+"%(website_name)s liest jede Transaktion deiner Adressen aus der Algorand-"
+"Blockchain und ordnet sie ein: Swaps, hinzugefügte und entfernte Liquidität, "
+"Einzahlungen in und Auszahlungen aus dApps (Lending, Farmen, Staking), "
+"Belohnungen, NFT-Käufe und -Verkäufe, Transfers, Kosten und Netzwerkgebühren."
 
 #: templates/methodology.html:16
 msgid ""
@@ -5724,7 +5741,11 @@ msgid ""
 "their cost basis. A transfer to any other address takes the units out at "
 "their cost; a transfer in from one brings them in at their market value on "
 "arrival."
-msgstr "Eine Übertragung zwischen Adressen derselben Gruppe verschiebt die Einheiten und behält ihren Einstandswert. Eine Übertragung an jede andere Adresse nimmt die Einheiten zu ihrem Einstandswert aus dem Bestand; eine Übertragung von einer solchen Adresse nimmt sie zu ihrem Marktwert bei Eingang auf."
+msgstr ""
+"Eine Übertragung zwischen Adressen derselben Gruppe verschiebt die Einheiten "
+"und behält ihren Einstandswert. Eine Übertragung an jede andere Adresse "
+"nimmt die Einheiten zu ihrem Einstandswert aus dem Bestand; eine Übertragung "
+"von einer solchen Adresse nimmt sie zu ihrem Marktwert bei Eingang auf."
 
 #: templates/methodology.html:19
 msgid "Prices"
@@ -5854,7 +5875,12 @@ msgid ""
 "back keep the cost they left with, instead of taking their market value on "
 "return. Both transfers still count as money out and in, because the widget "
 "cannot see what the units did while away."
-msgstr "Du kannst auch deine anderen Wallets angeben. Einheiten, die du an eine davon sendest und später zurückholst, behalten die Kosten, mit denen sie gegangen sind, statt bei der Rückkehr ihren Marktwert anzunehmen. Beide Transfers zählen trotzdem als Geldabfluss und -zufluss, weil das Widget nicht sieht, was die Einheiten in der Zwischenzeit getan haben."
+msgstr ""
+"Du kannst auch deine anderen Wallets angeben. Einheiten, die du an eine "
+"davon sendest und später zurückholst, behalten die Kosten, mit denen sie "
+"gegangen sind, statt bei der Rückkehr ihren Marktwert anzunehmen. Beide "
+"Transfers zählen trotzdem als Geldabfluss und -zufluss, weil das Widget "
+"nicht sieht, was die Einheiten in der Zwischenzeit getan haben."
 
 #: templates/methodology.html:42
 msgid ""
@@ -5872,7 +5898,9 @@ msgstr "Was entschlüsselt wird"
 msgid ""
 "Besides plain payments and asset transfers, the classifier recognizes "
 "transactions with these Algorand protocols:"
-msgstr "Neben einfachen Zahlungen und Token-Transfers erkennt der Klassifizierer Transaktionen mit diesen Algorand-Protokollen:"
+msgstr ""
+"Neben einfachen Zahlungen und Token-Transfers erkennt der Klassifizierer "
+"Transaktionen mit diesen Algorand-Protokollen:"
 
 #: templates/methodology.html:49
 msgid ""
@@ -5981,7 +6009,11 @@ msgid ""
 "<strong>This is not tax advice.</strong> Tax rules differ between countries "
 "and may require a particular cost basis method, treatment of income or of "
 "transfers; check with a tax adviser."
-msgstr "<strong>Dies ist keine Steuerberatung.</strong> Steuerregeln unterscheiden sich von Land zu Land und können eine bestimmte Methode für den Einstandswert oder eine bestimmte Behandlung von Einkommen oder Transfers verlangen; frag einen Steuerberater."
+msgstr ""
+"<strong>Dies ist keine Steuerberatung.</strong> Steuerregeln unterscheiden "
+"sich von Land zu Land und können eine bestimmte Methode für den "
+"Einstandswert oder eine bestimmte Behandlung von Einkommen oder Transfers "
+"verlangen; frag einen Steuerberater."
 
 #: templates/nft_market.html:6
 msgid ""
@@ -6373,8 +6405,12 @@ msgid ""
 msgid_plural ""
 "You hold all %(limit)s keys your subscription allows. Revoke one to create "
 "another."
-msgstr[0] "Du hast %(limit)s Schlüssel, mehr erlaubt dein Abo nicht. Widerrufe ihn, um einen anderen zu erstellen."
-msgstr[1] "Du hast alle %(limit)s Schlüssel, die dein Abo erlaubt. Widerrufe einen, um einen weiteren zu erstellen."
+msgstr[0] ""
+"Du hast %(limit)s Schlüssel, mehr erlaubt dein Abo nicht. Widerrufe ihn, um "
+"einen anderen zu erstellen."
+msgstr[1] ""
+"Du hast alle %(limit)s Schlüssel, die dein Abo erlaubt. Widerrufe einen, um "
+"einen weiteren zu erstellen."
 
 #: templates/profile_api.html:142
 #, python-format
@@ -8942,7 +8978,9 @@ msgid ""
 "You are specifically restricted from engaging in any data mining, data "
 "harvesting, data extracting or any other similar activity in relation to ASA "
 "Stats."
-msgstr "Es ist dir ausdrücklich untersagt, in Bezug auf ASA Stats Data Mining, Data Harvesting, Datenextraktion oder ähnliche Tätigkeiten zu betreiben."
+msgstr ""
+"Es ist dir ausdrücklich untersagt, in Bezug auf ASA Stats Data Mining, Data "
+"Harvesting, Datenextraktion oder ähnliche Tätigkeiten zu betreiben."
 
 #: templates/terms.html:30
 msgid ""
@@ -9198,7 +9236,10 @@ msgstr "Transparenzberichte von ASA Stats"
 msgid ""
 "Every transfer in and out of any pool in the pre-DAO phase is conducted by "
 "the Team and listed in the Team's monthly financial/transparency reports."
-msgstr "Jeder Transfer in einen oder aus einem Pool in der Vor-DAO-Phase wird vom Team durchgeführt und in den monatlichen Finanz- und Transparenzberichten des Teams aufgeführt."
+msgstr ""
+"Jeder Transfer in einen oder aus einem Pool in der Vor-DAO-Phase wird vom "
+"Team durchgeführt und in den monatlichen Finanz- und Transparenzberichten "
+"des Teams aufgeführt."
 
 #: templates/tokenomics.html:94
 msgid "Download ASA Stats Transparency Reports:"

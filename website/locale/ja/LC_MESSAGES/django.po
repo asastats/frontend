@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 16:29+0000\n"
+"POT-Creation-Date: 2026-12-07 09:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1456,10 +1456,9 @@ msgstr ""
 
 #: templates/about.html:24
 msgid ""
-"✅ DAO-backed governance — limited-access, decentralized structure with no "
-"central owner"
-msgstr ""
-"✅ DAO によるガバナンス：参加が限られた、中央の所有者のいない分散型の構造"
+"✅ DAO governance — a limited-access, decentralized structure that will take "
+"custody of the project once on-chain voting is ready"
+msgstr "✅ DAO によるガバナンス：参加が限られた分散型の構造で、オンチェーン投票の準備が整い次第、プロジェクトの管理を引き継ぎます"
 
 #: templates/about.html:27
 msgid "DAO Governance (2026)"
@@ -1467,11 +1466,13 @@ msgstr "DAO ガバナンス（2026 年）"
 
 #: templates/about.html:29
 msgid ""
-"The ASA Stats DAO is live, with core infrastructure and treasury now "
-"operating under a limited-governor model."
+"The ASA Stats DAO has been established, but it has not yet taken custody of "
+"the project: before that happens, we are testing the on-chain voting smart "
+"contract and the other prerequisites."
 msgstr ""
-"ASA Stats DAO は稼働しており、中核のインフラとトレジャリーは限定ガバナーモデ"
-"ルで運営されています。"
+"ASA Stats DAO は設立済みですが、まだプロジェクトの管理を引き継いでいません。"
+"その前に、オンチェーン投票のスマートコントラクトとその他の前提条件をテストし"
+"ています。"
 
 #: templates/about.html:30
 msgid "Current State"
@@ -1492,17 +1493,15 @@ msgstr "初期のガバナーは固定されており、現在新しい議席は
 
 #: templates/about.html:34
 msgid ""
-"DAO privileges are active via on-chain smart contracts (Permission, "
-"Subtopia)."
-msgstr ""
-"DAO の権限は、オンチェーンのスマートコントラクト（Permission、Subtopia）で有"
-"効になっています。"
+"Governors' privileges on the site, such as API access, are active via on-"
+"chain smart contracts (Permission, Subtopia)."
+msgstr "サイトでのガバナーの権限（API アクセスなど）は、オンチェーンのスマートコントラクト（Permission、Subtopia）で有効になっています。"
 
 #: templates/about.html:35
 msgid ""
-"On-chain proposal voting is in development and planned for release in a "
-"future update."
-msgstr "オンチェーンでの提案投票は開発中で、今後のアップデートで公開予定です。"
+"On-chain proposal voting is being tested on testnet and is planned for "
+"release in a future update."
+msgstr "オンチェーンでの提案投票はテストネットでテスト中で、今後のアップデートで公開予定です。"
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"
@@ -1594,7 +1593,9 @@ msgstr "DAO の投票とトレジャリーの拡大は、次の開発段階に�
 msgid ""
 "“ASA Stats no longer belongs to one person — it belongs to its governors and "
 "users.”"
-msgstr "「ASA Stats はもはや一人のものではありません。ガバナーとユーザーのものです。」"
+msgstr ""
+"「ASA Stats はもはや一人のものではありません。ガバナーとユーザーのもので"
+"す。」"
 
 #: templates/about.html:61
 msgid "Community-Driven, Feature-Led"
@@ -2555,8 +2556,8 @@ msgid "Open %(address)s in the explorer"
 msgstr "エクスプローラーで %(address)s を開く"
 
 #: templates/address_dynamic.html:178
-msgid "Your tax report is being processed."
-msgstr "税務レポートを処理中です。"
+msgid "Your CSV report is being processed."
+msgstr "CSV レポートを処理中です。"
 
 #: templates/address_dynamic.html:190
 msgid "Pinned"
@@ -2971,7 +2972,12 @@ msgid ""
 "Defly: More → Preferences → Advanced → Developer mode Enabled), otherwise it "
 "refuses to sign with \"invalid testnet genesis\". If it still refuses, click "
 "Disconnect and connect again."
-msgstr "このセッションは TestNet で行われます。接続する前に、ウォレットアプリを TestNet に切り替えてください（Pera：Settings → Developer Settings → Node Settings → TestNet、Defly：More → Preferences → Advanced → Developer mode Enabled）。切り替えないと 「invalid testnet genesis」 で署名が拒否されます。それでも拒否される場合は、切断してから再接続してください。"
+msgstr ""
+"このセッションは TestNet で行われます。接続する前に、ウォレットアプリを "
+"TestNet に切り替えてください（Pera：Settings → Developer Settings → Node "
+"Settings → TestNet、Defly：More → Preferences → Advanced → Developer mode "
+"Enabled）。切り替えないと 「invalid testnet genesis」 で署名が拒否されます。"
+"それでも拒否される場合は、切断してから再接続してください。"
 
 #: templates/daovoting/_vote_panel.html:22
 #: templates/daovoting/governors.html:20 templates/daovoting/session.html:69
@@ -4020,7 +4026,9 @@ msgstr "ASASTATS トークンは何に使いますか？"
 #: templates/faq.html:37
 msgid ""
 "ASASTATS (Asset ID: 393537671) is the platform’s utility token. It’s used to:"
-msgstr "ASASTATS（トークン ID：393537671）はプラットフォームのユーティリティトークンです。用途："
+msgstr ""
+"ASASTATS（トークン ID：393537671）はプラットフォームのユーティリティトークン"
+"です。用途："
 
 #: templates/faq.html:39
 msgid "Pay for subscriptions"
@@ -4046,10 +4054,11 @@ msgstr "DAO は稼働していますか？"
 
 #: templates/faq.html:47
 msgid ""
-"Yes. The ASA Stats DAO is active and manages treasury access and "
-"permissions. <strong>DAO membership is currently closed</strong> — it was "
-"issued to those who staked 500,000 ASASTATS over a 10-month period."
-msgstr "はい。ASA Stats DAO は稼働しており、トレジャリーへのアクセスと権限を管理しています。<strong>DAO メンバーシップは現在受け付けていません</strong>。10 か月間にわたり 500,000 ASASTATS をステーキングした人に発行されました。"
+"Yes, it has been established, but it has not yet taken custody of the "
+"project: we are first testing the on-chain voting smart contract and the "
+"other prerequisites. <strong>DAO membership is currently closed</strong> — "
+"it was issued to those who staked 500,000 ASASTATS over a 10-month period."
+msgstr "はい、設立済みですが、まだプロジェクトの管理を引き継いでいません。まず、オンチェーン投票のスマートコントラクトとその他の前提条件をテストしています。<strong>DAO メンバーシップは現在受け付けていません</strong>。10 か月間にわたり 500,000 ASASTATS をステーキングした人に発行されました。"
 
 #: templates/faq.html:50
 msgid "Can I still become a governor?"
@@ -4150,7 +4159,9 @@ msgstr ""
 msgid ""
 "Once subscribed, log in and your <strong>API key is auto-generated</strong> "
 "based on your wallet’s permissions."
-msgstr "購読後にログインすると、ウォレットの権限に基づいて<strong>API キーが自動的に生成</strong>されます。"
+msgstr ""
+"購読後にログインすると、ウォレットの権限に基づいて<strong>API キーが自動的に"
+"生成</strong>されます。"
 
 #: templates/faq.html:79
 msgid "Can I publish widgets or apps?"
@@ -4179,7 +4190,9 @@ msgstr "サブスクリプションはどのように扱われますか？"
 msgid ""
 "Subscriptions are managed through <strong>Subtopia smart contracts</strong> "
 "on-chain, and your wallet’s permission level is updated automatically."
-msgstr "サブスクリプションはオンチェーンの <strong>Subtopia スマートコントラクト</strong>で管理され、ウォレットの権限レベルは自動的に更新されます。"
+msgstr ""
+"サブスクリプションはオンチェーンの <strong>Subtopia スマートコントラクト</"
+"strong>で管理され、ウォレットの権限レベルは自動的に更新されます。"
 
 #: templates/faq.html:92
 msgid ""
@@ -4214,7 +4227,9 @@ msgstr "上位プランへの変更や解約はできますか？"
 msgid ""
 "Yes. Subscriptions are month-to-month. Cancel or upgrade anytime by stopping "
 "payment or selecting a higher tier."
-msgstr "はい。サブスクリプションは月ごとです。支払いを止めるか上位のプランを選べば、いつでも解約や上位プランへの変更ができます。"
+msgstr ""
+"はい。サブスクリプションは月ごとです。支払いを止めるか上位のプランを選べば、"
+"いつでも解約や上位プランへの変更ができます。"
 
 #: templates/faq.html:104
 msgid "I’m stuck or found a bug. What should I do?"
@@ -4473,7 +4488,10 @@ msgstr ""
 msgid ""
 "If we miss a pool, press <strong>Missing a pool?</strong> in the asset row "
 "and tell us; accepted reports are eligible for community rewards"
-msgstr "掲載漏れのプールがあれば、トークン行の<strong>掲載されていないプールがありますか？</strong>を押してお知らせください。採用された報告はコミュニティ報酬の対象になります"
+msgstr ""
+"掲載漏れのプールがあれば、トークン行の<strong>掲載されていないプールがありま"
+"すか？</strong>を押してお知らせください。採用された報告はコミュニティ報酬の対"
+"象になります"
 
 #: templates/features.html:65
 #, python-brace-format
@@ -5042,7 +5060,9 @@ msgstr "トークン %(asset_id)s の上位保有者 - %(name)s"
 msgid ""
 "The largest holders of an Algorand asset, counting what each holds in pools, "
 "farms, staking and lending."
-msgstr "Algorand トークンの最大保有者。プール、ファーム、ステーキング、レンディングでの保有分も含みます。"
+msgstr ""
+"Algorand トークンの最大保有者。プール、ファーム、ステーキング、レンディングで"
+"の保有分も含みます。"
 
 #: templates/holders.html:17 templates/snippets/asas/meta.html:42
 #: templates/snippets/dynamic/asset.html:121
@@ -5103,7 +5123,9 @@ msgid ""
 "These accounts are not ranked. What they hold counts for the accounts behind "
 "them, in the table above. The reserve is the asset's own and is not in "
 "circulation."
-msgstr "これらのアカウントはランキングに入りません。保有分は上の表で、背後のアカウントの分として数えられます。リザーブはトークン自体のもので、流通していません。"
+msgstr ""
+"これらのアカウントはランキングに入りません。保有分は上の表で、背後のアカウン"
+"トの分として数えられます。リザーブはトークン自体のもので、流通していません。"
 
 #: templates/holders.html:64
 msgid "Stakers"
@@ -5298,7 +5320,10 @@ msgid ""
 "<b>Browser notifications:</b> if you turn alerts on in a browser, the "
 "subscription your browser gives us (an address at its push service and the "
 "keys to encrypt for it), so alerts reach that browser."
-msgstr "<b>ブラウザーの通知：</b>ブラウザーでアラートをオンにした場合、ブラウザーから受け取るプッシュ通知の登録情報（プッシュサービス上のアドレスと、暗号化に使う鍵）。アラートをそのブラウザーに届けるためです。"
+msgstr ""
+"<b>ブラウザーの通知：</b>ブラウザーでアラートをオンにした場合、ブラウザーから"
+"受け取るプッシュ通知の登録情報（プッシュサービス上のアドレスと、暗号化に使う"
+"鍵）。アラートをそのブラウザーに届けるためです。"
 
 #: templates/legal/auth_privacy.html:33
 msgid ""
@@ -6007,7 +6032,10 @@ msgid ""
 "Your primary address carries your subscription, governance and permissions. "
 "Making an address primary, or enabling sign-in for one, asks you to sign "
 "with your current primary wallet."
-msgstr "メインアドレスには、サブスクリプション、ガバナンス、権限が紐づきます。アドレスをメインにする、またはログインを有効にするには、現在のメインウォレットでの署名が必要です。"
+msgstr ""
+"メインアドレスには、サブスクリプション、ガバナンス、権限が紐づきます。アドレ"
+"スをメインにする、またはログインを有効にするには、現在のメインウォレットでの"
+"署名が必要です。"
 
 #: templates/profile_addresses.html:46
 msgid "Linked addresses"
@@ -6183,7 +6211,9 @@ msgid ""
 msgid_plural ""
 "You hold all %(limit)s keys your subscription allows. Revoke one to create "
 "another."
-msgstr[0] "サブスクリプションで使えるキーの上限（%(limit)s 個）に達しています。新しく作成するには、いずれかを取り消してください。"
+msgstr[0] ""
+"サブスクリプションで使えるキーの上限（%(limit)s 個）に達しています。新しく作"
+"成するには、いずれかを取り消してください。"
 
 #: templates/profile_api.html:142
 #, python-format
@@ -6277,7 +6307,9 @@ msgid ""
 "Authorize your public Algorand address by connecting your wallet, or with a "
 "manual 0 ALGO transaction, to receive your permission value from the ASA "
 "Stats Permission dApp."
-msgstr "ウォレットを接続するか、手動の 0 ALGO トランザクションで公開 Algorand アドレスを認証すると、ASA Stats Permission dApp から権限値を受け取れます。"
+msgstr ""
+"ウォレットを接続するか、手動の 0 ALGO トランザクションで公開 Algorand アドレ"
+"スを認証すると、ASA Stats Permission dApp から権限値を受け取れます。"
 
 #: templates/profile_authorize.html:21
 msgid "Algorand/EVM address authorization"
@@ -6369,7 +6401,9 @@ msgid ""
 "Connect another wallet to add it to your account. Linked addresses can sign "
 "in and be used in user widgets; they do not change your primary address or "
 "its permissions."
-msgstr "別のウォレットを接続してアカウントに追加します。連携アドレスはログインやユーザーウィジェットに使えますが、メインアドレスやその権限は変わりません。"
+msgstr ""
+"別のウォレットを接続してアカウントに追加します。連携アドレスはログインやユー"
+"ザーウィジェットに使えますが、メインアドレスやその権限は変わりません。"
 
 #: templates/profile_link_address.html:37
 msgid "Algorand wallets"
@@ -7353,7 +7387,9 @@ msgstr ""
 #: templates/snippets/evm_signing.html:14
 msgid ""
 "No EVM wallet found. Install a browser wallet, or configure WalletConnect."
-msgstr "EVM ウォレットが見つかりません。ブラウザーウォレットをインストールするか、WalletConnect を設定してください。"
+msgstr ""
+"EVM ウォレットが見つかりません。ブラウザーウォレットをインストールするか、"
+"WalletConnect を設定してください。"
 
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
@@ -8288,7 +8324,9 @@ msgstr "履歴ウィジェット：単一アドレス"
 msgid ""
 "Profit and loss widget: single address, periods, ALGO view, drill-down, "
 "winners and losers"
-msgstr "損益ウィジェット：単一アドレス、期間、ALGO 表示、ドリルダウン、値上がり上位と値下がり上位"
+msgstr ""
+"損益ウィジェット：単一アドレス、期間、ALGO 表示、ドリルダウン、値上がり上位と"
+"値下がり上位"
 
 #: templates/subscriptions.html:132 templates/subscriptions.html:178
 #: templates/subscriptions.html:227
@@ -8478,7 +8516,9 @@ msgid ""
 "From %(start)s, an address you have authorized on your profile gets the same "
 "permission as a subscription while it holds the amounts below. Nothing is "
 "locked."
-msgstr "%(start)s から、プロフィールで認証したアドレスが下の量を保有している間は、サブスクリプションと同じ権限が得られます。何もロックされません。"
+msgstr ""
+"%(start)s から、プロフィールで認証したアドレスが下の量を保有している間は、サ"
+"ブスクリプションと同じ権限が得られます。何もロックされません。"
 
 #: templates/subscriptions.html:264
 msgid "Permission equal to"
@@ -8516,13 +8556,16 @@ msgid_plural ""
 "<strong>%(waiting_days)s days after that.</strong> A holding that starts "
 "later gives its permission after %(waiting_days)s days without falling below "
 "the amount."
-msgstr[0] "<strong>その後は %(waiting_days)s 日。</strong>それ以降に始めた保有は、量を下回ることなく %(waiting_days)s 日経つと権限が得られます。"
+msgstr[0] ""
+"<strong>その後は %(waiting_days)s 日。</strong>それ以降に始めた保有は、量を下"
+"回ることなく %(waiting_days)s 日経つと権限が得られます。"
 
 #: templates/subscriptions.html:283
 msgid ""
 "<strong>Falling below the amount</strong> ends the permission and restarts "
 "the wait."
-msgstr "<strong>量を下回る</strong>と権限が終了し、待機期間がやり直しになります。"
+msgstr ""
+"<strong>量を下回る</strong>と権限が終了し、待機期間がやり直しになります。"
 
 #: templates/subscriptions.html:284
 msgid ""

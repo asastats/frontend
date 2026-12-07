@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 16:29+0000\n"
+"POT-Creation-Date: 2026-12-07 09:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -149,7 +149,9 @@ msgstr ""
 msgid ""
 "This page does not fit the addresses your subscription keeps live; "
 "unsubscribe elsewhere or use the REST API."
-msgstr "Ця сторінка перевищує кількість адрес, які твоя підписка тримає наживо; відпишися деінде або використовуй REST API."
+msgstr ""
+"Ця сторінка перевищує кількість адрес, які твоя підписка тримає наживо; "
+"відпишися деінде або використовуй REST API."
 
 #: api/tiers.py:124
 #, python-format
@@ -1463,7 +1465,9 @@ msgstr "ASA Stats - Про нас"
 msgid ""
 "Real-Time Asset Tracking. Community-Governed. Built for the Algorand "
 "Ecosystem."
-msgstr "Відстеження токенів у реальному часі. Під управлінням спільноти. Створено для екосистеми Algorand."
+msgstr ""
+"Відстеження токенів у реальному часі. Під управлінням спільноти. Створено "
+"для екосистеми Algorand."
 
 #: templates/about.html:8
 msgid "About us"
@@ -1515,11 +1519,9 @@ msgstr "✅ API для розробників (v2) — оцінки, дані г
 
 #: templates/about.html:24
 msgid ""
-"✅ DAO-backed governance — limited-access, decentralized structure with no "
-"central owner"
-msgstr ""
-"✅ Управління через DAO — децентралізована структура з обмеженим доступом і "
-"без центрального власника"
+"✅ DAO governance — a limited-access, decentralized structure that will take "
+"custody of the project once on-chain voting is ready"
+msgstr "✅ Управління через DAO — децентралізована структура з обмеженим доступом, яка візьме проєкт під своє управління, щойно голосування в блокчейні буде готове"
 
 #: templates/about.html:27
 msgid "DAO Governance (2026)"
@@ -1527,11 +1529,13 @@ msgstr "Управління DAO (2026)"
 
 #: templates/about.html:29
 msgid ""
-"The ASA Stats DAO is live, with core infrastructure and treasury now "
-"operating under a limited-governor model."
+"The ASA Stats DAO has been established, but it has not yet taken custody of "
+"the project: before that happens, we are testing the on-chain voting smart "
+"contract and the other prerequisites."
 msgstr ""
-"DAO ASA Stats працює: основна інфраструктура й скарбниця тепер діють за "
-"моделлю з обмеженою кількістю губернаторів."
+"DAO ASA Stats засновано, але воно ще не взяло проєкт під своє управління: "
+"перед цим ми тестуємо смарт-контракт для голосування в блокчейні та інші "
+"передумови."
 
 #: templates/about.html:30
 msgid "Current State"
@@ -1541,7 +1545,9 @@ msgstr "Поточний стан"
 msgid ""
 "DAO governance was established through long-term staking of ≥500,000 "
 "ASASTATS over 10 months."
-msgstr "Управління DAO встановлено через довгостроковий стейкінг щонайменше 500 000 ASASTATS протягом 10 місяців."
+msgstr ""
+"Управління DAO встановлено через довгостроковий стейкінг щонайменше 500 000 "
+"ASASTATS протягом 10 місяців."
 
 #: templates/about.html:33
 msgid ""
@@ -1551,15 +1557,15 @@ msgstr ""
 
 #: templates/about.html:34
 msgid ""
-"DAO privileges are active via on-chain smart contracts (Permission, "
-"Subtopia)."
-msgstr "Привілеї DAO діють через смарт-контракти в блокчейні (Permission, Subtopia)."
+"Governors' privileges on the site, such as API access, are active via on-"
+"chain smart contracts (Permission, Subtopia)."
+msgstr "Привілеї губернаторів на сайті, як-от доступ до API, діють через смарт-контракти в блокчейні (Permission, Subtopia)."
 
 #: templates/about.html:35
 msgid ""
-"On-chain proposal voting is in development and planned for release in a "
-"future update."
-msgstr "Голосування за пропозиції в блокчейні в розробці й заплановане в одному з наступних оновлень."
+"On-chain proposal voting is being tested on testnet and is planned for "
+"release in a future update."
+msgstr "Голосування за пропозиції в блокчейні тестується в тестовій мережі й заплановане в одному з наступних оновлень."
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"
@@ -1577,7 +1583,17 @@ msgid ""
 "discussions\" target=\"_blank\" rel=\"noopener\" title=\"Visit discussions "
 "section in our GitHub\">DAO Governance discussions</a> are all publicly "
 "available on GitHub."
-msgstr "«DAO задумано стабільним. Нові місця додаватимуться лише за конкретними пропозиціями, за які голосують чинні губернатори. Членство навмисно ексклюзивне, прозоре й закрите, якщо його не розширить офіційне управління в блокчейні.» — <a href=\"https://medium.com/@asastats/dao-subscription-and-governance-staking-updates-c2d3244f4c03\" target=\"_blank\" rel=\"noopener\" title=\"Read the full article on Medium\">ASA Stats на Medium: нова модель місць DAO</a> <a href=\"https://github.com/asastats/dao-discussion/discussions\" target=\"_blank\" rel=\"noopener\" title=\"Visit discussions section in our GitHub\">Обговорення управління DAO</a> усі публічно доступні на GitHub."
+msgstr ""
+"«DAO задумано стабільним. Нові місця додаватимуться лише за конкретними "
+"пропозиціями, за які голосують чинні губернатори. Членство навмисно "
+"ексклюзивне, прозоре й закрите, якщо його не розширить офіційне управління в "
+"блокчейні.» — <a href=\"https://medium.com/@asastats/dao-subscription-and-"
+"governance-staking-updates-c2d3244f4c03\" target=\"_blank\" rel=\"noopener\" "
+"title=\"Read the full article on Medium\">ASA Stats на Medium: нова модель "
+"місць DAO</a> <a href=\"https://github.com/asastats/dao-discussion/"
+"discussions\" target=\"_blank\" rel=\"noopener\" title=\"Visit discussions "
+"section in our GitHub\">Обговорення управління DAO</a> усі публічно доступні "
+"на GitHub."
 
 #: templates/about.html:41
 msgid "Infrastructure & Design Principles"
@@ -1633,7 +1649,9 @@ msgstr ""
 msgid ""
 "Delivered its Phase 1 roadmap, with DAO infrastructure online and on-chain "
 "access models implemented"
-msgstr "Виконав дорожню карту фази 1: інфраструктура DAO працює, моделі доступу в блокчейні впроваджено"
+msgstr ""
+"Виконав дорожню карту фази 1: інфраструктура DAO працює, моделі доступу в "
+"блокчейні впроваджено"
 
 #: templates/about.html:57
 msgid ""
@@ -1921,7 +1939,8 @@ msgstr "СКИНУТИ ПАРОЛЬ"
 #: templates/account/email/password_reset_key_message.html:113
 #: templates/account/email/password_reset_key_message.txt:9
 msgid "If you didn't request this, you can ignore this email or let us know."
-msgstr "Якщо це був не твій запит, можеш проігнорувати цей лист або повідомити нам."
+msgstr ""
+"Якщо це був не твій запит, можеш проігнорувати цей лист або повідомити нам."
 
 #: templates/account/email/password_reset_key_message.html:145
 #, python-format
@@ -2618,8 +2637,8 @@ msgid "Open %(address)s in the explorer"
 msgstr "Відкрити %(address)s в оглядачі блоків"
 
 #: templates/address_dynamic.html:178
-msgid "Your tax report is being processed."
-msgstr "Твій податковий звіт обробляється."
+msgid "Your CSV report is being processed."
+msgstr "Твій CSV-звіт обробляється."
 
 #: templates/address_dynamic.html:190
 msgid "Pinned"
@@ -2950,7 +2969,9 @@ msgstr "Видалити <strong>%(bundle)s</strong>? Цю дію не можн�
 msgid ""
 "The addresses stay on the chain and can be looked up without this bundle. "
 "What goes is the name, the grouping, and any historic data processed for it."
-msgstr "Адреси залишаються в блокчейні, і їх можна переглядати без цієї групи. Зникають назва, групування та оброблені для неї історичні дані."
+msgstr ""
+"Адреси залишаються в блокчейні, і їх можна переглядати без цієї групи. "
+"Зникають назва, групування та оброблені для неї історичні дані."
 
 #: templates/bundlename_delete.html:20 templates/bundlename_delete.html:24
 msgid "Delete"
@@ -2973,7 +2994,9 @@ msgstr "Змінено"
 msgid ""
 "Deleting a bundle removes the name and the grouping. The addresses stay on "
 "the chain and can be looked up without it."
-msgstr "Видалення групи прибирає назву й групування. Адреси залишаються в блокчейні, і їх можна переглядати без неї."
+msgstr ""
+"Видалення групи прибирає назву й групування. Адреси залишаються в блокчейні, "
+"і їх можна переглядати без неї."
 
 #: templates/bundlename_edit.html:33
 msgid "Delete bundle"
@@ -3470,7 +3493,10 @@ msgstr "Файл"
 msgid ""
 "Governors: sign in to vote here with a linked seat. Any wallet can also call "
 "the Voting dApp directly; that vote counts the same."
-msgstr "Якщо ти губернатор, увійди, щоб голосувати тут пов'язаним місцем. Будь-який гаманець також може викликати Voting dApp напряму; такий голос рахується так само."
+msgstr ""
+"Якщо ти губернатор, увійди, щоб голосувати тут пов'язаним місцем. Будь-який "
+"гаманець також може викликати Voting dApp напряму; такий голос рахується так "
+"само."
 
 #: templates/daovoting/session.html:45
 msgid "Totals"
@@ -3517,7 +3543,9 @@ msgstr[3] ""
 #: templates/daovoting/session.html:49
 msgid ""
 "At most: these totals use the lowest amounts so far, which can only go down."
-msgstr "Максимум: ці підсумки враховують найменші на цей момент кількості, які можуть лише зменшитися."
+msgstr ""
+"Максимум: ці підсумки враховують найменші на цей момент кількості, які "
+"можуть лише зменшитися."
 
 #: templates/daovoting/session.html:50
 #, python-format
@@ -3560,7 +3588,10 @@ msgid ""
 "Weight is min(votes × 1,000,000, lowest ASASTATS). Until a seat's final "
 "amount is written it uses the lowest amount so far, as an upper bound; for a "
 "seat that has not voted it is the weight it would have."
-msgstr "Вага дорівнює min(голоси × 1 000 000, мінімум ASASTATS). Поки остаточну кількість місця не записано, як верхня межа використовується найменша кількість поки що; для місця, яке не голосувало, це вага, яку воно мало б."
+msgstr ""
+"Вага дорівнює min(голоси × 1 000 000, мінімум ASASTATS). Поки остаточну "
+"кількість місця не записано, як верхня межа використовується найменша "
+"кількість поки що; для місця, яке не голосувало, це вага, яку воно мало б."
 
 #: templates/daovoting/session.html:77
 msgid "at most"
@@ -3694,7 +3725,9 @@ msgid ""
 "No key and no account are needed. Ask for one asset, or for up to 100 "
 "separated by commas, in ALGO (<code>0</code>) or in USDC (<code>31566704</"
 "code>):"
-msgstr "Ключ і обліковий запис не потрібні. Запитуй один токен або до 100 через кому, в ALGO (<code>0</code>) або в USDC (<code>31566704</code>):"
+msgstr ""
+"Ключ і обліковий запис не потрібні. Запитуй один токен або до 100 через "
+"кому, в ALGO (<code>0</code>) або в USDC (<code>31566704</code>):"
 
 #: templates/desk_display.html:35
 msgid ""
@@ -3708,7 +3741,9 @@ msgstr ""
 msgid ""
 "The answer is a list with one object per asset. Read <code>price</code> from "
 "it:"
-msgstr "Відповідь — список з одним об'єктом на токен. Зчитуй із нього <code>price</code>:"
+msgstr ""
+"Відповідь — список з одним об'єктом на токен. Зчитуй із нього <code>price</"
+"code>:"
 
 #: templates/desk_display.html:37
 msgid ""
@@ -3724,7 +3759,9 @@ msgstr ""
 msgid ""
 "An asset with no price answers <code>0</code> for both <code>price</code> "
 "and <code>confidence</code>; show a dash rather than zero."
-msgstr "Токен без ціни повертає <code>0</code> і для <code>price</code>, і для <code>confidence</code>; показуй прочерк, а не нуль."
+msgstr ""
+"Токен без ціни повертає <code>0</code> і для <code>price</code>, і для "
+"<code>confidence</code>; показуй прочерк, а не нуль."
 
 #: templates/desk_display.html:41
 msgid "A small chart"
@@ -4158,10 +4195,11 @@ msgstr "Чи працює DAO?"
 
 #: templates/faq.html:47
 msgid ""
-"Yes. The ASA Stats DAO is active and manages treasury access and "
-"permissions. <strong>DAO membership is currently closed</strong> — it was "
-"issued to those who staked 500,000 ASASTATS over a 10-month period."
-msgstr "Так. DAO ASA Stats працює й керує доступом до скарбниці та дозволами. <strong>Членство в DAO зараз закрито</strong>: його отримали ті, хто стейкав 500 000 ASASTATS протягом 10 місяців."
+"Yes, it has been established, but it has not yet taken custody of the "
+"project: we are first testing the on-chain voting smart contract and the "
+"other prerequisites. <strong>DAO membership is currently closed</strong> — "
+"it was issued to those who staked 500,000 ASASTATS over a 10-month period."
+msgstr "Так, його засновано, але воно ще не взяло проєкт під своє управління: спершу ми тестуємо смарт-контракт для голосування в блокчейні та інші передумови. <strong>Членство в DAO зараз закрито</strong>: його отримали ті, хто стейкав 500 000 ASASTATS протягом 10 місяців."
 
 #: templates/faq.html:50
 msgid "Can I still become a governor?"
@@ -4294,13 +4332,17 @@ msgstr "Як керуються підписки?"
 msgid ""
 "Subscriptions are managed through <strong>Subtopia smart contracts</strong> "
 "on-chain, and your wallet’s permission level is updated automatically."
-msgstr "Підписками керують <strong>смарт-контракти Subtopia</strong> у блокчейні, а рівень дозволу твого гаманця оновлюється автоматично."
+msgstr ""
+"Підписками керують <strong>смарт-контракти Subtopia</strong> у блокчейні, а "
+"рівень дозволу твого гаманця оновлюється автоматично."
 
 #: templates/faq.html:92
 msgid ""
 "Subscriptions are powered by <strong>ASASTATS tokens</strong> and managed "
 "through <strong>Subtopia smart contracts</strong> on-chain."
-msgstr "Підписки оплачуються <strong>токенами ASASTATS</strong>, а керують ними <strong>смарт-контракти Subtopia</strong> у блокчейні."
+msgstr ""
+"Підписки оплачуються <strong>токенами ASASTATS</strong>, а керують ними "
+"<strong>смарт-контракти Subtopia</strong> у блокчейні."
 
 #: templates/faq.html:93
 msgid ""
@@ -4507,7 +4549,10 @@ msgid ""
 "Any interval from 5 minutes to a week, over any range, with an API key: "
 "<strong>Asastatser</strong> 30 calls a minute, <strong>Professional</strong> "
 "120, <strong>Cluster</strong> 1,000"
-msgstr "Будь-який інтервал від 5 хвилин до тижня за будь-який період з API-ключем: <strong>Asastatser</strong> 30 викликів на хвилину, <strong>Professional</strong> 120, <strong>Cluster</strong> 1 000"
+msgstr ""
+"Будь-який інтервал від 5 хвилин до тижня за будь-який період з API-ключем: "
+"<strong>Asastatser</strong> 30 викликів на хвилину, <strong>Professional</"
+"strong> 120, <strong>Cluster</strong> 1 000"
 
 #: templates/features.html:48
 msgid "Circulating Supply"
@@ -4746,25 +4791,35 @@ msgid ""
 "<strong>Closes the asset holdings and app opt-ins you no longer want</"
 "strong> on one address, and returns the ALGO they lock: 0.1 ALGO per asset, "
 "more per app"
-msgstr "<strong>Закривай непотрібні позиції токенів і opt-in застосунків</strong> на адресі й повертай ALGO, які вони блокують: 0,1 ALGO за токен, більше за застосунок"
+msgstr ""
+"<strong>Закривай непотрібні позиції токенів і opt-in застосунків</strong> на "
+"адресі й повертай ALGO, які вони блокують: 0,1 ALGO за токен, більше за "
+"застосунок"
 
 #: templates/features.html:108
 msgid ""
 "Empty holdings are closed; dust worth less than the 0.1 ALGO it locks goes "
 "back to the asset's creator; dust worth more is converted to ASASTATS with "
 "no router fee"
-msgstr "Порожні позиції закриваються; дрібні залишки, що коштують менше за 0,1 ALGO, які блокує позиція, повертаються творцеві токена; дорожчі обмінюються на ASASTATS без комісії маршрутизатора"
+msgstr ""
+"Порожні позиції закриваються; дрібні залишки, що коштують менше за 0,1 ALGO, "
+"які блокує позиція, повертаються творцеві токена; дорожчі обмінюються на "
+"ASASTATS без комісії маршрутизатора"
 
 #: templates/features.html:109
 msgid "You choose what counts as dust, from 0.1 to 10 ALGO (1 by default)"
-msgstr "Ти вибираєш, що вважати дрібними залишками, від 0,1 до 10 ALGO (стандартно 1)"
+msgstr ""
+"Ти вибираєш, що вважати дрібними залишками, від 0,1 до 10 ALGO (стандартно 1)"
 
 #: templates/features.html:110
 msgid ""
 "Staked, lent and pooled tokens and NFTs are never touched; an asset without "
 "a price is left alone unless you tick it, and you can untick any line to "
 "keep it"
-msgstr "Токени в стейкінгу, надані в позику чи в пулі, та NFT ніколи не чіпаються; токен без ціни залишається як є, якщо ти його не позначиш, а будь-який рядок можна зняти, щоб залишити"
+msgstr ""
+"Токени в стейкінгу, надані в позику чи в пулі, та NFT ніколи не чіпаються; "
+"токен без ціни залишається як є, якщо ти його не позначиш, а будь-який рядок "
+"можна зняти, щоб залишити"
 
 #: templates/features.html:111
 msgid ""
@@ -4798,7 +4853,9 @@ msgstr ""
 #: templates/features.html:119
 msgid ""
 "<strong>Hide everything under a value</strong> you choose, to clear out dust"
-msgstr "<strong>Приховай усе, що нижче</strong> вибраної вартості, щоб прибрати дрібні залишки"
+msgstr ""
+"<strong>Приховай усе, що нижче</strong> вибраної вартості, щоб прибрати "
+"дрібні залишки"
 
 #: templates/features.html:120
 msgid "<strong>Mask values</strong> before you share a screenshot"
@@ -4808,7 +4865,9 @@ msgstr "<strong>Приховай значення</strong>, перш ніж ді
 msgid ""
 "<strong>Short totals</strong> (1.23M instead of 1,234,567) and the "
 "<strong>total in the browser tab</strong>"
-msgstr "<strong>Короткі підсумки</strong> (1,23 млн замість 1 234 567) і <strong>підсумок на вкладці браузера</strong>"
+msgstr ""
+"<strong>Короткі підсумки</strong> (1,23 млн замість 1 234 567) і "
+"<strong>підсумок на вкладці браузера</strong>"
 
 #: templates/features.html:122
 msgid ""
@@ -5438,7 +5497,11 @@ msgid ""
 "only if you give them, a contact and an Algorand address, so we can evaluate "
 "the asset, ask you about your report, and consider it for community rewards. "
 "We do not store your IP address with a report."
-msgstr "<strong>Якщо ти надсилаєш повідомлення про токен:</strong> те, що ти пишеш, і, лише якщо ти їх вказуєш, контакт і адреса Algorand, щоб ми могли оцінити токен, розпитати тебе про повідомлення й розглянути його для винагород спільноти. Ми не зберігаємо твою IP-адресу разом із повідомленням."
+msgstr ""
+"<strong>Якщо ти надсилаєш повідомлення про токен:</strong> те, що ти пишеш, "
+"і, лише якщо ти їх вказуєш, контакт і адреса Algorand, щоб ми могли оцінити "
+"токен, розпитати тебе про повідомлення й розглянути його для винагород "
+"спільноти. Ми не зберігаємо твою IP-адресу разом із повідомленням."
 
 #: templates/legal/auth_privacy.html:37
 msgid ""
@@ -5508,7 +5571,9 @@ msgstr ""
 msgid ""
 "<b>Your browser's push service</b> (Apple, Google or Mozilla) delivers alert "
 "notifications to the browsers you turned them on in."
-msgstr "<b>Push-сервіс твого браузера</b> (Apple, Google або Mozilla) доставляє сповіщення в браузери, де їх увімкнено."
+msgstr ""
+"<b>Push-сервіс твого браузера</b> (Apple, Google або Mozilla) доставляє "
+"сповіщення в браузери, де їх увімкнено."
 
 #: templates/legal/auth_privacy.html:54
 msgid ""
@@ -5539,7 +5604,9 @@ msgstr ""
 msgid ""
 "We clear the contact on an asset report when we have resolved it, and after "
 "12 months at the latest, or when you delete your account."
-msgstr "Контакт у повідомленні про токен ми видаляємо, щойно його опрацюємо, і не пізніше ніж через 12 місяців або коли ти видалиш обліковий запис."
+msgstr ""
+"Контакт у повідомленні про токен ми видаляємо, щойно його опрацюємо, і не "
+"пізніше ніж через 12 місяців або коли ти видалиш обліковий запис."
 
 #: templates/legal/auth_privacy.html:66
 msgid "Deleting your account"
@@ -5730,7 +5797,12 @@ msgid ""
 "unrealized is what the units held are worth now minus their cost. Income "
 "(rewards, airdrops, interest) is counted at its value on receipt and becomes "
 "the cost basis of those units. Costs and network fees are expenses."
-msgstr "Реалізований прибуток чи збиток — це те, що дало вибуття, мінус ця собівартість; нереалізований — те, скільки зараз коштують наявні одиниці, мінус їхня собівартість. Дохід (винагороди, ейрдропи, відсотки) враховується за вартістю на момент отримання й стає собівартістю цих одиниць. Витрати й мережеві комісії враховуються як видатки."
+msgstr ""
+"Реалізований прибуток чи збиток — це те, що дало вибуття, мінус ця "
+"собівартість; нереалізований — те, скільки зараз коштують наявні одиниці, "
+"мінус їхня собівартість. Дохід (винагороди, ейрдропи, відсотки) враховується "
+"за вартістю на момент отримання й стає собівартістю цих одиниць. Витрати й "
+"мережеві комісії враховуються як видатки."
 
 #: templates/methodology.html:32
 msgid "Where figures are incomplete"
@@ -5746,7 +5818,14 @@ msgid ""
 "NFT without an appraisal has no current price. The widget lists the holdings "
 "without a current price, the sales beyond the known history and the events "
 "without a price under \"Show the affected assets\"."
-msgstr "Коли продаж перевищує кількість, яку показує відома історія, частина без відомої собівартості нічого не реалізує; її виручку зазначено. Подія без ціни рахується як нуль і позначає свій токен як неповний. Актив без поточної ціни не входить у вартість і нереалізоване. Токени, що ніколи не мали ринкової ціни, зазвичай непрохані, не враховуються. NFT без оцінки не має поточної ціни. Віджет показує активи без поточної ціни, продажі понад відому історію та події без ціни в розділі «Показати зачеплені токени»."
+msgstr ""
+"Коли продаж перевищує кількість, яку показує відома історія, частина без "
+"відомої собівартості нічого не реалізує; її виручку зазначено. Подія без "
+"ціни рахується як нуль і позначає свій токен як неповний. Актив без поточної "
+"ціни не входить у вартість і нереалізоване. Токени, що ніколи не мали "
+"ринкової ціни, зазвичай непрохані, не враховуються. NFT без оцінки не має "
+"поточної ціни. Віджет показує активи без поточної ціни, продажі понад відому "
+"історію та події без ціни в розділі «Показати зачеплені токени»."
 
 #: templates/methodology.html:37
 msgid "Your own figures"
@@ -5769,7 +5848,10 @@ msgid ""
 "You can also enter a value per unit for a holding without a current price. "
 "It is used only while the asset has no market price, is marked \"set by "
 "you\", and is left out of the chart over time."
-msgstr "Також можна вказати вартість за одиницю для токена без поточної ціни. Вона використовується, лише поки токен не має ринкової ціни, позначається як «встановлено тобою» й не входить у графік у часі."
+msgstr ""
+"Також можна вказати вартість за одиницю для токена без поточної ціни. Вона "
+"використовується, лише поки токен не має ринкової ціни, позначається як "
+"«встановлено тобою» й не входить у графік у часі."
 
 #: templates/methodology.html:41
 msgid ""
@@ -5928,7 +6010,13 @@ msgid ""
 "owner's accounts are not filtered out, because a sale record does not name "
 "the buyer and seller; an NFT sold more than %(max_sales_a_day)s times in one "
 "day is left out for that day. NFDs are counted on their own."
-msgstr "Продажі на маркетплейсах NFT в Algorand, які відстежує ASA Stats, в ALGO. Продажі в інших валютах перераховано за ціною їхнього дня. Фіктивні угоди (wash trading) між обліковими записами одного власника не відфільтровуються, бо запис про продаж не вказує покупця чи продавця; NFT, проданий понад %(max_sales_a_day)s разів за день, того дня не враховується. NFD рахуються окремо."
+msgstr ""
+"Продажі на маркетплейсах NFT в Algorand, які відстежує ASA Stats, в ALGO. "
+"Продажі в інших валютах перераховано за ціною їхнього дня. Фіктивні угоди "
+"(wash trading) між обліковими записами одного власника не відфільтровуються, "
+"бо запис про продаж не вказує покупця чи продавця; NFT, проданий понад "
+"%(max_sales_a_day)s разів за день, того дня не враховується. NFD рахуються "
+"окремо."
 
 #: templates/nft_market.html:16
 msgid "The statistics are not ready yet. They are rebuilt once a day."
@@ -6092,7 +6180,10 @@ msgid ""
 "Your account and its data are permanently deleted within 7 days and cannot "
 "be restored. Your addresses stay on the chain and can be looked up without "
 "an account."
-msgstr "Твій обліковий запис і його дані остаточно видаляються протягом 7 днів, і їх не можна відновити. Твої адреси залишаються в блокчейні, і їх можна переглядати без облікового запису."
+msgstr ""
+"Твій обліковий запис і його дані остаточно видаляються протягом 7 днів, і їх "
+"не можна відновити. Твої адреси залишаються в блокчейні, і їх можна "
+"переглядати без облікового запису."
 
 #: templates/profile_addresses.html:6
 msgid "Manage addresses linked to profile"
@@ -6291,10 +6382,18 @@ msgid ""
 msgid_plural ""
 "You hold all %(limit)s keys your subscription allows. Revoke one to create "
 "another."
-msgstr[0] "У тебе %(limit)s ключ — це максимум, який дозволяє твоя підписка. Відклич його, щоб створити інший."
-msgstr[1] "У тебе всі %(limit)s ключі, які дозволяє твоя підписка. Відклич один, щоб створити інший."
-msgstr[2] "У тебе всі %(limit)s ключів, які дозволяє твоя підписка. Відклич один, щоб створити інший."
-msgstr[3] "У тебе всі %(limit)s ключа, які дозволяє твоя підписка. Відклич один, щоб створити інший."
+msgstr[0] ""
+"У тебе %(limit)s ключ — це максимум, який дозволяє твоя підписка. Відклич "
+"його, щоб створити інший."
+msgstr[1] ""
+"У тебе всі %(limit)s ключі, які дозволяє твоя підписка. Відклич один, щоб "
+"створити інший."
+msgstr[2] ""
+"У тебе всі %(limit)s ключів, які дозволяє твоя підписка. Відклич один, щоб "
+"створити інший."
+msgstr[3] ""
+"У тебе всі %(limit)s ключа, які дозволяє твоя підписка. Відклич один, щоб "
+"створити інший."
 
 #: templates/profile_api.html:142
 #, python-format
@@ -6425,7 +6524,9 @@ msgstr "Натомість авторизувати ручною транзак�
 msgid ""
 "Send a 0 ALGO transaction from your address to the ASA Stats Administration "
 "pool address:"
-msgstr "Надішли транзакцію на 0 ALGO зі своєї адреси на адресу пулу ASA Stats Administration:"
+msgstr ""
+"Надішли транзакцію на 0 ALGO зі своєї адреси на адресу пулу ASA Stats "
+"Administration:"
 
 #: templates/profile_authorize.html:76
 msgid "Copy pool address"
@@ -8024,7 +8125,9 @@ msgid ""
 "You decided to cancel logging in to our site using one of your existing "
 "accounts. If this was a mistake, please proceed to <a "
 "href=\"%(login_url)s\">sign in</a>."
-msgstr "Вхід на наш сайт через один із твоїх наявних облікових записів скасовано. Якщо це помилка, <a href=\"%(login_url)s\">увійди</a>."
+msgstr ""
+"Вхід на наш сайт через один із твоїх наявних облікових записів скасовано. "
+"Якщо це помилка, <a href=\"%(login_url)s\">увійди</a>."
 
 #: templates/socialaccount/messages/account_connected.txt:2
 msgid "The social account has been connected."
@@ -8082,7 +8185,12 @@ msgid ""
 "add more bundles, address layouts, user widgets and API access. "
 "Subscriptions are paid in <strong>ASASTATS tokens</strong> and run through "
 "Subtopia's <strong>on-chain smart contracts</strong>."
-msgstr "Відстеження портфеля в ASA Stats безкоштовне, з оцінкою в реальному часі. Платні рівні додають більше груп, макетів сторінки адреси, віджетів користувача й доступ до API. Підписки оплачуються <strong>токенами ASASTATS</strong> і працюють через <strong>смарт-контракти в блокчейні</strong> від Subtopia."
+msgstr ""
+"Відстеження портфеля в ASA Stats безкоштовне, з оцінкою в реальному часі. "
+"Платні рівні додають більше груп, макетів сторінки адреси, віджетів "
+"користувача й доступ до API. Підписки оплачуються <strong>токенами ASASTATS</"
+"strong> і працюють через <strong>смарт-контракти в блокчейні</strong> від "
+"Subtopia."
 
 #: templates/subscriptions.html:12
 msgid ""
@@ -8090,7 +8198,11 @@ msgid ""
 "add more bundles, address layouts, user widgets and API access. "
 "Subscriptions are run through Subtopia's <strong>on-chain smart contracts</"
 "strong>."
-msgstr "Відстеження портфеля в ASA Stats безкоштовне, з оцінкою в реальному часі. Платні рівні додають більше груп, макетів сторінки адреси, віджетів користувача й доступ до API. Підписки працюють через <strong>смарт-контракти в блокчейні</strong> від Subtopia."
+msgstr ""
+"Відстеження портфеля в ASA Stats безкоштовне, з оцінкою в реальному часі. "
+"Платні рівні додають більше груп, макетів сторінки адреси, віджетів "
+"користувача й доступ до API. Підписки працюють через <strong>смарт-контракти "
+"в блокчейні</strong> від Subtopia."
 
 #: templates/subscriptions.html:13
 msgid "Always Free for Everyone"
@@ -8205,7 +8317,9 @@ msgstr ""
 msgid ""
 "Your subscription is recorded <strong>on chain</strong>, and it sets which "
 "features you can use."
-msgstr "Твою підписку записано <strong>в блокчейні</strong>, і вона визначає, якими можливостями ти можеш користуватися."
+msgstr ""
+"Твою підписку записано <strong>в блокчейні</strong>, і вона визначає, якими "
+"можливостями ти можеш користуватися."
 
 #: templates/subscriptions.html:40
 msgid "How Subscriptions Work (Under the Hood)"
@@ -8666,7 +8780,9 @@ msgstr "%(pool)s + близько %(pool_algo)s"
 msgid ""
 "<strong>No wait in the first week.</strong> A holding that already exists, "
 "or that starts by %(last_no_wait_day)s (UTC), counts immediately."
-msgstr "<strong>Перший тиждень без очікування.</strong> Володіння, яке вже є або починається не пізніше %(last_no_wait_day)s (UTC), зараховується одразу."
+msgstr ""
+"<strong>Перший тиждень без очікування.</strong> Володіння, яке вже є або "
+"починається не пізніше %(last_no_wait_day)s (UTC), зараховується одразу."
 
 #: templates/subscriptions.html:282
 #, python-format
@@ -8678,10 +8794,18 @@ msgid_plural ""
 "<strong>%(waiting_days)s days after that.</strong> A holding that starts "
 "later gives its permission after %(waiting_days)s days without falling below "
 "the amount."
-msgstr[0] "<strong>Далі — %(waiting_days)s день.</strong> Володіння, що починається пізніше, дає дозвіл після %(waiting_days)s дня без падіння нижче суми."
-msgstr[1] "<strong>Далі — %(waiting_days)s дні.</strong> Володіння, що починається пізніше, дає дозвіл після %(waiting_days)s днів без падіння нижче суми."
-msgstr[2] "<strong>Далі — %(waiting_days)s днів.</strong> Володіння, що починається пізніше, дає дозвіл після %(waiting_days)s днів без падіння нижче суми."
-msgstr[3] "<strong>Далі — %(waiting_days)s дня.</strong> Володіння, що починається пізніше, дає дозвіл після %(waiting_days)s дня без падіння нижче суми."
+msgstr[0] ""
+"<strong>Далі — %(waiting_days)s день.</strong> Володіння, що починається "
+"пізніше, дає дозвіл після %(waiting_days)s дня без падіння нижче суми."
+msgstr[1] ""
+"<strong>Далі — %(waiting_days)s дні.</strong> Володіння, що починається "
+"пізніше, дає дозвіл після %(waiting_days)s днів без падіння нижче суми."
+msgstr[2] ""
+"<strong>Далі — %(waiting_days)s днів.</strong> Володіння, що починається "
+"пізніше, дає дозвіл після %(waiting_days)s днів без падіння нижче суми."
+msgstr[3] ""
+"<strong>Далі — %(waiting_days)s дня.</strong> Володіння, що починається "
+"пізніше, дає дозвіл після %(waiting_days)s дня без падіння нижче суми."
 
 #: templates/subscriptions.html:283
 msgid ""
@@ -8737,7 +8861,9 @@ msgstr "Підписка й володіння токенами не додаю�
 msgid ""
 "We may change these amounts for a valid reason, with at least 90 days' "
 "notice. Holding ASASTATS gives access to this service and nothing else."
-msgstr "Ми можемо змінити ці суми з поважної причини, попередивши щонайменше за 90 днів. Володіння ASASTATS дає доступ до цього сервісу й ні до чого іншого."
+msgstr ""
+"Ми можемо змінити ці суми з поважної причини, попередивши щонайменше за 90 "
+"днів. Володіння ASASTATS дає доступ до цього сервісу й ні до чого іншого."
 
 #: templates/terms.html:3 templates/terms.html:8
 msgid "Terms of use"
@@ -8937,7 +9063,8 @@ msgstr "<strong>ID токена</strong>: 393537671"
 
 #: templates/tokenomics.html:22
 msgid "<strong>Total Supply</strong>: 1,000,000,000 (fixed, non-mintable)"
-msgstr "<strong>Загальна пропозиція</strong>: 1 000 000 000 (фіксована, без емісії)"
+msgstr ""
+"<strong>Загальна пропозиція</strong>: 1 000 000 000 (фіксована, без емісії)"
 
 #: templates/tokenomics.html:23
 msgid "<strong>Decimals</strong>: 6"
@@ -9214,13 +9341,21 @@ msgid ""
 "below. Algorand assets other than ALGO, USDC and a few majors are named by "
 "ASA ID (such as A13OCV6K) so CoinTracking cannot mistake them for other "
 "coins; the assets file in the archive lists each one"
-msgstr "CoinTracking: під час імпорту вибери часовий пояс UTC і тримай валюту облікового запису CoinTracking такою самою, як валюта сум вартості нижче. Токени Algorand, крім ALGO, USDC і кількох основних, названо за ID ASA (наприклад, A13OCV6K), щоб CoinTracking не сплутав їх з іншими монетами; файл токенів в архіві перелічує кожен із них"
+msgstr ""
+"CoinTracking: під час імпорту вибери часовий пояс UTC і тримай валюту "
+"облікового запису CoinTracking такою самою, як валюта сум вартості нижче. "
+"Токени Algorand, крім ALGO, USDC і кількох основних, названо за ID ASA "
+"(наприклад, A13OCV6K), щоб CoinTracking не сплутав їх з іншими монетами; "
+"файл токенів в архіві перелічує кожен із них"
 
 #: utils/constants/tax.py:22
 msgid ""
 "Select to calculate fiat values concerning available asset AMM liquidity at "
 "that time or leave it unselected for applying asset price per unit only"
-msgstr "Познач, щоб розраховувати фіатну вартість з урахуванням доступної на той момент AMM-ліквідності токена, або залиш непозначеним, щоб застосовувати лише ціну токена за одиницю"
+msgstr ""
+"Познач, щоб розраховувати фіатну вартість з урахуванням доступної на той "
+"момент AMM-ліквідності токена, або залиш непозначеним, щоб застосовувати "
+"лише ціну токена за одиницю"
 
 #: utils/constants/tax.py:26
 msgid ""
@@ -9248,7 +9383,11 @@ msgid ""
 "own, and rewards, airdrops and other income that only arrive, become one row "
 "per week or month for each kind and asset. Trades and pool moves are never "
 "grouped."
-msgstr "Менше рядків для податкових програм, що беруть плату за рядок: окремо сплачені мережеві комісії, а також винагороди, ейрдропи й інший дохід, що лише надходить, стають одним рядком на тиждень чи місяць для кожного типу й токена. Угоди й операції з пулами ніколи не групуються."
+msgstr ""
+"Менше рядків для податкових програм, що беруть плату за рядок: окремо "
+"сплачені мережеві комісії, а також винагороди, ейрдропи й інший дохід, що "
+"лише надходить, стають одним рядком на тиждень чи місяць для кожного типу й "
+"токена. Угоди й операції з пулами ніколи не групуються."
 
 #: utils/constants/tax.py:44
 msgid ""

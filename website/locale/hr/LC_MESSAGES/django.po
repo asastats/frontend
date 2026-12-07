@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 16:29+0000\n"
+"POT-Creation-Date: 2026-12-07 09:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -146,7 +146,9 @@ msgstr ""
 msgid ""
 "This page does not fit the addresses your subscription keeps live; "
 "unsubscribe elsewhere or use the REST API."
-msgstr "Ova stranica prelazi broj adresa koje tvoja pretplata drži uživo; odjavi praćenje na drugoj stranici ili koristi REST API."
+msgstr ""
+"Ova stranica prelazi broj adresa koje tvoja pretplata drži uživo; odjavi "
+"praćenje na drugoj stranici ili koristi REST API."
 
 #: api/tiers.py:124
 #, python-format
@@ -1498,11 +1500,9 @@ msgstr ""
 
 #: templates/about.html:24
 msgid ""
-"✅ DAO-backed governance — limited-access, decentralized structure with no "
-"central owner"
-msgstr ""
-"✅ Upravljanje putem DAO-a — decentralizirana struktura s ograničenim "
-"pristupom i bez središnjeg vlasnika"
+"✅ DAO governance — a limited-access, decentralized structure that will take "
+"custody of the project once on-chain voting is ready"
+msgstr "✅ Upravljanje putem DAO-a — decentralizirana struktura s ograničenim pristupom koja će preuzeti skrbništvo nad projektom čim glasanje na blockchainu bude spremno"
 
 #: templates/about.html:27
 msgid "DAO Governance (2026)"
@@ -1510,11 +1510,13 @@ msgstr "DAO upravljanje (2026.)"
 
 #: templates/about.html:29
 msgid ""
-"The ASA Stats DAO is live, with core infrastructure and treasury now "
-"operating under a limited-governor model."
+"The ASA Stats DAO has been established, but it has not yet taken custody of "
+"the project: before that happens, we are testing the on-chain voting smart "
+"contract and the other prerequisites."
 msgstr ""
-"ASA Stats DAO je ustanovljen, a temeljna infrastruktura i riznica sada "
-"djeluju po modelu ograničenog broja guvernera."
+"ASA Stats DAO je ustanovljen, ali još nije preuzeo skrbništvo nad projektom: "
+"prije toga testiramo pametni ugovor za glasanje na blockchainu i ostale "
+"preduvjete."
 
 #: templates/about.html:30
 msgid "Current State"
@@ -1536,19 +1538,15 @@ msgstr ""
 
 #: templates/about.html:34
 msgid ""
-"DAO privileges are active via on-chain smart contracts (Permission, "
-"Subtopia)."
-msgstr ""
-"DAO ovlasti aktivne su putem pametnih ugovora na blockchainu (Permission, "
-"Subtopia)."
+"Governors' privileges on the site, such as API access, are active via on-"
+"chain smart contracts (Permission, Subtopia)."
+msgstr "Ovlasti guvernera na stranici, poput pristupa API-ju, aktivne su putem pametnih ugovora na blockchainu (Permission, Subtopia)."
 
 #: templates/about.html:35
 msgid ""
-"On-chain proposal voting is in development and planned for release in a "
-"future update."
-msgstr ""
-"Glasanje o prijedlozima na blockchainu je u razvoju i planirano je za jedno "
-"od budućih ažuriranja."
+"On-chain proposal voting is being tested on testnet and is planned for "
+"release in a future update."
+msgstr "Glasanje o prijedlozima na blockchainu testira se na testnetu i planirano je za jedno od budućih ažuriranja."
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"
@@ -2484,7 +2482,7 @@ msgstr "DeFi"
 
 #: templates/address.html:210
 msgid "Stable &amp; wrapped"
-msgstr "Stabilni i wrapped tokeni"
+msgstr "Stabilni i omotani"
 
 #: templates/address.html:214
 msgid "NFT estimated"
@@ -2533,7 +2531,9 @@ msgstr "Ukupno bez NFT-ova"
 #: templates/address.html:295 templates/snippets/dynamic/toolbar.html:79
 msgid ""
 "Reload this page about once a minute, waiting for a pause if you are reading"
-msgstr "Ponovno učitavaj ovu stranicu otprilike jednom u minuti, uz čekanje stanke dok čitaš"
+msgstr ""
+"Ponovno učitavaj ovu stranicu otprilike jednom u minuti, uz čekanje stanke "
+"dok čitaš"
 
 #: templates/address.html:297 templates/snippets/dynamic/toolbar.html:79
 msgid "Auto-refresh"
@@ -2614,8 +2614,8 @@ msgid "Open %(address)s in the explorer"
 msgstr "Otvori %(address)s u pregledniku blokova"
 
 #: templates/address_dynamic.html:178
-msgid "Your tax report is being processed."
-msgstr "Tvoje porezno izvješće se obrađuje."
+msgid "Your CSV report is being processed."
+msgstr "Tvoje CSV izvješće se obrađuje."
 
 #: templates/address_dynamic.html:190
 msgid "Pinned"
@@ -3295,7 +3295,9 @@ msgstr "Glasanje završava za %(rounds_text)s (%(days_text)s)."
 #, python-format
 msgid ""
 "Weights under review; sealing possible in %(rounds_text)s (%(days_text)s)."
-msgstr "Težine su u pregledu; zapečaćivanje je moguće za %(rounds_text)s (%(days_text)s)."
+msgstr ""
+"Težine su u pregledu; zapečaćivanje je moguće za %(rounds_text)s "
+"(%(days_text)s)."
 
 #: templates/daovoting/session.html:5
 #, python-format
@@ -3336,7 +3338,8 @@ msgstr ""
 #, python-format
 msgid ""
 "Review of the weights: sealing possible in %(rounds_text)s (%(days_text)s)."
-msgstr "Pregled težina: zapečaćivanje je moguće za %(rounds_text)s (%(days_text)s)."
+msgstr ""
+"Pregled težina: zapečaćivanje je moguće za %(rounds_text)s (%(days_text)s)."
 
 #: templates/daovoting/session.html:22
 msgid "Proposal"
@@ -3360,13 +3363,20 @@ msgid ""
 "A seat's weight is the smaller of its votes × 1 ASASTATS and the lowest "
 "ASASTATS it held on the seat address while voting was open (mainnet "
 "holdings, at the same times as this session's rounds)."
-msgstr "Težina mjesta jednaka je manjoj od dviju vrijednosti: njegovi glasovi × 1 ASASTATS i najmanji iznos ASASTATS koji je držalo na adresi mjesta dok je glasanje bilo otvoreno (stanje na mainnetu, u istim trenucima kao runde ove sesije)."
+msgstr ""
+"Težina mjesta jednaka je manjoj od dviju vrijednosti: njegovi glasovi × 1 "
+"ASASTATS i najmanji iznos ASASTATS koji je držalo na adresi mjesta dok je "
+"glasanje bilo otvoreno (stanje na mainnetu, u istim trenucima kao runde ove "
+"sesije)."
 
 #: templates/daovoting/session.html:31
 msgid ""
 "A seat's weight is the smaller of its votes × 1 ASASTATS and the lowest "
 "ASASTATS it held on the seat address while voting was open."
-msgstr "Težina mjesta jednaka je manjoj od dviju vrijednosti: njegovi glasovi × 1 ASASTATS i najmanji iznos ASASTATS koji je držalo na adresi mjesta dok je glasanje bilo otvoreno."
+msgstr ""
+"Težina mjesta jednaka je manjoj od dviju vrijednosti: njegovi glasovi × 1 "
+"ASASTATS i najmanji iznos ASASTATS koji je držalo na adresi mjesta dok je "
+"glasanje bilo otvoreno."
 
 #: templates/daovoting/session.html:31
 msgid ""
@@ -3453,7 +3463,9 @@ msgstr "Datoteka"
 msgid ""
 "Governors: sign in to vote here with a linked seat. Any wallet can also call "
 "the Voting dApp directly; that vote counts the same."
-msgstr "Ako si guverner, prijavi se da ovdje glasaš povezanim mjestom. Bilo koji novčanik može i izravno pozvati Voting dApp; takav glas vrijedi jednako."
+msgstr ""
+"Ako si guverner, prijavi se da ovdje glasaš povezanim mjestom. Bilo koji "
+"novčanik može i izravno pozvati Voting dApp; takav glas vrijedi jednako."
 
 #: templates/daovoting/session.html:45
 msgid "Totals"
@@ -3780,13 +3792,18 @@ msgstr ""
 msgid ""
 "Your portfolio's value changes with prices, so once every 5 or 10 minutes is "
 "enough, and it keeps well inside your subscription's API limits."
-msgstr "Vrijednost portfelja mijenja se s cijenama, pa je dovoljno jednom svakih 5 ili 10 minuta, a tako ostaješ znatno ispod API ograničenja svoje pretplate."
+msgstr ""
+"Vrijednost portfelja mijenja se s cijenama, pa je dovoljno jednom svakih 5 "
+"ili 10 minuta, a tako ostaješ znatno ispod API ograničenja svoje pretplate."
 
 #: templates/desk_display.html:60
 msgid ""
 "Prices change every few seconds at most, so once a minute, or every 5 or 10 "
 "minutes, is plenty. Ask for the daily candles once an hour."
-msgstr "Cijene se mijenjaju ne češće od svakih nekoliko sekundi, pa je jednom u minuti, ili svakih 5 ili 10 minuta, sasvim dovoljno. Dnevne svijeće traži jednom na sat."
+msgstr ""
+"Cijene se mijenjaju ne češće od svakih nekoliko sekundi, pa je jednom u "
+"minuti, ili svakih 5 ili 10 minuta, sasvim dovoljno. Dnevne svijeće traži "
+"jednom na sat."
 
 #: templates/desk_display.html:61
 msgid ""
@@ -4110,7 +4127,8 @@ msgstr "Čemu služi token ASASTATS?"
 #: templates/faq.html:37
 msgid ""
 "ASASTATS (Asset ID: 393537671) is the platform’s utility token. It’s used to:"
-msgstr "ASASTATS (ID tokena: 393537671) je utility token platforme. Koristi se za:"
+msgstr ""
+"ASASTATS (ID tokena: 393537671) je utility token platforme. Koristi se za:"
 
 #: templates/faq.html:39
 msgid "Pay for subscriptions"
@@ -4135,13 +4153,11 @@ msgstr "Radi li DAO?"
 
 #: templates/faq.html:47
 msgid ""
-"Yes. The ASA Stats DAO is active and manages treasury access and "
-"permissions. <strong>DAO membership is currently closed</strong> — it was "
-"issued to those who staked 500,000 ASASTATS over a 10-month period."
-msgstr ""
-"Da. ASA Stats DAO je aktivan i upravlja pristupom riznici i dopuštenjima. "
-"<strong>Članstvo u DAO-u trenutno je zatvoreno</strong> — dodijeljeno je "
-"onima koji su 10 mjeseci imali 500.000 ASASTATS u stakingu."
+"Yes, it has been established, but it has not yet taken custody of the "
+"project: we are first testing the on-chain voting smart contract and the "
+"other prerequisites. <strong>DAO membership is currently closed</strong> — "
+"it was issued to those who staked 500,000 ASASTATS over a 10-month period."
+msgstr "Da, osnovan je, ali još nije preuzeo skrbništvo nad projektom: najprije testiramo pametni ugovor za glasanje na blockchainu i ostale preduvjete. <strong>Članstvo u DAO-u trenutno je zatvoreno</strong> — dodijeljeno je onima koji su 10 mjeseci imali 500.000 ASASTATS u stakingu."
 
 #: templates/faq.html:50
 msgid "Can I still become a governor?"
@@ -4385,8 +4401,8 @@ msgstr "Dostupne značajke"
 #: templates/features.html:14
 msgid "These work today. Some need a subscription tier, named in each section."
 msgstr ""
-"Ove rade već danas. Za neke je potrebna razina pretplate, navedena u svakom "
-"odjeljku."
+"Ove značajke rade već danas. Za neke je potrebna razina pretplate, navedena "
+"u svakom odjeljku."
 
 #: templates/features.html:15
 msgid "Portfolio Tracker"
@@ -4664,7 +4680,10 @@ msgstr ""
 msgid ""
 "Apps with nothing staked or owed, and deleted apps, are marked; <strong>Dust "
 "Sweep</strong> can leave them and return that ALGO"
-msgstr "Označene su aplikacije u kojima ništa nije u stakingu ni za preuzimanje te izbrisane aplikacije; <strong>Dust Sweep</strong> ih može napustiti i vratiti taj ALGO"
+msgstr ""
+"Označene su aplikacije u kojima ništa nije u stakingu ni za preuzimanje te "
+"izbrisane aplikacije; <strong>Dust Sweep</strong> ih može napustiti i "
+"vratiti taj ALGO"
 
 #: templates/features.html:90
 msgid "Free; sign in to see it"
@@ -4822,14 +4841,17 @@ msgid ""
 "<strong>Stablecoins and wrapped assets</strong> (USDC, goBTC, ...) are their "
 "own category in the allocation band and the classic totals"
 msgstr ""
-"<strong>Stablecoini i omotani tokeni</strong> (USDC, goBTC, ...) zasebna su "
-"kategorija u traci raspodjele i klasičnim zbrojevima"
+"<strong>Stabilne i omotane kriptovalute</strong> (USDC, goBTC, ...) zasebna "
+"su kategorija u traci raspodjele i klasičnim zbrojevima"
 
 #: templates/features.html:124
 msgid ""
 "Free for everyone, remembered in your browser. From <strong>Intro</strong> "
 "up, they are saved to your account and follow you to other devices"
-msgstr "Besplatno za sve; postavke se pamte u tvom pregledniku. Od razine <strong>Intro</strong> naviše spremaju se na tvoj račun i prate te na drugim uređajima"
+msgstr ""
+"Besplatno za sve; postavke se pamte u tvom pregledniku. Od razine "
+"<strong>Intro</strong> naviše spremaju se na tvoj račun i prate te na drugim "
+"uređajima"
 
 #: templates/features.html:127
 msgid "Direct ALGO Pool Prices"
@@ -4945,7 +4967,9 @@ msgstr ""
 msgid ""
 "DeFi positions (staked, deposited, supplied, borrowed) are re-priced with "
 "wallet balances"
-msgstr "DeFi pozicije (u stakingu, položene, uložene u posudbu, zadužene) ponovno se procjenjuju zajedno sa stanjima novčanika"
+msgstr ""
+"DeFi pozicije (u stakingu, položene, uložene u posudbu, zadužene) ponovno se "
+"procjenjuju zajedno sa stanjima novčanika"
 
 #: templates/features.html:163
 #, python-format
@@ -5005,7 +5029,9 @@ msgstr "Zatvori obavijest i više je nećeš vidjeti u tom pregledniku"
 msgid ""
 "Some notices are also sent as a notification to readers who have switched on "
 "alerts"
-msgstr "Neke obavijesti šalju se i kao push-obavijest čitateljima koji su uključili upozorenja"
+msgstr ""
+"Neke obavijesti šalju se i kao push-obavijest čitateljima koji su uključili "
+"upozorenja"
 
 #: templates/features.html:181
 msgid "API v2 Access"
@@ -5408,7 +5434,10 @@ msgid ""
 "<b>Browser notifications:</b> if you turn alerts on in a browser, the "
 "subscription your browser gives us (an address at its push service and the "
 "keys to encrypt for it), so alerts reach that browser."
-msgstr "<b>Obavijesti preglednika:</b> ako uključiš upozorenja u pregledniku, podaci za slanje obavijesti koje nam preglednik daje (adresa na njegovoj push usluzi i ključevi za šifriranje), kako bi upozorenja stigla u taj preglednik."
+msgstr ""
+"<b>Obavijesti preglednika:</b> ako uključiš upozorenja u pregledniku, podaci "
+"za slanje obavijesti koje nam preglednik daje (adresa na njegovoj push "
+"usluzi i ključevi za šifriranje), kako bi upozorenja stigla u taj preglednik."
 
 #: templates/legal/auth_privacy.html:33
 msgid ""
@@ -5658,7 +5687,11 @@ msgid ""
 "their cost basis. A transfer to any other address takes the units out at "
 "their cost; a transfer in from one brings them in at their market value on "
 "arrival."
-msgstr "Prijenos između adresa iste skupine premješta jedinice i zadržava njihovu troškovnu osnovicu. Prijenos na bilo koju drugu adresu izuzima jedinice po njihovu trošku; prijenos s takve adrese unosi ih po tržišnoj vrijednosti u trenutku dolaska."
+msgstr ""
+"Prijenos između adresa iste skupine premješta jedinice i zadržava njihovu "
+"troškovnu osnovicu. Prijenos na bilo koju drugu adresu izuzima jedinice po "
+"njihovu trošku; prijenos s takve adrese unosi ih po tržišnoj vrijednosti u "
+"trenutku dolaska."
 
 #: templates/methodology.html:19
 msgid "Prices"
@@ -5774,7 +5807,10 @@ msgid ""
 "You can also enter a value per unit for a holding without a current price. "
 "It is used only while the asset has no market price, is marked \"set by "
 "you\", and is left out of the chart over time."
-msgstr "Možeš unijeti i vrijednost po jedinici za stanje bez trenutne cijene. Koristi se samo dok token nema tržišnu cijenu, označena je kao „tvoja vrijednost“ i izostavlja se iz grafikona kroz vrijeme."
+msgstr ""
+"Možeš unijeti i vrijednost po jedinici za stanje bez trenutne cijene. "
+"Koristi se samo dok token nema tržišnu cijenu, označena je kao „tvoja "
+"vrijednost“ i izostavlja se iz grafikona kroz vrijeme."
 
 #: templates/methodology.html:41
 msgid ""
@@ -6255,7 +6291,8 @@ msgstr "Kopiraj poslužiteljski ključ"
 
 #: templates/profile_api.html:104
 msgid "Copy it now. We keep only a hash, so it can't be shown again."
-msgstr "Kopiraj ga sada. Čuvamo samo njegov hash, pa se ne može ponovno prikazati."
+msgstr ""
+"Kopiraj ga sada. Čuvamo samo njegov hash, pa se ne može ponovno prikazati."
 
 #: templates/profile_api.html:116
 #, python-format
@@ -6300,9 +6337,15 @@ msgid ""
 msgid_plural ""
 "You hold all %(limit)s keys your subscription allows. Revoke one to create "
 "another."
-msgstr[0] "Imaš %(limit)s ključ, najviše što tvoja pretplata dopušta. Opozovi ga da stvoriš novi."
-msgstr[1] "Imaš sva %(limit)s ključa koja tvoja pretplata dopušta. Opozovi jedan da stvoriš novi."
-msgstr[2] "Imaš svih %(limit)s ključeva koje tvoja pretplata dopušta. Opozovi jedan da stvoriš novi."
+msgstr[0] ""
+"Imaš %(limit)s ključ, najviše što tvoja pretplata dopušta. Opozovi ga da "
+"stvoriš novi."
+msgstr[1] ""
+"Imaš sva %(limit)s ključa koja tvoja pretplata dopušta. Opozovi jedan da "
+"stvoriš novi."
+msgstr[2] ""
+"Imaš svih %(limit)s ključeva koje tvoja pretplata dopušta. Opozovi jedan da "
+"stvoriš novi."
 
 #: templates/profile_api.html:142
 #, python-format
@@ -6432,7 +6475,9 @@ msgstr "Autoriziraj ručnom transakcijom"
 msgid ""
 "Send a 0 ALGO transaction from your address to the ASA Stats Administration "
 "pool address:"
-msgstr "Pošalji transakciju od 0 ALGO sa svoje adrese na adresu bazena ASA Stats Administration:"
+msgstr ""
+"Pošalji transakciju od 0 ALGO sa svoje adrese na adresu bazena ASA Stats "
+"Administration:"
 
 #: templates/profile_authorize.html:76
 msgid "Copy pool address"
@@ -6524,7 +6569,8 @@ msgstr ""
 
 #: templates/profile_settings.html:27
 msgid "The smart router used when you swap tokens from an address you own."
-msgstr "Pametni usmjerivač koji se koristi kad zamjenjuješ tokene s tvoje adrese."
+msgstr ""
+"Pametni usmjerivač koji se koristi kad zamjenjuješ tokene s tvoje adrese."
 
 #: templates/profile_settings.html:59
 msgid ""
@@ -6980,7 +7026,9 @@ msgstr "Povuci za promjenu redoslijeda ili koristi tipke sa strelicama"
 #: templates/snippets/dynamic/collection.html:55
 #, python-format
 msgid "Reorder %(unit)s. Press the up or down arrow to move it."
-msgstr "Promijeni redoslijed: %(unit)s. Pritisni strelicu gore ili dolje za pomicanje."
+msgstr ""
+"Promijeni redoslijed: %(unit)s. Pritisni strelicu gore ili dolje za "
+"pomicanje."
 
 #: templates/snippets/dynamic/asset.html:67
 #, python-format
@@ -7852,7 +7900,9 @@ msgstr ""
 msgid ""
 "Wallet connector failed to load. Please reload the page or use the manual "
 "transaction option below."
-msgstr "Modul za povezivanje novčanika nije se učitao. Ponovno učitaj stranicu ili koristi ručnu transakciju ispod."
+msgstr ""
+"Modul za povezivanje novčanika nije se učitao. Ponovno učitaj stranicu ili "
+"koristi ručnu transakciju ispod."
 
 #: templates/snippets/wallet_cards.html:20
 #: templates/snippets/wallet_signing.html:32
@@ -7904,7 +7954,9 @@ msgstr ""
 
 #: templates/snippets/wallet_signing.html:21
 msgid "Wallet connector failed to load. Please reload the page and try again."
-msgstr "Modul za povezivanje novčanika nije se učitao. Ponovno učitaj stranicu i pokušaj opet."
+msgstr ""
+"Modul za povezivanje novčanika nije se učitao. Ponovno učitaj stranicu i "
+"pokušaj opet."
 
 #: templates/snippets/wallet_signing.html:50
 msgid "Select the account to sign in with"
@@ -7956,7 +8008,9 @@ msgstr "Veze s društvenim računima"
 msgid ""
 "You can sign in to your account using any of the following third party "
 "accounts:"
-msgstr "Na svoj račun možeš se prijaviti bilo kojim od sljedećih računa drugih usluga:"
+msgstr ""
+"Na svoj račun možeš se prijaviti bilo kojim od sljedećih računa drugih "
+"usluga:"
 
 #: templates/socialaccount/connections.html:30
 msgid ""
@@ -8067,7 +8121,7 @@ msgstr "Planovi pretplate"
 
 #: templates/subscriptions.html:9
 msgid "What Each ASA Stats Tier Includes"
-msgstr "Što uključuje svaka razina ASA Stats"
+msgstr "Što uključuje svaka razina ASA Stats pretplate"
 
 #: templates/subscriptions.html:12
 msgid ""
@@ -8778,14 +8832,20 @@ msgid ""
 "By accessing this web site, you are agreeing to be bound by the ASA Stats "
 "Terms of use, all applicable laws and regulations, and agree that you are "
 "responsible for compliance with any applicable local laws."
-msgstr "Pristupanjem ovoj web-stranici prihvaćaš da te obvezuju ASA Stats uvjeti korištenja te svim primjenjivim zakonima i propisima, i prihvaćaš da si odgovoran za poštivanje svih primjenjivih lokalnih zakona."
+msgstr ""
+"Pristupanjem ovoj web-stranici prihvaćaš da te obvezuju ASA Stats uvjeti "
+"korištenja te svim primjenjivim zakonima i propisima, i prihvaćaš da si "
+"odgovoran za poštivanje svih primjenjivih lokalnih zakona."
 
 #: templates/terms.html:15
 msgid ""
 "If you do not agree with any of these terms, you are prohibited from using "
 "or accessing this site. The materials contained in this web site are "
 "protected by applicable copyright and trade mark law."
-msgstr "Ako se ne slažeš s bilo kojim od ovih uvjeta, zabranjeno ti je korištenje ove stranice i pristup njoj. Materijali na ovoj web-stranici zaštićeni su primjenjivim propisima o autorskom pravu i žigovima."
+msgstr ""
+"Ako se ne slažeš s bilo kojim od ovih uvjeta, zabranjeno ti je korištenje "
+"ove stranice i pristup njoj. Materijali na ovoj web-stranici zaštićeni su "
+"primjenjivim propisima o autorskom pravu i žigovima."
 
 #: templates/terms.html:20
 msgid ""
@@ -8862,7 +8922,9 @@ msgstr ""
 msgid ""
 "Any user ID and password you may have for www.asastats.com are confidential "
 "and you must maintain confidentiality as well."
-msgstr "Svaki korisnički ID i lozinka koje imaš za www.asastats.com povjerljivi su, pa ih moraš čuvati u tajnosti."
+msgstr ""
+"Svaki korisnički ID i lozinka koje imaš za www.asastats.com povjerljivi su, "
+"pa ih moraš čuvati u tajnosti."
 
 #: templates/terms.html:34
 msgid "Termination"
@@ -8969,7 +9031,10 @@ msgid ""
 "ASASTATS is the utility token that powers the ASA Stats platform. It enables "
 "access to premium services, participation in governance, and serves as a "
 "mechanism to reward contributors, developers, and liquidity providers."
-msgstr "ASASTATS je utility token na kojem počiva platforma ASA Stats. Omogućuje pristup naprednim uslugama i sudjelovanje u upravljanju te služi kao način nagrađivanja suradnika, programera i pružatelja likvidnosti."
+msgstr ""
+"ASASTATS je utility token na kojem počiva platforma ASA Stats. Omogućuje "
+"pristup naprednim uslugama i sudjelovanje u upravljanju te služi kao način "
+"nagrađivanja suradnika, programera i pružatelja likvidnosti."
 
 #: templates/tokenomics.html:28
 msgid "Token Utility"
@@ -9230,7 +9295,12 @@ msgid ""
 "below. Algorand assets other than ALGO, USDC and a few majors are named by "
 "ASA ID (such as A13OCV6K) so CoinTracking cannot mistake them for other "
 "coins; the assets file in the archive lists each one"
-msgstr "CoinTracking: pri uvozu odaberi UTC kao vremensku zonu, a valutu svog CoinTracking računa drži istom kao valutu iznosa vrijednosti ispod. Algorand tokeni osim ALGO, USDC i nekoliko najvećih imenovani su prema ASA ID-u (npr. A13OCV6K) kako ih CoinTracking ne bi zamijenio s drugim kriptovalutama; datoteka tokena u arhivi navodi svaki od njih"
+msgstr ""
+"CoinTracking: pri uvozu odaberi UTC kao vremensku zonu, a valutu svog "
+"CoinTracking računa drži istom kao valutu iznosa vrijednosti ispod. Algorand "
+"tokeni osim ALGO, USDC i nekoliko najvećih imenovani su prema ASA ID-u (npr. "
+"A13OCV6K) kako ih CoinTracking ne bi zamijenio s drugim kriptovalutama; "
+"datoteka tokena u arhivi navodi svaki od njih"
 
 #: utils/constants/tax.py:22
 msgid ""
@@ -9267,7 +9337,11 @@ msgid ""
 "own, and rewards, airdrops and other income that only arrive, become one row "
 "per week or month for each kind and asset. Trades and pool moves are never "
 "grouped."
-msgstr "Manje redaka za porezni softver koji naplaćuje po retku: zasebno plaćene mrežne naknade te nagrade, airdropovi i drugi prihodi koji samo pristižu postaju jedan redak tjedno ili mjesečno za svaku vrstu i token. Trgovanja i promjene u bazenima nikad se ne grupiraju."
+msgstr ""
+"Manje redaka za porezni softver koji naplaćuje po retku: zasebno plaćene "
+"mrežne naknade te nagrade, airdropovi i drugi prihodi koji samo pristižu "
+"postaju jedan redak tjedno ili mjesečno za svaku vrstu i token. Trgovanja i "
+"promjene u bazenima nikad se ne grupiraju."
 
 #: utils/constants/tax.py:44
 msgid ""
@@ -9304,10 +9378,18 @@ msgid ""
 "(*) All the ASA Stats Governors' addresses and a few hundred other addresses "
 "are prefetched and tested during the development.\n"
 msgstr ""
-"Postupak uključuje dohvaćanje svake transakcije adrese i njezinu obradu u našem mehanizmu. Prvi zahtjev za adresu trajat će najdulje jer se sve povezane transakcije dohvaćaju s blockchaina. Nasuprot tome, sljedeći zahtjevi koriste spremljene podatke i postupak se svodi na samu procjenu u mehanizmu. (*)\n"
-"Cijeli postupak može trajati od nekoliko minuta do mnogo sati, ovisno o tome je li riječ o prvom zahtjevu za adresu, o broju transakcija adrese i o broju adresa u redu čekanja našeg mehanizma.\n"
-"Čim izvješće bude gotovo, ova stranica i gumb za CSV izvoz na stranici adrese ponudit će preuzimanje.\n"
-"(*) Adrese svih ASA Stats guvernera i nekoliko stotina drugih adresa unaprijed su dohvaćene i testirane tijekom razvoja.\n"
+"Postupak uključuje dohvaćanje svake transakcije adrese i njezinu obradu u "
+"našem mehanizmu. Prvi zahtjev za adresu trajat će najdulje jer se sve "
+"povezane transakcije dohvaćaju s blockchaina. Nasuprot tome, sljedeći "
+"zahtjevi koriste spremljene podatke i postupak se svodi na samu procjenu u "
+"mehanizmu. (*)\n"
+"Cijeli postupak može trajati od nekoliko minuta do mnogo sati, ovisno o tome "
+"je li riječ o prvom zahtjevu za adresu, o broju transakcija adrese i o broju "
+"adresa u redu čekanja našeg mehanizma.\n"
+"Čim izvješće bude gotovo, ova stranica i gumb za CSV izvoz na stranici "
+"adrese ponudit će preuzimanje.\n"
+"(*) Adrese svih ASA Stats guvernera i nekoliko stotina drugih adresa "
+"unaprijed su dohvaćene i testirane tijekom razvoja.\n"
 
 #: utils/constants/users.py:40
 msgid "Server keys come with Professional and Cluster subscriptions."

@@ -37,7 +37,7 @@ msgstr "DeFi"
 
 #: static/js/address.js:789 static/js/dynamic.js:297
 msgid "Stable & wrapped"
-msgstr "Stabilni i wrapped tokeni"
+msgstr "Stabilni i omotani"
 
 #: static/js/address.js:790 static/js/dynamic.js:298
 msgid "Others"

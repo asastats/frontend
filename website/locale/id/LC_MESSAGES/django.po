@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 16:29+0000\n"
+"POT-Creation-Date: 2026-12-07 09:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -147,7 +147,9 @@ msgstr ""
 msgid ""
 "This page does not fit the addresses your subscription keeps live; "
 "unsubscribe elsewhere or use the REST API."
-msgstr "Halaman ini melebihi jumlah alamat yang dipantau langsung oleh langgananmu; hentikan pemantauan di halaman lain atau gunakan REST API."
+msgstr ""
+"Halaman ini melebihi jumlah alamat yang dipantau langsung oleh langgananmu; "
+"hentikan pemantauan di halaman lain atau gunakan REST API."
 
 #: api/tiers.py:124
 #, python-format
@@ -1459,11 +1461,9 @@ msgstr ""
 
 #: templates/about.html:24
 msgid ""
-"✅ DAO-backed governance — limited-access, decentralized structure with no "
-"central owner"
-msgstr ""
-"✅ Tata kelola yang didukung DAO — struktur terdesentralisasi dengan akses "
-"terbatas tanpa pemilik pusat"
+"✅ DAO governance — a limited-access, decentralized structure that will take "
+"custody of the project once on-chain voting is ready"
+msgstr "✅ Tata kelola melalui DAO — struktur terdesentralisasi dengan akses terbatas yang akan mengambil alih pengelolaan proyek setelah pemungutan suara on-chain siap"
 
 #: templates/about.html:27
 msgid "DAO Governance (2026)"
@@ -1471,11 +1471,13 @@ msgstr "Tata kelola DAO (2026)"
 
 #: templates/about.html:29
 msgid ""
-"The ASA Stats DAO is live, with core infrastructure and treasury now "
-"operating under a limited-governor model."
+"The ASA Stats DAO has been established, but it has not yet taken custody of "
+"the project: before that happens, we are testing the on-chain voting smart "
+"contract and the other prerequisites."
 msgstr ""
-"DAO ASA Stats sudah berjalan, dengan infrastruktur inti dan kas yang kini "
-"beroperasi di bawah model governor terbatas."
+"DAO ASA Stats sudah dibentuk, tetapi belum mengambil alih pengelolaan "
+"proyek: sebelum itu, kami sedang menguji smart contract pemungutan suara on-"
+"chain dan prasyarat lainnya."
 
 #: templates/about.html:30
 msgid "Current State"
@@ -1498,19 +1500,15 @@ msgstr ""
 
 #: templates/about.html:34
 msgid ""
-"DAO privileges are active via on-chain smart contracts (Permission, "
-"Subtopia)."
-msgstr ""
-"Hak istimewa DAO aktif melalui smart contract on-chain (Permission, "
-"Subtopia)."
+"Governors' privileges on the site, such as API access, are active via on-"
+"chain smart contracts (Permission, Subtopia)."
+msgstr "Hak istimewa governor di situs, seperti akses API, aktif melalui smart contract on-chain (Permission, Subtopia)."
 
 #: templates/about.html:35
 msgid ""
-"On-chain proposal voting is in development and planned for release in a "
-"future update."
-msgstr ""
-"Pemungutan suara proposal on-chain sedang dikembangkan dan direncanakan "
-"untuk dirilis dalam pembaruan mendatang."
+"On-chain proposal voting is being tested on testnet and is planned for "
+"release in a future update."
+msgstr "Pemungutan suara proposal on-chain sedang diuji di testnet dan direncanakan untuk dirilis dalam pembaruan mendatang."
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"
@@ -2288,7 +2286,9 @@ msgstr ""
 #: templates/account_deletion.html:20
 msgid ""
 "You are signed out at once, and the account can no longer be used to sign in."
-msgstr "Kamu langsung keluar dari akun, dan akun tersebut tidak bisa lagi digunakan untuk masuk."
+msgstr ""
+"Kamu langsung keluar dari akun, dan akun tersebut tidak bisa lagi digunakan "
+"untuk masuk."
 
 #: templates/account_deletion.html:25
 msgid "When it is deleted"
@@ -2585,8 +2585,8 @@ msgid "Open %(address)s in the explorer"
 msgstr "Buka %(address)s di block explorer"
 
 #: templates/address_dynamic.html:178
-msgid "Your tax report is being processed."
-msgstr "Laporan pajakmu sedang diproses."
+msgid "Your CSV report is being processed."
+msgstr "Laporan CSV kamu sedang diproses."
 
 #: templates/address_dynamic.html:190
 msgid "Pinned"
@@ -3006,7 +3006,12 @@ msgid ""
 "Defly: More → Preferences → Advanced → Developer mode Enabled), otherwise it "
 "refuses to sign with \"invalid testnet genesis\". If it still refuses, click "
 "Disconnect and connect again."
-msgstr "Sesi ini berjalan di TestNet. Alihkan aplikasi dompetmu ke TestNet sebelum menghubungkan (Pera: Settings → Developer Settings → Node Settings → TestNet; Defly: More → Preferences → Advanced → Developer mode Enabled), jika tidak, dompet akan menolak menandatangani dengan “invalid testnet genesis”. Jika masih menolak, klik Putuskan lalu hubungkan lagi."
+msgstr ""
+"Sesi ini berjalan di TestNet. Alihkan aplikasi dompetmu ke TestNet sebelum "
+"menghubungkan (Pera: Settings → Developer Settings → Node Settings → "
+"TestNet; Defly: More → Preferences → Advanced → Developer mode Enabled), "
+"jika tidak, dompet akan menolak menandatangani dengan “invalid testnet "
+"genesis”. Jika masih menolak, klik Putuskan lalu hubungkan lagi."
 
 #: templates/daovoting/_vote_panel.html:22
 #: templates/daovoting/governors.html:20 templates/daovoting/session.html:69
@@ -3823,7 +3828,15 @@ msgid ""
 "warranty of any kind, express or implied regarding the accuracy, adequacy, "
 "validity, reliability, availability or completeness of any information on "
 "the Site."
-msgstr "Informasi yang disediakan oleh %(website_name)s di <a class=\"link link-hover\" href=\"%(website_url)s\" target=\"_blank\" rel=\"noopener\" title=\"Situs web %(website_name)s\">%(website_url)s</a> (“Situs”) hanya untuk tujuan informasi umum. Semua informasi di Situs disediakan dengan itikad baik, namun %(website_name)s tidak memberikan pernyataan atau jaminan dalam bentuk apa pun, baik tersurat maupun tersirat, mengenai keakuratan, kecukupan, keabsahan, keandalan, ketersediaan, atau kelengkapan informasi apa pun di Situs."
+msgstr ""
+"Informasi yang disediakan oleh %(website_name)s di <a class=\"link link-"
+"hover\" href=\"%(website_url)s\" target=\"_blank\" rel=\"noopener\" "
+"title=\"Situs web %(website_name)s\">%(website_url)s</a> (“Situs”) hanya "
+"untuk tujuan informasi umum. Semua informasi di Situs disediakan dengan "
+"itikad baik, namun %(website_name)s tidak memberikan pernyataan atau jaminan "
+"dalam bentuk apa pun, baik tersurat maupun tersirat, mengenai keakuratan, "
+"kecukupan, keabsahan, keandalan, ketersediaan, atau kelengkapan informasi "
+"apa pun di Situs."
 
 #: templates/disclaimer.html:21
 msgid "No Responsibility Disclaimer"
@@ -3930,7 +3943,14 @@ msgid ""
 "of the copyrighted material as provided for in section 107 of the US "
 "Copyright Law. If your copyrighted material appears on the Site and you "
 "disagree with our assessment that it constitutes \"fair use\", contact us."
-msgstr "%(website_name)s menyediakan informasi ini sebagai upaya kami untuk memajukan pemahaman tentang informasi harga ASA di blockchain Algorand. %(website_name)s meyakini bahwa hal ini merupakan “penggunaan wajar” (fair use) atas materi berhak cipta sebagaimana diatur dalam pasal 107 Undang-Undang Hak Cipta Amerika Serikat. Jika materi berhak cipta Anda muncul di Situs dan Anda tidak setuju dengan penilaian kami bahwa hal itu merupakan “penggunaan wajar”, hubungi kami."
+msgstr ""
+"%(website_name)s menyediakan informasi ini sebagai upaya kami untuk "
+"memajukan pemahaman tentang informasi harga ASA di blockchain Algorand. "
+"%(website_name)s meyakini bahwa hal ini merupakan “penggunaan wajar” (fair "
+"use) atas materi berhak cipta sebagaimana diatur dalam pasal 107 Undang-"
+"Undang Hak Cipta Amerika Serikat. Jika materi berhak cipta Anda muncul di "
+"Situs dan Anda tidak setuju dengan penilaian kami bahwa hal itu merupakan "
+"“penggunaan wajar”, hubungi kami."
 
 #: templates/disclaimer.html:53
 msgid "Privacy Policy and Terms of Use"
@@ -4103,13 +4123,11 @@ msgstr "Apakah DAO sudah berjalan?"
 
 #: templates/faq.html:47
 msgid ""
-"Yes. The ASA Stats DAO is active and manages treasury access and "
-"permissions. <strong>DAO membership is currently closed</strong> — it was "
-"issued to those who staked 500,000 ASASTATS over a 10-month period."
-msgstr ""
-"Ya. DAO ASA Stats aktif dan mengelola akses kas serta izin. "
-"<strong>Keanggotaan DAO saat ini ditutup</strong> — keanggotaan diberikan "
-"kepada mereka yang men-stake 500.000 ASASTATS selama periode 10 bulan."
+"Yes, it has been established, but it has not yet taken custody of the "
+"project: we are first testing the on-chain voting smart contract and the "
+"other prerequisites. <strong>DAO membership is currently closed</strong> — "
+"it was issued to those who staked 500,000 ASASTATS over a 10-month period."
+msgstr "Ya, DAO sudah dibentuk, tetapi belum mengambil alih pengelolaan proyek: terlebih dahulu kami sedang menguji smart contract pemungutan suara on-chain dan prasyarat lainnya. <strong>Keanggotaan DAO saat ini ditutup</strong> — keanggotaan diberikan kepada mereka yang men-stake 500.000 ASASTATS selama periode 10 bulan."
 
 #: templates/faq.html:50
 msgid "Can I still become a governor?"
@@ -4639,7 +4657,10 @@ msgstr ""
 msgid ""
 "Apps with nothing staked or owed, and deleted apps, are marked; <strong>Dust "
 "Sweep</strong> can leave them and return that ALGO"
-msgstr "Aplikasi tanpa stake atau imbalan yang belum diklaim, dan aplikasi yang sudah dihapus, diberi tanda; <strong>Dust Sweep</strong> bisa keluar darinya dan mengembalikan ALGO tersebut"
+msgstr ""
+"Aplikasi tanpa stake atau imbalan yang belum diklaim, dan aplikasi yang "
+"sudah dihapus, diberi tanda; <strong>Dust Sweep</strong> bisa keluar darinya "
+"dan mengembalikan ALGO tersebut"
 
 #: templates/features.html:90
 msgid "Free; sign in to see it"
@@ -4719,11 +4740,16 @@ msgid ""
 "Empty holdings are closed; dust worth less than the 0.1 ALGO it locks goes "
 "back to the asset's creator; dust worth more is converted to ASASTATS with "
 "no router fee"
-msgstr "Kepemilikan kosong ditutup; saldo receh yang nilainya kurang dari 0,1 ALGO yang dikuncinya dikembalikan ke pembuat token; saldo receh yang nilainya lebih besar dikonversi ke ASASTATS tanpa biaya router"
+msgstr ""
+"Kepemilikan kosong ditutup; saldo receh yang nilainya kurang dari 0,1 ALGO "
+"yang dikuncinya dikembalikan ke pembuat token; saldo receh yang nilainya "
+"lebih besar dikonversi ke ASASTATS tanpa biaya router"
 
 #: templates/features.html:109
 msgid "You choose what counts as dust, from 0.1 to 10 ALGO (1 by default)"
-msgstr "Kamu yang memilih apa yang dianggap saldo receh, dari 0,1 hingga 10 ALGO (bawaan 1)"
+msgstr ""
+"Kamu yang memilih apa yang dianggap saldo receh, dari 0,1 hingga 10 ALGO "
+"(bawaan 1)"
 
 #: templates/features.html:110
 msgid ""
@@ -4767,7 +4793,9 @@ msgstr ""
 #: templates/features.html:119
 msgid ""
 "<strong>Hide everything under a value</strong> you choose, to clear out dust"
-msgstr "<strong>Sembunyikan semua di bawah nilai</strong> yang kamu pilih, untuk membersihkan saldo receh"
+msgstr ""
+"<strong>Sembunyikan semua di bawah nilai</strong> yang kamu pilih, untuk "
+"membersihkan saldo receh"
 
 #: templates/features.html:120
 msgid "<strong>Mask values</strong> before you share a screenshot"
@@ -4822,7 +4850,9 @@ msgstr ""
 msgid ""
 "Assets without a direct ALGO pool show \"no direct price\" instead of a "
 "routed figure; limit orders still count"
-msgstr "Token tanpa pool ALGO langsung menampilkan “tanpa harga langsung” alih-alih angka hasil rute; limit order tetap dihitung"
+msgstr ""
+"Token tanpa pool ALGO langsung menampilkan “tanpa harga langsung” alih-alih "
+"angka hasil rute; limit order tetap dihitung"
 
 #: templates/features.html:132
 msgid ""
@@ -5142,7 +5172,11 @@ msgid ""
 "farms, staking and lending. Pools, apps and the reserve are never ranked. "
 "Their tokens count for the accounts behind them, and they are listed under "
 "\"Contracts and the reserve\"."
-msgstr "Jumlah setiap pemegang adalah saldo dompetnya ditambah yang dimilikinya di pool, farm, staking, dan pinjaman. Pool, aplikasi, dan cadangan tidak pernah diperingkat. Token mereka dihitung untuk akun di baliknya, dan semuanya tercantum di bawah “Kontrak dan cadangan”."
+msgstr ""
+"Jumlah setiap pemegang adalah saldo dompetnya ditambah yang dimilikinya di "
+"pool, farm, staking, dan pinjaman. Pool, aplikasi, dan cadangan tidak pernah "
+"diperingkat. Token mereka dihitung untuk akun di baliknya, dan semuanya "
+"tercantum di bawah “Kontrak dan cadangan”."
 
 #: templates/holders.html:21
 msgid "Loading&hellip;"
@@ -5734,7 +5768,16 @@ msgid ""
 "NFT without an appraisal has no current price. The widget lists the holdings "
 "without a current price, the sales beyond the known history and the events "
 "without a price under \"Show the affected assets\"."
-msgstr "Jika penjualan lebih besar daripada kepemilikan yang ditunjukkan riwayat yang diketahui, bagian tanpa biaya yang diketahui tidak merealisasikan apa pun; hasilnya dicatat. Peristiwa tanpa harga dihitung nol dan menandai tokennya tidak lengkap. Kepemilikan tanpa harga saat ini dikeluarkan dari nilai dan dari yang belum terealisasi. Token yang tidak pernah memiliki harga pasar, biasanya token tak diminta, tidak dihitung sama sekali. NFT tanpa taksiran tidak memiliki harga saat ini. Widget mencantumkan kepemilikan tanpa harga saat ini, penjualan di luar riwayat yang diketahui, dan peristiwa tanpa harga di bawah “Tampilkan token yang terdampak”."
+msgstr ""
+"Jika penjualan lebih besar daripada kepemilikan yang ditunjukkan riwayat "
+"yang diketahui, bagian tanpa biaya yang diketahui tidak merealisasikan apa "
+"pun; hasilnya dicatat. Peristiwa tanpa harga dihitung nol dan menandai "
+"tokennya tidak lengkap. Kepemilikan tanpa harga saat ini dikeluarkan dari "
+"nilai dan dari yang belum terealisasi. Token yang tidak pernah memiliki "
+"harga pasar, biasanya token tak diminta, tidak dihitung sama sekali. NFT "
+"tanpa taksiran tidak memiliki harga saat ini. Widget mencantumkan "
+"kepemilikan tanpa harga saat ini, penjualan di luar riwayat yang diketahui, "
+"dan peristiwa tanpa harga di bawah “Tampilkan token yang terdampak”."
 
 #: templates/methodology.html:37
 msgid "Your own figures"
@@ -5757,7 +5800,11 @@ msgid ""
 "You can also enter a value per unit for a holding without a current price. "
 "It is used only while the asset has no market price, is marked \"set by "
 "you\", and is left out of the chart over time."
-msgstr "Kamu juga bisa memasukkan nilai per unit untuk kepemilikan tanpa harga saat ini. Nilai itu hanya digunakan selama token tidak memiliki harga pasar, ditandai “diatur olehmu”, dan tidak disertakan dalam grafik dari waktu ke waktu."
+msgstr ""
+"Kamu juga bisa memasukkan nilai per unit untuk kepemilikan tanpa harga saat "
+"ini. Nilai itu hanya digunakan selama token tidak memiliki harga pasar, "
+"ditandai “diatur olehmu”, dan tidak disertakan dalam grafik dari waktu ke "
+"waktu."
 
 #: templates/methodology.html:41
 msgid ""
@@ -6286,7 +6333,9 @@ msgid ""
 msgid_plural ""
 "You hold all %(limit)s keys your subscription allows. Revoke one to create "
 "another."
-msgstr[0] "Kamu sudah memiliki semua kunci yang diizinkan langgananmu (%(limit)s). Cabut satu untuk membuat yang baru."
+msgstr[0] ""
+"Kamu sudah memiliki semua kunci yang diizinkan langgananmu (%(limit)s). "
+"Cabut satu untuk membuat yang baru."
 
 #: templates/profile_api.html:142
 #, python-format
@@ -6419,7 +6468,8 @@ msgstr "Otorisasi dengan transaksi manual"
 msgid ""
 "Send a 0 ALGO transaction from your address to the ASA Stats Administration "
 "pool address:"
-msgstr "Kirim transaksi 0 ALGO dari alamatmu ke alamat pool ASA Stats Administration:"
+msgstr ""
+"Kirim transaksi 0 ALGO dari alamatmu ke alamat pool ASA Stats Administration:"
 
 #: templates/profile_authorize.html:76
 msgid "Copy pool address"
@@ -8410,7 +8460,9 @@ msgstr "Widget Historis: satu alamat"
 msgid ""
 "Profit and loss widget: single address, periods, ALGO view, drill-down, "
 "winners and losers"
-msgstr "Widget laba rugi: satu alamat, periode, tampilan ALGO, rincian, kenaikan dan penurunan terbesar"
+msgstr ""
+"Widget laba rugi: satu alamat, periode, tampilan ALGO, rincian, kenaikan dan "
+"penurunan terbesar"
 
 #: templates/subscriptions.html:132 templates/subscriptions.html:178
 #: templates/subscriptions.html:227
@@ -8751,7 +8803,11 @@ msgid ""
 "is\". ASA Stats makes no warranties, expressed or implied, and hereby "
 "disclaims and negates all other warranties or non-infringement of "
 "intellectual property or other violation of rights."
-msgstr "Materi dan layanan di situs web www.asastats.com disediakan “sebagaimana adanya”. ASA Stats tidak memberikan jaminan, baik tersurat maupun tersirat, dan dengan ini menyangkal dan meniadakan semua jaminan lain atau jaminan tidak adanya pelanggaran kekayaan intelektual atau pelanggaran hak lainnya."
+msgstr ""
+"Materi dan layanan di situs web www.asastats.com disediakan “sebagaimana "
+"adanya”. ASA Stats tidak memberikan jaminan, baik tersurat maupun tersirat, "
+"dan dengan ini menyangkal dan meniadakan semua jaminan lain atau jaminan "
+"tidak adanya pelanggaran kekayaan intelektual atau pelanggaran hak lainnya."
 
 #: templates/terms.html:21
 msgid ""

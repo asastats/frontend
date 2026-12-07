@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 16:29+0000\n"
+"POT-Creation-Date: 2026-12-07 09:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1485,11 +1485,9 @@ msgstr ""
 
 #: templates/about.html:24
 msgid ""
-"✅ DAO-backed governance — limited-access, decentralized structure with no "
-"central owner"
-msgstr ""
-"✅ Governança apoiada pela DAO — estrutura descentralizada e de acesso "
-"limitado, sem dono central"
+"✅ DAO governance — a limited-access, decentralized structure that will take "
+"custody of the project once on-chain voting is ready"
+msgstr "✅ Governança pela DAO — estrutura descentralizada e de acesso limitado, que assumirá a custódia do projeto quando a votação on-chain estiver pronta"
 
 #: templates/about.html:27
 msgid "DAO Governance (2026)"
@@ -1497,11 +1495,13 @@ msgstr "Governança da DAO (2026)"
 
 #: templates/about.html:29
 msgid ""
-"The ASA Stats DAO is live, with core infrastructure and treasury now "
-"operating under a limited-governor model."
+"The ASA Stats DAO has been established, but it has not yet taken custody of "
+"the project: before that happens, we are testing the on-chain voting smart "
+"contract and the other prerequisites."
 msgstr ""
-"A DAO do ASA Stats está ativa, com a infraestrutura principal e a tesouraria "
-"operando agora em um modelo de governadores limitados."
+"A DAO do ASA Stats já foi constituída, mas ainda não assumiu a custódia do "
+"projeto: antes disso, estamos testando o contrato inteligente de votação on-"
+"chain e os demais pré-requisitos."
 
 #: templates/about.html:30
 msgid "Current State"
@@ -1524,19 +1524,15 @@ msgstr ""
 
 #: templates/about.html:34
 msgid ""
-"DAO privileges are active via on-chain smart contracts (Permission, "
-"Subtopia)."
-msgstr ""
-"Os privilégios da DAO estão ativos por meio de contratos inteligentes on-"
-"chain (Permission, Subtopia)."
+"Governors' privileges on the site, such as API access, are active via on-"
+"chain smart contracts (Permission, Subtopia)."
+msgstr "Os privilégios dos governadores no site, como o acesso à API, estão ativos por meio de contratos inteligentes on-chain (Permission, Subtopia)."
 
 #: templates/about.html:35
 msgid ""
-"On-chain proposal voting is in development and planned for release in a "
-"future update."
-msgstr ""
-"A votação on-chain de propostas está em desenvolvimento e prevista para uma "
-"atualização futura."
+"On-chain proposal voting is being tested on testnet and is planned for "
+"release in a future update."
+msgstr "A votação on-chain de propostas está em testes na testnet e prevista para uma atualização futura."
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"
@@ -1845,7 +1841,9 @@ msgstr "Boas-vindas ao %(name)s!"
 msgid ""
 "We're glad to have you here. After clicking on the link below, you'll be "
 "redirected to your home page on our website."
-msgstr "Que bom ter você aqui. O link abaixo leva você à sua página inicial no nosso site."
+msgstr ""
+"Que bom ter você aqui. O link abaixo leva você à sua página inicial no nosso "
+"site."
 
 #: templates/account/email/email_confirmation_message.html:106
 #: templates/account/email/email_confirmation_message.html:143
@@ -2606,8 +2604,8 @@ msgid "Open %(address)s in the explorer"
 msgstr "Abrir %(address)s no explorador"
 
 #: templates/address_dynamic.html:178
-msgid "Your tax report is being processed."
-msgstr "Seu relatório fiscal está sendo processado."
+msgid "Your CSV report is being processed."
+msgstr "Seu relatório CSV está sendo processado."
 
 #: templates/address_dynamic.html:190
 msgid "Pinned"
@@ -3025,7 +3023,12 @@ msgid ""
 "Defly: More → Preferences → Advanced → Developer mode Enabled), otherwise it "
 "refuses to sign with \"invalid testnet genesis\". If it still refuses, click "
 "Disconnect and connect again."
-msgstr "Esta sessão roda na TestNet. Mude seu app de carteira para a TestNet antes de conectar (Pera: Settings → Developer Settings → Node Settings → TestNet; Defly: More → Preferences → Advanced → Developer mode Enabled); caso contrário, ele se recusa a assinar com “invalid testnet genesis”. Se ainda recusar, clique em Desconectar e conecte de novo."
+msgstr ""
+"Esta sessão roda na TestNet. Mude seu app de carteira para a TestNet antes "
+"de conectar (Pera: Settings → Developer Settings → Node Settings → TestNet; "
+"Defly: More → Preferences → Advanced → Developer mode Enabled); caso "
+"contrário, ele se recusa a assinar com “invalid testnet genesis”. Se ainda "
+"recusar, clique em Desconectar e conecte de novo."
 
 #: templates/daovoting/_vote_panel.html:22
 #: templates/daovoting/governors.html:20 templates/daovoting/session.html:69
@@ -3448,7 +3451,10 @@ msgstr "O arquivo"
 msgid ""
 "Governors: sign in to vote here with a linked seat. Any wallet can also call "
 "the Voting dApp directly; that vote counts the same."
-msgstr "Se você é governador, entre para votar aqui com um assento vinculado. Qualquer carteira também pode chamar a Voting dApp diretamente; esse voto conta igual."
+msgstr ""
+"Se você é governador, entre para votar aqui com um assento vinculado. "
+"Qualquer carteira também pode chamar a Voting dApp diretamente; esse voto "
+"conta igual."
 
 #: templates/daovoting/session.html:45
 msgid "Totals"
@@ -4136,14 +4142,11 @@ msgstr "A DAO já está funcionando?"
 
 #: templates/faq.html:47
 msgid ""
-"Yes. The ASA Stats DAO is active and manages treasury access and "
-"permissions. <strong>DAO membership is currently closed</strong> — it was "
-"issued to those who staked 500,000 ASASTATS over a 10-month period."
-msgstr ""
-"Sim. A DAO do ASA Stats está ativa e gerencia o acesso à tesouraria e as "
-"permissões. <strong>A entrada na DAO está fechada no momento</strong> — ela "
-"foi concedida a quem fez staking de 500.000 ASASTATS por um período de 10 "
-"meses."
+"Yes, it has been established, but it has not yet taken custody of the "
+"project: we are first testing the on-chain voting smart contract and the "
+"other prerequisites. <strong>DAO membership is currently closed</strong> — "
+"it was issued to those who staked 500,000 ASASTATS over a 10-month period."
+msgstr "Sim, ela já foi constituída, mas ainda não assumiu a custódia do projeto: primeiro estamos testando o contrato inteligente de votação on-chain e os demais pré-requisitos. <strong>A entrada na DAO está fechada no momento</strong> — ela foi concedida a quem fez staking de 500.000 ASASTATS por um período de 10 meses."
 
 #: templates/faq.html:50
 msgid "Can I still become a governor?"
@@ -4558,7 +4561,10 @@ msgstr ""
 msgid ""
 "An <strong>idle</strong> badge marks an LP token left in the wallet while a "
 "farm for it is open. You need to be signed in; a free account is enough"
-msgstr "Um selo <strong>parado</strong> marca um token LP deixado na carteira enquanto há uma farm aberta para ele. É preciso entrar na conta; uma conta gratuita basta"
+msgstr ""
+"Um selo <strong>parado</strong> marca um token LP deixado na carteira "
+"enquanto há uma farm aberta para ele. É preciso entrar na conta; uma conta "
+"gratuita basta"
 
 #: templates/features.html:62
 msgid ""
@@ -4648,7 +4654,9 @@ msgstr ""
 msgid ""
 "Signed in only: 10 assets with a free account, 25 with Intro, 50 with "
 "Asastatser, 100 with Professional and 200 with Cluster"
-msgstr "Só com login: 10 tokens com uma conta gratuita, 25 com Intro, 50 com Asastatser, 100 com Professional e 200 com Cluster"
+msgstr ""
+"Só com login: 10 tokens com uma conta gratuita, 25 com Intro, 50 com "
+"Asastatser, 100 com Professional e 200 com Cluster"
 
 #: templates/features.html:85
 msgid "App Opt-ins"
@@ -4749,11 +4757,15 @@ msgid ""
 "Empty holdings are closed; dust worth less than the 0.1 ALGO it locks goes "
 "back to the asset's creator; dust worth more is converted to ASASTATS with "
 "no router fee"
-msgstr "Saldos vazios são fechados; saldos mínimos que valem menos que os 0,1 ALGO que bloqueiam voltam para o criador do token; os que valem mais são convertidos em ASASTATS sem taxa de roteador"
+msgstr ""
+"Saldos vazios são fechados; saldos mínimos que valem menos que os 0,1 ALGO "
+"que bloqueiam voltam para o criador do token; os que valem mais são "
+"convertidos em ASASTATS sem taxa de roteador"
 
 #: templates/features.html:109
 msgid "You choose what counts as dust, from 0.1 to 10 ALGO (1 by default)"
-msgstr "Você escolhe o que conta como saldo mínimo, de 0,1 a 10 ALGO (1 por padrão)"
+msgstr ""
+"Você escolhe o que conta como saldo mínimo, de 0,1 a 10 ALGO (1 por padrão)"
 
 #: templates/features.html:110
 msgid ""
@@ -4853,7 +4865,9 @@ msgstr ""
 msgid ""
 "Assets without a direct ALGO pool show \"no direct price\" instead of a "
 "routed figure; limit orders still count"
-msgstr "Tokens sem pool direto com ALGO mostram “sem preço direto” em vez de um valor roteado; ordens limitadas continuam contando"
+msgstr ""
+"Tokens sem pool direto com ALGO mostram “sem preço direto” em vez de um "
+"valor roteado; ordens limitadas continuam contando"
 
 #: templates/features.html:132
 msgid ""
@@ -5170,7 +5184,11 @@ msgid ""
 "farms, staking and lending. Pools, apps and the reserve are never ranked. "
 "Their tokens count for the accounts behind them, and they are listed under "
 "\"Contracts and the reserve\"."
-msgstr "O valor de cada detentor é o saldo da carteira mais o que ele tem em pools, farms, staking e empréstimos. Pools, apps e a reserva nunca entram no ranking. Os tokens deles contam para as contas por trás deles, e eles aparecem em “Contratos e a reserva”."
+msgstr ""
+"O valor de cada detentor é o saldo da carteira mais o que ele tem em pools, "
+"farms, staking e empréstimos. Pools, apps e a reserva nunca entram no "
+"ranking. Os tokens deles contam para as contas por trás deles, e eles "
+"aparecem em “Contratos e a reserva”."
 
 #: templates/holders.html:21
 msgid "Loading&hellip;"
@@ -5386,7 +5404,12 @@ msgid ""
 "as your email address. With Sign in with Apple you can hide your email "
 "address, and we keep the token Apple issues only to revoke it when you "
 "delete your account."
-msgstr "<b>Login com Google, Apple, GitHub, Discord, Reddit ou X:</b> o identificador e os dados básicos de perfil que esse serviço compartilha conosco, como seu endereço de e-mail. Com o Entrar com a Apple, você pode ocultar seu endereço de e-mail, e guardamos o token emitido pela Apple só para revogá-lo quando você excluir sua conta."
+msgstr ""
+"<b>Login com Google, Apple, GitHub, Discord, Reddit ou X:</b> o "
+"identificador e os dados básicos de perfil que esse serviço compartilha "
+"conosco, como seu endereço de e-mail. Com o Entrar com a Apple, você pode "
+"ocultar seu endereço de e-mail, e guardamos o token emitido pela Apple só "
+"para revogá-lo quando você excluir sua conta."
 
 #: templates/legal/auth_privacy.html:30
 msgid ""
@@ -5755,7 +5778,15 @@ msgid ""
 "NFT without an appraisal has no current price. The widget lists the holdings "
 "without a current price, the sales beyond the known history and the events "
 "without a price under \"Show the affected assets\"."
-msgstr "Quando uma venda é maior que a posição que o histórico conhecido mostra, a parte sem custo conhecido não realiza nada; o valor obtido é anotado. Um evento sem preço conta como zero e marca o token como incompleto. Uma posição sem preço atual fica fora do valor e do não realizado. Tokens que nunca tiveram preço de mercado, geralmente tokens não solicitados, não contam nada. Um NFT sem estimativa não tem preço atual. O widget lista as posições sem preço atual, as vendas além do histórico conhecido e os eventos sem preço em “Mostrar os tokens afetados”."
+msgstr ""
+"Quando uma venda é maior que a posição que o histórico conhecido mostra, a "
+"parte sem custo conhecido não realiza nada; o valor obtido é anotado. Um "
+"evento sem preço conta como zero e marca o token como incompleto. Uma "
+"posição sem preço atual fica fora do valor e do não realizado. Tokens que "
+"nunca tiveram preço de mercado, geralmente tokens não solicitados, não "
+"contam nada. Um NFT sem estimativa não tem preço atual. O widget lista as "
+"posições sem preço atual, as vendas além do histórico conhecido e os eventos "
+"sem preço em “Mostrar os tokens afetados”."
 
 #: templates/methodology.html:37
 msgid "Your own figures"
@@ -5778,7 +5809,10 @@ msgid ""
 "You can also enter a value per unit for a holding without a current price. "
 "It is used only while the asset has no market price, is marked \"set by "
 "you\", and is left out of the chart over time."
-msgstr "Você também pode informar um valor por unidade para uma posição sem preço atual. Ele só é usado enquanto o token não tem preço de mercado, aparece como “definido por você” e fica fora do gráfico ao longo do tempo."
+msgstr ""
+"Você também pode informar um valor por unidade para uma posição sem preço "
+"atual. Ele só é usado enquanto o token não tem preço de mercado, aparece "
+"como “definido por você” e fica fora do gráfico ao longo do tempo."
 
 #: templates/methodology.html:41
 msgid ""
@@ -6310,8 +6344,12 @@ msgid ""
 msgid_plural ""
 "You hold all %(limit)s keys your subscription allows. Revoke one to create "
 "another."
-msgstr[0] "Você tem %(limit)s chave, o máximo que sua assinatura permite. Revogue-a para criar outra."
-msgstr[1] "Você tem todas as %(limit)s chaves que sua assinatura permite. Revogue uma para criar outra."
+msgstr[0] ""
+"Você tem %(limit)s chave, o máximo que sua assinatura permite. Revogue-a "
+"para criar outra."
+msgstr[1] ""
+"Você tem todas as %(limit)s chaves que sua assinatura permite. Revogue uma "
+"para criar outra."
 
 #: templates/profile_api.html:142
 #, python-format
@@ -6442,7 +6480,9 @@ msgstr "Autorizar com uma transação manual"
 msgid ""
 "Send a 0 ALGO transaction from your address to the ASA Stats Administration "
 "pool address:"
-msgstr "Envie uma transação de 0 ALGO do seu endereço para o endereço do pool ASA Stats Administration:"
+msgstr ""
+"Envie uma transação de 0 ALGO do seu endereço para o endereço do pool ASA "
+"Stats Administration:"
 
 #: templates/profile_authorize.html:76
 msgid "Copy pool address"
@@ -8178,7 +8218,8 @@ msgstr "✅ Lista de observação de 10 tokens (com login)"
 #: templates/subscriptions.html:30
 msgid ""
 "✅ Consensus participation in the ALGO row; blocks proposed when signed in"
-msgstr "✅ Participação no consenso na linha do ALGO; blocos propostos com login"
+msgstr ""
+"✅ Participação no consenso na linha do ALGO; blocos propostos com login"
 
 #: templates/subscriptions.html:31
 msgid "✅ App opt-ins and the ALGO they lock (signed in)"
@@ -8458,7 +8499,9 @@ msgstr "Widget Histórico: um endereço"
 msgid ""
 "Profit and loss widget: single address, periods, ALGO view, drill-down, "
 "winners and losers"
-msgstr "Widget de lucro e prejuízo: um endereço, períodos, visão em ALGO, detalhamento, maiores ganhos e perdas"
+msgstr ""
+"Widget de lucro e prejuízo: um endereço, períodos, visão em ALGO, "
+"detalhamento, maiores ganhos e perdas"
 
 #: templates/subscriptions.html:132 templates/subscriptions.html:178
 #: templates/subscriptions.html:227

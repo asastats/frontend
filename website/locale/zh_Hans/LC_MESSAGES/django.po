@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 16:29+0000\n"
+"POT-Creation-Date: 2026-12-07 09:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1398,7 +1398,9 @@ msgid ""
 "To deliver real-time valuations and complete asset visibility for every ASA "
 "and NFT on Algorand — empowering users, developers, and investors to manage "
 "portfolios with confidence, transparency, and full data sovereignty."
-msgstr "为 Algorand 上的每个 ASA 和 NFT 提供实时估值和完整的代币可见性，让用户、开发者和投资者能够自信、透明地管理投资组合，并完全掌握自己的数据。"
+msgstr ""
+"为 Algorand 上的每个 ASA 和 NFT 提供实时估值和完整的代币可见性，让用户、开发"
+"者和投资者能够自信、透明地管理投资组合，并完全掌握自己的数据。"
 
 #: templates/about.html:16
 msgid "What We Offer"
@@ -1430,9 +1432,9 @@ msgstr "✅ 开发者 API（v2）— 获取估值、地址组数据、NFT 定价
 
 #: templates/about.html:24
 msgid ""
-"✅ DAO-backed governance — limited-access, decentralized structure with no "
-"central owner"
-msgstr "✅ DAO 治理 — 访问受限的去中心化结构，没有中心所有者"
+"✅ DAO governance — a limited-access, decentralized structure that will take "
+"custody of the project once on-chain voting is ready"
+msgstr "✅ DAO 治理 — 访问受限的去中心化结构，链上投票就绪后将接管项目"
 
 #: templates/about.html:27
 msgid "DAO Governance (2026)"
@@ -1440,9 +1442,12 @@ msgstr "DAO 治理（2026）"
 
 #: templates/about.html:29
 msgid ""
-"The ASA Stats DAO is live, with core infrastructure and treasury now "
-"operating under a limited-governor model."
-msgstr "ASA Stats DAO 已上线，核心基础设施和金库现在按有限治理者模式运行。"
+"The ASA Stats DAO has been established, but it has not yet taken custody of "
+"the project: before that happens, we are testing the on-chain voting smart "
+"contract and the other prerequisites."
+msgstr ""
+"ASA Stats DAO 已经成立，但尚未接管项目：在此之前，我们正在测试链上投票智能合"
+"约及其他前提条件。"
 
 #: templates/about.html:30
 msgid "Current State"
@@ -1461,15 +1466,15 @@ msgstr "首批治理者已固定；目前不会增加新席位。"
 
 #: templates/about.html:34
 msgid ""
-"DAO privileges are active via on-chain smart contracts (Permission, "
-"Subtopia)."
-msgstr "DAO 权限通过链上智能合约（Permission、Subtopia）生效。"
+"Governors' privileges on the site, such as API access, are active via on-"
+"chain smart contracts (Permission, Subtopia)."
+msgstr "治理者在网站上的权限（例如 API 访问）通过链上智能合约（Permission、Subtopia）生效。"
 
 #: templates/about.html:35
 msgid ""
-"On-chain proposal voting is in development and planned for release in a "
-"future update."
-msgstr "链上提案投票正在开发中，计划在未来的更新中发布。"
+"On-chain proposal voting is being tested on testnet and is planned for "
+"release in a future update."
+msgstr "链上提案投票正在测试网上测试，计划在未来的更新中发布。"
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"
@@ -2487,8 +2492,8 @@ msgid "Open %(address)s in the explorer"
 msgstr "在区块浏览器中打开 %(address)s"
 
 #: templates/address_dynamic.html:178
-msgid "Your tax report is being processed."
-msgstr "你的税务报告正在处理中。"
+msgid "Your CSV report is being processed."
+msgstr "你的 CSV 报告正在处理中。"
 
 #: templates/address_dynamic.html:190
 msgid "Pinned"
@@ -3496,7 +3501,9 @@ msgid ""
 "No key and no account are needed. Ask for one asset, or for up to 100 "
 "separated by commas, in ALGO (<code>0</code>) or in USDC (<code>31566704</"
 "code>):"
-msgstr "无需密钥和账户。查询一种代币，或最多 100 种（用逗号分隔），以 ALGO（<code>0</code>）或 USDC（<code>31566704</code>）计价："
+msgstr ""
+"无需密钥和账户。查询一种代币，或最多 100 种（用逗号分隔），以 ALGO（<code>0</"
+"code>）或 USDC（<code>31566704</code>）计价："
 
 #: templates/desk_display.html:35
 msgid ""
@@ -3526,7 +3533,9 @@ msgstr ""
 msgid ""
 "An asset with no price answers <code>0</code> for both <code>price</code> "
 "and <code>confidence</code>; show a dash rather than zero."
-msgstr "没有价格的代币，其 <code>price</code> 和 <code>confidence</code> 都返回 <code>0</code>；请显示短横线而不是零。"
+msgstr ""
+"没有价格的代币，其 <code>price</code> 和 <code>confidence</code> 都返回 "
+"<code>0</code>；请显示短横线而不是零。"
 
 #: templates/desk_display.html:41
 msgid "A small chart"
@@ -3931,12 +3940,11 @@ msgstr "DAO 已上线了吗？"
 
 #: templates/faq.html:47
 msgid ""
-"Yes. The ASA Stats DAO is active and manages treasury access and "
-"permissions. <strong>DAO membership is currently closed</strong> — it was "
-"issued to those who staked 500,000 ASASTATS over a 10-month period."
-msgstr ""
-"是的。ASA Stats DAO 已上线，负责管理金库访问和权限。<strong>DAO 成员资格目前"
-"已关闭</strong>：它授予了质押 500,000 ASASTATS 满 10 个月的人。"
+"Yes, it has been established, but it has not yet taken custody of the "
+"project: we are first testing the on-chain voting smart contract and the "
+"other prerequisites. <strong>DAO membership is currently closed</strong> — "
+"it was issued to those who staked 500,000 ASASTATS over a 10-month period."
+msgstr "是的，DAO 已经成立，但尚未接管项目：我们正在先测试链上投票智能合约及其他前提条件。<strong>DAO 成员资格目前已关闭</strong>：它授予了质押 500,000 ASASTATS 满 10 个月的人。"
 
 #: templates/faq.html:50
 msgid "Can I still become a governor?"
@@ -4495,7 +4503,9 @@ msgid ""
 "Empty holdings are closed; dust worth less than the 0.1 ALGO it locks goes "
 "back to the asset's creator; dust worth more is converted to ASASTATS with "
 "no router fee"
-msgstr "空持仓会被关闭；价值低于其锁定的 0.1 ALGO 的小额资产退回给代币创建者；价值更高的则兑换为 ASASTATS，不收路由费"
+msgstr ""
+"空持仓会被关闭；价值低于其锁定的 0.1 ALGO 的小额资产退回给代币创建者；价值更"
+"高的则兑换为 ASASTATS，不收路由费"
 
 #: templates/features.html:109
 msgid "You choose what counts as dust, from 0.1 to 10 ALGO (1 by default)"
@@ -5142,7 +5152,10 @@ msgid ""
 "only if you give them, a contact and an Algorand address, so we can evaluate "
 "the asset, ask you about your report, and consider it for community rewards. "
 "We do not store your IP address with a report."
-msgstr "<strong>如果你提交关于某个代币的报告：</strong>你写的内容，以及仅在你提供时的联系方式和 Algorand 地址，以便我们评估该代币、就你的报告向你询问，并考虑给予社区奖励。我们不会将你的 IP 地址与报告一起保存。"
+msgstr ""
+"<strong>如果你提交关于某个代币的报告：</strong>你写的内容，以及仅在你提供时的"
+"联系方式和 Algorand 地址，以便我们评估该代币、就你的报告向你询问，并考虑给予"
+"社区奖励。我们不会将你的 IP 地址与报告一起保存。"
 
 #: templates/legal/auth_privacy.html:37
 msgid ""
@@ -5236,7 +5249,9 @@ msgstr ""
 msgid ""
 "We clear the contact on an asset report when we have resolved it, and after "
 "12 months at the latest, or when you delete your account."
-msgstr "代币报告中的联系方式在我们处理完毕后清除，最迟 12 个月后，或在你删除账户时清除。"
+msgstr ""
+"代币报告中的联系方式在我们处理完毕后清除，最迟 12 个月后，或在你删除账户时清"
+"除。"
 
 #: templates/legal/auth_privacy.html:66
 msgid "Deleting your account"
@@ -5446,7 +5461,9 @@ msgid ""
 "from outside your addresses, for example an asset bought on an exchange and "
 "withdrawn. That price becomes the deposit's cost in place of its market "
 "value on arrival."
-msgstr "从 Asastatser 等级起，你可以为来自你地址之外的存入输入你支付的金额，例如在交易所购买后提取的代币。该金额将取代其到达时的市场价值，成为这笔存入的成本。"
+msgstr ""
+"从 Asastatser 等级起，你可以为来自你地址之外的存入输入你支付的金额，例如在交"
+"易所购买后提取的代币。该金额将取代其到达时的市场价值，成为这笔存入的成本。"
 
 #: templates/methodology.html:40
 msgid ""
@@ -5950,7 +5967,8 @@ msgid ""
 msgid_plural ""
 "You hold all %(limit)s keys your subscription allows. Revoke one to create "
 "another."
-msgstr[0] "你已拥有 %(limit)s 个密钥，这是订阅允许的上限。撤销一个才能创建新的。"
+msgstr[0] ""
+"你已拥有 %(limit)s 个密钥，这是订阅允许的上限。撤销一个才能创建新的。"
 
 #: templates/profile_api.html:142
 #, python-format
@@ -6296,14 +6314,18 @@ msgid ""
 "Your plan includes <span class=\"text-primary\">%(hours_text)s</span> of "
 "real-time refresh per connected address, topping up by %(minutes_text)s a "
 "week."
-msgstr "你的订阅包含每个已连接地址 <span class=\"text-primary\">%(hours_text)s</span> 的实时刷新，每周增加 %(minutes_text)s。"
+msgstr ""
+"你的订阅包含每个已连接地址 <span class=\"text-primary\">%(hours_text)s</"
+"span> 的实时刷新，每周增加 %(minutes_text)s。"
 
 #: templates/profile_settings.html:227
 #, python-format
 msgid ""
 "Your plan includes <span class=\"text-primary\">%(hours_text)s</span> of "
 "real-time refresh, topping up by %(minutes_text)s a week."
-msgstr "你的订阅包含 <span class=\"text-primary\">%(hours_text)s</span> 的实时刷新，每周增加 %(minutes_text)s。"
+msgstr ""
+"你的订阅包含 <span class=\"text-primary\">%(hours_text)s</span> 的实时刷新，"
+"每周增加 %(minutes_text)s。"
 
 #: templates/profile_settings.html:230
 #, python-format
@@ -8724,13 +8746,18 @@ msgid ""
 "below. Algorand assets other than ALGO, USDC and a few majors are named by "
 "ASA ID (such as A13OCV6K) so CoinTracking cannot mistake them for other "
 "coins; the assets file in the archive lists each one"
-msgstr "CoinTracking：导入时请选择 UTC 作为时区，并让你的 CoinTracking 账户货币与下方价值金额的货币保持一致。除 ALGO、USDC 和少数主流代币外，Algorand 代币以 ASA ID 命名（例如 A13OCV6K），以免 CoinTracking 将其误认为其他币种；压缩包中的代币文件逐一列出了它们"
+msgstr ""
+"CoinTracking：导入时请选择 UTC 作为时区，并让你的 CoinTracking 账户货币与下方"
+"价值金额的货币保持一致。除 ALGO、USDC 和少数主流代币外，Algorand 代币以 ASA "
+"ID 命名（例如 A13OCV6K），以免 CoinTracking 将其误认为其他币种；压缩包中的代"
+"币文件逐一列出了它们"
 
 #: utils/constants/tax.py:22
 msgid ""
 "Select to calculate fiat values concerning available asset AMM liquidity at "
 "that time or leave it unselected for applying asset price per unit only"
-msgstr "勾选后将根据当时该代币可用的 AMM 流动性计算法币价值，不勾选则只按代币单价计算"
+msgstr ""
+"勾选后将根据当时该代币可用的 AMM 流动性计算法币价值，不勾选则只按代币单价计算"
 
 #: utils/constants/tax.py:26
 msgid ""
@@ -8756,7 +8783,9 @@ msgid ""
 "own, and rewards, airdrops and other income that only arrive, become one row "
 "per week or month for each kind and asset. Trades and pool moves are never "
 "grouped."
-msgstr "为按行收费的税务软件减少行数：单独支付的网络手续费，以及只有收入的奖励、空投和其他收入，按每种类型和代币合并为每周或每月一行。交易和池操作从不合并。"
+msgstr ""
+"为按行收费的税务软件减少行数：单独支付的网络手续费，以及只有收入的奖励、空投"
+"和其他收入，按每种类型和代币合并为每周或每月一行。交易和池操作从不合并。"
 
 #: utils/constants/tax.py:44
 msgid ""

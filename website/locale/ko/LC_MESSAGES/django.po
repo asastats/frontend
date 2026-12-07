@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 16:29+0000\n"
+"POT-Creation-Date: 2026-12-07 09:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1445,9 +1445,9 @@ msgstr "✅ 개발자 API (v2) — 가치, 주소 그룹 데이터, NFT 가격 �
 
 #: templates/about.html:24
 msgid ""
-"✅ DAO-backed governance — limited-access, decentralized structure with no "
-"central owner"
-msgstr "✅ DAO 기반 거버넌스 — 중앙 소유자가 없는 참여 제한형 탈중앙 구조"
+"✅ DAO governance — a limited-access, decentralized structure that will take "
+"custody of the project once on-chain voting is ready"
+msgstr "✅ DAO 기반 거버넌스 — 참여 제한형 탈중앙 구조로, 온체인 투표가 준비되면 프로젝트 관리를 넘겨받아요"
 
 #: templates/about.html:27
 msgid "DAO Governance (2026)"
@@ -1455,11 +1455,12 @@ msgstr "DAO 거버넌스 (2026)"
 
 #: templates/about.html:29
 msgid ""
-"The ASA Stats DAO is live, with core infrastructure and treasury now "
-"operating under a limited-governor model."
+"The ASA Stats DAO has been established, but it has not yet taken custody of "
+"the project: before that happens, we are testing the on-chain voting smart "
+"contract and the other prerequisites."
 msgstr ""
-"ASA Stats DAO는 운영 중이며, 핵심 인프라와 트레저리는 제한된 거버너 모델로 운"
-"영되고 있어요."
+"ASA Stats DAO는 설립되었지만 아직 프로젝트 관리를 넘겨받지 않았어요. 그 전에 "
+"온체인 투표 스마트 컨트랙트와 기타 전제 조건을 테스트하고 있어요."
 
 #: templates/about.html:30
 msgid "Current State"
@@ -1480,16 +1481,15 @@ msgstr "초기 거버너 구성은 확정되었으며, 현재 새 의석은 추�
 
 #: templates/about.html:34
 msgid ""
-"DAO privileges are active via on-chain smart contracts (Permission, "
-"Subtopia)."
-msgstr ""
-"DAO 권한은 온체인 스마트 컨트랙트(Permission, Subtopia)로 활성화되어 있어요."
+"Governors' privileges on the site, such as API access, are active via on-"
+"chain smart contracts (Permission, Subtopia)."
+msgstr "사이트에서 거버너가 가진 권한(API 액세스 등)은 온체인 스마트 컨트랙트(Permission, Subtopia)로 활성화되어 있어요."
 
 #: templates/about.html:35
 msgid ""
-"On-chain proposal voting is in development and planned for release in a "
-"future update."
-msgstr "온체인 제안 투표는 개발 중이며 향후 업데이트에서 공개할 예정이에요."
+"On-chain proposal voting is being tested on testnet and is planned for "
+"release in a future update."
+msgstr "온체인 제안 투표는 테스트넷에서 테스트 중이며 향후 업데이트에서 공개할 예정이에요."
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"
@@ -2529,8 +2529,8 @@ msgid "Open %(address)s in the explorer"
 msgstr "탐색기에서 %(address)s 열기"
 
 #: templates/address_dynamic.html:178
-msgid "Your tax report is being processed."
-msgstr "세금 보고서를 처리하고 있어요."
+msgid "Your CSV report is being processed."
+msgstr "CSV 보고서를 처리하고 있어요."
 
 #: templates/address_dynamic.html:190
 msgid "Pinned"
@@ -2943,7 +2943,12 @@ msgid ""
 "Defly: More → Preferences → Advanced → Developer mode Enabled), otherwise it "
 "refuses to sign with \"invalid testnet genesis\". If it still refuses, click "
 "Disconnect and connect again."
-msgstr "이 세션은 TestNet에서 진행돼요. 연결하기 전에 지갑 앱을 TestNet으로 바꿔 주세요 (Pera: Settings → Developer Settings → Node Settings → TestNet, Defly: More → Preferences → Advanced → Developer mode Enabled). 그렇지 않으면 “invalid testnet genesis” 오류로 서명이 거부돼요. 그래도 거부되면 연결 해제를 누르고 다시 연결해 주세요."
+msgstr ""
+"이 세션은 TestNet에서 진행돼요. 연결하기 전에 지갑 앱을 TestNet으로 바꿔 주세"
+"요 (Pera: Settings → Developer Settings → Node Settings → TestNet, Defly: "
+"More → Preferences → Advanced → Developer mode Enabled). 그렇지 않으면 "
+"“invalid testnet genesis” 오류로 서명이 거부돼요. 그래도 거부되면 연결 해제"
+"를 누르고 다시 연결해 주세요."
 
 #: templates/daovoting/_vote_panel.html:22
 #: templates/daovoting/governors.html:20 templates/daovoting/session.html:69
@@ -3612,7 +3617,9 @@ msgstr "포트폴리오 가치"
 msgid ""
 "Ask for an address, a bundle or an NFD name. The values sit in <code>total</"
 "code>: <code>total</code> in ALGO and <code>totalusdc</code> in USDC:"
-msgstr "주소, 주소 그룹 또는 NFD 이름을 요청하세요. 값은 <code>total</code>에 있어요. <code>total</code>은 ALGO 기준, <code>totalusdc</code>는 USDC 기준이에요:"
+msgstr ""
+"주소, 주소 그룹 또는 NFD 이름을 요청하세요. 값은 <code>total</code>에 있어"
+"요. <code>total</code>은 ALGO 기준, <code>totalusdc</code>는 USDC 기준이에요:"
 
 #: templates/desk_display.html:50
 msgid "https://www.asastats.com/api/v2/yourname.algo/"
@@ -3977,7 +3984,9 @@ msgstr "ASASTATS 토큰은 어디에 쓰이나요?"
 #: templates/faq.html:37
 msgid ""
 "ASASTATS (Asset ID: 393537671) is the platform’s utility token. It’s used to:"
-msgstr "ASASTATS(토큰 ID: 393537671)는 플랫폼의 유틸리티 토큰이에요. 이런 용도로 쓰여요:"
+msgstr ""
+"ASASTATS(토큰 ID: 393537671)는 플랫폼의 유틸리티 토큰이에요. 이런 용도로 쓰여"
+"요:"
 
 #: templates/faq.html:39
 msgid "Pay for subscriptions"
@@ -4001,10 +4010,11 @@ msgstr "DAO가 운영 중인가요?"
 
 #: templates/faq.html:47
 msgid ""
-"Yes. The ASA Stats DAO is active and manages treasury access and "
-"permissions. <strong>DAO membership is currently closed</strong> — it was "
-"issued to those who staked 500,000 ASASTATS over a 10-month period."
-msgstr "네. ASA Stats DAO는 운영 중이며 트레저리 접근과 권한을 관리해요. <strong>DAO 멤버십은 현재 닫혀 있어요</strong> — 10개월 동안 500,000 ASASTATS를 스테이킹한 사람들에게 발급됐어요."
+"Yes, it has been established, but it has not yet taken custody of the "
+"project: we are first testing the on-chain voting smart contract and the "
+"other prerequisites. <strong>DAO membership is currently closed</strong> — "
+"it was issued to those who staked 500,000 ASASTATS over a 10-month period."
+msgstr "네, 설립되었지만 아직 프로젝트 관리를 넘겨받지 않았어요. 먼저 온체인 투표 스마트 컨트랙트와 기타 전제 조건을 테스트하고 있어요. <strong>DAO 멤버십은 현재 닫혀 있어요</strong> — 10개월 동안 500,000 ASASTATS를 스테이킹한 사람들에게 발급됐어요."
 
 #: templates/faq.html:50
 msgid "Can I still become a governor?"
@@ -4082,7 +4092,12 @@ msgid ""
 "price endpoints</strong>, with no key. Community member @dragmz has already "
 "built firmware for one. See the <a href=\"%(url1)s\" title=\"How to build a "
 "desk display\">desk display how-to</a>."
-msgstr "네. 작은 Wi-Fi 화면에서 구독자와 DAO 거버너는 API로 포트폴리오 가치를, 누구나 키 없이 <strong>무료 가격 엔드포인트</strong>로 토큰 가격을 보여줄 수 있어요. 커뮤니티 회원 @dragmz가 이미 펌웨어를 만들었어요. <a href=\"%(url1)s\" title=\"책상용 디스플레이 만드는 법\">책상용 디스플레이 사용법</a>을 참고하세요."
+msgstr ""
+"네. 작은 Wi-Fi 화면에서 구독자와 DAO 거버너는 API로 포트폴리오 가치를, 누구"
+"나 키 없이 <strong>무료 가격 엔드포인트</strong>로 토큰 가격을 보여줄 수 있어"
+"요. 커뮤니티 회원 @dragmz가 이미 펌웨어를 만들었어요. <a href=\"%(url1)s\" "
+"title=\"책상용 디스플레이 만드는 법\">책상용 디스플레이 사용법</a>을 참고하세"
+"요."
 
 #: templates/faq.html:74
 msgid "How do I get an API key?"
@@ -4099,7 +4114,9 @@ msgstr ""
 msgid ""
 "Once subscribed, log in and your <strong>API key is auto-generated</strong> "
 "based on your wallet’s permissions."
-msgstr "구독한 뒤 로그인하면 지갑의 권한에 따라 <strong>API 키가 자동으로 생성</strong>돼요."
+msgstr ""
+"구독한 뒤 로그인하면 지갑의 권한에 따라 <strong>API 키가 자동으로 생성</"
+"strong>돼요."
 
 #: templates/faq.html:79
 msgid "Can I publish widgets or apps?"
@@ -4127,7 +4144,9 @@ msgstr "구독은 어떻게 처리되나요?"
 msgid ""
 "Subscriptions are managed through <strong>Subtopia smart contracts</strong> "
 "on-chain, and your wallet’s permission level is updated automatically."
-msgstr "구독은 온체인 <strong>Subtopia 스마트 컨트랙트</strong>로 관리되며, 지갑의 권한 수준은 자동으로 갱신돼요."
+msgstr ""
+"구독은 온체인 <strong>Subtopia 스마트 컨트랙트</strong>로 관리되며, 지갑의 권"
+"한 수준은 자동으로 갱신돼요."
 
 #: templates/faq.html:92
 msgid ""
@@ -4325,7 +4344,10 @@ msgid ""
 "Build a <strong>desk display</strong> that shows prices from the free "
 "endpoints, or your portfolio's value with API access: see the <a "
 "class=\"link\" href=\"%(url1)s\">how-to</a>"
-msgstr "무료 엔드포인트의 가격이나 API 접근이 있으면 포트폴리오 가치를 보여주는 <strong>책상용 디스플레이</strong>를 만들어 보세요: <a class=\"link\" href=\"%(url1)s\">사용법</a> 보기"
+msgstr ""
+"무료 엔드포인트의 가격이나 API 접근이 있으면 포트폴리오 가치를 보여주는 "
+"<strong>책상용 디스플레이</strong>를 만들어 보세요: <a class=\"link\" "
+"href=\"%(url1)s\">사용법</a> 보기"
 
 #: templates/features.html:45
 msgid ""
@@ -4498,7 +4520,9 @@ msgstr ""
 msgid ""
 "Apps with nothing staked or owed, and deleted apps, are marked; <strong>Dust "
 "Sweep</strong> can leave them and return that ALGO"
-msgstr "스테이킹한 것이나 받을 보상이 없는 앱과 삭제된 앱은 표시돼요. <strong>Dust Sweep</strong>으로 이 앱에서 나가고 그 ALGO를 돌려받을 수 있어요"
+msgstr ""
+"스테이킹한 것이나 받을 보상이 없는 앱과 삭제된 앱은 표시돼요. <strong>Dust "
+"Sweep</strong>으로 이 앱에서 나가고 그 ALGO를 돌려받을 수 있어요"
 
 #: templates/features.html:90
 msgid "Free; sign in to see it"
@@ -4675,7 +4699,9 @@ msgstr ""
 msgid ""
 "Assets without a direct ALGO pool show \"no direct price\" instead of a "
 "routed figure; limit orders still count"
-msgstr "ALGO 직접 풀이 없는 토큰은 다른 토큰을 거쳐 계산한 가격 대신 “직접 가격 없음”으로 표시돼요. 지정가 주문은 계속 반영돼요"
+msgstr ""
+"ALGO 직접 풀이 없는 토큰은 다른 토큰을 거쳐 계산한 가격 대신 “직접 가격 없"
+"음”으로 표시돼요. 지정가 주문은 계속 반영돼요"
 
 #: templates/features.html:132
 msgid ""
@@ -4963,7 +4989,9 @@ msgstr "토큰 %(asset_id)s 상위 보유자 - %(name)s"
 msgid ""
 "The largest holders of an Algorand asset, counting what each holds in pools, "
 "farms, staking and lending."
-msgstr "Algorand 토큰의 최대 보유자. 각자 풀, 팜, 스테이킹, 대출에 보유한 양도 포함해요."
+msgstr ""
+"Algorand 토큰의 최대 보유자. 각자 풀, 팜, 스테이킹, 대출에 보유한 양도 포함해"
+"요."
 
 #: templates/holders.html:17 templates/snippets/asas/meta.html:42
 #: templates/snippets/dynamic/asset.html:121
@@ -5023,7 +5051,9 @@ msgid ""
 "These accounts are not ranked. What they hold counts for the accounts behind "
 "them, in the table above. The reserve is the asset's own and is not in "
 "circulation."
-msgstr "이 계정들은 순위에 넣지 않아요. 이들이 보유한 양은 위 표에서 뒤에 있는 계정의 몫으로 집계돼요. 리저브는 토큰 자체의 것이며 유통되지 않아요."
+msgstr ""
+"이 계정들은 순위에 넣지 않아요. 이들이 보유한 양은 위 표에서 뒤에 있는 계정"
+"의 몫으로 집계돼요. 리저브는 토큰 자체의 것이며 유통되지 않아요."
 
 #: templates/holders.html:64
 msgid "Stakers"
@@ -5050,7 +5080,9 @@ msgstr "프로필 열기 →"
 msgid ""
 "To use the rest of the site, add and authorise your subscription address on "
 "the <a class=\"link\" href=\"%(profile_url)s\">profile page</a>."
-msgstr "사이트의 나머지 기능을 사용하려면 <a class=\"link\" href=\"%(profile_url)s\">프로필 페이지</a>에서 구독 주소를 추가하고 소유 인증을 해 주세요."
+msgstr ""
+"사이트의 나머지 기능을 사용하려면 <a class=\"link\" href=\"%(profile_url)s\">"
+"프로필 페이지</a>에서 구독 주소를 추가하고 소유 인증을 해 주세요."
 
 #: templates/home.html:61
 msgid "Bundles"
@@ -5912,7 +5944,9 @@ msgid ""
 "Your primary address carries your subscription, governance and permissions. "
 "Making an address primary, or enabling sign-in for one, asks you to sign "
 "with your current primary wallet."
-msgstr "기본 주소에는 구독, 거버넌스, 권한이 연결돼요. 주소를 기본으로 설정하거나 로그인을 켜려면 현재 기본 지갑으로 서명해야 해요."
+msgstr ""
+"기본 주소에는 구독, 거버넌스, 권한이 연결돼요. 주소를 기본으로 설정하거나 로"
+"그인을 켜려면 현재 기본 지갑으로 서명해야 해요."
 
 #: templates/profile_addresses.html:46
 msgid "Linked addresses"
@@ -6082,7 +6116,9 @@ msgid ""
 msgid_plural ""
 "You hold all %(limit)s keys your subscription allows. Revoke one to create "
 "another."
-msgstr[0] "구독으로 쓸 수 있는 최대 개수인 키 %(limit)s개를 보유하고 있어요. 새 키를 만들려면 하나를 폐기해 주세요."
+msgstr[0] ""
+"구독으로 쓸 수 있는 최대 개수인 키 %(limit)s개를 보유하고 있어요. 새 키를 만"
+"들려면 하나를 폐기해 주세요."
 
 #: templates/profile_api.html:142
 #, python-format
@@ -6176,7 +6212,9 @@ msgid ""
 "Authorize your public Algorand address by connecting your wallet, or with a "
 "manual 0 ALGO transaction, to receive your permission value from the ASA "
 "Stats Permission dApp."
-msgstr "지갑을 연결하거나 수동 0 ALGO 트랜잭션으로 공개 Algorand 주소를 소유 인증하면 ASA Stats Permission dApp에서 권한 값을 받을 수 있어요."
+msgstr ""
+"지갑을 연결하거나 수동 0 ALGO 트랜잭션으로 공개 Algorand 주소를 소유 인증하"
+"면 ASA Stats Permission dApp에서 권한 값을 받을 수 있어요."
 
 #: templates/profile_authorize.html:21
 msgid "Algorand/EVM address authorization"
@@ -6192,7 +6230,10 @@ msgid ""
 "Permission dApp reads your token holding and sets your tier. Connect the "
 "wallet below, or use the manual transaction if your wallet cannot connect "
 "here."
-msgstr "소유 인증은 주소가 내 것임을 증명해요. 인증되면 ASA Stats Permission dApp이 토큰 보유량을 읽고 등급을 정해요. 아래에서 지갑을 연결하거나, 여기서 지갑을 연결할 수 없다면 수동 트랜잭션을 사용해 주세요."
+msgstr ""
+"소유 인증은 주소가 내 것임을 증명해요. 인증되면 ASA Stats Permission dApp이 "
+"토큰 보유량을 읽고 등급을 정해요. 아래에서 지갑을 연결하거나, 여기서 지갑을 "
+"연결할 수 없다면 수동 트랜잭션을 사용해 주세요."
 
 #: templates/profile_authorize.html:50
 msgid "Connect a wallet"
@@ -6263,7 +6304,9 @@ msgid ""
 "Connect another wallet to add it to your account. Linked addresses can sign "
 "in and be used in user widgets; they do not change your primary address or "
 "its permissions."
-msgstr "다른 지갑을 연결해 계정에 추가해요. 연결된 주소로 로그인하고 사용자 위젯에서 쓸 수 있지만, 기본 주소나 그 권한은 바뀌지 않아요."
+msgstr ""
+"다른 지갑을 연결해 계정에 추가해요. 연결된 주소로 로그인하고 사용자 위젯에서 "
+"쓸 수 있지만, 기본 주소나 그 권한은 바뀌지 않아요."
 
 #: templates/profile_link_address.html:37
 msgid "Algorand wallets"
@@ -8152,7 +8195,9 @@ msgstr "과거 데이터 위젯: 단일 주소"
 msgid ""
 "Profit and loss widget: single address, periods, ALGO view, drill-down, "
 "winners and losers"
-msgstr "손익 위젯: 단일 주소, 기간, ALGO 보기, 상세 분석, 수익이 큰 토큰과 손실이 큰 토큰"
+msgstr ""
+"손익 위젯: 단일 주소, 기간, ALGO 보기, 상세 분석, 수익이 큰 토큰과 손실이 큰 "
+"토큰"
 
 #: templates/subscriptions.html:132 templates/subscriptions.html:178
 #: templates/subscriptions.html:227
@@ -8341,7 +8386,9 @@ msgid ""
 "From %(start)s, an address you have authorized on your profile gets the same "
 "permission as a subscription while it holds the amounts below. Nothing is "
 "locked."
-msgstr "%(start)s부터 프로필에서 소유 인증한 주소가 아래 수량을 보유하는 동안 구독과 같은 권한을 받아요. 아무것도 잠기지 않아요."
+msgstr ""
+"%(start)s부터 프로필에서 소유 인증한 주소가 아래 수량을 보유하는 동안 구독과 "
+"같은 권한을 받아요. 아무것도 잠기지 않아요."
 
 #: templates/subscriptions.html:264
 msgid "Permission equal to"
@@ -8379,13 +8426,17 @@ msgid_plural ""
 "<strong>%(waiting_days)s days after that.</strong> A holding that starts "
 "later gives its permission after %(waiting_days)s days without falling below "
 "the amount."
-msgstr[0] "<strong>그 이후에는 %(waiting_days)s일.</strong> 그 뒤에 시작한 보유는 수량 아래로 떨어지지 않고 %(waiting_days)s일이 지나면 권한을 받아요."
+msgstr[0] ""
+"<strong>그 이후에는 %(waiting_days)s일.</strong> 그 뒤에 시작한 보유는 수량 "
+"아래로 떨어지지 않고 %(waiting_days)s일이 지나면 권한을 받아요."
 
 #: templates/subscriptions.html:283
 msgid ""
 "<strong>Falling below the amount</strong> ends the permission and restarts "
 "the wait."
-msgstr "<strong>수량 아래로 떨어지면</strong> 권한이 끝나고 대기 기간이 다시 시작돼요."
+msgstr ""
+"<strong>수량 아래로 떨어지면</strong> 권한이 끝나고 대기 기간이 다시 시작돼"
+"요."
 
 #: templates/subscriptions.html:284
 msgid ""

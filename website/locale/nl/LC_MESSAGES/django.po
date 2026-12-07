@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ASA Stats\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 16:29+0000\n"
+"POT-Creation-Date: 2026-12-07 09:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,7 +22,9 @@ msgstr ""
 msgid ""
 "This API token has been revoked. Issue a new one from your profile's API "
 "token page."
-msgstr "Deze API-token is ingetrokken. Maak een nieuwe aan op de API-tokenpagina van je profiel."
+msgstr ""
+"Deze API-token is ingetrokken. Maak een nieuwe aan op de API-tokenpagina van "
+"je profiel."
 
 #: api/authentication.py:103
 #, python-format
@@ -137,13 +139,16 @@ msgstr "Het account kon niet worden gewaardeerd; probeer het opnieuw."
 #: api/stream.py:507
 msgid ""
 "This account is too large for one frame; subscribe with `headers` or `limit`."
-msgstr "Dit account is te groot voor één frame; meld je aan met `headers` of `limit`."
+msgstr ""
+"Dit account is te groot voor één frame; meld je aan met `headers` of `limit`."
 
 #: api/stream.py:532
 msgid ""
 "This page does not fit the addresses your subscription keeps live; "
 "unsubscribe elsewhere or use the REST API."
-msgstr "Deze pagina past niet binnen het aantal adressen dat je abonnement live houdt; meld je op een andere pagina af of gebruik de REST-API."
+msgstr ""
+"Deze pagina past niet binnen het aantal adressen dat je abonnement live "
+"houdt; meld je op een andere pagina af of gebruik de REST-API."
 
 #: api/tiers.py:124
 #, python-format
@@ -1474,11 +1479,9 @@ msgstr ""
 
 #: templates/about.html:24
 msgid ""
-"✅ DAO-backed governance — limited-access, decentralized structure with no "
-"central owner"
-msgstr ""
-"✅ Governance via de DAO — een gedecentraliseerde structuur met beperkte "
-"toegang en zonder centrale eigenaar"
+"✅ DAO governance — a limited-access, decentralized structure that will take "
+"custody of the project once on-chain voting is ready"
+msgstr "✅ Governance via de DAO — een gedecentraliseerde structuur met beperkte toegang die het beheer van het project overneemt zodra on-chain stemmen klaar is"
 
 #: templates/about.html:27
 msgid "DAO Governance (2026)"
@@ -1486,11 +1489,13 @@ msgstr "DAO-governance (2026)"
 
 #: templates/about.html:29
 msgid ""
-"The ASA Stats DAO is live, with core infrastructure and treasury now "
-"operating under a limited-governor model."
+"The ASA Stats DAO has been established, but it has not yet taken custody of "
+"the project: before that happens, we are testing the on-chain voting smart "
+"contract and the other prerequisites."
 msgstr ""
-"De ASA Stats DAO is actief; de kerninfrastructuur en de treasury werken nu "
-"met een model van een beperkt aantal governors."
+"De ASA Stats DAO is opgericht, maar heeft het beheer van het project nog "
+"niet overgenomen: eerst testen we het on-chain smart contract voor "
+"stemmingen en de andere voorwaarden."
 
 #: templates/about.html:30
 msgid "Current State"
@@ -1513,18 +1518,15 @@ msgstr ""
 
 #: templates/about.html:34
 msgid ""
-"DAO privileges are active via on-chain smart contracts (Permission, "
-"Subtopia)."
-msgstr ""
-"DAO-rechten zijn actief via on-chain smart contracts (Permission, Subtopia)."
+"Governors' privileges on the site, such as API access, are active via on-"
+"chain smart contracts (Permission, Subtopia)."
+msgstr "De rechten van governors op de site, zoals API-toegang, zijn actief via on-chain smart contracts (Permission, Subtopia)."
 
 #: templates/about.html:35
 msgid ""
-"On-chain proposal voting is in development and planned for release in a "
-"future update."
-msgstr ""
-"On-chain stemmen over voorstellen is in ontwikkeling en gepland voor een "
-"toekomstige update."
+"On-chain proposal voting is being tested on testnet and is planned for "
+"release in a future update."
+msgstr "On-chain stemmen over voorstellen wordt getest op het testnet en is gepland voor een toekomstige update."
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"
@@ -2400,7 +2402,8 @@ msgstr "Adres openen in %(explorer)s"
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
 msgid "Process and show historic data for the addresses on this page"
-msgstr "Historische gegevens voor de adressen op deze pagina verwerken en tonen"
+msgstr ""
+"Historische gegevens voor de adressen op deze pagina verwerken en tonen"
 
 #: templates/address.html:127 templates/address.html:143
 #: templates/address_dynamic.html:127 templates/address_dynamic.html:143
@@ -2605,8 +2608,8 @@ msgid "Open %(address)s in the explorer"
 msgstr "%(address)s openen in de explorer"
 
 #: templates/address_dynamic.html:178
-msgid "Your tax report is being processed."
-msgstr "Je belastingrapport wordt verwerkt."
+msgid "Your CSV report is being processed."
+msgstr "Je CSV-rapport wordt verwerkt."
 
 #: templates/address_dynamic.html:190
 msgid "Pinned"
@@ -3029,7 +3032,12 @@ msgid ""
 "Defly: More → Preferences → Advanced → Developer mode Enabled), otherwise it "
 "refuses to sign with \"invalid testnet genesis\". If it still refuses, click "
 "Disconnect and connect again."
-msgstr "Deze sessie draait op TestNet. Zet je walletapp op TestNet voordat je verbindt (Pera: Settings → Developer Settings → Node Settings → TestNet; Defly: More → Preferences → Advanced → Developer mode Enabled), anders weigert hij te ondertekenen met “invalid testnet genesis”. Weigert hij nog steeds, klik dan op Verbinding verbreken en verbind opnieuw."
+msgstr ""
+"Deze sessie draait op TestNet. Zet je walletapp op TestNet voordat je "
+"verbindt (Pera: Settings → Developer Settings → Node Settings → TestNet; "
+"Defly: More → Preferences → Advanced → Developer mode Enabled), anders "
+"weigert hij te ondertekenen met “invalid testnet genesis”. Weigert hij nog "
+"steeds, klik dan op Verbinding verbreken en verbind opnieuw."
 
 #: templates/daovoting/_vote_panel.html:22
 #: templates/daovoting/governors.html:20 templates/daovoting/session.html:69
@@ -3764,7 +3772,13 @@ msgid ""
 "come with Professional and Cluster subscriptions. Otherwise obtain a token "
 "pair on the same page and let the display renew its access token with the "
 "refresh token."
-msgstr "Een <strong>serversleutel</strong> past het best bij een scherm, omdat die niet verloopt: maak er een aan op je <a class=\"link\" href=\"%(url1)s\">API-pagina</a> en stuur hem mee als <code>Authorization: Api-Key &lt;key&gt;</code>. Serversleutels horen bij de abonnementen Professional en Cluster. Vraag anders op dezelfde pagina een tokenpaar aan en laat het scherm zijn toegangstoken vernieuwen met de refresh-token."
+msgstr ""
+"Een <strong>serversleutel</strong> past het best bij een scherm, omdat die "
+"niet verloopt: maak er een aan op je <a class=\"link\" href=\"%(url1)s\">API-"
+"pagina</a> en stuur hem mee als <code>Authorization: Api-Key &lt;key&gt;</"
+"code>. Serversleutels horen bij de abonnementen Professional en Cluster. "
+"Vraag anders op dezelfde pagina een tokenpaar aan en laat het scherm zijn "
+"toegangstoken vernieuwen met de refresh-token."
 
 #: templates/desk_display.html:55
 msgid "How often to ask"
@@ -3774,7 +3788,9 @@ msgstr "Hoe vaak je het vraagt"
 msgid ""
 "Each free price address allows 60 requests a minute from one IP address. A "
 "display that asks once a minute uses one of them."
-msgstr "Elk gratis prijsadres staat 60 verzoeken per minuut toe vanaf één IP-adres. Een scherm dat één keer per minuut vraagt, gebruikt er één van."
+msgstr ""
+"Elk gratis prijsadres staat 60 verzoeken per minuut toe vanaf één IP-adres. "
+"Een scherm dat één keer per minuut vraagt, gebruikt er één van."
 
 #: templates/desk_display.html:59
 msgid ""
@@ -3851,7 +3867,15 @@ msgid ""
 "warranty of any kind, express or implied regarding the accuracy, adequacy, "
 "validity, reliability, availability or completeness of any information on "
 "the Site."
-msgstr "De informatie die %(website_name)s op <a class=\"link link-hover\" href=\"%(website_url)s\" target=\"_blank\" rel=\"noopener\" title=\"Website van %(website_name)s\">%(website_url)s</a> (de “Site”) verstrekt, is uitsluitend bedoeld als algemene informatie. Alle informatie op de Site wordt te goeder trouw verstrekt, maar %(website_name)s geeft geen enkele verklaring of garantie, uitdrukkelijk of stilzwijgend, over de juistheid, toereikendheid, geldigheid, betrouwbaarheid, beschikbaarheid of volledigheid van enige informatie op de Site."
+msgstr ""
+"De informatie die %(website_name)s op <a class=\"link link-hover\" "
+"href=\"%(website_url)s\" target=\"_blank\" rel=\"noopener\" title=\"Website "
+"van %(website_name)s\">%(website_url)s</a> (de “Site”) verstrekt, is "
+"uitsluitend bedoeld als algemene informatie. Alle informatie op de Site "
+"wordt te goeder trouw verstrekt, maar %(website_name)s geeft geen enkele "
+"verklaring of garantie, uitdrukkelijk of stilzwijgend, over de juistheid, "
+"toereikendheid, geldigheid, betrouwbaarheid, beschikbaarheid of volledigheid "
+"van enige informatie op de Site."
 
 #: templates/disclaimer.html:21
 msgid "No Responsibility Disclaimer"
@@ -3957,7 +3981,14 @@ msgid ""
 "of the copyrighted material as provided for in section 107 of the US "
 "Copyright Law. If your copyrighted material appears on the Site and you "
 "disagree with our assessment that it constitutes \"fair use\", contact us."
-msgstr "%(website_name)s stelt deze informatie beschikbaar om het begrip van prijsinformatie over ASA's op de Algorand-blockchain te bevorderen. %(website_name)s is van mening dat dit “fair use” van het auteursrechtelijk beschermde materiaal is, zoals bepaald in sectie 107 van de Amerikaanse auteurswet. Als je auteursrechtelijk beschermde materiaal op de Site staat en je het niet eens bent met onze beoordeling dat het “fair use” is, neem dan contact met ons op."
+msgstr ""
+"%(website_name)s stelt deze informatie beschikbaar om het begrip van "
+"prijsinformatie over ASA's op de Algorand-blockchain te bevorderen. "
+"%(website_name)s is van mening dat dit “fair use” van het auteursrechtelijk "
+"beschermde materiaal is, zoals bepaald in sectie 107 van de Amerikaanse "
+"auteurswet. Als je auteursrechtelijk beschermde materiaal op de Site staat "
+"en je het niet eens bent met onze beoordeling dat het “fair use” is, neem "
+"dan contact met ons op."
 
 #: templates/disclaimer.html:53
 msgid "Privacy Policy and Terms of Use"
@@ -4131,14 +4162,11 @@ msgstr "Is de DAO actief?"
 
 #: templates/faq.html:47
 msgid ""
-"Yes. The ASA Stats DAO is active and manages treasury access and "
-"permissions. <strong>DAO membership is currently closed</strong> — it was "
-"issued to those who staked 500,000 ASASTATS over a 10-month period."
-msgstr ""
-"Ja. De ASA Stats DAO is actief en beheert de toegang tot de treasury en de "
-"rechten. <strong>Lidmaatschap van de DAO is momenteel gesloten</strong> — "
-"het werd uitgegeven aan wie 500.000 ASASTATS stakete over een periode van 10 "
-"maanden."
+"Yes, it has been established, but it has not yet taken custody of the "
+"project: we are first testing the on-chain voting smart contract and the "
+"other prerequisites. <strong>DAO membership is currently closed</strong> — "
+"it was issued to those who staked 500,000 ASASTATS over a 10-month period."
+msgstr "Ja, de DAO is opgericht, maar heeft het beheer van het project nog niet overgenomen: eerst testen we het on-chain smart contract voor stemmingen en de andere voorwaarden. <strong>Lidmaatschap van de DAO is momenteel gesloten</strong> — het werd uitgegeven aan wie 500.000 ASASTATS stakete over een periode van 10 maanden."
 
 #: templates/faq.html:50
 msgid "Can I still become a governor?"
@@ -4273,7 +4301,10 @@ msgstr "Hoe worden abonnementen geregeld?"
 msgid ""
 "Subscriptions are managed through <strong>Subtopia smart contracts</strong> "
 "on-chain, and your wallet’s permission level is updated automatically."
-msgstr "Abonnementen worden on-chain beheerd via <strong>smart contracts van Subtopia</strong>, en het rechtenniveau van je wallet wordt automatisch bijgewerkt."
+msgstr ""
+"Abonnementen worden on-chain beheerd via <strong>smart contracts van "
+"Subtopia</strong>, en het rechtenniveau van je wallet wordt automatisch "
+"bijgewerkt."
 
 #: templates/faq.html:92
 msgid ""
@@ -4287,7 +4318,9 @@ msgstr ""
 msgid ""
 "Once you pay for a tier, your wallet’s permission level is automatically "
 "updated."
-msgstr "Zodra je voor een niveau betaalt, wordt het rechtenniveau van je wallet automatisch bijgewerkt."
+msgstr ""
+"Zodra je voor een niveau betaalt, wordt het rechtenniveau van je wallet "
+"automatisch bijgewerkt."
 
 #: templates/faq.html:95
 #, python-format
@@ -4751,11 +4784,15 @@ msgid ""
 "Empty holdings are closed; dust worth less than the 0.1 ALGO it locks goes "
 "back to the asset's creator; dust worth more is converted to ASASTATS with "
 "no router fee"
-msgstr "Lege posities worden gesloten; kleine saldi die minder waard zijn dan de 0,1 ALGO die ze vastzetten, gaan terug naar de maker van de token; saldi die meer waard zijn, worden zonder routerkosten omgezet in ASASTATS"
+msgstr ""
+"Lege posities worden gesloten; kleine saldi die minder waard zijn dan de 0,1 "
+"ALGO die ze vastzetten, gaan terug naar de maker van de token; saldi die "
+"meer waard zijn, worden zonder routerkosten omgezet in ASASTATS"
 
 #: templates/features.html:109
 msgid "You choose what counts as dust, from 0.1 to 10 ALGO (1 by default)"
-msgstr "Je kiest zelf wat als klein saldo telt, van 0,1 tot 10 ALGO (standaard 1)"
+msgstr ""
+"Je kiest zelf wat als klein saldo telt, van 0,1 tot 10 ALGO (standaard 1)"
 
 #: templates/features.html:110
 msgid ""
@@ -4799,7 +4836,9 @@ msgstr ""
 #: templates/features.html:119
 msgid ""
 "<strong>Hide everything under a value</strong> you choose, to clear out dust"
-msgstr "<strong>Verberg alles onder een waarde</strong> die je kiest, om kleine saldi op te ruimen"
+msgstr ""
+"<strong>Verberg alles onder een waarde</strong> die je kiest, om kleine "
+"saldi op te ruimen"
 
 #: templates/features.html:120
 msgid "<strong>Mask values</strong> before you share a screenshot"
@@ -4853,7 +4892,9 @@ msgstr ""
 msgid ""
 "Assets without a direct ALGO pool show \"no direct price\" instead of a "
 "routed figure; limit orders still count"
-msgstr "Tokens zonder directe ALGO-pool tonen “geen directe prijs” in plaats van een gerouteerd getal; limietorders tellen nog mee"
+msgstr ""
+"Tokens zonder directe ALGO-pool tonen “geen directe prijs” in plaats van een "
+"gerouteerd getal; limietorders tellen nog mee"
 
 #: templates/features.html:132
 msgid ""
@@ -5174,7 +5215,11 @@ msgid ""
 "farms, staking and lending. Pools, apps and the reserve are never ranked. "
 "Their tokens count for the accounts behind them, and they are listed under "
 "\"Contracts and the reserve\"."
-msgstr "Het bedrag van elke houder is het walletsaldo plus wat hij in pools, farms, staking en lending heeft. Pools, apps en de reserve worden nooit gerangschikt. Hun tokens tellen voor de accounts erachter en ze staan onder “Contracten en de reserve”."
+msgstr ""
+"Het bedrag van elke houder is het walletsaldo plus wat hij in pools, farms, "
+"staking en lending heeft. Pools, apps en de reserve worden nooit "
+"gerangschikt. Hun tokens tellen voor de accounts erachter en ze staan onder "
+"“Contracten en de reserve”."
 
 #: templates/holders.html:21
 msgid "Loading&hellip;"
@@ -5389,7 +5434,12 @@ msgid ""
 "as your email address. With Sign in with Apple you can hide your email "
 "address, and we keep the token Apple issues only to revoke it when you "
 "delete your account."
-msgstr "<b>Inloggen met Google, Apple, GitHub, Discord, Reddit of X:</b> de identificatie en de basisprofielgegevens die die dienst met ons deelt, zoals je e-mailadres. Met Inloggen met Apple kun je je e-mailadres verbergen, en de token die Apple uitgeeft bewaren we alleen om het in te trekken als je je account verwijdert."
+msgstr ""
+"<b>Inloggen met Google, Apple, GitHub, Discord, Reddit of X:</b> de "
+"identificatie en de basisprofielgegevens die die dienst met ons deelt, zoals "
+"je e-mailadres. Met Inloggen met Apple kun je je e-mailadres verbergen, en "
+"de token die Apple uitgeeft bewaren we alleen om het in te trekken als je je "
+"account verwijdert."
 
 #: templates/legal/auth_privacy.html:30
 msgid ""
@@ -5414,7 +5464,10 @@ msgid ""
 "<b>Browser notifications:</b> if you turn alerts on in a browser, the "
 "subscription your browser gives us (an address at its push service and the "
 "keys to encrypt for it), so alerts reach that browser."
-msgstr "<b>Browsermeldingen:</b> als je alerts in een browser inschakelt, de pushregistratie die je browser ons geeft (een adres bij zijn pushdienst en de sleutels om ervoor te versleutelen), zodat alerts die browser bereiken."
+msgstr ""
+"<b>Browsermeldingen:</b> als je alerts in een browser inschakelt, de "
+"pushregistratie die je browser ons geeft (een adres bij zijn pushdienst en "
+"de sleutels om ervoor te versleutelen), zodat alerts die browser bereiken."
 
 #: templates/legal/auth_privacy.html:33
 msgid ""
@@ -5654,7 +5707,11 @@ msgid ""
 "blockchain and sorts it into swaps, liquidity added and removed, deposits "
 "into and withdrawals from dApps (lending, farms, staking), rewards, NFT "
 "purchases and sales, transfers, costs and network fees."
-msgstr "%(website_name)s leest elke transactie van je adressen van de Algorand-blockchain en deelt ze in als swaps, toegevoegde en verwijderde liquiditeit, stortingen in en opnames uit dApps (lending, farms, staking), beloningen, aan- en verkopen van NFT's, transfers, kosten en netwerkkosten."
+msgstr ""
+"%(website_name)s leest elke transactie van je adressen van de Algorand-"
+"blockchain en deelt ze in als swaps, toegevoegde en verwijderde liquiditeit, "
+"stortingen in en opnames uit dApps (lending, farms, staking), beloningen, "
+"aan- en verkopen van NFT's, transfers, kosten en netwerkkosten."
 
 #: templates/methodology.html:16
 msgid ""
@@ -5662,7 +5719,11 @@ msgid ""
 "their cost basis. A transfer to any other address takes the units out at "
 "their cost; a transfer in from one brings them in at their market value on "
 "arrival."
-msgstr "Een transfer tussen de adressen van één groep verplaatst de eenheden en behoudt hun kostprijs. Een transfer naar een ander adres haalt de eenheden eruit tegen hun kostprijs; een transfer van zo'n adres brengt ze binnen tegen hun marktwaarde bij aankomst."
+msgstr ""
+"Een transfer tussen de adressen van één groep verplaatst de eenheden en "
+"behoudt hun kostprijs. Een transfer naar een ander adres haalt de eenheden "
+"eruit tegen hun kostprijs; een transfer van zo'n adres brengt ze binnen "
+"tegen hun marktwaarde bij aankomst."
 
 #: templates/methodology.html:19
 msgid "Prices"
@@ -5748,7 +5809,16 @@ msgid ""
 "NFT without an appraisal has no current price. The widget lists the holdings "
 "without a current price, the sales beyond the known history and the events "
 "without a price under \"Show the affected assets\"."
-msgstr "Als een verkoop groter is dan het bezit dat de bekende geschiedenis laat zien, realiseert het deel zonder bekende kostprijs niets; de opbrengst ervan wordt genoteerd. Een gebeurtenis zonder prijs telt als nul en markeert haar token als onvolledig. Bezit zonder huidige prijs wordt weggelaten uit waarde en ongerealiseerd. Tokens die nooit een marktprijs hadden, meestal ongevraagde tokens, tellen voor niets. Een NFT zonder schatting heeft geen huidige prijs. De widget toont het bezit zonder huidige prijs, de verkopen buiten de bekende geschiedenis en de gebeurtenissen zonder prijs onder “De betrokken tokens tonen”."
+msgstr ""
+"Als een verkoop groter is dan het bezit dat de bekende geschiedenis laat "
+"zien, realiseert het deel zonder bekende kostprijs niets; de opbrengst ervan "
+"wordt genoteerd. Een gebeurtenis zonder prijs telt als nul en markeert haar "
+"token als onvolledig. Bezit zonder huidige prijs wordt weggelaten uit waarde "
+"en ongerealiseerd. Tokens die nooit een marktprijs hadden, meestal "
+"ongevraagde tokens, tellen voor niets. Een NFT zonder schatting heeft geen "
+"huidige prijs. De widget toont het bezit zonder huidige prijs, de verkopen "
+"buiten de bekende geschiedenis en de gebeurtenissen zonder prijs onder “De "
+"betrokken tokens tonen”."
 
 #: templates/methodology.html:37
 msgid "Your own figures"
@@ -5771,7 +5841,10 @@ msgid ""
 "You can also enter a value per unit for a holding without a current price. "
 "It is used only while the asset has no market price, is marked \"set by "
 "you\", and is left out of the chart over time."
-msgstr "Je kunt ook een waarde per eenheid invullen voor bezit zonder huidige prijs. Die wordt alleen gebruikt zolang de token geen marktprijs heeft, wordt gemarkeerd als “door jou ingesteld” en blijft buiten de grafiek door de tijd."
+msgstr ""
+"Je kunt ook een waarde per eenheid invullen voor bezit zonder huidige prijs. "
+"Die wordt alleen gebruikt zolang de token geen marktprijs heeft, wordt "
+"gemarkeerd als “door jou ingesteld” en blijft buiten de grafiek door de tijd."
 
 #: templates/methodology.html:41
 msgid ""
@@ -5779,7 +5852,12 @@ msgid ""
 "back keep the cost they left with, instead of taking their market value on "
 "return. Both transfers still count as money out and in, because the widget "
 "cannot see what the units did while away."
-msgstr "Je kunt ook je andere wallets opgeven. Eenheden die je naar een ervan stuurt en later terughaalt, behouden de kostprijs waarmee ze vertrokken, in plaats van hun marktwaarde bij terugkomst. Beide transfers tellen nog steeds als geld uit en in, omdat de widget niet kan zien wat de eenheden deden terwijl ze weg waren."
+msgstr ""
+"Je kunt ook je andere wallets opgeven. Eenheden die je naar een ervan stuurt "
+"en later terughaalt, behouden de kostprijs waarmee ze vertrokken, in plaats "
+"van hun marktwaarde bij terugkomst. Beide transfers tellen nog steeds als "
+"geld uit en in, omdat de widget niet kan zien wat de eenheden deden terwijl "
+"ze weg waren."
 
 #: templates/methodology.html:42
 msgid ""
@@ -5797,7 +5875,9 @@ msgstr "Wat wordt gedecodeerd"
 msgid ""
 "Besides plain payments and asset transfers, the classifier recognizes "
 "transactions with these Algorand protocols:"
-msgstr "Naast gewone betalingen en tokentransfers herkent de classificatie transacties met deze Algorand-protocollen:"
+msgstr ""
+"Naast gewone betalingen en tokentransfers herkent de classificatie "
+"transacties met deze Algorand-protocollen:"
 
 #: templates/methodology.html:49
 msgid ""
@@ -5907,7 +5987,10 @@ msgid ""
 "<strong>This is not tax advice.</strong> Tax rules differ between countries "
 "and may require a particular cost basis method, treatment of income or of "
 "transfers; check with a tax adviser."
-msgstr "<strong>Dit is geen belastingadvies.</strong> Belastingregels verschillen per land en kunnen een bepaalde kostprijsmethode of behandeling van inkomsten of transfers vereisen; overleg met een belastingadviseur."
+msgstr ""
+"<strong>Dit is geen belastingadvies.</strong> Belastingregels verschillen "
+"per land en kunnen een bepaalde kostprijsmethode of behandeling van "
+"inkomsten of transfers vereisen; overleg met een belastingadviseur."
 
 #: templates/nft_market.html:6
 msgid ""
@@ -6181,7 +6264,8 @@ msgstr "Refresh-token kopiëren"
 
 #: templates/profile_api.html:44
 msgid "Use this one to obtain a new access token when the current one expires."
-msgstr "Gebruik deze om een nieuwe toegangstoken te krijgen als de huidige verloopt."
+msgstr ""
+"Gebruik deze om een nieuwe toegangstoken te krijgen als de huidige verloopt."
 
 #: templates/profile_api.html:50
 msgid "Access token"
@@ -6296,8 +6380,12 @@ msgid ""
 msgid_plural ""
 "You hold all %(limit)s keys your subscription allows. Revoke one to create "
 "another."
-msgstr[0] "Je hebt %(limit)s sleutel, het maximum dat je abonnement toestaat. Trek hem in om een andere aan te maken."
-msgstr[1] "Je hebt alle %(limit)s sleutels die je abonnement toestaat. Trek er een in om een andere aan te maken."
+msgstr[0] ""
+"Je hebt %(limit)s sleutel, het maximum dat je abonnement toestaat. Trek hem "
+"in om een andere aan te maken."
+msgstr[1] ""
+"Je hebt alle %(limit)s sleutels die je abonnement toestaat. Trek er een in "
+"om een andere aan te maken."
 
 #: templates/profile_api.html:142
 #, python-format
@@ -6392,7 +6480,10 @@ msgid ""
 "Authorize your public Algorand address by connecting your wallet, or with a "
 "manual 0 ALGO transaction, to receive your permission value from the ASA "
 "Stats Permission dApp."
-msgstr "Autoriseer je openbare Algorand-adres door je wallet te verbinden, of met een handmatige transactie van 0 ALGO, om je rechtenwaarde te ontvangen van de ASA Stats Permission dApp."
+msgstr ""
+"Autoriseer je openbare Algorand-adres door je wallet te verbinden, of met "
+"een handmatige transactie van 0 ALGO, om je rechtenwaarde te ontvangen van "
+"de ASA Stats Permission dApp."
 
 #: templates/profile_authorize.html:21
 msgid "Algorand/EVM address authorization"
@@ -8161,7 +8252,8 @@ msgstr "✅ Stakingopties voor elke token, op de pagina en in de gratis API"
 
 #: templates/subscriptions.html:28
 msgid "✅ Idle badge on LP tokens left unfarmed in the wallet (signed in)"
-msgstr "✅ Badge ongebruikt op LP-tokens die ongefarmd in de wallet liggen (ingelogd)"
+msgstr ""
+"✅ Badge ongebruikt op LP-tokens die ongefarmd in de wallet liggen (ingelogd)"
 
 #: templates/subscriptions.html:29
 msgid "✅ Watchlist of 10 assets (signed in)"
@@ -8802,7 +8894,12 @@ msgid ""
 "is\". ASA Stats makes no warranties, expressed or implied, and hereby "
 "disclaims and negates all other warranties or non-infringement of "
 "intellectual property or other violation of rights."
-msgstr "Het materiaal en de diensten op de website www.asastats.com worden verstrekt “zoals ze zijn”. ASA Stats geeft geen garanties, uitdrukkelijk of stilzwijgend, en wijst hierbij alle andere garanties af, waaronder garanties dat er geen inbreuk wordt gemaakt op intellectueel eigendom of andere schending van rechten."
+msgstr ""
+"Het materiaal en de diensten op de website www.asastats.com worden verstrekt "
+"“zoals ze zijn”. ASA Stats geeft geen garanties, uitdrukkelijk of "
+"stilzwijgend, en wijst hierbij alle andere garanties af, waaronder garanties "
+"dat er geen inbreuk wordt gemaakt op intellectueel eigendom of andere "
+"schending van rechten."
 
 #: templates/terms.html:21
 msgid ""
@@ -9108,7 +9205,10 @@ msgstr "Transparantierapporten van ASA Stats"
 msgid ""
 "Every transfer in and out of any pool in the pre-DAO phase is conducted by "
 "the Team and listed in the Team's monthly financial/transparency reports."
-msgstr "Elke transfer naar en uit een pool in de fase vóór de DAO wordt door het team uitgevoerd en vermeld in de maandelijkse financiële/transparantierapporten van het team."
+msgstr ""
+"Elke transfer naar en uit een pool in de fase vóór de DAO wordt door het "
+"team uitgevoerd en vermeld in de maandelijkse financiële/"
+"transparantierapporten van het team."
 
 #: templates/tokenomics.html:94
 msgid "Download ASA Stats Transparency Reports:"
@@ -9282,7 +9382,11 @@ msgid ""
 "own, and rewards, airdrops and other income that only arrive, become one row "
 "per week or month for each kind and asset. Trades and pool moves are never "
 "grouped."
-msgstr "Minder rijen voor belastingsoftware die per rij rekent: los betaalde netwerkkosten, en beloningen, airdrops en andere inkomsten die alleen binnenkomen, worden samengevoegd tot één rij per week of maand voor elke soort en token. Trades en poolbewegingen worden nooit gegroepeerd."
+msgstr ""
+"Minder rijen voor belastingsoftware die per rij rekent: los betaalde "
+"netwerkkosten, en beloningen, airdrops en andere inkomsten die alleen "
+"binnenkomen, worden samengevoegd tot één rij per week of maand voor elke "
+"soort en token. Trades en poolbewegingen worden nooit gegroepeerd."
 
 #: utils/constants/tax.py:44
 msgid ""
