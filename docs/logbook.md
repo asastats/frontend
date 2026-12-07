@@ -9281,3 +9281,19 @@ copies the cleaned values onto the instance before the view sees that the form i
 cannot reverse a name over 50 characters or outside `BUNDLENAME_REGEX`. The title and breadcrumbs showed the rejected name too.
 `form_invalid` now reloads the object from the database first; the form keeps the submitted values and its errors. Test:
 `test_core_views_bundlenameupdate_invalid_name_renders_stored_bundle` (fails with the production error without the fix).
+
+### `website/core/dao_providers/votingdapp.py` - last good value and a refresh lock in `_cached` (2026-12-07)
+
+Production 500s on `/dao/session/1/`: 10 requests on 2026-12-02 10:53:34-37 and 6 on 2026-12-05 23:33:17-18, each ending
+in `AlgodHTTPError: HTTP Error 429: Too Many Requests` from `_box_value` (the `JSONDecodeError` above it in the traceback is
+algosdk failing to parse the 429 body). The seats key (`DAO_SEATS_CACHE_SECONDS`, 600 s) reads every Permission dApp box,
+139 on testnet 750094865 that day, 16 at a time; when it expired, every request in that second (visitors plus the page's
+`?live=1` polling) found it empty and started its own 139 reads, and the node rate-limited them.
+
+Now `_cached` keeps a copy of each good value without expiry (`<key>:last`). On a miss one request takes
+`<key>:lock` (`cache.add`, 60 s) and reads; the others get the last value instead of reading too. A read that fails with
+an algod or network error (`READ_ERRORS`) returns the last value; only with no last value yet is the error raised, so the
+first read after a cache flush can still fail as before. Other exceptions are not caught. `READ_WORKERS` 16 -> 8. The last
+copy is written before the expiring key: two tests read the expiring key's timeout from the final `cache.set` call. Applies
+to every `_cached` key (round, session count, sessions, ballots, seats), so in the worst case a page shows values from the
+last successful read during a node outage rather than an error. Tests: `TestDaovotingVotingDappProviderLastValue`.

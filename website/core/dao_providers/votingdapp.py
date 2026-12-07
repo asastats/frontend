@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from algosdk.encoding import encode_address
+from algosdk.error import AlgodHTTPError, AlgodRequestError, AlgodResponseError
 from algosdk.v2client.algod import AlgodClient
 from django.conf import settings
 from django.core.cache import cache
@@ -26,7 +27,9 @@ from votingdapp.dapp.helpers import (
 from votingdapp.dapp.network import _box_value, app_global_state, session_values
 
 DOCUMENT_NAMES = ("proposal.md", "final.json", "sofar.json")
-READ_WORKERS = 16  # box reads in flight at once against the node
+READ_WORKERS = 8  # box reads in flight at once; 16 drew 429s from the node
+READ_ERRORS = (AlgodHTTPError, AlgodRequestError, AlgodResponseError, OSError)
+REFRESH_LOCK_SECONDS = 60  # one request refreshes a key; the rest get the last value
 
 
 class VotingDappProvider(DaoProvider):
@@ -62,18 +65,48 @@ class VotingDappProvider(DaoProvider):
     def _cached(self, key, read, timeout=None):
         """Return `read()`'s value, cached under a key unique to this dApp.
 
+        While one request refreshes an expired key, or if the node fails it,
+        the last good value is returned; with none yet the read error is raised.
+
         :param key: cache key suffix
         :type key: str
         :param read: function doing the network read
         :type read: callable
         :param timeout: seconds to keep it, ``DAO_CACHE_SECONDS`` when omitted
         :type timeout: int
+        :var full_key: cache key of the current value
+        :type full_key: str
+        :var last: last good value, kept without expiry
+        :type last: object
+        :var locked: whether this request took the refresh lock
+        :type locked: bool
+        :var value: the value read or found
+        :type value: object
         :return: object
         """
         full_key = f"dao:{self.network}:{self.app_id}:{key}"
         value = cache.get(full_key)
-        if value is None:
+        if value is not None:
+            return value
+
+        last_key, lock_key = f"{full_key}:last", f"{full_key}:lock"
+        last = cache.get(last_key)
+        locked = last is not None and cache.add(lock_key, 1, REFRESH_LOCK_SECONDS)
+        if last is not None and not locked:
+            return last
+
+        try:
             value = read()
+        except READ_ERRORS:
+            if last is None:
+                raise
+            return last
+        finally:
+            if locked:
+                cache.delete(lock_key)
+
+        if value is not None:
+            cache.set(last_key, value, None)
             cache.set(full_key, value, self.timeout if timeout is None else timeout)
         return value
 

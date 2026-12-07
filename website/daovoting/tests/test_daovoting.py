@@ -788,3 +788,69 @@ class TestDaovotingVotePanelViews:
         assert b'id="id-dao-sign-in"' not in Client().get("/dao/session/1/").content
         response = client.get("/dao/session/2/?live=1")
         assert b"id-dao-vote-panel" not in response.content
+
+
+class TestDaovotingVotingDappProviderLastValue:
+    @pytest.fixture
+    def module(self):
+        return pytest.importorskip("core.dao_providers.votingdapp")
+
+    @pytest.fixture
+    def provider(self, module, settings):
+        settings.DAO_NETWORK = "testnet"
+        settings.CACHES = {
+            "default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}
+        }
+        from django.core.cache import cache
+
+        cache.clear()
+        yield module.VotingDappProvider()
+        cache.clear()
+
+    def test_daovoting_votingdapp_provider_failed_read_returns_last_value(
+        self, module, provider
+    ):
+        from algosdk.error import AlgodHTTPError
+        from django.core.cache import cache
+
+        assert provider._cached("seats", lambda: {"A": 3}, 600) == {"A": 3}
+        cache.delete(f"dao:testnet:{provider.app_id}:seats")
+        failing = mock.MagicMock(side_effect=AlgodHTTPError("Too Many Requests", 429))
+        assert provider._cached("seats", failing, 600) == {"A": 3}
+        failing.assert_called_once()
+        assert cache.get(f"dao:testnet:{provider.app_id}:seats:lock") is None
+
+    def test_daovoting_votingdapp_provider_failed_first_read_raises(
+        self, module, provider
+    ):
+        from algosdk.error import AlgodHTTPError
+
+        failing = mock.MagicMock(side_effect=AlgodHTTPError("Too Many Requests", 429))
+        with pytest.raises(AlgodHTTPError):
+            provider._cached("seats", failing, 600)
+
+    def test_daovoting_votingdapp_provider_refresh_in_progress_returns_last_value(
+        self, module, provider
+    ):
+        from django.core.cache import cache
+
+        key = f"dao:testnet:{provider.app_id}:seats"
+        provider._cached("seats", lambda: {"A": 3}, 600)
+        cache.delete(key)
+        cache.add(f"{key}:lock", 1, 60)
+        read = mock.MagicMock(return_value={"A": 4})
+        assert provider._cached("seats", read, 600) == {"A": 3}
+        read.assert_not_called()
+        cache.delete(f"{key}:lock")
+        assert provider._cached("seats", read, 600) == {"A": 4}
+        assert cache.get(f"{key}:last") == {"A": 4}
+
+    def test_daovoting_votingdapp_provider_other_errors_are_not_hidden(
+        self, module, provider
+    ):
+        provider._cached("seats", lambda: {"A": 3}, 600)
+        from django.core.cache import cache
+
+        cache.delete(f"dao:testnet:{provider.app_id}:seats")
+        with pytest.raises(KeyError):
+            provider._cached("seats", mock.MagicMock(side_effect=KeyError("x")), 600)
