@@ -4344,11 +4344,11 @@ msgstr "按提供方排序；没有人付费上榜，已结束的池不列出"
 
 #: templates/features.html:64
 msgid ""
-"If we miss a pool, press <strong>Missing a pool?</strong> in the asset row "
+"If we miss a staking pool, press <strong>Missing a staking pool?</strong> in "
+"the asset row "
 "and tell us; accepted reports are eligible for community rewards"
 msgstr ""
-"如果我们漏掉了某个池，请在代币所在行点击<strong>缺少池？</strong>告诉我们；被"
-"采纳的报告可能获得社区奖励"
+"如果我们漏掉了某个质押池，请在代币所在行点击<strong>缺少质押池？</strong>告诉我们；被采纳的报告可能获得社区奖励"
 
 #: templates/features.html:65
 #, python-brace-format
@@ -6551,8 +6551,8 @@ msgstr "报告"
 
 #: templates/snippets/asas/meta.html:50
 #: templates/snippets/dynamic/asset.html:125
-msgid "Missing a pool?"
-msgstr "缺少池？"
+msgid "Missing a staking pool?"
+msgstr "缺少质押池？"
 
 #: templates/snippets/asas/meta.html:54
 #: templates/snippets/dynamic/asset.html:128

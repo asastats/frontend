@@ -116,7 +116,7 @@
         {# `staking.js` fills `data-staking-asset` on the row's first open; 0 is ALGO. #}
         <div><dt>{% translate "Staking" %}</dt><dd data-staking-asset="{{ asset.id }}">&hellip;</dd></div>
         {# Outside the filled cell; opens assetfeedback/_modal.html in #id-asset-feedback-slot. #}
-        <div><dt class="sr-only">{% translate "Report" %}</dt><dd><button type="button" class="ghost" hx-get="{% url 'asset_feedback' asset.id %}?topic=staking&amp;name={{ asset.name|urlencode }}" hx-target="#id-asset-feedback-slot" hx-swap="innerHTML">{% translate "Missing a pool?" %}</button></dd></div>
+        <div><dt class="sr-only">{% translate "Report" %}</dt><dd><button type="button" class="ghost" hx-get="{% url 'asset_feedback' asset.id %}?topic=staking&amp;name={{ asset.name|urlencode }}" hx-target="#id-asset-feedback-slot" hx-swap="innerHTML">{% translate "Missing a staking pool?" %}</button></dd></div>
         {% if asset.id == 0 %}{% if is_bundle %}{% url 'consensus' bundle|bundle_hash as consensus_url %}{% elif address %}{% url 'consensus' address.0 as consensus_url %}{% endif %}{% if consensus_url %}
         {# `consensus.js` fills `data-consensus-url` on the ALGO row's first open. #}
         <div><dt>{% translate "Consensus" %}</dt><dd data-consensus-url="{{ consensus_url }}">&hellip;</dd></div>

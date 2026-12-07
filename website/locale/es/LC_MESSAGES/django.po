@@ -4648,12 +4648,11 @@ msgstr ""
 
 #: templates/features.html:64
 msgid ""
-"If we miss a pool, press <strong>Missing a pool?</strong> in the asset row "
+"If we miss a staking pool, press <strong>Missing a staking pool?</strong> in "
+"the asset row "
 "and tell us; accepted reports are eligible for community rewards"
 msgstr ""
-"Si se nos escapa un pool, presiona <strong>¿Falta un pool?</strong> en la "
-"fila del token y avísanos; los informes aceptados pueden optar a recompensas "
-"de la comunidad"
+"Si se nos escapa un pool de staking, presiona <strong>¿Falta un pool de staking?</strong> en la fila del token y avísanos; los informes aceptados pueden optar a recompensas de la comunidad"
 
 #: templates/features.html:65
 #, python-brace-format
@@ -7060,8 +7059,8 @@ msgstr "Informar"
 
 #: templates/snippets/asas/meta.html:50
 #: templates/snippets/dynamic/asset.html:125
-msgid "Missing a pool?"
-msgstr "¿Falta un pool?"
+msgid "Missing a staking pool?"
+msgstr "¿Falta un pool de staking?"
 
 #: templates/snippets/asas/meta.html:54
 #: templates/snippets/dynamic/asset.html:128

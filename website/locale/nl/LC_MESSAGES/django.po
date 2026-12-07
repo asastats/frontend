@@ -4610,12 +4610,11 @@ msgstr ""
 
 #: templates/features.html:64
 msgid ""
-"If we miss a pool, press <strong>Missing a pool?</strong> in the asset row "
+"If we miss a staking pool, press <strong>Missing a staking pool?</strong> in "
+"the asset row "
 "and tell us; accepted reports are eligible for community rewards"
 msgstr ""
-"Missen we een pool, druk dan in de tokenrij op <strong>Mist er een pool?</"
-"strong> en laat het ons weten; geaccepteerde meldingen komen in aanmerking "
-"voor communitybeloningen"
+"Missen we een stakingpool, druk dan in de tokenrij op <strong>Mist er een stakingpool?</strong> en laat het ons weten; geaccepteerde meldingen komen in aanmerking voor communitybeloningen"
 
 #: templates/features.html:65
 #, python-brace-format
@@ -7010,8 +7009,8 @@ msgstr "Melden"
 
 #: templates/snippets/asas/meta.html:50
 #: templates/snippets/dynamic/asset.html:125
-msgid "Missing a pool?"
-msgstr "Mist er een pool?"
+msgid "Missing a staking pool?"
+msgstr "Mist er een stakingpool?"
 
 #: templates/snippets/asas/meta.html:54
 #: templates/snippets/dynamic/asset.html:128

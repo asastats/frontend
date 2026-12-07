@@ -4565,12 +4565,11 @@ msgstr ""
 
 #: templates/features.html:64
 msgid ""
-"If we miss a pool, press <strong>Missing a pool?</strong> in the asset row "
+"If we miss a staking pool, press <strong>Missing a staking pool?</strong> in "
+"the asset row "
 "and tell us; accepted reports are eligible for community rewards"
 msgstr ""
-"Jika ada pool yang terlewat, tekan <strong>Ada pool yang hilang?</strong> di "
-"baris token dan beri tahu kami; laporan yang diterima berhak atas imbalan "
-"komunitas"
+"Jika ada pool staking yang terlewat, tekan <strong>Ada pool staking yang hilang?</strong> di baris token dan beri tahu kami; laporan yang diterima berhak atas imbalan komunitas"
 
 #: templates/features.html:65
 #, python-brace-format
@@ -6956,8 +6955,8 @@ msgstr "Laporkan"
 
 #: templates/snippets/asas/meta.html:50
 #: templates/snippets/dynamic/asset.html:125
-msgid "Missing a pool?"
-msgstr "Ada pool yang hilang?"
+msgid "Missing a staking pool?"
+msgstr "Ada pool staking yang hilang?"
 
 #: templates/snippets/asas/meta.html:54
 #: templates/snippets/dynamic/asset.html:128

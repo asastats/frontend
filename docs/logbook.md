@@ -9297,3 +9297,14 @@ first read after a cache flush can still fail as before. Other exceptions are no
 copy is written before the expiring key: two tests read the expiring key's timeout from the final `cache.set` call. Applies
 to every `_cached` key (round, session count, sessions, ballots, seats), so in the worst case a page shows values from the
 last successful read during a node outage rather than an error. Tests: `TestDaovotingVotingDappProviderLastValue`.
+
+### `website/templates/snippets/asas/meta.html`, `snippets/dynamic/asset.html`, `features.html` - "Missing a staking pool?" (2026-12-07)
+
+The staking report button said "Missing a pool?". Asset feedback report 3 (2026-12-06, BLESS 2158527144) came from the
+largest holder of the Tinyman v2 BLESS/ALGO LP token (2899766040, pool created 2025-04-03), who sent the pool's link as a
+missing staking pool. Neither asset was in the not-evaluated log in the 7 days before (server check, workspace
+`asastats_work/feedback/CHECK-BLESS-2026-12-07.txt`), so the position was valued; the label read as "is your liquidity
+pool missing?". Renamed to "Missing a staking pool?" with the features.html sentence that names it, in all 14 languages,
+reusing each catalogue's staking term (de Staking-Pool, hr bazen za staking, ja ステーキング, ko 스테이킹, uk стейкінг,
+zh 质押, the others "staking"). The msgstrs were edited in place, so the next makemessages rewraps them. Unreviewed.
+Report 3 resolved as `rejected` (there is no wontfix status).

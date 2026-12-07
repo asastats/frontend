@@ -22,7 +22,7 @@ class AssetFeedbackFormTest(FunctionalTest):
         )
         summary.click()
         # Inside the opened section: every asset row also has a hidden
-        # "Missing a pool?" button to the same form (?topic=staking).
+        # "Missing a staking pool?" button to the same form (?topic=staking).
         summary.find_element(
             By.XPATH, "./ancestor::details[1]//*[contains(@hx-get, 'asset-feedback')]"
         ).click()
