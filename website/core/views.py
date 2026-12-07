@@ -1350,6 +1350,19 @@ class BundleNameUpdate(UpdateView, SingleObjectMixin):
         bundle_name = self.args[0]
         return self.request.user.profile.bundlename_by_name(bundle_name)
 
+    def form_invalid(self, form):
+        """Render the errors with the stored bundle, not the rejected input.
+
+        Model form validation already copied the rejected name onto the object,
+        and the template reverses URLs from it.
+
+        :param form: the bundle name form that failed validation
+        :type form: :class:`ProfileBundleNameForm`
+        :return: :class:`django.http.HttpResponse`
+        """
+        self.object.refresh_from_db()
+        return super().form_invalid(form)
+
     def get_success_url(self):
         """Returns url to redirect to after successful update
 

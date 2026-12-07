@@ -9271,3 +9271,13 @@ is mailed. Twice daily at 08:14 and 20:14, two minutes after the feedback mail. 
 `translation_reports` always prints its header, so `translationreportsmailcron.sh` prints only when a row follows it. Every open
 report repeats in each mail until `translation_reports --close ID`. The output has no reporter column, so no account or
 contact reaches the mailbox. `backend/scripts/gunicorn_check.sh` lists the same reports on demand.
+
+### `website/core/views.py` - `BundleNameUpdate.form_invalid` (2026-12-07)
+
+Production 500 on 2026-12-06 22:27, `POST /profile/Basic/`: `NoReverseMatch` for `bundlename_delete` with the argument
+`<58-character address>Basic`. A reader editing the bundle "Basic" submitted a name the form rejects. `ModelForm._post_clean`
+copies the cleaned values onto the instance before the view sees that the form is invalid, so `form_invalid` rendered
+`bundlename_edit.html` with the rejected name on `bundlename`, and the template's `{% url 'bundlename_delete' bundlename.name %}`
+cannot reverse a name over 50 characters or outside `BUNDLENAME_REGEX`. The title and breadcrumbs showed the rejected name too.
+`form_invalid` now reloads the object from the database first; the form keeps the submitted values and its errors. Test:
+`test_core_views_bundlenameupdate_invalid_name_renders_stored_bundle` (fails with the production error without the fix).

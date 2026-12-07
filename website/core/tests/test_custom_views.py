@@ -1600,6 +1600,26 @@ class TestDbBundleNameUpdateView(BaseUserCreatedView):
         # Check.
         assert url == reverse("bundlename_edit", args=[view.object.name])
 
+    @pytest.mark.django_db
+    def test_core_views_bundlenameupdate_invalid_name_renders_stored_bundle(
+        self, client
+    ):
+        bundlename = self.create_bundlename()
+        client.force_login(self.user)
+        rejected = TEST_ADDRESS + "Basic"
+        response = client.post(
+            reverse("bundlename_edit", args=[bundlename.name]),
+            {"name": rejected, "addresses": bundlename.addresses},
+        )
+        assert response.status_code == 200
+        assert response.context["form"].errors["name"]
+        assert response.context["bundlename"].name == bundlename.name
+        assert reverse("bundlename_delete", args=[bundlename.name]) in (
+            response.content.decode()
+        )
+        bundlename.refresh_from_db()
+        assert bundlename.name.startswith("name-")
+
 
 class TestBundleNameEditViewView:
     """Testing class for :class:`core.views.BundleNameEditView`."""
