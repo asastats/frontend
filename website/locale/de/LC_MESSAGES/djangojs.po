@@ -144,9 +144,7 @@ msgstr "Wallet-Werte sind gerade nicht verfügbar."
 msgid ""
 "Each wallet is valued on its own, so together they can differ slightly from "
 "the bundle total."
-msgstr ""
-"Jede Wallet wird für sich bewertet, daher können sie zusammen leicht von der "
-"Gruppensumme abweichen."
+msgstr "Jede Wallet wird für sich bewertet, daher können sie zusammen leicht von der Summe des Adressenbündels abweichen."
 
 #: static/js/bywallet.js:204
 msgid "Valuing the first wallet…"
@@ -359,9 +357,7 @@ msgstr "Du hast heute so viele neue Token abgefragt, wie dein Abo erlaubt."
 
 #: static/js/holders.js:21
 msgid "All your bundle slots are taken; delete a bundle to create this one."
-msgstr ""
-"Alle deine Gruppenplätze sind belegt; lösche eine Gruppe, um diese zu "
-"erstellen."
+msgstr "Alle deine Plätze für Adressenbündel sind belegt; lösche ein Adressenbündel, um dieses zu erstellen."
 
 #: static/js/holders.js:22
 msgid "The top holders are not ready yet."
@@ -424,7 +420,7 @@ msgstr "Keine Inhaber gefunden."
 #: static/js/index.js:227
 #, javascript-format
 msgid "Bundle of %s"
-msgstr "Gruppe von %s"
+msgstr "Adressenbündel von %s"
 
 #: static/js/index.js:321
 #, javascript-format

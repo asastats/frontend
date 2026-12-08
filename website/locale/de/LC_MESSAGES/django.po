@@ -100,7 +100,7 @@ msgstr "Live-Daten sind gerade nicht verfügbar; nutze die REST-API."
 
 #: api/stream.py:276 api/stream.py:281
 msgid "`page` is an address or a bundle hash."
-msgstr "`page` ist eine Adresse oder ein Gruppen-Hash."
+msgstr "`page` ist eine Adresse oder ein Adressenbündel-Hash."
 
 #: api/stream.py:301
 msgid "`limit` is a positive integer."
@@ -156,9 +156,7 @@ msgstr ""
 msgid ""
 "This bundle has %(asked)s addresses and your subscription allows %(allowed)s "
 "per request."
-msgstr ""
-"Adressen in dieser Gruppe: %(asked)s; dein Abo erlaubt %(allowed)s pro "
-"Anfrage."
+msgstr "Adressen in diesem Adressenbündel: %(asked)s; dein Abo erlaubt %(allowed)s pro Anfrage."
 
 #: api/value.py:70
 msgid "amount must be a positive whole number of base units."
@@ -1468,9 +1466,7 @@ msgstr ""
 #: templates/about.html:21
 msgid ""
 "✅ Bundle management — group and label multiple addresses with custom names"
-msgstr ""
-"✅ Gruppenverwaltung – mehrere Adressen zusammenfassen und mit eigenen Namen "
-"versehen"
+msgstr "✅ Verwaltung von Adressenbündeln – mehrere Adressen zusammenfassen und mit eigenen Namen versehen"
 
 #: templates/about.html:22
 msgid "✅ Mobile apps for iOS and Android"
@@ -1479,9 +1475,7 @@ msgstr "✅ Mobile Apps für iOS und Android"
 #: templates/about.html:23
 msgid ""
 "✅ Developer API (v2) — fetch valuations, bundle data, NFT pricing, and more"
-msgstr ""
-"✅ Entwickler-API (v2) – Bewertungen, Gruppendaten, NFT-Preise und mehr "
-"abrufen"
+msgstr "✅ Entwickler-API (v2) – Bewertungen, Daten von Adressenbündeln, NFT-Preise und mehr abrufen"
 
 #: templates/about.html:24
 msgid ""
@@ -2356,7 +2350,7 @@ msgstr "Dein Profil, deine Einstellungen und dein API-Token."
 
 #: templates/account_deletion.html:38
 msgid "Your bundle names and linked addresses."
-msgstr "Deine Gruppennamen und verknüpften Adressen."
+msgstr "Die Namen deiner Adressenbündel und verknüpfte Adressen."
 
 #: templates/account_deletion.html:39
 msgid "Your alerts and the browsers or devices registered to receive them."
@@ -2795,10 +2789,7 @@ msgid ""
 "%(name)s evaluates and presents ASA and NFT price information on the "
 "Algorand blockchain. Portfolio Tracker, API and Feature-Driven Development. "
 "Check it out."
-msgstr ""
-"%(name)s bewertet ASA- und NFT-Preise auf der Algorand-Blockchain und zeigt "
-"sie an. Portfolio-Tracker, API und Feature-Driven Development. Schau es dir "
-"an."
+msgstr "%(name)s bewertet ASA- und NFT-Preise auf der Algorand-Blockchain und zeigt sie an. Portfolio-Tracker, API und Feature-zentrierte Entwicklung. Schau es dir an."
 
 #: templates/base.html:60
 #, python-format
@@ -2908,7 +2899,7 @@ msgstr "Haftungsausschluss"
 
 #: templates/base_bundlename.html:66 templates/home.html:21
 msgid "Your bundles"
-msgstr "Deine Gruppen"
+msgstr "Deine Adressenbündel"
 
 #: templates/base_home.html:24 templates/base_profile.html:18
 msgid "Breadcrumb"
@@ -2920,11 +2911,11 @@ msgstr "Profilbereiche"
 
 #: templates/bundlename_add.html:3 templates/bundlename_add.html:6
 msgid "Add new bundle name"
-msgstr "Neuen Gruppennamen hinzufügen"
+msgstr "Neuen Namen für ein Adressenbündel hinzufügen"
 
 #: templates/bundlename_add.html:4
 msgid "Add new bundle name to your profile."
-msgstr "Füge deinem Profil einen neuen Gruppennamen hinzu."
+msgstr "Füge deinem Profil einen neuen Namen für ein Adressenbündel hinzu."
 
 #: templates/bundlename_add.html:7 templates/profile_settings.html:43
 #: templates/profile_settings.html:75 templates/profile_settings.html:100
@@ -2935,16 +2926,16 @@ msgstr "Speichern"
 
 #: templates/bundlename_add.html:9
 msgid "Add bundle"
-msgstr "Gruppe hinzufügen"
+msgstr "Adressenbündel hinzufügen"
 
 #: templates/bundlename_delete.html:4
 msgid "Delete bundle name"
-msgstr "Gruppennamen löschen"
+msgstr "Namen des Adressenbündels löschen"
 
 #: templates/bundlename_delete.html:5
 #, python-format
 msgid "%(bundle)s - delete bundle name from database."
-msgstr "%(bundle)s – Gruppennamen aus der Datenbank löschen."
+msgstr "%(bundle)s – Namen des Adressenbündels aus der Datenbank löschen."
 
 #: templates/bundlename_delete.html:13
 #, python-format
@@ -2957,10 +2948,7 @@ msgstr ""
 msgid ""
 "The addresses stay on the chain and can be looked up without this bundle. "
 "What goes is the name, the grouping, and any historic data processed for it."
-msgstr ""
-"Die Adressen bleiben auf der Chain und können ohne diese Gruppe abgerufen "
-"werden. Gelöscht werden der Name, die Gruppierung und alle dafür "
-"verarbeiteten historischen Daten."
+msgstr "Die Adressen bleiben auf der Chain und können ohne dieses Adressenbündel abgerufen werden. Gelöscht werden der Name, die Gruppierung und alle dafür verarbeiteten historischen Daten."
 
 #: templates/bundlename_delete.html:20 templates/bundlename_delete.html:24
 msgid "Delete"
@@ -2969,7 +2957,7 @@ msgstr "Löschen"
 #: templates/bundlename_edit.html:5
 #, python-format
 msgid "%(bundle)s - edit bundle name and related addresses."
-msgstr "%(bundle)s – Gruppennamen und zugehörige Adressen bearbeiten."
+msgstr "%(bundle)s – Namen des Adressenbündels und zugehörige Adressen bearbeiten."
 
 #: templates/bundlename_edit.html:17 templates/home.html:91
 msgid "Created"
@@ -2983,13 +2971,11 @@ msgstr "Geändert"
 msgid ""
 "Deleting a bundle removes the name and the grouping. The addresses stay on "
 "the chain and can be looked up without it."
-msgstr ""
-"Beim Löschen einer Gruppe werden der Name und die Gruppierung entfernt. Die "
-"Adressen bleiben auf der Chain und können ohne sie abgerufen werden."
+msgstr "Beim Löschen eines Adressenbündels werden der Name und die Gruppierung entfernt. Die Adressen bleiben auf der Chain und können ohne es abgerufen werden."
 
 #: templates/bundlename_edit.html:33
 msgid "Delete bundle"
-msgstr "Gruppe löschen"
+msgstr "Adressenbündel löschen"
 
 #: templates/bundlename_edit.html:37 templates/profile.html:135
 msgid "Update"
@@ -3683,11 +3669,7 @@ msgid ""
 "href=\"%(url1)s\">subscribers</a> from Asastatser up and for DAO governors.</"
 "strong> Your portfolio's value is the usual choice, but an address or "
 "bundle's assets, NFTs and positions are there too."
-msgstr ""
-"<strong>Alles aus der ASA Stats API, für <a class=\"link\" "
-"href=\"%(url1)s\">Abonnenten</a> ab Asastatser und für DAO-Governors.</"
-"strong> Meist ist es der Wert deines Portfolios, aber auch die Token, NFTs "
-"und Positionen einer Adresse oder Gruppe sind abrufbar."
+msgstr "<strong>Alles aus der ASA Stats API, für <a class=\"link\" href=\"%(url1)s\">Abonnenten</a> ab Asastatser und für DAO-Governors.</strong> Meist ist es der Wert deines Portfolios, aber auch die Token, NFTs und Positionen einer Adresse oder eines Adressenbündels sind abrufbar."
 
 #: templates/desk_display.html:32
 msgid "The current price"
@@ -3763,10 +3745,7 @@ msgstr "Der Wert deines Portfolios"
 msgid ""
 "Ask for an address, a bundle or an NFD name. The values sit in <code>total</"
 "code>: <code>total</code> in ALGO and <code>totalusdc</code> in USDC:"
-msgstr ""
-"Frag eine Adresse, eine Gruppe oder einen NFD-Namen ab. Die Werte stehen in "
-"<code>total</code>: <code>total</code> in ALGO und <code>totalusdc</code> in "
-"USDC:"
+msgstr "Frag eine Adresse, ein Adressenbündel oder einen NFD-Namen ab. Die Werte stehen in <code>total</code>: <code>total</code> in ALGO und <code>totalusdc</code> in USDC:"
 
 #: templates/desk_display.html:50
 msgid "https://www.asastats.com/api/v2/yourname.algo/"
@@ -4128,18 +4107,14 @@ msgstr ""
 
 #: templates/faq.html:27
 msgid "What are “bundles”?"
-msgstr "Was sind „Gruppen“?"
+msgstr "Was sind „Adressenbündel“?"
 
 #: templates/faq.html:28
 msgid ""
 "Bundles let you <strong>group multiple addresses</strong> into one portfolio "
 "view. You can create and name bundles (e.g. “My Wallets”, “NFT Treasury”) "
 "and track them as one unit. Bundle limits depend on your subscription tier."
-msgstr ""
-"Mit Gruppen kannst du <strong>mehrere Adressen zu einer Portfolioansicht "
-"zusammenfassen</strong>. Du kannst Gruppen erstellen und benennen (z. B. "
-"„Meine Wallets“, „NFT-Schatzkammer“) und sie als Einheit verfolgen. Die "
-"Anzahl der Gruppen hängt von deiner Abo-Stufe ab."
+msgstr "Mit Adressenbündeln kannst du <strong>mehrere Adressen zu einer Portfolioansicht zusammenfassen</strong>. Du kannst Adressenbündel erstellen und benennen (z. B. „Meine Wallets“, „NFT-Schatzkammer“) und sie als Einheit verfolgen. Die Anzahl der Adressenbündel hängt von deiner Abo-Stufe ab."
 
 #: templates/faq.html:33
 msgid "Token Holders"
@@ -4195,13 +4170,7 @@ msgid ""
 "rel=\"noopener\" title=\"Read the Medium article\">New DAO Seat Model</a>, "
 "new seats can only be created via DAO vote. You can still access full "
 "functionality by subscribing to the <strong>Cluster tier</strong>."
-msgstr ""
-"Derzeit nicht. Nach dem <a href=\"https://medium.com/@asastats/dao-"
-"subscription-and-governance-staking-updates-c2d3244f4c03\" target=\"_blank\" "
-"rel=\"noopener\" title=\"Read the Medium article\">neuen DAO-Sitzmodell</a> "
-"können neue Sitze nur per DAO-Abstimmung geschaffen werden. Den vollen "
-"Funktionsumfang erhältst du trotzdem mit einem Abo der <strong>Stufe "
-"Cluster</strong>."
+msgstr "Derzeit nicht. Nach dem <a href=\"https://medium.com/@asastats/dao-subscription-and-governance-staking-updates-c2d3244f4c03\" target=\"_blank\" rel=\"noopener\" title=\"Read the Medium article\">neuen DAO-Sitzmodell</a> können neue Sitze nur per DAO-Abstimmung geschaffen werden. Den vollen Funktionsumfang erhältst du trotzdem mit einem Abo der <strong>Nutzerstufe Cluster</strong>."
 
 #: templates/faq.html:55
 msgid "Where can I buy ASASTATS?"
@@ -4230,9 +4199,7 @@ msgstr "Gibt es eine API?"
 msgid ""
 "Yes. ASA Stats provides a robust v2 <strong>API</strong> for querying ASA/"
 "NFT valuations, wallet holdings, and bundle data."
-msgstr ""
-"Ja. ASA Stats bietet eine robuste <strong>API</strong> v2 zum Abfragen von "
-"ASA-/NFT-Bewertungen, Wallet-Beständen und Gruppendaten."
+msgstr "Ja. ASA Stats bietet eine robuste <strong>API</strong> v2 zum Abfragen von ASA-/NFT-Bewertungen, Wallet-Beständen und Daten von Adressenbündeln."
 
 #: templates/faq.html:67
 #, python-format
@@ -4277,9 +4244,7 @@ msgstr "Wie bekomme ich einen API-Schlüssel?"
 msgid ""
 "Subscribe at the <strong>Asastatser tier</strong> or higher, or become a DAO "
 "governor."
-msgstr ""
-"Schließ ein Abo ab der <strong>Stufe Asastatser</strong> ab oder werde DAO-"
-"Governor."
+msgstr "Schließ ein Abo ab der <strong>Nutzerstufe Asastatser</strong> ab oder werde DAO-Governor."
 
 #: templates/faq.html:76
 msgid ""
@@ -4298,11 +4263,7 @@ msgid ""
 "Yes. <strong>Professional</strong> and <strong>Cluster</strong> tier users "
 "can create and submit custom widgets to integrate into ASA Stats. Approved "
 "widgets may be listed and rewarded via DAO grants or community incentives."
-msgstr ""
-"Ja. Nutzer der Stufen <strong>Professional</strong> und <strong>Cluster</"
-"strong> können eigene Widgets erstellen und zur Integration in ASA Stats "
-"einreichen. Genehmigte Widgets können gelistet und über DAO-Förderungen oder "
-"Community-Anreize belohnt werden."
+msgstr "Ja. Nutzer der Nutzerstufen <strong>Professional</strong> und <strong>Cluster</strong> können eigene Widgets erstellen und zur Integration in ASA Stats einreichen. Genehmigte Widgets können gelistet und über DAO-Förderungen oder Community-Anreize belohnt werden."
 
 #: templates/faq.html:85
 msgid "Subscriptions & Access"
@@ -4333,9 +4294,7 @@ msgstr ""
 msgid ""
 "Once you pay for a tier, your wallet’s permission level is automatically "
 "updated."
-msgstr ""
-"Sobald du für eine Stufe bezahlst, wird die Berechtigungsstufe deiner Wallet "
-"automatisch aktualisiert."
+msgstr "Sobald du für eine Nutzerstufe bezahlst, wird die Berechtigungsstufe deiner Wallet automatisch aktualisiert."
 
 #: templates/faq.html:95
 #, python-format
@@ -4350,15 +4309,13 @@ msgstr ""
 
 #: templates/faq.html:99
 msgid "Can I upgrade or cancel my subscription?"
-msgstr "Kann ich in eine höhere Stufe wechseln oder mein Abo kündigen?"
+msgstr "Kann ich in eine höhere Nutzerstufe wechseln oder mein Abo kündigen?"
 
 #: templates/faq.html:100
 msgid ""
 "Yes. Subscriptions are month-to-month. Cancel or upgrade anytime by stopping "
 "payment or selecting a higher tier."
-msgstr ""
-"Ja. Abos laufen monatlich. Du kannst jederzeit kündigen, indem du die "
-"Zahlung einstellst, oder in eine höhere Stufe wechseln."
+msgstr "Ja. Abos laufen monatlich. Du kannst jederzeit kündigen, indem du die Zahlung einstellst, oder in eine höhere Nutzerstufe wechseln."
 
 #: templates/faq.html:104
 msgid "I’m stuck or found a bug. What should I do?"
@@ -4461,7 +4418,7 @@ msgstr "<strong>Wallets, Liquiditätspools, Mittel im Staking</strong> und ander
 
 #: templates/features.html:23
 msgid "User Bundles"
-msgstr "Nutzergruppen"
+msgstr "Adressenbündel"
 
 #: templates/features.html:26
 msgid ""
@@ -4473,7 +4430,7 @@ msgstr ""
 
 #: templates/features.html:27
 msgid "Up to 38 bundles on the Cluster tier; free users always get 3"
-msgstr "Bis zu 38 Gruppen in der Stufe Cluster; Nutzer ohne Abo haben immer 3"
+msgstr "Bis zu 38 Adressenbündel in der Nutzerstufe Cluster; Nutzer ohne Abo haben immer 3"
 
 #: templates/features.html:30
 msgid "Real-Time ASA & NFT Valuation"
@@ -4671,9 +4628,7 @@ msgstr ""
 msgid ""
 "On your profile's <strong>Watchlist</strong> tab, and under the assets on "
 "every address and bundle page"
-msgstr ""
-"Im Tab <strong>Watchlist</strong> deines Profils und unter den Token auf "
-"jeder Adress- und Gruppenseite"
+msgstr "Im Tab <strong>Watchlist</strong> deines Profils und unter den Token auf jeder Seite einer Adresse oder eines Adressenbündels"
 
 #: templates/features.html:81
 msgid ""
@@ -4699,9 +4654,7 @@ msgstr "App-Opt-ins"
 msgid ""
 "Under the watchlist on address and bundle pages: <strong>every app each "
 "address is opted in to</strong>, with the ALGO its opt-in locks"
-msgstr ""
-"Unter der Watchlist auf Adress- und Gruppenseiten: <strong>jede App, für die "
-"eine Adresse ein Opt-in hat</strong>, mit den ALGO, die das Opt-in bindet"
+msgstr "Unter der Watchlist auf den Seiten von Adressen und Adressenbündeln: <strong>jede App, für die eine Adresse ein Opt-in hat</strong>, mit den ALGO, die das Opt-in bindet"
 
 #: templates/features.html:89
 msgid ""
@@ -4754,9 +4707,7 @@ msgstr "Der Link <strong>Staker</strong> neben einer Staking-App in dieser Liste
 msgid ""
 "<strong>Create a bundle from the top holders</strong> in one click, up to "
 "your bundle size"
-msgstr ""
-"<strong>Mit einem Klick eine Gruppe aus den größten Inhabern erstellen</"
-"strong>, bis zu deiner Gruppengröße"
+msgstr "<strong>Mit einem Klick ein Adressenbündel aus den größten Inhabern erstellen</strong>, bis zur Größe deiner Adressenbündel"
 
 #: templates/features.html:101
 msgid ""
@@ -4826,10 +4777,7 @@ msgstr "Anzeigeoptionen"
 msgid ""
 "<strong>Hide an asset</strong> once and it stays hidden on every address and "
 "bundle; hidden assets still count in the total and the charts"
-msgstr ""
-"<strong>Blende einen Token einmal aus</strong>, und er bleibt auf jeder "
-"Adresse und Gruppe ausgeblendet; ausgeblendete Token zählen trotzdem zur "
-"Summe und zu den Diagrammen"
+msgstr "<strong>Blende einen Token einmal aus</strong>, und er bleibt auf jeder Adresse und jedem Adressenbündel ausgeblendet; ausgeblendete Token zählen trotzdem zur Summe und zu den Diagrammen"
 
 #: templates/features.html:119
 msgid ""
@@ -4918,10 +4866,7 @@ msgstr "Nach Wallet"
 msgid ""
 "On a bundle, a <strong>donut of each wallet's value</strong>, beside the "
 "other charts; cross a wallet out to take it off the total"
-msgstr ""
-"In einer Gruppe ein <strong>Ringdiagramm mit dem Wert jeder Wallet</strong> "
-"neben den anderen Diagrammen; streiche eine Wallet durch, um sie aus der "
-"Summe zu nehmen"
+msgstr "In einem Adressenbündel ein <strong>Ringdiagramm mit dem Wert jeder Wallet</strong> neben den anderen Diagrammen; streiche eine Wallet durch, um sie aus der Summe zu nehmen"
 
 #: templates/features.html:140
 msgid "Each wallet is valued on its own"
@@ -4947,9 +4892,7 @@ msgstr "NFD-Namen"
 msgid ""
 "Each address's <strong>primary NFD</strong> beside it, on address and bundle "
 "pages; press a name to copy it"
-msgstr ""
-"Die <strong>primäre NFD</strong> jeder Adresse daneben, auf Adress- und "
-"Gruppenseiten; klicke auf einen Namen, um ihn zu kopieren"
+msgstr "Die <strong>primäre NFD</strong> jeder Adresse daneben, auf den Seiten von Adressen und Adressenbündeln; klicke auf einen Namen, um ihn zu kopieren"
 
 #: templates/features.html:149
 msgid "Only NFDs the address is verified for are shown"
@@ -5015,11 +4958,7 @@ msgid ""
 "hours on any address</strong>, plus 30 minutes a week. <strong>Asastatser "
 "and above are unlimited</strong>, across 1, 5 or 20 addresses depending on "
 "tier."
-msgstr ""
-"Kostenlose Konten erhalten <strong>2 Stunden für jede verbundene Adresse</"
-"strong>, plus 15 Minuten pro Woche. Intro erhöht das auf <strong>4 Stunden "
-"für jede Adresse</strong>, plus 30 Minuten pro Woche. <strong>Ab Asastatser "
-"unbegrenzt</strong>, für 1, 5 oder 20 Adressen je nach Stufe."
+msgstr "Kostenlose Konten erhalten <strong>2 Stunden für jede verbundene Adresse</strong>, plus 15 Minuten pro Woche. Intro erhöht das auf <strong>4 Stunden für jede Adresse</strong>, plus 30 Minuten pro Woche. <strong>Ab Asastatser unbegrenzt</strong>, für 1, 5 oder 20 Adressen je nach Nutzerstufe."
 
 #: templates/features.html:172
 msgid "Notices"
@@ -5035,7 +4974,7 @@ msgstr ""
 
 #: templates/features.html:176
 msgid "Notices meant for governors or for a tier show only to them"
-msgstr "Hinweise für Governors oder für eine Stufe sehen nur diese"
+msgstr "Hinweise für Governors oder für eine Nutzerstufe sehen nur diese"
 
 #: templates/features.html:177
 msgid "Dismiss a notice and it stays gone in that browser"
@@ -5061,9 +5000,7 @@ msgstr "Dieselbe Bewertungs-Engine wie auf der Website"
 msgid ""
 "Query bundles, addresses, and NFTs via REST API (JSON/XML/YAML), with values "
 "in ALGO, USD or EUR"
-msgstr ""
-"Gruppen, Adressen und NFTs über die REST-API abfragen (JSON/XML/YAML), mit "
-"Werten in ALGO, USD oder EUR"
+msgstr "Adressenbündel, Adressen und NFTs über die REST-API abfragen (JSON/XML/YAML), mit Werten in ALGO, USD oder EUR"
 
 #: templates/features.html:186
 msgid ""
@@ -5080,10 +5017,7 @@ msgid ""
 "WebSocket API: follow an address or bundle and get each change as it is "
 "valued, block by block. <strong>Professional</strong> 3 connections, "
 "<strong>Cluster</strong> 20"
-msgstr ""
-"WebSocket-API: Folge einer Adresse oder Gruppe und erhalte jede Änderung, "
-"sobald sie bewertet ist, Block für Block. <strong>Professional</strong> 3 "
-"Verbindungen, <strong>Cluster</strong> 20"
+msgstr "WebSocket-API: Folge einer Adresse oder einem Adressenbündel und erhalte jede Änderung, sobald sie bewertet ist, Block für Block. <strong>Professional</strong> 3 Verbindungen, <strong>Cluster</strong> 20"
 
 #: templates/features.html:188
 msgid "Available to <strong>Asastatser+ tiers</strong> and all DAO governors"
@@ -5096,7 +5030,7 @@ msgstr "CSV-Export"
 
 #: templates/features.html:194
 msgid "Export transactions by address, wallet group, or bundle"
-msgstr "Transaktionen nach Adresse, Wallet-Gruppe oder Gruppe exportieren"
+msgstr "Transaktionen nach Adresse, Wallet-Gruppe oder Adressenbündel exportieren"
 
 #: templates/features.html:195
 msgid "Filter by asset type, protocol, or value threshold"
@@ -5138,11 +5072,11 @@ msgstr "Wird mit neuen Listings und Verkäufen neu trainiert"
 
 #: templates/features.html:214
 msgid "Bundle Sharing (Public URLs)"
-msgstr "Gruppen teilen (öffentliche URLs)"
+msgstr "Adressenbündel teilen (öffentliche URLs)"
 
 #: templates/features.html:217
 msgid "Reserve public URLs for bundles"
-msgstr "Öffentliche URLs für Gruppen reservieren"
+msgstr "Öffentliche URLs für Adressenbündel reservieren"
 
 #: templates/features.html:218
 msgid "A public view shows live value, allocation and asset labels"
@@ -5227,7 +5161,7 @@ msgstr "Größte Inhaber finden"
 
 #: templates/holders.html:24
 msgid "Create a bundle from the top holders"
-msgstr "Gruppe aus den größten Inhabern erstellen"
+msgstr "Adressenbündel aus den größten Inhabern erstellen"
 
 #: templates/holders.html:29 templates/snippets/asas/meta.html:39
 #: templates/snippets/dynamic/asset.html:120
@@ -5277,9 +5211,7 @@ msgstr "Startseite"
 msgid ""
 "This is your home page of the %(url)s website and all of your bundle names "
 "are listed here."
-msgstr ""
-"Das ist deine Startseite auf der %(url)s-Website, hier sind alle deine "
-"Gruppennamen aufgelistet."
+msgstr "Das ist deine Startseite auf der %(url)s-Website, hier sind alle deine Adressenbündelnamen aufgelistet."
 
 #: templates/home.html:48
 msgid "Open profile →"
@@ -5297,7 +5229,7 @@ msgstr ""
 
 #: templates/home.html:61
 msgid "Bundles"
-msgstr "Gruppen"
+msgstr "Adressenbündel"
 
 #: templates/home.html:78 templates/snippets/dynamic/toolbar.html:38
 msgid "Sort"
@@ -5309,7 +5241,7 @@ msgstr "Name"
 
 #: templates/home.html:100
 msgid "Filter bundles by name or address"
-msgstr "Gruppen nach Name oder Adresse filtern"
+msgstr "Adressenbündel nach Name oder Adresse filtern"
 
 #: templates/home.html:101
 msgid "Filter by name or address"
@@ -5321,7 +5253,7 @@ msgstr "Absteigend"
 
 #: templates/home.html:119 templates/sitemap.html:67
 msgid "Add bundle name"
-msgstr "Gruppennamen hinzufügen"
+msgstr "Namen für ein Adressenbündel hinzufügen"
 
 #: templates/index.html:52
 msgid "Click to expand"
@@ -5349,15 +5281,15 @@ msgstr "Verfolgen"
 
 #: templates/index.html:102 templates/snippets/taxprocessing.html:15
 msgid "Evaluate bundle"
-msgstr "Gruppe bewerten"
+msgstr "Adressenbündel bewerten"
 
 #: templates/index.html:108
 msgid "Public bundle"
-msgstr "Öffentliche Gruppe"
+msgstr "Öffentliches Adressenbündel"
 
 #: templates/index.html:110
 msgid "Process and show bundle's historic data"
-msgstr "Historische Daten der Gruppe verarbeiten und anzeigen"
+msgstr "Historische Daten des Adressenbündels verarbeiten und anzeigen"
 
 #: templates/legal/auth_privacy.html:6
 msgid "Privacy policy - ASA Stats"
@@ -5412,9 +5344,7 @@ msgstr "Was wir erheben und warum"
 msgid ""
 "<b>Without an account:</b> the Algorand addresses and bundles you look up, "
 "so we can show them."
-msgstr ""
-"<b>Ohne Konto:</b> die Algorand-Adressen und Gruppen, die du abrufst, damit "
-"wir sie anzeigen können."
+msgstr "<b>Ohne Konto:</b> die Algorand-Adressen und Adressenbündel, die du abrufst, damit wir sie anzeigen können."
 
 #: templates/legal/auth_privacy.html:28
 msgid ""
@@ -5453,10 +5383,7 @@ msgstr ""
 msgid ""
 "<b>What you save:</b> bundle names and their addresses, settings, alert "
 "rules, and the profit and loss settings and figures you enter."
-msgstr ""
-"<b>Was du speicherst:</b> Gruppennamen und ihre Adressen, Einstellungen, "
-"Benachrichtigungsregeln sowie die Einstellungen und Werte zu Gewinn und "
-"Verlust, die du eingibst."
+msgstr "<b>Was du speicherst:</b> Namen von Adressenbündeln und ihre Adressen, Einstellungen, Benachrichtigungsregeln sowie die Einstellungen und Werte zu Gewinn und Verlust, die du eingibst."
 
 #: templates/legal/auth_privacy.html:32
 msgid ""
@@ -5722,11 +5649,7 @@ msgid ""
 "their cost basis. A transfer to any other address takes the units out at "
 "their cost; a transfer in from one brings them in at their market value on "
 "arrival."
-msgstr ""
-"Eine Übertragung zwischen Adressen derselben Gruppe verschiebt die Einheiten "
-"und behält ihren Einstandswert. Eine Übertragung an jede andere Adresse "
-"nimmt die Einheiten zu ihrem Einstandswert aus dem Bestand; eine Übertragung "
-"von einer solchen Adresse nimmt sie zu ihrem Marktwert bei Eingang auf."
+msgstr "Eine Übertragung zwischen Adressen desselben Adressenbündels verschiebt die Einheiten und behält ihren Einstandswert. Eine Übertragung an jede andere Adresse nimmt die Einheiten zu ihrem Einstandswert aus dem Bestand; eine Übertragung von einer solchen Adresse nimmt sie zu ihrem Marktwert bei Eingang auf."
 
 #: templates/methodology.html:19
 msgid "Prices"
@@ -5762,11 +5685,7 @@ msgid ""
 "the lowest price your addresses list it for. The chart over time has no NFT "
 "values and leaves them out. Professional and higher tiers can leave NFTs out "
 "of the totals altogether."
-msgstr ""
-"Ein NFT ohne Pool wird mit seiner Schätzung durch %(website_name)s bewertet, "
-"höchstens mit dem niedrigsten Preis, zu dem deine Adressen es anbieten. Das "
-"Diagramm im Zeitverlauf hat keine NFT-Werte und lässt sie weg. Ab der Stufe "
-"Professional können NFTs ganz aus den Summen genommen werden."
+msgstr "Ein NFT ohne Pool wird mit seiner Schätzung durch %(website_name)s bewertet, höchstens mit dem niedrigsten Preis, zu dem deine Adressen es anbieten. Das Diagramm im Zeitverlauf hat keine NFT-Werte und lässt sie weg. Ab der Nutzerstufe Professional können NFTs ganz aus den Summen genommen werden."
 
 #: templates/methodology.html:26
 msgid "Cost basis"
@@ -5778,12 +5697,7 @@ msgid ""
 "held at that moment. With FIFO the oldest units held leave first, with LIFO "
 "the newest, and with HIFO those that cost the most per unit. Average cost is "
 "the default; FIFO, LIFO and HIFO are available on the Cluster tier."
-msgstr ""
-"Beim Durchschnittskostenverfahren tragen abgehende Einheiten eines Tokens "
-"die durchschnittlichen Kosten der in diesem Moment gehaltenen Einheiten. Bei "
-"FIFO gehen die ältesten gehaltenen Einheiten zuerst, bei LIFO die neuesten "
-"und bei HIFO die mit den höchsten Kosten pro Einheit. Durchschnittskosten "
-"sind der Standard; FIFO, LIFO und HIFO gibt es in der Stufe Cluster."
+msgstr "Beim Durchschnittskostenverfahren tragen abgehende Einheiten eines Tokens die durchschnittlichen Kosten der in diesem Moment gehaltenen Einheiten. Bei FIFO gehen die ältesten gehaltenen Einheiten zuerst, bei LIFO die neuesten und bei HIFO die mit den höchsten Kosten pro Einheit. Durchschnittskosten sind der Standard; FIFO, LIFO und HIFO gibt es in der Nutzerstufe Cluster."
 
 #: templates/methodology.html:29
 msgid ""
@@ -5833,11 +5747,7 @@ msgid ""
 "from outside your addresses, for example an asset bought on an exchange and "
 "withdrawn. That price becomes the deposit's cost in place of its market "
 "value on arrival."
-msgstr ""
-"Ab der Stufe Asastatser kannst du eingeben, was du für eine Einzahlung von "
-"außerhalb deiner Adressen bezahlt hast, etwa für einen an einer Börse "
-"gekauften und abgehobenen Token. Dieser Preis wird statt des Marktwerts bei "
-"Eingang zu den Kosten der Einzahlung."
+msgstr "Ab der Nutzerstufe Asastatser kannst du eingeben, was du für eine Einzahlung von außerhalb deiner Adressen bezahlt hast, etwa für einen an einer Börse gekauften und abgehobenen Token. Dieser Preis wird statt des Marktwerts bei Eingang zu den Kosten der Einzahlung."
 
 #: templates/methodology.html:40
 msgid ""
@@ -6167,17 +6077,15 @@ msgstr "Profilkonto von %(profile)s"
 #: templates/profile_account.html:33 templates/profile_api.html:23
 #: templates/profile_settings.html:386
 msgid "Active tier"
-msgstr "Aktive Stufe"
+msgstr "Aktive Nutzerstufe"
 
 #: templates/profile_account.html:37
 msgid "Your tier follows the ASA Stats token held by your authorized address."
-msgstr ""
-"Deine Stufe richtet sich nach den ASA-Stats-Token, die deine autorisierte "
-"Adresse hält."
+msgstr "Deine Nutzerstufe richtet sich nach den ASA-Stats-Token, die deine autorisierte Adresse hält."
 
 #: templates/profile_account.html:38
 msgid "See what each tier includes"
-msgstr "Was jede Stufe enthält"
+msgstr "Was jede Nutzerstufe enthält"
 
 #: templates/profile_account.html:55
 msgid ""
@@ -6462,7 +6370,7 @@ msgstr "Professional"
 
 #: templates/profile_appearance.html:126
 msgid "Choosing a typeface is available from the Professional tier"
-msgstr "Die Auswahl einer Schrift ist ab der Stufe Professional verfügbar"
+msgstr "Die Auswahl einer Schrift ist ab der Nutzerstufe Professional verfügbar"
 
 #: templates/profile_appearance.html:137
 #, python-format
@@ -6505,11 +6413,7 @@ msgid ""
 "Permission dApp reads your token holding and sets your tier. Connect the "
 "wallet below, or use the manual transaction if your wallet cannot connect "
 "here."
-msgstr ""
-"Die Autorisierung beweist, dass die Adresse dir gehört. Danach liest die ASA "
-"Stats Permission dApp deinen Token-Bestand und legt deine Stufe fest. "
-"Verbinde unten die Wallet oder nutze die manuelle Transaktion, falls sich "
-"deine Wallet hier nicht verbinden lässt."
+msgstr "Die Autorisierung beweist, dass die Adresse dir gehört. Danach liest die ASA Stats Permission dApp deinen Token-Bestand und legt deine Nutzerstufe fest. Verbinde unten die Wallet oder nutze die manuelle Transaktion, falls sich deine Wallet hier nicht verbinden lässt."
 
 #: templates/profile_authorize.html:50
 msgid "Connect a wallet"
@@ -6668,11 +6572,11 @@ msgstr "Nur direkte ALGO-Pools"
 
 #: templates/profile_settings.html:131 templates/profile_settings.html:243
 msgid "Available from the Asastatser tier"
-msgstr "Ab der Stufe Asastatser verfügbar"
+msgstr "Ab der Nutzerstufe Asastatser verfügbar"
 
 #: templates/profile_settings.html:131 templates/profile_settings.html:243
 msgid "Available from the Asastatser tier — open subscriptions"
-msgstr "Ab der Stufe Asastatser verfügbar – Abos öffnen"
+msgstr "Ab der Nutzerstufe Asastatser verfügbar – Abos öffnen"
 
 #: templates/profile_settings.html:137 templates/profile_settings.html:249
 #: templates/profile_settings.html:376 templates/subscriptions.html:103
@@ -6684,15 +6588,13 @@ msgstr "Asastatser"
 msgid ""
 "Choosing the price source is available from the <span class=\"text-"
 "primary\">%(tier)s</span> tier."
-msgstr ""
-"Die Auswahl der Preisquelle ist ab der Stufe <span class=\"text-"
-"primary\">%(tier)s</span> verfügbar."
+msgstr "Die Auswahl der Preisquelle ist ab der Nutzerstufe <span class=\"text-primary\">%(tier)s</span> verfügbar."
 
 #: templates/profile_settings.html:137 templates/profile_settings.html:180
 #: templates/profile_settings.html:249 templates/profile_settings.html:307
 #: templates/profile_settings.html:376
 msgid "Tap to upgrade."
-msgstr "Tippe, um die Stufe zu wechseln."
+msgstr "Tippe, um die Nutzerstufe zu wechseln."
 
 #: templates/profile_settings.html:149
 msgid "The blockchain explorer used for address, asset, and transaction links."
@@ -6700,11 +6602,11 @@ msgstr "Der Block-Explorer für Links zu Adressen, Token und Transaktionen."
 
 #: templates/profile_settings.html:175 templates/profile_settings.html:302
 msgid "Available from the Intro tier"
-msgstr "Ab der Stufe Intro verfügbar"
+msgstr "Ab der Nutzerstufe Intro verfügbar"
 
 #: templates/profile_settings.html:175 templates/profile_settings.html:302
 msgid "Available from the Intro tier — open subscriptions"
-msgstr "Ab der Stufe Intro verfügbar – Abos öffnen"
+msgstr "Ab der Nutzerstufe Intro verfügbar – Abos öffnen"
 
 #: templates/profile_settings.html:178
 msgid "Allo"
@@ -6720,9 +6622,7 @@ msgstr "Intro"
 msgid ""
 "Choosing an explorer is available from the <span class=\"text-"
 "primary\">%(tier)s</span> tier."
-msgstr ""
-"Die Auswahl eines Explorers ist ab der Stufe <span class=\"text-"
-"primary\">%(tier)s</span> verfügbar."
+msgstr "Die Auswahl eines Explorers ist ab der Nutzerstufe <span class=\"text-primary\">%(tier)s</span> verfügbar."
 
 #: templates/profile_settings.html:189
 msgid "Real-time refresh"
@@ -6794,9 +6694,7 @@ msgstr ""
 msgid ""
 "Real-time refresh is available from the <span class=\"text-"
 "primary\">%(tier)s</span> tier."
-msgstr ""
-"Echtzeit-Aktualisierung ist ab der Stufe <span class=\"text-"
-"primary\">%(tier)s</span> verfügbar."
+msgstr "Echtzeit-Aktualisierung ist ab der Nutzerstufe <span class=\"text-primary\">%(tier)s</span> verfügbar."
 
 #: templates/profile_settings.html:261
 msgid "How an address page arranges what it shows you."
@@ -6806,13 +6704,12 @@ msgstr "Wie eine Adressseite anordnet, was sie dir zeigt."
 #, python-format
 msgid ""
 "%(name)s &mdash; from the <span class=\"text-primary\">%(tier)s</span> tier"
-msgstr ""
-"%(name)s &mdash; ab der Stufe <span class=\"text-primary\">%(tier)s</span>"
+msgstr "%(name)s &mdash; ab der Nutzerstufe <span class=\"text-primary\">%(tier)s</span>"
 
 #: templates/profile_settings.html:295
 #, python-format
 msgid "Available from the %(tier)s tier — open subscriptions"
-msgstr "Ab der Stufe %(tier)s verfügbar – Abos öffnen"
+msgstr "Ab der Nutzerstufe %(tier)s verfügbar – Abos öffnen"
 
 #: templates/profile_settings.html:305 utils/constants/core.py:250
 msgid "Classic"
@@ -6823,9 +6720,7 @@ msgstr "Klassisch"
 msgid ""
 "Choosing a layout is available from the <span class=\"text-"
 "primary\">%(tier)s</span> tier."
-msgstr ""
-"Die Auswahl eines Layouts ist ab der Stufe <span class=\"text-"
-"primary\">%(tier)s</span> verfügbar."
+msgstr "Die Auswahl eines Layouts ist ab der Nutzerstufe <span class=\"text-primary\">%(tier)s</span> verfügbar."
 
 #: templates/profile_settings.html:328
 msgid "Rows shown"
@@ -6858,8 +6753,7 @@ msgstr ""
 #: templates/profile_settings.html:373
 msgid ""
 "Choosing how many rows a page shows is available from the Asastatser tier"
-msgstr ""
-"Die Auswahl der angezeigten Zeilen ist ab der Stufe Asastatser verfügbar"
+msgstr "Die Auswahl der angezeigten Zeilen ist ab der Nutzerstufe Asastatser verfügbar"
 
 #: templates/profile_settings.html:375
 msgid "Choose how many rows open at once"
@@ -6868,7 +6762,7 @@ msgstr "Wähle, wie viele Zeilen auf einmal geöffnet werden"
 #: templates/profile_settings.html:376
 #, python-format
 msgid "Available from the <span class=\"text-primary\">%(tier)s</span> tier."
-msgstr "Ab der Stufe <span class=\"text-primary\">%(tier)s</span> verfügbar."
+msgstr "Ab der Nutzerstufe <span class=\"text-primary\">%(tier)s</span> verfügbar."
 
 #: templates/profile_watchlist.html:5
 #, python-format
@@ -6879,9 +6773,7 @@ msgstr "Token, denen du auf %(url)s folgst, ohne sie zu halten."
 msgid ""
 "Prices of the assets you follow, also shown under the assets on every "
 "address and bundle page."
-msgstr ""
-"Preise der Token, denen du folgst, auch unter den Token auf jeder Adress- "
-"und Gruppenseite angezeigt."
+msgstr "Preise der Token, denen du folgst, auch unter den Token auf jeder Seite einer Adresse oder eines Adressenbündels angezeigt."
 
 #: templates/sitemap.html:3
 #, python-format
@@ -7634,13 +7526,11 @@ msgstr "Bearbeiten"
 
 #: templates/snippets/home_bundlenames.html:60
 msgid "No bundles yet."
-msgstr "Noch keine Gruppen."
+msgstr "Noch keine Adressenbündel."
 
 #: templates/snippets/home_bundlenames.html:62
 msgid "A bundle is a group of addresses evaluated together as one portfolio."
-msgstr ""
-"Eine Gruppe ist eine Reihe von Adressen, die zusammen als ein Portfolio "
-"bewertet werden."
+msgstr "Ein Adressenbündel ist eine Reihe von Adressen, die zusammen als ein Portfolio bewertet werden."
 
 #: templates/snippets/messages.html:44
 #: templates/snippets/messages_section.html:22
@@ -8166,7 +8056,7 @@ msgstr "Abo-Pläne"
 
 #: templates/subscriptions.html:9
 msgid "What Each ASA Stats Tier Includes"
-msgstr "Was jede Stufe von ASA Stats enthält"
+msgstr "Was jede Nutzerstufe von ASA Stats enthält"
 
 #: templates/subscriptions.html:12
 msgid ""
@@ -8174,11 +8064,7 @@ msgid ""
 "add more bundles, address layouts, user widgets and API access. "
 "Subscriptions are paid in <strong>ASASTATS tokens</strong> and run through "
 "Subtopia's <strong>on-chain smart contracts</strong>."
-msgstr ""
-"Der Portfolio-Tracker von ASA Stats ist kostenlos, mit Live-Bewertungen. "
-"Bezahlte Stufen bieten mehr Gruppen, Adresslayouts, Nutzer-Widgets und API-"
-"Zugang. Abos werden in <strong>ASASTATS-Token</strong> bezahlt und laufen "
-"über die <strong>On-Chain-Smart-Contracts</strong> von Subtopia."
+msgstr "Der Portfolio-Tracker von ASA Stats ist kostenlos, mit Live-Bewertungen. Bezahlte Nutzerstufen bieten mehr Adressenbündel, Adresslayouts, Nutzer-Widgets und API-Zugang. Abos werden in <strong>ASASTATS-Token</strong> bezahlt und laufen über die <strong>On-Chain-Smart-Contracts</strong> von Subtopia."
 
 #: templates/subscriptions.html:12
 msgid ""
@@ -8186,11 +8072,7 @@ msgid ""
 "add more bundles, address layouts, user widgets and API access. "
 "Subscriptions are run through Subtopia's <strong>on-chain smart contracts</"
 "strong>."
-msgstr ""
-"Der Portfolio-Tracker von ASA Stats ist kostenlos, mit Live-Bewertungen. "
-"Bezahlte Stufen bieten mehr Gruppen, Adresslayouts, Nutzer-Widgets und API-"
-"Zugang. Abos laufen über die <strong>On-Chain-Smart-Contracts</strong> von "
-"Subtopia."
+msgstr "Der Portfolio-Tracker von ASA Stats ist kostenlos, mit Live-Bewertungen. Bezahlte Nutzerstufen bieten mehr Adressenbündel, Adresslayouts, Nutzer-Widgets und API-Zugang. Abos laufen über die <strong>On-Chain-Smart-Contracts</strong> von Subtopia."
 
 #: templates/subscriptions.html:13
 msgid "Always Free for Everyone"
@@ -8328,9 +8210,7 @@ msgstr "ASA Stats verwendet:"
 msgid ""
 "<strong>Subtopia smart contracts</strong> (per tier) for subscription "
 "validation"
-msgstr ""
-"<strong>Smart Contracts von Subtopia</strong> (pro Stufe) zur Prüfung des "
-"Abos"
+msgstr "<strong>Smart Contracts von Subtopia</strong> (pro Nutzerstufe) zur Prüfung des Abos"
 
 #: templates/subscriptions.html:45
 msgid "The <strong>Permission dApp</strong> to map wallets to access levels"
@@ -8340,9 +8220,7 @@ msgstr ""
 #: templates/subscriptions.html:46
 msgid ""
 "Automatic <strong>refresh of your tier</strong> based on your wallet state"
-msgstr ""
-"Automatische <strong>Aktualisierung deiner Stufe</strong> anhand des "
-"Zustands deiner Wallet"
+msgstr "Automatische <strong>Aktualisierung deiner Nutzerstufe</strong> anhand des Zustands deiner Wallet"
 
 #: templates/subscriptions.html:48
 msgid "All verification is on-chain and permissionless."
@@ -8360,9 +8238,7 @@ msgstr "Halte genug ASASTATS in deiner Wallet"
 msgid ""
 "Select your tier from the Subscription Model below and confirm payment via "
 "WalletConnect"
-msgstr ""
-"Wähle deine Stufe unten bei den Abo-Modellen und bestätige die Zahlung über "
-"WalletConnect"
+msgstr "Wähle deine Nutzerstufe unten bei den Abo-Modellen und bestätige die Zahlung über WalletConnect"
 
 #: templates/subscriptions.html:56
 msgid "Your permission level updates automatically"
@@ -8370,7 +8246,7 @@ msgstr "Deine Berechtigungsstufe wird automatisch aktualisiert"
 
 #: templates/subscriptions.html:58
 msgid "You can view your tier at any time on your profile page."
-msgstr "Du kannst deine Stufe jederzeit auf deiner Profilseite sehen."
+msgstr "Du kannst deine Nutzerstufe jederzeit auf deiner Profilseite sehen."
 
 #: templates/subscriptions.html:61
 msgid "Subscription Models"
@@ -8386,7 +8262,7 @@ msgstr "2.500 ASASTATS / Monat"
 
 #: templates/subscriptions.html:71
 msgid "Subscribe to Intro tier on Subtopia.io"
-msgstr "Stufe Intro auf Subtopia.io abonnieren"
+msgstr "Nutzerstufe Intro auf Subtopia.io abonnieren"
 
 #: templates/subscriptions.html:76
 msgid "Live refresh: 4 hours, +30 min a week, any address"
@@ -8404,20 +8280,20 @@ msgstr "NFT-Preismodell"
 
 #: templates/subscriptions.html:79
 msgid "User Bundles: 3"
-msgstr "Nutzergruppen: 3"
+msgstr "Adressenbündel: 3"
 
 #: templates/subscriptions.html:80
 msgid "Bundled Addresses: up to 8"
-msgstr "Adressen pro Gruppe: bis zu 8"
+msgstr "Adressen pro Adressenbündel: bis zu 8"
 
 #: templates/subscriptions.html:81 templates/subscriptions.html:119
 #: templates/subscriptions.html:163 templates/subscriptions.html:212
 msgid "Bundle Naming"
-msgstr "Gruppenbenennung"
+msgstr "Benennung von Adressenbündeln"
 
 #: templates/subscriptions.html:82
 msgid "Bundle URL: Private"
-msgstr "Gruppen-URL: privat"
+msgstr "URL des Adressenbündels: privat"
 
 #: templates/subscriptions.html:83
 msgid "Address layout: Dynamic"
@@ -8440,7 +8316,7 @@ msgstr "Theme-Auswahl: 12 Themes"
 #: templates/subscriptions.html:87 templates/subscriptions.html:137
 #: templates/subscriptions.html:165 templates/subscriptions.html:214
 msgid "Bundles sorting/filtering"
-msgstr "Gruppen sortieren/filtern"
+msgstr "Adressenbündel sortieren/filtern"
 
 #: templates/subscriptions.html:88
 msgid "User Widgets"
@@ -8495,7 +8371,7 @@ msgstr "18.000 ASASTATS / Monat"
 
 #: templates/subscriptions.html:109
 msgid "Subscribe to Asastatser tier on Subtopia.io"
-msgstr "Stufe Asastatser auf Subtopia.io abonnieren"
+msgstr "Nutzerstufe Asastatser auf Subtopia.io abonnieren"
 
 #: templates/subscriptions.html:116
 msgid "Live refresh: unlimited, 1 address"
@@ -8503,16 +8379,16 @@ msgstr "Live-Aktualisierung: unbegrenzt, 1 Adresse"
 
 #: templates/subscriptions.html:117
 msgid "User Bundles: 8"
-msgstr "Nutzergruppen: 8"
+msgstr "Adressenbündel: 8"
 
 #: templates/subscriptions.html:118
 msgid "Bundled Addresses: up to 15"
-msgstr "Adressen pro Gruppe: bis zu 15"
+msgstr "Adressen pro Adressenbündel: bis zu 15"
 
 #: templates/subscriptions.html:120 templates/subscriptions.html:164
 #: templates/subscriptions.html:213
 msgid "Bundle URL: Public"
-msgstr "Gruppen-URL: öffentlich"
+msgstr "URL des Adressenbündels: öffentlich"
 
 #: templates/subscriptions.html:121 templates/subscriptions.html:166
 #: templates/subscriptions.html:215
@@ -8527,12 +8403,12 @@ msgstr "Preisquelle: nur direkte ALGO-Pools"
 #: templates/subscriptions.html:123 templates/subscriptions.html:168
 #: templates/subscriptions.html:217
 msgid "By wallet chart for bundles"
-msgstr "Diagramm nach Wallet für Gruppen"
+msgstr "Diagramm nach Wallet für Adressenbündel"
 
 #: templates/subscriptions.html:124 templates/subscriptions.html:169
 #: templates/subscriptions.html:218
 msgid "By address table for bundles, with a CSV download"
-msgstr "Tabelle nach Adresse für Gruppen, mit CSV-Download"
+msgstr "Tabelle nach Adresse für Adressenbündel, mit CSV-Download"
 
 #: templates/subscriptions.html:125 templates/subscriptions.html:170
 #: templates/subscriptions.html:219
@@ -8594,7 +8470,7 @@ msgstr "38.000 ASASTATS / Monat"
 
 #: templates/subscriptions.html:153
 msgid "Subscribe to Professional tier on Subtopia.io"
-msgstr "Stufe Professional auf Subtopia.io abonnieren"
+msgstr "Nutzerstufe Professional auf Subtopia.io abonnieren"
 
 #: templates/subscriptions.html:160
 msgid "Live refresh: unlimited, 5 addresses"
@@ -8602,11 +8478,11 @@ msgstr "Live-Aktualisierung: unbegrenzt, 5 Adressen"
 
 #: templates/subscriptions.html:161
 msgid "User Bundles: 18"
-msgstr "Nutzergruppen: 18"
+msgstr "Adressenbündel: 18"
 
 #: templates/subscriptions.html:162
 msgid "Bundled Addresses: up to 35"
-msgstr "Adressen pro Gruppe: bis zu 35"
+msgstr "Adressen pro Adressenbündel: bis zu 35"
 
 #: templates/subscriptions.html:174 templates/subscriptions.html:223
 msgid "Custom typefaces"
@@ -8618,7 +8494,7 @@ msgstr "Nutzer-Widgets: spezialisiert"
 
 #: templates/subscriptions.html:176
 msgid "Historic widget: up to 5 addresses in bundle"
-msgstr "Historisch-Widget: bis zu 5 Adressen pro Gruppe"
+msgstr "Historisch-Widget: bis zu 5 Adressen pro Adressenbündel"
 
 #: templates/subscriptions.html:177
 msgid ""
@@ -8678,7 +8554,7 @@ msgstr "500.000 ASASTATS / Monat"
 
 #: templates/subscriptions.html:202
 msgid "Subscribe to Cluster tier on Subtopia.io"
-msgstr "Stufe Cluster auf Subtopia.io abonnieren"
+msgstr "Nutzerstufe Cluster auf Subtopia.io abonnieren"
 
 #: templates/subscriptions.html:209
 msgid "Live refresh: unlimited, 20 addresses"
@@ -8686,15 +8562,15 @@ msgstr "Live-Aktualisierung: unbegrenzt, 20 Adressen"
 
 #: templates/subscriptions.html:210
 msgid "User Bundles: 38"
-msgstr "Nutzergruppen: 38"
+msgstr "Adressenbündel: 38"
 
 #: templates/subscriptions.html:211
 msgid "Bundled Addresses: up to 100"
-msgstr "Adressen pro Gruppe: bis zu 100"
+msgstr "Adressen pro Adressenbündel: bis zu 100"
 
 #: templates/subscriptions.html:225
 msgid "Historic widget: up to 20 addresses in bundle"
-msgstr "Historisch-Widget: bis zu 20 Adressen pro Gruppe"
+msgstr "Historisch-Widget: bis zu 20 Adressen pro Adressenbündel"
 
 #: templates/subscriptions.html:226
 msgid ""
@@ -9228,7 +9104,7 @@ msgstr "Transparenzbericht von %(name)s für %(month)s %(year)s herunterladen"
 
 #: utils/constants/api.py:97
 msgid "Bundle names are not available through the API yet."
-msgstr "Gruppennamen sind über die API noch nicht verfügbar."
+msgstr "Namen von Adressenbündeln sind über die API noch nicht verfügbar."
 
 #: utils/constants/apiv2.py:13
 msgid ""
@@ -9242,7 +9118,7 @@ msgstr "Eine Adresse ist erforderlich!"
 
 #: utils/constants/apiv2.py:16
 msgid "Bundle or address is required!"
-msgstr "Eine Gruppe oder Adresse ist erforderlich!"
+msgstr "Ein Adressenbündel oder eine Adresse ist erforderlich!"
 
 #: utils/constants/apiv2.py:17
 msgid "NFD .algo name is required!"
@@ -9314,7 +9190,7 @@ msgstr "Ungültige Algorand-Adresse!"
 
 #: utils/constants/core.py:96
 msgid "Bundle doesn't exist!"
-msgstr "Die Gruppe existiert nicht!"
+msgstr "Das Adressenbündel existiert nicht!"
 
 #: utils/constants/core.py:251
 msgid "One asset per row, breakdown beside the figure."
@@ -9485,7 +9361,7 @@ msgstr "Der Nachname ist auf 150 Zeichen begrenzt"
 
 #: utils/constants/users.py:88
 msgid "Bundle name should contain no more than 50 characters"
-msgstr "Der Gruppenname darf höchstens 50 Zeichen enthalten"
+msgstr "Der Name des Adressenbündels darf höchstens 50 Zeichen enthalten"
 
 #: utils/constants/users.py:89
 msgid "Too long addresses field"
@@ -9493,11 +9369,11 @@ msgstr "Adressfeld zu lang"
 
 #: utils/constants/users.py:91
 msgid "You've already have got this bundle name"
-msgstr "Diesen Gruppennamen hast du bereits"
+msgstr "Diesen Namen für ein Adressenbündel hast du bereits"
 
 #: utils/constants/users.py:92
 msgid "You've already have got such a bundle"
-msgstr "Eine solche Gruppe hast du bereits"
+msgstr "Ein solches Adressenbündel hast du bereits"
 
 #: utils/constants/users.py:94
 msgid "This field is required"
@@ -9509,52 +9385,45 @@ msgstr "Eine öffentliche Algorand-Adresse ist erforderlich"
 
 #: utils/constants/users.py:97
 msgid "This bundle name is occupied"
-msgstr "Dieser Gruppenname ist bereits vergeben"
+msgstr "Dieser Name für ein Adressenbündel ist bereits vergeben"
 
 #: utils/constants/users.py:98
 msgid "Maximum number of addresses in a bundle is {}.<br>"
-msgstr "Die maximale Anzahl von Adressen in einer Gruppe ist {}.<br>"
+msgstr "Die maximale Anzahl von Adressen in einem Adressenbündel ist {}.<br>"
 
 #: utils/constants/users.py:100
 msgid "Maximum number of addresses in a public bundle is {}."
-msgstr "Die maximale Anzahl von Adressen in einer öffentlichen Gruppe ist {}."
+msgstr "Die maximale Anzahl von Adressen in einem öffentlichen Adressenbündel ist {}."
 
 #: utils/constants/users.py:103
 msgid "Your subscription tier doesn't allow creating a new public bundle."
-msgstr "Deine Abo-Stufe erlaubt keine neue öffentliche Gruppe."
+msgstr "Deine Abo-Stufe erlaubt kein neues öffentliches Adressenbündel."
 
 #: utils/constants/users.py:106
 msgid "Bundle name not found!"
-msgstr "Gruppenname nicht gefunden!"
+msgstr "Name des Adressenbündels nicht gefunden!"
 
 #: utils/constants/users.py:108
 msgid ""
 "A bundle of more than {} addresses can be viewed by its owner, or by anyone "
 "once the owner makes it public."
-msgstr ""
-"Eine Gruppe mit mehr als {} Adressen kann ihr Besitzer ansehen oder jeder, "
-"sobald der Besitzer sie öffentlich macht."
+msgstr "Ein Adressenbündel mit mehr als {} Adressen kann sein Besitzer ansehen oder jeder, sobald der Besitzer es öffentlich macht."
 
 #: utils/constants/users.py:112
 msgid "Bundle name has been deleted"
-msgstr "Der Gruppenname wurde gelöscht"
+msgstr "Der Name des Adressenbündels wurde gelöscht"
 
 #: utils/constants/users.py:115
 msgid ""
 "Decrease number of bundle names and/or their size to fit your <a href='/"
 "subscriptions/' target='_blank' rel='noopener'>subscription tier</a>."
-msgstr ""
-"Verringere die Anzahl der Gruppennamen und/oder ihre Größe, damit sie zu "
-"deiner <a href='/subscriptions/' target='_blank' rel='noopener'>Abo-Stufe</"
-"a> passen."
+msgstr "Verringere die Anzahl deiner Adressenbündel und/oder ihre Größe, damit sie zu deiner <a href='/subscriptions/' target='_blank' rel='noopener'>Abo-Stufe</a> passen."
 
 #: utils/constants/users.py:120
 msgid ""
 "Decrease number of bundle names and/or their size to fit your subscription "
 "tier."
-msgstr ""
-"Verringere die Anzahl der Gruppennamen und/oder ihre Größe, damit sie zu "
-"deiner Abo-Stufe passen."
+msgstr "Verringere die Anzahl deiner Adressenbündel und/oder ihre Größe, damit sie zu deiner Abo-Stufe passen."
 
 #: utils/constants/users.py:122
 msgid "Address is authorized!"
@@ -9570,11 +9439,11 @@ msgstr "Der Name ist eine reservierte System-URL"
 
 #: utils/constants/users.py:129
 msgid "NFDomains .algo names are not allowed as bundle names"
-msgstr ".algo-Namen von NFDomains sind als Gruppennamen nicht erlaubt"
+msgstr ".algo-Namen von NFDomains sind als Namen für Adressenbündel nicht erlaubt"
 
 #: utils/constants/users.py:132
 msgid "Make bundle name unique and publicly accessible by anyone"
-msgstr "Gruppennamen eindeutig und für alle öffentlich zugänglich machen"
+msgstr "Namen des Adressenbündels eindeutig und für alle öffentlich zugänglich machen"
 
 #: walletauth/gating_views.py:44
 msgid "addresses must be a list"
