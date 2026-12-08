@@ -24,7 +24,7 @@ msgstr "Guthaben"
 
 #: static/js/address.js:786 static/js/dynamic.js:294 static/js/holders.js:184
 msgid "Staked"
-msgstr "Gestakt"
+msgstr "Staked"
 
 #: static/js/address.js:787 static/js/dynamic.js:295
 msgid "Liquidity"
@@ -379,9 +379,7 @@ msgstr "Die größten Inhaber sind gerade nicht verfügbar."
 msgid ""
 "The accounts with the most staked in this app, as each account's page shows "
 "it. Share is of the total these accounts stake."
-msgstr ""
-"Die Konten mit dem größten Stake in dieser App, wie die Seite jedes Kontos "
-"sie zeigt. Der Anteil bezieht sich auf die Summe, die diese Konten staken."
+msgstr "Die Konten mit dem größten Stake in dieser App, wie die Seite jedes Kontos sie zeigt. Der Anteil bezieht sich auf die Summe, die diese Konten im Staking haben."
 
 #: static/js/holders.js:96
 #, javascript-format
@@ -477,7 +475,7 @@ msgstr "die App existiert nicht mehr, also kann darin nichts liegen"
 
 #: static/js/optins.js:25
 msgid "nothing staked and no rewards left"
-msgstr "nichts gestakt und keine Belohnungen übrig"
+msgstr "nichts im Staking und keine Belohnungen übrig"
 
 #: static/js/optins.js:26
 msgid "still holds a stake or unclaimed rewards"

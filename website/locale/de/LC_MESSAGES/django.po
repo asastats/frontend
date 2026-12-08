@@ -206,7 +206,7 @@ msgstr "Ich kenne keinen Markt dafür"
 
 #: assetfeedback/models.py:15
 msgid "Where it can be staked or farmed"
-msgstr "Wo er gestakt oder gefarmt werden kann"
+msgstr "Wo es Staking oder Farming für ihn gibt"
 
 #: assetfeedback/models.py:16 templates/holders.html:38
 msgid "Other"
@@ -1167,7 +1167,7 @@ msgstr "Quell-LP-Token"
 
 #: languages/engine_msgids.py:170 templates/address.html:198
 msgid "Staked"
-msgstr "Gestakt"
+msgstr "Staked"
 
 #: languages/engine_msgids.py:171
 msgid "Supplied"
@@ -1369,7 +1369,7 @@ msgstr ""
 
 #: templates/_swap_entry.html:60
 msgid "Sweep dust"
-msgstr "Staub aufräumen"
+msgstr "Staub aufwischen"
 
 #: templates/_swap_entry.html:112
 msgid "Real-time refresh left on this address"
@@ -2715,11 +2715,11 @@ msgstr "Weiter mit %(provider_name)s"
 #: templates/assetfeedback/_modal.html:7
 #, python-format
 msgid "Where else can %(name)s be staked?"
-msgstr "Wo kann %(name)s noch gestakt werden?"
+msgstr "Wo gibt es noch Staking für %(name)s?"
 
 #: templates/assetfeedback/_modal.html:7
 msgid "Where else can this asset be staked?"
-msgstr "Wo kann dieser Token noch gestakt werden?"
+msgstr "Wo gibt es noch Staking für diesen Token?"
 
 #: templates/assetfeedback/_modal.html:8
 #, python-format
@@ -4166,9 +4166,7 @@ msgstr "Premium-Funktionen und API-Zugang freizuschalten"
 
 #: templates/faq.html:41
 msgid "Stake for DAO governance (note: DAO access is currently closed)"
-msgstr ""
-"für die DAO-Governance zu staken (Hinweis: Der DAO-Zugang ist derzeit "
-"geschlossen)"
+msgstr "ihn für die DAO-Governance ins Staking zu geben (Hinweis: Der DAO-Zugang ist derzeit geschlossen)"
 
 #: templates/faq.html:42
 msgid "Earn in the community rewards program"
@@ -4184,7 +4182,7 @@ msgid ""
 "project: we are first testing the on-chain voting smart contract and the "
 "other prerequisites. <strong>DAO membership is currently closed</strong> — "
 "it was issued to those who staked 500,000 ASASTATS over a 10-month period."
-msgstr "Ja, sie ist gegründet, hat die Verwaltung des Projekts aber noch nicht übernommen: Zuerst testen wir den On-Chain-Smart-Contract für Abstimmungen und die übrigen Voraussetzungen. <strong>Die DAO-Mitgliedschaft ist derzeit geschlossen</strong> – sie wurde an diejenigen vergeben, die über 10 Monate 500.000 ASASTATS gestakt haben."
+msgstr "Ja, sie ist gegründet, hat die Verwaltung des Projekts aber noch nicht übernommen: Zuerst testen wir den On-Chain-Smart-Contract für Abstimmungen und die übrigen Voraussetzungen. <strong>Die DAO-Mitgliedschaft ist derzeit geschlossen</strong> – sie wurde an diejenigen vergeben, die über 10 Monate 500.000 ASASTATS im Staking hatten."
 
 #: templates/faq.html:50
 msgid "Can I still become a governor?"
@@ -4459,9 +4457,7 @@ msgstr ""
 msgid ""
 "<strong>Wallets, liquidity pools, staked funds</strong> and other positions "
 "on one page"
-msgstr ""
-"<strong>Wallets, Liquiditätspools, gestakte Mittel</strong> und andere "
-"Positionen auf einer Seite"
+msgstr "<strong>Wallets, Liquiditätspools, Mittel im Staking</strong> und andere Positionen auf einer Seite"
 
 #: templates/features.html:23
 msgid "User Bundles"
@@ -4582,10 +4578,7 @@ msgid ""
 "<strong>Where to stake each asset</strong>, in its row: open pools and farms "
 "from Pact, Alpha Arcade, CompX, CyberSkulls, Haystack, Reti, Tinyman and "
 "Folks, each with a link"
-msgstr ""
-"<strong>Wo sich jeder Token staken lässt</strong>, in seiner Zeile: offene "
-"Pools und Farmen von Pact, Alpha Arcade, CompX, CyberSkulls, Haystack, Reti, "
-"Tinyman und Folks, jeweils mit Link"
+msgstr "<strong>Wo es Staking für jeden Token gibt</strong>, in seiner Zeile: offene Pools und Farmen von Pact, Alpha Arcade, CompX, CyberSkulls, Haystack, Reti, Tinyman und Folks, jeweils mit Link"
 
 #: templates/features.html:60
 msgid ""
@@ -4714,10 +4707,7 @@ msgstr ""
 msgid ""
 "Apps with nothing staked or owed, and deleted apps, are marked; <strong>Dust "
 "Sweep</strong> can leave them and return that ALGO"
-msgstr ""
-"Apps ohne gestakte oder geschuldete Beträge sowie gelöschte Apps sind "
-"markiert; <strong>Dust Sweep</strong> kann sie verlassen und diese ALGO "
-"zurückgeben"
+msgstr "Apps ohne Beträge im Staking oder Schulden sowie gelöschte Apps sind markiert; <strong>Dust Sweep</strong> kann sie verlassen und diese ALGO zurückgeben"
 
 #: templates/features.html:90
 msgid "Free; sign in to see it"
@@ -4758,9 +4748,7 @@ msgstr ""
 msgid ""
 "The <strong>Stakers</strong> link beside a staking app in that list ranks "
 "the accounts staking in it"
-msgstr ""
-"Der Link <strong>Staker</strong> neben einer Staking-App in dieser Liste "
-"rankt die Konten, die darin staken"
+msgstr "Der Link <strong>Staker</strong> neben einer Staking-App in dieser Liste rankt die Konten, die darin Staking betreiben"
 
 #: templates/features.html:100
 msgid ""
@@ -4812,10 +4800,7 @@ msgid ""
 "Staked, lent and pooled tokens and NFTs are never touched; an asset without "
 "a price is left alone unless you tick it, and you can untick any line to "
 "keep it"
-msgstr ""
-"Gestakte, verliehene und in Pools liegende Token sowie NFTs werden nie "
-"angerührt; ein Token ohne Preis bleibt unberührt, außer du hakst ihn an, und "
-"du kannst jede Zeile abwählen, um sie zu behalten"
+msgstr "Token im Staking, verliehene und in Pools liegende Token sowie NFTs werden nie angerührt; ein Token ohne Preis bleibt unberührt, außer du hakst ihn an, und du kannst jede Zeile abwählen, um sie zu behalten"
 
 #: templates/features.html:111
 msgid ""
@@ -4995,16 +4980,13 @@ msgstr ""
 #: templates/features.html:161
 msgid ""
 "Buying, selling or staking is picked up in the <strong>next block</strong>"
-msgstr ""
-"Kaufen, Verkaufen oder Staken wird im <strong>nächsten Block</strong> erfasst"
+msgstr "Kaufen, Verkaufen oder Staking wird im <strong>nächsten Block</strong> erfasst"
 
 #: templates/features.html:162
 msgid ""
 "DeFi positions (staked, deposited, supplied, borrowed) are re-priced with "
 "wallet balances"
-msgstr ""
-"DeFi-Positionen (gestakt, eingezahlt, bereitgestellt, geliehen) werden mit "
-"den Wallet-Guthaben neu bepreist"
+msgstr "DeFi-Positionen (im Staking, eingezahlt, bereitgestellt, geliehen) werden mit den Wallet-Guthaben neu bepreist"
 
 #: templates/features.html:163
 #, python-format
@@ -8835,12 +8817,7 @@ msgid ""
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
 "tokens in a Tinyman farm or another contract do not count. If you hold LP "
 "tokens of another ASASTATS pool, contact us and we can add that pool."
-msgstr ""
-"<strong>Zählende Pools</strong> sind die ALGO/ASASTATS-Pools auf Pact und "
-"Tinyman v2, mit LP-Token in deiner Wallet oder gestakt in einer Pact-Farm. "
-"LP-Token in einer Tinyman-Farm oder einem anderen Vertrag zählen nicht. Wenn "
-"du LP-Token eines anderen ASASTATS-Pools hältst, melde dich bei uns, dann "
-"können wir diesen Pool hinzufügen."
+msgstr "<strong>Zählende Pools</strong> sind die ALGO/ASASTATS-Pools auf Pact und Tinyman v2, mit LP-Token in deiner Wallet oder im Staking in einer Pact-Farm. LP-Token in einer Tinyman-Farm oder einem anderen Vertrag zählen nicht. Wenn du LP-Token eines anderen ASASTATS-Pools hältst, melde dich bei uns, dann können wir diesen Pool hinzufügen."
 
 #: templates/subscriptions.html:285
 #, python-format
