@@ -311,7 +311,7 @@ def create_bundle(addresses):
 
 
 #: Languages that write month names in lower case inside a sentence.
-LOWER_CASE_MONTHS = {"es", "fr", "hr", "it", "nl", "pl", "pt-br", "uk"}
+LOWER_CASE_MONTHS = {"es", "fr", "hr", "it", "nl", "pl", "pt-br", "ru", "uk"}
 
 
 def _month_name(month):

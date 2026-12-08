@@ -21,7 +21,7 @@ LANG_PARAMETER = OpenApiParameter(
     description=(
         "Language of the program types and names, linked data texts and info, "
         "link titles and error messages: one of en, hr, de, es, fr, zh-hans, uk, "
-        "nl, pl, it, pt-br, ja, ko, id, tr. Any other value means English. "
+        "nl, pl, it, pt-br, ja, ko, id, tr, ru. Any other value means English. "
         "Codes, field names, numbers and the *_phrase objects never change."
     ),
     location=OpenApiParameter.QUERY,

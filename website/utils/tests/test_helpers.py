@@ -571,6 +571,8 @@ class TestUtilsHelpersGeneralPublicFunctions:
         mocker.stopall()  # gettext needs the real os.path.exists
         with translation.override("hr"):
             assert str(reports[0]["months"][0]["month_name"]) == "prosinac"
+        with translation.override("ru"):
+            assert str(reports[0]["months"][0]["month_name"]) == "декабрь"
         with translation.override("de"):
             assert str(reports[0]["months"][0]["month_name"]) == "Dezember"
 

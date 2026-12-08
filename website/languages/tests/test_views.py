@@ -147,7 +147,7 @@ class TestLanguagesBaseTemplate:
         content = client.get(reverse("faq")).content.decode()
         form = content.split('id="id-language-switch"', 1)[1].split("</form>", 1)[0]
         assert form.count("<ul ") == 2
-        assert form.count('name="language"') == 15
+        assert form.count('name="language"') == 16
 
     def test_languages_base_template_saved_language_beats_the_browser(
         self, client, signed_in

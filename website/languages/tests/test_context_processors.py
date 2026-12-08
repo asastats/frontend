@@ -29,6 +29,7 @@ class TestLanguagesContextProcessors:
             "ko",
             "id",
             "tr",
+            "ru",
         }
 
     def test_languages_context_processors_rows_split_choices_in_two(self, rf):

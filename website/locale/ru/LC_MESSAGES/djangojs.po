@@ -1,0 +1,946 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ASA Stats\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 09:42+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: static/js/address.js:785 static/js/dynamic.js:293
+msgid "Balance"
+msgstr "Баланс"
+
+#: static/js/address.js:786 static/js/dynamic.js:294 static/js/holders.js:184
+msgid "Staked"
+msgstr "В стейкинге"
+
+#: static/js/address.js:787 static/js/dynamic.js:295
+msgid "Liquidity"
+msgstr "Ликвидность"
+
+#: static/js/address.js:788 static/js/dynamic.js:296
+msgid "DeFi"
+msgstr "DeFi"
+
+#: static/js/address.js:789 static/js/dynamic.js:297
+msgid "Stable & wrapped"
+msgstr "Стейблкоины и обёрнутые"
+
+#: static/js/address.js:790 static/js/dynamic.js:298
+msgid "Others"
+msgstr "Другие"
+
+#: static/js/address.js:1179 static/js/consolidated.js:540
+msgid "%(share)s of %(label)s"
+msgstr "%(label)s: %(share)s"
+
+#: static/js/address.js:1443
+#, javascript-format
+msgid "%s second"
+msgid_plural "%s seconds"
+msgstr[0] "%s секунду"
+msgstr[1] "%s секунды"
+msgstr[2] "%s секунд"
+msgstr[3] "%s секунды"
+
+#: static/js/address.js:1446
+#, javascript-format
+msgid "%s minute"
+msgid_plural "%s minutes"
+msgstr[0] "%s минуту"
+msgstr[1] "%s минуты"
+msgstr[2] "%s минут"
+msgstr[3] "%s минуты"
+
+#: static/js/address.js:1449
+#, javascript-format
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] "%s час"
+msgstr[1] "%s часа"
+msgstr[2] "%s часов"
+msgstr[3] "%s часа"
+
+#: static/js/address.js:1452
+#, javascript-format
+msgid "%s day"
+msgid_plural "%s days"
+msgstr[0] "%s день"
+msgstr[1] "%s дня"
+msgstr[2] "%s дней"
+msgstr[3] "%s дня"
+
+#: static/js/address.js:1471
+#, javascript-format
+msgid "Ended %s ago on "
+msgstr "Завершено %s назад на "
+
+#: static/js/address.js:1474
+#, javascript-format
+msgid "%s to expire on "
+msgstr "Истекает через %s на "
+
+#: static/js/address.js:1476
+#, javascript-format
+msgid "Expired %s ago on "
+msgstr "Истекло %s назад на "
+
+#: static/js/address.js:1505
+#, javascript-format
+msgid "%s ago on "
+msgstr "%s назад на "
+
+#: static/js/byaddress.js:14
+msgid ""
+"The By address table is part of the Asastatser, Professional and Cluster "
+"subscriptions."
+msgstr "Таблица «По адресу» входит в подписки Asastatser, Professional и Cluster."
+
+#: static/js/byaddress.js:15 static/js/bywallet.js:16 static/js/holders.js:24
+#: static/js/watchlist.js:17
+msgid "Too many requests; try again in a minute."
+msgstr "Слишком много запросов; попробуй ещё раз через минуту."
+
+#: static/js/byaddress.js:16
+msgid "Some addresses could not be valued; their columns are empty."
+msgstr "Некоторые адреса не удалось оценить; их столбцы пусты."
+
+#: static/js/byaddress.js:164
+msgid "Asset"
+msgstr "Токен"
+
+#: static/js/byaddress.js:170
+msgid "Total"
+msgstr "Итого"
+
+#: static/js/byaddress.js:235
+msgid "Loading…"
+msgstr "Загрузка…"
+
+#: static/js/byaddress.js:264 static/js/optins.js:165
+msgid "The first %(count)s addresses of %(total)s."
+msgstr "Первые адреса: %(count)s из %(total)s."
+
+#: static/js/bywallet.js:12
+msgid "By wallet"
+msgstr "По кошельку"
+
+#: static/js/bywallet.js:15
+msgid ""
+"By wallet is part of the Asastatser, Professional and Cluster subscriptions."
+msgstr "«По кошельку» входит в подписки Asastatser, Professional и Cluster."
+
+#: static/js/bywallet.js:17
+msgid "Wallet values are unavailable right now."
+msgstr "Стоимость кошельков сейчас недоступна."
+
+#: static/js/bywallet.js:21
+msgid ""
+"Each wallet is valued on its own, so together they can differ slightly from "
+"the bundle total."
+msgstr "Каждый кошелёк оценивается отдельно, поэтому вместе они могут немного отличаться от итога группы."
+
+#: static/js/bywallet.js:204
+msgid "Valuing the first wallet…"
+msgstr "Оценка первого кошелька…"
+
+#: static/js/bywallet.js:213
+#, javascript-format
+msgid "%s could not be valued."
+msgid_plural "%s could not be valued."
+msgstr[0] "%s не удалось оценить."
+msgstr[1] "%s не удалось оценить."
+msgstr[2] "%s не удалось оценить."
+msgstr[3] "%s не удалось оценить."
+
+#: static/js/bywallet.js:215
+msgid "The first %(count)s of %(total)s addresses."
+msgstr "Первые адреса: %(count)s из %(total)s."
+
+#: static/js/bywallet.js:228
+msgid "See subscriptions."
+msgstr "См. подписки."
+
+#: static/js/bywallet.js:246
+msgid "Valued %(done)s of %(count)s wallets…"
+msgstr "Оценено кошельков: %(done)s из %(count)s…"
+
+#: static/js/consensus.js:16
+msgid "not participating"
+msgstr "не участвует"
+
+#: static/js/consensus.js:17
+msgid "unavailable for this page"
+msgstr "недоступно для этой страницы"
+
+#: static/js/consensus.js:18 static/js/staking.js:15 static/js/supply.js:14
+msgid "too many requests, try again in a minute"
+msgstr "слишком много запросов, попробуй ещё раз через минуту"
+
+#: static/js/consensus.js:19 static/js/staking.js:16 static/js/supply.js:15
+msgid "unavailable right now"
+msgstr "сейчас недоступно"
+
+#: static/js/consensus.js:35
+msgid "no participation key"
+msgstr "нет ключа участия"
+
+#: static/js/consensus.js:36
+msgid "key expired"
+msgstr "срок ключа истёк"
+
+#: static/js/consensus.js:39
+msgid "key valid ~%(days)s day (to round %(round)s)"
+msgid_plural "key valid ~%(days)s days (to round %(round)s)"
+msgstr[0] "ключ действует ~%(days)s день (до раунда %(round)s)"
+msgstr[1] "ключ действует ~%(days)s дня (до раунда %(round)s)"
+msgstr[2] "ключ действует ~%(days)s дней (до раунда %(round)s)"
+msgstr[3] "ключ действует ~%(days)s дня (до раунда %(round)s)"
+
+#: static/js/consensus.js:51
+msgid "sign in to see blocks proposed"
+msgstr "войди, чтобы увидеть предложенные блоки"
+
+#: static/js/consensus.js:53
+msgid "blocks proposed unavailable"
+msgstr "предложенные блоки недоступны"
+
+#: static/js/consensus.js:56
+msgid "%(count)s blocks proposed in %(days)s day"
+msgid_plural "%(count)s blocks proposed in %(days)s days"
+msgstr[0] "предложено блоков: %(count)s за %(days)s день"
+msgstr[1] "предложено блоков: %(count)s за %(days)s дня"
+msgstr[2] "предложено блоков: %(count)s за %(days)s дней"
+msgstr[3] "предложено блоков: %(count)s за %(days)s дня"
+
+#: static/js/consensus.js:68
+msgid "online, earns rewards"
+msgstr "онлайн, получает награды"
+
+#: static/js/consensus.js:68
+msgid "online, not eligible for rewards"
+msgstr "онлайн, не имеет права на награды"
+
+#: static/js/consensus.js:70
+#, javascript-format
+msgid "%s of online stake"
+msgstr "%s онлайн-стейка"
+
+#: static/js/consensus.js:71
+#, javascript-format
+msgid "last proposed round %s"
+msgstr "последний предложенный раунд %s"
+
+#: static/js/display.js:416
+msgid ", %(under)s of them under %(below)s ALGO"
+msgstr ", из них %(under)s дешевле %(below)s ALGO"
+
+#: static/js/display.js:419
+#, javascript-format
+msgid ", under %s ALGO"
+msgstr ", дешевле %s ALGO"
+
+#: static/js/display.js:420
+#, javascript-format
+msgid ", all under %s ALGO"
+msgstr ", все дешевле %s ALGO"
+
+#: static/js/display.js:444
+msgid "Unhide asset"
+msgstr "Показать токен"
+
+#: static/js/display.js:444
+msgid "Hide asset"
+msgstr "Скрыть токен"
+
+#: static/js/display.js:455
+msgid "%(count)s asset hidden (%(value)s ALGO)"
+msgid_plural "%(count)s assets hidden (%(value)s ALGO)"
+msgstr[0] "Скрыто токенов: %(count)s (%(value)s ALGO)"
+msgstr[1] "Скрыто токенов: %(count)s (%(value)s ALGO)"
+msgstr[2] "Скрыто токенов: %(count)s (%(value)s ALGO)"
+msgstr[3] "Скрыто токенов: %(count)s (%(value)s ALGO)"
+
+#: static/js/display.js:466
+msgid "Hide them again"
+msgstr "Снова скрыть"
+
+#: static/js/display.js:466
+msgid "Show"
+msgstr "Показать"
+
+#: static/js/display.js:506
+msgid "Nothing borrowed here"
+msgstr "Здесь ничего не взято в долг"
+
+#: static/js/display.js:509
+msgid "Without borrows: %(rest)s ALGO (%(borrowed)s ALGO borrowed)"
+msgstr "Без займов: %(rest)s ALGO (в долг взято %(borrowed)s ALGO)"
+
+#: static/js/display.js:513
+#, javascript-format
+msgid "%s ALGO borrowed"
+msgstr "В долг взято %s ALGO"
+
+#: static/js/dynamic.js:46 static/js/dynamic.js:545 static/js/dynamic.js:552
+msgid "Allocation"
+msgstr "Распределение"
+
+#: static/js/dynamic.js:47
+msgid "Top assets"
+msgstr "Крупнейшие токены"
+
+#: static/js/dynamic.js:48
+msgid "Assets by value"
+msgstr "Токены по стоимости"
+
+#: static/js/dynamic.js:49
+msgid "NFT collections"
+msgstr "Коллекции NFT"
+
+#: static/js/dynamic.js:50
+msgid "NFT floor value"
+msgstr "Стоимость NFT по минимальной цене"
+
+#: static/js/dynamic.js:395
+#, javascript-format
+msgid "Include %s"
+msgstr "Включить %s"
+
+#: static/js/dynamic.js:395
+#, javascript-format
+msgid "Exclude %s"
+msgstr "Исключить %s"
+
+#: static/js/dynamic.js:510
+msgid "Nothing to chart for this address yet."
+msgstr "Для этого адреса пока нечего показать на графике."
+
+#: static/js/dynamic.js:644
+#, javascript-format
+msgid "%s ago"
+msgstr "%s назад"
+
+#: static/js/emails.js:41
+msgid "Are you sure you want to remove the selected email address?"
+msgstr "Ты действительно хочешь удалить выбранный адрес эл. почты?"
+
+#: static/js/emails.js:42
+msgid "Are you sure you want to re-send a verification email?"
+msgstr "Ты действительно хочешь повторно отправить письмо для подтверждения?"
+
+#: static/js/holders.js:16
+msgid ""
+"Sign in with a Professional or Cluster subscription to see the top holders."
+msgstr "Войди с подпиской Professional или Cluster, чтобы увидеть крупнейших держателей."
+
+#: static/js/holders.js:17
+msgid "Top holders come with the Professional and Cluster subscriptions."
+msgstr "Крупнейшие держатели входят в подписки Professional и Cluster."
+
+#: static/js/holders.js:18
+msgid "Nobody has looked up this asset's top holders this week."
+msgstr "На этой неделе никто не запрашивал крупнейших держателей этого токена."
+
+#: static/js/holders.js:19
+msgid ""
+"Finding the top holders. It can take a few minutes; this page updates by "
+"itself."
+msgstr "Поиск крупнейших держателей. Это может занять несколько минут; страница обновится сама."
+
+#: static/js/holders.js:20
+msgid ""
+"You have looked up as many new assets as your subscription allows today."
+msgstr "Сегодня запрошено столько новых токенов, сколько позволяет твоя подписка."
+
+#: static/js/holders.js:21
+msgid "All your bundle slots are taken; delete a bundle to create this one."
+msgstr "Все места для групп заняты; удали группу, чтобы создать эту."
+
+#: static/js/holders.js:22
+msgid "The top holders are not ready yet."
+msgstr "Крупнейшие держатели ещё не готовы."
+
+#: static/js/holders.js:23
+msgid "Top holders are for assets, not ALGO."
+msgstr "Крупнейшие держатели — для токенов, а не для ALGO."
+
+#: static/js/holders.js:25
+msgid "Top holders are unavailable right now."
+msgstr "Крупнейшие держатели сейчас недоступны."
+
+#: static/js/holders.js:27
+msgid ""
+"The accounts with the most staked in this app, as each account's page shows "
+"it. Share is of the total these accounts stake."
+msgstr "Аккаунты с наибольшим стейком в этом приложении, как показывает страница каждого аккаунта. Доля считается от общего стейка этих аккаунтов."
+
+#: static/js/holders.js:96
+#, javascript-format
+msgid "%s new asset left today"
+msgid_plural "%s new assets left today"
+msgstr[0] "Осталось новых токенов на сегодня: %s"
+msgstr[1] "Осталось новых токенов на сегодня: %s"
+msgstr[2] "Осталось новых токенов на сегодня: %s"
+msgstr[3] "Осталось новых токенов на сегодня: %s"
+
+#: static/js/holders.js:127
+msgid "the asset's reserve, not in circulation"
+msgstr "резерв токена, не в обращении"
+
+#: static/js/holders.js:129
+msgid "(only part of its accounts read)"
+msgstr "(считана только часть его аккаунтов)"
+
+#: static/js/holders.js:132
+msgid "pool"
+msgstr "пул"
+
+#: static/js/holders.js:132
+msgid "(only part of its holders read)"
+msgstr "(считана только часть его держателей)"
+
+#: static/js/holders.js:180
+msgid "Top stakers"
+msgstr "Крупнейшие стейкеры"
+
+#: static/js/holders.js:193
+#, javascript-format
+msgid "%s could not be read"
+msgstr "%s не удалось считать"
+
+#: static/js/holders.js:214
+msgid "No stakers found."
+msgstr "Стейкеры не найдены."
+
+#: static/js/holders.js:214
+msgid "No holders found."
+msgstr "Держатели не найдены."
+
+#: static/js/index.js:227
+#, javascript-format
+msgid "Bundle of %s"
+msgstr "Группа из %s"
+
+#: static/js/index.js:321
+#, javascript-format
+msgid "Forget %s"
+msgstr "Забыть %s"
+
+#: static/js/nfdnames.js:23
+msgid "Copied"
+msgstr "Скопировано"
+
+#: static/js/nfdnames.js:46
+#, javascript-format
+msgid "Copy %s"
+msgstr "Скопировать %s"
+
+#: static/js/notices.js:68
+msgid "More"
+msgstr "Ещё"
+
+#: static/js/notices.js:74
+msgid "Dismiss notice"
+msgstr "Закрыть объявление"
+
+#: static/js/optins.js:13
+msgid "Sign in to see the apps and the ALGO their opt-ins lock."
+msgstr "Войди, чтобы увидеть приложения и ALGO, которые блокируют их opt-in."
+
+#: static/js/optins.js:14
+msgid "No app opt-ins."
+msgstr "Нет opt-in приложений."
+
+#: static/js/optins.js:15
+msgid "Unavailable for this page."
+msgstr "Недоступно для этой страницы."
+
+#: static/js/optins.js:16
+msgid "Too many requests, try again in a minute."
+msgstr "Слишком много запросов, попробуй ещё раз через минуту."
+
+#: static/js/optins.js:17
+msgid "Unavailable right now, try again later."
+msgstr "Сейчас недоступно, попробуй позже."
+
+#: static/js/optins.js:23
+msgid "the app no longer exists, so nothing can be held in it"
+msgstr "приложение больше не существует, поэтому в нём ничего не может храниться"
+
+#: static/js/optins.js:25
+msgid "nothing staked and no rewards left"
+msgstr "в стейкинге ничего нет и наград не осталось"
+
+#: static/js/optins.js:26
+msgid "still holds a stake or unclaimed rewards"
+msgstr "ещё есть стейк или неполученные награды"
+
+#: static/js/optins.js:28
+msgid "ASA Stats cannot yet tell whether something is held in it"
+msgstr "ASA Stats пока не может определить, хранится ли в нём что-то"
+
+#: static/js/optins.js:30
+msgid "not an app ASA Stats knows"
+msgstr "приложение, которого ASA Stats не знает"
+
+#: static/js/optins.js:32
+msgid "the node did not say whether the app still exists"
+msgstr "узел не сообщил, существует ли ещё приложение"
+
+#: static/js/optins.js:60
+msgid "Deleted app"
+msgstr "Удалённое приложение"
+
+#: static/js/optins.js:60
+msgid "Unknown app"
+msgstr "Неизвестное приложение"
+
+#: static/js/optins.js:84
+msgid "%(apps)s app, %(minimum)s locked"
+msgid_plural "%(apps)s apps, %(minimum)s locked"
+msgstr[0] "%(apps)s приложение, заблокировано %(minimum)s"
+msgstr[1] "%(apps)s приложения, заблокировано %(minimum)s"
+msgstr[2] "%(apps)s приложений, заблокировано %(minimum)s"
+msgstr[3] "%(apps)s приложения, заблокировано %(minimum)s"
+
+#: static/js/optins.js:88
+#, javascript-format
+msgid "%s can be recovered"
+msgstr "Можно вернуть %s"
+
+#: static/js/pins.js:596
+#, javascript-format
+msgid "Unpin %s"
+msgstr "Открепить %s"
+
+#: static/js/pins.js:724
+msgid "Now %(at)s of %(of)s."
+msgstr "Сейчас %(at)s из %(of)s."
+
+#: static/js/pricechart.js:30
+msgid "No price history for this asset yet."
+msgstr "Для этого токена пока нет истории цен."
+
+#: static/js/pricechart.js:31
+msgid "Too many chart requests; try again in a minute."
+msgstr "Слишком много запросов графиков; попробуй ещё раз через минуту."
+
+#: static/js/pricechart.js:32
+msgid "Price history is unavailable right now."
+msgstr "История цен сейчас недоступна."
+
+#: static/js/pricechart.js:33
+msgid "Not enough price changes in this range to draw."
+msgstr "В этом диапазоне слишком мало изменений цены, чтобы построить график."
+
+#: static/js/pricechart.js:229
+msgid ""
+"Thin market: the price changed in %(count)s of the last %(buckets)s hours."
+msgstr "Низкая ликвидность: цена менялась в течение %(count)s из последних %(buckets)s часов."
+
+#: static/js/pricechart.js:230
+msgid ""
+"Thin market: the price changed in %(count)s of the last %(buckets)s days."
+msgstr "Низкая ликвидность: цена менялась в течение %(count)s из последних %(buckets)s дней."
+
+#: static/js/showmore.js:115 static/js/toolbar.js:715
+#, javascript-format
+msgid "Show %s more collection"
+msgid_plural "Show %s more collections"
+msgstr[0] "Показать ещё %s коллекцию"
+msgstr[1] "Показать ещё %s коллекции"
+msgstr[2] "Показать ещё %s коллекций"
+msgstr[3] "Показать ещё %s коллекции"
+
+#: static/js/showmore.js:117 static/js/toolbar.js:716
+#, javascript-format
+msgid "Show %s more asset"
+msgid_plural "Show %s more assets"
+msgstr[0] "Показать ещё %s токен"
+msgstr[1] "Показать ещё %s токена"
+msgstr[2] "Показать ещё %s токенов"
+msgstr[3] "Показать ещё %s токена"
+
+#: static/js/showmore.js:118
+#, javascript-format
+msgid "Show %s more row"
+msgid_plural "Show %s more rows"
+msgstr[0] "Показать ещё %s строку"
+msgstr[1] "Показать ещё %s строки"
+msgstr[2] "Показать ещё %s строк"
+msgstr[3] "Показать ещё %s строки"
+
+#: static/js/site.js:134
+msgid "You can only swap from an address linked to your account."
+msgstr "Обменивать можно только с адреса, привязанного к твоему аккаунту."
+
+#: static/js/site.js:139
+msgid "Swap is not available."
+msgstr "Обмен недоступен."
+
+#: static/js/staking.js:13
+msgid "none known"
+msgstr "неизвестны"
+
+#: static/js/staking.js:14
+msgid "none"
+msgstr "нет"
+
+#: static/js/staking.js:21
+msgid ""
+"Some of this LP token is in the wallet, earning nothing, and a farm below "
+"takes it"
+msgstr "Часть этого LP-токена лежит в кошельке и ничего не приносит, а ферма ниже его принимает"
+
+#: static/js/staking.js:23
+msgid "This farm no longer pays: no open farm of its name takes this LP token"
+msgstr "Эта ферма больше не платит: ни одна открытая ферма с таким названием не принимает этот LP-токен"
+
+#: static/js/staking.js:38
+msgid "liquidity token farm"
+msgstr "ферма токенов ликвидности"
+
+#: static/js/staking.js:39
+msgid "liquid staking"
+msgstr "ликвидный стейкинг"
+
+#: static/js/staking.js:40
+msgid "staking"
+msgstr "стейкинг"
+
+#: static/js/staking.js:52
+msgid "%(provider)s, %(kind)s, app %(app)s"
+msgstr "%(provider)s, %(kind)s, приложение %(app)s"
+
+#. Translators: badge on a farm that no longer pays.
+#: static/js/staking.js:162
+msgid "ended"
+msgstr "завершено"
+
+#. Translators: badge on an LP token left in the wallet; matches the features page.
+#: static/js/staking.js:197
+msgid "idle"
+msgstr "простаивает"
+
+#: static/js/supply.js:13
+msgid "unknown"
+msgstr "неизвестно"
+
+#: static/js/supply.js:27
+msgid "From the asset's ARC-62 circulating supply app."
+msgstr "Из приложения ARC-62 для количества в обращении этого токена."
+
+#: static/js/supply.js:30
+msgid ""
+"Total supply minus the reserve address' balance (%(reserve)s) and burned "
+"tokens (%(burned)s), as ARC-62 defines it."
+msgstr "Общая эмиссия минус баланс резервного адреса (%(reserve)s) и сожжённые токены (%(burned)s), как определяет ARC-62."
+
+#: static/js/toolbar.js:349
+msgid "Could not load the collections' items; press to try again"
+msgstr "Не удалось загрузить элементы коллекций; нажми, чтобы попробовать ещё раз"
+
+#: static/js/toolbar.js:875
+msgid "Everything this address holds, except the NFTs."
+msgstr "Всё, что есть на этом адресе, кроме NFT."
+
+#: static/js/toolbar.js:876
+msgid "Everything this address holds."
+msgstr "Всё, что есть на этом адресе."
+
+#: static/js/toolbar.js:921
+msgid "Showing %(shown)s %(currency)s of %(whole)s %(currency)s"
+msgstr "Показано %(shown)s %(currency)s из %(whole)s %(currency)s"
+
+#: static/js/toolbar.js:1194
+msgid "Venues"
+msgstr "Площадки"
+
+#: static/js/toolbar.js:1257
+msgid "↓ Desc"
+msgstr "↓ Убыв."
+
+#: static/js/toolbar.js:1257
+msgid "↑ Asc"
+msgstr "↑ Возр."
+
+#: static/js/toolbar.js:1275
+msgid "Showing %(shown)s of %(total)s venue."
+msgid_plural "Showing %(shown)s of %(total)s venues."
+msgstr[0] "Показано %(shown)s из %(total)s площадки."
+msgstr[1] "Показано %(shown)s из %(total)s площадок."
+msgstr[2] "Показано %(shown)s из %(total)s площадок."
+msgstr[3] "Показано %(shown)s из %(total)s площадки."
+
+#: static/js/toolbar.js:1276
+msgid "Showing %(shown)s of %(total)s asset."
+msgid_plural "Showing %(shown)s of %(total)s assets."
+msgstr[0] "Показано %(shown)s из %(total)s токена."
+msgstr[1] "Показано %(shown)s из %(total)s токенов."
+msgstr[2] "Показано %(shown)s из %(total)s токенов."
+msgstr[3] "Показано %(shown)s из %(total)s токена."
+
+#: static/js/watchlist.js:14
+msgid "Nothing watched yet. Add an asset by its name, unit or asset ID."
+msgstr "Пока ничего не отслеживается. Добавь токен по названию, единице или ID."
+
+#: static/js/watchlist.js:15
+msgid "Your watchlist is full; remove an asset to add another."
+msgstr "Твой список отслеживания заполнен; удали токен, чтобы добавить другой."
+
+#: static/js/watchlist.js:16
+msgid "No such asset."
+msgstr "Такого токена нет."
+
+#: static/js/watchlist.js:18
+msgid "The watchlist is unavailable right now."
+msgstr "Список отслеживания сейчас недоступен."
+
+#: static/js/watchlist.js:19
+msgid "no price"
+msgstr "нет цены"
+
+#: static/js/watchlist.js:96
+msgid "Change over 24 hours"
+msgstr "Изменение за 24 часа"
+
+#: wallet_i18n/app/downloads.js:24
+msgid "The download failed. Please try again."
+msgstr "Скачивание не удалось. Попробуй ещё раз."
+
+#: wallet_i18n/app/push.js:28
+msgid "This device is on."
+msgstr "Это устройство включено."
+
+#: wallet_i18n/app/push.js:31
+msgid ""
+"Notifications are off for ASA Stats. Turn them on in the phone's Settings."
+msgstr "Уведомления для ASA Stats отключены. Включи их в настройках телефона."
+
+#: wallet_i18n/app/push.js:34
+msgid "The server refused this device."
+msgstr "Сервер отклонил это устройство."
+
+#: wallet_i18n/app/push.js:37
+msgid "Could not enable notifications."
+msgstr "Не удалось включить уведомления."
+
+#: wallet_i18n/app/signIn.js:34
+msgid ""
+"Social sign-in in the app needs iOS 17.4 or later, or Chrome 137 or later on "
+"Android. Sign in with email or a wallet, or link this sign-in on the website."
+msgstr "Для входа через соцсети в приложении нужна iOS 17.4 или новее либо Chrome 137 или новее на Android. Войди через эл. почту или кошелёк либо привяжи этот способ входа на сайте."
+
+#: wallet_i18n/app/signIn.js:38
+msgid "Sign-in did not finish. Try again."
+msgstr "Вход не завершён. Попробуй ещё раз."
+
+#: wallet_i18n/app/signIn.js:41
+msgid ""
+"Add a Google account to this phone first, or connect Google on the website."
+msgstr "Сначала добавь аккаунт Google на этот телефон или подключи Google на сайте."
+
+#. Translators: wallet is a wallet name such as Pera.
+#: wallet_i18n/app/walletHandoff.js:131
+msgid ""
+"Your phone closed ASA Stats while %(wallet)s was open, so that step did not "
+"finish. Please connect again."
+msgstr "Телефон закрыл ASA Stats, пока было открыто приложение %(wallet)s, поэтому этот шаг не завершён. Подключись снова."
+
+#: wallet_i18n/evmWalletComponent.js:261 wallet_i18n/walletComponent.js:158
+#: wallet_i18n/walletResume.js:516
+msgid "Verification failed"
+msgstr "Проверка не удалась"
+
+#. Translators: wallet is a wallet name such as Pera.
+#: wallet_i18n/main.js:119
+msgid "Checking %(wallet)s's answer…"
+msgstr "Проверка ответа %(wallet)s…"
+
+#: wallet_i18n/main.js:133
+msgid "Sign in"
+msgstr "Войти"
+
+#. Translators: wallet is a wallet name; next is the label of the button to tap, such as "Sign in".
+#: wallet_i18n/main.js:135
+msgid "%(wallet)s is connected. Tap %(next)s to finish."
+msgstr "Подключено: %(wallet)s. Нажми «%(next)s», чтобы завершить."
+
+#: wallet_i18n/main.js:141
+msgid ""
+"%(wallet)s did not answer in time, so that step did not finish. Please "
+"connect again."
+msgstr "Ответ от %(wallet)s не пришёл вовремя, поэтому этот шаг не завершён. Подключись снова."
+
+#: wallet_i18n/manageAdapters.js:20
+msgid "No EVM wallet available"
+msgstr "Нет доступного кошелька EVM"
+
+#: wallet_i18n/manageAdapters.js:24
+msgid "Connected wallet is not your primary address"
+msgstr "Подключённый кошелёк не является твоим основным адресом"
+
+#: wallet_i18n/manageAdapters.js:38
+msgid "Failed to load supported wallets"
+msgstr "Не удалось загрузить поддерживаемые кошельки"
+
+#: wallet_i18n/manageAdapters.js:52
+msgid ""
+"Connect your primary Algorand wallet (the one you sign in with) and make it "
+"the active account, then try again"
+msgstr "Подключи свой основной кошелёк Algorand (тот, с которым ты входишь), сделай его активным аккаунтом и попробуй ещё раз"
+
+#: wallet_i18n/manageAdapters.js:66 wallet_i18n/walletComponent.js:146
+msgid "No signed transaction returned"
+msgstr "Подписанная транзакция не возвращена"
+
+#: wallet_i18n/manageBootstrap.js:77
+msgid "Operation failed"
+msgstr "Операция не удалась"
+
+#: wallet_i18n/swapBootstrap.js:84 wallet_i18n/swapBootstrap.js:121
+#: wallet_i18n/swapBootstrap.js:199
+msgid "Connect your Algorand wallet and select an account"
+msgstr "Подключи свой кошелёк Algorand и выбери аккаунт"
+
+#: wallet_i18n/swapBridge.js:54
+msgid "No active wallet account"
+msgstr "Нет активного аккаунта кошелька"
+
+#: wallet_i18n/swapBridge.js:127 wallet_i18n/swapBridge.js:359
+msgid "Wallet did not sign a required transaction"
+msgstr "Кошелёк не подписал нужную транзакцию"
+
+#: wallet_i18n/swapBridge.js:351
+msgid "Wallet returned an incomplete transaction group"
+msgstr "Кошелёк вернул неполную группу транзакций"
+
+#: wallet_i18n/voteBootstrap.js:46 wallet_i18n/voteBridge.js:87
+msgid "Connect the wallet holding %(address)s first"
+msgstr "Сначала подключи кошелёк, в котором находится %(address)s"
+
+#: wallet_i18n/voteBootstrap.js:101
+msgid "Connected in this browser: %(accounts)s"
+msgstr "Подключено в этом браузере: %(accounts)s"
+
+#: wallet_i18n/voteBootstrap.js:102
+msgid "No wallet is connected in this browser."
+msgstr "В этом браузере не подключено ни одного кошелька."
+
+#: wallet_i18n/voteBootstrap.js:126
+msgid "Disconnect"
+msgstr "Отключить"
+
+#. Translators: wallet is a wallet name such as Pera.
+#: wallet_i18n/voteBootstrap.js:134
+msgid "Connect %(wallet)s"
+msgstr "Подключить %(wallet)s"
+
+#: wallet_i18n/voteBootstrap.js:165
+msgid "Option %(option)s"
+msgstr "Вариант %(option)s"
+
+#: wallet_i18n/voteBootstrap.js:174
+msgid "Option %(index)s (your vote)"
+msgstr "Вариант %(index)s (твой голос)"
+
+#: wallet_i18n/voteBootstrap.js:175
+msgid "Change to Option %(index)s"
+msgstr "Изменить на вариант %(index)s"
+
+#: wallet_i18n/voteBootstrap.js:192
+msgid "The wallet is still loading. Try again in a moment."
+msgstr "Кошелёк ещё загружается. Попробуй ещё раз через мгновение."
+
+#: wallet_i18n/voteBootstrap.js:198
+msgid "Waiting for your wallet to sign…"
+msgstr "Ожидание подписи кошелька…"
+
+#: wallet_i18n/voteBootstrap.js:203
+msgid ""
+"Vote for Option %(option)s confirmed in transaction %(txid)s. The ballots "
+"below update within a minute."
+msgstr "Голос за вариант %(option)s подтверждён в транзакции %(txid)s. Бюллетени ниже обновятся в течение минуты."
+
+#: wallet_i18n/voteBootstrap.js:302
+msgid "The wallet could not be loaded on this page."
+msgstr "Не удалось загрузить кошелёк на этой странице."
+
+#: wallet_i18n/voteBridge.js:93
+msgid "The wallet did not sign the vote"
+msgstr "Кошелёк не подписал голос"
+
+#: wallet_i18n/walletComponent.js:239
+msgid "Active"
+msgstr "Активный"
+
+#: wallet_i18n/walletComponent.js:260
+msgid "No accounts"
+msgstr "Нет аккаунтов"
+
+#. Translators: wallet is a wallet name such as Pera.
+#: wallet_i18n/walletResume.js:491 wallet_i18n/walletResumeEvm.js:395
+msgid ""
+"%(wallet)s signed before your phone closed ASA Stats. Finish signing in?"
+msgstr "Подпись в %(wallet)s получена до того, как телефон закрыл ASA Stats. Завершить вход?"
+
+#: wallet_i18n/walletResume.js:497 wallet_i18n/walletResumeEvm.js:367
+#: wallet_i18n/walletResumeEvm.js:395
+msgid "Finish signing in"
+msgstr "Завершить вход"
+
+#: wallet_i18n/walletResume.js:501 wallet_i18n/walletResumeEvm.js:309
+msgid "Not now"
+msgstr "Не сейчас"
+
+#: wallet_i18n/walletResumeEvm.js:125
+msgid "Your wallet"
+msgstr "Твой кошелёк"
+
+#: wallet_i18n/walletResumeEvm.js:340
+msgid "Checking your wallet's answer…"
+msgstr "Проверка ответа кошелька…"
+
+#. Translators: wallet is a wallet name such as Pera, or "Your wallet".
+#: wallet_i18n/walletResumeEvm.js:367
+msgid ""
+"%(wallet)s connected before your phone closed ASA Stats. Finish signing in?"
+msgstr "Подключение к %(wallet)s выполнено до того, как телефон закрыл ASA Stats. Завершить вход?"
+
+#: wallet_i18n/walletResumeEvm.js:368 wallet_i18n/walletResumeEvm.js:384
+msgid "Open %(wallet)s and sign the message."
+msgstr "Открой %(wallet)s и подпиши сообщение."
+
+#: wallet_i18n/walletResumeEvm.js:371 wallet_i18n/walletResumeEvm.js:386
+msgid "That did not finish. Please connect again."
+msgstr "Не получилось. Подключись снова."
+
+#: wallet_i18n/walletResumeEvm.js:383
+msgid ""
+"%(wallet)s did not answer before your phone closed ASA Stats. Sign in again?"
+msgstr "Ответ от %(wallet)s не пришёл до того, как телефон закрыл ASA Stats. Войти снова?"
+
+#: wallet_i18n/walletResumeEvm.js:383
+msgid "Sign in with %(wallet)s"
+msgstr "Войти через %(wallet)s"
+
+#: wallet_i18n/walletResumeEvm.js:413
+msgid ""
+"Your wallet did not answer in time, so that step did not finish. Please "
+"connect again."
+msgstr "Твой кошелёк не ответил вовремя, поэтому этот шаг не завершён. Подключись снова."
