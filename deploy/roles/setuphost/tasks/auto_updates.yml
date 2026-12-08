@@ -43,3 +43,22 @@
     mode: '0644'
   become: true
   tags: [autoupdates]
+
+- name: Check for needrestart's conf.d directory
+  ansible.builtin.stat:
+    path: /etc/needrestart/conf.d
+  register: setuphost_needrestart_confd
+  become: true
+  tags: [autoupdates]
+
+- name: Keep needrestart from restarting Redis, PostgreSQL, pgbouncer and cron jobs
+  ansible.builtin.copy:
+    src: needrestart-asastats.conf
+    dest: /etc/needrestart/conf.d/asastats.conf
+    owner: root
+    group: root
+    mode: '0644'
+    validate: perl -c %s
+  become: true
+  when: setuphost_needrestart_confd.stat.isdir | default(false)
+  tags: [autoupdates]

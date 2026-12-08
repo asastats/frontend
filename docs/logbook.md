@@ -9308,3 +9308,28 @@ pool missing?". Renamed to "Missing a staking pool?" with the features.html sent
 reusing each catalogue's staking term (de Staking-Pool, hr bazen za staking, ja ステーキング, ko 스테이킹, uk стейкінг,
 zh 质押, the others "staking"). The msgstrs were edited in place, so the next makemessages rewraps them. Unreviewed.
 Report 3 resolved as `rejected` (there is no wontfix status).
+
+## deploy/roles/setuphost/files/needrestart-asastats.conf - needrestart skips Redis, PostgreSQL, pgbouncer and cron jobs (2026-12-08)
+
+needrestart restarted Redis, PostgreSQL and every Python service on liveserver at 06:24 CET on 2026-12-08, after
+unattended-upgrades installed libexpat and libzstd (postgresql-16 16.16 came in the same run). The engine master
+`redis_6381` was down 06:25:56–06:26:24 (the shutdown save), then loading until ~06:27. The liquidity service died
+on the refused connection and came back after its `RestartSec`, recomputing from scratch. The 06:26 "Pact AMM update
+apps" cron run failed with a Redis timeout. Three export-status calls returned 500 (`BusyLoadingError`), and
+PostgreSQL was restarted three times. On 2026-11-26 at 06:29 needrestart had restarted a running cron job (a
+`run-r…` unit), which then ran twice. Story: `benchmark/MORNING-2026-12-08.md` in the workspace.
+
+`/etc/needrestart/conf.d/asastats.conf` sets `override_rc` to 0 for `^redis`, `^postgresql`, `^pgbouncer` and
+`^run-r`. In automatic mode needrestart then lists them and doesn't restart them. Our Python services keep
+restarting automatically: on 12-08 they were back within 5 s, and that keeps security fixes live without anyone
+acting. The skipped ones wait for a restart by hand (`sudo needrestart -r l` lists them; steps in the backend's
+`docs/provisioning.rst`, "Automatic upgrades and service restarts").
+
+Rejected: `$nrconf{restart} = 'l'` for everything, which would leave gunicorn and the engine on old libraries until
+someone restarts them; and holding more packages back, which stops their security updates themselves.
+`redis-server` was already held (`redisreplica` role).
+
+The file is copied with `validate: perl -c %s`, because needrestart `eval`s every `conf.d/*.conf` and dies on a
+syntax error. The task is skipped when `/etc/needrestart/conf.d` is missing (needrestart not installed, Molecule
+containers). Checked locally the way needrestart reads it: the six Redis/PostgreSQL/pgbouncer/cron units resolve to
+"list only", collector, gunicorn, huey and cron.service to "restart".
