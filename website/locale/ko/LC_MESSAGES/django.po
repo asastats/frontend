@@ -9259,3 +9259,33 @@ msgstr "주소가 프로필 주소와 일치하지 않아요"
 #: walletauth/views.py:139
 msgid "Your profile has no valid address"
 msgstr "프로필에 유효한 주소가 없어요"
+
+#: daovoting/summary.py:17
+msgctxt "DAO session phase"
+msgid "Voting not started"
+msgstr "투표 시작 전"
+
+#: daovoting/summary.py:18
+msgctxt "DAO session phase"
+msgid "Voting open"
+msgstr "투표 진행 중"
+
+#: daovoting/summary.py:19
+msgctxt "DAO session phase"
+msgid "Voting ended, weights under review"
+msgstr "투표 종료, 가중치 검토 중"
+
+#: daovoting/summary.py:20
+msgctxt "DAO session phase"
+msgid "Weights sealed, result not recorded"
+msgstr "가중치 확정됨, 결과 미기록"
+
+#: daovoting/summary.py:21
+msgctxt "DAO session phase"
+msgid "Passed"
+msgstr "가결"
+
+#: daovoting/summary.py:22
+msgctxt "DAO session phase"
+msgid "Failed"
+msgstr "부결"

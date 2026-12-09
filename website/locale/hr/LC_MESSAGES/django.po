@@ -634,7 +634,7 @@ msgstr "Cables limitni nalozi"
 
 #: languages/engine_msgids.py:49
 msgid "Choice Coin voting"
-msgstr "Choice Coin glasanje"
+msgstr "Choice Coin glasovanje"
 
 #: languages/engine_msgids.py:50
 msgid "Claimable"
@@ -1502,7 +1502,7 @@ msgstr ""
 msgid ""
 "✅ DAO governance — a limited-access, decentralized structure that will take "
 "custody of the project once on-chain voting is ready"
-msgstr "✅ Upravljanje putem DAO-a — decentralizirana struktura s ograničenim pristupom koja će preuzeti skrbništvo nad projektom čim glasanje na blockchainu bude spremno"
+msgstr "✅ Upravljanje putem DAO-a — decentralizirana struktura s ograničenim pristupom koja će preuzeti skrbništvo nad projektom čim glasovanje na blockchainu bude spremno"
 
 #: templates/about.html:27
 msgid "DAO Governance (2026)"
@@ -1513,10 +1513,7 @@ msgid ""
 "The ASA Stats DAO has been established, but it has not yet taken custody of "
 "the project: before that happens, we are testing the on-chain voting smart "
 "contract and the other prerequisites."
-msgstr ""
-"ASA Stats DAO je ustanovljen, ali još nije preuzeo skrbništvo nad projektom: "
-"prije toga testiramo pametni ugovor za glasanje na blockchainu i ostale "
-"preduvjete."
+msgstr "ASA Stats DAO je ustanovljen, ali još nije preuzeo skrbništvo nad projektom: prije toga testiramo pametni ugovor za glasovanje na blockchainu i ostale preduvjete."
 
 #: templates/about.html:30
 msgid "Current State"
@@ -1546,7 +1543,7 @@ msgstr "Ovlasti guvernera na stranici, poput pristupa API-ju, aktivne su putem p
 msgid ""
 "On-chain proposal voting is being tested on testnet and is planned for "
 "release in a future update."
-msgstr "Glasanje o prijedlozima na blockchainu testira se na testnetu i planirano je za jedno od budućih ažuriranja."
+msgstr "Glasovanje o prijedlozima na blockchainu testira se na testnetu i planirano je za jedno od budućih ažuriranja."
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"
@@ -1564,17 +1561,7 @@ msgid ""
 "discussions\" target=\"_blank\" rel=\"noopener\" title=\"Visit discussions "
 "section in our GitHub\">DAO Governance discussions</a> are all publicly "
 "available on GitHub."
-msgstr ""
-"„DAO bi trebao ostati stabilan. Nova mjesta dodavat će se samo na temelju "
-"posebnih prijedloga o kojima glasaju postojeći guverneri. Članstvo je "
-"namjerno ekskluzivno, transparentno i zatvoreno, osim ako se ne proširi "
-"formalnim upravljanjem na blockchainu.“ — <a href=\"https://medium.com/"
-"@asastats/dao-subscription-and-governance-staking-updates-c2d3244f4c03\" "
-"target=\"_blank\" rel=\"noopener\" title=\"Pročitaj cijeli članak na "
-"Mediumu\">ASA Stats Medium: New DAO Seat Model</a> <a href=\"https://github."
-"com/asastats/dao-discussion/discussions\" target=\"_blank\" rel=\"noopener\" "
-"title=\"Posjeti odjeljak rasprava na našem GitHubu\">Rasprave o DAO "
-"upravljanju</a> sve su javno dostupne na GitHubu."
+msgstr "„DAO bi trebao ostati stabilan. Nova mjesta dodavat će se samo na temelju posebnih prijedloga o kojima glasuju postojeći guverneri. Članstvo je namjerno ekskluzivno, transparentno i zatvoreno, osim ako se ne proširi formalnim upravljanjem na blockchainu.“ — <a href=\"https://medium.com/@asastats/dao-subscription-and-governance-staking-updates-c2d3244f4c03\" target=\"_blank\" rel=\"noopener\" title=\"Pročitaj cijeli članak na Mediumu\">ASA Stats Medium: New DAO Seat Model</a> <a href=\"https://github.com/asastats/dao-discussion/discussions\" target=\"_blank\" rel=\"noopener\" title=\"Posjeti odjeljak rasprava na našem GitHubu\">Rasprave o DAO upravljanju</a> sve su javno dostupne na GitHubu."
 
 #: templates/about.html:41
 msgid "Infrastructure & Design Principles"
@@ -1638,7 +1625,7 @@ msgstr ""
 #: templates/about.html:57
 msgid ""
 "DAO voting and treasury expansion are part of the next development phase"
-msgstr "DAO glasanje i proširenje riznice dio su sljedeće faze razvoja"
+msgstr "DAO glasovanje i proširenje riznice dio su sljedeće faze razvoja"
 
 #: templates/about.html:59
 msgid ""
@@ -3017,11 +3004,7 @@ msgid ""
 "while voting is open), known after voting ends. The vote is an application "
 "call signed by the seat's own account. Connect the wallet that holds it, "
 "then pick an option. You can change your vote until voting ends."
-msgstr ""
-"Težina je min(glasovi × 1 ASASTATS, najmanji iznos ASASTATS na adresi mjesta "
-"dok je glasanje otvoreno) i poznata je nakon završetka glasanja. Glas je "
-"poziv aplikacije koji potpisuje račun samog mjesta. Poveži novčanik koji ga "
-"drži, zatim odaberi opciju. Glas možeš mijenjati do završetka glasanja."
+msgstr "Vrijednost glasova je min(glasovi × 1 ASASTATS, najmanji iznos ASASTATS na adresi mjesta dok je glasovanje otvoreno) i poznata je nakon završetka glasovanja. Glas je poziv aplikacije koji potpisuje račun samog mjesta. Poveži novčanik koji ga drži, zatim odaberi opciju. Glas možeš mijenjati do završetka glasovanja."
 
 #: templates/daovoting/_vote_panel.html:11
 msgid ""
@@ -3030,12 +3013,7 @@ msgid ""
 "Defly: More → Preferences → Advanced → Developer mode Enabled), otherwise it "
 "refuses to sign with \"invalid testnet genesis\". If it still refuses, click "
 "Disconnect and connect again."
-msgstr ""
-"Ova sesija radi na TestNetu. Prije povezivanja prebaci aplikaciju novčanika "
-"na TestNet (Pera: Settings → Developer Settings → Node Settings → TestNet; "
-"Defly: More → Preferences → Advanced → Developer mode Enabled), inače će "
-"odbiti potpisati s porukom \"invalid testnet genesis\". Ako i dalje odbija, "
-"klikni Prekini vezu i ponovno se poveži."
+msgstr "Ova sjednica radi na TestNetu. Prije povezivanja prebaci aplikaciju novčanika na TestNet (Pera: Settings → Developer Settings → Node Settings → TestNet; Defly: More → Preferences → Advanced → Developer mode Enabled), inače će odbiti potpisati s porukom \"invalid testnet genesis\". Ako i dalje odbija, klikni Prekini vezu i ponovno se poveži."
 
 #: templates/daovoting/_vote_panel.html:22
 #: templates/daovoting/governors.html:20 templates/daovoting/session.html:69
@@ -3057,11 +3035,11 @@ msgstr "još nije izmjereno"
 #: templates/daovoting/_vote_panel.html:24 templates/daovoting/session.html:56
 #: templates/daovoting/session.html:69
 msgid "Weight"
-msgstr "Težina"
+msgstr "Vrijednost glasova"
 
 #: templates/daovoting/_vote_panel.html:24
 msgid "known after voting ends"
-msgstr "poznato nakon završetka glasanja"
+msgstr "poznato nakon završetka glasovanja"
 
 #: templates/daovoting/_vote_panel.html:24
 #, python-format
@@ -3080,26 +3058,20 @@ msgstr "Opcija %(option)s"
 
 #: templates/daovoting/_vote_panel.html:25 templates/daovoting/session.html:75
 msgid "not voted"
-msgstr "nema glasa"
+msgstr "glas nije zabilježen"
 
 #: templates/daovoting/_vote_panel.html:27
 msgid ""
 "The lowest amount is below what this seat's votes allow, so its weight is "
 "that amount. Keep the ASASTATS on the seat address until voting ends."
-msgstr ""
-"Najmanji iznos niži je od onoga što glasovi ovog mjesta dopuštaju, pa je "
-"težina jednaka tom iznosu. Drži ASASTATS na adresi mjesta do završetka "
-"glasanja."
+msgstr "Najmanji iznos niži je od onoga što glasovi ovog mjesta dopuštaju, pa je vrijednost glasova jednaka tom iznosu. Drži ASASTATS na adresi mjesta do završetka glasovanja."
 
 #: templates/daovoting/_vote_panel.html:27
 msgid ""
 "The lowest amount so far is below what this seat's votes allow, so its "
 "weight is that amount. Keep the ASASTATS on the seat address until voting "
 "ends."
-msgstr ""
-"Dosadašnji najmanji iznos niži je od onoga što glasovi ovog mjesta "
-"dopuštaju, pa je težina jednaka tom iznosu. Drži ASASTATS na adresi mjesta "
-"do završetka glasanja."
+msgstr "Dosadašnji najmanji iznos niži je od onoga što glasovi ovog mjesta dopuštaju, pa je vrijednost glasova jednaka tom iznosu. Drži ASASTATS na adresi mjesta do završetka glasovanja."
 
 #: templates/daovoting/_vote_panel.html:30
 msgid "Where the lowest amount was found"
@@ -3122,11 +3094,11 @@ msgstr "Promijeni na opciju %(index)s"
 #: templates/daovoting/_vote_panel.html:38
 #, python-format
 msgid "Vote Option %(index)s"
-msgstr "Glasaj za opciju %(index)s"
+msgstr "Glasuj za opciju %(index)s"
 
 #: templates/daovoting/_vote_panel.html:42
 msgid "Voting has not started yet."
-msgstr "Glasanje još nije počelo."
+msgstr "Glasovanje još nije počelo."
 
 #: templates/daovoting/governors.html:4 templates/daovoting/governors.html:9
 msgid "DAO governors"
@@ -3142,11 +3114,11 @@ msgstr "Svako mjesto s glasovima u Permission dApp-u"
 
 #: templates/daovoting/governors.html:13 templates/daovoting/session.html:14
 msgid "All sessions"
-msgstr "Sve sesije"
+msgstr "Sve sjednice"
 
 #: templates/daovoting/governors.html:15 templates/daovoting/index.html:15
 msgid "Voting is not available on this site yet."
-msgstr "Glasanje na ovoj stranici još nije dostupno."
+msgstr "Glasovanje na ovoj stranici još nije dostupno."
 
 #: templates/daovoting/governors.html:17
 #, python-format
@@ -3160,9 +3132,9 @@ msgstr[2] "%(n)s mjesta"
 #, python-format
 msgid "%(n)s session"
 msgid_plural "%(n)s sessions"
-msgstr[0] "%(n)s sesija"
-msgstr[1] "%(n)s sesije"
-msgstr[2] "%(n)s sesija"
+msgstr[0] "%(n)s sjednica"
+msgstr[1] "%(n)s sjednice"
+msgstr[2] "%(n)s sjednica"
 
 #: templates/daovoting/governors.html:17
 #, python-format
@@ -3175,7 +3147,7 @@ msgstr "Mjesto"
 
 #: templates/daovoting/governors.html:20
 msgid "Voted in"
-msgstr "Glasalo u"
+msgstr "Glasovalo u"
 
 #: templates/daovoting/governors.html:26
 #, python-format
@@ -3184,7 +3156,7 @@ msgstr "%(voted)s od %(total)s"
 
 #: templates/daovoting/governors.html:26
 msgid "not voted yet"
-msgstr "još nije glasalo"
+msgstr "još nije glasovalo"
 
 #: templates/daovoting/governors.html:29 templates/daovoting/session.html:80
 msgid "No seat has votes."
@@ -3192,26 +3164,26 @@ msgstr "Nijedno mjesto nema glasova."
 
 #: templates/daovoting/index.html:5 templates/daovoting/index.html:10
 msgid "DAO voting"
-msgstr "DAO glasanje"
+msgstr "DAO glasovanje"
 
 #: templates/daovoting/index.html:6
 msgid "ASA Stats DAO voting sessions: proposals, totals, turnout and quorum"
-msgstr "Sesije glasanja ASA Stats DAO-a: prijedlozi, zbrojevi, odaziv i kvorum"
+msgstr "Sjednice ASA Stats DAO-a: prijedlozi, zbrojevi, odaziv i kvorum"
 
 #: templates/daovoting/index.html:11
 #, python-format
 msgid "Sessions of the %(website_name)s DAO, read from the Voting dApp"
-msgstr "Sesije %(website_name)s DAO-a, pročitane iz Voting dApp-a"
+msgstr "Sjednice %(website_name)s DAO-a, učitane iz Voting dApp-a"
 
 #: templates/daovoting/index.html:17
 #, python-format
 msgid "Voting dApp %(app_id)s on %(network)s, round %(current_round)s."
-msgstr "Voting dApp %(app_id)s na %(network)s, runda %(current_round)s."
+msgstr "Voting dApp %(app_id)s na %(network)su, runda %(current_round)s."
 
 #: templates/daovoting/index.html:17
 #, python-format
 msgid "Voting dApp %(app_id)s on %(network)s."
-msgstr "Voting dApp %(app_id)s na %(network)s."
+msgstr "Voting dApp %(app_id)s na %(network)su."
 
 #: templates/daovoting/index.html:17 templates/daovoting/session.html:14
 msgid "Governors"
@@ -3219,41 +3191,34 @@ msgstr "Guverneri"
 
 #: templates/daovoting/index.html:19
 msgid "No voting session has been created yet."
-msgstr "Još nije stvorena nijedna sesija glasanja."
+msgstr "Još nije stvorena nijedna sjednica."
 
 #: templates/daovoting/index.html:25 templates/daovoting/session.html:10
 #, python-format
 msgid "Session %(id)s"
-msgstr "Sesija %(id)s"
+msgstr "%(id)s. sjednica"
 
 #: templates/daovoting/index.html:27
 #, python-format
 msgid "%(voters)s seat voted; weights are known after voting ends."
 msgid_plural "%(voters)s seats voted; weights are known after voting ends."
-msgstr[0] ""
-"%(voters)s mjesto je glasalo; težine su poznate nakon završetka glasanja."
-msgstr[1] ""
-"%(voters)s mjesta su glasala; težine su poznate nakon završetka glasanja."
-msgstr[2] ""
-"%(voters)s mjesta je glasalo; težine su poznate nakon završetka glasanja."
+msgstr[0] "%(voters)s mjesto je glasovalo; vrijednosti glasova poznate su nakon završetka glasovanja."
+msgstr[1] "%(voters)s mjesta su glasovala; vrijednosti glasova poznate su nakon završetka glasovanja."
+msgstr[2] "%(voters)s mjesta je glasovalo; vrijednosti glasova poznate su nakon završetka glasovanja."
 
 #: templates/daovoting/index.html:28
 #, python-format
 msgid ""
 "%(voters)s of %(seats)s seats voted; at most %(turnout)s of %(possible)s "
 "possible weight (%(share)s %%)."
-msgstr ""
-"Glasalo je %(voters)s od %(seats)s mjesta; najviše %(turnout)s od "
-"%(possible)s moguće težine (%(share)s %%)."
+msgstr "Glasovalo je %(voters)s od %(seats)s mjesta; najviše %(turnout)s od %(possible)s moguće vrijednosti glasova (%(share)s %%)."
 
 #: templates/daovoting/index.html:28 templates/daovoting/session.html:51
 #, python-format
 msgid ""
 "%(voters)s of %(seats)s seats voted; %(turnout)s of %(possible)s possible "
 "weight (%(share)s %%)."
-msgstr ""
-"Glasalo je %(voters)s od %(seats)s mjesta; %(turnout)s od %(possible)s "
-"moguće težine (%(share)s %%)."
+msgstr "Glasovalo je %(voters)s od %(seats)s mjesta; %(turnout)s od %(possible)s moguće vrijednosti glasova (%(share)s %%)."
 
 #: templates/daovoting/index.html:29
 #, python-format
@@ -3284,33 +3249,29 @@ msgstr "oko %(days)s dana"
 #: templates/daovoting/index.html:33 templates/daovoting/session.html:18
 #, python-format
 msgid "Voting starts in %(rounds_text)s (%(days_text)s)."
-msgstr "Glasanje počinje za %(rounds_text)s (%(days_text)s)."
+msgstr "Glasovanje počinje za %(rounds_text)s (%(days_text)s)."
 
 #: templates/daovoting/index.html:34 templates/daovoting/session.html:19
 #, python-format
 msgid "Voting ends in %(rounds_text)s (%(days_text)s)."
-msgstr "Glasanje završava za %(rounds_text)s (%(days_text)s)."
+msgstr "Glasovanje završava za %(rounds_text)s (%(days_text)s)."
 
 #: templates/daovoting/index.html:35
 #, python-format
 msgid ""
 "Weights under review; sealing possible in %(rounds_text)s (%(days_text)s)."
-msgstr ""
-"Težine su u pregledu; zapečaćivanje je moguće za %(rounds_text)s "
-"(%(days_text)s)."
+msgstr "U tijeku je provjera vrijednosti glasova; zapečaćivanje je moguće za %(rounds_text)s (%(days_text)s)."
 
 #: templates/daovoting/session.html:5
 #, python-format
 msgid "%(name)s - DAO voting session %(id)s"
-msgstr "%(name)s - sesija DAO glasanja %(id)s"
+msgstr "%(name)s - %(id)s. sjednica DAO-a"
 
 #: templates/daovoting/session.html:6
 #, python-format
 msgid ""
 "ASA Stats DAO voting session %(id)s: proposal, options, totals and ballots"
-msgstr ""
-"Sesija glasanja ASA Stats DAO-a %(id)s: prijedlog, opcije, zbrojevi i "
-"glasački listići"
+msgstr "%(id)s. sjednica ASA Stats DAO-a: prijedlog, opcije, zbrojevi i glasački listići"
 
 #: templates/daovoting/session.html:16
 msgid "Rounds"
@@ -3321,25 +3282,20 @@ msgstr "Runde"
 msgid ""
 "Voting from round %(start)s to round %(end)s; the weights can be sealed from "
 "round %(seal)s; now round %(current_round)s."
-msgstr ""
-"Glasanje od runde %(start)s do runde %(end)s; težine se mogu zapečatiti od "
-"runde %(seal)s; trenutno runda %(current_round)s."
+msgstr "Glasovanje od runde %(start)s do runde %(end)s; vrijednosti glasova mogu se zapečatiti od runde %(seal)s; trenutno runda %(current_round)s."
 
 #: templates/daovoting/session.html:17
 #, python-format
 msgid ""
 "Voting from round %(start)s to round %(end)s; the weights can be sealed from "
 "round %(seal)s."
-msgstr ""
-"Glasanje od runde %(start)s do runde %(end)s; težine se mogu zapečatiti od "
-"runde %(seal)s."
+msgstr "Glasovanje od runde %(start)s do runde %(end)s; vrijednosti glasova mogu se zapečatiti od runde %(seal)s."
 
 #: templates/daovoting/session.html:20
 #, python-format
 msgid ""
 "Review of the weights: sealing possible in %(rounds_text)s (%(days_text)s)."
-msgstr ""
-"Pregled težina: zapečaćivanje je moguće za %(rounds_text)s (%(days_text)s)."
+msgstr "Provjera vrijednosti glasova: zapečaćivanje je moguće za %(rounds_text)s (%(days_text)s)."
 
 #: templates/daovoting/session.html:22
 msgid "Proposal"
@@ -3356,37 +3312,27 @@ msgstr "Objavljena datoteka prijedloga"
 
 #: templates/daovoting/session.html:30
 msgid "How weights are counted"
-msgstr "Kako se računaju težine"
+msgstr "Kako se računaju vrijednosti glasova"
 
 #: templates/daovoting/session.html:31
 msgid ""
 "A seat's weight is the smaller of its votes × 1 ASASTATS and the lowest "
 "ASASTATS it held on the seat address while voting was open (mainnet "
 "holdings, at the same times as this session's rounds)."
-msgstr ""
-"Težina mjesta jednaka je manjoj od dviju vrijednosti: njegovi glasovi × 1 "
-"ASASTATS i najmanji iznos ASASTATS koji je držalo na adresi mjesta dok je "
-"glasanje bilo otvoreno (stanje na mainnetu, u istim trenucima kao runde ove "
-"sesije)."
+msgstr "Vrijednost glasova pojedinog mjesta jednaka je manjoj od dviju vrijednosti: broju njegovih glasova pomnoženom s 1 ASASTATS ili najmanjem stanju tokena ASASTATS na adresi tog mjesta tijekom trajanja glasovanja (prema stanju na mainnetu u rundama koje odgovaraju ovoj sjednici)."
 
 #: templates/daovoting/session.html:31
 msgid ""
 "A seat's weight is the smaller of its votes × 1 ASASTATS and the lowest "
 "ASASTATS it held on the seat address while voting was open."
-msgstr ""
-"Težina mjesta jednaka je manjoj od dviju vrijednosti: njegovi glasovi × 1 "
-"ASASTATS i najmanji iznos ASASTATS koji je držalo na adresi mjesta dok je "
-"glasanje bilo otvoreno."
+msgstr "Vrijednost glasova pojedinog mjesta jednaka je manjoj od dviju vrijednosti: broju njegovih glasova pomnoženom s 1 ASASTATS ili najmanjem stanju tokena ASASTATS na adresi tog mjesta tijekom trajanja glasovanja."
 
 #: templates/daovoting/session.html:31
 msgid ""
 "Buying during voting adds nothing; selling or moving ASASTATS off the seat "
 "address lowers the weight. The weights are written after voting ends, "
 "reviewed, and then sealed."
-msgstr ""
-"Kupnja tijekom glasanja ništa ne dodaje; prodaja ili premještanje ASASTATS s "
-"adrese mjesta smanjuje težinu. Težine se upisuju nakon završetka glasanja, "
-"pregledavaju, a zatim pečate."
+msgstr "Kupnja tijekom glasovanja ništa ne dodaje; prodaja ili premještanje ASASTATS s adrese mjesta smanjuje vrijednost glasova. Vrijednosti glasova upisuju se nakon završetka glasovanja, provjeravaju, a zatim pečate."
 
 #: templates/daovoting/session.html:32
 #, python-format
@@ -3426,7 +3372,7 @@ msgstr ""
 
 #: templates/daovoting/session.html:33
 msgid "Final weights"
-msgstr "Konačne težine"
+msgstr "Konačne vrijednosti glasova"
 
 #: templates/daovoting/session.html:35
 #, python-format
@@ -3442,18 +3388,14 @@ msgstr "Objavljena konačna datoteka"
 msgid ""
 "Weights so far: lowest amounts up to mainnet round %(round)s (%(time)s). "
 "They can only go down until voting ends."
-msgstr ""
-"Dosadašnje težine: najmanji iznosi do mainnet runde %(round)s (%(time)s). Do "
-"završetka glasanja mogu se samo smanjivati."
+msgstr "Dosadašnje vrijednosti glasova: najmanji iznosi do mainnet runde %(round)s (%(time)s). Do završetka glasovanja mogu se samo smanjivati."
 
 #: templates/daovoting/session.html:37
 #, python-format
 msgid ""
 "Weights so far: lowest amounts up to mainnet round %(round)s. They can only "
 "go down until voting ends."
-msgstr ""
-"Dosadašnje težine: najmanji iznosi do mainnet runde %(round)s. Do završetka "
-"glasanja mogu se samo smanjivati."
+msgstr "Dosadašnje vrijednosti glasova: najmanji iznosi do mainnet runde %(round)s. Do završetka glasovanja mogu se samo smanjivati."
 
 #: templates/daovoting/session.html:37
 msgid "The file"
@@ -3463,9 +3405,7 @@ msgstr "Datoteka"
 msgid ""
 "Governors: sign in to vote here with a linked seat. Any wallet can also call "
 "the Voting dApp directly; that vote counts the same."
-msgstr ""
-"Ako si guverner, prijavi se da ovdje glasaš povezanim mjestom. Bilo koji "
-"novčanik može i izravno pozvati Voting dApp; takav glas vrijedi jednako."
+msgstr "Ako si guverner, prijavi se da ovdje glasuješ povezanim mjestom. Bilo koji novčanik može i izravno pozvati Voting dApp; takav glas vrijedi jednako."
 
 #: templates/daovoting/session.html:45
 msgid "Totals"
@@ -3479,26 +3419,17 @@ msgid ""
 msgid_plural ""
 "%(voters)s seats voted. Weights are known after voting ends, or once weights "
 "so far are published."
-msgstr[0] ""
-"%(voters)s mjesto je glasalo. Težine su poznate nakon završetka glasanja ili "
-"kad se objave dosadašnje težine."
-msgstr[1] ""
-"%(voters)s mjesta su glasala. Težine su poznate nakon završetka glasanja ili "
-"kad se objave dosadašnje težine."
-msgstr[2] ""
-"%(voters)s mjesta je glasalo. Težine su poznate nakon završetka glasanja ili "
-"kad se objave dosadašnje težine."
+msgstr[0] "%(voters)s mjesto je glasovalo. Vrijednosti glasova poznate su nakon završetka glasovanja ili kad se objave dosadašnje vrijednosti glasova."
+msgstr[1] "%(voters)s mjesta su glasovala. Vrijednosti glasova poznate su nakon završetka glasovanja ili kad se objave dosadašnje vrijednosti glasova."
+msgstr[2] "%(voters)s mjesta je glasovalo. Vrijednosti glasova poznate su nakon završetka glasovanja ili kad se objave dosadašnje vrijednosti glasova."
 
 #: templates/daovoting/session.html:47
 #, python-format
 msgid "%(voters)s seat voted. Weights are known after voting ends."
 msgid_plural "%(voters)s seats voted. Weights are known after voting ends."
-msgstr[0] ""
-"%(voters)s mjesto je glasalo. Težine su poznate nakon završetka glasanja."
-msgstr[1] ""
-"%(voters)s mjesta su glasala. Težine su poznate nakon završetka glasanja."
-msgstr[2] ""
-"%(voters)s mjesta je glasalo. Težine su poznate nakon završetka glasanja."
+msgstr[0] "%(voters)s mjesto je glasovalo. Vrijednosti glasova poznate su nakon završetka glasovanja."
+msgstr[1] "%(voters)s mjesta su glasovala. Vrijednosti glasova poznate su nakon završetka glasovanja."
+msgstr[2] "%(voters)s mjesta je glasovalo. Vrijednosti glasova poznate su nakon završetka glasovanja."
 
 #: templates/daovoting/session.html:49
 msgid ""
@@ -3545,10 +3476,7 @@ msgid ""
 "Weight is min(votes × 1,000,000, lowest ASASTATS). Until a seat's final "
 "amount is written it uses the lowest amount so far, as an upper bound; for a "
 "seat that has not voted it is the weight it would have."
-msgstr ""
-"Težina je min(glasovi × 1.000.000, najmanji iznos ASASTATS). Dok se ne upiše "
-"konačni iznos mjesta, koristi se dosadašnji najmanji iznos kao gornja "
-"granica; za mjesto koje nije glasalo to je težina koju bi imalo."
+msgstr "Vrijednost glasova računa se kao min(glasovi × 1.000.000, najmanji iznos ASASTATS). Dok se za mjesto ne zabilježi konačni iznos, kao gornja granica koristi se dotad najmanji zabilježeni iznos; za mjesto koje nije glasovalo, to predstavlja vrijednost glasova koju bi ostvarilo."
 
 #: templates/daovoting/session.html:77
 msgid "at most"
@@ -4157,7 +4085,7 @@ msgid ""
 "project: we are first testing the on-chain voting smart contract and the "
 "other prerequisites. <strong>DAO membership is currently closed</strong> — "
 "it was issued to those who staked 500,000 ASASTATS over a 10-month period."
-msgstr "Da, osnovan je, ali još nije preuzeo skrbništvo nad projektom: najprije testiramo pametni ugovor za glasanje na blockchainu i ostale preduvjete. <strong>Članstvo u DAO-u trenutno je zatvoreno</strong> — dodijeljeno je onima koji su 10 mjeseci imali 500.000 ASASTATS u stakingu."
+msgstr "Da, osnovan je, ali još nije preuzeo skrbništvo nad projektom: najprije testiramo pametni ugovor za glasovanje na blockchainu i ostale preduvjete. <strong>Članstvo u DAO-u trenutno je zatvoreno</strong> — dodijeljeno je onima koji su 10 mjeseci imali 500.000 ASASTATS u stakingu."
 
 #: templates/faq.html:50
 msgid "Can I still become a governor?"
@@ -4170,13 +4098,7 @@ msgid ""
 "rel=\"noopener\" title=\"Read the Medium article\">New DAO Seat Model</a>, "
 "new seats can only be created via DAO vote. You can still access full "
 "functionality by subscribing to the <strong>Cluster tier</strong>."
-msgstr ""
-"Trenutno ne. Prema <a href=\"https://medium.com/@asastats/dao-subscription-"
-"and-governance-staking-updates-c2d3244f4c03\" target=\"_blank\" "
-"rel=\"noopener\" title=\"Pročitaj članak na Mediumu\">novom modelu DAO "
-"mjesta</a>, nova mjesta mogu se stvoriti samo glasanjem u DAO-u. Punu "
-"funkcionalnost i dalje možeš dobiti pretplatom na <strong>razinu Cluster</"
-"strong>."
+msgstr "Trenutno ne. Prema <a href=\"https://medium.com/@asastats/dao-subscription-and-governance-staking-updates-c2d3244f4c03\" target=\"_blank\" rel=\"noopener\" title=\"Pročitaj članak na Mediumu\">novom modelu DAO mjesta</a>, nova mjesta mogu se stvoriti samo glasovanjem u DAO-u. Punu funkcionalnost i dalje možeš dobiti pretplatom na <strong>razinu Cluster</strong>."
 
 #: templates/faq.html:55
 msgid "Where can I buy ASASTATS?"
@@ -9617,3 +9539,33 @@ msgstr "Adresa se ne podudara s adresom tvog profila"
 #: walletauth/views.py:139
 msgid "Your profile has no valid address"
 msgstr "Tvoj profil nema ispravnu adresu"
+
+#: daovoting/summary.py:17
+msgctxt "DAO session phase"
+msgid "Voting not started"
+msgstr "Glasovanje nije počelo"
+
+#: daovoting/summary.py:18
+msgctxt "DAO session phase"
+msgid "Voting open"
+msgstr "Glasovanje je otvoreno"
+
+#: daovoting/summary.py:19
+msgctxt "DAO session phase"
+msgid "Voting ended, weights under review"
+msgstr "Sjednica je završila, u tijeku je provjera vrijednosti glasova"
+
+#: daovoting/summary.py:20
+msgctxt "DAO session phase"
+msgid "Weights sealed, result not recorded"
+msgstr "Vrijednosti glasova zapečaćene, rezultat nije upisan"
+
+#: daovoting/summary.py:21
+msgctxt "DAO session phase"
+msgid "Passed"
+msgstr "Prihvaćeno"
+
+#: daovoting/summary.py:22
+msgctxt "DAO session phase"
+msgid "Failed"
+msgstr "Odbijeno"

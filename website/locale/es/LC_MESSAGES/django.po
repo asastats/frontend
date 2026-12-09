@@ -9751,3 +9751,33 @@ msgstr "La dirección no coincide con la dirección de tu perfil"
 #: walletauth/views.py:139
 msgid "Your profile has no valid address"
 msgstr "Tu perfil no tiene una dirección válida"
+
+#: daovoting/summary.py:17
+msgctxt "DAO session phase"
+msgid "Voting not started"
+msgstr "Votación no iniciada"
+
+#: daovoting/summary.py:18
+msgctxt "DAO session phase"
+msgid "Voting open"
+msgstr "Votación abierta"
+
+#: daovoting/summary.py:19
+msgctxt "DAO session phase"
+msgid "Voting ended, weights under review"
+msgstr "Votación terminada, pesos en revisión"
+
+#: daovoting/summary.py:20
+msgctxt "DAO session phase"
+msgid "Weights sealed, result not recorded"
+msgstr "Pesos sellados, resultado sin registrar"
+
+#: daovoting/summary.py:21
+msgctxt "DAO session phase"
+msgid "Passed"
+msgstr "Aprobada"
+
+#: daovoting/summary.py:22
+msgctxt "DAO session phase"
+msgid "Failed"
+msgstr "Rechazada"

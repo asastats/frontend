@@ -9333,3 +9333,13 @@ The file is copied with `validate: perl -c %s`, because needrestart `eval`s ever
 syntax error. The task is skipped when `/etc/needrestart/conf.d` is missing (needrestart not installed, Molecule
 containers). Checked locally the way needrestart reads it: the six Redis/PostgreSQL/pgbouncer/cron units resolve to
 "list only", collector, gunicorn, huey and cron.service to "restart".
+
+## website/daovoting/summary.py — phase labels translatable (2026-12-09)
+
+The `PHASES` badge labels were plain strings, so every language showed them in English (a Croatian reader noticed
+"Voting ended, weights under review" on /dao/). They are now `pgettext_lazy` with context "DAO session phase", so the
+bare "Passed"/"Failed" cannot collide with another msgid. Only hr has translations so far (entries appended by hand,
+no makemessages run); the other languages fall back to English until the next makemessages and a draft. The keys,
+not the labels, are what the functional tests assert (`data-phase`).
+Correction the same day: the other 14 languages got their six phase labels too (appended by hand like hr, unreviewed,
+each catalogue's own weight/seal terms).

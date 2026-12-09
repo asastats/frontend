@@ -9404,3 +9404,33 @@ msgstr "アドレスがプロフィールのアドレスと一致しません"
 #: walletauth/views.py:139
 msgid "Your profile has no valid address"
 msgstr "プロフィールに有効なアドレスがありません"
+
+#: daovoting/summary.py:17
+msgctxt "DAO session phase"
+msgid "Voting not started"
+msgstr "投票開始前"
+
+#: daovoting/summary.py:18
+msgctxt "DAO session phase"
+msgid "Voting open"
+msgstr "投票受付中"
+
+#: daovoting/summary.py:19
+msgctxt "DAO session phase"
+msgid "Voting ended, weights under review"
+msgstr "投票終了、ウェイトを確認中"
+
+#: daovoting/summary.py:20
+msgctxt "DAO session phase"
+msgid "Weights sealed, result not recorded"
+msgstr "ウェイト確定済み、結果は未記録"
+
+#: daovoting/summary.py:21
+msgctxt "DAO session phase"
+msgid "Passed"
+msgstr "可決"
+
+#: daovoting/summary.py:22
+msgctxt "DAO session phase"
+msgid "Failed"
+msgstr "否決"

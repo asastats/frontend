@@ -9666,3 +9666,33 @@ msgstr "Адреса не збігається з адресою твого пр
 #: walletauth/views.py:139
 msgid "Your profile has no valid address"
 msgstr "У твоєму профілі немає дійсної адреси"
+
+#: daovoting/summary.py:17
+msgctxt "DAO session phase"
+msgid "Voting not started"
+msgstr "Голосування не почалося"
+
+#: daovoting/summary.py:18
+msgctxt "DAO session phase"
+msgid "Voting open"
+msgstr "Голосування відкрите"
+
+#: daovoting/summary.py:19
+msgctxt "DAO session phase"
+msgid "Voting ended, weights under review"
+msgstr "Голосування завершено, ваги перевіряються"
+
+#: daovoting/summary.py:20
+msgctxt "DAO session phase"
+msgid "Weights sealed, result not recorded"
+msgstr "Ваги запечатано, результат не записано"
+
+#: daovoting/summary.py:21
+msgctxt "DAO session phase"
+msgid "Passed"
+msgstr "Ухвалено"
+
+#: daovoting/summary.py:22
+msgctxt "DAO session phase"
+msgid "Failed"
+msgstr "Відхилено"

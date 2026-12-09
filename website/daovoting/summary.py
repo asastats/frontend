@@ -3,6 +3,8 @@
 import hashlib
 import json
 
+from django.utils.translation import pgettext_lazy
+
 MICRO = 1_000_000
 NOT_VOTED = 255
 ROUNDS_PER_DAY = 31_900  # testnet, measured 2026-11-26 (docs/logbook.md)
@@ -12,12 +14,12 @@ STATUS_OPEN, STATUS_SEALED, STATUS_PASSED, STATUS_FAILED = 0, 1, 2, 3
 
 #: phase key -> label; the keys are asserted by the functional tests
 PHASES = {
-    "upcoming": "Voting not started",
-    "voting": "Voting open",
-    "weighing": "Voting ended, weights under review",
-    "sealed": "Weights sealed, result not recorded",
-    "passed": "Passed",
-    "failed": "Failed",
+    "upcoming": pgettext_lazy("DAO session phase", "Voting not started"),
+    "voting": pgettext_lazy("DAO session phase", "Voting open"),
+    "weighing": pgettext_lazy("DAO session phase", "Voting ended, weights under review"),
+    "sealed": pgettext_lazy("DAO session phase", "Weights sealed, result not recorded"),
+    "passed": pgettext_lazy("DAO session phase", "Passed"),
+    "failed": pgettext_lazy("DAO session phase", "Failed"),
 }
 
 

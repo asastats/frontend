@@ -9568,3 +9568,33 @@ msgstr "Adres, profilindeki adresle eşleşmiyor"
 #: walletauth/views.py:139
 msgid "Your profile has no valid address"
 msgstr "Profilinde geçerli bir adres yok"
+
+#: daovoting/summary.py:17
+msgctxt "DAO session phase"
+msgid "Voting not started"
+msgstr "Oylama başlamadı"
+
+#: daovoting/summary.py:18
+msgctxt "DAO session phase"
+msgid "Voting open"
+msgstr "Oylama açık"
+
+#: daovoting/summary.py:19
+msgctxt "DAO session phase"
+msgid "Voting ended, weights under review"
+msgstr "Oylama bitti, ağırlıklar inceleniyor"
+
+#: daovoting/summary.py:20
+msgctxt "DAO session phase"
+msgid "Weights sealed, result not recorded"
+msgstr "Ağırlıklar mühürlendi, sonuç kaydedilmedi"
+
+#: daovoting/summary.py:21
+msgctxt "DAO session phase"
+msgid "Passed"
+msgstr "Kabul edildi"
+
+#: daovoting/summary.py:22
+msgctxt "DAO session phase"
+msgid "Failed"
+msgstr "Reddedildi"

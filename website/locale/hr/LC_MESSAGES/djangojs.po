@@ -405,7 +405,7 @@ msgstr "rezerva tokena, nije u optjecaju"
 
 #: static/js/holders.js:129
 msgid "(only part of its accounts read)"
-msgstr "(pročitan samo dio njezinih računa)"
+msgstr "(učitan samo dio njezinih računa)"
 
 #: static/js/holders.js:132
 msgid "pool"
@@ -413,7 +413,7 @@ msgstr "bazen"
 
 #: static/js/holders.js:132
 msgid "(only part of its holders read)"
-msgstr "(pročitan samo dio njegovih imatelja)"
+msgstr "(učitan samo dio njegovih imatelja)"
 
 #: static/js/holders.js:180
 msgid "Top stakers"

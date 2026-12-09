@@ -9661,3 +9661,33 @@ msgstr "Het adres komt niet overeen met het adres van je profiel"
 #: walletauth/views.py:139
 msgid "Your profile has no valid address"
 msgstr "Je profiel heeft geen geldig adres"
+
+#: daovoting/summary.py:17
+msgctxt "DAO session phase"
+msgid "Voting not started"
+msgstr "Stemming niet begonnen"
+
+#: daovoting/summary.py:18
+msgctxt "DAO session phase"
+msgid "Voting open"
+msgstr "Stemming open"
+
+#: daovoting/summary.py:19
+msgctxt "DAO session phase"
+msgid "Voting ended, weights under review"
+msgstr "Stemming afgelopen, gewichten worden gecontroleerd"
+
+#: daovoting/summary.py:20
+msgctxt "DAO session phase"
+msgid "Weights sealed, result not recorded"
+msgstr "Gewichten verzegeld, uitslag niet vastgelegd"
+
+#: daovoting/summary.py:21
+msgctxt "DAO session phase"
+msgid "Passed"
+msgstr "Aangenomen"
+
+#: daovoting/summary.py:22
+msgctxt "DAO session phase"
+msgid "Failed"
+msgstr "Verworpen"

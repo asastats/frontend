@@ -9562,3 +9562,33 @@ msgstr "Alamat tidak cocok dengan alamat profilmu"
 #: walletauth/views.py:139
 msgid "Your profile has no valid address"
 msgstr "Profilmu tidak memiliki alamat yang valid"
+
+#: daovoting/summary.py:17
+msgctxt "DAO session phase"
+msgid "Voting not started"
+msgstr "Pemungutan suara belum dimulai"
+
+#: daovoting/summary.py:18
+msgctxt "DAO session phase"
+msgid "Voting open"
+msgstr "Pemungutan suara dibuka"
+
+#: daovoting/summary.py:19
+msgctxt "DAO session phase"
+msgid "Voting ended, weights under review"
+msgstr "Pemungutan suara selesai, bobot sedang ditinjau"
+
+#: daovoting/summary.py:20
+msgctxt "DAO session phase"
+msgid "Weights sealed, result not recorded"
+msgstr "Bobot disegel, hasil belum dicatat"
+
+#: daovoting/summary.py:21
+msgctxt "DAO session phase"
+msgid "Passed"
+msgstr "Diterima"
+
+#: daovoting/summary.py:22
+msgctxt "DAO session phase"
+msgid "Failed"
+msgstr "Ditolak"
