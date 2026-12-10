@@ -14,6 +14,7 @@ from rest_framework.response import Response
 
 from api import client
 from api.prices import KeylessPricesView
+from api.schema import responses
 from api.serializers import AssetSupplySerializer
 from api.vestige import VestigeRateThrottle
 from utils.constants.apiv2 import (
@@ -99,7 +100,7 @@ def cached_supply(asset_id):
         summary="Total and circulating supply of an asset",
         description=SUPPLY_DESCRIPTION,
         parameters=SUPPLY_PARAMETERS,
-        responses={200: AssetSupplySerializer},
+        responses=responses(AssetSupplySerializer, 404, 429, 503),
         auth=[],
         tags=[ASSETS_TAG],
     )

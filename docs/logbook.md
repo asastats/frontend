@@ -9390,3 +9390,28 @@ brings. Readers on a slow connection could hit it too.
 
 `withEarlyChoices` now puts whatever changed since the page loaded on top of the account's answer, and saves the result.
 Hidden assets are merged one by one, so an early click doesn't replace the account's list with this browser's old one.
+
+## website/api/schema.py, serializers.py — the published schema matches the answers (2026-12-10)
+
+`test_schema_properties.py` now also checks `status_code_conformance` and `response_schema_conformance`, so an answer
+the schema doesn't declare fails the suite. First measured: 297 distinct mismatches over 35 operations.
+
+- Statuses: every endpoint declares its refusals through `responses()`. 404 is on the account endpoints because an
+  unknown `?format=` is a 404. 400 is a list of texts or an object, as DRF sends both. 403, 429 and 503 are declared
+  from reading the code: the stubbed test doesn't reach them.
+- `max_length` is gone except for addresses and bundle hashes. The serializers only describe the engine's payload and
+  validate nothing, so the numbers limited nobody and were wrong for names, descriptions, creators and images.
+- `required=False` is what the API drops when it is null, when a filter is used (`provider`, `limit`...) or when a
+  program has none. `allow_null=True` is what it sends as null. `AsaSerializer.name/unit/url` and `AsaItem.price` are
+  nullable as a precaution, not seen null.
+- `NftUrl.url` is plain text: ARC-19 templates (`template-ipfs://{ipfscid:...}`) are not URIs.
+- `ONE_ASA` and its siblings: an item the account doesn't hold is 200 with `{}`, or with a converted zero value when
+  `usd` or `fiat` is given. Kept, since a caller may read that value, and documented as a second shape.
+- Not checked: `content_type_conformance`. A URL that matches no route gets Django's HTML 404.
+- `SAMPLE` is a capture of June 2026 plus the fields the engine's serializers added since (`_as_sent_now`). A new
+  engine field breaks nothing here: undeclared extra fields pass.
+
+The schema found a real bug: `nftcollections/<name>/` of a bundle or an .algo name ignored the name, as those two views
+extended `BaseAddressView` instead of the collections view of their kind. A bundle got its whole account, unvalidated;
+an .algo name was never resolved, so its account was not what was asked for. The unit tests passed `collection=`,
+which the URL never does.

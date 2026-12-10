@@ -37,6 +37,14 @@ from api.main import (
     resolved_nft_links,
 )
 from api.permissions import CanAccessApiPermission
+from api.schema import (
+    ACCOUNT_STATUSES,
+    ERROR_RESPONSES,
+    ONE_ASA,
+    ONE_NFT,
+    ONE_NFT_COLLECTION,
+    responses,
+)
 from api.serializers import (
     AsaItemSerializer,
     BundleHashFromAddressesSerializer,
@@ -132,7 +140,7 @@ def _etag_for(serialized_data):
 @extend_schema_view(
     get=extend_schema(
         request=BundleHashSerializer,  # noqa: F821 (already imported in your file)
-        responses={200: EvaluatedAccountSerializer},  # noqa: F821
+        responses=responses(EvaluatedAccountSerializer, *ACCOUNT_STATUSES),  # noqa: F821
         tags=["Account"],
     )
 )
@@ -274,7 +282,7 @@ class BaseAddressView(APIView):
         description=ADDRESS_DESCRIPTION,
         summary="Evaluate public Algorand address",
         request=BundleHashSerializer,
-        responses={200: EvaluatedAccountSerializer},
+        responses=responses(EvaluatedAccountSerializer, *ACCOUNT_STATUSES),
         parameters=ACCOUNT_PARAMETERS,
         tags=["Account"],
     )
@@ -301,7 +309,7 @@ class AddressView(BaseAddressView):
         description=ADDRESS_ASAS_DESCRIPTION,
         summary="Evaluate address' ASA items",
         request=BundleHashSerializer,
-        responses={200: AsaItemSerializer(many=True)},
+        responses=responses(AsaItemSerializer(many=True), *ACCOUNT_STATUSES),
         parameters=ACCOUNT_ASAS_PARAMETERS,
         tags=["ASA"],
     ),
@@ -333,7 +341,7 @@ class AddressViewAsas(BaseAddressView):
         description=ADDRESS_ASAS_ASSET_DESCRIPTION,
         summary="Address' single ASA item",
         request=BundleHashSerializer,
-        responses={200: AsaItemSerializer},
+        responses=ONE_ASA,
         parameters=ACCOUNT_ASAS_ASSET_PARAMETERS,
         tags=["ASA"],
     ),
@@ -357,7 +365,7 @@ class AddressViewAsasAsset(AddressViewAsas):
         description=ADDRESS_NFTS_DESCRIPTION,
         summary="Evaluate address' NFT items",
         request=BundleHashSerializer,
-        responses={200: NftItemSerializer(many=True)},
+        responses=responses(NftItemSerializer(many=True), *ACCOUNT_STATUSES),
         parameters=ACCOUNT_NFTS_PARAMETERS + [NftSaleTypeQuerySerializer],
         tags=["NFT"],
     ),
@@ -389,7 +397,7 @@ class AddressViewNfts(BaseAddressView):
         description=ADDRESS_NFTS_ASSET_DESCRIPTION,
         summary="Address' single NFT item",
         request=BundleHashSerializer,
-        responses={200: NftItemSerializer},
+        responses=ONE_NFT,
         parameters=ACCOUNT_NFTS_ASSET_PARAMETERS + [NftSaleTypeQuerySerializer],
         tags=["NFT"],
     ),
@@ -413,7 +421,7 @@ class AddressViewNftsAsset(AddressViewNfts):
         description=ADDRESS_NFTCOLLECTIONS_DESCRIPTION,
         summary="Evaluate address' NFT collections",
         request=BundleHashSerializer,
-        responses={200: NftCollectionSerializer(many=True)},
+        responses=responses(NftCollectionSerializer(many=True), *ACCOUNT_STATUSES),
         parameters=ACCOUNT_NFTS_PARAMETERS + [NftSaleTypeQuerySerializer],
         tags=["NFT"],
     ),
@@ -445,7 +453,7 @@ class AddressViewNftCollections(BaseAddressView):
         description=ADDRESS_NFTCOLLECTIONS_COLLECTION_DESCRIPTION,
         summary="Evaluate address' single NFT collection",
         request=BundleHashSerializer,
-        responses={200: NftCollectionSerializer},
+        responses=ONE_NFT_COLLECTION,
         parameters=ACCOUNT_NFTS_PARAMETERS + [NftSaleTypeQuerySerializer],
         tags=["NFT"],
     ),
@@ -470,7 +478,7 @@ class AddressViewNftCollectionsCollection(AddressViewNftCollections):
         parameters=[LANG_PARAMETER],
         summary="Return all address' entities",
         request=BundleHashSerializer,
-        responses={200: EntitiesSerializer},
+        responses=responses(EntitiesSerializer, *ACCOUNT_STATUSES),
         tags=["Account"],
     ),
 )
@@ -498,7 +506,7 @@ class AddressEntities(BaseAddressView):
         description="Evaluates bundle name (coming soon).",
         summary="Evaluate bundle name (coming soon)",
         request=BundleHashSerializer,
-        responses={200: EvaluatedAccountSerializer},
+        responses={status: ERROR_RESPONSES[status] for status in (401, 404)},
         tags=["Account"],
     )
 )
@@ -521,7 +529,7 @@ class BundleNameView(APIView):
         description=BUNDLE_DESCRIPTION,
         summary="Evaluate bundle hash",
         request=BundleHashSerializer,
-        responses={200: EvaluatedAccountSerializer},
+        responses=responses(EvaluatedAccountSerializer, *ACCOUNT_STATUSES),
         parameters=ACCOUNT_PARAMETERS,
         tags=["Account"],
     )
@@ -548,7 +556,7 @@ class BundleView(BaseAddressView):
         description=BUNDLE_ASAS_DESCRIPTION,
         summary="Evaluate bundle's ASA items",
         request=BundleHashSerializer,
-        responses={200: AsaItemSerializer(many=True)},
+        responses=responses(AsaItemSerializer(many=True), *ACCOUNT_STATUSES),
         parameters=ACCOUNT_ASAS_PARAMETERS,
         tags=["ASA"],
     ),
@@ -580,7 +588,7 @@ class BundleViewAsas(BaseAddressView):
         description=BUNDLE_ASAS_ASSET_DESCRIPTION,
         summary="Evaluate bundle's single ASA item",
         request=BundleHashSerializer,
-        responses={200: AsaItemSerializer},
+        responses=ONE_ASA,
         parameters=ACCOUNT_ASAS_ASSET_PARAMETERS,
         tags=["ASA"],
     ),
@@ -604,7 +612,7 @@ class BundleViewAsasAsset(BundleViewAsas):
         description=BUNDLE_NFTS_DESCRIPTION,
         summary="Evaluate bundle's NFT items",
         request=BundleHashSerializer,
-        responses={200: NftItemSerializer(many=True)},
+        responses=responses(NftItemSerializer(many=True), *ACCOUNT_STATUSES),
         parameters=ACCOUNT_NFTS_PARAMETERS + [NftSaleTypeQuerySerializer],
         tags=["NFT"],
     ),
@@ -636,7 +644,7 @@ class BundleViewNfts(BaseAddressView):
         description=BUNDLE_NFTS_ASSET_DESCRIPTION,
         summary="Evaluate bundle's single NFT item",
         request=BundleHashSerializer,
-        responses={200: NftItemSerializer},
+        responses=ONE_NFT,
         parameters=ACCOUNT_NFTS_ASSET_PARAMETERS + [NftSaleTypeQuerySerializer],
         tags=["NFT"],
     ),
@@ -660,7 +668,7 @@ class BundleViewNftsAsset(BundleViewNfts):
         description=BUNDLE_NFTCOLLECTIONS_DESCRIPTION,
         summary="Evaluate bundle's NFT collections",
         request=BundleHashSerializer,
-        responses={200: NftCollectionSerializer(many=True)},
+        responses=responses(NftCollectionSerializer(many=True), *ACCOUNT_STATUSES),
         parameters=ACCOUNT_NFTS_PARAMETERS + [NftSaleTypeQuerySerializer],
         tags=["NFT"],
     ),
@@ -692,12 +700,12 @@ class BundleViewNftCollections(BaseAddressView):
         description=BUNDLE_NFTCOLLECTIONS_COLLECTION_DESCRIPTION,
         summary="Evaluate bundle's single NFT collection",
         request=BundleHashSerializer,
-        responses={200: NftCollectionSerializer},
+        responses=ONE_NFT_COLLECTION,
         parameters=ACCOUNT_NFTS_PARAMETERS + [NftSaleTypeQuerySerializer],
         tags=["NFT"],
     ),
 )
-class BundleViewNftCollectionsCollection(BaseAddressView):
+class BundleViewNftCollectionsCollection(BundleViewNftCollections):
     """API view used to evaluate bundle's single NFT collection."""
 
     def get(self, request, **kwargs):
@@ -717,7 +725,7 @@ class BundleViewNftCollectionsCollection(BaseAddressView):
         parameters=[LANG_PARAMETER],
         summary="Return all bundle's entities",
         request=BundleHashSerializer,
-        responses={200: EntitiesSerializer},
+        responses=responses(EntitiesSerializer, *ACCOUNT_STATUSES),
         tags=["Account"],
     ),
 )
@@ -745,7 +753,7 @@ class BundleEntities(BaseAddressView):
         description=NFD_NAME_DESCRIPTION,
         summary="Evaluate .algo name",
         request=NfdNameSerializer,
-        responses={200: EvaluatedAccountSerializer},
+        responses=responses(EvaluatedAccountSerializer, *ACCOUNT_STATUSES),
         parameters=ACCOUNT_PARAMETERS,
         tags=["Account"],
     )
@@ -772,7 +780,7 @@ class NfdNameView(BaseAddressView):
         description=NFD_NAME_ASAS_DESCRIPTION,
         summary="Evaluate .algo name's ASA items",
         request=BundleHashSerializer,
-        responses={200: AsaItemSerializer(many=True)},
+        responses=responses(AsaItemSerializer(many=True), *ACCOUNT_STATUSES),
         parameters=ACCOUNT_ASAS_PARAMETERS,
         tags=["ASA"],
     ),
@@ -804,7 +812,7 @@ class NfdNameViewAsas(BaseAddressView):
         description=NFD_NAME_ASAS_ASSET_DESCRIPTION,
         summary="Evaluate .algo name's single ASA item",
         request=BundleHashSerializer,
-        responses={200: AsaItemSerializer},
+        responses=ONE_ASA,
         parameters=ACCOUNT_ASAS_ASSET_PARAMETERS,
         tags=["ASA"],
     ),
@@ -828,7 +836,7 @@ class NfdNameViewAsasAsset(NfdNameViewAsas):
         description=NFD_NAME_NFTS_DESCRIPTION,
         summary="Evaluate .algo name's NFT items",
         request=BundleHashSerializer,
-        responses={200: NftItemSerializer(many=True)},
+        responses=responses(NftItemSerializer(many=True), *ACCOUNT_STATUSES),
         parameters=ACCOUNT_NFTS_PARAMETERS + [NftSaleTypeQuerySerializer],
         tags=["NFT"],
     ),
@@ -860,7 +868,7 @@ class NfdNameViewNfts(BaseAddressView):
         description=NFD_NAME_NFTS_ASSET_DESCRIPTION,
         summary="Evaluate .algo name's single NFT item",
         request=BundleHashSerializer,
-        responses={200: NftItemSerializer},
+        responses=ONE_NFT,
         parameters=ACCOUNT_NFTS_ASSET_PARAMETERS + [NftSaleTypeQuerySerializer],
         tags=["NFT"],
     ),
@@ -884,7 +892,7 @@ class NfdNameViewNftsAsset(NfdNameViewNfts):
         description=NFD_NAME_NFTCOLLECTIONS_DESCRIPTION,
         summary="Evaluate .algo name's NFT collections",
         request=BundleHashSerializer,
-        responses={200: NftCollectionSerializer(many=True)},
+        responses=responses(NftCollectionSerializer(many=True), *ACCOUNT_STATUSES),
         parameters=ACCOUNT_NFTS_PARAMETERS + [NftSaleTypeQuerySerializer],
         tags=["NFT"],
     ),
@@ -916,12 +924,12 @@ class NfdNameViewNftCollections(BaseAddressView):
         description=NFD_NAME_NFTCOLLECTIONS_COLLECTION_DESCRIPTION,
         summary="Evaluate .algo name's single NFT collection",
         request=BundleHashSerializer,
-        responses={200: NftCollectionSerializer},
+        responses=ONE_NFT_COLLECTION,
         parameters=ACCOUNT_NFTS_PARAMETERS + [NftSaleTypeQuerySerializer],
         tags=["NFT"],
     ),
 )
-class NfdNameViewNftCollectionsCollection(BaseAddressView):
+class NfdNameViewNftCollectionsCollection(NfdNameViewNftCollections):
     """API view used to evaluate NFD .algo name's single NFT collection."""
 
     def get(self, request, **kwargs):
@@ -941,7 +949,7 @@ class NfdNameViewNftCollectionsCollection(BaseAddressView):
         parameters=[LANG_PARAMETER],
         summary="Return all .algo name entities",
         request=BundleHashSerializer,
-        responses={200: EntitiesSerializer},
+        responses=responses(EntitiesSerializer, *ACCOUNT_STATUSES),
         tags=["Account"],
     ),
 )
@@ -969,7 +977,7 @@ class NfdNameEntities(BaseAddressView):
         description=RAW_POST_DESCRIPTION,
         summary="Return bundle hash",
         request=BundleHashFromAddressesSerializer,
-        responses={200: BundleHashSerializer},
+        responses=responses(BundleHashSerializer, 400, 401, 403, 404),
         tags=["Account"],
     )
 )
@@ -1006,7 +1014,7 @@ class RawPostView(APIView):
         operation_id="RetrieveSettings",
         description=SETTINGS_DESCRIPTION,
         summary="Return global settings",
-        responses={200: OpenApiTypes.OBJECT},
+        responses=responses(OpenApiTypes.OBJECT, 401, 403, 404),
         tags=["Account"],
     )
 )

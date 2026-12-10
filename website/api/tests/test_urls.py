@@ -303,13 +303,13 @@ class TestApiUrls:
     def test_api_urls_token_obtain_pair(self):
         url = self._url_from_pattern(r"token/")
         assert isinstance(url, URLPattern)
-        assert url.lookup_str == "rest_framework_simplejwt.views.TokenObtainPairView"
+        assert url.lookup_str == "api.urls.TokenObtainPairView"
         assert url.name == "token_obtain_pair"
 
     def test_api_urls_token_refresh(self):
         url = self._url_from_pattern(r"token/refresh/")
         assert isinstance(url, URLPattern)
-        assert url.lookup_str == "rest_framework_simplejwt.views.TokenRefreshView"
+        assert url.lookup_str == "api.urls.TokenRefreshView"
         assert url.name == "token_refresh"
 
     def test_api_urls_openapi_schema(self):

@@ -332,11 +332,15 @@ class TestApiV2BundleViewNftCollectionsCollection(BaseView):
     def test_api_v2_bundleviewnftcollectionscollection_get_functionality(self, mocker):
         view = self.setup_view(BundleViewNftCollectionsCollection(), self.request)
         force_authenticate(self.request, user=self.user)
+        mocked_validate = mocker.patch(
+            "api.views.validate_bundle", return_value=API_EXAMPLE_BUNDLE2
+        )
         mocked_super = mocker.patch("api.views.BaseAddressView.get")
-        returned = view.get(self.request, bundle=API_EXAMPLE_BUNDLE1, collection="coll")
+        returned = view.get(self.request, bundle=API_EXAMPLE_BUNDLE1, name="coll")
         assert returned == mocked_super.return_value
+        mocked_validate.assert_called_once_with(API_EXAMPLE_BUNDLE1)
         mocked_super.assert_called_once_with(
-            self.request, bundle=API_EXAMPLE_BUNDLE1, collection="coll"
+            self.request, bundle=API_EXAMPLE_BUNDLE2, collection="coll"
         )
 
 
@@ -475,13 +479,15 @@ class TestApiV2NfdNameViewNftCollectionsCollection(BaseView):
     def test_api_v2_nfdnameviewnftcollectionscollection_get_functionality(self, mocker):
         view = self.setup_view(NfdNameViewNftCollectionsCollection(), self.request)
         force_authenticate(self.request, user=self.user)
-        mocked_super = mocker.patch("api.views.BaseAddressView.get")
-        returned = view.get(
-            self.request, nfd_name=API_EXAMPLE_NFD_NAME1, collection="coll"
+        mocked_validate = mocker.patch(
+            "api.views.validate_nfd_name", return_value=API_EXAMPLE_ADDRESS1
         )
+        mocked_super = mocker.patch("api.views.BaseAddressView.get")
+        returned = view.get(self.request, nfd_name=API_EXAMPLE_NFD_NAME1, name="coll")
         assert returned == mocked_super.return_value
+        mocked_validate.assert_called_once_with(API_EXAMPLE_NFD_NAME1)
         mocked_super.assert_called_once_with(
-            self.request, nfd_name=API_EXAMPLE_NFD_NAME1, collection="coll"
+            self.request, bundle=API_EXAMPLE_ADDRESS1, collection="coll"
         )
 
 

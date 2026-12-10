@@ -14,6 +14,7 @@ from rest_framework.views import APIView
 
 from api import client
 from api.permissions import CanAccessApiPermission
+from api.schema import responses
 from api.serializers import AssetValueSerializer
 from utils.constants.apiv2 import (
     ASSETS_TAG,
@@ -39,7 +40,7 @@ def _algo_usd():
         summary="Maximum Value Engine value of an asset amount",
         description=VALUE_DESCRIPTION,
         parameters=VALUE_PARAMETERS,
-        responses={200: AssetValueSerializer},
+        responses=responses(AssetValueSerializer, 400, 401, 403, 404, 503),
         tags=[ASSETS_TAG],
     )
 )

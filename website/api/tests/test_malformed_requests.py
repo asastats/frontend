@@ -6,6 +6,7 @@ Found 2026-12-10 with Schemathesis; see docs/logbook.md.
 import copy
 import json
 from pathlib import Path
+from urllib.parse import quote
 
 import pytest
 from django.contrib.auth.models import User
@@ -219,3 +220,20 @@ class TestApiAccountUrls:
     def test_api_overlong_account_is_a_name(self, value):
         match = resolve(f"/api/v2/{value}/")
         assert match.func.view_class is BundleNameView
+
+
+class TestApiOneCollection:
+    """One NFT collection, for every kind of account."""
+
+    @pytest.mark.parametrize("account", [ADDRESS, "a" * 40, "name.algo"])
+    def test_api_one_collection_is_not_the_account(
+        self, client, fetched, mocker, account
+    ):
+        mocker.patch("api.views.check_bundle_addresses", return_value=ADDRESS)
+        mocker.patch("api.views.validate_bundle", side_effect=lambda value: value)
+        mocker.patch("api.views.validate_nfd_name", return_value=ADDRESS)
+        name = SAMPLE["nftcollections"][0]["name"]
+        response = client.get(f"/api/v2/{account}/nftcollections/{quote(name)}/")
+        assert response.status_code == 200
+        assert response.json()["name"] == name
+        assert "total" not in response.json()

@@ -13,6 +13,7 @@ from rest_framework.response import Response
 
 from api import client
 from api.prices import KeylessPricesView
+from api.schema import responses
 from api.serializers import AssetStakingSerializer
 from api.vestige import VestigeRateThrottle
 from utils.constants.apiv2 import (
@@ -76,7 +77,7 @@ def cached_staking(asset_id):
         summary="Open staking pools and farms of an asset",
         description=STAKING_DESCRIPTION,
         parameters=STAKING_PARAMETERS,
-        responses={200: AssetStakingSerializer},
+        responses=responses(AssetStakingSerializer, 404, 429, 503),
         auth=[],
         tags=[ASSETS_TAG],
     )

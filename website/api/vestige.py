@@ -20,6 +20,7 @@ from rest_framework.throttling import SimpleRateThrottle
 from rest_framework.views import APIView
 
 from api import client
+from api.schema import responses
 from api.serializers import VestigeAssetPriceSerializer
 from utils.constants.apiv2 import (
     VESTIGE_ASSET_PRICES_DESCRIPTION,
@@ -214,7 +215,9 @@ class VestigeView(RateLimitHeadersMixin, APIView):
         summary="Current asset prices, in Vestige's format",
         description=VESTIGE_ASSET_PRICES_DESCRIPTION,
         parameters=VESTIGE_ASSET_PRICES_PARAMETERS,
-        responses={200: VestigeAssetPriceSerializer(many=True)},
+        responses=responses(
+            VestigeAssetPriceSerializer(many=True), 400, 406, 422, 429, 503
+        ),
         auth=[],
         tags=[VESTIGE_TAG],
     )

@@ -1,5 +1,7 @@
 """Generated requests to every operation of the published API never answer 5xx.
 
+Each answer also has a status, and a JSON body, the published schema declares.
+
 Engine, Redis and network are stubbed: never point this at a running site, as
 POST stores bundles. Scope and how to widen it: docs/logbook.md.
 """
@@ -26,6 +28,10 @@ schemathesis = pytest.importorskip("schemathesis")
 
 from hypothesis import HealthCheck, settings  # noqa: E402
 from schemathesis.checks import not_a_server_error  # noqa: E402
+from schemathesis.specs.openapi.checks import (  # noqa: E402
+    response_schema_conformance,
+    status_code_conformance,
+)
 
 ADDRESS = "2EVGZ4BGOSL3J64UYDE2BUGTNTBZZZLI54VUQQNZZLYCDODLY33UGXNSIU"
 BUNDLE = "a" * 40
@@ -34,6 +40,34 @@ SAMPLE = json.loads(
         Path(__file__).resolve().parents[2] / "utils/tests/sample_serialized_540A5.json"
     ).read_text()
 )
+PHRASE = {"msgid": "{0} days left", "args": ["3"], "plural": "x", "count": 3}
+
+
+def _as_sent_now(payload):
+    """Return the captured `payload` with the fields the engine added since.
+
+    :param payload: the engine's answer of June 2026
+    :type payload: dict
+    :return: dict
+    """
+    for item in payload["notevals"]:
+        item.update(id=item["asset"]["id"], reason="", note="")
+    # the engine sends no asset it knows nothing of
+    payload["notevals"][0]["asset"] = None
+    for item in payload["asaitems"]:
+        item["asset"]["category"] = None
+        for link in item["asset"]["links"]:
+            link["title_phrase"] = PHRASE
+        for program in item["programs"]:
+            program["program"]["name_phrase"] = PHRASE
+            for linked in program.get("linked") or ():
+                linked["info_phrase"] = PHRASE
+    for collection in payload["nftcollections"]:
+        collection["id"] = None
+    return payload
+
+
+SAMPLE = _as_sent_now(SAMPLE)
 
 schema = schemathesis.openapi.from_dict(
     json.loads(
@@ -163,8 +197,14 @@ def stubbed(db, kept_connection, mocker, caplog):
     database=None,
     suppress_health_check=list(HealthCheck),
 )
-def test_api_never_answers_a_server_error(stubbed, case):
-    case.call_and_validate(checks=[not_a_server_error])
+def test_api_answers_as_the_schema_says(stubbed, case):
+    case.call_and_validate(
+        checks=[
+            not_a_server_error,
+            status_code_conformance,
+            response_schema_conformance,
+        ]
+    )
 
 
 def test_api_schema_covers_the_api():

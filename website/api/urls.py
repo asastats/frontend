@@ -2,18 +2,17 @@
 
 from django.urls import include, path, re_path
 from django_minify_html.decorators import no_html_minification
+from drf_spectacular.utils import extend_schema, extend_schema_view
 from drf_spectacular.views import (
     SpectacularAPIView,
     SpectacularRedocView,
     SpectacularSwaggerSplitView,
 )
-from rest_framework_simplejwt.views import (
-    TokenObtainPairView,
-    TokenRefreshView,
-)
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from api import prices, staking, supply, value
 from api import views as api_views
+from api.schema import responses
 
 schema_view = SpectacularAPIView.as_view()
 # The split view serves its config script as a file: the CSP allows no inline script.
@@ -23,6 +22,21 @@ swagger_view = SpectacularSwaggerSplitView.as_view(
 redoc_view = SpectacularRedocView.as_view(
     url_name="api_schema", template_name="api/redoc.html"
 )
+
+
+def _token_view(view):
+    """Return `view`, its refusals in the schema.
+
+    :param view: simplejwt's token view class
+    :type view: :class:`rest_framework.views.APIView`
+    :return: callable
+    """
+    documented = extend_schema(
+        responses=responses(view().get_serializer_class(), 400, 401, 404)
+    )
+    return extend_schema_view(post=documented)(type(view.__name__, (view,), {})).as_view()
+
+
 schema_view = no_html_minification(schema_view)
 swagger_view = no_html_minification(swagger_view)
 redoc_view = no_html_minification(redoc_view)
@@ -130,8 +144,8 @@ urlpatterns = [
         include(_nested_account_patterns("NfdName")),
     ),
     ## API token
-    path("token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
-    path("token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
+    path("token/", _token_view(TokenObtainPairView), name="token_obtain_pair"),
+    path("token/refresh/", _token_view(TokenRefreshView), name="token_refresh"),
     ## OpenAPI schema
     path("schema/", schema_view, name="api_schema"),
     path("schema/swagger-ui/", swagger_view, name="swagger-ui"),

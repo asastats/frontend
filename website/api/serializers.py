@@ -28,6 +28,21 @@ from api.data import (
 from api.position_id import annotate_positions
 
 
+# # ERRORS
+@extend_schema_serializer(component_name="Error")
+class ErrorSerializer(Serializer):
+    """Describe a refusal, for the schema.
+
+    :var ErrorSerializer.detail: what went wrong, in the caller's language
+    :type ErrorSerializer.detail: :class:`CharField`
+    :var ErrorSerializer.code: machine-readable reason, with some refusals
+    :type ErrorSerializer.code: :class:`CharField`
+    """
+
+    detail = CharField()
+    code = CharField(required=False)
+
+
 # # INPUT
 @extend_schema_serializer(
     component_name="AddressesInput",
@@ -81,7 +96,7 @@ class BundleHashSerializer(Serializer):
     :type BundleRetrieveSerializer.bundle: :class:`CharField`
     """
 
-    bundle = CharField(min_length=40, max_length=40)
+    bundle = CharField(min_length=40, max_length=ADDRESS_LEN)
 
 
 @extend_schema_serializer(component_name="NfdName")
@@ -111,8 +126,8 @@ class ProviderSerializer(Serializer):
     :type ProviderSerializer.info: :class:`CharField`
     """
 
-    name = CharField(max_length=20)
-    info = CharField(max_length=100)
+    name = CharField()
+    info = CharField(required=False)
 
     def to_representation(self, instance):
         """Return collection of non-empty field-value pairs.
@@ -128,6 +143,26 @@ class ProviderSerializer(Serializer):
 
 
 # # ASA
+@extend_schema_serializer(component_name="Phrase")
+class PhraseSerializer(Serializer):
+    """Describe the English of a text with values in it, for the schema.
+
+    :var PhraseSerializer.msgid: the text, its values as `{}` placeholders
+    :type PhraseSerializer.msgid: :class:`CharField`
+    :var PhraseSerializer.args: the values
+    :type PhraseSerializer.args: :class:`ListField`
+    :var PhraseSerializer.plural: the text's plural form
+    :type PhraseSerializer.plural: :class:`CharField`
+    :var PhraseSerializer.count: the number that picks the form
+    :type PhraseSerializer.count: :class:`IntegerField`
+    """
+
+    msgid = CharField()
+    args = ListField(child=CharField())
+    plural = CharField(required=False)
+    count = IntegerField(required=False)
+
+
 @extend_schema_serializer(component_name="AsaProgram")
 class AsaProgramSerializer(Serializer):
     """Serialize dApp program object.
@@ -144,11 +179,12 @@ class AsaProgramSerializer(Serializer):
     :type AsaProgramSerializer.code: :class:`CharField`
     """
 
-    type = CharField(max_length=20)
-    name = CharField(max_length=30)
-    provider = ProviderSerializer()
-    url = URLField()
-    code = CharField(max_length=5)
+    type = CharField(required=False)
+    name = CharField(required=False)
+    provider = ProviderSerializer(required=False)
+    url = URLField(required=False)
+    code = CharField(required=False)
+    name_phrase = PhraseSerializer(required=False)
 
     def to_representation(self, instance):
         """Return collection of non-empty field-value pairs.
@@ -176,7 +212,7 @@ class DistributionLinkSerializer(Serializer):
     """
 
     provider = ProviderSerializer()
-    text = CharField(max_length=30)
+    text = CharField()
     url = URLField()
 
 
@@ -221,15 +257,16 @@ class LinkedDataSerializer(Serializer):
     :type LinkedDataSerializer.share: :class:`DecimalField`
     """
 
-    provider = ProviderSerializer()
+    provider = ProviderSerializer(required=False)
     text = CharField()
-    link = URLField()
-    value = DecimalField(max_digits=20, decimal_places=6)
-    amount = IntegerField()
-    balance = IntegerField()
-    info = CharField()
-    id = IntegerField()
-    share = DecimalField(max_digits=5, decimal_places=2)
+    link = URLField(required=False)
+    value = DecimalField(max_digits=20, decimal_places=6, required=False)
+    amount = IntegerField(required=False)
+    balance = IntegerField(required=False)
+    info = CharField(required=False)
+    id = IntegerField(required=False)
+    share = DecimalField(max_digits=5, decimal_places=2, required=False)
+    info_phrase = PhraseSerializer(required=False)
 
     def to_representation(self, instance):
         """Return collection of non-empty field-value pairs.
@@ -267,11 +304,11 @@ class AsaItemProgramSerializer(Serializer):
     """
 
     program = AsaProgramSerializer()
-    value = DecimalField(max_digits=20, decimal_places=6)
-    amount = IntegerField()
-    proxy = StringRelatedField(many=True)
-    distribution = DistributionSerializer(many=True)
-    linked = LinkedDataSerializer(many=True)
+    value = DecimalField(max_digits=20, decimal_places=6, required=False)
+    amount = IntegerField(required=False)
+    proxy = StringRelatedField(many=True, required=False)
+    distribution = DistributionSerializer(many=True, required=False)
+    linked = LinkedDataSerializer(many=True, required=False)
     # Declared so the schema documents them, read-only so DRF does not reach
     # into an instance that has no such attribute: a position is identifiable
     # only together with its asset, which this serializer never sees.
@@ -306,7 +343,8 @@ class AsaLinkSerializer(Serializer):
 
     provider = ProviderSerializer()
     link = URLField()
-    title = CharField(max_length=32)
+    title = CharField()
+    title_phrase = PhraseSerializer(required=False)
 
 
 @extend_schema_serializer(component_name="Asa")
@@ -332,14 +370,14 @@ class AsaSerializer(Serializer):
     """
 
     id = IntegerField()
-    name = CharField(max_length=32)
-    unit = CharField(max_length=8)
+    name = CharField(allow_null=True)
+    unit = CharField(allow_null=True)
     total = IntegerField()
     decimals = IntegerField()
-    url = CharField(max_length=96)
+    url = CharField(allow_null=True)
     links = AsaLinkSerializer(many=True)
     # the engine's; null for other assets and from an older engine
-    category = CharField(max_length=8, required=False, allow_null=True)
+    category = CharField(required=False, allow_null=True)
 
 
 @extend_schema_serializer(component_name="AsaItem")
@@ -358,10 +396,10 @@ class AsaItemSerializer(Serializer):
     :type AsaItemSerializer.programs: :class:`AsaItemProgramSerializer`
     """
 
-    value = DecimalField(max_digits=20, decimal_places=6)
+    value = DecimalField(max_digits=20, decimal_places=6, required=False)
     asset = AsaSerializer()
-    amount = IntegerField()
-    price = DecimalField(max_digits=20, decimal_places=6)
+    amount = IntegerField(required=False)
+    price = DecimalField(max_digits=20, decimal_places=6, required=False, allow_null=True)
     programs = AsaItemProgramSerializer(many=True)
 
     def to_representation(self, instance):
@@ -394,7 +432,7 @@ class NftCurrencySerializer(Serializer):
     """
 
     amount = IntegerField()
-    asset = AsaSerializer()
+    asset = AsaSerializer(allow_null=True)
 
 
 @extend_schema_serializer(component_name="NftListing")
@@ -414,7 +452,7 @@ class NftListingSerializer(Serializer):
     price = DecimalField(max_digits=20, decimal_places=6)
     market = ProviderSerializer()
     link = URLField()
-    currency = NftCurrencySerializer()
+    currency = NftCurrencySerializer(allow_null=True)
 
 
 @extend_schema_serializer(component_name="NftPurchase")
@@ -437,7 +475,7 @@ class NftPurchaseSerializer(Serializer):
     market = ProviderSerializer()
     link = URLField()
     epoch = IntegerField()
-    currency = NftCurrencySerializer()
+    currency = NftCurrencySerializer(allow_null=True)
 
 
 @extend_schema_serializer(component_name="NftTrait")
@@ -450,8 +488,8 @@ class NftTraitSerializer(Serializer):
     :type NftTraitSerializer.value: :class:`CharField`
     """
 
-    name = CharField(max_length=40)
-    value = CharField(max_length=40)
+    name = CharField()
+    value = CharField()
 
 
 @extend_schema_serializer(component_name="NftUrl")
@@ -464,8 +502,8 @@ class NftUrlSerializer(Serializer):
     :type NftUrlSerializer.url: :class:`URLField`
     """
 
-    typ = CharField(max_length=32)
-    url = URLField()
+    typ = CharField()
+    url = CharField()
 
 
 @extend_schema_serializer(component_name="Nft")
@@ -507,22 +545,24 @@ class NftSerializer(Serializer):
     """
 
     id = IntegerField()
-    name = CharField(max_length=32)
-    unit = CharField(max_length=8)
+    name = CharField(required=False)
+    unit = CharField(allow_null=True)
     total = IntegerField()
     decimals = IntegerField()
-    creator = CharField(max_length=32)
-    image = CharField(max_length=40)
-    thumbnail = CharField(max_length=40)
-    urls = NftUrlSerializer(many=True)
-    listings = NftListingSerializer(many=True)
-    floor = NftListingSerializer(many=True)  # TODO: will be removed from here
-    last_purchase = NftPurchaseSerializer()
-    max_purchase = NftPurchaseSerializer()
-    title = CharField(max_length=30)
-    description = CharField(max_length=200)
-    rarity = CharField(max_length=30)
-    traits = NftTraitSerializer(many=True)
+    creator = CharField()
+    image = CharField(required=False)
+    thumbnail = CharField(required=False)
+    urls = NftUrlSerializer(many=True, required=False, allow_null=True)
+    listings = NftListingSerializer(many=True, required=False, allow_null=True)
+    floor = NftListingSerializer(
+        many=True, required=False, allow_null=True
+    )  # TODO: will be removed from here
+    last_purchase = NftPurchaseSerializer(required=False, allow_null=True)
+    max_purchase = NftPurchaseSerializer(required=False, allow_null=True)
+    title = CharField(required=False)
+    description = CharField(required=False)
+    rarity = CharField(required=False)
+    traits = NftTraitSerializer(many=True, required=False, allow_null=True)
 
     def to_representation(self, instance):
         """Return collection of non-empty field-value pairs.
@@ -578,11 +618,11 @@ class NftCollectionSerializer(Serializer):
     """
 
     value = DecimalField(max_digits=20, decimal_places=6)
-    name = CharField(max_length=100)
+    name = CharField()
     amount = IntegerField()
     nfts = NftItemSerializer(many=True)
     #: the collection's id, as the live pass's floor events name it
-    id = CharField(max_length=64, allow_null=True, required=False)
+    id = CharField(allow_null=True, required=False)
     # floor = NftListingSerializer()  # TODO: will be moved here
 
 
@@ -617,7 +657,7 @@ class NotevalItemSerializer(Serializer):
     """
 
     id = IntegerField()
-    asset = AsaSerializer()
+    asset = AsaSerializer(allow_null=True)
     amount = IntegerField()
     programs = AsaItemProgramSerializer(many=True)
     reason = CharField()
@@ -679,9 +719,9 @@ class AccountInfoSerializer(Serializer):
     """
 
     addresses = ListField(child=CharField(min_length=ADDRESS_LEN, max_length=ADDRESS_LEN))
-    bundle = CharField(min_length=40, max_length=40)
+    bundle = CharField(min_length=40, max_length=40, allow_null=True)
     values_in = ChoiceField(choices=["ALGO", *settings.FIAT_CURRENCIES])
-    online = BooleanField()
+    online = BooleanField(allow_null=True)
     points = IntegerField()
 
 
@@ -695,8 +735,8 @@ class SystemInfoSerializer(Serializer):
     :type SystemInfoSerializer.information: :class:`DecimalField`
     """
 
-    warning = CharField(max_length=50)
-    information = CharField(max_length=50)
+    warning = CharField(required=False)
+    information = CharField(required=False)
 
     def to_representation(self, instance):
         """Return collection of non-empty field-value pairs.
@@ -730,11 +770,11 @@ class EvaluatedAccountSerializer(Serializer):
     """
 
     account_info = AccountInfoSerializer()
-    system_info = SystemInfoSerializer()
+    system_info = SystemInfoSerializer(required=False)
     total = TotalSerializer()
     asaitems = AsaItemSerializer(many=True)
     nftcollections = NftCollectionSerializer(many=True)
-    notevals = NotevalItemSerializer(many=True)
+    notevals = NotevalItemSerializer(many=True, required=False)
 
 
 @extend_schema_serializer(component_name="VestigeAssetPrice")

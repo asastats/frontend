@@ -18,6 +18,7 @@ from rest_framework.views import APIView
 
 from api import client
 from api.permissions import CanAccessApiPermission
+from api.schema import responses
 from api.serializers import PriceCandlesSerializer
 from api.tiers import PRICE_DEFAULT_BAND, price_band_for
 from api.views import _etag_for
@@ -292,7 +293,9 @@ def candles_response(request, asset_id, params):
         summary="Price candles of an asset",
         description=PRICES_CANDLES_DESCRIPTION,
         parameters=PRICES_CANDLES_PARAMETERS,
-        responses={200: PriceCandlesSerializer},
+        responses=responses(
+            PriceCandlesSerializer, 304, 400, 401, 403, 404, 429, 503
+        ),
         tags=[PRICES_TAG],
     )
 )
@@ -342,7 +345,7 @@ class KeylessPricesView(RateLimitHeadersMixin, APIView):
         summary=f"Daily price candles of an asset, last {PRICES_FREE_DAYS} days",
         description=PRICES_DAILY_DESCRIPTION,
         parameters=PRICES_DAILY_PARAMETERS,
-        responses={200: PriceCandlesSerializer},
+        responses=responses(PriceCandlesSerializer, 304, 400, 404, 429, 503),
         auth=[],
         tags=[PRICES_TAG],
     )
