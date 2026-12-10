@@ -125,6 +125,8 @@
 
   /** {url, csrf} once the endpoint has said this reader syncs. */
   var sync = null;
+  /** The choices as the page loaded, before the account's arrive. */
+  var loaded = null;
 
   function fromAccount(saved) {
     return {
@@ -142,6 +144,22 @@
     return JSON.stringify(a) === JSON.stringify(b);
   }
 
+  /** The account's choices with those made here since the page loaded. */
+  function withEarlyChoices(saved) {
+    Object.keys(loaded).forEach(function (key) {
+      if (key !== "hidden" && state[key] !== loaded[key]) saved[key] = state[key];
+    });
+    saved.hidden = saved.hidden.filter(function (id) {
+      return loaded.hidden.indexOf(id) === -1 || state.hidden.indexOf(id) !== -1;
+    });
+    state.hidden.forEach(function (id) {
+      if (loaded.hidden.indexOf(id) === -1 && saved.hidden.indexOf(id) === -1) {
+        saved.hidden.push(id);
+      }
+    });
+    return saved;
+  }
+
   function push() {
     if (!sync) return;
     window
@@ -156,7 +174,8 @@
       });
   }
 
-  /** The account's choices win on load; a first sync uploads this browser's. */
+  /** The account's choices win on load, except over a choice made before they
+   *  arrive; a first sync uploads this browser's. */
   function startSync() {
     var marker = document.querySelector("[data-display-sync]");
     if (!marker || !window.fetch) return;
@@ -171,7 +190,9 @@
         sync = { url: url, csrf: body.csrf };
         if (body.choices) {
           var saved = fromAccount(body.choices);
-          if (!same(saved, state)) write(saved, true);
+          var merged = withEarlyChoices(fromAccount(body.choices));
+          if (!same(merged, state)) write(merged, true);
+          if (!same(merged, saved)) push();
         } else if (!same(state, fromAccount({}))) {
           push();
         }
@@ -637,6 +658,7 @@
 
   function init() {
     state = read();
+    loaded = state;
     apply();
     startSync();
   }

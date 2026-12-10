@@ -838,6 +838,44 @@ describe("the account sync", () => {
     api.write(Object.assign(api.state(), { mask: false }));
   });
 
+  test("a choice made before the account answers is kept and saved", async () => {
+    withMarker();
+    const fetch = fakeFetch({
+      sync: true, csrf: "tok",
+      choices: { hidden: ["9"], below: 0, mask: false, short: true, title: false },
+    });
+    const api = load();
+    change($("#dc-below"), "50");
+    expect(posts(fetch)).toHaveLength(0);
+    await flush();
+    // The account's other choices still apply.
+    expect(api.state()).toMatchObject({ hidden: ["9"], below: 50, short: true });
+    expect(posts(fetch)).toHaveLength(1);
+    expect(JSON.parse(posts(fetch)[0][1].body)).toEqual(api.state());
+  });
+
+  test("assets hidden and unhidden before the account answers change its list", async () => {
+    withMarker();
+    localStorage.setItem("hiddenassets", '["1"]');
+    fakeFetch({ sync: true, csrf: "tok", choices: { hidden: ["1", "9"] } });
+    const api = load();
+    $("#f1 [data-hide-asset]").click();
+    $("#f2 [data-hide-asset]").click();
+    await flush();
+    expect(api.state().hidden).toEqual(["9", "2"]);
+  });
+
+  test("an early choice the account already has is not saved again", async () => {
+    withMarker();
+    const fetch = fakeFetch({ sync: true, csrf: "tok", choices: { hidden: ["1"], below: 50 } });
+    const api = load();
+    change($("#dc-below"), "50");
+    $("#f1 [data-hide-asset]").click();
+    await flush();
+    expect(api.state()).toMatchObject({ hidden: ["1"], below: 50 });
+    expect(posts(fetch)).toHaveLength(0);
+  });
+
   test("a first sync uploads this browser's choices", async () => {
     withMarker();
     localStorage.setItem("hidebelow", "3");

@@ -9380,3 +9380,13 @@ each time.
   authentication, the engine, or wrong but well-formed answers (the 304 bug needed its own test).
 - `kept_connection`: Django closes the database connection after each WSGI request, which ended the test's transaction
   and made `token/` answer 500. Run it on PostgreSQL: SQLite refuses long `LIKE` patterns, also a 500 on `token/`.
+
+## website/static/js/display.js — a choice made before the account answered was lost (2026-12-10)
+
+Found by `test_address_display_choices` (dynamic design), failing now and then at the "Hide under" step. With account
+sync, the page GETs the saved choices on load, and the answer replaced the browser's. A choice made while the request
+was under way was undone on the page and never saved, because `push` waits for the CSRF token that the same answer
+brings. Readers on a slow connection could hit it too.
+
+`withEarlyChoices` now puts whatever changed since the page loaded on top of the account's answer, and saves the result.
+Hidden assets are merged one by one, so an early click doesn't replace the account's list with this browser's old one.
