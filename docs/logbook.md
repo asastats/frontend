@@ -9415,3 +9415,9 @@ The schema found a real bug: `nftcollections/<name>/` of a bundle or an .algo na
 extended `BaseAddressView` instead of the collections view of their kind. A bundle got its whole account, unvalidated;
 an .algo name was never resolved, so its account was not what was asked for. The unit tests passed `collection=`,
 which the URL never does.
+
+## website/api/views.py — account endpoints answer 503 when the engine fails (2026-12-10)
+
+`BackendError` was not caught there, so an engine that was down, failing or refusing made every account endpoint a 500.
+Now it is 503 with a logged error, as on the price and asset endpoints. The engine's own 400 and 404 are passed on when
+they carry a text; any other refusal (a bad deployment key, say) is ours, not the caller's, so it is 503 too.

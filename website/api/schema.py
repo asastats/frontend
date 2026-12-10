@@ -37,7 +37,7 @@ ERROR_RESPONSES = {
     503: OpenApiResponse(ErrorSerializer, "Unavailable, try again later."),
 }
 
-ACCOUNT_STATUSES = (304, 400, 401, 403, 404)
+ACCOUNT_STATUSES = (304, 400, 401, 403, 404, 503)
 
 
 def responses(success, *statuses):

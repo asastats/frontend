@@ -222,6 +222,29 @@ class TestApiAccountUrls:
         assert match.func.view_class is BundleNameView
 
 
+class TestApiAccountEngineFailure:
+    """The engine's failure is 503, and its refusal is passed on."""
+
+    @pytest.mark.parametrize("path", ["", "asas/", "nfts/1/", "entities/"])
+    @pytest.mark.parametrize(
+        "error,status",
+        [
+            (BackendError("could not reach the backend"), 503),
+            (BackendError("500: x", status_code=500, detail="secret"), 503),
+            (BackendError("401: x", status_code=401, detail="secret"), 503),
+            (BackendError("404: <html>", status_code=404), 503),
+            (BackendError("400: x", status_code=400, detail="refused"), 400),
+            (BackendError("404: x", status_code=404, detail="refused"), 404),
+        ],
+    )
+    def test_api_account_engine_failure(self, client, fetched, path, error, status):
+        fetched.side_effect = error
+        response = client.get(ACCOUNT + path)
+        assert response.status_code == status
+        expected = "Values are unavailable." if status == 503 else "refused"
+        assert response.json() == {"detail": expected}
+
+
 class TestApiOneCollection:
     """One NFT collection, for every kind of account."""
 

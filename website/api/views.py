@@ -18,6 +18,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from api import live
+from api.client import BackendError
 from api.helpers import (
     validate_address,
     validate_bundle,
@@ -92,6 +93,7 @@ from utils.constants.apiv2 import (
     NFD_NAME_NFTS_DESCRIPTION,
     RAW_POST_DESCRIPTION,
     SETTINGS_DESCRIPTION,
+    VALUE_UNAVAILABLE_TEXT,
 )
 from utils.helpers import check_bundle_addresses, create_bundle
 
@@ -204,9 +206,19 @@ class BaseAddressView(APIView):
         permission = getattr(getattr(user, "profile", None), "permission", 0)
         fresh = live.subscribe(bundle, addresses, getattr(user, "pk", None), permission)
 
-        serialized_data = resolved_nft_links(
-            fetch_and_serialize_account(bundle, addresses, fresh=fresh)
-        )  # noqa: F821
+        try:
+            serialized_data = resolved_nft_links(
+                fetch_and_serialize_account(bundle, addresses, fresh=fresh)
+            )
+        except BackendError as error:
+            if error.status_code in (400, 404) and isinstance(error.detail, str):
+                return Response({"detail": error.detail}, status=error.status_code)
+
+            logger.error("Account: the engine refused or failed: %s", error)
+            return Response(
+                {"detail": VALUE_UNAVAILABLE_TEXT},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
 
         if asset_id is True:
             serialized_data = processed_asaitems(
