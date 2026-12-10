@@ -3,6 +3,7 @@
 from algosdk.constants import ADDRESS_LEN
 from algosdk.encoding import is_valid_address
 from django.utils.text import slugify
+from django.utils.translation import gettext
 from rest_framework.serializers import ValidationError
 
 import api.serializers
@@ -86,7 +87,7 @@ def convert_nftcollections_values_to_usd(nftcollections, pricealgo):
     :type pricealgo: str
     :return: list
     """
-    return (
+    return [
         {
             **item,
             "value": _convert_algo_value_to_usd(item.get("value", 0), pricealgo),
@@ -97,7 +98,7 @@ def convert_nftcollections_values_to_usd(nftcollections, pricealgo):
             },
         }
         for item in nftcollections
-    )
+    ]
 
 
 def _convert_programs_values_to_usd(programs, pricealgo):
@@ -334,16 +335,16 @@ def extract_asaitems_headers(asaitems):
 
     :param asaitems: serialized evaluated account's ASA items collection
     :type asaitems: dict
-    :return: list generator
+    :return: list
     """
-    return (
+    return [
         {
             **item,
             **{"programs": []},
             **{"asset": {**item.get("asset"), **{"links": []}}},
         }
         for item in asaitems
-    )
+    ]
 
 
 def extract_asaitems_program(program, asaitems):
@@ -353,9 +354,9 @@ def extract_asaitems_program(program, asaitems):
     :type program: str
     :param asaitems: serialized evaluated account's ASA items collection
     :type asaitems: dict
-    :return: dict generator
+    :return: list
     """
-    return (
+    return [
         item
         for item in (
             {
@@ -369,7 +370,7 @@ def extract_asaitems_program(program, asaitems):
             for asaitem in asaitems
         )
         if program and len(item.get("programs"))
-    )
+    ]
 
 
 def extract_asaitems_provider(provider, asaitems):
@@ -379,9 +380,9 @@ def extract_asaitems_provider(provider, asaitems):
     :type provider: str
     :param asaitems: serialized evaluated account's ASA items collection
     :type asaitems: dict
-    :return: dict generator
+    :return: list
     """
-    return (
+    return [
         item
         for item in (
             {
@@ -395,7 +396,7 @@ def extract_asaitems_provider(provider, asaitems):
             for asaitem in asaitems
         )
         if provider and len(item.get("programs"))
-    )
+    ]
 
 
 def extract_asaitems_program_type(program_type, asaitems):
@@ -405,9 +406,9 @@ def extract_asaitems_program_type(program_type, asaitems):
     :type program_type: str
     :param asaitems: serialized evaluated account's ASA items collection
     :type asaitems: dict
-    :return: dict generator
+    :return: list
     """
-    return (
+    return [
         item
         for item in (
             {
@@ -421,7 +422,7 @@ def extract_asaitems_program_type(program_type, asaitems):
             for asaitem in asaitems
         )
         if program_type and len(item.get("programs"))
-    )
+    ]
 
 
 def _filter_nfts_by_market(market, nfts):
@@ -509,12 +510,12 @@ def extract_nftcollections_headers(nftcollections):
 
     :param nftcollections: serialized evaluated account's NFT collections
     :type nftcollections: dict
-    :return: list generator
+    :return: list
     """
-    return (
+    return [
         {**item, **{"nfts": list(extract_nftitems_headers(item.get("nfts", [])))}}
         for item in nftcollections
-    )
+    ]
 
 
 def extract_nftcollections_market(market, nftcollections):
@@ -524,9 +525,9 @@ def extract_nftcollections_market(market, nftcollections):
     :type market: str
     :param nftcollections: serialized evaluated account's NFT collections
     :type nftcollections: dict
-    :return: dict generator
+    :return: list
     """
-    return (
+    return [
         item
         for item in (
             {
@@ -536,7 +537,7 @@ def extract_nftcollections_market(market, nftcollections):
             for nftcollection in nftcollections
         )
         if market and len(item.get("nfts"))
-    )
+    ]
 
 
 def extract_nftcollections_sale_type(sale_type, nftcollections):
@@ -546,9 +547,9 @@ def extract_nftcollections_sale_type(sale_type, nftcollections):
     :type sale_type: str
     :param nftcollections: serialized evaluated account's NFT collections
     :type nftcollections: dict
-    :return: dict generator
+    :return: list
     """
-    return (
+    return [
         item
         for item in (
             {
@@ -562,7 +563,7 @@ def extract_nftcollections_sale_type(sale_type, nftcollections):
             for nftcollection in nftcollections
         )
         if sale_type and len(item.get("nfts"))
-    )
+    ]
 
 
 def extract_nftcollection(collection, nftcollections):
@@ -609,11 +610,11 @@ def extract_nftitems_from_nftcollections(nftcollections):
 
     :param nftcollections: serialized evaluated account's NFT collections
     :type nftcollections: dict
-    :return: dict generator
+    :return: list
     """
-    return (
+    return [
         nft for nftcollection in nftcollections for nft in nftcollection.get("nfts", [])
-    )
+    ]
 
 
 def extract_nftitems_headers(nftitems):
@@ -621,9 +622,9 @@ def extract_nftitems_headers(nftitems):
 
     :param nftitems: serialized evaluated account's NFT items
     :type nftitems: dict
-    :return: dict generator
+    :return: list
     """
-    return (
+    return [
         {
             **item,
             **{
@@ -639,7 +640,7 @@ def extract_nftitems_headers(nftitems):
             },
         }
         for item in nftitems
-    )
+    ]
 
 
 def extract_nftitems_market(market, nftitems):
@@ -876,6 +877,30 @@ def validate_nfd_name(nfd_name):
     return create_bundle(addresses) if " " in addresses else addresses
 
 
+def validate_limit(query_params):
+    """Return `limit` from `query_params` as an integer, None when it is absent.
+
+    Raise ValidationError if it isn't a non-negative whole number.
+
+    :param query_params: request's query parameters
+    :type query_params: :class:`QueryDict`
+    :var raw: parameter as sent
+    :type raw: str
+    :return: int or None
+    """
+    raw = str(query_params.get("limit") or "").strip()
+    if not raw:
+        return None
+
+    # isdecimal alone accepts digits of other scripts
+    if not (raw.isascii() and raw.isdecimal() and len(raw) <= 20):
+        raise ValidationError(
+            {"detail": gettext("%(name)s must be a whole number.") % {"name": "limit"}}
+        )
+
+    return int(raw)
+
+
 def validate_raw_addresses(raw):
     """Return collection of public Algorand addresses or single address from `raw`.
 
@@ -887,8 +912,13 @@ def validate_raw_addresses(raw):
     :type collection: list
     :return: str
     """
-    if not raw:
+    if not raw or not isinstance(raw, str):
         raise ValidationError(INVALID_RAW_TEXT)
+
+    try:
+        raw.encode()
+    except UnicodeEncodeError as error:  # a lone surrogate, valid in JSON
+        raise ValidationError(INVALID_RAW_TEXT) from error
 
     if len(raw) == ADDRESS_LEN:
         return check_algorand_address(raw, raise_error=True)

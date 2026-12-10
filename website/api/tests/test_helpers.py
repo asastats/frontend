@@ -1,6 +1,5 @@
 """Testing module for :py:mod:`api.helpers` module."""
 
-import types
 
 import pytest
 from rest_framework.serializers import ValidationError
@@ -414,8 +413,8 @@ class TestApiHelpersExtractAsa:
     def test_api_helpers_extract_asaitems_headers_for_no_asaitems(self):
         asaitems = []
         returned = extract_asaitems_headers(asaitems)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == []
+        assert isinstance(returned, list)
+        assert returned == []
 
     def test_api_helpers_extract_asaitems_headers_functionality(self):
         asaitems = [
@@ -434,8 +433,8 @@ class TestApiHelpersExtractAsa:
             {"value": 300, "programs": [], "asset": {"id": 300, "links": ["link5"]}},
         ]
         returned = extract_asaitems_headers(asaitems)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == [
+        assert isinstance(returned, list)
+        assert returned == [
             {
                 "value": 100,
                 "amount": 10,
@@ -466,15 +465,15 @@ class TestApiHelpersExtractAsa:
             }
         ]
         returned = extract_asaitems_program(program, asaitems)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == []
+        assert isinstance(returned, list)
+        assert returned == []
 
     def test_api_helpers_extract_asaitems_program_for_no_asaitems(self):
         program = "program"
         asaitems = []
         returned = extract_asaitems_program(program, asaitems)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == []
+        assert isinstance(returned, list)
+        assert returned == []
 
     def test_api_helpers_extract_asaitems_program_functionality(self, mocker):
         mocked_filter = mocker.patch(
@@ -513,8 +512,8 @@ class TestApiHelpersExtractAsa:
             {"value": 300, "asset": {"id": 300, "links": ["link5"]}, "programs": []},
         ]
         returned = extract_asaitems_program(program, asaitems)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == [
+        assert isinstance(returned, list)
+        assert returned == [
             {
                 "asset": {"id": 100, "links": []},
                 "programs": [
@@ -551,15 +550,15 @@ class TestApiHelpersExtractAsa:
             }
         ]
         returned = extract_asaitems_provider(provider, asaitems)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == []
+        assert isinstance(returned, list)
+        assert returned == []
 
     def test_api_helpers_extract_asaitems_provider_for_no_asaitems(self):
         provider = "provider"
         asaitems = []
         returned = extract_asaitems_provider(provider, asaitems)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == []
+        assert isinstance(returned, list)
+        assert returned == []
 
     def test_api_helpers_extract_asaitems_provider_functionality(self, mocker):
         mocked_filter = mocker.patch(
@@ -598,8 +597,8 @@ class TestApiHelpersExtractAsa:
             {"value": 300, "asset": {"id": 300, "links": ["link5"]}, "programs": []},
         ]
         returned = extract_asaitems_provider(provider, asaitems)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == [
+        assert isinstance(returned, list)
+        assert returned == [
             {
                 "asset": {"id": 100, "links": []},
                 "programs": [
@@ -636,15 +635,15 @@ class TestApiHelpersExtractAsa:
             }
         ]
         returned = extract_asaitems_program_type(program_type, asaitems)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == []
+        assert isinstance(returned, list)
+        assert returned == []
 
     def test_api_helpers_extract_asaitems_program_type_for_no_asaitems(self):
         program_type = "program_type"
         asaitems = []
         returned = extract_asaitems_program_type(program_type, asaitems)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == []
+        assert isinstance(returned, list)
+        assert returned == []
 
     def test_api_helpers_extract_asaitems_program_type_functionality(self, mocker):
         mocked_filter = mocker.patch(
@@ -683,8 +682,8 @@ class TestApiHelpersExtractAsa:
             {"value": 300, "asset": {"id": 300, "links": ["link5"]}, "programs": []},
         ]
         returned = extract_asaitems_program_type(program_type, asaitems)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == [
+        assert isinstance(returned, list)
+        assert returned == [
             {
                 "asset": {"id": 100, "links": []},
                 "programs": [
@@ -1139,8 +1138,8 @@ class TestApiHelpersExtractNft:
     def test_api_helpers_extract_nftcollections_headers_for_no_nftcollections(self):
         nftcollections = []
         returned = extract_nftcollections_headers(nftcollections)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == []
+        assert isinstance(returned, list)
+        assert returned == []
 
     def test_api_helpers_extract_nftcollections_headers_functionality(self):
         nftcollections = [
@@ -1184,8 +1183,8 @@ class TestApiHelpersExtractNft:
             },
         ]
         returned = extract_nftcollections_headers(nftcollections)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == [
+        assert isinstance(returned, list)
+        assert returned == [
             {
                 "value": "100",
                 "amount": 10,
@@ -1278,8 +1277,8 @@ class TestApiHelpersExtractNft:
             },
         ]
         returned = extract_nftcollections_market(market, nftcollections)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == []
+        assert isinstance(returned, list)
+        assert returned == []
 
     def test_api_helpers_extract_nftcollections_market_for_no_nftcollections(
         self, mocker
@@ -1288,8 +1287,8 @@ class TestApiHelpersExtractNft:
         nftcollections = []
         mocked_filter = mocker.patch("api.helpers._filter_nfts_by_market")
         returned = extract_nftcollections_market(market, nftcollections)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == []
+        assert isinstance(returned, list)
+        assert returned == []
         mocked_filter.assert_not_called()
 
     def test_api_helpers_extract_nftcollections_market_functionality(self, mocker):
@@ -1337,8 +1336,8 @@ class TestApiHelpersExtractNft:
             side_effect=[[], nftcollections[1].get("nfts")],
         )
         returned = extract_nftcollections_market(market, nftcollections)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == [nftcollections[1]]
+        assert isinstance(returned, list)
+        assert returned == [nftcollections[1]]
         calls = [
             mocker.call(market, nftcollections[0].get("nfts")),
             mocker.call(market, nftcollections[1].get("nfts")),
@@ -1388,8 +1387,8 @@ class TestApiHelpersExtractNft:
             },
         ]
         returned = extract_nftcollections_sale_type(sale_type, nftcollections)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == []
+        assert isinstance(returned, list)
+        assert returned == []
 
     def test_api_helpers_extract_nftcollections_sale_type_for_no_nftcollections(
         self, mocker
@@ -1398,8 +1397,8 @@ class TestApiHelpersExtractNft:
         nftcollections = []
         mocked_filter = mocker.patch("api.helpers._filter_nfts_by_sale_type")
         returned = extract_nftcollections_sale_type(sale_type, nftcollections)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == []
+        assert isinstance(returned, list)
+        assert returned == []
         mocked_filter.assert_not_called()
 
     def test_api_helpers_extract_nftcollections_sale_type_functionality(self, mocker):
@@ -1444,8 +1443,8 @@ class TestApiHelpersExtractNft:
             side_effect=[nftcollections[0].get("nfts")[1], []],
         )
         returned = extract_nftcollections_sale_type(sale_type, nftcollections)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == [
+        assert isinstance(returned, list)
+        assert returned == [
             {**nftcollections[0], **{"nfts": nftcollections[0].get("nfts")[1]}}
         ]
         calls = [
@@ -1550,8 +1549,8 @@ class TestApiHelpersExtractNft:
     ):
         nftcollections = []
         returned = extract_nftitems_from_nftcollections(nftcollections)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == []
+        assert isinstance(returned, list)
+        assert returned == []
 
     def test_api_helpers_extract_nftitems_from_nftcollections_functionality(self):
         nftcollections = [
@@ -1574,8 +1573,8 @@ class TestApiHelpersExtractNft:
             },
         ]
         returned = extract_nftitems_from_nftcollections(nftcollections)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == [
+        assert isinstance(returned, list)
+        assert returned == [
             {"value": "10", "nft": {"id": 100, "name": "name2"}},
             {"nft": {"id": 200, "name": "name3"}},
             {"value": "210", "nft": {"id": 100, "name": "name4"}},
@@ -1621,8 +1620,8 @@ class TestApiHelpersExtractNft:
             },
         ]
         returned = extract_nftitems_headers(nftitems)
-        assert isinstance(returned, types.GeneratorType)
-        assert list(returned) == [
+        assert isinstance(returned, list)
+        assert returned == [
             {
                 "value": "1.0",
                 "nft": {

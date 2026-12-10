@@ -12,3 +12,5 @@ pytest-xdist>=3.8.0
 pytest-asyncio>=1.4.0
 factory-boy>=3.3.3
 selenium>=4.45.0
+# exact: another version generates other requests
+schemathesis==4.35.3

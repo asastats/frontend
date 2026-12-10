@@ -1,7 +1,5 @@
 """The engine's reader-facing text in the API caller's `?lang=` (D8); see docs/logbook.md."""
 
-from collections.abc import Iterator
-
 from django.conf import settings
 from django.utils.translation import get_language
 
@@ -46,15 +44,14 @@ def _translated(node, key=None):
     """Return a translated copy of `node`, found under `key` in its parent.
 
     :param node: part of the API response
-    :type node: dict or list or iterator or any
+    :type node: dict or list or any
     :param key: the parent's key for `node` (a list passes its key to its items)
     :type key: str
     :var result: the copy
     :type result: dict
     :return: dict or list or any
     """
-    # The helpers' filters return generators.
-    if isinstance(node, (list, tuple, Iterator)):
+    if isinstance(node, (list, tuple)):
         return [_translated(item, key) for item in node]
     if not isinstance(node, dict):
         return node

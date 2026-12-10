@@ -3,9 +3,11 @@
 import hashlib
 import json
 import logging
+from decimal import Decimal
 
 from algosdk.constants import ADDRESS_LEN
 from django.utils.decorators import method_decorator
+from django.utils.functional import Promise
 from django.views.decorators.csrf import csrf_protect
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema, extend_schema_view
@@ -88,6 +90,21 @@ from utils.helpers import check_bundle_addresses, create_bundle
 logger = logging.getLogger(__name__)
 
 
+def _etag_default(value):
+    """Return `value` as text, refusing a type whose text is not its content.
+
+    Never plain `str`: an iterator's text is its memory address.
+
+    :param value: value json cannot encode
+    :type value: object
+    :return: str
+    """
+    if isinstance(value, (Decimal, Promise)):
+        return str(value)
+
+    raise TypeError(f"{type(value).__name__} has no stable text")
+
+
 def _etag_for(serialized_data):
     """Return a strong ETag for this response body, or "" if it cannot be made.
 
@@ -96,8 +113,7 @@ def _etag_for(serialized_data):
     equivalent and this one exists before the response does.
 
     `sort_keys` because an ETag that changed with worker identity would never
-    match. `default=str` because the payload carries Decimals, and a body that
-    cannot be serialized is one this offers no ETag for at all.
+    match. A body that cannot be serialized is one this offers no ETag for.
 
     :param serialized_data: the response body, before rendering
     :type serialized_data: dict or list
@@ -105,7 +121,7 @@ def _etag_for(serialized_data):
     """
     try:
         encoded = json.dumps(
-            serialized_data, sort_keys=True, default=str, separators=(",", ":")
+            serialized_data, sort_keys=True, default=_etag_default, separators=(",", ":")
         ).encode()
     except (TypeError, ValueError) as error:  # noqa: BLE001 - see above
         logger.warning("api etag not computable: %s", error)
@@ -977,7 +993,8 @@ class RawPostView(APIView):
         :type serialized_bundle: :class:`BundleHashSerializer`
         :return: :class:`Response`
         """
-        addresses = validate_raw_addresses(request.data.get("addresses"))
+        data = request.data if isinstance(request.data, dict) else {}
+        addresses = validate_raw_addresses(data.get("addresses"))
         serialized_bundle = BundleHashSerializer(
             {"bundle": create_bundle(addresses) if " " in addresses else addresses}
         )

@@ -434,12 +434,12 @@ REST_FRAMEWORK = {
     "DEFAULT_PARSER_CLASSES": [
         "rest_framework.parsers.JSONParser",
         "rest_framework_xml.parsers.XMLParser",
-        "rest_framework_yaml.parsers.YAMLParser",
+        "api.parsers.YAMLParser",
     ],
     "DEFAULT_RENDERER_CLASSES": [
         "rest_framework.renderers.JSONRenderer",
         "rest_framework_xml.renderers.XMLRenderer",
-        "rest_framework_yaml.renderers.YAMLRenderer",
+        "api.renderers.YAMLRenderer",
     ],
     # **A real user, not a token's claims.** `JWTStatelessUserAuthentication`
     # trusts the token without touching the database, which is cheap and leaves

@@ -28,6 +28,7 @@ from api.helpers import (
     extract_nftitems_market,
     extract_nftitems_sale_type,
     extract_top_account_items,
+    validate_limit,
 )
 from api.position_id import annotate_positions
 from utils.constants.core import DEFAULT_EXPLORER
@@ -275,13 +276,13 @@ def processed_account(serialized_data, query_params):
     :param query_params: additional filtering conditions
     :type query_params: :class:`QueryDict`
     :var limit: limit number of returned ASA items to this number
-    :type limit: str
+    :type limit: int
     :return: dict
     """
 
-    limit = query_params.get("limit")
-    if limit:
-        serialized_data = extract_top_account_items(serialized_data, int(limit))
+    limit = validate_limit(query_params)
+    if limit is not None:
+        serialized_data = extract_top_account_items(serialized_data, limit)
 
     if query_params.get("headers") in ("true", True):
         serialized_data = extract_account_headers(serialized_data)
@@ -309,7 +310,7 @@ def processed_asaitems(serialized_data, query_params):
     :var program_type: dApp program type
     :type program_type: str
     :var limit: limit number of returned ASA items to this number
-    :type limit: str
+    :type limit: int
     :return: dict
     """
     asaitems = serialized_data.get("asaitems")
@@ -326,9 +327,9 @@ def processed_asaitems(serialized_data, query_params):
     if program_type:
         asaitems = extract_asaitems_program_type(program_type, asaitems)
 
-    limit = query_params.get("limit")
-    if limit and int(limit):
-        asaitems = asaitems[: int(limit)]
+    limit = validate_limit(query_params)
+    if limit:
+        asaitems = asaitems[:limit]
 
     if query_params.get("headers") in ("true", True):
         asaitems = extract_asaitems_headers(asaitems)
@@ -368,9 +369,9 @@ def processed_nftcollections(serialized_data, query_params):
     if sale_type:
         nftcollections = extract_nftcollections_sale_type(sale_type, nftcollections)
 
-    limit = query_params.get("limit")
-    if limit and int(limit):
-        nftcollections = nftcollections[: int(limit)]
+    limit = validate_limit(query_params)
+    if limit:
+        nftcollections = nftcollections[:limit]
 
     if query_params.get("headers") in ("true", True):
         nftcollections = extract_nftcollections_headers(nftcollections)
@@ -414,9 +415,9 @@ def processed_nftitems(serialized_data, query_params):
 
     nftitems = sorted(nftitems, key=lambda x: float(x.get("value", 0)), reverse=True)
 
-    limit = query_params.get("limit")
-    if limit and int(limit):
-        nftitems = nftitems[: int(limit)]
+    limit = validate_limit(query_params)
+    if limit:
+        nftitems = nftitems[:limit]
 
     priced = values_price(query_params, serialized_data)
     if priced:

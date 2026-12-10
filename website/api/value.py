@@ -63,7 +63,13 @@ class AssetValueView(APIView):
         """
         raw = request.query_params.get("amount", "")
         currency = request.query_params.get("currency", "algo")
-        if not raw.isdigit() or not 0 < int(raw) < 2**64:
+        # isdecimal alone accepts digits of other scripts
+        if not (
+            raw.isascii()
+            and raw.isdecimal()
+            and len(raw) <= 20
+            and 0 < int(raw) < 2**64
+        ):
             return Response(
                 {
                     "detail": gettext(

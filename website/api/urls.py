@@ -116,16 +116,17 @@ urlpatterns = [
     ),
     ## API
     re_path(r"$", api_views.RawPostView.as_view(), name="api_v2_raw"),
+    # `^`, or `include` finds an account anywhere in the path
     re_path(
-        r"(?P<address>[0-9A-Za-z]{58})/",
+        r"^(?P<address>[0-9A-Za-z]{58})/",
         include(_nested_account_patterns("Address")),
     ),
     re_path(
-        r"(?P<bundle>[0-9A-Za-z]{40})/",
+        r"^(?P<bundle>[0-9A-Za-z]{40})/",
         include(_nested_account_patterns("Bundle")),
     ),
     re_path(
-        r"(?P<nfd_name>[-\w]*\.*[-\w]+\.(algo|Algo|ALGO))/",
+        r"^(?P<nfd_name>[-\w]*\.*[-\w]+\.(algo|Algo|ALGO))/",
         include(_nested_account_patterns("NfdName")),
     ),
     ## API token

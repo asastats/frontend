@@ -9343,3 +9343,40 @@ no makemessages run); the other languages fall back to English until the next ma
 not the labels, are what the functional tests assert (`data-phase`).
 Correction the same day: the other 14 languages got their six phase labels too (appended by hand like hr, unreviewed,
 each catalogue's own weight/seal terms).
+
+## website/api/ — malformed requests answered 500, and a wrong 304 (2026-12-10)
+
+Found by a trial run of Schemathesis (property tests from our OpenAPI schema) and probes beside it. Regression tests:
+`api/tests/test_malformed_requests.py`.
+
+- `helpers.py`: the `extract_*` filters and `convert_nftcollections_values_to_usd` return lists. They returned
+  generators, which crashed on `?provider=x&limit=1` (no slicing) and on a missing collection with `?usd=true`.
+- `views.py` `_etag_default`: the same generators reached `_etag_for`, whose `default=str` hashed
+  `<generator object at 0x…>`. The tag changed for an unchanged body, and a reused memory address answered 304 for a
+  changed one (7 of 300 in the trial). Only Decimals and lazy strings are turned into text now; any other type means no ETag.
+- `helpers.py` `validate_limit`: `limit` that is not a non-negative whole number is 400. Negative values used to slice
+  from the end, or crash. `value.py` `amount` has the same check: `"²".isdigit()` is True and `int("²")` raises.
+- `parsers.py`, `renderers.py`: djangorestframework-yaml catches only `ParserError`, and its dumper knows neither DRF's
+  `ErrorDetail` nor lazy strings, so a malformed YAML body and every error in `?format=yaml` were 500, also without a key.
+- `urls.py`: `^` on the three account patterns. Django searches, not matches, a regex route that is an `include`, so
+  `/api/v2/junk/<address>/` answered, and `x.y.name.algo` answered for `y.name.algo`. These are 404 now. The published
+  schema did not change.
+
+Schemathesis is not in the suite yet. The plan is one in-process module with the engine, Redis and network stubbed,
+checking for 500s only: the schema documents only 200 responses and has maximum lengths the data exceeds, so the other checks would fail.
+
+## website/api/tests/test_schema_properties.py — Schemathesis (2026-12-10)
+
+Schemathesis generates valid and invalid requests for each of the 34 operations of the published schema, and the test
+fails on any 5xx. It runs in process in about 30 seconds (15 with `-n 4`), as part of the ordinary suite; without
+Schemathesis installed the module is skipped. Reintroducing six of the bugs in the entry above, one at a time, failed it
+each time.
+
+- Deterministic: `derandomize=True` and an exact version in the requirements. Raising either can surface a new failure,
+  which is a real request that crashes: the failure prints the curl command.
+- Only `not_a_server_error`. To add `status_code_conformance`, declare the 400/401/404 responses in `extend_schema`
+  first; to add `response_schema_conformance`, correct the serializers' `max_length` and `required`.
+- Everything is signed in and stubbed, and a Python socket connection raises. It does not cover throttles,
+  authentication, the engine, or wrong but well-formed answers (the 304 bug needed its own test).
+- `kept_connection`: Django closes the database connection after each WSGI request, which ended the test's transaction
+  and made `token/` answer 500. Run it on PostgreSQL: SQLite refuses long `LIKE` patterns, also a 500 on `token/`.

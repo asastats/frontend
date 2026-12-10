@@ -25,7 +25,7 @@ class TestApiUrls:
         assert url.name == "api_v2_raw"
 
     def test_api_urls_api_address(self):
-        root_pattern = r"(?P<address>[0-9A-Za-z]{58})/"
+        root_pattern = r"^(?P<address>[0-9A-Za-z]{58})/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(url for url in root_url.url_patterns if url.name == "api_v2_address")
@@ -34,7 +34,7 @@ class TestApiUrls:
         assert url.default_args == {}
 
     def test_api_urls_api_address_asas(self):
-        root_pattern = r"(?P<address>[0-9A-Za-z]{58})/"
+        root_pattern = r"^(?P<address>[0-9A-Za-z]{58})/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -45,7 +45,7 @@ class TestApiUrls:
         assert url.default_args == {"id": True}
 
     def test_api_urls_api_address_asas_asset(self):
-        root_pattern = r"(?P<address>[0-9A-Za-z]{58})/"
+        root_pattern = r"^(?P<address>[0-9A-Za-z]{58})/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -58,7 +58,7 @@ class TestApiUrls:
         assert url.default_args == {}
 
     def test_api_urls_api_address_nfts(self):
-        root_pattern = r"(?P<address>[0-9A-Za-z]{58})/"
+        root_pattern = r"^(?P<address>[0-9A-Za-z]{58})/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -69,7 +69,7 @@ class TestApiUrls:
         assert url.default_args == {"id": True}
 
     def test_api_urls_api_address_nfts_asset(self):
-        root_pattern = r"(?P<address>[0-9A-Za-z]{58})/"
+        root_pattern = r"^(?P<address>[0-9A-Za-z]{58})/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -82,7 +82,7 @@ class TestApiUrls:
         assert url.default_args == {}
 
     def test_api_urls_api_address_nftcollections(self):
-        root_pattern = r"(?P<address>[0-9A-Za-z]{58})/"
+        root_pattern = r"^(?P<address>[0-9A-Za-z]{58})/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -95,7 +95,7 @@ class TestApiUrls:
         assert url.default_args == {"name": True}
 
     def test_api_urls_api_address_nftcollections_asset(self):
-        root_pattern = r"(?P<address>[0-9A-Za-z]{58})/"
+        root_pattern = r"^(?P<address>[0-9A-Za-z]{58})/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -108,7 +108,7 @@ class TestApiUrls:
         assert url.default_args == {}
 
     def test_api_urls_api_address_entities(self):
-        root_pattern = r"(?P<address>[0-9A-Za-z]{58})/"
+        root_pattern = r"^(?P<address>[0-9A-Za-z]{58})/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -119,7 +119,7 @@ class TestApiUrls:
         assert url.default_args == {}
 
     def test_api_urls_api_bundle(self):
-        root_pattern = r"(?P<bundle>[0-9A-Za-z]{40})/"
+        root_pattern = r"^(?P<bundle>[0-9A-Za-z]{40})/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(url for url in root_url.url_patterns if url.name == "api_v2_bundle")
@@ -127,7 +127,7 @@ class TestApiUrls:
         assert url.default_args == {}
 
     def test_api_urls_api_bundle_asas(self):
-        root_pattern = r"(?P<bundle>[0-9A-Za-z]{40})/"
+        root_pattern = r"^(?P<bundle>[0-9A-Za-z]{40})/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -138,7 +138,7 @@ class TestApiUrls:
         assert url.default_args == {"id": True}
 
     def test_api_urls_api_bundle_asas_asset(self):
-        root_pattern = r"(?P<bundle>[0-9A-Za-z]{40})/"
+        root_pattern = r"^(?P<bundle>[0-9A-Za-z]{40})/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -149,7 +149,7 @@ class TestApiUrls:
         assert url.default_args == {}
 
     def test_api_urls_api_bundle_nfts(self):
-        root_pattern = r"(?P<bundle>[0-9A-Za-z]{40})/"
+        root_pattern = r"^(?P<bundle>[0-9A-Za-z]{40})/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -160,7 +160,7 @@ class TestApiUrls:
         assert url.default_args == {"id": True}
 
     def test_api_urls_api_bundle_nfts_asset(self):
-        root_pattern = r"(?P<bundle>[0-9A-Za-z]{40})/"
+        root_pattern = r"^(?P<bundle>[0-9A-Za-z]{40})/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -171,7 +171,7 @@ class TestApiUrls:
         assert url.default_args == {}
 
     def test_api_urls_api_bundle_nftcollections(self):
-        root_pattern = r"(?P<bundle>[0-9A-Za-z]{40})/"
+        root_pattern = r"^(?P<bundle>[0-9A-Za-z]{40})/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -184,7 +184,7 @@ class TestApiUrls:
         assert url.default_args == {"name": True}
 
     def test_api_urls_api_bundle_nftcollections_collection(self):
-        root_pattern = r"(?P<bundle>[0-9A-Za-z]{40})/"
+        root_pattern = r"^(?P<bundle>[0-9A-Za-z]{40})/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -197,7 +197,7 @@ class TestApiUrls:
         assert url.default_args == {}
 
     def test_api_urls_api_bundle_entities(self):
-        root_pattern = r"(?P<bundle>[0-9A-Za-z]{40})/"
+        root_pattern = r"^(?P<bundle>[0-9A-Za-z]{40})/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -208,7 +208,7 @@ class TestApiUrls:
         assert url.default_args == {}
 
     def test_api_urls_api_nfdname(self):
-        root_pattern = r"(?P<nfd_name>[-\w]*\.*[-\w]+\.(algo|Algo|ALGO))/"
+        root_pattern = r"^(?P<nfd_name>[-\w]*\.*[-\w]+\.(algo|Algo|ALGO))/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(url for url in root_url.url_patterns if url.name == "api_v2_nfdname")
@@ -216,7 +216,7 @@ class TestApiUrls:
         assert url.default_args == {}
 
     def test_api_urls_api_nfdname_asas(self):
-        root_pattern = r"(?P<nfd_name>[-\w]*\.*[-\w]+\.(algo|Algo|ALGO))/"
+        root_pattern = r"^(?P<nfd_name>[-\w]*\.*[-\w]+\.(algo|Algo|ALGO))/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -227,7 +227,7 @@ class TestApiUrls:
         assert url.default_args == {"id": True}
 
     def test_api_urls_api_nfdname_asas_asset(self):
-        root_pattern = r"(?P<nfd_name>[-\w]*\.*[-\w]+\.(algo|Algo|ALGO))/"
+        root_pattern = r"^(?P<nfd_name>[-\w]*\.*[-\w]+\.(algo|Algo|ALGO))/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -240,7 +240,7 @@ class TestApiUrls:
         assert url.default_args == {}
 
     def test_api_urls_api_nfdname_nfts(self):
-        root_pattern = r"(?P<nfd_name>[-\w]*\.*[-\w]+\.(algo|Algo|ALGO))/"
+        root_pattern = r"^(?P<nfd_name>[-\w]*\.*[-\w]+\.(algo|Algo|ALGO))/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -251,7 +251,7 @@ class TestApiUrls:
         assert url.default_args == {"id": True}
 
     def test_api_urls_api_nfdname_nfts_asset(self):
-        root_pattern = r"(?P<nfd_name>[-\w]*\.*[-\w]+\.(algo|Algo|ALGO))/"
+        root_pattern = r"^(?P<nfd_name>[-\w]*\.*[-\w]+\.(algo|Algo|ALGO))/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -264,7 +264,7 @@ class TestApiUrls:
         assert url.default_args == {}
 
     def test_api_urls_api_nfdname_nftcollections(self):
-        root_pattern = r"(?P<nfd_name>[-\w]*\.*[-\w]+\.(algo|Algo|ALGO))/"
+        root_pattern = r"^(?P<nfd_name>[-\w]*\.*[-\w]+\.(algo|Algo|ALGO))/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -277,7 +277,7 @@ class TestApiUrls:
         assert url.default_args == {"name": True}
 
     def test_api_urls_api_nfdname_nftcollections_collection(self):
-        root_pattern = r"(?P<nfd_name>[-\w]*\.*[-\w]+\.(algo|Algo|ALGO))/"
+        root_pattern = r"^(?P<nfd_name>[-\w]*\.*[-\w]+\.(algo|Algo|ALGO))/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
@@ -290,7 +290,7 @@ class TestApiUrls:
         assert url.default_args == {}
 
     def test_api_urls_api_nfdname_entities(self):
-        root_pattern = r"(?P<nfd_name>[-\w]*\.*[-\w]+\.(algo|Algo|ALGO))/"
+        root_pattern = r"^(?P<nfd_name>[-\w]*\.*[-\w]+\.(algo|Algo|ALGO))/"
         root_url = self._url_from_pattern_list(root_pattern)
         assert isinstance(root_url, URLResolver)
         url = next(
