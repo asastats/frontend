@@ -9786,38 +9786,38 @@ msgstr "Rechazada"
 msgid "CSV reports"
 msgstr "Informes CSV"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 #, python-format
 msgid "The CSV reports you started, to download again or delete. The newest %(count)s are kept."
 msgstr "Los informes CSV que has iniciado, para volver a descargarlos o eliminarlos. Se conservan los %(count)s más recientes."
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 #, python-format
 msgid "Most addresses in one report: %(count)s."
 msgstr "Máximo de direcciones en un informe: %(count)s."
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "Your subscription does not include CSV export."
 msgstr "Tu suscripción no incluye la exportación CSV."
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "I accept the agreement statement"
 msgstr "Acepto la declaración de conformidad"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "Agreement statement"
 msgstr "Declaración de conformidad"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 #, python-format
 msgid "Transactions from %(first)s to %(last)s"
 msgstr "Transacciones del %(first)s al %(last)s"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "The engine met errors: some transactions may be missing."
 msgstr "El motor encontró errores: pueden faltar algunas transacciones."
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "No CSV reports yet. Open an address and choose CSV export."
 msgstr "Aún no hay informes CSV. Abre una dirección y elige Exportar CSV."
 
@@ -9845,15 +9845,15 @@ msgctxt "CSV report"
 msgid "Cancelled"
 msgstr "Cancelado"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "Only new transactions"
 msgstr "Solo transacciones nuevas"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "“Only new transactions” starts a report of what came after that one, to import on top of it. Corrections to older transactions are not in it."
 msgstr "«Solo transacciones nuevas» inicia un informe de lo posterior a ese informe, para importarlo como complemento. Las correcciones de transacciones anteriores no se incluyen."
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "No new transactions since the earlier report."
 msgstr "No hay transacciones nuevas desde el informe anterior."
 
@@ -9868,3 +9868,19 @@ msgstr "No se pudo iniciar el informe. Inténtalo más tarde o inicia un informe
 #: utils/constants/tax.py
 msgid "Koinly: liquidity pool tokens now keep the same name in all your reports. If you imported a report made before this change, delete those transactions in Koinly and import a new full report."
 msgstr "Koinly: los tokens de los pools de liquidez ahora conservan el mismo nombre en todos tus informes. Si importaste un informe anterior a este cambio, elimina esas transacciones en Koinly e importa un nuevo informe completo."
+
+#: templates/snippets/taxreports.html
+msgid "Your reports for this address"
+msgstr "Tus informes de esta dirección"
+
+#: templates/snippets/taxreports.html
+msgid "Your reports for this bundle"
+msgstr "Tus informes de este grupo"
+
+#: templates/snippets/taxreports.html
+msgid "Your other reports"
+msgstr "Tus otros informes"
+
+#: templates/snippets/taxreports.html
+msgid "Earlier report"
+msgstr "Informe anterior"

@@ -9439,38 +9439,38 @@ msgstr "否決"
 msgid "CSV reports"
 msgstr "CSV レポート"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 #, python-format
 msgid "The CSV reports you started, to download again or delete. The newest %(count)s are kept."
 msgstr "開始した CSV レポートの一覧です。再ダウンロードや削除ができます。新しいものから %(count)s 件まで保存されます。"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 #, python-format
 msgid "Most addresses in one report: %(count)s."
 msgstr "1 つのレポートに含められるアドレスの上限：%(count)s 件"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "Your subscription does not include CSV export."
 msgstr "現在のサブスクリプションには CSV エクスポートが含まれていません。"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "I accept the agreement statement"
 msgstr "同意書の内容に同意します"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "Agreement statement"
 msgstr "同意書"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 #, python-format
 msgid "Transactions from %(first)s to %(last)s"
 msgstr "%(first)s から %(last)s までのトランザクション"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "The engine met errors: some transactions may be missing."
 msgstr "処理中にエラーが発生しました。一部のトランザクションが含まれていない可能性があります。"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "No CSV reports yet. Open an address and choose CSV export."
 msgstr "CSV レポートはまだありません。アドレスを開いて「CSV エクスポート」を選んでください。"
 
@@ -9498,15 +9498,15 @@ msgctxt "CSV report"
 msgid "Cancelled"
 msgstr "キャンセル済み"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "Only new transactions"
 msgstr "新しいトランザクションのみ"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "“Only new transactions” starts a report of what came after that one, to import on top of it. Corrections to older transactions are not in it."
 msgstr "「新しいトランザクションのみ」を選ぶと、そのレポート以降のトランザクションだけのレポートを作成します。元のレポートに追加してインポートできます。過去のトランザクションの修正は含まれません。"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "No new transactions since the earlier report."
 msgstr "前回のレポート以降、新しいトランザクションはありません。"
 
@@ -9521,3 +9521,19 @@ msgstr "レポートを開始できませんでした。後でもう一度試す
 #: utils/constants/tax.py
 msgid "Koinly: liquidity pool tokens now keep the same name in all your reports. If you imported a report made before this change, delete those transactions in Koinly and import a new full report."
 msgstr "Koinly：流動性プールのトークン名が、すべてのレポートで同じになりました。この変更より前のレポートをインポートした場合は、Koinly でそのトランザクションを削除し、新しい完全なレポートをインポートしてください。"
+
+#: templates/snippets/taxreports.html
+msgid "Your reports for this address"
+msgstr "このアドレスのレポート"
+
+#: templates/snippets/taxreports.html
+msgid "Your reports for this bundle"
+msgstr "このアドレスグループのレポート"
+
+#: templates/snippets/taxreports.html
+msgid "Your other reports"
+msgstr "その他のレポート"
+
+#: templates/snippets/taxreports.html
+msgid "Earlier report"
+msgstr "以前のレポート"

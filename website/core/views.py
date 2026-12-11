@@ -58,6 +58,7 @@ from core.appclient import (
     widget_hidden,
 )
 from core.context_processors import load_typefaces
+from core.exportreports import ACTIONS, report_action, reports_context
 from core.forms import (
     DeactivateProfileForm,
     ProfileBundleNameForm,
@@ -77,9 +78,7 @@ from core.helpers import (
     check_forbidden_addresses,
     check_pnl_state,
     may_view_bundle,
-    own_export_status,
     prepare_tax_context,
-    reset_export,
     start_export,
 )
 from core.models import ApiKey, BundleName, Profile
@@ -152,7 +151,7 @@ from widgethost.registry import (
     swap_sdk_static,
 )
 
-from .forms import AddressForm, ExportDownloadForm, ExportForm
+from .forms import AddressForm, ExportForm
 
 logger = logging.getLogger(__name__)
 
@@ -424,7 +423,7 @@ class BaseAddressView(TemplateView):
 
     Context written by :meth:`get_context_data`:
 
-    - ``banner``, ``finished_tax`` -- unchanged page-level extras.
+    - ``banner`` -- unchanged page-level extra.
     - ``account`` -- the API 2.0 serialized payload (see
       :class:`api.serializers.EvaluatedAccountSerializer`).
     - ``address`` *or* ``bundle`` -- the address list, written under the
@@ -647,10 +646,6 @@ class BaseAddressView(TemplateView):
         tax_data = check_export_status(url_value)
         if tax_data.get("processing_tax"):
             context["processing_tax"] = True
-
-        elif tax_data.get("tax_report"):
-            context["report_available"] = True
-            context["report_downloaded"] = tax_data.get("downloaded", False)
 
         pnl = check_pnl_state(bundle_and_addresses_from_path(url_value)[0])
         if pnl.get("state") == "processing":
@@ -998,7 +993,9 @@ class ExportView(FormView):
     """View for creating ready to import CSV files for account(s)."""
 
     template_name = "export.html"
+    form_class = ExportForm
     _tax_data = {}
+    _addresses = ""
 
     def dispatch(self, request, *args, **kwargs):
         """Retrieve address(es) from URL value to create report(s) for.
@@ -1029,11 +1026,12 @@ class ExportView(FormView):
             if bundle != url_value:
                 return redirect("export_bundle", bundle)
 
-        self._tax_data = own_export_status(check_export_status(url_value), request.user)
+        self._addresses = addresses
+        self._tax_data = check_export_status(url_value)
         return super().dispatch(request, *args, **kwargs)
 
     def post(self, request, *args, **kwargs):
-        """Cancel a processing export on the processing screen's Cancel, else submit.
+        """Cancel a processing export, act on a listed report, or submit the form.
 
         :param request: Django request object
         :type request: :class:`django.http.HttpRequest`
@@ -1045,39 +1043,23 @@ class ExportView(FormView):
                 messages.warning(request, TAX_CANCEL_FAILED_MESSAGE)
             return HttpResponseRedirect(self.get_success_url(typ="refresh"))
 
+        if any(request.POST.get(action) for action in ACTIONS):
+            return report_action(
+                request, self.args[0].upper(), self._addresses, self._tax_data
+            )
+
         return super().post(request, *args, **kwargs)
 
-    def form_invalid(self, form):
-        """Show errors or redirect to success url if user wants refreshed data.
-
-        :param form: object containing all the data needed for rendering
-        :type form: :class:ExportForm` or :class:ExportDownloadForm`
-        :return: :class:˙HttpResponseRedirect`
-        """
-        if self.request.POST.get("refresh"):
-            reset_export(self.args[0].upper())
-            return HttpResponseRedirect(self.get_success_url(typ="refresh"))
-
-        return super().form_invalid(form)
-
     def form_valid(self, form):
-        """Redirect to success url after provided form is validated.
+        """Start the export and redirect to its page.
 
         :param form: object containing all the data needed for rendering
-        :type form: :class:ExportForm` or :class:ExportDownloadForm`
-        :var typ: unique identifer of the action type
-        :type typ: str
-        :return: :class:˙HttpResponseRedirect`
+        :type form: :class:`ExportForm`
+        :return: :class:`HttpResponseRedirect`
         """
-        typ = "process"
-        if self.request.POST.get("refresh"):
-            typ = "refresh"
-            reset_export(self.args[0].upper())
-
-        elif self.request.POST.get("download"):
-            typ = "download"
-
-        return HttpResponseRedirect(self.get_success_url(typ=typ, **form.cleaned_data))
+        return HttpResponseRedirect(
+            self.get_success_url(typ="process", **form.cleaned_data)
+        )
 
     def get_context_data(self, *args, **kwargs):
         """Update context with the address from request's GET object.
@@ -1086,15 +1068,10 @@ class ExportView(FormView):
         :type context: dict
         :var url_value: address or bundle value found in url
         :type url_value: str
-        :var analysis_data: collection of data used for analysis purpose
-        :type analysis_data: dict
         :return: dict
         """
         context = super().get_context_data(*args, **kwargs)
         url_value = self.args[0].upper()
-
-        if self._tax_data.get("tax_report"):
-            context["finished_tax"] = self._tax_data.get("tax_report")
 
         if self._tax_data.get("processing_tax"):
             context["processing_tax"] = url_value
@@ -1105,28 +1082,13 @@ class ExportView(FormView):
         )
         context["processing_note"] = TAX_PROCESSING_NOTE
 
-        if self._tax_data.get("analysis_tax"):
-            analysis_data = self._tax_data.get("analysis_tax", {})
-            context["analysis_tax"] = {
-                key: value for key, value in analysis_data.items() if value
-            }
+        profile = self.request.user.profile
+        context.update(reports_context(profile, url_value, self._tax_data))
+        context["earlier_incomplete"] = any(
+            (self._tax_data.get("analysis_tax") or {}).values()
+        )
 
         return prepare_tax_context(context, url_value)
-
-    def get_form(self, *args, **kwargs):
-        """Return form instance used to render tax page.
-
-        :var form_class: form class which view uses
-        :type form_class: :class:`ExportForm` or :class:`ExportDownloadForm`
-        :var url_value: address or bundle value found in url
-        :type url_value: str
-        :return: object
-        """
-        form_class = ExportForm
-        if self._tax_data.get("tax_report"):
-            form_class = ExportDownloadForm
-
-        return super().get_form(*args, form_class=form_class, **kwargs)
 
     def get_success_url(self, typ, **kwargs):
         """Call adresses processing background task after successful form validation.
@@ -1146,15 +1108,6 @@ class ExportView(FormView):
 
         if typ == "refresh":
             return reverse(url_name, args=[url_value])
-
-        elif typ == "download":
-            own_run = self._tax_data.get("own_run")
-            return (
-                reverse("export_download").rstrip("/")
-                + "?report="
-                + self._tax_data.get("tax_report")
-                + (f"&run={own_run}" if own_run else "")
-            )
 
         addresses = (
             check_bundle_addresses(url_value) if len(url_value) < 51 else url_value

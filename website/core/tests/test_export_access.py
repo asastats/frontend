@@ -14,7 +14,7 @@ LOGIN = "/accounts/login/"
 @pytest.fixture
 def engine(mocker):
     """Return the engine's calls, none of which a refused reader may reach."""
-    names = "start_export cancel_export reset_export download_export check_export_status"
+    names = "start_export cancel_export download_export check_export_status"
     calls = {name: mocker.patch(f"core.views.{name}") for name in names.split()}
     calls["check_export_status"].return_value = {}
     calls["download_export"].return_value = b"zip"
@@ -43,7 +43,6 @@ def _requests(value):
     yield "get", page, {}, "check_export_status"
     yield "post", page, {"provider": "koinly"}, "start_export"
     yield "post", page, {"cancel": "1"}, "cancel_export"
-    yield "post", page, {"refresh": "1"}, "reset_export"
     download = reverse("export_download")
     yield "get", download, {"report": f"koinly_1_{value}"}, "download_export"
 
@@ -54,7 +53,7 @@ def _nothing_called(engine):
 
 @pytest.mark.django_db
 class TestExportAccess:
-    @pytest.mark.parametrize("index", range(5))
+    @pytest.mark.parametrize("index", range(4))
     def test_a_signed_out_reader_is_sent_to_sign_in(self, client, engine, index):
         method, path, data, _ = list(_requests(ADDRESS))[index]
         response = getattr(client, method)(path, data)
@@ -62,7 +61,7 @@ class TestExportAccess:
         assert response.url.startswith(LOGIN)
         assert _nothing_called(engine)
 
-    @pytest.mark.parametrize("index", range(5))
+    @pytest.mark.parametrize("index", range(4))
     def test_a_tier_too_low_is_sent_to_the_subscriptions(
         self, client, engine, mocker, index
     ):
@@ -74,7 +73,7 @@ class TestExportAccess:
         assert _nothing_called(engine)
 
     @pytest.mark.parametrize("permission,size", [(0, 1), (0, 5), ("Intro", 6)])
-    @pytest.mark.parametrize("index", range(5))
+    @pytest.mark.parametrize("index", range(4))
     def test_a_tier_that_covers_it_goes_through(
         self, client, engine, mocker, index, permission, size
     ):

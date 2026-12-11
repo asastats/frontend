@@ -4,6 +4,7 @@ import re
 
 from django.conf import settings
 from django.urls import path, re_path
+from django.views.generic.base import RedirectView
 
 from core import views as core_views
 from core.views_display import DisplayChoicesView
@@ -19,7 +20,6 @@ from core.views_staking import IdleFarmsView
 from core.views_wallets import BundleWalletView
 from core.views_consensus import ConsensusView
 from core.views_optins import OptinsView
-from core.views_reports import ProfileReportsView
 from core.views_watchlist import (
     ProfileWatchlistView,
     WatchlistRemoveView,
@@ -93,7 +93,12 @@ urlpatterns = [
     path(
         "profile/watchlist/", ProfileWatchlistView.as_view(), name="profile_watchlist"
     ),
-    path("profile/reports/", ProfileReportsView.as_view(), name="profile_reports"),
+    # its content is on the export page (2026-12-11)
+    path(
+        "profile/reports/",
+        RedirectView.as_view(pattern_name="profile"),
+        name="profile_reports",
+    ),
     re_path(
         r"^profile/appearance/$",
         core_views.ProfileAppearanceView.as_view(),

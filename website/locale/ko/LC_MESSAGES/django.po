@@ -9294,38 +9294,38 @@ msgstr "부결"
 msgid "CSV reports"
 msgstr "CSV 보고서"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 #, python-format
 msgid "The CSV reports you started, to download again or delete. The newest %(count)s are kept."
 msgstr "내가 시작한 CSV 보고서예요. 다시 다운로드하거나 삭제할 수 있어요. 최신 %(count)s개를 보관해요."
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 #, python-format
 msgid "Most addresses in one report: %(count)s."
 msgstr "보고서 하나에 담을 수 있는 최대 주소 수: %(count)s개"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "Your subscription does not include CSV export."
 msgstr "지금 구독에는 CSV 내보내기가 포함되어 있지 않아요."
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "I accept the agreement statement"
 msgstr "동의서에 동의합니다"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "Agreement statement"
 msgstr "동의서"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 #, python-format
 msgid "Transactions from %(first)s to %(last)s"
 msgstr "%(first)s부터 %(last)s까지의 트랜잭션"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "The engine met errors: some transactions may be missing."
 msgstr "처리 중 오류가 발생했어요. 일부 트랜잭션이 빠졌을 수 있어요."
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "No CSV reports yet. Open an address and choose CSV export."
 msgstr "아직 CSV 보고서가 없어요. 주소를 열고 CSV 내보내기를 선택하세요."
 
@@ -9353,15 +9353,15 @@ msgctxt "CSV report"
 msgid "Cancelled"
 msgstr "취소됨"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "Only new transactions"
 msgstr "새 트랜잭션만"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "“Only new transactions” starts a report of what came after that one, to import on top of it. Corrections to older transactions are not in it."
 msgstr "‘새 트랜잭션만’을 누르면 해당 보고서 이후의 트랜잭션만 담은 보고서를 만들어요. 기존 보고서에 추가로 가져오면 돼요. 이전 트랜잭션의 수정 사항은 포함되지 않아요."
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "No new transactions since the earlier report."
 msgstr "이전 보고서 이후 새 트랜잭션이 없어요."
 
@@ -9376,3 +9376,19 @@ msgstr "보고서를 시작하지 못했어요. 나중에 다시 시도하거나
 #: utils/constants/tax.py
 msgid "Koinly: liquidity pool tokens now keep the same name in all your reports. If you imported a report made before this change, delete those transactions in Koinly and import a new full report."
 msgstr "Koinly: 이제 유동성 풀 토큰의 이름이 모든 보고서에서 같아요. 이 변경 전에 만든 보고서를 가져왔다면 Koinly에서 해당 트랜잭션을 삭제하고 새 전체 보고서를 가져오세요."
+
+#: templates/snippets/taxreports.html
+msgid "Your reports for this address"
+msgstr "이 주소의 내 보고서"
+
+#: templates/snippets/taxreports.html
+msgid "Your reports for this bundle"
+msgstr "이 주소 그룹의 내 보고서"
+
+#: templates/snippets/taxreports.html
+msgid "Your other reports"
+msgstr "내 다른 보고서"
+
+#: templates/snippets/taxreports.html
+msgid "Earlier report"
+msgstr "이전 보고서"

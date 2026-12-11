@@ -9597,38 +9597,38 @@ msgstr "Ditolak"
 msgid "CSV reports"
 msgstr "Laporan CSV"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 #, python-format
 msgid "The CSV reports you started, to download again or delete. The newest %(count)s are kept."
 msgstr "Laporan CSV yang kamu mulai, untuk diunduh lagi atau dihapus. %(count)s laporan terbaru disimpan."
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 #, python-format
 msgid "Most addresses in one report: %(count)s."
 msgstr "Jumlah alamat terbanyak dalam satu laporan: %(count)s."
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "Your subscription does not include CSV export."
 msgstr "Langgananmu tidak mencakup ekspor CSV."
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "I accept the agreement statement"
 msgstr "Saya menyetujui pernyataan persetujuan"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "Agreement statement"
 msgstr "Pernyataan persetujuan"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 #, python-format
 msgid "Transactions from %(first)s to %(last)s"
 msgstr "Transaksi dari %(first)s hingga %(last)s"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "The engine met errors: some transactions may be missing."
 msgstr "Mesin menemui kesalahan: beberapa transaksi mungkin tidak ada."
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "No CSV reports yet. Open an address and choose CSV export."
 msgstr "Belum ada laporan CSV. Buka sebuah alamat dan pilih Ekspor CSV."
 
@@ -9656,15 +9656,15 @@ msgctxt "CSV report"
 msgid "Cancelled"
 msgstr "Dibatalkan"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "Only new transactions"
 msgstr "Hanya transaksi baru"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "“Only new transactions” starts a report of what came after that one, to import on top of it. Corrections to older transactions are not in it."
 msgstr "“Hanya transaksi baru” memulai laporan berisi transaksi setelah laporan itu, untuk diimpor sebagai tambahan. Koreksi atas transaksi lama tidak termasuk."
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "No new transactions since the earlier report."
 msgstr "Tidak ada transaksi baru sejak laporan sebelumnya."
 
@@ -9679,3 +9679,19 @@ msgstr "Laporan tidak dapat dimulai. Coba lagi nanti, atau mulai laporan lengkap
 #: utils/constants/tax.py
 msgid "Koinly: liquidity pool tokens now keep the same name in all your reports. If you imported a report made before this change, delete those transactions in Koinly and import a new full report."
 msgstr "Koinly: token pool likuiditas kini memakai nama yang sama di semua laporanmu. Jika kamu pernah mengimpor laporan dari sebelum perubahan ini, hapus transaksi itu di Koinly lalu impor laporan lengkap yang baru."
+
+#: templates/snippets/taxreports.html
+msgid "Your reports for this address"
+msgstr "Laporanmu untuk alamat ini"
+
+#: templates/snippets/taxreports.html
+msgid "Your reports for this bundle"
+msgstr "Laporanmu untuk grup ini"
+
+#: templates/snippets/taxreports.html
+msgid "Your other reports"
+msgstr "Laporanmu yang lain"
+
+#: templates/snippets/taxreports.html
+msgid "Earlier report"
+msgstr "Laporan sebelumnya"

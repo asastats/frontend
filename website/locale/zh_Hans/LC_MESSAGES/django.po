@@ -9075,38 +9075,38 @@ msgstr "未通过"
 msgid "CSV reports"
 msgstr "CSV 报告"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 #, python-format
 msgid "The CSV reports you started, to download again or delete. The newest %(count)s are kept."
 msgstr "你发起的 CSV 报告，可再次下载或删除。系统保留最新的 %(count)s 份。"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 #, python-format
 msgid "Most addresses in one report: %(count)s."
 msgstr "每份报告最多可包含的地址数：%(count)s。"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "Your subscription does not include CSV export."
 msgstr "你的订阅不包含 CSV 导出。"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "I accept the agreement statement"
 msgstr "我接受同意声明"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "Agreement statement"
 msgstr "同意声明"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 #, python-format
 msgid "Transactions from %(first)s to %(last)s"
 msgstr "%(first)s 至 %(last)s 的交易"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "The engine met errors: some transactions may be missing."
 msgstr "引擎遇到错误：可能缺少部分交易。"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "No CSV reports yet. Open an address and choose CSV export."
 msgstr "还没有 CSV 报告。打开一个地址，然后选择“CSV 导出”。"
 
@@ -9134,15 +9134,15 @@ msgctxt "CSV report"
 msgid "Cancelled"
 msgstr "已取消"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "Only new transactions"
 msgstr "仅新交易"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "“Only new transactions” starts a report of what came after that one, to import on top of it. Corrections to older transactions are not in it."
 msgstr "“仅新交易”会生成一份报告，只包含该报告之后的交易，供追加导入。对较早交易的更正不包含在内。"
 
-#: templates/profile_reports.html
+#: templates/snippets/taxreports.html
 msgid "No new transactions since the earlier report."
 msgstr "自上一份报告以来没有新交易。"
 
@@ -9157,3 +9157,19 @@ msgstr "无法开始生成报告。请稍后重试，或生成一份完整报告
 #: utils/constants/tax.py
 msgid "Koinly: liquidity pool tokens now keep the same name in all your reports. If you imported a report made before this change, delete those transactions in Koinly and import a new full report."
 msgstr "Koinly：流动性池代币现在在你的所有报告中名称保持一致。如果你导入过此次更改之前的报告，请在 Koinly 中删除那些交易，然后导入一份新的完整报告。"
+
+#: templates/snippets/taxreports.html
+msgid "Your reports for this address"
+msgstr "你的此地址报告"
+
+#: templates/snippets/taxreports.html
+msgid "Your reports for this bundle"
+msgstr "你的此地址组报告"
+
+#: templates/snippets/taxreports.html
+msgid "Your other reports"
+msgstr "你的其他报告"
+
+#: templates/snippets/taxreports.html
+msgid "Earlier report"
+msgstr "较早的报告"

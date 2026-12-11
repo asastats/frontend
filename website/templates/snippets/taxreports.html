@@ -1,0 +1,75 @@
+{% load i18n %}{% load l10n %}
+{% comment %} The reader's reports of this account (issue #1479), below the form. The
+   buttons' names are `core.exportreports.ACTIONS`; their values the report's id.
+{% endcomment %}
+{% if reports or earlier_report %}
+<section class="mt-10" id="reports">
+  <h2 class="text-xl font-semibold tracking-tight">{% if bundle %}{% translate "Your reports for this bundle" %}{% else %}{% translate "Your reports for this address" %}{% endif %}</h2>
+  <p class="mt-2 text-sm text-base-content/60">{% blocktranslate trimmed with count=reports_kept %}The CSV reports you started, to download again or delete. The newest {{ count }} are kept.{% endblocktranslate %}</p>
+  {% if can_continue %}
+  <p class="mt-2 text-sm text-base-content/60" id="only-new">{% translate "“Only new transactions” starts a report of what came after that one, to import on top of it. Corrections to older transactions are not in it." %}</p>
+  {% endif %}
+
+  <form method="POST" action="." id="reports_form" class="mt-4 space-y-4">
+    {% csrf_token %}
+    <div class="rounded-box border border-base-300 bg-base-100 px-5 py-4">
+      <label class="flex cursor-pointer items-center gap-2 text-sm">
+        <input type="checkbox" name="agree" class="checkbox checkbox-sm" required />
+        <span>{% translate "I accept the agreement statement" %}</span>
+      </label>
+      <details class="mt-2 text-sm">
+        <summary class="cursor-pointer text-base-content/60">{% translate "Agreement statement" %}</summary>
+        {% include "snippets/taxagreement.html" %}
+      </details>
+    </div>
+
+    <ul class="space-y-4">
+      {% for report in reports %}
+      <li class="report rounded-box border border-base-300 bg-base-100 px-5 py-4" data-state="{{ report.state }}">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="min-w-0 text-sm">{{ report.requested|date:"Y-m-d H:i" }} UTC &middot; {{ report.get_state_display }}</span>
+          <div class="flex flex-wrap gap-2">
+            {% if report.state == "ready" %}<button class="btn btn-primary btn-sm" name="download" value="{{ report.pk|unlocalize }}" type="submit" data-app-download>{% translate "Download CSV" %}</button>{% endif %}
+            {% if report.state == "ready" and report.continues %}<button class="btn btn-outline btn-sm" name="continue" value="{{ report.pk|unlocalize }}" type="submit" formnovalidate>{% translate "Only new transactions" %}</button>{% endif %}
+            {% if report.state != "processing" %}<button class="btn btn-ghost btn-sm" name="delete" value="{{ report.pk|unlocalize }}" type="submit" formnovalidate>{% translate "Delete" %}</button>{% endif %}
+          </div>
+        </div>
+        {% if report.first %}<p class="mt-2 text-sm text-base-content/70">{% blocktranslate trimmed with first=report.first|date:"Y-m-d" last=report.last|date:"Y-m-d" %}Transactions from {{ first }} to {{ last }}{% endblocktranslate %}</p>{% endif %}
+        {% if report.nothing_new %}<p class="mt-2 text-sm text-base-content/70">{% translate "No new transactions since the earlier report." %}</p>{% endif %}
+        {% if report.incomplete %}<p class="mt-2 text-sm text-error">{% translate "The engine met errors: some transactions may be missing." %}</p>{% endif %}
+        <p class="mt-2 text-xs text-base-content/60">{% for label, value in report.chosen_options %}{{ label }}: {{ value }}{% if not forloop.last %} &middot; {% endif %}{% endfor %}</p>
+      </li>
+      {% endfor %}
+      {% if earlier_report %}
+      <li class="report rounded-box border border-base-300 bg-base-100 px-5 py-4" data-state="earlier">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="min-w-0 text-sm">{% translate "Earlier report" %}</span>
+          <button class="btn btn-primary btn-sm" name="download" value="earlier" type="submit" data-app-download>{% translate "Download CSV" %}</button>
+        </div>
+        {% if earlier_incomplete %}<p class="mt-2 text-sm text-error">{% translate "The engine met errors: some transactions may be missing." %}</p>{% endif %}
+      </li>
+      {% endif %}
+    </ul>
+  </form>
+
+  <p class="mt-8 text-center text-sm text-base-content/70">Please use our official channel on GitHub or our community channels to report any errors
+    that you've discovered throughout your analysis, to inform us about the problems you've encountered
+    while importing the report file(s) into the tax software, to suggest solutions to the issues
+    you have with the report, as well as to provide general feedback.</p>
+  <div class="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+    <a class="link link-hover" href="https://github.com/asastats/channel/issues/new/choose" target="_blank" rel="noopener" title="Create an issue in ASA Stats Channel on GitHub">Open a GitHub issue</a>
+    <a class="link link-hover" href="https://discord.com/channels/906917846754418770/1209176713485881384" target="_blank" rel="noopener" title="Add a comment in the #tax-report channel in our Discord server">#tax-report on Discord</a>
+    <a class="link link-hover" href="https://x.com/{{ X_HANDLE }}" target="_blank" rel="noopener" title="{{ WEBSITE_NAME }} on X platform">X</a>
+    <a class="link link-hover" href="https://www.reddit.com/r/{{ SUBREDDIT_NAME }}" target="_blank" rel="noopener" title="{{ WEBSITE_NAME }} on Reddit">Reddit</a>
+  </div>
+</section>
+{% endif %}
+
+{% if other_reports %}
+<section class="mt-10" id="other-reports">
+  <h2 class="text-lg font-semibold tracking-tight">{% translate "Your other reports" %}</h2>
+  <ul class="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+    {% for other in other_reports %}<li><a class="link link-hover" title="{{ other.value }}" href="{{ other.url }}">{{ other.name|default:other.value|truncatechars:24 }}</a></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}

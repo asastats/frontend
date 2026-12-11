@@ -60,7 +60,6 @@ from core.views import (
     BundleNameView,
     DeactivateProfileView,
     DisclaimerView,
-    ExportDownloadForm,
     ExportForm,
     ExportView,
     FaqView,
@@ -214,26 +213,6 @@ class BaseView:
     def setup_method(self):
         # Setup request
         self.request = RequestFactory().get("/fake-path")
-
-
-class BasePostDownloadView:
-    """Base helper class for testing post download views."""
-
-    def setup_view(self, view, request, *args, **kwargs):
-        """Mimic as_view() returned callable, but returns view instance.
-
-        args and kwargs are the same as those passed to ``reverse()``
-
-        """
-        view.request = request
-        view.args = args
-        view.kwargs = kwargs
-        return view
-
-    # # helper methods
-    def setup_method(self):
-        # Setup request
-        self.request = RequestFactory().post("/submit/", {"download": "1"})
 
 
 class BasePostRefreshView:
@@ -946,20 +925,6 @@ class TestExportView(SignedInExport):
         mocked_bundle.assert_called_once_with(TEST_NEW_BUNDLE)
         mocked_create.assert_called_once_with(f"{TEST_ADDRESS} {TEST_ADDRESS2}")
 
-    # # form_invalid
-    def test_core_views_exportview_form_invalid_functionality(self, mocker):
-        # Setup view
-        view = ExportView()
-        view = self.setup_view(view, self.request, TEST_BUNDLE)
-        # Run.
-        mocker.patch("core.helpers.check_bundle_addresses")
-        form = mocker.MagicMock()
-        mocked_delete = mocker.patch("core.views.reset_export")
-        response = view.form_invalid(form)
-        # Check.
-        assert response.status_code == 200
-        mocked_delete.assert_not_called()
-
     # # form_valid
     def test_core_views_exportview_form_valid_functionality(self, mocker):
         # Setup view
@@ -968,7 +933,6 @@ class TestExportView(SignedInExport):
         # Run.
         form = mocker.MagicMock()
         form.cleaned_data = {"provider": "provider", "use_mve": True, "non_zero": True}
-        mocked_delete = mocker.patch("core.views.reset_export")
         mocked_success = mocker.patch("core.views.ExportView.get_success_url")
         mocked_response = mocker.patch("core.views.HttpResponseRedirect")
         view_object = view.form_valid(form)
@@ -978,7 +942,6 @@ class TestExportView(SignedInExport):
             typ="process", provider="provider", use_mve=True, non_zero=True
         )
         mocked_response.assert_called_once_with(mocked_success.return_value)
-        mocked_delete.assert_not_called()
 
     # # get_context_data
     def test_core_views_exportview_get_context_data_for_address(self, mocker):
@@ -1041,25 +1004,6 @@ class TestExportView(SignedInExport):
         assert isinstance(mocked_prepare.call_args_list[0][0][0].get("form"), ExportForm)
         assert mocked_prepare.call_args_list[0][0][1] == TEST_BUNDLE
 
-    def test_core_views_exportview_get_context_data_for_finished_tax(self, mocker):
-        # Setup view
-        view = ExportView()
-        view = self.setup_view(view, self.request, TEST_BUNDLE)
-        tax_report = "tax_report"
-        view._tax_data = {"finished_tax": False, "tax_report": tax_report}
-        mocked_prepare = mocker.patch("core.views.prepare_tax_context")
-        # Run.
-        context = view.get_context_data()
-        # Check.
-        assert context == mocked_prepare.return_value
-        # Check.
-        assert mocked_prepare.call_args_list[0][0][0].get("view") == view
-        assert isinstance(
-            mocked_prepare.call_args_list[0][0][0].get("form"), ExportDownloadForm
-        )
-        assert mocked_prepare.call_args_list[0][0][0].get("finished_tax") == tax_report
-        assert mocked_prepare.call_args_list[0][0][1] == TEST_BUNDLE
-
     def test_core_views_exportview_get_context_data_for_processing_tax(self, mocker):
         # Setup view
         view = ExportView()
@@ -1078,52 +1022,6 @@ class TestExportView(SignedInExport):
         )
         assert mocked_prepare.call_args_list[0][0][1] == TEST_ADDRESS
 
-    def test_core_views_exportview_get_context_data_for_analysis_tax(self, mocker):
-        # Setup view
-        view = ExportView()
-        analysis_data = {
-            "errors": 2,
-            "unprocessed": 0,
-            "non_eligible": [],
-            "locked": [TEST_ADDRESS, TEST_ADDRESS2],
-            "file_error": [],
-        }
-        view = self.setup_view(view, self.request, TEST_BUNDLE)
-        view._tax_data = {"analysis_tax": analysis_data}
-        mocked_prepare = mocker.patch("core.views.prepare_tax_context")
-        # Run.
-        context = view.get_context_data()
-        # Check.
-        assert context == mocked_prepare.return_value
-        # Check.
-        assert mocked_prepare.call_args_list[0][0][0].get("view") == view
-        assert isinstance(mocked_prepare.call_args_list[0][0][0].get("form"), ExportForm)
-        assert mocked_prepare.call_args_list[0][0][0].get("analysis_tax") == {
-            "errors": 2,
-            "locked": [TEST_ADDRESS, TEST_ADDRESS2],
-        }
-        assert mocked_prepare.call_args_list[0][0][1] == TEST_BUNDLE
-
-    # # get_form
-    def test_core_views_exportview_get_form_for_tax_report(self):
-        # Setup view
-        view = ExportView()
-        view = self.setup_view(view, self.request, TEST_BUNDLE)
-        view._tax_data = {"tax_report": "tax_report"}
-        # Run.
-        form = view.get_form()
-        # Check.
-        assert isinstance(form, ExportDownloadForm)
-
-    def test_core_views_exportview_get_form_functionality(self):
-        # Setup view
-        view = ExportView()
-        view = self.setup_view(view, self.request, TEST_ADDRESS)
-        # Run.
-        form = view.get_form()
-        # Check.
-        assert isinstance(form, ExportForm)
-
     # # get_success_url
     def test_core_views_exportview_get_success_url_for_typ_refresh(self, mocker):
         # Setup view
@@ -1135,21 +1033,6 @@ class TestExportView(SignedInExport):
         view_object = view.get_success_url(typ="refresh")
         # Check.
         assert view_object == f"/export/{TEST_BUNDLE}/"
-        mocked_bundle.assert_not_called()
-        mocked_process.assert_not_called()
-
-    def test_core_views_exportview_get_success_url_for_typ_download(self, mocker):
-        # Setup view
-        view = ExportView()
-        view = self.setup_view(view, self.request, TEST_BUNDLE)
-        tax_report = "tax_report"
-        view._tax_data = {"tax_report": tax_report}
-        # Run.
-        mocked_bundle = mocker.patch("core.views.check_bundle_addresses")
-        mocked_process = mocker.patch("core.views.start_export")
-        view_object = view.get_success_url(typ="download")
-        # Check.
-        assert view_object == f"/export/download?report={tax_report}"
         mocked_bundle.assert_not_called()
         mocked_process.assert_not_called()
 
@@ -1219,44 +1102,6 @@ class TestExportView(SignedInExport):
         mocked_bundle.assert_not_called()
 
 
-class TestTaxAddressPostRefreshView(BasePostRefreshView):
-    """Testing class for :class:`core.views.ExportView` post refresh."""
-
-    # # form_invalid
-    def test_core_views_exportview_post_refresh_form_invalid_for_refresh(self, mocker):
-        # Setup view
-        view = ExportView()
-        view = self.setup_view(view, self.request, TEST_BUNDLE.lower())
-        # Run.
-        form = mocker.MagicMock()
-        mocked_delete = mocker.patch("core.views.reset_export")
-        mocked_success = mocker.patch("core.views.ExportView.get_success_url")
-        mocked_response = mocker.patch("core.views.HttpResponseRedirect")
-        view_object = view.form_invalid(form)
-        # Check.
-        assert view_object == mocked_response.return_value
-        mocked_delete.assert_called_once_with(TEST_BUNDLE)
-        mocked_success.assert_called_once_with(typ="refresh")
-        mocked_response.assert_called_once_with(mocked_success.return_value)
-
-    # # form_valid
-    def test_core_views_exportview_post_refresh_form_valid_for_refresh(self, mocker):
-        # Setup view
-        view = ExportView()
-        view = self.setup_view(view, self.request, TEST_BUNDLE.lower())
-        # Run.
-        form = mocker.MagicMock()
-        mocked_delete = mocker.patch("core.views.reset_export")
-        mocked_success = mocker.patch("core.views.ExportView.get_success_url")
-        mocked_response = mocker.patch("core.views.HttpResponseRedirect")
-        view_object = view.form_valid(form)
-        # Check.
-        assert view_object == mocked_response.return_value
-        mocked_delete.assert_called_once_with(TEST_BUNDLE)
-        mocked_success.assert_called_once_with(typ="refresh")
-        mocked_response.assert_called_once_with(mocked_success.return_value)
-
-
 class TestTaxPostCancelView(BasePostRefreshView):
     """Testing class for :meth:`core.views.ExportView.post` cancelling (#1063)."""
 
@@ -1295,27 +1140,6 @@ class TestTaxPostCancelView(BasePostRefreshView):
         returned = self._view(processing=False).post(self.request)
         assert returned == mocked_post.return_value
         mocked_cancel.assert_not_called()
-
-
-class TestTaxAddressPostDownloadView(BasePostDownloadView):
-    """Testing class for :class:`core.views.ExportView` post download."""
-
-    # # form_valid
-    def test_core_views_exportview_post_download_form_valid_for_refresh(self, mocker):
-        # Setup view
-        view = ExportView()
-        view = self.setup_view(view, self.request, TEST_BUNDLE.lower())
-        # Run.
-        form = mocker.MagicMock()
-        mocked_delete = mocker.patch("core.views.reset_export")
-        mocked_success = mocker.patch("core.views.ExportView.get_success_url")
-        mocked_response = mocker.patch("core.views.HttpResponseRedirect")
-        view_object = view.form_valid(form)
-        # Check.
-        assert view_object == mocked_response.return_value
-        mocked_success.assert_called_once_with(typ="download")
-        mocked_response.assert_called_once_with(mocked_success.return_value)
-        mocked_delete.assert_not_called()
 
 
 class TestExportDownload(SignedInExport):

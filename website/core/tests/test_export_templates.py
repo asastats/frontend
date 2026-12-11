@@ -1,6 +1,6 @@
 """The tax-report snippet's contact links are links a reader can see and click.
 
-``snippets/taxfinished.html`` closes the CSV export flow by asking the reader to
+``snippets/taxreports.html`` ends the list of CSV reports by asking the reader to
 report problems through GitHub, Discord, X or Reddit. For a long time it asked
 with four empty ``<a>`` elements: the label was pushed off-screen by the sprite
 rules' ``text-indent: -99999px`` and the icon came from a shared sprite sheet,
@@ -9,8 +9,7 @@ made them 32x32 boxes with nothing in them -- a paragraph inviting contact,
 followed by four blank squares.
 
 Nothing caught it because nothing rendered this snippet. The template had no
-test of any kind; only the view's ``finished_tax`` context flag was covered, and
-a flag says nothing about what reaches the page.
+test of any kind; so nothing said what reaches the page.
 
 The rule this asserts: **every link here has visible text**. That is what makes
 the difference between the old markup and the new one, and it is what an icon
@@ -50,19 +49,19 @@ SIZING = ("text-xs", "text-sm", "text-base", "text-lg", "text-xl", "text-2xl")
 
 @pytest.fixture
 def rendered():
-    """Return the snippet rendered with a finished report.
+    """Return the snippet rendered with one report.
 
     :return: markup
     :rtype: str
     """
     return render_to_string(
-        "snippets/taxfinished.html",
-        {"bundle": None, "url_value": ADDRESS, "analysis_tax": None},
+        "snippets/taxreports.html",
+        {"url_value": ADDRESS, "earlier_report": f"koinly_7_{ADDRESS}", "reports_kept": 20},
         request=RequestFactory().get(f"/export/{ADDRESS}/"),
     )
 
 
-def test_export_taxfinished_contact_links_have_visible_text(rendered):
+def test_export_taxreports_contact_links_have_visible_text(rendered):
     """No link in the contact row is an empty element.
 
     An ``<a>`` with no text is only clickable when something else gives it a
@@ -77,7 +76,7 @@ def test_export_taxfinished_contact_links_have_visible_text(rendered):
     assert not empty, f"contact links with no visible label: {empty}"
 
 
-def test_export_taxfinished_keeps_its_four_destinations(rendered):
+def test_export_taxreports_keeps_its_four_destinations(rendered):
     """Each contact channel is still reachable, and still the specific one."""
     hrefs = [element.attrs.get("href", "") for element in parse(rendered).select("a")]
 
@@ -87,7 +86,7 @@ def test_export_taxfinished_keeps_its_four_destinations(rendered):
         ), f"no link to {fragment} ({why}). Rendered hrefs: {hrefs}"
 
 
-def test_export_taxfinished_external_links_are_safe(rendered):
+def test_export_taxreports_external_links_are_safe(rendered):
     """Every outbound link opens in a new tab without handing over the opener."""
     unsafe = [
         element.attrs.get("href")
@@ -102,7 +101,7 @@ def test_export_taxfinished_external_links_are_safe(rendered):
     assert not unsafe, f"external links missing target/rel: {unsafe}"
 
 
-def test_export_taxfinished_headings_are_styled_as_headings(rendered):
+def test_export_taxreports_headings_are_styled_as_headings(rendered):
     """**A bare `<h4>` is body text on this site, not a heading.**
 
     Under Tailwind's preflight every heading is reset to inherit, so the two
@@ -123,30 +122,7 @@ def test_export_taxfinished_headings_are_styled_as_headings(rendered):
     assert not unstyled, f"headings with no size class: {unstyled}"
 
 
-def test_export_taxfinished_actions_sit_in_one_row(rendered):
-    """Download, Refresh and Back are a button row, not a stack.
-
-    Each was wrapped in its own `<div class="w-1/3">` with no flex parent, so
-    they stacked vertically at a third of the width apiece. `w-1/3` on an action
-    wrapper is the fingerprint of that layout and must not come back.
-    """
-    dom = parse(rendered)
-    actions = [
-        element
-        for element in dom.select("#download, #refresh, #back")
-        if element.attrs.get("id")
-    ]
-    assert len(actions) == 3, "expected download, refresh and back"
-
-    thirds = [
-        element.attrs.get("class", "")
-        for element in dom.select("div")
-        if "w-1/3" in element.attrs.get("class", "")
-    ]
-    assert not thirds, f"actions are still wrapped in thirds: {thirds}"
-
-
-def test_export_taxfinished_agree_checkbox_is_styled(rendered):
+def test_export_taxreports_agree_checkbox_is_styled(rendered):
     """The consent checkbox is the site's checkbox, not the browser's default.
 
     It carried no class at all, so it rendered as a raw native control in the
@@ -166,7 +142,7 @@ def test_export_taxfinished_agree_checkbox_is_styled(rendered):
     ), "the consent checkbox has no DaisyUI class"
 
 
-def test_export_taxfinished_agreement_is_a_list(rendered):
+def test_export_taxreports_agreement_is_a_list(rendered):
     """The three terms are an ordered list, not hand-numbered `<br><br>`.
 
     They were written as `1)`, `2)`, `3)` inside one paragraph, which is why
@@ -181,10 +157,12 @@ def test_export_taxfinished_agreement_is_a_list(rendered):
     ), "the terms are still numbered by hand inside the list"
 
 
-def test_export_taxfinished_download_is_marked_for_the_app(rendered):
+def test_export_taxreports_download_is_marked_for_the_app(rendered):
     """Only Download returns a file, so only it is fetched by the app's app.js."""
     dom = parse(rendered)
-    marked = [element.attrs.get("id") for element in dom.select("[data-app-download]")]
+    marked = [
+        element.attrs.get("name") for element in dom.select("[data-app-download]")
+    ]
 
     assert marked == ["download"]
 

@@ -9,14 +9,15 @@ from django.urls import reverse
 
 from api.client import BackendError
 from core.exportpermissions import largest_export
-from core.helpers import own_export_status, start_export
+from core.exportreports import earlier_report
+from core.helpers import start_export
 from core.models import BundleName, ExportReport
 from utils.constants.tax import TAX_REPORTS_KEPT
 from utils.constants.users import SUBSCRIPTION_TIER_PERMISSIONS
 
 ADDRESS = "2EVGZ4BGOSL3J64UYDE2BUGTNTBZZZLI54VUQQNZZLYCDODLY33UGXNSIU"
 NAME = f"koinly_7_{ADDRESS}"
-PAGE = "/profile/reports/"
+PAGE = f"/export/{ADDRESS}/"
 READY = {
     "state": "ready",
     "report": NAME,
@@ -33,12 +34,12 @@ def engine(mocker):
     calls = mocker.Mock()
     calls.run.return_value = {"state": "processing"}
     calls.download.return_value = b"kept"
-    mocker.patch("core.views_reports.client.export_run", calls.run)
+    mocker.patch("core.exportreports.client.export_run", calls.run)
     mocker.patch("core.signals.delete_export_run", calls.delete)
     mocker.patch("core.views.download_export_run", calls.download)
     mocker.patch("core.views.download_export", calls.newest)
     calls.status.return_value = {}
-    mocker.patch("core.views_reports.check_export_status", calls.status)
+    mocker.patch("core.views.check_export_status", calls.status)
     calls.start.return_value = {"run": str(uuid.uuid4())}
     mocker.patch("core.helpers._start_export", calls.start)
     return calls
@@ -143,11 +144,15 @@ class TestStartExport:
         assert not ExportReport.objects.exists()
 
 
-class TestProfileReportsView:
-    """Testing class for the reports page."""
+class TestReportsOfTheExportPage:
+    """Testing class for the list on the export page."""
 
-    def test_url(self):
-        assert reverse("profile_reports") == PAGE
+    @pytest.mark.django_db
+    def test_the_old_page_leads_to_the_profile(self, client):
+        assert client.get("/profile/reports/")["Location"] == reverse("profile")
+
+    def test_the_profile_has_no_reports(self, client, reader):
+        assert "/profile/reports/" not in client.get(reverse("profile")).content.decode()
 
     @pytest.mark.django_db
     @pytest.mark.parametrize("method", ["get", "post"])
@@ -157,8 +162,23 @@ class TestProfileReportsView:
 
     def test_an_empty_list(self, client, reader):
         content = client.get(PAGE).content.decode()
-        assert 'id="no-reports"' in content
-        assert 'aria-current="page">CSV reports' in content
+        assert 'id="process_form"' in content
+        assert 'href="#reports"' not in content
+        assert 'id="reports"' not in content and 'id="other-reports"' not in content
+
+    @pytest.mark.parametrize("status", [{}, {"processing_tax": True}])
+    def test_the_list_is_below_the_form_and_the_processing(
+        self, client, reader, engine, status
+    ):
+        engine.status.return_value = status
+        _ready(reader)
+        content = client.get(PAGE).content.decode()
+        above = "cancel_form" if status else "process_form"
+        link = content.index('href="#reports"')
+        assert link < content.index(f'id="{above}"') < content.index('id="reports"')
+
+    def test_the_size_allowed_is_by_the_form(self, client, reader):
+        assert "Most addresses in one report: 5." in client.get(PAGE).content.decode()
 
     def test_only_the_readers_own(self, client, reader):
         mine, theirs = _ready(reader), _ready(_user("other"))
@@ -195,17 +215,28 @@ class TestProfileReportsView:
         assert client.get(PAGE).status_code == 200
         engine.run.assert_called_once()
 
-    def test_a_named_bundle_shows_its_name(self, client, reader):
+    def test_reports_of_other_accounts_are_linked(self, client, reader, engine):
         BundleName.objects.bulk_create(
             [BundleName(profile=reader.profile, name="Savings", bundle="B" * 40)]
         )
-        _ready(reader, value="B" * 40)
-        assert ">Savings</a>" in client.get(PAGE).content.decode()
+        other = _report(reader, value="B" * 40)
+        _report(reader, value="B" * 40)
+        _ready(reader, value="C" * 58)
+        content = client.get(PAGE).content.decode()
+        assert content.count(f'href="/export/{"B" * 40}/">Savings</a>') == 1
+        assert f'href="/export/{"C" * 58}/"' in content
+        assert f'value="{other.pk}"' not in content
+        engine.run.assert_not_called()
+
+    def test_another_accounts_report_is_not_found(self, client, reader, engine):
+        report = _ready(reader, value="B" * 40)
+        assert client.post(PAGE, {"delete": report.pk}).status_code == 404
+        engine.delete.assert_not_called()
 
     def test_delete(self, client, reader, engine):
         report = _ready(reader)
         response = client.post(PAGE, {"delete": report.pk})
-        assert response["Location"] == PAGE
+        assert response["Location"] == PAGE + "#reports"
         assert not ExportReport.objects.exists()
         engine.delete.assert_called_once_with(ADDRESS, report.run)
 
@@ -217,7 +248,7 @@ class TestProfileReportsView:
         assert ExportReport.objects.exists()
         engine.delete.assert_not_called()
 
-    @pytest.mark.parametrize("pk", ["", "x", "-1", "²", "9" * 30, "0"])
+    @pytest.mark.parametrize("pk", ["x", "-1", "²", "9" * 30, "0", "earlier"])
     def test_a_malformed_id_is_not_found(self, client, reader, pk):
         assert client.post(PAGE, {"delete": pk}).status_code == 404
 
@@ -281,13 +312,16 @@ class TestContinue:
         assert "Only new transactions: Yes" in content
 
     def test_of_a_bundle(self, client, reader, engine, mocker):
+        bundle, page = "B" * 40, f"/export/{'B' * 40}/"
         mocker.patch(
-            "core.views_reports.check_bundle_addresses", return_value=f"{ADDRESS} B"
+            "core.views.check_bundle_addresses", return_value=f"{ADDRESS} {ADDRESS}"
         )
-        mocker.patch("core.views_reports._export_refused", return_value=None)
-        report = self._earlier(reader, value="B" * 40)
-        client.post(PAGE, {"continue": report.pk})
-        assert engine.start.call_args.args[:2] == ("B" * 40, f"{ADDRESS} B")
+        mocker.patch("core.views.create_bundle", return_value=bundle)
+        mocker.patch("core.views._export_refused", return_value=None)
+        report = self._earlier(reader, value=bundle)
+        response = client.post(page, {"continue": report.pk})
+        assert response["Location"] == page
+        assert engine.start.call_args.args[:2] == (bundle, f"{ADDRESS} {ADDRESS}")
 
     @pytest.mark.parametrize(
         "kwargs", [{"continues": False}, {"state": "processing"}, {"state": "failed"}]
@@ -330,65 +364,55 @@ class TestContinue:
 
 
 @pytest.mark.django_db
-class TestOwnExportStatus:
-    """Testing class for :py:func:`core.helpers.own_export_status`."""
+class TestEarlierReport:
+    """Testing class for the report made before reports were listed."""
 
-    def _status(self, run, **kwargs):
-        return {"personal": True, "tax_report": NAME, "task_id": str(run), **kwargs}
-
-    def test_the_readers_own(self):
-        user = _user()
-        run = _ready(user).run
-        returned = own_export_status(self._status(run), user)
-        assert (returned["tax_report"], returned["own_run"]) == (NAME, str(run))
-
-    def test_anothers_is_hidden(self):
-        run = _ready(_user("other")).run
-        status = self._status(run, analysis_tax={}, options={}, downloaded=True)
-        returned = own_export_status(status, _user())
-        assert returned == {"personal": True, "task_id": str(run)}
+    STATUS = {"tax_report": NAME, "task_id": "x"}
 
     @pytest.mark.parametrize(
-        "status",
+        "status,expected",
         [
-            {},
-            {"tax_report": NAME, "task_id": "x"},
-            {"personal": False, "tax_report": NAME},
-            {"personal": True, "processing_tax": True, "task_id": "cancelled:x"},
+            ({}, None),
+            ({"processing_tax": True}, None),
+            ({"tax_report": NAME}, NAME),
+            (STATUS, NAME),
+            ({**STATUS, "personal": False}, NAME),
+            ({**STATUS, "personal": True}, None),
         ],
     )
-    def test_anything_else_is_unchanged(self, status):
-        assert own_export_status(status, _user()) == status
+    def test_core_exportreports_earlier_report(self, status, expected):
+        assert earlier_report(status, _user().profile) == expected
 
-    def test_the_export_page_offers_its_form_instead(self, client, mocker):
-        status = mocker.patch("core.views.check_export_status")
+    def test_core_exportreports_earlier_report_is_not_one_listed(self):
         user = _user()
-        client.force_login(user)
-        status.return_value = self._status(uuid.uuid4())
-        page = client.get(f"/export/{ADDRESS}/").content.decode()
-        assert 'id="process_form"' in page and 'id="download_form"' not in page
+        status = {"tax_report": NAME, "task_id": str(_ready(user).run)}
+        assert earlier_report(status, user.profile) is None
 
-    @pytest.mark.parametrize("state", ["form", "processing", "finished"])
-    def test_the_export_page_links_the_reports(self, client, mocker, state):
-        status = mocker.patch("core.views.check_export_status")
-        status.return_value = {
-            "form": {},
-            "processing": {"processing_tax": True},
-            "finished": {"tax_report": NAME},
-        }[state]
-        client.force_login(_user())
-        page = client.get(f"/export/{ADDRESS}/").content.decode()
-        assert page.count(f'id="all-reports" href="{PAGE}"') == 1
+    def test_is_downloaded(self, client, reader, engine):
+        engine.status.return_value = self.STATUS
+        engine.newest.return_value = b"newest"
+        content = client.get(PAGE).content.decode()
+        assert 'name="download" value="earlier"' in content
+        data = {"download": "earlier", "agree": "on"}
+        response = client.post(PAGE, data, follow=True)
+        assert response.content == b"newest"
 
-    def test_the_export_page_downloads_the_readers_own_run(self, client, mocker):
-        status = mocker.patch("core.views.check_export_status")
-        user = _user()
-        client.force_login(user)
-        run = _ready(user).run
-        status.return_value = self._status(run)
-        data = {"download": "1", "agree": "on"}
-        response = client.post(f"/export/{ADDRESS}/", data)
-        assert response["Location"].endswith(f"?report={NAME}&run={run}")
+    def test_needs_the_agreement(self, client, reader, engine):
+        engine.status.return_value = self.STATUS
+        client.post(PAGE, {"download": "earlier"}, follow=True)
+        engine.newest.assert_not_called()
+
+    @pytest.mark.parametrize("what", ["delete", "continue"])
+    def test_can_only_be_downloaded(self, client, reader, engine, what):
+        engine.status.return_value = self.STATUS
+        assert client.post(PAGE, {what: "earlier"}).status_code == 404
+
+    @pytest.mark.parametrize("errors", [0, 2])
+    def test_says_it_has_errors(self, client, reader, engine, errors):
+        analysis = {"errors": errors, "locked": []}
+        engine.status.return_value = {**self.STATUS, "analysis_tax": analysis}
+        content = client.get(PAGE).content.decode()
+        assert ("The engine met errors" in content) is bool(errors)
 
 
 class TestExportDownloadRun:

@@ -23,7 +23,6 @@ $(mainTax);
  */
 function mainTax() {
   $(window).on('pageshow', setDefault);
-  $("#download").on('click', removeError);
   $("#back").on('click', setProgress);
   $("#process_form").on('submit', disableProcessSubmit);
 }
@@ -58,8 +57,6 @@ function setDefault(event) {
   $("body").css("cursor", "default");
   $('.indeterminate').parent().removeClass('progress');
   $('#process').prop("disabled", false);
-  $('#download').prop("disabled", false);
-  $('#refresh').prop("disabled", false);
   $('#back').removeClass("disabled");
 }
 
@@ -74,22 +71,7 @@ function setDefault(event) {
 function setProgress(event) {
   $('.indeterminate').parent().addClass('progress');
   $("body").css("cursor", "progress");
-  removeError(null);
   setTimeout(function () { $('#back').addClass('disabled'); }, 1);
-  setTimeout(function () { $('#download').attr('disabled', 'disabled'); }, 1);
-  setTimeout(function () { $('#refresh').attr('disabled', 'disabled'); }, 1);
-}
-
-
-/**
- * Remove error from the page
- * @function removeError
- *
- * @param {jQuery} event Triggered change event object
- *
- */
-function removeError(event) {
-  $('.errorlist').remove();
 }
 
 

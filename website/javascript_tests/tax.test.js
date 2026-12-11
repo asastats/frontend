@@ -8,11 +8,8 @@ const tax = require('../static/js/tax.js');
 
 const fixture =
   '<form id="process_form"><button id="process"></button></form>' +
-  '<button id="download"></button>' +
-  '<button id="refresh"></button>' +
   '<a id="back" class="disabled"></a>' +
-  '<div class="progress"><div class="indeterminate"></div></div>' +
-  '<ul class="errorlist"><li>err</li></ul>';
+  '<div class="progress"><div class="indeterminate"></div></div>';
 
 beforeEach(() => {
   document.body.innerHTML = fixture;
@@ -54,13 +51,10 @@ describe("in SECTION: Initialization", function () {
       var events = getEvents($(window)[0]);
       expect(events.pageshow[0].handler.name).toBe("setDefault");
     });
-    it('binds click on download, back and submit on process form', function () {
-      $("#download").off("click");
+    it('binds click on back and submit on process form', function () {
       $("#back").off("click");
       $("#process_form").off("submit");
       tax.mainTax();
-      expect(getEvents($("#download")[0]).click[0].handler.name)
-        .toBe("removeError");
       expect(getEvents($("#back")[0]).click[0].handler.name)
         .toBe("setProgress");
       expect(getEvents($("#process_form")[0]).submit[0].handler.name)
@@ -89,12 +83,9 @@ describe("in SECTION: Initialization", function () {
       });
 
       it('still binds everything declared after the tooltip call', function () {
-        $("#download").off("click");
         $("#back").off("click");
         $("#process_form").off("submit");
         tax.mainTax();
-        expect(getEvents($("#download")[0]).click[0].handler.name)
-          .toBe("removeError");
         expect(getEvents($("#back")[0]).click[0].handler.name)
           .toBe("setProgress");
         expect(getEvents($("#process_form")[0]).submit[0].handler.name)
@@ -120,8 +111,6 @@ describe("in SECTION: Helper functions", function () {
       $(window).trigger('pageshow');
       expect($('.indeterminate').parent().hasClass('progress')).toBe(false);
       expect($('#process').prop("disabled")).toBe(false);
-      expect($('#download').prop("disabled")).toBe(false);
-      expect($('#refresh').prop("disabled")).toBe(false);
       expect($('#back').hasClass("disabled")).toBe(false);
       expect(document.body.style.cursor).toBe("default");
     });
@@ -129,23 +118,12 @@ describe("in SECTION: Helper functions", function () {
 
   // setProgress
   describe("setProgress function", function () {
-    it('adds progress, removes errors and disables controls', function () {
+    it('adds progress and disables the link', function () {
       $("#back").trigger('click');
       expect($('.indeterminate').parent().hasClass('progress')).toBe(true);
       expect(document.body.style.cursor).toBe("progress");
-      expect($('.errorlist').length).toBe(0);
       jest.runOnlyPendingTimers();
       expect($('#back').hasClass('disabled')).toBe(true);
-      expect($('#download').attr('disabled')).toBe('disabled');
-      expect($('#refresh').attr('disabled')).toBe('disabled');
-    });
-  });
-
-  // removeError
-  describe("removeError function", function () {
-    it('removes the error list from the page', function () {
-      $("#download").trigger('click');
-      expect($('.errorlist').length).toBe(0);
     });
   });
 

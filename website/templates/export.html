@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% load static %}{% load core_extras %}
 {% load i18n %}
-{% comment %} The CSV export page. Three states, one shell: prepare, processing,
-   finished.
+{% comment %} The CSV export page: the form, or the processing screen, and the
+   reader's reports of this account below.
    
    **Do not write a width class into this comment.** `test_page_headers`
    reads this file as text and takes the last measure *before* the header as
@@ -29,20 +29,21 @@
         <a class="link link-hover" href="{% explorer_url 'address' url_value %}" target="_blank" title="{% explorer_name as explorer %}{% blocktranslate %}Open address in {{ explorer }}{% endblocktranslate %}">{{ address.0 }}</a>
       </p>
     {% endif %}
-    <p class="mt-3 text-sm"><a class="link" id="all-reports" href="{% url 'profile_reports' %}">{% translate "CSV reports" %}</a></p>
+    {% if reports or earlier_report %}
+    <p class="mt-3 text-sm"><a class="link" id="to-reports" href="#reports">{% if bundle %}{% translate "Your reports for this bundle" %}{% else %}{% translate "Your reports for this address" %}{% endif %}</a></p>
+    {% endif %}
   </header>
 
   <div class="mx-auto w-3/4">
     <div class="indeterminate"></div>
   </div>
 
-  {% if finished_tax %}
-    {% include "snippets/taxfinished.html" with bundle=bundle url_value=url_value report=finished_tax %}
-  {% elif url_value in processing_tax %}
+  {% if url_value in processing_tax %}
     {% include "snippets/taxprocessing.html" with bundle=bundle url_value=url_value %}
   {% else %}
     {% include "snippets/taxprepare.html" %}
   {% endif %}
+  {% include "snippets/taxreports.html" %}
 </div>
 {% endblock %}
 {% block otherfooter %}

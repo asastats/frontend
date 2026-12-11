@@ -71,6 +71,10 @@
 
   <p class="text-xs text-base-content/60">{% if export_fiat and export_fiat != "USD" %}{% blocktranslate trimmed with code=export_fiat %}Worth amounts in {{ code }}, converted from USD at the European Central Bank's rate of each transaction's day. Your currency is set in your profile.{% endblocktranslate %}{% else %}{% translate "Worth amounts in USD. Your currency is set in your profile." %}{% endif %}</p>
 
+  {% if largest_export %}
+  <p class="text-xs text-base-content/60" id="largest-export">{% blocktranslate trimmed with count=largest_export %}Most addresses in one report: {{ count }}.{% endblocktranslate %}{% if not PURCHASE_HIDDEN %} <a class="link" href="{% url 'subscriptions' %}">{% translate "Subscriptions" %}</a>{% endif %}</p>
+  {% endif %}
+
   {% if form.non_field_errors %}
   <p class="text-sm text-error">{{ form.non_field_errors }}</p>
   {% endif %}

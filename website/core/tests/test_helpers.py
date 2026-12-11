@@ -33,7 +33,6 @@ from core.helpers import (
     context_with_consolidated_data,
     format_addresses_limit_help_text,
     prepare_tax_context,
-    reset_export,
     start_export,
 )
 from core.templatetags.core_extras import short_address
@@ -375,13 +374,6 @@ class TestCoreHelpersTaxClientSideFunctions:
             "url_value": TEST_BUNDLE,
         }
         mocked_bundle.assert_called_once_with(url_value)
-
-    # # reset_export
-    def test_core_helpers_reset_export_functionality(self, mocker):
-        mocked = mocker.patch("core.helpers._reset_export")
-        returned = reset_export("foobar")
-        assert returned == mocked.return_value
-        mocked.assert_called_once_with("foobar")
 
     # # start_export
     def test_core_helpers_start_export_functionality(self, mocker):

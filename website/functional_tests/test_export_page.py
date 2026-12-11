@@ -170,7 +170,7 @@ class ReportsPageTest(ExportPageMixin, FunctionalTest):
     def setUp(self):
         super().setUp()
         patches = [
-            mock.patch("core.views_reports.client.export_run"),
+            mock.patch("core.exportreports.client.export_run"),
             mock.patch("core.signals.delete_export_run"),
         ]
         self.run_state, self.delete = [patch.start() for patch in patches]
@@ -185,20 +185,14 @@ class ReportsPageTest(ExportPageMixin, FunctionalTest):
             "first": "2023-01-05",
             "last": "2024-03-02",
         }
-        self.browser.get(f"{self.server_url}/profile/reports/")
-
-    def test_the_export_form_leads_to_the_reports(self):
-        self._log_in("USD")
-        self._open()
-        self.find_elem_by_id("all-reports").click()
-        self.wait_until(lambda: self.browser.find_elements(By.ID, "no-reports"), 10)
+        self.browser.get(f"{self.server_url}/export/{ADDRESS}/")
 
     def test_a_started_export_is_listed_then_ready_then_deleted(self):
         self.start.return_value = {"processing_tax": True, "run": str(uuid.uuid4())}
         self._log_in("USD")
         self._open()
         self._submit()
-        self.browser.get(f"{self.server_url}/profile/reports/")
+        self.browser.get(f"{self.server_url}/export/{ADDRESS}/")
         row = self.browser.find_element(By.CSS_SELECTOR, "li.report")
         self.assertIn("Being processed", row.text)
         self.assertEqual(row.find_elements(By.TAG_NAME, "button"), [])
@@ -211,7 +205,8 @@ class ReportsPageTest(ExportPageMixin, FunctionalTest):
         self.assertTrue(self.browser.find_elements(By.CSS_SELECTOR, "input:invalid"))
 
         self.browser.find_element(By.NAME, "delete").click()
-        self.wait_until(lambda: self.browser.find_elements(By.ID, "no-reports"), 10)
+        self.wait_until(lambda: not self.browser.find_elements(By.ID, "reports"), 10)
+        self.find_elem_by_id("process_form")
         self.delete.assert_called_once()
 
     def test_a_reader_starts_a_report_of_only_the_new_transactions(self):
@@ -220,9 +215,6 @@ class ReportsPageTest(ExportPageMixin, FunctionalTest):
         self._log_in("USD")
         self._open()
         self._submit()
-        status = mock.patch("core.views_reports.check_export_status", return_value={})
-        status.start()
-        self.addCleanup(status.stop)
         self._ready()
         self.assertEqual(self.browser.find_elements(By.NAME, "continue"), [])
 
@@ -239,3 +231,26 @@ class ReportsPageTest(ExportPageMixin, FunctionalTest):
         self.assertEqual(self.start.call_args.kwargs["since"], earlier)
         row = self.browser.find_element(By.CSS_SELECTOR, "li.report")
         self.assertIn("Only new transactions: Yes", row.text)
+
+    def test_the_list_fits_a_phone(self):
+        self.start.return_value = {"processing_tax": True, "run": str(uuid.uuid4())}
+        self._log_in("USD")
+        self._open()
+        self._submit()
+        ExportReport.objects.update(continues=True)
+        try:
+            for width in (360, 1280):
+                self.browser.set_window_size(width, 900)
+                self._ready()
+                ExportReport.objects.update(continues=True)
+                self.browser.refresh()
+                inner, whole = self.browser.execute_script(
+                    "return [window.innerWidth, document.documentElement.scrollWidth]"
+                )
+                self.assertLessEqual(whole, inner)
+                for name in ("download", "continue", "delete"):
+                    box = self.browser.find_element(By.NAME, name).rect
+                    self.assertGreaterEqual(box["x"], 0)
+                    self.assertLessEqual(box["x"] + box["width"], inner)
+        finally:
+            self.browser.set_window_size(1280, 1024)

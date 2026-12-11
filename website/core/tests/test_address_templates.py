@@ -74,7 +74,6 @@ def _build_context(sample_payload, is_bundle=True):
     return {
         "request": RequestFactory().get("/"),
         "banner": None,
-        "finished_tax": False,
         "deployment_capabilities": {"permission": cluster},
         "account": sample_payload,
         "is_bundle": is_bundle,
@@ -653,25 +652,17 @@ class TestTheExportActionLooksLikeOne:
                         "rendering the reader could not find"
                     )
 
-    def test_a_waiting_report_is_the_loud_one(self, sample_payload):
-        # The one state that earns a filled button, and the reason the template
-        # keeps a conditional at all.
+    def test_export_link_never_names_a_report(self, sample_payload):
+        # the page is cached for every reader, the report is one reader's
         context = _build_context(sample_payload)
         context["report_available"] = True
-        context["report_downloaded"] = False
-
         for template in self.TEMPLATES:
-            html = render_to_string(template, context)
-            download = [
+            links = [
                 node
-                for node in self._actions(html)
+                for node in self._actions(render_to_string(template, context))
                 if "/export/" in (node.get("href") or "")
             ]
-
-            assert download, f"{template} renders no export link"
-            for node in download:
-                assert "btn-primary" in node.classes
-                assert "Download processed CSV" in node.text()
+            assert [node.text().strip() for node in links] == ["CSV export"]
 
     def _pnl_links(self, html):
         return [

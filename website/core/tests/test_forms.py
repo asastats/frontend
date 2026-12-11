@@ -26,7 +26,6 @@ from core.forms import (
     CaptchaField,
     CustomSignupForm,
     DeactivateProfileForm,
-    ExportDownloadForm,
     ExportForm,
     ProfileBundleNameForm,
     ProfileExplorerForm,
@@ -129,23 +128,6 @@ class TestAddressForm:
             data={"bundle": f"name1.algo,{TEST_ADDRESS},name2.algo,{TEST_ADDRESS2}"}
         )
         assert form.is_valid()
-
-
-class TestExportDownloadForm:
-    """Testing class for :class:`ExportDownloadForm`."""
-
-    # # ExportDownloadForm
-    def test_exportdownloadform_issubclass_of_form(self):
-        assert issubclass(ExportDownloadForm, Form)
-
-    def test_exportdownloadform_has_agree_field_as_booleanfield(self):
-        form = ExportDownloadForm()
-        assert form.fields.get("agree") is not None
-        assert isinstance(form.fields["agree"], BooleanField)
-
-    def test_exportdownloadform_agree_field_sets_required_true(self):
-        form = ExportDownloadForm()
-        assert form.fields["agree"].required is True
 
 
 class TestExportForm:

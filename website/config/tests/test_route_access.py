@@ -45,7 +45,7 @@ LOWEST = {
         pnl_status pnl_updating profile profile_account profile_addresses
         profile_addresses_action profile_api_key_revoke profile_authorize
         profile_authorize_check profile_link_address profile_permission_fetch
-        profile_reports profile_settings profile_watchlist report socialaccount_connections swap_assets
+        profile_settings profile_watchlist report socialaccount_connections swap_assets
         swap_holdings swap_source wallet_link_nonce wallet_link_verify
         wallet_manage_nonce wallet_nonce wallet_verify watchlist_remove watchlist_search
     """,

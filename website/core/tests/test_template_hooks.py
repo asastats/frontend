@@ -33,6 +33,7 @@ SCRIPT_DIRS = ["js"]
 #: creates the element -- a third-party widget, or JavaScript building its own
 #: DOM. Anything added here needs a reason beside it.
 NOT_IN_TEMPLATES = {
+    "errorlist": "rendered by Django's form errors, on the index page",
     "accept-all": "rendered by the cookie-consent vendor bundle",
     "magic-iframe": "injected by the email-preview iframe helper",
     "scale-in": "toggled at runtime; never authored in a template",

@@ -35,6 +35,7 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 
 from api.client import (
+    BackendError,
     delete_export_run,
     download_export,
     download_export_run,
@@ -43,6 +44,7 @@ from api.client import (
     reset_export,
     start_export,
 )
+from core.models import ExportReport
 
 HEAVY = pytest.mark.skipif(
     not os.environ.get("HEAVY_EXPORTS"),
@@ -138,6 +140,19 @@ class ExportPageTest(TestCase):
         run = uuid.uuid4()
         self.assertEqual(export_run(TINY_ADDRESS, run), {"state": "failed"})
         self.assertEqual(delete_export_run(TINY_ADDRESS, run), {"deleted": True})
+
+    def test_integration_export_refuses_a_bad_reader_or_earlier_run(self):
+        """None of these may start a report."""
+        unknown = str(uuid.uuid4())
+        for extra in (
+            {"reader": "../x"},
+            {"reader": 1, "since": "x"},
+            {"reader": 1, "since": unknown},
+            {"since": unknown},
+        ):
+            with self.subTest(extra), self.assertRaises(BackendError) as caught:
+                start_export(TINY_ADDRESS, TINY_ADDRESS, **extra)
+            self.assertEqual(caught.exception.status_code, 400)
 
 
 @HEAVY
@@ -249,10 +264,9 @@ class ExportLifecycleTest(TestCase):
             _sign_in(self.client)
             response = self.client.get(f"/export/{TINY_ADDRESS}/")
             self.assertEqual(
-                response.context.get("finished_tax"),
+                response.context.get("earlier_report"),
                 report,
-                "the page does not know the report is ready, so the user is "
-                "shown the processing form again instead of a download",
+                "the page does not offer the finished report",
             )
 
         with self.subTest("reset"):
@@ -263,3 +277,69 @@ class ExportLifecycleTest(TestCase):
                 f"the report survived a reset: {status!r}. The refresh button "
                 "on the page would then hand back the stale archive.",
             )
+
+
+@HEAVY
+class OnlyNewTransactionsTest(TestCase):
+    """A full report started on the export page, then one of only what came after it."""
+
+    PAGE = f"/export/{TINY_ADDRESS}/"
+
+    def setUp(self):
+        _sign_in(self.client)
+        reset_export(TINY_ADDRESS)
+        self.addCleanup(reset_export, TINY_ADDRESS)
+
+    def _press(self, data):
+        """Post `data` to the page and return the report it started, once finished."""
+        known = list(ExportReport.objects.values_list("pk", flat=True))
+        self.assertRedirects(
+            self.client.post(self.PAGE, data), self.PAGE, fetch_redirect_response=False
+        )
+        report = ExportReport.objects.exclude(pk__in=known).get()
+        self.addCleanup(delete_export_run, TINY_ADDRESS, report.run)
+        deadline = time.time() + EXPORT_DEADLINE
+        while time.time() < deadline:
+            # the page asks the engine, as a reader's reload does
+            response = self.client.get(self.PAGE)
+            report.refresh_from_db()
+            if report.state != ExportReport.PROCESSING:
+                break
+            time.sleep(POLL_INTERVAL)
+        self.assertEqual(report.state, ExportReport.READY)
+        return report, response
+
+    def _rows(self, report):
+        response = self.client.post(
+            self.PAGE, {"download": report.pk, "agree": "on"}, follow=True
+        )
+        with zipfile.ZipFile(BytesIO(response.content)) as archive:
+            name = next(name for name in archive.namelist() if name.endswith(".csv"))
+            return list(csv.DictReader(archive.read(name).decode().splitlines()))
+
+    def test_integration_only_new_transactions(self):
+        full, response = self._press({"provider": "koinly", "group": "none"})
+        self.assertTrue(full.continues, "the engine keeps no cutoffs: an old engine?")
+        self.assertContains(response, f'name="continue" value="{full.pk}"')
+        self.assertIs(export_status(TINY_ADDRESS).get("personal"), True)
+        # the report is in the list, so it is not shown as an earlier one too
+        self.assertIsNone(response.context["earlier_report"])
+        rows = self._rows(full)
+        self.assertTrue(rows)
+
+        new, response = self._press({"continue": full.pk})
+        self.assertEqual(new.options["since"], str(full.run))
+        self.assertTrue(new.continues)
+        self.assertContains(response, "Only new transactions: Yes")
+        # the address is quiet, but may have had a transaction in between
+        last = max(row["Date"] for row in rows)
+        new_rows = self._rows(new)
+        self.assertTrue(all(row["Date"] >= last for row in new_rows), new_rows)
+        ids = {row["TxHash"] for row in rows}
+        self.assertFalse(ids & {row["TxHash"] for row in new_rows})
+        if not new_rows:
+            self.assertContains(response, "No new transactions since")
+
+        # a full report once more: every token keeps its name
+        again, _ = self._press({"provider": "koinly", "group": "none"})
+        self.assertEqual(self._rows(again)[: len(rows)], rows)

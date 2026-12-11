@@ -11,7 +11,6 @@ from django.utils.translation import gettext
 
 from api.client import BackendError, export_status, pnl_state
 from api.client import cancel_export as _cancel_export
-from api.client import reset_export as _reset_export
 from api.client import start_export as _start_export
 from core.models import BundleName, ExportReport
 from core.templatetags.core_extras import short_address
@@ -258,15 +257,6 @@ def prepare_tax_context(context, url_value):
     return context
 
 
-def reset_export(url_value):
-    """Reset cache data for provided `url_value` and call zip deletion consumer task.
-
-    :param url_value: address or bundle value found in url
-    :type url_value: str
-    """
-    return _reset_export(url_value)
-
-
 def cancel_export(url_value):
     """Stop the export processing for `url_value`; return False when none was (#1063).
 
@@ -324,25 +314,6 @@ def continue_export(report, addresses, request):
     )
     _send_enqueued_messages(request, addresses)
     _record_report(request, report.value, {**options, "since": run}, started)
-
-
-def own_export_status(status, user):
-    """Return the export's `status` without a finished report that is another reader's.
-
-    Its LP token names are theirs; see docs/logbook.md (2026-12-11).
-
-    :param status: the engine's status of the export
-    :type status: dict
-    :param user: the reader
-    :type user: :class:`django.contrib.auth.models.User`
-    :return: dict
-    """
-    if status.get("personal") is not True or not status.get("tax_report"):
-        return status
-    if user.profile.exportreport_set.filter(run=status.get("task_id")).exists():
-        return {**status, "own_run": status["task_id"]}
-    hidden = ("tax_report", "analysis_tax", "options", "downloaded")
-    return {key: value for key, value in status.items() if key not in hidden}
 
 
 def _record_report(request, url_value, options, started):

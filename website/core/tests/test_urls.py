@@ -186,7 +186,6 @@ class TestCoreUrls:
     def test_core_urls_profile_reports(self):
         url = self._url_from_pattern("profile/reports/")
         assert isinstance(url, URLPattern)
-        assert url.lookup_str == "core.views_reports.ProfileReportsView"
         assert url.name == "profile_reports"
 
     def test_core_urls_consensus(self):

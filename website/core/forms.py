@@ -83,16 +83,6 @@ class AddressForm(Form):
         return addresses_from_raw(data, address_data=address_data)
 
 
-class ExportDownloadForm(Form):
-    """Form class for downloading compressed file with CSV file(s) inside.
-
-    :var ExportDownloadForm.agree: field user needs to check to proceeed
-    :type ExportDownloadForm.agree: :class:`.BooleanField`
-    """
-
-    agree = BooleanField(required=True)
-
-
 class ProviderRadioSelect(RadioSelect):
     """Radio select rendering the providers the engine cannot export as disabled.
 

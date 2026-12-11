@@ -9637,3 +9637,19 @@ The Koinly note on the form asks for one full re-import; remove it some months a
 
 The link to the reports page was on the processing and finished screens only, so a reader on the form found nothing
 of it (user). It is now in the page's header, once for all three.
+
+## website/core/exportreports.py, templates/snippets/taxreports.html - the reports on the export page (2026-12-11)
+
+The CSV reports page in the profile confused (user). The list is now on the export page, below the form or the
+processing screen, of that address or bundle only; the rest are linked as "Your other reports". The finished screen
+(`taxfinished.html`), its Refresh and `ExportDownloadForm` are gone, as is `own_export_status`: a reader sees their own
+list, so no one is handed another's report. `/profile/reports/` redirects to the profile. The entries above that
+describe that page, `views_reports.py` or the header link hold for the engine's side only.
+
+`earlier_report`: a finished report no list has, made before reports were listed. It is downloaded from the engine's
+newest archive and can't be deleted; the next export replaces it.
+
+The address page's button always says "CSV export": the page is cached for every reader, the report is one reader's.
+
+Integration: `OnlyNewTransactionsTest` (heavy) drives the page through a full report, one of only the new and a full
+one again. Written 2026-12-11, not yet run: the local engine must have `79f44e7`.
