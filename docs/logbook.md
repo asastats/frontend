@@ -9518,3 +9518,20 @@ The test visited 12 pages; it now visits every route that answers a whole page, 
 highest tier, with the engine down except for the account's own answer. `test_every_page_is_visited` fails for a new
 page in neither list. A visit that ends on another address or with another status than 200 fails too: an error page
 throws nothing. What a click loads later is not covered. Nothing was found.
+
+## website/scripts/deploy_check.py — a check of the live site (2026-12-11)
+
+Run after each deploy, from anywhere; it only reads, needs no key and takes about a minute, since nginx limits pages
+per address. It asks for: main pages, whole (a page cut short has no closing tag: the openresty incident of
+2026-12-01); keyless API answers against the published schema; refusals for signed-out readers; and the three holes
+closed. The engine's was `DELETE historic/%2E%2E/`, which must never be sent to a live engine: instead a GET of
+`historic/x/events/` is 404 with the fix and 401 without, because the address is refused before the key is asked for.
+`http.client` because other clients tidy up dots in a path. First run 2026-12-11, after the deploy: 40 checks, all
+passed.
+
+## website/functional_tests/test_historic_widget.py, test_nft_groups.py, test_language_switch.py (2026-12-11)
+
+The historic widget's charts, snapshot and reset; a reader's NFT groups; choosing a language. The live server is WSGI
+and speaks no websocket, so the historic page gets a stand-in `WebSocket`; the snapshot's frames are made by the real
+`HistoricConsumer._stream_assets`. Found two bugs in the widget, see the widgets' logbook of the same date. Clicks on
+a chart wait until it stops moving, and a tab is pressed by script, since a shown snapshot scrolls the page.
