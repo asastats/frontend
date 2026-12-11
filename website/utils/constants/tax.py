@@ -18,6 +18,11 @@ TAX_FORM_COINTRACKING_HELP_TEXT = _(
     "ASA ID (such as A13OCV6K) so CoinTracking cannot mistake them for other coins; "
     "the assets file in the archive lists each one"
 )
+TAX_FORM_KOINLY_HELP_TEXT = _(
+    "Koinly: liquidity pool tokens now keep the same name in all your reports. If you "
+    "imported a report made before this change, delete those transactions in Koinly "
+    "and import a new full report."
+)
 TAX_FORM_USE_MVE_HELP_TEXT = _(
     "Select to calculate fiat values concerning available asset AMM liquidity "
     "at that time or leave it unselected for applying asset price per unit only"
@@ -49,6 +54,12 @@ TAX_PROCESSING_NOTE = _(
 #: CSV reports kept per reader; starting another deletes the oldest (#1479).
 TAX_REPORTS_KEPT = 20
 TAX_REPORTS_AGREE_ERROR = _("Accept the agreement statement to download a report.")
+TAX_REPORTS_PROCESSING_ERROR = _(
+    "A report for this account is already being processed."
+)
+TAX_REPORTS_START_ERROR = _(
+    "The report could not be started. Try again later, or start a full report."
+)
 TAX_CANCEL_FAILED_MESSAGE = _(
     "The report could not be cancelled; it may have just finished. Reload this page."
 )

@@ -299,9 +299,50 @@ def start_export(url_value, addresses, request, **kwargs):
     fiat = fiat_code_for_user(getattr(request, "user", None))
     if fiat != "USD":
         options["fiat"] = fiat
-    started = _start_export(url_value, addresses, options)  # enqueues process_addresses
+    # enqueues process_addresses
+    started = _start_export(
+        url_value, addresses, options, reader=request.user.profile.pk
+    )
     _record_report(request, url_value, options, started)
     return started
+
+
+def continue_export(report, addresses, request):
+    """Start a report of what came after `report`, with the same options.
+
+    :param report: the reader's earlier report
+    :type report: :class:`core.models.ExportReport`
+    :param addresses: public Algorand addresses separated by spaces
+    :type addresses: str
+    :param request: Django request object
+    :type request: :class:`django.http.HttpRequest`
+    """
+    run = str(report.run)
+    options = {key: value for key, value in report.options.items() if key != "since"}
+    started = _start_export(
+        report.value, addresses, options, reader=report.profile_id, since=run
+    )
+    _send_enqueued_messages(request, addresses)
+    _record_report(request, report.value, {**options, "since": run}, started)
+
+
+def own_export_status(status, user):
+    """Return the export's `status` without a finished report that is another reader's.
+
+    Its LP token names are theirs; see docs/logbook.md (2026-12-11).
+
+    :param status: the engine's status of the export
+    :type status: dict
+    :param user: the reader
+    :type user: :class:`django.contrib.auth.models.User`
+    :return: dict
+    """
+    if status.get("personal") is not True or not status.get("tax_report"):
+        return status
+    if user.profile.exportreport_set.filter(run=status.get("task_id")).exists():
+        return {**status, "own_run": status["task_id"]}
+    hidden = ("tax_report", "analysis_tax", "options", "downloaded")
+    return {key: value for key, value in status.items() if key not in hidden}
 
 
 def _record_report(request, url_value, options, started):

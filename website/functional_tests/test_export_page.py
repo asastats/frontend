@@ -13,6 +13,8 @@ from django.contrib.auth import get_user_model
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import Select
 
+from core.models import ExportReport
+
 from .base import COOKIE_SEED_URL, FunctionalTest
 
 ADDRESS = "2EVGZ4BGOSL3J64UYDE2BUGTNTBZZZLI54VUQQNZZLYCDODLY33UGXNSIU"
@@ -205,3 +207,29 @@ class ReportsPageTest(ExportPageMixin, FunctionalTest):
         self.browser.find_element(By.NAME, "delete").click()
         self.wait_until(lambda: self.browser.find_elements(By.ID, "no-reports"), 10)
         self.delete.assert_called_once()
+
+    def test_a_reader_starts_a_report_of_only_the_new_transactions(self):
+        earlier = str(uuid.uuid4())
+        self.start.return_value = {"processing_tax": True, "run": earlier}
+        self._log_in("USD")
+        self._open()
+        self._submit()
+        status = mock.patch("core.views_reports.check_export_status", return_value={})
+        status.start()
+        self.addCleanup(status.stop)
+        self._ready()
+        self.assertEqual(self.browser.find_elements(By.NAME, "continue"), [])
+
+        # the engine says whether a report can be continued when it becomes ready
+        ExportReport.objects.update(continues=True)
+        self.browser.refresh()
+        self.start.return_value = {"processing_tax": True, "run": str(uuid.uuid4())}
+        self.run_state.return_value = {"state": "processing"}
+        # without the agreement, which only a download needs
+        self.browser.find_element(By.NAME, "continue").click()
+        self.wait_until(
+            lambda: len(self.browser.find_elements(By.CSS_SELECTOR, "li.report")) == 2, 10
+        )
+        self.assertEqual(self.start.call_args.kwargs["since"], earlier)
+        row = self.browser.find_element(By.CSS_SELECTOR, "li.report")
+        self.assertIn("Only new transactions: Yes", row.text)

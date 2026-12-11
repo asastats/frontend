@@ -9352,3 +9352,27 @@ msgstr "실패"
 msgctxt "CSV report"
 msgid "Cancelled"
 msgstr "취소됨"
+
+#: templates/profile_reports.html
+msgid "Only new transactions"
+msgstr "새 트랜잭션만"
+
+#: templates/profile_reports.html
+msgid "“Only new transactions” starts a report of what came after that one, to import on top of it. Corrections to older transactions are not in it."
+msgstr "‘새 트랜잭션만’을 누르면 해당 보고서 이후의 트랜잭션만 담은 보고서를 만들어요. 기존 보고서에 추가로 가져오면 돼요. 이전 트랜잭션의 수정 사항은 포함되지 않아요."
+
+#: templates/profile_reports.html
+msgid "No new transactions since the earlier report."
+msgstr "이전 보고서 이후 새 트랜잭션이 없어요."
+
+#: utils/constants/tax.py
+msgid "A report for this account is already being processed."
+msgstr "이 계정의 보고서를 이미 처리하고 있어요."
+
+#: utils/constants/tax.py
+msgid "The report could not be started. Try again later, or start a full report."
+msgstr "보고서를 시작하지 못했어요. 나중에 다시 시도하거나 전체 보고서를 시작하세요."
+
+#: utils/constants/tax.py
+msgid "Koinly: liquidity pool tokens now keep the same name in all your reports. If you imported a report made before this change, delete those transactions in Koinly and import a new full report."
+msgstr "Koinly: 이제 유동성 풀 토큰의 이름이 모든 보고서에서 같아요. 이 변경 전에 만든 보고서를 가져왔다면 Koinly에서 해당 트랜잭션을 삭제하고 새 전체 보고서를 가져오세요."

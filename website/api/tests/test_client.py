@@ -548,6 +548,12 @@ class TestApiClientFunctions:
             json={"bundle": value, "addresses": addresses, "options": {}},
         )
 
+    def test_api_client_start_export_sends_the_reader_and_the_earlier_run(self, mocker):
+        mocked_request = mocker.patch("api.client._request")
+        start_export(API_EXAMPLE_BUNDLE1, "FOO", {}, reader=5, since="run")
+        sent = mocked_request.call_args.kwargs["json"]
+        assert (sent["reader"], sent["since"]) == (5, "run")
+
     def test_api_client_start_export_sends_the_options(self, mocker):
         options = {"provider": "koinly", "use_mve": True, "non_zero": False}
         mocked_request = mocker.patch("api.client._request")

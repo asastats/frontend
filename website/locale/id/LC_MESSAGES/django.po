@@ -9655,3 +9655,27 @@ msgstr "Gagal"
 msgctxt "CSV report"
 msgid "Cancelled"
 msgstr "Dibatalkan"
+
+#: templates/profile_reports.html
+msgid "Only new transactions"
+msgstr "Hanya transaksi baru"
+
+#: templates/profile_reports.html
+msgid "“Only new transactions” starts a report of what came after that one, to import on top of it. Corrections to older transactions are not in it."
+msgstr "“Hanya transaksi baru” memulai laporan berisi transaksi setelah laporan itu, untuk diimpor sebagai tambahan. Koreksi atas transaksi lama tidak termasuk."
+
+#: templates/profile_reports.html
+msgid "No new transactions since the earlier report."
+msgstr "Tidak ada transaksi baru sejak laporan sebelumnya."
+
+#: utils/constants/tax.py
+msgid "A report for this account is already being processed."
+msgstr "Laporan untuk akun ini sudah sedang diproses."
+
+#: utils/constants/tax.py
+msgid "The report could not be started. Try again later, or start a full report."
+msgstr "Laporan tidak dapat dimulai. Coba lagi nanti, atau mulai laporan lengkap."
+
+#: utils/constants/tax.py
+msgid "Koinly: liquidity pool tokens now keep the same name in all your reports. If you imported a report made before this change, delete those transactions in Koinly and import a new full report."
+msgstr "Koinly: token pool likuiditas kini memakai nama yang sama di semua laporanmu. Jika kamu pernah mengimpor laporan dari sebelum perubahan ini, hapus transaksi itu di Koinly lalu impor laporan lengkap yang baru."

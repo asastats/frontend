@@ -8695,3 +8695,27 @@ msgstr "Ошибка"
 msgctxt "CSV report"
 msgid "Cancelled"
 msgstr "Отменён"
+
+#: templates/profile_reports.html
+msgid "Only new transactions"
+msgstr "Только новые транзакции"
+
+#: templates/profile_reports.html
+msgid "“Only new transactions” starts a report of what came after that one, to import on top of it. Corrections to older transactions are not in it."
+msgstr "«Только новые транзакции» запускает отчёт о том, что было после того отчёта, чтобы импортировать его как дополнение. Исправления более старых транзакций в него не входят."
+
+#: templates/profile_reports.html
+msgid "No new transactions since the earlier report."
+msgstr "Новых транзакций после предыдущего отчёта нет."
+
+#: utils/constants/tax.py
+msgid "A report for this account is already being processed."
+msgstr "Отчёт по этому аккаунту уже обрабатывается."
+
+#: utils/constants/tax.py
+msgid "The report could not be started. Try again later, or start a full report."
+msgstr "Не удалось запустить отчёт. Попробуй позже или запусти полный отчёт."
+
+#: utils/constants/tax.py
+msgid "Koinly: liquidity pool tokens now keep the same name in all your reports. If you imported a report made before this change, delete those transactions in Koinly and import a new full report."
+msgstr "Koinly: токены пулов ликвидности теперь называются одинаково во всех твоих отчётах. Если в Koinly импортирован отчёт, созданный до этого изменения, удали там эти транзакции и импортируй новый полный отчёт."

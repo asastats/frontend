@@ -9618,3 +9618,17 @@ settings module that imports `engine.settings` and changes `HUEY["name"]`, the c
 with `--noconftest` (the conftest starts its own engine). The test resets the address's report, so a copy of
 `data/tax/zips/<xx>/<address>` was kept and put back. Never use Redis KEYS on that Redis: most of it is in swap, and one
 scan blocked it for tens of minutes.
+
+## website/core/views_reports.py, core/helpers.py - only new transactions (2026-12-11)
+
+asastats/channel#1479. A ready report has an "Only new transactions" button when the engine says its run `continues`
+(migration core 0023). It starts an export with the same options plus `since`, the earlier run. Reports made before
+have LP token names that changed from export to export, so they get no button. Every export now also sends `reader`,
+the profile's pk, by which the engine keeps the LP names (engine's side: backend logbook, same date).
+
+The engine shows one newest report per address to whoever opens the export page. With names kept per reader that page
+would hand one reader another's names, so `own_export_status` hides a `personal` report of another reader's and the
+page shows the form. Its download names the reader's own run. The address page's "report available" is in a page
+cached for all readers, so it still shows for another's report.
+
+The Koinly note on the form asks for one full re-import; remove it some months after the deploy.

@@ -31,6 +31,7 @@ from utils.constants.tax import (
     TAX_FORM_GROUP_CHOICES,
     TAX_FORM_GROUP_HELP_TEXT,
     TAX_FORM_IMPLEMENTED_PROVIDERS,
+    TAX_FORM_KOINLY_HELP_TEXT,
     TAX_FORM_NON_ZERO_HELP_TEXT,
     TAX_FORM_NOT_IMPLEMENTED_ERROR,
     TAX_FORM_PROVIDERS,
@@ -128,6 +129,7 @@ class ExportForm(Form):
 
     implemented_providers = TAX_FORM_IMPLEMENTED_PROVIDERS
     cointracking_help_text = TAX_FORM_COINTRACKING_HELP_TEXT
+    koinly_help_text = TAX_FORM_KOINLY_HELP_TEXT
     provider = ChoiceField(
         widget=ProviderRadioSelect(
             attrs={"class": "with-gap"}, implemented=TAX_FORM_IMPLEMENTED_PROVIDERS
@@ -180,6 +182,8 @@ class ExportForm(Form):
                     dict(TAX_FORM_GROUP_CHOICES)[options["group"]],
                 )
             )
+        if options.get("since"):
+            pairs.append((gettext("Only new transactions"), gettext("Yes")))
         return pairs
 
     def clean(self):

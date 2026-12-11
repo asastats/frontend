@@ -9707,3 +9707,27 @@ msgstr "Falhou"
 msgctxt "CSV report"
 msgid "Cancelled"
 msgstr "Cancelado"
+
+#: templates/profile_reports.html
+msgid "Only new transactions"
+msgstr "Só transações novas"
+
+#: templates/profile_reports.html
+msgid "“Only new transactions” starts a report of what came after that one, to import on top of it. Corrections to older transactions are not in it."
+msgstr "“Só transações novas” inicia um relatório do que veio depois daquele relatório, para importar como complemento. Correções de transações mais antigas não entram nele."
+
+#: templates/profile_reports.html
+msgid "No new transactions since the earlier report."
+msgstr "Nenhuma transação nova desde o relatório anterior."
+
+#: utils/constants/tax.py
+msgid "A report for this account is already being processed."
+msgstr "Um relatório desta conta já está sendo processado."
+
+#: utils/constants/tax.py
+msgid "The report could not be started. Try again later, or start a full report."
+msgstr "Não foi possível iniciar o relatório. Tente mais tarde ou inicie um relatório completo."
+
+#: utils/constants/tax.py
+msgid "Koinly: liquidity pool tokens now keep the same name in all your reports. If you imported a report made before this change, delete those transactions in Koinly and import a new full report."
+msgstr "Koinly: os tokens de pools de liquidez agora mantêm o mesmo nome em todos os seus relatórios. Se você importou um relatório anterior a esta mudança, exclua essas transações no Koinly e importe um novo relatório completo."

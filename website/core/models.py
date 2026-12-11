@@ -1273,6 +1273,8 @@ class ExportReport(models.Model):
     last = models.DateField(null=True, blank=True)
     #: The engine met errors or left out an address.
     incomplete = models.BooleanField(default=False)
+    #: The engine can make a report of only what came after this one.
+    continues = models.BooleanField(default=False)
 
     class Meta:
         ordering = ["-requested", "-id"]
@@ -1288,6 +1290,14 @@ class ExportReport(models.Model):
         :return: Boolean
         """
         return len(self.value) < 51
+
+    @property
+    def nothing_new(self):
+        """Return True if a report of only the new transactions found none.
+
+        :return: Boolean
+        """
+        return self.state == self.READY and not self.first and "since" in self.options
 
     @classmethod
     def start(cls, profile, run, value, options):
@@ -1325,4 +1335,5 @@ class ExportReport(models.Model):
         self.last = parse_date(answer.get("last") or "")
         analysis = answer.get("analysis")
         self.incomplete = isinstance(analysis, dict) and any(analysis.values())
+        self.continues = answer.get("continues") is True
         self.save()

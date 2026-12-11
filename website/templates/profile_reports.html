@@ -13,6 +13,10 @@
   {% if not PURCHASE_HIDDEN %}<a class="link" href="{% url 'subscriptions' %}">{% translate "Subscriptions" %}</a>{% endif %}
 </p>
 
+{% if can_continue %}
+<p class="text-sm text-base-content/60" id="only-new">{% translate "“Only new transactions” starts a report of what came after that one, to import on top of it. Corrections to older transactions are not in it." %}</p>
+{% endif %}
+
 {% if reports %}
 <form method="POST" action="{% url 'profile_reports' %}" id="reports" class="space-y-4">
   {% csrf_token %}
@@ -37,10 +41,12 @@
         </div>
         <div class="flex flex-wrap gap-2">
           {% if report.state == "ready" %}<button class="btn btn-primary btn-sm" name="download" value="{{ report.pk|unlocalize }}" type="submit" data-app-download>{% translate "Download CSV" %}</button>{% endif %}
+          {% if report.state == "ready" and report.continues %}<button class="btn btn-outline btn-sm" name="continue" value="{{ report.pk|unlocalize }}" type="submit" formnovalidate>{% translate "Only new transactions" %}</button>{% endif %}
           {% if report.state != "processing" %}<button class="btn btn-ghost btn-sm" name="delete" value="{{ report.pk|unlocalize }}" type="submit" formnovalidate>{% translate "Delete" %}</button>{% endif %}
         </div>
       </div>
       {% if report.first %}<p class="mt-2 text-sm text-base-content/70">{% blocktranslate trimmed with first=report.first|date:"Y-m-d" last=report.last|date:"Y-m-d" %}Transactions from {{ first }} to {{ last }}{% endblocktranslate %}</p>{% endif %}
+      {% if report.nothing_new %}<p class="mt-2 text-sm text-base-content/70">{% translate "No new transactions since the earlier report." %}</p>{% endif %}
       {% if report.incomplete %}<p class="mt-2 text-sm text-error">{% translate "The engine met errors: some transactions may be missing." %}</p>{% endif %}
       <p class="mt-2 text-xs text-base-content/60">{% for label, value in report.chosen_options %}{{ label }}: {{ value }}{% if not forloop.last %} &middot; {% endif %}{% endfor %}</p>
     </li>

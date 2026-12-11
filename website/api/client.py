@@ -340,15 +340,22 @@ def fetch_capabilities():
     return _request("GET", "/api/v2/capabilities/").json()
 
 
-def start_export(value, addresses, options=None):
+def start_export(value, addresses, options=None, reader=None, since=None):
     """Trigger backend CSV-export processing. `addresses` is authoritative.
 
-    `options` holds the export form's provider, use_mve, non_zero and group.
+    `options` holds the export form's provider, use_mve, non_zero and group. `reader`
+    is whose fixed LP token names to use; `since` the run whose rows are left out.
     """
+    extra = {"reader": reader, "since": since}
     return _request(
         "POST",
         "/api/v2/exports/",
-        json={"bundle": value, "addresses": addresses, "options": options or {}},
+        json={
+            "bundle": value,
+            "addresses": addresses,
+            "options": options or {},
+            **{key: value for key, value in extra.items() if value is not None},
+        },
     ).json()
 
 

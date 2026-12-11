@@ -393,7 +393,9 @@ class TestCoreHelpersTaxClientSideFunctions:
         returned = start_export(url_value, addresses, request)
         assert returned == mocked_start.return_value
         mocked_send.assert_called_once_with(request, addresses)
-        mocked_start.assert_called_once_with(url_value, addresses, {})
+        mocked_start.assert_called_once_with(
+            url_value, addresses, {}, reader=request.user.profile.pk
+        )
 
     def test_core_helpers_start_export_passes_only_the_form_options(self, mocker):
         mocker.patch("core.helpers._send_enqueued_messages")
@@ -408,7 +410,8 @@ class TestCoreHelpersTaxClientSideFunctions:
             agree=True,
         )
         mocked_start.assert_called_once_with(
-            TEST_BUNDLE, "FOO", {"provider": "koinly", "use_mve": True, "non_zero": False}
+            TEST_BUNDLE, "FOO", {"provider": "koinly", "use_mve": True, "non_zero": False},
+            reader=mocker.ANY,
         )
 
     def test_core_helpers_start_export_passes_the_grouping(self, mocker):
@@ -418,11 +421,16 @@ class TestCoreHelpersTaxClientSideFunctions:
             TEST_BUNDLE, "FOO", mocker.MagicMock(), provider="koinly", group="week"
         )
         mocked_start.assert_called_once_with(
-            TEST_BUNDLE, "FOO", {"provider": "koinly", "group": "week"}
+            TEST_BUNDLE,
+            "FOO",
+            {"provider": "koinly", "group": "week"},
+            reader=mocker.ANY,
         )
         mocked_start.reset_mock()
         start_export(TEST_BUNDLE, "FOO", mocker.MagicMock(), provider="koinly", group="")
-        mocked_start.assert_called_once_with(TEST_BUNDLE, "FOO", {"provider": "koinly"})
+        mocked_start.assert_called_once_with(
+            TEST_BUNDLE, "FOO", {"provider": "koinly"}, reader=mocker.ANY
+        )
 
     def test_core_helpers_cancel_export(self, mocker):
         mocked = mocker.patch(
@@ -441,7 +449,10 @@ class TestCoreHelpersTaxClientSideFunctions:
         mocked_start = mocker.patch("core.helpers._start_export")
         start_export(TEST_BUNDLE, "FOO", mocker.MagicMock(), provider="koinly")
         mocked_start.assert_called_once_with(
-            TEST_BUNDLE, "FOO", {"provider": "koinly", "fiat": "EUR"}
+            TEST_BUNDLE,
+            "FOO",
+            {"provider": "koinly", "fiat": "EUR"},
+            reader=mocker.ANY,
         )
 
 

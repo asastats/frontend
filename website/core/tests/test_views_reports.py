@@ -9,7 +9,7 @@ from django.urls import reverse
 
 from api.client import BackendError
 from core.exportpermissions import largest_export
-from core.helpers import start_export
+from core.helpers import own_export_status, start_export
 from core.models import BundleName, ExportReport
 from utils.constants.tax import TAX_REPORTS_KEPT
 from utils.constants.users import SUBSCRIPTION_TIER_PERMISSIONS
@@ -37,6 +37,10 @@ def engine(mocker):
     mocker.patch("core.signals.delete_export_run", calls.delete)
     mocker.patch("core.views.download_export_run", calls.download)
     mocker.patch("core.views.download_export", calls.newest)
+    calls.status.return_value = {}
+    mocker.patch("core.views_reports.check_export_status", calls.status)
+    calls.start.return_value = {"run": str(uuid.uuid4())}
+    mocker.patch("core.helpers._start_export", calls.start)
     return calls
 
 
@@ -83,6 +87,13 @@ class TestExportReport:
         assert (report.state, report.name) == ("ready", NAME)
         assert (report.first, report.last) == (date(2023, 1, 5), date(2024, 3, 2))
         assert report.incomplete is False
+        assert report.continues is False
+
+    def test_update_from_a_run_that_can_be_continued(self, reader):
+        report = _report(reader)
+        report.update_from({**READY, "continues": True})
+        report.refresh_from_db()
+        assert report.continues is True
 
     @pytest.mark.parametrize("analysis", [{"errors": 2}, {"file_error": [ADDRESS]}])
     def test_update_from_a_run_with_errors(self, reader, analysis):
@@ -229,6 +240,143 @@ class TestProfileReportsView:
         assert f'filename="{NAME}.zip"' in response["Content-Disposition"]
         engine.download.assert_called_once_with(ADDRESS, report.run)
         engine.newest.assert_not_called()
+
+
+class TestContinue:
+    """Testing class for the "Only new transactions" button."""
+
+    OPTIONS = {"provider": "koinly", "fiat": "EUR", "group": "month"}
+
+    def _earlier(self, user, **kwargs):
+        options = {**self.OPTIONS, "since": str(uuid.uuid4())}
+        return _ready(user, **{"continues": True, "options": options, **kwargs})
+
+    def test_button(self, client, reader):
+        report, old = self._earlier(reader), _ready(reader)
+        content = client.get(PAGE).content.decode()
+        assert f'name="continue" value="{report.pk}"' in content
+        assert f'name="continue" value="{old.pk}"' not in content
+        assert 'id="only-new"' in content
+
+    def test_no_button_for_reports_made_before(self, client, reader):
+        _ready(reader)
+        content = client.get(PAGE).content.decode()
+        assert 'name="continue"' not in content and 'id="only-new"' not in content
+
+    def test_starts_with_the_earlier_reports_options(self, client, reader, engine):
+        report = self._earlier(reader)
+        response = client.post(PAGE, {"continue": report.pk})
+        assert response["Location"] == PAGE
+        engine.start.assert_called_once_with(
+            ADDRESS,
+            ADDRESS,
+            self.OPTIONS,
+            reader=reader.profile.pk,
+            since=str(report.run),
+        )
+        new = reader.profile.exportreport_set.first()
+        assert str(new.run) == engine.start.return_value["run"]
+        assert new.options == {**self.OPTIONS, "since": str(report.run)}
+        content = client.get(PAGE).content.decode()
+        assert "Only new transactions: Yes" in content
+
+    def test_of_a_bundle(self, client, reader, engine, mocker):
+        mocker.patch(
+            "core.views_reports.check_bundle_addresses", return_value=f"{ADDRESS} B"
+        )
+        mocker.patch("core.views_reports._export_refused", return_value=None)
+        report = self._earlier(reader, value="B" * 40)
+        client.post(PAGE, {"continue": report.pk})
+        assert engine.start.call_args.args[:2] == ("B" * 40, f"{ADDRESS} B")
+
+    @pytest.mark.parametrize(
+        "kwargs", [{"continues": False}, {"state": "processing"}, {"state": "failed"}]
+    )
+    def test_a_report_that_cannot_be_continued(self, client, reader, engine, kwargs):
+        report = _report(reader, **{"state": "ready", "continues": True, **kwargs})
+        assert client.post(PAGE, {"continue": report.pk}).status_code == 404
+        engine.start.assert_not_called()
+
+    def test_anothers_report(self, client, reader, engine):
+        report = self._earlier(_user("other"))
+        assert client.post(PAGE, {"continue": report.pk}).status_code == 404
+        engine.start.assert_not_called()
+
+    def test_a_reader_who_may_not_export(self, client, reader, engine, settings):
+        settings.EXPORT_TIERS_ADDRESSES_LIMIT = {"free": 0}
+        report = self._earlier(reader)
+        response = client.post(PAGE, {"continue": report.pk})
+        assert response["Location"] == reverse("subscriptions")
+        engine.start.assert_not_called()
+
+    def test_not_while_another_is_processing(self, client, reader, engine):
+        engine.status.return_value = {"processing_tax": True}
+        report = self._earlier(reader)
+        response = client.post(PAGE, {"continue": report.pk}, follow=True)
+        assert b"already being processed" in response.content
+        engine.start.assert_not_called()
+
+    def test_an_engine_that_refuses(self, client, reader, engine):
+        engine.start.side_effect = BackendError("400")
+        report = self._earlier(reader)
+        response = client.post(PAGE, {"continue": report.pk}, follow=True)
+        assert b"could not be started" in response.content
+        assert b"enqueued" not in response.content
+        assert ExportReport.objects.count() == 1
+
+    def test_nothing_new(self, client, reader):
+        self._earlier(reader)
+        assert "No new transactions since" in client.get(PAGE).content.decode()
+
+
+@pytest.mark.django_db
+class TestOwnExportStatus:
+    """Testing class for :py:func:`core.helpers.own_export_status`."""
+
+    def _status(self, run, **kwargs):
+        return {"personal": True, "tax_report": NAME, "task_id": str(run), **kwargs}
+
+    def test_the_readers_own(self):
+        user = _user()
+        run = _ready(user).run
+        returned = own_export_status(self._status(run), user)
+        assert (returned["tax_report"], returned["own_run"]) == (NAME, str(run))
+
+    def test_anothers_is_hidden(self):
+        run = _ready(_user("other")).run
+        status = self._status(run, analysis_tax={}, options={}, downloaded=True)
+        returned = own_export_status(status, _user())
+        assert returned == {"personal": True, "task_id": str(run)}
+
+    @pytest.mark.parametrize(
+        "status",
+        [
+            {},
+            {"tax_report": NAME, "task_id": "x"},
+            {"personal": False, "tax_report": NAME},
+            {"personal": True, "processing_tax": True, "task_id": "cancelled:x"},
+        ],
+    )
+    def test_anything_else_is_unchanged(self, status):
+        assert own_export_status(status, _user()) == status
+
+    def test_the_export_page_offers_its_form_instead(self, client, mocker):
+        status = mocker.patch("core.views.check_export_status")
+        user = _user()
+        client.force_login(user)
+        status.return_value = self._status(uuid.uuid4())
+        page = client.get(f"/export/{ADDRESS}/").content.decode()
+        assert 'id="process_form"' in page and 'id="download_form"' not in page
+
+    def test_the_export_page_downloads_the_readers_own_run(self, client, mocker):
+        status = mocker.patch("core.views.check_export_status")
+        user = _user()
+        client.force_login(user)
+        run = _ready(user).run
+        status.return_value = self._status(run)
+        data = {"download": "1", "agree": "on"}
+        response = client.post(f"/export/{ADDRESS}/", data)
+        assert response["Location"].endswith(f"?report={NAME}&run={run}")
 
 
 class TestExportDownloadRun:

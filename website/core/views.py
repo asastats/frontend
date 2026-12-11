@@ -74,9 +74,10 @@ from core.forms import (
 from core.helpers import (
     cancel_export,
     check_export_status,
-    check_pnl_state,
     check_forbidden_addresses,
+    check_pnl_state,
     may_view_bundle,
+    own_export_status,
     prepare_tax_context,
     reset_export,
     start_export,
@@ -1028,7 +1029,7 @@ class ExportView(FormView):
             if bundle != url_value:
                 return redirect("export_bundle", bundle)
 
-        self._tax_data = check_export_status(url_value)
+        self._tax_data = own_export_status(check_export_status(url_value), request.user)
         return super().dispatch(request, *args, **kwargs)
 
     def post(self, request, *args, **kwargs):
@@ -1147,10 +1148,12 @@ class ExportView(FormView):
             return reverse(url_name, args=[url_value])
 
         elif typ == "download":
+            own_run = self._tax_data.get("own_run")
             return (
                 reverse("export_download").rstrip("/")
                 + "?report="
                 + self._tax_data.get("tax_report")
+                + (f"&run={own_run}" if own_run else "")
             )
 
         addresses = (
