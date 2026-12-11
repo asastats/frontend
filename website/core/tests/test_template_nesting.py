@@ -147,19 +147,20 @@ class TestCoreTemplateNesting:
         assert len(BRANCH_STRADDLING) <= 2
         assert len(CHECKED) > 0.9 * (len(CHECKED) + len(BRANCH_STRADDLING))
 
-    @pytest.mark.parametrize("name", sorted(BRANCH_STRADDLING))
-    def test_core_template_nesting_exemption_still_exists(self, name):
+    # Loops, not parametrize: the list is empty, and that reports a skip.
+    def test_core_template_nesting_exemptions_still_exist(self):
         """A stale exemption hides a template that is no longer checked."""
-        assert any(
-            path.name == name for path in _template_paths()
-        ), f"{name} is exempted but no longer exists; remove it from the list"
+        missing = set(BRANCH_STRADDLING) - {path.name for path in _template_paths()}
 
-    @pytest.mark.parametrize("name", sorted(BRANCH_STRADDLING))
-    def test_core_template_nesting_exemption_is_still_needed(self, name):
+        assert not missing, f"exempted but gone, remove from the list: {missing}"
+
+    def test_core_template_nesting_exemptions_are_still_needed(self):
         """And an exemption kept after the template was fixed hides it too."""
-        path = next(p for p in _template_paths() if p.name == name)
+        balanced = [
+            path.name
+            for path in _template_paths()
+            if path.name in BRANCH_STRADDLING
+            and _unbalanced(_primary_branch(path.read_text())) is None
+        ]
 
-        assert _unbalanced(_primary_branch(path.read_text())) is not None, (
-            f"{name} now balances on its primary branch; drop it from "
-            "BRANCH_STRADDLING so it is checked like everything else"
-        )
+        assert not balanced, f"drop from BRANCH_STRADDLING, now balanced: {balanced}"

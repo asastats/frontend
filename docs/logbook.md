@@ -9653,3 +9653,28 @@ The address page's button always says "CSV export": the page is cached for every
 
 Integration: `OnlyNewTransactionsTest` (heavy) drives the page through a full report, one of only the new and a full
 one again. Written 2026-12-11, not yet run: the local engine must have `79f44e7`.
+
+Correction (2026-12-11): the integration tests ran, heavy ones included: 14 passed on the local engine. The test address's
+report has two rows and no LP token, so the fixed `NULL<n>` names were not exercised, only the flow and the cut.
+
+## website/integration_tests, website/functional_tests, website/core/tests - skipped tests (2026-12-11)
+
+What a full run skipped, and what became of it:
+
+- `test_api_integration.py`, EUR: skipped always, saying the engine had published no rate. It had, to Redis database 0;
+  since `8cc9fed0` (2026-10-09) the suite reads 15. `setUp` now reads the engine's rate from 0 (read only), 0.9 if none.
+- `test_asastats_integration.py`: two tests for opposite states (a quote signer runs, or doesn't), so one always
+  skipped. Now one test that accepts either and nothing else.
+- `test_liverefresh_page.py`: the classic class skipped three inherited dynamic-only tests; it now sets them to None.
+  `RENDERS_POSITIONS` was True everywhere, so its three skips were dead.
+- `test_template_nesting.py`: two tests parametrized over `BRANCH_STRADDLING`, empty since 2026-10-24. Loops now.
+
+Left, because they need something the machine may not have:
+
+- `test_export_integration.py`, three tests: need Huey, `HEAVY_EXPORTS=1`.
+- `test_api_integration.py` address 4: was skipped unconditionally, though its docstring said how to run it. Now
+  `HEAVY_ADDRESS=1 ASASTATS_API_TIMEOUT=120`.
+- `test_staking_integration.py`, four tests: the engine's staking index lives two hours and only Huey's hourly task
+  builds it. By hand, from the engine's folder in its venv (writes one key to Redis, reads the node):
+
+      python manage.py shell --settings=engine.settings -c "from core.tasks import update_staking_options as u; u.call_local()"

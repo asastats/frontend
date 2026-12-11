@@ -278,61 +278,26 @@ class AsastatsGroupViewTest(TestCase):
         ).json()
         return self._post({"quote": quoted})
 
-    def test_integration_a_group_comes_back_now_that_mainnet_is_unrestricted(self):
-        """The successor the old test asked for, and it asks for a group.
+    def test_integration_a_group_is_built_or_refused_for_want_of_a_signer(self):
+        """With a signer the group comes back; without one the engine refuses.
 
-        The predecessor allowed 200 *or* 503 and asserted `RESTRICT_TO_ADMIN`
-        in the refusal. Mainnet has been `restricted=False` since 2026-08-30,
-        so that sentence can no longer be produced by anything.
-
-        A refusal naming the signer is skipped rather than failed: it means no
-        signer is running here, which is the ordinary state of a development
-        machine and says nothing about this repository. **Any other refusal
-        fails**, because that is the shape a real regression would take and the
-        old test would have swallowed it.
+        It must never sign locally instead (S8), and no other refusal passes.
+        One test for both, so neither state of the machine skips anything; see
+        docs/logbook.md.
         """
         response = self._quoted_group()
+        body = response.json()
 
         if response.status_code == 503:
-            error = response.json().get("error", "")
-            if any(reason in error for reason in NO_SIGNER_HERE):
-                self.skipTest(
-                    "no quote signer here - set ROUTER_QUOTE_SIGNER_URL on the "
-                    "engine and start `python -m router.signer` on its host. "
-                    "Since S8's option B there is no local-signing fallback on "
-                    f"mainnet, so the engine refuses rather than signs: {error}"
-                )
-            raise AssertionError(f"the engine refused for another reason: {error}")
+            error = body.get("error", "")
+            assert any(reason in error for reason in NO_SIGNER_HERE), error
+            assert "transactions" not in body
+            return
 
         assert response.status_code == 200, response.content[:400]
-        body = response.json()
+        text = response.content.decode()
+        assert not any(reason in text for reason in NO_SIGNER_HERE), text[:400]
         assert "transactions" in body or "detail" in body, sorted(body)
-
-    def test_integration_an_unreachable_signer_refuses_instead_of_signing_here(self):
-        """`S8`'s property, asserted from the far end of the stack.
-
-        The engine used to hold the signing key in its own process, which is
-        the finding: anything able to run code in the engine could authorise a
-        group carrying an extra transfer. The key now lives in a separate
-        service, and **there is deliberately no fallback** - signing locally
-        when the service cannot be reached would hand the property back to
-        anyone able to stop it answering, which is a strictly easier attack
-        than the one being prevented.
-
-        So when the signer is down the only acceptable answer is a refusal. A
-        200 here would mean the fallback came back.
-        """
-        response = self._quoted_group()
-
-        body = response.content.decode(errors="replace")
-        if not any(reason in body for reason in NO_SIGNER_HERE):
-            self.skipTest("a signer is answering, so there is no fallback to catch")
-
-        assert response.status_code == 503, response.status_code
-        assert "transactions" not in response.json(), (
-            "the engine returned a signed group with no reachable signer, so "
-            "something restored the local-signing fallback that S8 removed"
-        )
 
     def test_integration_an_unlinked_address_is_refused_before_the_engine(self):
         """The group spends the address' assets, so ownership is the hard gate."""

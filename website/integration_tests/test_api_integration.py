@@ -1,7 +1,9 @@
 """Integration testing module for :py:mod:`api.views` module."""
 
+import os
 import uuid
 from math import isclose
+from unittest import mock
 
 import pytest
 from django.conf import settings
@@ -20,8 +22,9 @@ from api.data import (
     API_EXAMPLE_BUNDLE2,
     API_EXAMPLE_NFD_NAME1,
 )
+from utils.clients import redis_instance
 from utils.constants.users import SUBSCRIPTION_TIER_PERMISSIONS
-from utils.fiat import latest_rates
+from utils.fiat import CACHE_KEY_FIAT_RATES, latest_rates
 from utils.helpers import check_bundle_addresses, create_bundle
 
 #: Seven addresses: wider than Asastatser's five, within Cluster's twenty.
@@ -202,22 +205,12 @@ class TestIntegrationApiV2(TestSetup):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self._test_all(response, address=API_EXAMPLE_ADDRESS3)
 
-    @pytest.mark.skip("This passes on a more powefull computer")
+    @pytest.mark.skipif(
+        not os.environ.get("HEAVY_ADDRESS"),
+        reason="slow on a small computer: set HEAVY_ADDRESS=1 and ASASTATS_API_TIMEOUT=120",
+    )
     def test_integration_api_v2_address4_functionality(self):
-        """Skipped on this machine, not disabled.
-
-        The backend answers for this address, but takes longer than
-        `ASASTATS_API_TIMEOUT` (30s) to do it here, so the request is abandoned
-        client-side before a response arrives. The other six cases in this
-        class pass against the same backend, including both bundles -- it is
-        this address's size against this hardware, not the endpoint.
-
-        Raising the timeout to make it pass was the alternative and was
-        rejected: 30s is what a reader gets in production, and slackening it
-        here would hide a slow path rather than measure it. Run it with
-        `ASASTATS_API_TIMEOUT=120` to check the response itself is still
-        correct.
-        """
+        """A large account; 30 s, what production allows, is too little for it here."""
         response = self.client.get(
             f"/api/v2/{API_EXAMPLE_ADDRESS4}/", content_type="application/json"
         )
@@ -325,6 +318,20 @@ class TestIntegrationApiV2(TestSetup):
 class TestIntegrationFiatApiV2(TestSetup):
     """`?fiat=` against the same account in USD: the ratio is the published rate."""
 
+    def setUp(self):
+        super().setUp()
+        # The engine publishes to database 0, the suite reads 15. Read only.
+        with override_settings(REDIS_DB=0):
+            raw = redis_instance().get(CACHE_KEY_FIAT_RATES)
+        client = mock.Mock()
+        client.get.return_value = raw or b'{"EUR": {"rate": 0.9}}'
+        for patcher in (
+            mock.patch("utils.fiat.redis_instance", return_value=client),
+            mock.patch.dict("utils.fiat._memo", at=None, rates={}),
+        ):
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
     def _asaitems(self, query):
         return self.client.get(
             f"/api/v2/{API_EXAMPLE_ADDRESS1}/asas/?limit=5&{query}",
@@ -339,10 +346,7 @@ class TestIntegrationFiatApiV2(TestSetup):
         )
 
     def test_integration_fiat_api_v2_eur_values_follow_the_rate(self):
-        rate = latest_rates().get("EUR")
-        if not rate:
-            pytest.skip("the engine has published no EUR rate on this machine")
-
+        rate = latest_rates()["EUR"]
         euro, usd = self._asaitems("fiat=EUR"), self._asaitems("fiat=USD")
         self.assertEqual(euro.status_code, status.HTTP_200_OK)
         for in_euro, in_usd in zip(euro.data, usd.data, strict=True):
@@ -352,9 +356,6 @@ class TestIntegrationFiatApiV2(TestSetup):
                 )
 
     def test_integration_fiat_api_v2_account_says_its_currency(self):
-        if not latest_rates().get("EUR"):
-            pytest.skip("the engine has published no EUR rate on this machine")
-
         response = self.client.get(
             f"/api/v2/{API_EXAMPLE_ADDRESS1}/?limit=1&fiat=EUR",
             content_type="application/json",

@@ -109,6 +109,14 @@ class TestExportReport:
         report.update_from(answer)
         save.assert_not_called()
 
+    def test_str_says_the_account_the_moment_and_the_state(self, reader):
+        report = _report(reader)
+        assert str(report) == f"{ADDRESS} {report.requested} processing"
+
+    @pytest.mark.parametrize("value, bundle", [(ADDRESS, False), ("a" * 40, True)])
+    def test_is_bundle(self, reader, value, bundle):
+        assert _report(reader, value=value).is_bundle is bundle
+
     def test_deleting_the_account_deletes_the_archives(self, reader, engine):
         report = _report(reader)
         reader.delete()

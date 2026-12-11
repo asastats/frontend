@@ -1,6 +1,7 @@
 """Integration tests of the staking options per asset (#25), through to the engine.
 
-The engine answers 503 until its hourly index has run once on this machine.
+The engine answers 503, and these skip, unless Huey built its index in the last two
+hours. To build it by hand: docs/logbook.md (2026-12-11).
 """
 
 from django.contrib.auth.models import User

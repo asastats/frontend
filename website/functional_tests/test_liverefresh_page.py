@@ -140,11 +140,6 @@ class LiveRefreshTest(FunctionalTest):
         self.browser.get(self.server_url + COOKIE_SEED_URL)
         self.browser.add_cookie(cookie)
 
-    #: Design 1 renders no positions at all, so its subclass skips the two
-    #: position tests rather than asserting against markup that cannot exist.
-    RENDERS_POSITIONS = True
-    SUPPORTS_REGROUP = True
-    #: The live log is dynamic-only; the classic layout has no charts to sit beside.
     #: The charts panel the log sits below on the dynamic layout.
     HAS_CHARTS = True
     #: The class of the element the log is moved into on this layout.
@@ -499,8 +494,6 @@ class LiveRefreshTest(FunctionalTest):
         Nothing but a real page can say the id the engine's fields hash to is
         the id the template wrote.
         """
-        if not self.RENDERS_POSITIONS:
-            self.skipTest("design 1 renders no positions")
         sample = self._annotated_sample()
         asset_id, program = self._a_position(sample)
         mocked_fetch.return_value = sample
@@ -544,8 +537,6 @@ class LiveRefreshTest(FunctionalTest):
         Swapping the whole `.position` was the alternative and costs 17x the
         bytes; this is what has to be true for the cheap version to be right.
         """
-        if not self.RENDERS_POSITIONS:
-            self.skipTest("design 1 renders no positions")
         sample = self._annotated_sample()
         asset_id, program = self._a_position(sample)
         mocked_fetch.return_value = sample
@@ -599,8 +590,6 @@ class LiveRefreshTest(FunctionalTest):
         row total above them stayed live. One assertion cannot catch that; the
         pair can.
         """
-        if not self.RENDERS_POSITIONS:
-            self.skipTest("design 1 renders no positions")
         sample = self._annotated_sample()
         asset_id, program = self._a_position(sample)
         mocked_fetch.return_value = sample
@@ -652,8 +641,6 @@ class LiveRefreshTest(FunctionalTest):
         finding it *and* the new row is the whole claim. Asserting the row
         alone would pass on a reload, which is what used to happen.
         """
-        if not self.SUPPORTS_REGROUP:
-            self.skipTest("classic layout reloads for structural position changes")
         sample = self._annotated_sample()
         asset_id, program = self._a_position(sample)
         mocked_fetch.return_value = sample
@@ -841,8 +828,6 @@ class LiveRefreshTest(FunctionalTest):
         and the log names it once. The event is attached to the one block that
         carried the change, so later polls do not repeat it.
         """
-        if not self.SUPPORTS_REGROUP:
-            self.skipTest("classic reloads for a new position rather than regrouping")
         sample = self._annotated_sample()
         asset_id, _program = self._a_position(sample)
         mocked_fetch.return_value = sample
@@ -1124,8 +1109,6 @@ class LiveRefreshTest(FunctionalTest):
     ):
         """**Below the charts at every width**, sharing their left edge, even on a
         screen wide enough for two columns."""
-        if not self.HAS_CHARTS:
-            self.skipTest("this layout has no charts panel to sit below")
         mocked_fetch.return_value = self.sample
         mocked_status.return_value = {}
         mocked_capabilities.return_value = {"permission": ASASTATSER}
@@ -1714,9 +1697,14 @@ class LiveRefreshClassicTest(LiveRefreshTest):
     """
 
     POSITION_VALUE_PREFIX = "ppv-"
-    SUPPORTS_REGROUP = False
     HAS_CHARTS = False
     LOG_HOME = "livelog-section"
+
+    # Dynamic layout only: classic reloads for a new position and has no charts
+    # panel. None keeps an inherited test from being collected.
+    test_a_new_position_arrives_without_reloading_the_page = None
+    test_a_position_opened_lands_in_the_live_log_without_reloading = None
+    test_the_live_log_sits_below_the_charts_on_a_wide_screen = None
 
     def sign_in(self, live_refresh=True, permission=ASASTATSER):
         """Log a reader in on the classic layout rather than the dynamic one."""
