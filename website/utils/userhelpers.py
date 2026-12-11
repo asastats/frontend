@@ -171,7 +171,7 @@ def is_system_reserved_url_path(url_path):
 
     excluded = []
     for pattern in [
-        str(url.pattern).rstrip("$").rstrip("/").lstrip("^")
+        str(url.pattern).rstrip("$").rstrip("/").lstrip("^").replace("\\", "")
         for url in config.urls.urlpatterns + core.urls.urlpatterns
     ]:
         segment = pattern.split("/")[0]

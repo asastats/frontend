@@ -33,6 +33,7 @@ from utils.constants.core import (
 )
 from walletauth.account_resolution import AmbiguousWalletAddress
 from walletauth.models import WalletLoginNonce
+from walletauth.payload import request_payload
 from walletauth.throttling import WalletLoginRateThrottle
 from walletauth.verifiers import VERIFIERS, NotSupported
 
@@ -112,7 +113,7 @@ def _safe_next(request):
     :return: a safe local redirect target, or None
     :rtype: str | None
     """
-    target = (request.data.get("next") or "").strip()
+    target = (request_payload(request).get("next") or "").strip()
     if target and url_has_allowed_host_and_scheme(
         target,
         allowed_hosts={request.get_host()},
@@ -141,8 +142,9 @@ class WalletLoginNonceAPIView(APIView):
         :return: JSON ``{nonce, prefix, network}``
         :rtype: rest_framework.response.Response
         """
-        address = (request.data.get("address") or "").strip()
-        chain = request.data.get("chain", "algorand")
+        payload = request_payload(request)
+        address = (payload.get("address") or "").strip()
+        chain = payload.get("chain", "algorand")
         if chain not in VERIFIERS:
             return Response(
                 {"success": False, "error": gettext("Unsupported chain")}, status=400
@@ -160,7 +162,7 @@ class WalletLoginNonceAPIView(APIView):
         if chain == "evm":
             address = address.lower()
 
-        binding = request.data.get("binding") or ""
+        binding = payload.get("binding") or ""
         if binding and not (isinstance(binding, str) and BINDING_RE.match(binding)):
             return Response(
                 {"success": False, "error": gettext("Invalid binding")}, status=400
@@ -208,8 +210,9 @@ class WalletLoginVerifyAPIView(APIView):
         :return: JSON ``{success, redirect_url}`` or an error
         :rtype: rest_framework.response.Response
         """
-        chain = request.data.get("chain", "algorand")
-        nonce_str = request.data.get("nonce")
+        payload = request_payload(request)
+        chain = payload.get("chain", "algorand")
+        nonce_str = payload.get("nonce")
         if not nonce_str:
             return Response(
                 {"success": False, "error": gettext("Missing nonce")}, status=400
@@ -225,7 +228,7 @@ class WalletLoginVerifyAPIView(APIView):
             proven = verifier.recover(
                 nonce=nonce_str,
                 prefix=WALLET_CONNECT_NONCE_PREFIX,
-                payload=request.data,
+                payload=payload,
             )
         except NotSupported:
             return Response(
@@ -253,7 +256,7 @@ class WalletLoginVerifyAPIView(APIView):
                 {"success": False, "error": gettext("Invalid or used nonce")}, status=400
             )
         # A proof without the page's secret is refused, and the nonce kept for it.
-        binding = request.data.get("binding")
+        binding = payload.get("binding")
         if nonce_obj.binding and not (
             isinstance(binding, str)
             and compare_digest(nonce_obj.binding, _binding_hash(binding))

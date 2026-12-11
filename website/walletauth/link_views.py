@@ -29,6 +29,7 @@ from walletauth.linking import (
 )
 from walletauth.login_views import is_valid_chain_address
 from walletauth.models import WalletNonce
+from walletauth.payload import request_payload
 from walletauth.throttling import WalletAuthRateThrottle
 from walletauth.verifiers import AUTH_METHOD_BY_CHAIN, VERIFIERS, NotSupported
 
@@ -101,8 +102,9 @@ class WalletLinkNonceAPIView(APIView):
         :return: JSON ``{"nonce": str, "prefix": str}``
         :rtype: rest_framework.response.Response
         """
-        address = (request.data.get("address") or "").strip()
-        chain = request.data.get("chain", "evm")
+        payload = request_payload(request)
+        address = (payload.get("address") or "").strip()
+        chain = payload.get("chain", "evm")
 
         if chain not in LINKABLE_CHAINS:
             return Response(
@@ -152,8 +154,9 @@ class WalletLinkVerifyAPIView(APIView):
         :return: JSON ``{success, redirect_url, permission_pending}`` or an error
         :rtype: rest_framework.response.Response
         """
-        chain = request.data.get("chain", "evm")
-        nonce_str = request.data.get("nonce")
+        payload = request_payload(request)
+        chain = payload.get("chain", "evm")
+        nonce_str = payload.get("nonce")
 
         if not nonce_str:
             return Response(
@@ -174,7 +177,7 @@ class WalletLinkVerifyAPIView(APIView):
             proven = verifier.recover(
                 nonce=nonce_str,
                 prefix=WALLET_CONNECT_NONCE_PREFIX,
-                payload=request.data,
+                payload=payload,
             )
         except NotSupported as exc:
             return Response({"success": False, "error": str(exc)}, status=400)

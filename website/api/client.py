@@ -5,7 +5,8 @@ deployment's credential (``ASASTATS_API_KEY``). This is the only seam between th
 open app and the proprietary engine.
 """
 
-from urllib.parse import quote
+import re
+from urllib.parse import quote, unquote
 
 import requests
 from django.conf import settings
@@ -51,6 +52,10 @@ def _request(method, path, **kwargs):
             f"backend path must start with '/', got {path!r} - it is joined to "
             f"{settings.ASASTATS_API_URL!r} by concatenation"
         )
+
+    # A value from a URL must not climb to another endpoint; see docs/logbook.md.
+    if any(part in (".", "..") for part in re.split(r"[/\\?#]", unquote(path))):
+        raise BackendError(f"backend path must not have dot segments, got {path!r}")
 
     # **A backend that cannot be reached is a `BackendError` like any other.**
     # A transport failure came out of `requests` as its own exception and went

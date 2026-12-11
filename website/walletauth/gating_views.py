@@ -11,7 +11,9 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from utils.helpers import is_storable_text
 from walletauth.gating import linked_addresses_for_user
+from walletauth.payload import request_payload
 
 
 class SwapGateAPIView(APIView):
@@ -33,11 +35,12 @@ class SwapGateAPIView(APIView):
         :return: JSON ``{"linked": [...]}`` (sorted subset that is connected)
         :rtype: rest_framework.response.Response
         """
-        addresses = request.data.get("addresses")
+        payload = request_payload(request)
+        addresses = payload.get("addresses")
         if addresses is None:
-            single = request.data.get("address")
+            single = payload.get("address")
             addresses = [single] if single else []
-        if not isinstance(addresses, list):
+        if not isinstance(addresses, list) or not all(map(is_storable_text, addresses)):
             return Response(
                 {
                     "success": False,

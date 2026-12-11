@@ -30,6 +30,7 @@ from permissiondapp.dapp.helpers import (
     environment_variables,
 )
 from permissiondapp.dapp.network import fetch_subscriptions_for_address
+from utils.constants.core import ALGOD_EXCEPTIONS
 
 
 def _mainnet_algod_client():
@@ -132,7 +133,7 @@ class PermissionDappProvider(PermissionProvider):
             values = _deserialized_box_value(
                 _mainnet_algod_client(), PERMISSION_APP_ID, box_name
             )
-        except AlgodHTTPError:
+        except ALGOD_EXCEPTIONS:  # an unreachable node must not block signing in
             return None
 
         return tuple(values[:2]) if values is not None else (0, 0)

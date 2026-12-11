@@ -2,7 +2,8 @@
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, render
+from django.http import HttpResponseRedirect
+from django.shortcuts import render
 from django.utils import translation
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
@@ -63,7 +64,7 @@ def choose(request):
     :return: :class:`django.http.HttpResponse`
     """
     form = LanguageForm(request.POST)
-    response = redirect(safe_next(request, request.POST.get("next", "")))
+    response = HttpResponseRedirect(safe_next(request, request.POST.get("next", "")))
     if form.is_valid():
         save_language(request, response, form.cleaned_data["language"])
     return response
@@ -93,5 +94,5 @@ def report(request):
         saved.page = safe_next(request, saved.page)
         saved.save()
         messages.success(request, _("Thank you. The report was sent."))
-        return redirect(saved.page)
+        return HttpResponseRedirect(saved.page)
     return render(request, "languages/report.html", {"form": form})

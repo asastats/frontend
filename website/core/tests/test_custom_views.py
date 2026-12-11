@@ -1330,7 +1330,7 @@ class TestExportDownload(BaseView):
         mocked_export.assert_not_called()
 
     def test_core_views_export_download_for_backend_error(self):
-        url_value = "foobar"
+        url_value = TEST_ADDRESS
         self.request.GET = {"report": f"foo_bar_{url_value}"}
         with mock.patch(
             "core.views.download_export", side_effect=BackendError("")
@@ -1341,7 +1341,7 @@ class TestExportDownload(BaseView):
         mocked_export.assert_called_once_with(url_value)
 
     def test_core_views_export_download_for_zip_found(self, mocker):
-        url_value = "foobar"
+        url_value = TEST_ADDRESS
         self.request.GET = {
             "report": f"foo_bar_{url_value}",
             "tax_report": "tax_report",
@@ -1355,8 +1355,28 @@ class TestExportDownload(BaseView):
         ):
             response = export_download(self.request)
             assert response == mocked_response.return_value
-            mocked_export.assert_called_once_with("foobar")
+            mocked_export.assert_called_once_with(url_value)
         mocked_response.assert_called_once_with(content, content_type="application/zip")
+
+    @pytest.mark.parametrize(
+        "value", ["../internal/accounts/x?z=", "foobar", "A" * 39 + "/", "A" * 40 + "\n"]
+    )
+    def test_core_views_export_download_never_passes_a_path_to_the_engine(
+        self, mocker, value
+    ):
+        self.request.GET = {"report": f"foo_bar_{value}"}
+        mocked_export = mocker.patch("core.views.download_export")
+        assert export_download(self.request).url == "/"
+        mocked_export.assert_not_called()
+
+    def test_core_views_export_download_refuses_a_private_bundle(self, mocker):
+        self.request.GET = {"report": "foo_bar_" + "A" * 40}
+        mocker.patch("core.views.check_bundle_addresses", return_value="A B")
+        mocker.patch("core.views.may_view_bundle", return_value=False)
+        refused = mocker.patch("core.views._bundle_not_viewable")
+        mocked_export = mocker.patch("core.views.download_export")
+        assert export_download(self.request) == refused.return_value
+        mocked_export.assert_not_called()
 
 
 # # USERS

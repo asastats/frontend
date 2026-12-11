@@ -157,6 +157,21 @@ class TestApiClientFunctions:
 
         assert len(str(raised.value)) < 300
 
+    @pytest.mark.parametrize(
+        "path",
+        [
+            "/api/v2/exports/../internal/accounts/X",
+            "/api/v2/exports/%2e%2e/internal/accounts/X",
+            "/api/v2/exports/..\\internal",
+            "/api/v2/exports/./X",
+        ],
+    )
+    def test_api_client_request_refuses_dot_segments(self, mocker, path):
+        sent = mocker.patch("api.client.requests.request")
+        with pytest.raises(BackendError):
+            _request("GET", path)
+        sent.assert_not_called()
+
     def test_api_client_request_refuses_a_relative_path(self, mocker):
         """A path without a leading slash is refused before it is sent.
 

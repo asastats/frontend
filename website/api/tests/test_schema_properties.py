@@ -88,8 +88,8 @@ def _checked_address(entry, raise_error=False):
     :type raise_error: Boolean
     :return: str
     """
-    if entry.lower().endswith(".algo"):
-        return ADDRESS
+    if entry.lower().endswith(".algo") and len(entry) % 2:
+        return ADDRESS  # the names of even length are the unregistered ones
     if is_valid_address(entry):
         return entry
     if raise_error:

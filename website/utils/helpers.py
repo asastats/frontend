@@ -28,7 +28,9 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from nameservice.main import check_name
 from utils.cache import cached_bundle, cupdate_bundle
 from utils.clients import algod_instance, redis_instance
+from utils.constants.apiv2 import VALUE_UNAVAILABLE_TEXT
 from utils.constants.core import (
+    ALGOD_EXCEPTIONS,
     ASASTATS_SLOGANS,
     BANNERS,
     DEFAULT_SLEEP_INTERVAL,
@@ -58,13 +60,36 @@ def base64_to_utf(base64_message):
         return ""
 
 
+def is_storable_text(value):
+    """Return whether `value` is text the database can look up.
+
+    :param value: value as sent
+    :type value: object
+    :return: Boolean
+    """
+    if not isinstance(value, str) or "\x00" in value:
+        return False
+
+    try:
+        value.encode()
+    except UnicodeEncodeError:  # a lone surrogate, valid in JSON
+        return False
+
+    return True
+
+
+class NameServiceUnavailable(ValidationError):
+    """The Algorand node did not answer, so a name can't be resolved."""
+
+
 def check_algorand_address(entry, raise_error=False):
     """Check for `entry` validity and return provided entry/address
 
     or nameservice addresses if it's a name.
 
     Return empty string if it's not a valid Algorand address.
-    Raise ValidationError for an invalid address if provided `raise_error` is True.
+    Raise ValidationError for an invalid address if provided `raise_error` is True,
+    and NameServiceUnavailable whenever the Algorand node doesn't answer.
 
     :param address: Algorand address or nameservice name
     :type address: str
@@ -78,7 +103,11 @@ def check_algorand_address(entry, raise_error=False):
     :type valid_address: Boolean
     :return: str
     """
-    addresses = check_name(entry, algod_instance())
+    try:
+        addresses = check_name(entry, algod_instance())
+    except ALGOD_EXCEPTIONS as error:
+        raise NameServiceUnavailable(VALUE_UNAVAILABLE_TEXT) from error
+
     for _address in addresses.split(" "):
         valid_address = is_valid_address(_address)
         if not valid_address and raise_error:

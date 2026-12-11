@@ -14,6 +14,9 @@ from django.core.exceptions import ValidationError
 from django.shortcuts import redirect
 from rest_framework.exceptions import ValidationError as ApiValidationError
 
+from core.helpers import may_view_bundle
+from utils.constants.core import MAX_BUNDLE_SIZE
+from utils.constants.users import BUNDLE_NOT_VIEWABLE_ERROR
 from widgethost.manifest import can_access
 from widgets.views import BaseUserPassesTestMixin
 
@@ -29,7 +32,7 @@ class WidgetAccessMixin(BaseUserPassesTestMixin):
     """
 
     manifest = None
-    #: The URL value's validation error, set when `test_func` rejected it.
+    #: Why the URL value was rejected: invalid, or a bundle only its owner may open.
     invalid_path = None
 
     def get_test_func(self):
@@ -44,13 +47,21 @@ class WidgetAccessMixin(BaseUserPassesTestMixin):
 
         def checked():
             try:
-                return test_func()
+                allowed = test_func()
 
             except (ValidationError, ApiValidationError) as error:
                 # the URL helpers raise DRF's; Django's carries `messages`
                 details = getattr(error, "messages", None) or error.detail
                 self.invalid_path = str(details[0] if isinstance(details, list) else details)
                 return False
+
+            if allowed and not may_view_bundle(
+                self.request.user, getattr(self, "addresses", None) or ""
+            ):
+                self.invalid_path = BUNDLE_NOT_VIEWABLE_ERROR.format(MAX_BUNDLE_SIZE)
+                return False
+
+            return allowed
 
         return checked
 

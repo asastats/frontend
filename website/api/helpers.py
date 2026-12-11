@@ -4,6 +4,8 @@ from algosdk.constants import ADDRESS_LEN
 from algosdk.encoding import is_valid_address
 from django.utils.text import slugify
 from django.utils.translation import gettext
+from django.core.exceptions import ValidationError as DjangoValidationError
+from rest_framework.exceptions import APIException
 from rest_framework.serializers import ValidationError
 
 import api.serializers
@@ -13,9 +15,11 @@ from utils.constants.apiv2 import (
     INVALID_INPUT_TEXT,
     INVALID_NFD_NAME_TEXT,
     INVALID_RAW_TEXT,
+    VALUE_UNAVAILABLE_TEXT,
 )
 from utils.constants.core import INVALID_ADDRESS_TEXT, INVALID_BUNDLE_TEXT
 from utils.helpers import (
+    NameServiceUnavailable,
     check_algorand_address,
     check_bundle_addresses,
     create_bundle,
@@ -72,6 +76,7 @@ def convert_items_values_to_usd(items, pricealgo, process_keys=["value"]):
             **{
                 key: _convert_algo_value_to_usd(item.get(key, 0), pricealgo)
                 for key in process_keys
+                if key == "value" or key in item  # only `value` defaults to 0
             },
         }
         for item in items
@@ -101,6 +106,37 @@ def convert_nftcollections_values_to_usd(nftcollections, pricealgo):
     ]
 
 
+def _convert_linked_values_to_usd(linked, pricealgo):
+    """Return linked data with the values in ALGO converted to USD.
+
+    A value whose `info` names its unit ("USD/LFTY0046", "ALGO") stays in it.
+
+    :param linked: serialized linked data of a program
+    :type linked: list
+    :param pricealgo: ALGO price in USDC
+    :type pricealgo: str
+    :return: list
+    """
+    return [
+        (
+            {**item, "value": _convert_algo_value_to_usd(item["value"], pricealgo)}
+            if "value" in item and not _names_unit(item.get("info") or "")
+            else item
+        )
+        for item in linked
+    ]
+
+
+def _names_unit(info):
+    """Return whether linked data's `info` is the unit of its value.
+
+    :param info: linked data's additional information
+    :type info: str
+    :return: Boolean
+    """
+    return info == "ALGO" or info.startswith("USD/")
+
+
 def _convert_programs_values_to_usd(programs, pricealgo):
     """Return serialized account's NFT items with all the values converted to USD.
 
@@ -115,7 +151,7 @@ def _convert_programs_values_to_usd(programs, pricealgo):
             **program,
             "value": _convert_algo_value_to_usd(program.get("value", 0), pricealgo),
             **(
-                {"linked": convert_items_values_to_usd(program.get("linked"), pricealgo)}
+                {"linked": _convert_linked_values_to_usd(program.get("linked"), pricealgo)}
                 if program.get("linked")
                 else {}
             ),
@@ -347,6 +383,30 @@ def extract_asaitems_headers(asaitems):
     ]
 
 
+def _asaitems_with_programs(asaitems, chosen):
+    """Return ASA items reduced to the programs `chosen` keeps, valued by them.
+
+    :param asaitems: serialized evaluated account's ASA items collection
+    :type asaitems: list
+    :param chosen: returns the programs to keep from a collection of them
+    :type chosen: callable
+    :return: list
+    """
+    reduced = []
+    for asaitem in asaitems:
+        programs = chosen(asaitem.get("programs"))
+        if programs:
+            value = sum(float(program.get("value") or 0) for program in programs)
+            reduced.append(
+                {
+                    "value": "{0:.6f}".format(value),
+                    "asset": {**asaitem.get("asset")},
+                    "programs": programs,
+                }
+            )
+    return reduced
+
+
 def extract_asaitems_program(program, asaitems):
     """Return only ASA item programs defined by `program` slug.
 
@@ -356,21 +416,12 @@ def extract_asaitems_program(program, asaitems):
     :type asaitems: dict
     :return: list
     """
-    return [
-        item
-        for item in (
-            {
-                **{"asset": {**asaitem.get("asset")}},
-                **{
-                    "programs": _filter_programs_by_program(
-                        program, asaitem.get("programs")
-                    )
-                },
-            }
-            for asaitem in asaitems
-        )
-        if program and len(item.get("programs"))
-    ]
+    if not program:
+        return []
+
+    return _asaitems_with_programs(
+        asaitems, lambda programs: _filter_programs_by_program(program, programs)
+    )
 
 
 def extract_asaitems_provider(provider, asaitems):
@@ -382,21 +433,12 @@ def extract_asaitems_provider(provider, asaitems):
     :type asaitems: dict
     :return: list
     """
-    return [
-        item
-        for item in (
-            {
-                **{"asset": {**asaitem.get("asset")}},
-                **{
-                    "programs": _filter_programs_by_provider(
-                        provider, asaitem.get("programs")
-                    )
-                },
-            }
-            for asaitem in asaitems
-        )
-        if provider and len(item.get("programs"))
-    ]
+    if not provider:
+        return []
+
+    return _asaitems_with_programs(
+        asaitems, lambda programs: _filter_programs_by_provider(provider, programs)
+    )
 
 
 def extract_asaitems_program_type(program_type, asaitems):
@@ -408,21 +450,12 @@ def extract_asaitems_program_type(program_type, asaitems):
     :type asaitems: dict
     :return: list
     """
-    return [
-        item
-        for item in (
-            {
-                **{"asset": {**asaitem.get("asset")}},
-                **{
-                    "programs": _filter_programs_by_type(
-                        program_type, asaitem.get("programs")
-                    )
-                },
-            }
-            for asaitem in asaitems
-        )
-        if program_type and len(item.get("programs"))
-    ]
+    if not program_type:
+        return []
+
+    return _asaitems_with_programs(
+        asaitems, lambda programs: _filter_programs_by_type(program_type, programs)
+    )
 
 
 def _filter_nfts_by_market(market, nfts):
@@ -816,6 +849,28 @@ def extract_top_account_items(serialized_data, limit):
     }
 
 
+class NamesUnavailable(APIException):
+    """503: the Algorand node did not answer, so a name can't be resolved."""
+
+    status_code = 503
+    default_detail = VALUE_UNAVAILABLE_TEXT
+
+
+def _resolved_address(entry):
+    """Return the address(es) `entry` stands for, refusing it in the API's terms.
+
+    :param entry: Algorand address or .algo name
+    :type entry: str
+    :return: str
+    """
+    try:
+        return check_algorand_address(entry, raise_error=True)
+    except NameServiceUnavailable as error:
+        raise NamesUnavailable() from error
+    except DjangoValidationError as error:  # DRF would answer it with a 500
+        raise ValidationError(error.messages) from error
+
+
 def validate_address(value):
     """Raise ValidationError if value isn't a valid public Algorand address.
 
@@ -870,7 +925,7 @@ def validate_nfd_name(nfd_name):
     if not nfd_name:
         raise ValidationError(INVALID_NFD_NAME_TEXT)
 
-    addresses = check_algorand_address(nfd_name, raise_error=True)
+    addresses = _resolved_address(nfd_name)
     if not addresses:
         raise ValidationError(INVALID_NFD_NAME_TEXT)
 
@@ -921,9 +976,13 @@ def validate_raw_addresses(raw):
         raise ValidationError(INVALID_RAW_TEXT) from error
 
     if len(raw) == ADDRESS_LEN:
-        return check_algorand_address(raw, raise_error=True)
+        return _resolved_address(raw)
 
-    collection = _normalize_collection(_parse_bundle(raw))
+    try:
+        collection = _normalize_collection(_parse_bundle(raw))
+    except NameServiceUnavailable as error:
+        raise NamesUnavailable() from error
+
     if not collection:
         raise ValidationError(INVALID_RAW_TEXT)
 

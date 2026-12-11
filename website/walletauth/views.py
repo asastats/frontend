@@ -23,6 +23,7 @@ from core.appclient import supported_wallets
 from utils.constants.core import WALLET_CONNECT_NONCE_PREFIX
 from walletauth.linking import AddressAlreadyLinked, sync_primary_linked
 from walletauth.models import WalletNonce
+from walletauth.payload import request_payload
 from walletauth.throttling import WalletAuthRateThrottle
 from walletauth.verifiers import AUTH_METHOD_BY_CHAIN, VERIFIERS, NotSupported
 
@@ -69,8 +70,9 @@ class WalletNonceAPIView(APIView):
         :return: JSON ``{"nonce": str, "prefix": str}``
         :rtype: :class:`rest_framework.response.Response`
         """
-        address = (request.data.get("address") or "").strip()
-        chain = request.data.get("chain", "algorand")
+        payload = request_payload(request)
+        address = (payload.get("address") or "").strip()
+        chain = payload.get("chain", "algorand")
 
         if not is_valid_address(address):
             return Response({"error": gettext("Invalid or missing address")}, status=400)
@@ -131,8 +133,9 @@ class WalletVerifyAPIView(APIView):
         """
         profile = request.user.profile
         address = profile.address
-        nonce_str = request.data.get("nonce")
-        chain = request.data.get("chain", "algorand")
+        payload = request_payload(request)
+        nonce_str = payload.get("nonce")
+        chain = payload.get("chain", "algorand")
 
         if not address or not is_valid_address(address):
             return Response(
@@ -173,7 +176,7 @@ class WalletVerifyAPIView(APIView):
                 address=address,
                 nonce=nonce_str,
                 prefix=WALLET_CONNECT_NONCE_PREFIX,
-                payload=request.data,
+                payload=payload,
             )
         except NotSupported as exc:
             return Response({"success": False, "error": str(exc)}, status=400)

@@ -40,7 +40,7 @@ def clean_choices(data):
     ids = []
     for value in hidden:
         text = str(value)
-        if isinstance(value, bool) or not text.isdigit() or len(text) > 20:
+        if isinstance(value, bool) or not text.isdecimal() or len(text) > 20:
             raise ValueError("hidden id")
         if text not in ids:
             ids.append(text)

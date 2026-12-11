@@ -1,5 +1,7 @@
 """Module containing core app's URL configurations."""
 
+import re
+
 from django.conf import settings
 from django.urls import path, re_path
 
@@ -33,7 +35,9 @@ from utils.constants.users import BUNDLENAME_REGEX
 urlpatterns = [
     # bots' pages
     re_path(
-        r"^(?P<filename>(robots.txt|{}))$".format(settings.GOOGLE_OWNERSHIP_FILE),
+        r"^(?P<filename>(robots\.txt|{}))$".format(
+            re.escape(settings.GOOGLE_OWNERSHIP_FILE)
+        ),
         core_views.index_file,
         name="index_file",
     ),
@@ -52,16 +56,16 @@ urlpatterns = [
         name="html_file",
     ),
     re_path(
-        rf"^(?P<suffix>({ settings.WEBSITE_SHORT_NAME }.png|"
-        rf"{ settings.WEBSITE_SHORT_NAME }-icon.png"
-        "|logo.png|logo.svg|logo400.png|whitepaper.pdf"
-        "|transparency-report-202[1-6]-(?:1[012]|0?[1-9]).pdf))$",
+        rf"^(?P<suffix>({ re.escape(settings.WEBSITE_SHORT_NAME) }\.png|"
+        rf"{ re.escape(settings.WEBSITE_SHORT_NAME) }-icon\.png"
+        r"|logo\.png|logo\.svg|logo400\.png|whitepaper\.pdf"
+        r"|transparency-report-202[1-6]-(?:1[012]|0?[1-9])\.pdf))$",
         core_views.assets_file,
         name="assets_file",
     ),
     # serve social icons for use in emails
     re_path(
-        r"^(?P<suffix>(discord24.png|twitter24.png|reddit24.png|github24.png))$",
+        r"^(?P<suffix>(discord24\.png|twitter24\.png|reddit24\.png|github24\.png))$",
         core_views.social_icons,
         name="social_icons",
     ),
@@ -148,22 +152,22 @@ urlpatterns = [
         name="custom_address1",
     ),
     re_path(
-        r"^swap-entry/(\w{40}|\w{58})/$",
+        r"^swap-entry/([0-9A-Za-z]{40}|[0-9A-Za-z]{58})/$",
         core_views.SwapEntryView.as_view(),
         name="swap_entry",
     ),
     re_path(
-        r"^nft-collection/(\w{40}|\w{58})/$",
+        r"^nft-collection/([0-9A-Za-z]{40}|[0-9A-Za-z]{58})/$",
         core_views.NftCollectionItemsView.as_view(),
         name="nft_collection_items",
     ),
     re_path(
-        r"^nft-search/(\w{40}|\w{58})/$",
+        r"^nft-search/([0-9A-Za-z]{40}|[0-9A-Za-z]{58})/$",
         core_views.NftSearchIndexView.as_view(),
         name="nft_search_index",
     ),
     re_path(
-        r"^swap/(\w{40}|\w{58})/(\d+)/$",
+        r"^swap/([0-9A-Za-z]{40}|[0-9A-Za-z]{58})/(\d+)/$",
         core_views.SwapSourceRedirectView.as_view(),
         name="swap_source",
     ),

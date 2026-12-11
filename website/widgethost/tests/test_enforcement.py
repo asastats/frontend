@@ -64,9 +64,22 @@ class TestWidgethostEnforcementInvalidPath:
 
     def test_widgethost_enforcement_test_func_passes_through(self, mocker):
         mixin = WidgetAccessMixin()
+        mixin.request = mocker.MagicMock()
         mixin.test_func = mocker.MagicMock(return_value=True)
         assert mixin.get_test_func()() is True
         assert mixin.invalid_path is None
+
+    def test_widgethost_enforcement_test_func_refuses_anothers_private_bundle(
+        self, mocker
+    ):
+        mixin = WidgetAccessMixin()
+        mixin.request = mocker.MagicMock()
+        mixin.addresses = "A B C D E F"
+        mixin.test_func = mocker.MagicMock(return_value=True)
+        may = mocker.patch("widgethost.enforcement.may_view_bundle", return_value=False)
+        assert mixin.get_test_func()() is False
+        may.assert_called_once_with(mixin.request.user, "A B C D E F")
+        assert "5" in mixin.invalid_path
 
     def test_widgethost_enforcement_handle_no_permission_for_invalid_path(self, mocker):
         mixin = WidgetAccessMixin()

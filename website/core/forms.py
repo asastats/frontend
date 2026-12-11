@@ -274,6 +274,9 @@ class BaseBundleNameForm(ModelForm):
         :return: dict
         """
         super().clean()
+        if "addresses" not in self.cleaned_data:  # the field has its own error
+            return self.cleaned_data
+
         self.cleaned_data["addresses"] = addresses_from_raw(
             self.cleaned_data["addresses"],
             max_bundle_size=self.instance.profile.bundle_size_limit(self.instance),
@@ -372,13 +375,18 @@ class ProfileInlineForm(BaseInlineFormSet):
 
         :return: list
         """
-        if self.cleaned_data[0]["address"]:
-            address = check_algorand_address(self.cleaned_data[0]["address"])
+        try:
+            cleaned = self.cleaned_data
+        except AttributeError:  # Django's answer when a form is invalid
+            return None
+
+        if cleaned and cleaned[0].get("address"):
+            address = check_algorand_address(cleaned[0]["address"])
             if not address:
                 self.forms[0].add_error("address", INVALID_ADDRESS_TEXT)
                 raise ValidationError(INVALID_ADDRESS_TEXT)
 
-        return self.cleaned_data
+        return cleaned
 
 
 ProfileFormSet = inlineformset_factory(

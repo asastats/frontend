@@ -9421,3 +9421,93 @@ which the URL never does.
 `BackendError` was not caught there, so an engine that was down, failing or refusing made every account endpoint a 500.
 Now it is 503 with a logged error, as on the price and asset endpoints. The engine's own 400 and 404 are passed on when
 they carry a text; any other refusal (a bad deployment key, say) is ours, not the caller's, so it is 503 too.
+
+## website/config/tests/test_malformed_requests.py — no route crashes on a malformed request (2026-12-10)
+
+Walks every URL pattern, widgets included, makes up to two paths per pattern with Hypothesis (the same ones each run)
+and sends each a malformed GET and a dozen malformed POSTs, signed in at the highest tier. The engine, the node, Redis
+and every other service are stubbed as down. Any 5xx except 502 and 503 fails. About 200 routes, under 15 seconds.
+
+- `ENGINE_PAGES` may answer 500 for `BackendError`: the page is the engine's answer, so it gets the site's error page.
+- The user's address is linked, not authorized: an authorized profile page answers 500 by design with the node down.
+- allauth's provider pages are left out; they ask the provider first.
+- Schemathesis stays the test of the published API; this one is for everything else.
+
+What it found, all 500 before:
+
+- Wallet endpoints (`walletauth/payload.py`): a body that isn't an object, a field that isn't text, a NUL character.
+- `.algo` pages and bundle forms with the node down (`NameServiceUnavailable`): the pages now go to the index with a
+  message, forms show the error.
+- **Signing in** with an authorized address while the node is unreachable. `votes_and_permission` caught only
+  `AlgodHTTPError`; it now takes all `ALGOD_EXCEPTIONS` and leaves the stored permission alone.
+- `/profile/authorize/check/` with the indexer down; now the usual "not found" message.
+- `/profile/` and `/profile/add-bundle` with fields missing or an address over 58 characters; a NUL in a server key's
+  name.
+- `/language/` with a `next` that isn't a path: `redirect()` read it as a view name. Same in the translation report.
+- `/swap-entry/`, `/swap/`, `/nft-collection/`, `/nft-search/` with non-ASCII letters (`\w` matches them); unescaped
+  dots in the file patterns. `is_system_reserved_url_path` reads the patterns as text, so it drops the backslashes.
+- Widgets: see their logbook.
+
+## website/api/tests/test_account_agreement.py — account answers agree (2026-12-10)
+
+The same account by address, bundle and .algo name must give the same answer, each sub-route the same part of it, and
+each filter a part of the unfiltered one. Only the engine, Redis and the name lookup are stubbed. It found:
+
+- An unregistered .algo name, or an invalid 58-character address in a POST, was a 500: `check_algorand_address` raises
+  Django's `ValidationError`, which DRF doesn't handle. Now 400, and 503 when the node is down. Schemathesis missed it
+  because its stub resolved every name; half of them are unregistered now.
+- `nfts/` and `nfts/<id>/` with `usd` or `fiat` converted `value` but left `price` in ALGO, while `nftcollections/`
+  converted both. Both do now.
+
+Known differences, left as they are: a filter (`provider`, `program`, `type`) drops `value`, so with `usd` it reads
+"0.000000"; `limit=0` is everything on a sub-route and nothing on the account; linked values already in USD are
+multiplied by the ALGO price; trimming the account drops ties at the boundary.
+
+## website/api/helpers.py — values of filtered items and of linked data (2026-12-10)
+
+Two of the four "known differences" in the entry above are fixed, by the user's decision.
+
+- An item under `provider`, `program` or `type` now has `value`: the sum of the programs listed, in the currency asked
+  for. It had none, and "0.000000" with `usd` or `fiat`. `amount` and `price` are still left out.
+- A linked value whose `info` names its unit ("USD/LFTY0046" of Lofty and ANote, "ALGO" of Downbad offers) is no longer
+  converted: it was multiplied by the ALGO price under an unchanged label. Every other linked value is in ALGO and is
+  converted. A linked entry without a value no longer gets "0.000000".
+
+Seen, left: an ASA's `price` stays in ALGO with `usd` or `fiat`, as its schema says.
+
+## website/core/views.py export_download, api/client.py — a visitor could reach any engine address (2026-12-10)
+
+**Security.** `/export/download/?report=a_b_<value>` put `<value>` unchecked into
+`/api/v2/exports/<value>/download/`, sent with our deployment key, and returned the answer as a file. No sign-in was
+needed. `report=a_b_../internal/accounts/X?z=` fetched `/api/v2/internal/accounts/X`, since requests resolves `..` and
+`?` cuts off the rest. Confirmed against a local stub, never a real server. GET only.
+
+Now the value must be 40 or 58 ASCII letters and digits, and `_request` refuses any path with dot segments, so the next
+such caller fails closed. A download of a private bundle also passes `may_view_bundle`, as the export page does since
+2026-10-03; this route had been missed.
+
+## website/config/tests/test_route_access.py — who may open each route (2026-12-10)
+
+Every route is tried signed out, signed in, and at each tier. `LOWEST` and `MIXED` state the lowest reader each admits;
+anything not listed must be public, so a new gated route fails until it is listed. Also: API routes refuse a missing,
+wrong, revoked or too-low-tier key; a stranger neither sees nor changes another account's alert rules, devices, keys,
+bundle names, linked addresses or P&L; and a private bundle is shown only where `OPEN_WIDGETS` says.
+
+`OPEN_WIDGETS` records, not endorses, the choice of 2026-10-03 to leave widgets to their tier bands: five of the seven
+have no band, so any signed-in reader with a private bundle's hash sees its addresses there. Awaiting the user.
+
+`test_malformed_requests.py` now has Redis resolve every bundle. Before, its made-up bundles were unknown and most widget
+routes refused them at the door. `isdigit()` before `int()` let `²` through (a 500) in the watchlist, idle farms,
+display choices and alerts; now `isdecimal()` with a length limit.
+
+## website/integration_tests/test_api_schema_integration.py — real answers against the schema (2026-12-10)
+
+Today's engine, by address, bundle and .algo name, validated against the published schema, plus: the engine sends no
+field the schema lacks. The Schemathesis module stays on a captured payload, so it needs no engine.
+
+## website/widgethost/enforcement.py — widgets keep private bundles private (2026-12-10)
+
+Decided by the user's "proceed with how you think it's best": the rule of 2026-10-03 now covers the widgets, so
+`OPEN_WIDGETS` above is gone. `WidgetAccessMixin` refuses a bundle over `MAX_BUNDLE_SIZE` to anybody `may_view_bundle`
+refuses, with the bundle page's own message. It reads `self.addresses`, so a view must set that in its `test_func`;
+the private-bundle test finds one that doesn't.

@@ -15,6 +15,7 @@ from api.helpers import (
     _check_program_type,
     _check_provider_name,
     _convert_algo_value_to_usd,
+    _convert_linked_values_to_usd,
     _convert_programs_values_to_usd,
     _extract_account_markets,
     _extract_account_programs,
@@ -106,7 +107,7 @@ class TestApiHelpersUsdConversion:
     def test_api_helpers_convert_programs_values_to_usd_with_linked(self, mocker):
         mocker.patch("api.helpers._convert_algo_value_to_usd", return_value="9")
         mocked_items = mocker.patch(
-            "api.helpers.convert_items_values_to_usd", return_value=["L"]
+            "api.helpers._convert_linked_values_to_usd", return_value=["L"]
         )
         programs = [{"name": "p", "value": "2", "linked": ["x"]}]
         returned = _convert_programs_values_to_usd(programs, "1.5")
@@ -115,11 +116,27 @@ class TestApiHelpersUsdConversion:
 
     def test_api_helpers_convert_programs_values_to_usd_without_linked(self, mocker):
         mocker.patch("api.helpers._convert_algo_value_to_usd", return_value="9")
-        mocked_items = mocker.patch("api.helpers.convert_items_values_to_usd")
+        mocked_items = mocker.patch("api.helpers._convert_linked_values_to_usd")
         programs = [{"name": "p", "value": "2"}]
         returned = _convert_programs_values_to_usd(programs, "1.5")
         assert returned == [{"name": "p", "value": "9"}]
         mocked_items.assert_not_called()
+
+    # # _convert_linked_values_to_usd
+    @pytest.mark.parametrize(
+        "item,value",
+        [
+            ({"value": "2"}, "3.000000"),
+            ({"value": "2", "info": "eligible"}, "3.000000"),
+            ({"value": "2", "info": None}, "3.000000"),
+            ({"value": "2", "info": "USD/LFTY0046"}, "2"),
+            ({"value": "2", "info": "ALGO"}, "2"),
+            ({"text": "Source LP token"}, None),
+        ],
+    )
+    def test_api_helpers_convert_linked_values_to_usd(self, item, value):
+        returned = _convert_linked_values_to_usd([item], "1.5")
+        assert returned == [{**item, "value": value} if value else item]
 
     # # convert_account_values_to_usd
     def test_api_helpers_convert_account_values_to_usd_functionality(self, mocker):
@@ -515,12 +532,14 @@ class TestApiHelpersExtractAsa:
         assert isinstance(returned, list)
         assert returned == [
             {
+                "value": "0.000000",
                 "asset": {"id": 100, "links": []},
                 "programs": [
                     {"program": {"name": "foo2"}, "provider": {"name": "something"}},
                 ],
             },
             {
+                "value": "0.000000",
                 "asset": {"id": 200, "links": ["link3", "link4"]},
                 "programs": [
                     {"program": {"name": "foo5"}, "provider": {"name": "something"}},
@@ -600,12 +619,14 @@ class TestApiHelpersExtractAsa:
         assert isinstance(returned, list)
         assert returned == [
             {
+                "value": "0.000000",
                 "asset": {"id": 100, "links": []},
                 "programs": [
                     {"program": {"name": "foo2"}, "provider": {"name": "something"}},
                 ],
             },
             {
+                "value": "0.000000",
                 "asset": {"id": 200, "links": ["link3", "link4"]},
                 "programs": [
                     {"program": {"name": "foo5"}, "provider": {"name": "something"}},
@@ -685,12 +706,14 @@ class TestApiHelpersExtractAsa:
         assert isinstance(returned, list)
         assert returned == [
             {
+                "value": "0.000000",
                 "asset": {"id": 100, "links": []},
                 "programs": [
                     {"program": {"name": "foo2"}, "provider": {"name": "something"}},
                 ],
             },
             {
+                "value": "0.000000",
                 "asset": {"id": 200, "links": ["link3", "link4"]},
                 "programs": [
                     {"program": {"name": "foo5"}, "provider": {"name": "something"}},

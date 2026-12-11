@@ -239,7 +239,9 @@ class TestApMainFunctions:
         returned = filtered_nftitem(nft_id, serialized_data, query_params)
         assert returned == converted
         mocked_extract.assert_called_once_with(nft_id, nftcollections)
-        mocked_convert.assert_called_once_with([nftitem], pricealgo)
+        mocked_convert.assert_called_once_with(
+            [nftitem], pricealgo, process_keys=["value", "price"]
+        )
 
     def test_api_main_filtered_nftitem_functionality(self, mocker):
         nft_id = mocker.MagicMock()
@@ -541,6 +543,7 @@ class TestApMainFunctions:
                 {"value": "10.1"},
             ],
             pricealgo,
+            process_keys=["value", "price"],
         )
 
 

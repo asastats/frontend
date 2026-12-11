@@ -1,5 +1,7 @@
 """Testing module for core app synchronous url dispatcher module."""
 
+import re
+
 from django.conf import settings
 from django.contrib.messages import get_messages
 from django.test import TestCase
@@ -18,7 +20,9 @@ class TestCoreUrls:
 
     def test_core_urls_robots_and_ownership_files(self):
         url = self._url_from_pattern(
-            r"^(?P<filename>(robots.txt|{}))$".format(settings.GOOGLE_OWNERSHIP_FILE)
+            r"^(?P<filename>(robots\.txt|{}))$".format(
+                re.escape(settings.GOOGLE_OWNERSHIP_FILE)
+            )
         )
         assert isinstance(url, URLPattern)
         assert url.lookup_str == "core.views.index_file"
@@ -34,10 +38,10 @@ class TestCoreUrls:
 
     def test_core_urls_assets_files(self):
         url = self._url_from_pattern(
-            rf"^(?P<suffix>({settings.WEBSITE_SHORT_NAME}.png|"
-            rf"{settings.WEBSITE_SHORT_NAME}-icon.png"
-            "|logo.png|logo.svg|logo400.png|whitepaper.pdf"
-            "|transparency-report-202[1-6]-(?:1[012]|0?[1-9]).pdf))$",
+            rf"^(?P<suffix>({settings.WEBSITE_SHORT_NAME}\.png|"
+            rf"{settings.WEBSITE_SHORT_NAME}-icon\.png"
+            r"|logo\.png|logo\.svg|logo400\.png|whitepaper\.pdf"
+            r"|transparency-report-202[1-6]-(?:1[012]|0?[1-9])\.pdf))$",
         )
         assert isinstance(url, URLPattern)
         assert url.lookup_str == "core.views.assets_file"
@@ -45,7 +49,7 @@ class TestCoreUrls:
 
     def test_core_urls_social_icons(self):
         url = self._url_from_pattern(
-            r"^(?P<suffix>(discord24.png|twitter24.png|reddit24.png|github24.png))$"
+            r"^(?P<suffix>(discord24\.png|twitter24\.png|reddit24\.png|github24\.png))$"
         )
         assert isinstance(url, URLPattern)
         assert url.lookup_str == "core.views.social_icons"
@@ -94,13 +98,13 @@ class TestCoreUrls:
         assert url.name == "profile_api_key_revoke"
 
     def test_core_urls_swap_entry(self):
-        url = self._url_from_pattern(r"^swap-entry/(\w{40}|\w{58})/$")
+        url = self._url_from_pattern(r"^swap-entry/([0-9A-Za-z]{40}|[0-9A-Za-z]{58})/$")
         assert isinstance(url, URLPattern)
         assert url.lookup_str == "core.views.SwapEntryView"
         assert url.name == "swap_entry"
 
     def test_core_urls_swap_source(self):
-        url = self._url_from_pattern(r"^swap/(\w{40}|\w{58})/(\d+)/$")
+        url = self._url_from_pattern(r"^swap/([0-9A-Za-z]{40}|[0-9A-Za-z]{58})/(\d+)/$")
         assert isinstance(url, URLPattern)
         assert url.lookup_str == "core.views.SwapSourceRedirectView"
         assert url.name == "swap_source"
@@ -386,12 +390,12 @@ class TestCoreUrls:
         assert url.name == "bundle_name"
 
     def test_core_urls_nft_collection_items(self):
-        url = self._url_from_pattern(r"^nft-collection/(\w{40}|\w{58})/$")
+        url = self._url_from_pattern(r"^nft-collection/([0-9A-Za-z]{40}|[0-9A-Za-z]{58})/$")
         assert url.lookup_str == "core.views.NftCollectionItemsView"
         assert url.name == "nft_collection_items"
 
     def test_core_urls_nft_search_index(self):
-        url = self._url_from_pattern(r"^nft-search/(\w{40}|\w{58})/$")
+        url = self._url_from_pattern(r"^nft-search/([0-9A-Za-z]{40}|[0-9A-Za-z]{58})/$")
         assert url.lookup_str == "core.views.NftSearchIndexView"
         assert url.name == "nft_search_index"
 

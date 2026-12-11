@@ -38,7 +38,7 @@ def lp_ids(value):
     """
     ids = []
     for part in value.split(","):
-        if not part.isdigit() or not 0 < int(part) <= PRICES_MAX_ASSET_ID:
+        if not part.isdecimal() or len(part) > 20 or not 0 < int(part) <= PRICES_MAX_ASSET_ID:
             return None
         if int(part) not in ids:
             ids.append(int(part))

@@ -2,6 +2,7 @@
 
 import logging
 import os
+import re
 import sys
 from datetime import UTC, datetime
 
@@ -95,6 +96,7 @@ from utils.charts import (
 )
 from utils.clients import redis_instance
 from utils.constants.core import (
+    ALGOD_EXCEPTIONS,
     CACHE_TTL_ADDRESS,
     CACHE_TTL_CUSTOM_ADDRESS,
     CACHE_TTL_NFT_MARKET,
@@ -122,6 +124,7 @@ from utils.constants.users import (
 )
 from utils.fiat import USD_FIAT, fiat_code_for_user, fiat_for_user
 from utils.helpers import (
+    NameServiceUnavailable,
     check_algorand_address,
     check_bundle_addresses,
     create_bundle,
@@ -333,7 +336,12 @@ class BaseNameServiceView(RedirectView):
         :var entry: address or addresses separated by space
         :type entry: str
         """
-        entry = check_algorand_address(args[0] + self.suffix)
+        try:
+            entry = check_algorand_address(args[0] + self.suffix)
+        except NameServiceUnavailable as error:
+            messages.error(request, error.message)
+            return redirect("index")
+
         if " " in entry:
             entry = create_bundle(entry)
             self.pattern_name = "bundle"
@@ -1158,6 +1166,15 @@ def export_download(request, **kwargs):
         return redirect("index")
 
     url_value = splitted[-1]
+    # It becomes part of an engine URL sent with our key; see docs/logbook.md.
+    if not re.fullmatch(r"[0-9A-Za-z]{40}|[0-9A-Za-z]{58}", url_value):
+        return redirect("index")
+
+    if len(url_value) == 40 and not may_view_bundle(
+        getattr(request, "user", None), check_bundle_addresses(url_value)
+    ):
+        return _bundle_not_viewable(request)
+
     try:
         content = download_export(url_value)
 
@@ -1166,7 +1183,9 @@ def export_download(request, **kwargs):
         return redirect("index")
 
     response = HttpResponse(content, content_type="application/zip")
-    response["Content-Disposition"] = f'attachment; filename="{report}.zip"'
+    response["Content-Disposition"] = (
+        f'attachment; filename="{re.sub(r"[^A-Za-z0-9_.-]", "", report)}.zip"'
+    )
     return response
 
 
@@ -1517,7 +1536,7 @@ class ProfileApiView(CanAccessApiMixin, TemplateView):
         :return: :class:`django.http.HttpResponse`
         """
         profile = request.user.profile
-        name = request.POST.get("name", "").strip()[:SERVER_KEY_NAME_LEN]
+        name = request.POST.get("name", "").replace("\x00", "").strip()[:SERVER_KEY_NAME_LEN]
         limit = profile.server_keys_limit()
         if not limit:
             messages.error(request, SERVER_KEY_TIER_ERROR)
@@ -1833,7 +1852,11 @@ class ProfileAuthorizeCheckView(CanAccessAuthorizeMixin, RedirectView):
         :var transaction_id: found authorization transaction ID
         :type transaction_id: str
         """
-        transaction_id = check_authorization_transaction(self.request.user.profile)
+        try:
+            transaction_id = check_authorization_transaction(self.request.user.profile)
+        except ALGOD_EXCEPTIONS as error:
+            logger.error("Authorization check failed: %s", error)
+            transaction_id = ""
         if transaction_id:
             self.request.user.profile.update_authorized(transaction_id)
             messages.info(self.request, AUTHORIZATION_TRANSACTION_CONFIRMED_MESSAGE)

@@ -265,7 +265,11 @@ def filtered_nftitem(nft_id, serialized_data, query_params):
     """
     nftitem = extract_nftitem(nft_id, serialized_data.get("nftcollections"))
     priced = values_price(query_params, serialized_data)
-    return convert_items_values_to_usd([nftitem], priced[1])[0] if priced else nftitem
+    if not priced:
+        return nftitem
+    return convert_items_values_to_usd(
+        [nftitem], priced[1], process_keys=["value", "price"]
+    )[0]
 
 
 def processed_account(serialized_data, query_params):
@@ -421,6 +425,8 @@ def processed_nftitems(serialized_data, query_params):
 
     priced = values_price(query_params, serialized_data)
     if priced:
-        nftitems = convert_items_values_to_usd(nftitems, priced[1])
+        nftitems = convert_items_values_to_usd(
+            nftitems, priced[1], process_keys=["value", "price"]
+        )
 
     return nftitems

@@ -61,7 +61,9 @@ def _asset_id(value):
     :return: int or None
     """
     text = str(value)
-    if isinstance(value, bool) or not text.isdigit():
+    if isinstance(value, bool) or not (
+        text.isascii() and text.isdigit() and len(text) <= 20
+    ):
         return None
     asset_id = int(text)
     return asset_id if 0 < asset_id <= PRICES_MAX_ASSET_ID else None
