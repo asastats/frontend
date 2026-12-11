@@ -10,6 +10,8 @@ from unittest import mock
 
 from asgiref.sync import async_to_sync
 from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.utils import translation
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.by import By
 
@@ -95,7 +97,7 @@ Object.assign(window.WebSocket, {CONNECTING: 0, OPEN: 1, CLOSING: 2, CLOSED: 3})
 """
 
 
-def _snapshot_frames():
+def _snapshot_frames(language="en", **extra):
     """Return the HTML frames the consumer streams for one snapshot."""
     wire = json.loads(WIRE.read_text())
     # the fixture's prices are zeros: USD per ALGO 0.2, ALGO per USD 5
@@ -116,7 +118,8 @@ def _snapshot_frames():
         "date": "2023-11-15 22:13",
         "base_cdn_url": settings.BASE_CDN_URL,
     }
-    async_to_sync(consumer._stream_assets)(context, assets_data)
+    with translation.override(language):
+        async_to_sync(consumer._stream_assets)({**context, **extra}, assets_data)
     return frames
 
 
@@ -324,6 +327,42 @@ class HistoricWidgetTest(FunctionalTest):
         self.tab("tsettings")
         self.press(".switch input")
         self.assertIn("5.17 USD", self.find_elem_by_id("id-assets").text)
+        self.assertEqual(self.javascript_errors(), [])
+
+    def test_a_croatian_reader_gets_croatian_dates_and_figures_in_euros(self):
+        profile = get_user_model().objects.get(username="historic@example.com").profile
+        profile.language = "hr"
+        profile.fiat = "EUR"
+        profile.save()
+        rates = mock.patch("utils.fiat.latest_rates", return_value={"EUR": 0.9})
+        rates.start()
+        self.addCleanup(rates.stop)
+        self.open_page()
+        self.browser.execute_script("localStorage.setItem('hcur', 'EUR');")
+        charts = json.loads(json.dumps(CHARTS))
+        charts["bars"]["data"]["labels"] = ["Nov 2023", "11/15/2023", "x", "Nov 2023"]
+        self.receive({"type": "update_charts", "data": {**charts, "timestamps": TIMESTAMPS}})
+        self.receive({"type": "lock_interaction", "locked": False})
+        self.wait_until(
+            lambda: self.browser.execute_script("return !!window.chartCandles;")
+        )
+        labels, candles = self.browser.execute_script(
+            "return [chartBars.data.labels,"
+            " chartCandles.scales.x.ticks.map((tick) => tick.label)];"
+        )
+        self.assertEqual(labels, ["stu 2023.", "15. 11. 2023.", "x", "stu 2023."])
+        self.assertIn("stu", " ".join(map(str, candles)))
+
+        self.receive({"type": "assets_begin"})
+        fiat = {"code": "EUR", "rate": 0.9}
+        for frame in _snapshot_frames("hr", snapshot_fiat=fiat):
+            self.receive(frame)
+        self.receive({"type": "assets_end"})
+        # 25.83 ALGO at 5 ALGO per USD and 0.9 EUR per USD
+        self.wait_until(
+            lambda: "4,65 EUR" in self.find_elem_by_id("id-assets").text
+        )
+        self.assertNotIn("NaN", self.browser.find_element(By.TAG_NAME, "body").text)
         self.assertEqual(self.javascript_errors(), [])
 
     def test_a_clicked_candle_asks_for_its_lowest_moment(self):

@@ -9566,3 +9566,8 @@ downloaded: its privacy can't be judged. Tests: `core/tests/test_export_access.p
   back to `settings.ALGOD_URL`, which has a default. The page visit test patches the subscriptions, not to need a node.
 - requirements name `django-allauth>=65.18.0`, and 65.23.1, which CI installs, adds two reauthentication routes. They are
   in `LOWEST` of `config/tests/test_route_access.py`; the venv here still has 65.18.0.
+
+## website/functional_tests/test_historic_widget.py - a Croatian reader with EUR (2026-12-11)
+
+A snapshot in Croatian read "NaN EUR" and its dates were English: widgets `d9b5727`, see the widgets' logbook. The test
+reads the page as a Croatian reader does; the rest of the file reads it in English, which hid both.
