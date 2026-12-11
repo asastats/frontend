@@ -19,7 +19,7 @@ something the consumers depend on:
     historic:evaluate  POST  -> 200 {"type": "show_update"}
     historic:timestamp POST  -> 200 {"type": "show_update"}
     historic:reset     DELETE -> 204, empty
-    historic:process   POST  -> 202, empty
+    historic:process   POST  -> 400, as no addresses are sent
 
 ``show_update`` is the exact branch both consumer methods take before they
 reach ``data["extended_timestamps"]`` or ``data["data"]``. If the engine ever
@@ -30,21 +30,9 @@ arrives. That is worth a test, and it costs a bundle nobody has processed.
 
 **The engine these call is the suite's own**, started by
 ``integration_tests/conftest.py`` for the session and torn down after, against
-its own database. So a ``DELETE`` here removes nothing anybody has, and the
-``POST`` to ``process`` is accepted for a bundle hash that is not derived from
-any address.
+its own database. So a ``DELETE`` here removes nothing anybody has.
 
-**The residual, and it was decided rather than left open.** ``process`` answers
-202, which means it enqueues: every run of this suite puts one task on the
-local engine's queue for a bundle hash derived from no address. Raised as a
-reason to leave the test out, and **kept, 2026-09-24** - the 202 is a contract
-the consumer depends on, the queue it touches is the suite's own, and a scope
-called nowhere is a grant nobody notices the loss of.
-
-What that task then does is the engine's business and is not asserted here.
-Only that the endpoint accepts and returns promptly, which is what
-``_initiate_update`` relies on when it tells the group the work is in progress
-on the very next line.
+Until 2026-12-11 ``process`` was asserted to answer 202; see docs/logbook.md.
 
 **What the one read buys.** Two things that are otherwise asserted only against
 mocks of the engine:
@@ -272,33 +260,16 @@ class HistoricUnprocessedBundleTest(TestCase):
             "403 means the deployment credential does not carry the scope",
         )
 
-    def test_integration_historic_process_is_accepted_rather_than_done(self):
-        """**202, and the number is the contract.**
+    def test_integration_historic_process_is_granted_and_needs_addresses(self):
+        """Without the scope this is 403; with addresses it would queue real work."""
+        with self.assertRaises(BackendError) as refused:
+            self._post(
+                "historic:process",
+                "process",
+                {"bundle": UNKNOWN_BUNDLE, "period": None},
+            )
 
-        `_initiate_update` sends a "processing" message to the group on the
-        line after this call, which is only honest if the call returned before
-        the work did. A 200 carrying a finished result would mean the reader is
-        shown "processing" for something already over; a synchronous run would
-        hold the websocket open for as long as it took.
-
-        What the enqueued task then does for a bundle hash derived from no
-        address is the engine's business and is not asserted here. That this
-        test enqueues anything at all was raised as a reason to leave it out
-        and decided against on 2026-09-24: the queue is the suite's own, and a
-        scope called nowhere is a grant whose loss nothing would notice.
-        """
-        response = self._post(
-            "historic:process",
-            "process",
-            {"bundle": UNKNOWN_BUNDLE, "period": None},
-        )
-
-        self.assertEqual(
-            response.status_code,
-            202,
-            f"the engine answered {response.status_code} for historic:process; "
-            "403 means the deployment credential does not carry the scope",
-        )
+        self.assertEqual(refused.exception.status_code, 400)
 
 
 class HistoricPhaseKeysTest(TestCase):

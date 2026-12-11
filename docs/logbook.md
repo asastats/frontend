@@ -9535,3 +9535,16 @@ The historic widget's charts, snapshot and reset; a reader's NFT groups; choosin
 and speaks no websocket, so the historic page gets a stand-in `WebSocket`; the snapshot's frames are made by the real
 `HistoricConsumer._stream_assets`. Found two bugs in the widget, see the widgets' logbook of the same date. Clicks on
 a chart wait until it stops moving, and a tab is pressed by script, since a shown snapshot scrolls the page.
+
+## website/integration_tests/test_private_data_integration.py (2026-12-11)
+
+The real engine refuses every historic, P&L and export route without a valid key, and the whole ASGI application
+refuses strangers on both websockets; the engine's own reader is let in, so a refusal of everybody can't pass. That
+matters: signing in an authorized reader looks their tier up on chain and resets it, so `reader` sets the tier after
+signing in. The first draft didn't, and its refusals proved nothing. Anything that would change data goes without a
+valid key.
+
+`test_historic_integration.py`: `historic:process` without addresses is 400 since the engine's fix of 2026-12-11, so
+the test of its 202 (kept on 2026-09-24) failed. It now asserts the 400, which still proves the grant; a 202 needs
+addresses, which queue real work. `test_export_integration.py`: only the two classes that process a report are skipped
+now. `test_zz_swap_probe.py` asserted nothing that `test_swap_integration.py` doesn't, and is gone.

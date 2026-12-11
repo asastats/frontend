@@ -1,16 +1,8 @@
 """Integration tests for the CSV export flow.
 
-**This whole module is skipped.** Tax processing is far too heavy for the
-machine the suite currently runs on -- it is the one flow that cannot be
-reduced to a cheap fixture, because the thing being tested *is* the long
-backend job. The tests are written and ready; run them where there is enough
-hardware, by deleting the ``pytestmark`` below.
-
-They have therefore **never been executed**. Treat the first run as part of the
-work: expect to adjust the polling budget in ``EXPORT_DEADLINE`` and possibly
-the exact status keys, which are read from
-:func:`api.client.export_status` and are the least-documented part of the
-seam.
+**The two classes marked ``HEAVY`` are skipped**: they process a report, which is too
+much for this machine, and have never been run. They need a huey process. The rest
+only reads.
 
 Why the flow is worth covering at all: it is the only stateful conversation the
 website has with the backend, and it spans four endpoints that no test touches
@@ -25,9 +17,6 @@ today --
 the status never leaves ``processing_tax``. That is a real prerequisite, not an
 incidental one: without it these tests fail by timing out, which looks like
 slowness rather than a missing service.
-
-``ExportPageTest`` is the cheap half -- it only reads status and renders -- and
-is the sensible thing to un-skip first.
 
 The lifecycle test mutates backend state, so it resets the export in
 ``tearDown`` whether or not it passed. A left-behind archive would make the
@@ -44,7 +33,7 @@ from django.test import TestCase
 
 from api.client import download_export, export_status, reset_export, start_export
 
-pytestmark = pytest.mark.skip("Will be tested on more powerful computer")
+HEAVY = pytest.mark.skip("Will be tested on more powerful computer")
 
 #: An address with almost no transaction history -- the cheapest thing that
 #: still produces a real report. Tax processing walks the whole history, so
@@ -81,8 +70,7 @@ def _wait_for_report(address, deadline=EXPORT_DEADLINE):
 class ExportPageTest(TestCase):
     """Testing class for the export page itself.
 
-    The cheap half: reads export status and renders. No processing is started,
-    so this is the part to un-skip first on modest hardware.
+    Reads export status and renders. No processing is started.
     """
 
     def test_integration_export_page_renders_for_an_address(self):
@@ -124,6 +112,7 @@ class ExportPageTest(TestCase):
         )
 
 
+@HEAVY
 class ExportInEurTest(TestCase):
     """The same export with ``fiat`` EUR: its worth amounts say EUR."""
 
@@ -147,6 +136,7 @@ class ExportInEurTest(TestCase):
         self.assertIn("EUR", currencies, f"no EUR worth amount in {name}")
 
 
+@HEAVY
 class ExportLifecycleTest(TestCase):
     """Testing class for the full start -> finish -> download -> reset cycle.
 
