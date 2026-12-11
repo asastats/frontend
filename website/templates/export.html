@@ -29,6 +29,7 @@
         <a class="link link-hover" href="{% explorer_url 'address' url_value %}" target="_blank" title="{% explorer_name as explorer %}{% blocktranslate %}Open address in {{ explorer }}{% endblocktranslate %}">{{ address.0 }}</a>
       </p>
     {% endif %}
+    <p class="mt-3 text-sm"><a class="link" id="all-reports" href="{% url 'profile_reports' %}">{% translate "CSV reports" %}</a></p>
   </header>
 
   <div class="mx-auto w-3/4">

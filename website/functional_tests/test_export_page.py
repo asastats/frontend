@@ -187,6 +187,12 @@ class ReportsPageTest(ExportPageMixin, FunctionalTest):
         }
         self.browser.get(f"{self.server_url}/profile/reports/")
 
+    def test_the_export_form_leads_to_the_reports(self):
+        self._log_in("USD")
+        self._open()
+        self.find_elem_by_id("all-reports").click()
+        self.wait_until(lambda: self.browser.find_elements(By.ID, "no-reports"), 10)
+
     def test_a_started_export_is_listed_then_ready_then_deleted(self):
         self.start.return_value = {"processing_tax": True, "run": str(uuid.uuid4())}
         self._log_in("USD")

@@ -368,6 +368,18 @@ class TestOwnExportStatus:
         page = client.get(f"/export/{ADDRESS}/").content.decode()
         assert 'id="process_form"' in page and 'id="download_form"' not in page
 
+    @pytest.mark.parametrize("state", ["form", "processing", "finished"])
+    def test_the_export_page_links_the_reports(self, client, mocker, state):
+        status = mocker.patch("core.views.check_export_status")
+        status.return_value = {
+            "form": {},
+            "processing": {"processing_tax": True},
+            "finished": {"tax_report": NAME},
+        }[state]
+        client.force_login(_user())
+        page = client.get(f"/export/{ADDRESS}/").content.decode()
+        assert page.count(f'id="all-reports" href="{PAGE}"') == 1
+
     def test_the_export_page_downloads_the_readers_own_run(self, client, mocker):
         status = mocker.patch("core.views.check_export_status")
         user = _user()

@@ -9632,3 +9632,8 @@ page shows the form. Its download names the reader's own run. The address page's
 cached for all readers, so it still shows for another's report.
 
 The Koinly note on the form asks for one full re-import; remove it some months after the deploy.
+
+## website/templates/export.html - link to the CSV reports (2026-12-11)
+
+The link to the reports page was on the processing and finished screens only, so a reader on the form found nothing
+of it (user). It is now in the page's header, once for all three.
