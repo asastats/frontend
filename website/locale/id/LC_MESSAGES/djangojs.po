@@ -684,6 +684,10 @@ msgstr ""
 msgid "No such asset."
 msgstr "Token tidak ditemukan."
 
+#: static/js/watchlist.js:116
+msgid "(%(count)s of %(size)s)"
+msgstr "(%(count)s dari %(size)s)"
+
 #: static/js/watchlist.js:18
 msgid "The watchlist is unavailable right now."
 msgstr "Daftar pantau tidak tersedia saat ini."

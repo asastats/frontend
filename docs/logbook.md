@@ -9571,3 +9571,14 @@ downloaded: its privacy can't be judged. Tests: `core/tests/test_export_access.p
 
 A snapshot in Croatian read "NaN EUR" and its dates were English: widgets `d9b5727`, see the widgets' logbook. The test
 reads the page as a Croatian reader does; the rest of the file reads it in English, which hid both.
+
+## website/static/js/watchlist.js - an old search's answer (2026-12-11)
+
+A pause of 300 ms in typing starts a search, and nothing dropped the answers of earlier ones: two in flight both added
+their matches (duplicates), one could answer last, and one arriving after the box was emptied or a match chosen opened
+the list again. Searches are numbered now and only the last one's answer counts; choosing a match also cancels a
+pending search. Found while looking for why `functional_tests/test_watchlist.py` failed once: a search that redraws the
+list between the test's finding the match and its click is the likely cause, not a proven one. It could not be made to
+fail, with slow typing (5 runs) or a loaded computer (8). The test now finds, reads and clicks inside one retry.
+
+The count, "(1 of 25)", is translated: added by hand to the 15 `djangojs.po`, without makemessages.

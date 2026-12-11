@@ -699,6 +699,10 @@ msgstr ""
 msgid "No such asset."
 msgstr "Diesen Token gibt es nicht."
 
+#: static/js/watchlist.js:116
+msgid "(%(count)s of %(size)s)"
+msgstr "(%(count)s von %(size)s)"
+
 #: static/js/watchlist.js:18
 msgid "The watchlist is unavailable right now."
 msgstr "Die Watchlist ist gerade nicht verfügbar."

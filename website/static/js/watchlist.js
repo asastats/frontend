@@ -32,6 +32,8 @@
   /** {section, csrf, size, assets, unit}; null until the endpoint answers. */
   var state = null;
   var timer = null;
+  /** The last search's number; an older one's answer is dropped. */
+  var searches = 0;
 
   /** @returns {{quote: string, unit: string, factor: number}} the reader's currency. */
   function quoted() {
@@ -111,7 +113,7 @@
       rows.appendChild(row(asset, currency));
     });
     state.section.querySelector("[data-watchlist-count]").textContent =
-      "(" + state.assets.length + " of " + state.size + ")";
+      interpolate(gettext("(%(count)s of %(size)s)"), { count: state.assets.length, size: state.size }, true);
     note(state.assets.length ? "" : MESSAGES.empty);
   }
 
@@ -161,11 +163,13 @@
     var input = state.section.querySelector("[data-watchlist-query]");
     var list = state.section.querySelector("[data-watchlist-matches]");
     var query = input.value.trim();
+    var asked = ++searches;
     list.textContent = "";
     list.hidden = true;
     if (!query) return;
     return call(state.section.getAttribute("data-watchlist-search") + "?q=" + encodeURIComponent(query))
       .then(function (body) {
+        if (asked !== searches) return;
         var template = document.getElementById("watchlist-match");
         body.assets.forEach(function (asset) {
           var node = template.content.cloneNode(true);
@@ -178,7 +182,7 @@
         if (!body.assets.length) note(MESSAGES.unknown);
       })
       .catch(function (status) {
-        note(MESSAGES[status] || MESSAGES.error);
+        if (asked === searches) note(MESSAGES[status] || MESSAGES.error);
       });
   }
 
@@ -200,6 +204,8 @@
     var target = event.target.closest ? event.target : event.target.parentElement;
     var add = target && target.closest("[data-watch-add]");
     if (add) {
+      clearTimeout(timer);
+      searches += 1;
       state.section.querySelector("[data-watchlist-query]").value = "";
       state.section.querySelector("[data-watchlist-matches]").hidden = true;
       change(state.section.getAttribute("data-watchlist"), add.getAttribute("data-watch-id"));

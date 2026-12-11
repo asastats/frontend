@@ -689,6 +689,10 @@ msgstr ""
 msgid "No such asset."
 msgstr "該当するトークンはありません。"
 
+#: static/js/watchlist.js:116
+msgid "(%(count)s of %(size)s)"
+msgstr "(%(count)s / %(size)s)"
+
 #: static/js/watchlist.js:18
 msgid "The watchlist is unavailable right now."
 msgstr "現在、ウォッチリストを利用できません。"

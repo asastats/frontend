@@ -731,6 +731,10 @@ msgstr "Lista obserwowanych jest pełna; usuń token, aby dodać inny."
 msgid "No such asset."
 msgstr "Nie ma takiego tokena."
 
+#: static/js/watchlist.js:116
+msgid "(%(count)s of %(size)s)"
+msgstr "(%(count)s z %(size)s)"
+
 #: static/js/watchlist.js:18
 msgid "The watchlist is unavailable right now."
 msgstr "Lista obserwowanych jest teraz niedostępna."

@@ -694,6 +694,10 @@ msgstr "İzleme listen dolu; başka bir token eklemek için birini kaldır."
 msgid "No such asset."
 msgstr "Böyle bir token yok."
 
+#: static/js/watchlist.js:116
+msgid "(%(count)s of %(size)s)"
+msgstr "(%(count)s / %(size)s)"
+
 #: static/js/watchlist.js:18
 msgid "The watchlist is unavailable right now."
 msgstr "İzleme listesi şu anda kullanılamıyor."

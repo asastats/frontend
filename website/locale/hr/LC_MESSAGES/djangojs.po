@@ -709,6 +709,10 @@ msgstr "Tvoj popis praćenja je pun; ukloni token da bi dodao drugi."
 msgid "No such asset."
 msgstr "Takav token ne postoji."
 
+#: static/js/watchlist.js:116
+msgid "(%(count)s of %(size)s)"
+msgstr "(%(count)s od %(size)s)"
+
 #: static/js/watchlist.js:18
 msgid "The watchlist is unavailable right now."
 msgstr "Popis praćenja trenutno nije dostupan."

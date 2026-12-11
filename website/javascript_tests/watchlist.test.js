@@ -105,6 +105,15 @@ describe("watchlist.js", () => {
       expect(section.querySelector("[data-watchlist-note]").textContent).toBe("");
     });
 
+    test("the count is translated", async () => {
+      const section = page();
+      const english = global.gettext;
+      global.gettext = (msgid) => msgid.replace(" of ", " od ");
+      await Watchlist.load(section);
+      global.gettext = english;
+      expect(section.querySelector("[data-watchlist-count]").textContent).toBe("(1 od 10)");
+    });
+
     test("a fall, no move, no price and no unit or name", async () => {
       const section = page();
       fetch.mockImplementation(() =>
@@ -241,6 +250,63 @@ describe("watchlist.js", () => {
       expect(fetch.mock.calls.at(-2)[0]).toBe("/watchlist/assets/");
       expect(JSON.parse(fetch.mock.calls.at(-2)[1].body)).toEqual({ asset_id: 7 });
       expect(input.value).toBe("");
+      expect(list.hidden).toBe(true);
+    });
+
+    /** Holds each search's answer until `release[query]()`. */
+    function heldSearches() {
+      const release = {};
+      fetch.mockImplementation((url) => {
+        const query = new URL(url, "http://x").searchParams.get("q");
+        if (query === null) return answer(LISTED);
+        return new Promise((resolve) => {
+          release[query] = (status = 200) => {
+            resolve(answer({ assets: [{ id: query.length, unit: query, name: "" }] }, status));
+            return flush();
+          };
+        });
+      });
+      return release;
+    }
+
+    test("only the last search's answer is listed, whatever order they come in", async () => {
+      const section = page();
+      await Watchlist.load(section);
+      const release = heldSearches();
+      const input = section.querySelector("[data-watchlist-query]");
+      ["u", "us", "usd"].forEach((query) => {
+        input.value = query;
+        Watchlist.search();
+      });
+      await release.usd();
+      await release.us();
+      await release.u(503);
+      const units = [...section.querySelectorAll("[data-watchlist-matches] [data-watch-unit]")];
+      expect(units.map((unit) => unit.textContent)).toEqual(["usd"]);
+      expect(section.querySelector("[data-watchlist-note]").textContent).toBe("");
+    });
+
+    test("an answer after the box is emptied or a match is chosen does not reopen the list", async () => {
+      const section = page();
+      await Watchlist.load(section);
+      const release = heldSearches();
+      const input = section.querySelector("[data-watchlist-query]");
+      const list = section.querySelector("[data-watchlist-matches]");
+      input.value = "u";
+      Watchlist.search();
+      input.value = "";
+      Watchlist.search();
+      await release.u();
+      expect(list.hidden).toBe(true);
+      input.value = "us";
+      Watchlist.search();
+      await release.us();
+      input.value = "usd";
+      const button = list.querySelector("[data-watch-add]");
+      Watchlist.search();
+      list.appendChild(button.closest("li"));
+      button.click();
+      await release.usd();
       expect(list.hidden).toBe(true);
     });
 

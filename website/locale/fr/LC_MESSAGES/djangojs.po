@@ -706,6 +706,10 @@ msgstr "Ta liste de suivi est pleine ; retire un token pour en ajouter un autre
 msgid "No such asset."
 msgstr "Actif introuvable."
 
+#: static/js/watchlist.js:116
+msgid "(%(count)s of %(size)s)"
+msgstr "(%(count)s sur %(size)s)"
+
 #: static/js/watchlist.js:18
 msgid "The watchlist is unavailable right now."
 msgstr "La liste de suivi est indisponible pour le moment."

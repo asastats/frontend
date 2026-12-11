@@ -725,6 +725,10 @@ msgstr "Твій список відстеження заповнено; вид�
 msgid "No such asset."
 msgstr "Такого токена немає."
 
+#: static/js/watchlist.js:116
+msgid "(%(count)s of %(size)s)"
+msgstr "(%(count)s з %(size)s)"
+
 #: static/js/watchlist.js:18
 msgid "The watchlist is unavailable right now."
 msgstr "Список відстеження зараз недоступний."

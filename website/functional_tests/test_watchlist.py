@@ -61,14 +61,16 @@ class WatchlistTest(MoneyPageMixin, FunctionalTest):
         # She searches by unit and picks USDC.
         query = section.find_element(By.CSS_SELECTOR, "[data-watchlist-query]")
         query.send_keys("usd")
-        match = self.wait_until(
-            lambda: section.find_element(
-                By.CSS_SELECTOR, "[data-watch-add]"
-            ).is_displayed()
-            and section.find_element(By.CSS_SELECTOR, "[data-watch-add]")
-        )
-        self.assertIn("USDC #31566704", match.text)
-        match.click()
+
+        def pick():
+            # slow typing searches more than once, and each search redraws the matches
+            match = section.find_element(By.CSS_SELECTOR, "[data-watch-add]")
+            if not match.is_displayed() or "USDC #31566704" not in match.text:
+                return False
+            match.click()
+            return True
+
+        self.wait_until(pick)
         self.wait_until(lambda: len(self.rows()) == 1)
         row = self.rows()[0]
         self.assertIn("USDC", row.text)

@@ -707,6 +707,10 @@ msgstr "Твой список отслеживания заполнен; уда�
 msgid "No such asset."
 msgstr "Такого токена нет."
 
+#: static/js/watchlist.js:116
+msgid "(%(count)s of %(size)s)"
+msgstr "(%(count)s из %(size)s)"
+
 #: static/js/watchlist.js:18
 msgid "The watchlist is unavailable right now."
 msgstr "Список отслеживания сейчас недоступен."

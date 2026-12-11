@@ -720,6 +720,10 @@ msgstr "Tu lista de seguimiento está llena; quita un token para añadir otro."
 msgid "No such asset."
 msgstr "No existe ese token."
 
+#: static/js/watchlist.js:116
+msgid "(%(count)s of %(size)s)"
+msgstr "(%(count)s de %(size)s)"
+
 #: static/js/watchlist.js:18
 msgid "The watchlist is unavailable right now."
 msgstr "La lista de seguimiento no está disponible ahora mismo."

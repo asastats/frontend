@@ -677,6 +677,10 @@ msgstr "관심 목록이 가득 찼어요. 다른 토큰을 추가하려면 하�
 msgid "No such asset."
 msgstr "그런 토큰이 없어요."
 
+#: static/js/watchlist.js:116
+msgid "(%(count)s of %(size)s)"
+msgstr "(%(count)s / %(size)s)"
+
 #: static/js/watchlist.js:18
 msgid "The watchlist is unavailable right now."
 msgstr "지금은 관심 목록을 사용할 수 없어요."

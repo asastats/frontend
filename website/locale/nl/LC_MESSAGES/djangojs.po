@@ -702,6 +702,10 @@ msgstr "Je volglijst is vol; verwijder een token om een andere toe te voegen."
 msgid "No such asset."
 msgstr "Zo'n token bestaat niet."
 
+#: static/js/watchlist.js:116
+msgid "(%(count)s of %(size)s)"
+msgstr "(%(count)s van %(size)s)"
+
 #: static/js/watchlist.js:18
 msgid "The watchlist is unavailable right now."
 msgstr "De volglijst is op dit moment niet beschikbaar."

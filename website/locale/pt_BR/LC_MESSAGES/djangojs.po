@@ -703,6 +703,10 @@ msgstr ""
 msgid "No such asset."
 msgstr "Token inexistente."
 
+#: static/js/watchlist.js:116
+msgid "(%(count)s of %(size)s)"
+msgstr "(%(count)s de %(size)s)"
+
 #: static/js/watchlist.js:18
 msgid "The watchlist is unavailable right now."
 msgstr "A lista de observação está indisponível no momento."
