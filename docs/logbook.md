@@ -9582,3 +9582,39 @@ list between the test's finding the match and its click is the likely cause, not
 fail, with slow typing (5 runs) or a loaded computer (8). The test now finds, reads and clicks inside one retry.
 
 The count, "(1 of 25)", is translated: added by hand to the 15 `djangojs.po`, without makemessages.
+
+## website/core/views_reports.py, core/models.py ExportReport - the CSV reports page (2026-12-11)
+
+asastats/channel#1479: list, download and keep the versions of one's reports. `/profile/reports/`, a profile tab, for any
+signed-in reader; it lists only their own. The engine's side (each run keeps its own archive): backend logbook, same day.
+
+- **Why the website holds the list.** The engine knows the website by one key, and its export record is shared by
+  everybody who opens the same address. Who started a report is known only here.
+- `core.helpers.start_export` adds the row, from the `run` in the engine's answer. An engine without runs answers none
+  and nothing is listed, so the deploy order is **engine first**, but the other order breaks nothing.
+- Only reports started after the deploy are listed. A finished report somebody else started, found on the export page,
+  isn't: it never belonged to this reader.
+- The page asks the engine only about runs still processing, and stops at the first failure: one timeout, not one per run.
+- 20 reports are kept per reader (`TAX_REPORTS_KEPT`); starting another deletes the oldest. Deleting a row, or the
+  account, deletes the engine's archive (`post_delete` in `core/signals.py`); if the engine is away the file stays there.
+- Download: the page's POST checks the agreement and redirects to `export/download/?report=...&run=...`, so the tier
+  and private-bundle checks, and whatever the apps do with that URL, are the same as before. `run` must be the
+  reader's own and of the account the report names, else 404.
+- A processing report has no Delete: its archive would appear after the row is gone. Cancel is on the export page.
+- `taxagreement.html` is the statement moved out of `taxfinished.html`, unchanged and still only in English.
+- The issue's third item (free exports left): there is no such count. The page shows the most addresses the reader's
+  tier allows in one report, with a link to the subscriptions, which app mode hides.
+- The 14 new texts are added by hand to the 15 `django.po`, without makemessages; unreviewed.
+
+Found on the way: `core/tests/test_checks.py` set `EXPORT_TIERS_ADDRESSES_LIMIT` on the real settings and never restored it,
+so later tests in the same process saw no limits; it uses the fixture now. With `pytest -n`, some wallet tests also fail
+now and then because an earlier test left another language active; not looked into, and a serial run passes.
+
+## website/integration_tests/test_export_integration.py - the heavy classes run (2026-12-11)
+
+`HEAVY_EXPORTS=1` runs the two classes that make a report; run for the first time on 2026-12-11, 12 passed. The user's own
+Huey queue held 20 old tasks that any consumer would have run, so the engine and the consumer were started by hand with a
+settings module that imports `engine.settings` and changes `HUEY["name"]`, the consumer with `--no-periodic`, and pytest
+with `--noconftest` (the conftest starts its own engine). The test resets the address's report, so a copy of
+`data/tax/zips/<xx>/<address>` was kept and put back. Never use Redis KEYS on that Redis: most of it is in swap, and one
+scan blocked it for tens of minutes.

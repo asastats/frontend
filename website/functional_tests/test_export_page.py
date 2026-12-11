@@ -6,6 +6,7 @@ starts the export through it (the real calls are in
 """
 
 import time
+import uuid
 from unittest import mock
 
 from django.contrib.auth import get_user_model
@@ -159,3 +160,48 @@ class ExportPageCancelTest(ExportPageMixin, FunctionalTest):
         button.click()
         self.wait_until(lambda: "could not be cancelled" in self.browser.page_source, 10)
         self.cancel.assert_called_once_with(ADDRESS)
+
+
+class ReportsPageTest(ExportPageMixin, FunctionalTest):
+    """The reader's list of started exports, downloaded and deleted there."""
+
+    def setUp(self):
+        super().setUp()
+        patches = [
+            mock.patch("core.views_reports.client.export_run"),
+            mock.patch("core.signals.delete_export_run"),
+        ]
+        self.run_state, self.delete = [patch.start() for patch in patches]
+        for patch in patches:
+            self.addCleanup(patch.stop)
+        self.run_state.return_value = {"state": "processing"}
+
+    def _ready(self):
+        self.run_state.return_value = {
+            "state": "ready",
+            "report": f"koinly_7_{ADDRESS}",
+            "first": "2023-01-05",
+            "last": "2024-03-02",
+        }
+        self.browser.get(f"{self.server_url}/profile/reports/")
+
+    def test_a_started_export_is_listed_then_ready_then_deleted(self):
+        self.start.return_value = {"processing_tax": True, "run": str(uuid.uuid4())}
+        self._log_in("USD")
+        self._open()
+        self._submit()
+        self.browser.get(f"{self.server_url}/profile/reports/")
+        row = self.browser.find_element(By.CSS_SELECTOR, "li.report")
+        self.assertIn("Being processed", row.text)
+        self.assertEqual(row.find_elements(By.TAG_NAME, "button"), [])
+
+        self._ready()
+        row = self.browser.find_element(By.CSS_SELECTOR, "li.report")
+        self.assertIn("Transactions from 2023-01-05 to 2024-03-02", row.text)
+        # the statement first: the browser stops a download without it
+        row.find_element(By.NAME, "download").click()
+        self.assertTrue(self.browser.find_elements(By.CSS_SELECTOR, "input:invalid"))
+
+        self.browser.find_element(By.NAME, "delete").click()
+        self.wait_until(lambda: self.browser.find_elements(By.ID, "no-reports"), 10)
+        self.delete.assert_called_once()

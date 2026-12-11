@@ -9569,3 +9569,66 @@ msgstr "Prihvaćeno"
 msgctxt "DAO session phase"
 msgid "Failed"
 msgstr "Odbijeno"
+
+#: core/context_processors.py
+msgid "CSV reports"
+msgstr "CSV izvješća"
+
+#: templates/profile_reports.html
+#, python-format
+msgid "The CSV reports you started, to download again or delete. The newest %(count)s are kept."
+msgstr "CSV izvješća koja si pokrenuo, za ponovno preuzimanje ili brisanje. Čuva se najnovijih %(count)s."
+
+#: templates/profile_reports.html
+#, python-format
+msgid "Most addresses in one report: %(count)s."
+msgstr "Najviše adresa u jednom izvješću: %(count)s."
+
+#: templates/profile_reports.html
+msgid "Your subscription does not include CSV export."
+msgstr "Tvoja pretplata ne uključuje CSV izvoz."
+
+#: templates/profile_reports.html
+msgid "I accept the agreement statement"
+msgstr "Prihvaćam izjavu o suglasnosti"
+
+#: templates/profile_reports.html
+msgid "Agreement statement"
+msgstr "Izjava o suglasnosti"
+
+#: templates/profile_reports.html
+#, python-format
+msgid "Transactions from %(first)s to %(last)s"
+msgstr "Transakcije od %(first)s do %(last)s"
+
+#: templates/profile_reports.html
+msgid "The engine met errors: some transactions may be missing."
+msgstr "Došlo je do pogrešaka u obradi: neke transakcije možda nedostaju."
+
+#: templates/profile_reports.html
+msgid "No CSV reports yet. Open an address and choose CSV export."
+msgstr "Još nema CSV izvješća. Otvori adresu i odaberi CSV izvoz."
+
+#: utils/constants/tax.py
+msgid "Accept the agreement statement to download a report."
+msgstr "Prihvati izjavu o suglasnosti da bi preuzeo izvješće."
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Being processed"
+msgstr "U obradi"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Ready"
+msgstr "Spremno"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Failed"
+msgstr "Neuspjelo"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Cancelled"
+msgstr "Otkazano"

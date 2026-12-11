@@ -24,6 +24,16 @@ def _export_limits():
     return {**_DEFAULT_LIMITS, **override}
 
 
+def largest_export(permission_value):
+    """Return the most addresses ``permission_value`` may export in one report.
+
+    :param permission_value: integer permission or None
+    :return: int
+    """
+    sizes = range(1, _export_limits()["Cluster"] + 1)
+    return max((size for size in sizes if tier_allows(permission_value, size)), default=0)
+
+
 def tier_allows(permission_value, size, limits=None):
     """Return True if ``permission_value`` may export a bundle of ``size``.
 

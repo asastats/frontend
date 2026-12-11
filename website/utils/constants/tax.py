@@ -46,6 +46,9 @@ TAX_PROCESSING_NOTE = _(
     "You can leave this page: when the report is ready, this page and the CSV export "
     "button on the address page offer the download."
 )
+#: CSV reports kept per reader; starting another deletes the oldest (#1479).
+TAX_REPORTS_KEPT = 20
+TAX_REPORTS_AGREE_ERROR = _("Accept the agreement statement to download a report.")
 TAX_CANCEL_FAILED_MESSAGE = _(
     "The report could not be cancelled; it may have just finished. Reload this page."
 )

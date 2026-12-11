@@ -369,6 +369,30 @@ def export_status(bundle):
     return _request("GET", f"/api/v2/exports/{canonical_bundle(bundle)}/status/").json()
 
 
+def export_run(bundle, run):
+    """Return one export run's state: ``{"state": "ready" | "processing" | ...}``.
+
+    :param bundle: address or canonical bundle hash
+    :type bundle: str
+    :param run: the run's id, from :func:`start_export`
+    :type run: :class:`uuid.UUID`
+    :return: dict
+    """
+    return _request("GET", f"/api/v2/exports/{bundle}/runs/{run}/").json()
+
+
+def download_export_run(bundle, run):
+    """Return the archive bytes of one export run; arguments as in :func:`export_run`."""
+    return _request(
+        "GET", f"/api/v2/exports/{bundle}/runs/{run}/download/", stream=True
+    ).content
+
+
+def delete_export_run(bundle, run):
+    """Delete one export run's archive; arguments as in :func:`export_run`."""
+    return _request("DELETE", f"/api/v2/exports/{bundle}/runs/{run}/").json()
+
+
 def pnl_state(bundle):
     """Return the P&L widget's state for ``bundle``, for the address page.
 

@@ -54,6 +54,7 @@ PROFILE_SECTIONS = [
     ("profile_addresses", _("Addresses")),
     ("profile_settings", _("Settings")),
     ("profile_watchlist", _("Watchlist")),
+    ("profile_reports", _("CSV reports")),
     ("profile_appearance", _("Appearance")),
 ]
 

@@ -4,6 +4,7 @@ import logging
 import os
 import re
 import sys
+import uuid
 from datetime import UTC, datetime
 
 from algosdk.encoding import is_valid_address
@@ -22,7 +23,7 @@ from django.http import (
     HttpResponseServerError,
     JsonResponse,
 )
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.template import loader
 from django.template.defaultfilters import slugify
 from django.urls import reverse, reverse_lazy
@@ -43,6 +44,7 @@ from api.client import (
     BackendError,
     nft_market_stats,
     download_export,
+    download_export_run,
     fetch_collection_items,
     fetch_price,
 )
@@ -1162,6 +1164,26 @@ class ExportView(FormView):
         return reverse(url_name, args=[url_value])
 
 
+def _own_report(request, url_value):
+    """Return the reader's report named by `run` in the URL, None when none is named.
+
+    :param request: Django request object, of a signed-in reader
+    :type request: :class:`django.http.HttpRequest`
+    :param url_value: address or bundle value the report must be of
+    :type url_value: str
+    :return: :class:`core.models.ExportReport` or None
+    """
+    if "run" not in request.GET:
+        return None
+    try:
+        run = uuid.UUID(request.GET["run"])
+    except ValueError:
+        raise Http404 from None
+    return get_object_or_404(
+        request.user.profile.exportreport_set, run=run, value=url_value
+    )
+
+
 def export_download(request, **kwargs):
     """Helper view for downloading of compressed CSV files holding export data.
 
@@ -1203,8 +1225,11 @@ def export_download(request, **kwargs):
     if refused:
         return refused
 
+    own = _own_report(request, url_value)
     try:
-        content = download_export(url_value)
+        content = (
+            download_export_run(url_value, own.run) if own else download_export(url_value)
+        )
 
     except BackendError as exc:
         logger.warning("export download failed for %s: %s", url_value, exc)

@@ -19,6 +19,7 @@ from core.views_staking import IdleFarmsView
 from core.views_wallets import BundleWalletView
 from core.views_consensus import ConsensusView
 from core.views_optins import OptinsView
+from core.views_reports import ProfileReportsView
 from core.views_watchlist import (
     ProfileWatchlistView,
     WatchlistRemoveView,
@@ -92,6 +93,7 @@ urlpatterns = [
     path(
         "profile/watchlist/", ProfileWatchlistView.as_view(), name="profile_watchlist"
     ),
+    path("profile/reports/", ProfileReportsView.as_view(), name="profile_reports"),
     re_path(
         r"^profile/appearance/$",
         core_views.ProfileAppearanceView.as_view(),

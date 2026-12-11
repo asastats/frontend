@@ -183,6 +183,12 @@ class TestCoreUrls:
         assert url.lookup_str == "core.views_watchlist.ProfileWatchlistView"
         assert url.name == "profile_watchlist"
 
+    def test_core_urls_profile_reports(self):
+        url = self._url_from_pattern("profile/reports/")
+        assert isinstance(url, URLPattern)
+        assert url.lookup_str == "core.views_reports.ProfileReportsView"
+        assert url.name == "profile_reports"
+
     def test_core_urls_consensus(self):
         url = self._url_from_pattern(
             r"^consensus/(?P<value>[0-9A-Za-z]{40}|[0-9A-Za-z]{58})/$"
@@ -413,7 +419,7 @@ class TestCoreUrls:
         assert url.name == "alerts_service_worker"
 
     def test_core_urls_patterns_count(self):
-        assert len(urls.urlpatterns) == 64
+        assert len(urls.urlpatterns) == 65
 
 
 class RootAssetUrlTest(TestCase):

@@ -9289,3 +9289,66 @@ msgstr "가결"
 msgctxt "DAO session phase"
 msgid "Failed"
 msgstr "부결"
+
+#: core/context_processors.py
+msgid "CSV reports"
+msgstr "CSV 보고서"
+
+#: templates/profile_reports.html
+#, python-format
+msgid "The CSV reports you started, to download again or delete. The newest %(count)s are kept."
+msgstr "내가 시작한 CSV 보고서예요. 다시 다운로드하거나 삭제할 수 있어요. 최신 %(count)s개를 보관해요."
+
+#: templates/profile_reports.html
+#, python-format
+msgid "Most addresses in one report: %(count)s."
+msgstr "보고서 하나에 담을 수 있는 최대 주소 수: %(count)s개"
+
+#: templates/profile_reports.html
+msgid "Your subscription does not include CSV export."
+msgstr "지금 구독에는 CSV 내보내기가 포함되어 있지 않아요."
+
+#: templates/profile_reports.html
+msgid "I accept the agreement statement"
+msgstr "동의서에 동의합니다"
+
+#: templates/profile_reports.html
+msgid "Agreement statement"
+msgstr "동의서"
+
+#: templates/profile_reports.html
+#, python-format
+msgid "Transactions from %(first)s to %(last)s"
+msgstr "%(first)s부터 %(last)s까지의 트랜잭션"
+
+#: templates/profile_reports.html
+msgid "The engine met errors: some transactions may be missing."
+msgstr "처리 중 오류가 발생했어요. 일부 트랜잭션이 빠졌을 수 있어요."
+
+#: templates/profile_reports.html
+msgid "No CSV reports yet. Open an address and choose CSV export."
+msgstr "아직 CSV 보고서가 없어요. 주소를 열고 CSV 내보내기를 선택하세요."
+
+#: utils/constants/tax.py
+msgid "Accept the agreement statement to download a report."
+msgstr "보고서를 다운로드하려면 동의서에 동의해 주세요."
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Being processed"
+msgstr "처리 중"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Ready"
+msgstr "준비됨"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Failed"
+msgstr "실패"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Cancelled"
+msgstr "취소됨"

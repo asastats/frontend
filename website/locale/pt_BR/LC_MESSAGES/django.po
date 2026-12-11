@@ -9644,3 +9644,66 @@ msgstr "Aprovada"
 msgctxt "DAO session phase"
 msgid "Failed"
 msgstr "Rejeitada"
+
+#: core/context_processors.py
+msgid "CSV reports"
+msgstr "Relatórios CSV"
+
+#: templates/profile_reports.html
+#, python-format
+msgid "The CSV reports you started, to download again or delete. The newest %(count)s are kept."
+msgstr "Os relatórios CSV que você iniciou, para baixar de novo ou excluir. Os %(count)s mais recentes são mantidos."
+
+#: templates/profile_reports.html
+#, python-format
+msgid "Most addresses in one report: %(count)s."
+msgstr "Máximo de endereços em um relatório: %(count)s."
+
+#: templates/profile_reports.html
+msgid "Your subscription does not include CSV export."
+msgstr "Sua assinatura não inclui a exportação CSV."
+
+#: templates/profile_reports.html
+msgid "I accept the agreement statement"
+msgstr "Aceito a declaração de concordância"
+
+#: templates/profile_reports.html
+msgid "Agreement statement"
+msgstr "Declaração de concordância"
+
+#: templates/profile_reports.html
+#, python-format
+msgid "Transactions from %(first)s to %(last)s"
+msgstr "Transações de %(first)s a %(last)s"
+
+#: templates/profile_reports.html
+msgid "The engine met errors: some transactions may be missing."
+msgstr "O motor encontrou erros: algumas transações podem estar faltando."
+
+#: templates/profile_reports.html
+msgid "No CSV reports yet. Open an address and choose CSV export."
+msgstr "Ainda não há relatórios CSV. Abra um endereço e escolha Exportar CSV."
+
+#: utils/constants/tax.py
+msgid "Accept the agreement statement to download a report."
+msgstr "Aceite a declaração de concordância para baixar um relatório."
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Being processed"
+msgstr "Em processamento"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Ready"
+msgstr "Pronto"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Failed"
+msgstr "Falhou"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Cancelled"
+msgstr "Cancelado"

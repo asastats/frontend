@@ -9691,3 +9691,66 @@ msgstr "Aangenomen"
 msgctxt "DAO session phase"
 msgid "Failed"
 msgstr "Verworpen"
+
+#: core/context_processors.py
+msgid "CSV reports"
+msgstr "CSV-rapporten"
+
+#: templates/profile_reports.html
+#, python-format
+msgid "The CSV reports you started, to download again or delete. The newest %(count)s are kept."
+msgstr "De CSV-rapporten die je hebt gestart, om opnieuw te downloaden of te verwijderen. De nieuwste %(count)s worden bewaard."
+
+#: templates/profile_reports.html
+#, python-format
+msgid "Most addresses in one report: %(count)s."
+msgstr "Maximaal aantal adressen in één rapport: %(count)s."
+
+#: templates/profile_reports.html
+msgid "Your subscription does not include CSV export."
+msgstr "Je abonnement bevat geen CSV-export."
+
+#: templates/profile_reports.html
+msgid "I accept the agreement statement"
+msgstr "Ik ga akkoord met de akkoordverklaring"
+
+#: templates/profile_reports.html
+msgid "Agreement statement"
+msgstr "Akkoordverklaring"
+
+#: templates/profile_reports.html
+#, python-format
+msgid "Transactions from %(first)s to %(last)s"
+msgstr "Transacties van %(first)s tot en met %(last)s"
+
+#: templates/profile_reports.html
+msgid "The engine met errors: some transactions may be missing."
+msgstr "De engine is fouten tegengekomen: er ontbreken mogelijk transacties."
+
+#: templates/profile_reports.html
+msgid "No CSV reports yet. Open an address and choose CSV export."
+msgstr "Nog geen CSV-rapporten. Open een adres en kies CSV-export."
+
+#: utils/constants/tax.py
+msgid "Accept the agreement statement to download a report."
+msgstr "Ga akkoord met de akkoordverklaring om een rapport te downloaden."
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Being processed"
+msgstr "In verwerking"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Ready"
+msgstr "Klaar"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Failed"
+msgstr "Mislukt"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Cancelled"
+msgstr "Geannuleerd"

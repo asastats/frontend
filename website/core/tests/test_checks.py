@@ -295,10 +295,8 @@ class TestChecksAreWiredUp:
             "checks sharing one cannot be silenced independently."
         )
 
-    def test_core_checks_ids_carry_the_project_prefix(self):
+    def test_core_checks_ids_carry_the_project_prefix(self, settings):
         """Keeps them out of Django's own `models.W042`-style namespace."""
-        from django.conf import settings
-
         settings.EXPORT_TIERS_ADDRESSES_LIMIT = {}
         for message in check_export_tier_limits(None):
             assert message.id.startswith(f"{ID_PREFIX}.")

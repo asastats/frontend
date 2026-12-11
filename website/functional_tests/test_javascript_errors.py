@@ -92,6 +92,7 @@ SIGNED_IN = [
     ("deactivate_profile",),
     ("profile_api",),
     ("profile_watchlist",),
+    ("profile_reports",),
     ("profile_appearance",),
     ("profile_settings",),
     ("profile_addresses",),

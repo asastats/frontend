@@ -9598,3 +9598,66 @@ msgstr "Kabul edildi"
 msgctxt "DAO session phase"
 msgid "Failed"
 msgstr "Reddedildi"
+
+#: core/context_processors.py
+msgid "CSV reports"
+msgstr "CSV raporları"
+
+#: templates/profile_reports.html
+#, python-format
+msgid "The CSV reports you started, to download again or delete. The newest %(count)s are kept."
+msgstr "Başlattığın CSV raporları; yeniden indirebilir veya silebilirsin. En yeni %(count)s rapor saklanır."
+
+#: templates/profile_reports.html
+#, python-format
+msgid "Most addresses in one report: %(count)s."
+msgstr "Bir rapordaki en fazla adres sayısı: %(count)s."
+
+#: templates/profile_reports.html
+msgid "Your subscription does not include CSV export."
+msgstr "Aboneliğin CSV dışa aktarımını içermiyor."
+
+#: templates/profile_reports.html
+msgid "I accept the agreement statement"
+msgstr "Onay beyanını kabul ediyorum"
+
+#: templates/profile_reports.html
+msgid "Agreement statement"
+msgstr "Onay beyanı"
+
+#: templates/profile_reports.html
+#, python-format
+msgid "Transactions from %(first)s to %(last)s"
+msgstr "%(first)s ile %(last)s arasındaki işlemler"
+
+#: templates/profile_reports.html
+msgid "The engine met errors: some transactions may be missing."
+msgstr "Motor hatalarla karşılaştı: bazı işlemler eksik olabilir."
+
+#: templates/profile_reports.html
+msgid "No CSV reports yet. Open an address and choose CSV export."
+msgstr "Henüz CSV raporu yok. Bir adres aç ve CSV dışa aktarımını seç."
+
+#: utils/constants/tax.py
+msgid "Accept the agreement statement to download a report."
+msgstr "Rapor indirmek için onay beyanını kabul et."
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Being processed"
+msgstr "İşleniyor"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Ready"
+msgstr "Hazır"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Failed"
+msgstr "Başarısız"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Cancelled"
+msgstr "İptal edildi"

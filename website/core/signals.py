@@ -1,16 +1,21 @@
 """Module containing core app signals."""
 
+import logging
+
 from allauth.account.signals import user_signed_up
 from allauth.socialaccount.signals import social_account_added, social_account_updated
 from django.contrib.auth.models import User
 from django.contrib.auth.signals import user_logged_in
-from django.db.models.signals import post_save
+from django.db.models.signals import post_delete, post_save
 from django.dispatch import Signal, receiver
 
+from api.client import BackendError, delete_export_run
 from core.appclient import app_client
 from core.apple import revoke_for_user
-from core.models import AppleSignInToken, Profile
+from core.models import AppleSignInToken, ExportReport, Profile
 from core.sessions import key_digest, trace_logger
+
+logger = logging.getLogger(__name__)
 
 #: Sent with ``user`` when an account is closed (deactivated, deleted within a
 #: week). Receivers drop what must stop at once, e.g. push delivery.
@@ -119,3 +124,18 @@ def trace_app_login(sender, user, request, **kwargs):
             client.platform,
             client.version_string,
         )
+
+
+@receiver(post_delete, sender=ExportReport)
+def delete_report_archive(sender, instance, **kwargs):
+    """Delete the engine's archive of a deleted report; failing must not stop it.
+
+    :param sender: class responsible for signal sending
+    :type sender: :class:`ExportReport`
+    :param instance: the deleted report
+    :type instance: :class:`ExportReport`
+    """
+    try:
+        delete_export_run(instance.value, instance.run)
+    except BackendError as error:
+        logger.warning("export run %s not deleted: %s", instance.run, error)

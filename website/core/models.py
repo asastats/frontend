@@ -13,6 +13,8 @@ from django.db.models.functions import Lower
 from django.http import Http404
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.dateparse import parse_date
+from django.utils.translation import pgettext_lazy
 
 from core.permission_provider import get_permission_provider
 from utils.constants.users import (
@@ -32,6 +34,7 @@ from utils.constants.users import (
     WATCHLIST_SIZE_PER_TIER,
     WEBSOCKET_CONNECTIONS_PER_TIER,
 )
+from utils.constants.tax import TAX_REPORTS_KEPT
 from utils.explorers import normalized_explorer
 from utils.helpers import bundle_from_addresses, create_bundle
 from utils.layouts import layout_choices, locked_layouts, normalized_layout
@@ -1240,3 +1243,86 @@ class ApiKey(models.Model):
             key_hash=cls.hashed(key),
         )
         return instance, key
+
+
+class ExportReport(models.Model):
+    """A CSV report the reader started; the engine keeps its archive by `run`.
+
+    Deleting a row deletes the archive too (`core.signals`). See docs/logbook.md.
+    """
+
+    PROCESSING, READY, FAILED, CANCELLED = "processing", "ready", "failed", "cancelled"
+    STATES = (
+        (PROCESSING, pgettext_lazy("CSV report", "Being processed")),
+        (READY, pgettext_lazy("CSV report", "Ready")),
+        (FAILED, pgettext_lazy("CSV report", "Failed")),
+        (CANCELLED, pgettext_lazy("CSV report", "Cancelled")),
+    )
+
+    profile = models.ForeignKey(Profile, on_delete=models.CASCADE)
+    run = models.UUIDField(unique=True)
+    #: Address, or canonical bundle hash.
+    value = models.CharField(max_length=ADDRESS_LEN)
+    options = models.JSONField(default=dict)
+    state = models.CharField(max_length=10, choices=STATES, default=PROCESSING)
+    requested = models.DateTimeField(auto_now_add=True)
+    #: The archive's file name, without extension.
+    name = models.CharField(max_length=100, blank=True, default="")
+    #: First and last day of the transactions in it.
+    first = models.DateField(null=True, blank=True)
+    last = models.DateField(null=True, blank=True)
+    #: The engine met errors or left out an address.
+    incomplete = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["-requested", "-id"]
+
+    def __str__(self):
+        """Return the account, the moment and the state."""
+        return f"{self.value} {self.requested} {self.state}"
+
+    @property
+    def is_bundle(self):
+        """Return True if the report is of a bundle, not of one address.
+
+        :return: Boolean
+        """
+        return len(self.value) < 51
+
+    @classmethod
+    def start(cls, profile, run, value, options):
+        """Record a started export and delete the reader's reports past the cap.
+
+        :param profile: the reader's profile
+        :type profile: :class:`Profile`
+        :param run: the engine's id of the run
+        :type run: str
+        :param value: address or canonical bundle hash
+        :type value: str
+        :param options: the options sent to the engine
+        :type options: dict
+        :return: :class:`ExportReport`
+        """
+        report = cls.objects.create(
+            profile=profile, run=run, value=value, options=options
+        )
+        for old in cls.objects.filter(profile=profile)[TAX_REPORTS_KEPT:]:
+            old.delete()
+        return report
+
+    def update_from(self, answer):
+        """Save what the engine says about the run.
+
+        :param answer: the engine's state of the run
+        :type answer: dict
+        """
+        state = answer.get("state")
+        if state not in dict(self.STATES) or state == self.state:
+            return
+        self.state = state
+        self.name = answer.get("report") or ""
+        self.first = parse_date(answer.get("first") or "")
+        self.last = parse_date(answer.get("last") or "")
+        analysis = answer.get("analysis")
+        self.incomplete = isinstance(analysis, dict) and any(analysis.values())
+        self.save()

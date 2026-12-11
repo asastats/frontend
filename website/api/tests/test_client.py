@@ -17,6 +17,9 @@ from api.client import (
     asset_value,
     download_export,
     engine_request,
+    delete_export_run,
+    download_export_run,
+    export_run,
     export_status,
     fetch_account_holdings,
     fetch_asset_matches,
@@ -609,6 +612,27 @@ class TestApiClientFunctions:
         mocked_request = mocker.patch("api.client._request")
         returned = nft_market_stats()
         mocked_request.assert_called_once_with("GET", "/api/v2/internal/nft/market-stats/")
+        assert returned == mocked_request.return_value.json.return_value
+
+    # # export_run, download_export_run, delete_export_run
+    def test_api_client_export_run_functionality(self, mocker):
+        mocked_request = mocker.patch("api.client._request")
+        returned = export_run("KEY", "run")
+        mocked_request.assert_called_once_with("GET", "/api/v2/exports/KEY/runs/run/")
+        assert returned == mocked_request.return_value.json.return_value
+
+    def test_api_client_download_export_run_functionality(self, mocker):
+        mocked_request = mocker.patch("api.client._request")
+        returned = download_export_run("KEY", "run")
+        mocked_request.assert_called_once_with(
+            "GET", "/api/v2/exports/KEY/runs/run/download/", stream=True
+        )
+        assert returned == mocked_request.return_value.content
+
+    def test_api_client_delete_export_run_functionality(self, mocker):
+        mocked_request = mocker.patch("api.client._request")
+        returned = delete_export_run("KEY", "run")
+        mocked_request.assert_called_once_with("DELETE", "/api/v2/exports/KEY/runs/run/")
         assert returned == mocked_request.return_value.json.return_value
 
     def test_api_client_cancel_export_posts_to_the_canonical_key(self, mocker):

@@ -1,8 +1,8 @@
 """Integration tests for the CSV export flow.
 
-**The two classes marked ``HEAVY`` are skipped**: they process a report, which is too
-much for this machine, and have never been run. They need a huey process. The rest
-only reads.
+**The two classes marked ``HEAVY`` run only with ``HEAVY_EXPORTS=1``**: they process a
+report, so they need a huey process. The rest only reads. How to run them without the
+tasks waiting in the user's own queue: docs/logbook.md (2026-12-11).
 
 Why the flow is worth covering at all: it is the only stateful conversation the
 website has with the backend, and it spans four endpoints that no test touches
@@ -24,7 +24,9 @@ next run start from the finished state and skip the part being tested.
 """
 
 import csv
+import os
 import time
+import uuid
 import zipfile
 from io import BytesIO
 
@@ -32,9 +34,20 @@ import pytest
 from django.contrib.auth.models import User
 from django.test import TestCase
 
-from api.client import download_export, export_status, reset_export, start_export
+from api.client import (
+    delete_export_run,
+    download_export,
+    download_export_run,
+    export_run,
+    export_status,
+    reset_export,
+    start_export,
+)
 
-HEAVY = pytest.mark.skip("Will be tested on more powerful computer")
+HEAVY = pytest.mark.skipif(
+    not os.environ.get("HEAVY_EXPORTS"),
+    reason="processes a report: needs Huey, set HEAVY_EXPORTS=1",
+)
 
 #: An address with almost no transaction history -- the cheapest thing that
 #: still produces a real report. Tax processing walks the whole history, so
@@ -121,6 +134,12 @@ class ExportPageTest(TestCase):
         )
 
 
+    def test_integration_export_run_the_engine_does_not_know_failed(self):
+        run = uuid.uuid4()
+        self.assertEqual(export_run(TINY_ADDRESS, run), {"state": "failed"})
+        self.assertEqual(delete_export_run(TINY_ADDRESS, run), {"deleted": True})
+
+
 @HEAVY
 class ExportInEurTest(TestCase):
     """The same export with ``fiat`` EUR: its worth amounts say EUR."""
@@ -167,7 +186,8 @@ class ExportLifecycleTest(TestCase):
         reset_export(TINY_ADDRESS)
 
         with self.subTest("start"):
-            start_export(TINY_ADDRESS, TINY_ADDRESS)
+            run = start_export(TINY_ADDRESS, TINY_ADDRESS)["run"]
+            self.addCleanup(delete_export_run, TINY_ADDRESS, run)
             status = export_status(TINY_ADDRESS)
             self.assertTrue(
                 status.get("processing_tax") or status.get("tax_report"),
@@ -186,6 +206,14 @@ class ExportLifecycleTest(TestCase):
             )
 
         report = export_status(TINY_ADDRESS)["tax_report"]
+
+        with self.subTest("the run is kept for the reports page"):
+            kept = export_run(TINY_ADDRESS, run)
+            self.assertEqual((kept["state"], kept["report"]), ("ready", report))
+            self.assertLessEqual(kept["first"], kept["last"])
+            self.assertEqual(
+                download_export_run(TINY_ADDRESS, run), download_export(TINY_ADDRESS)
+            )
 
         with self.subTest("report name is addressable"):
             # export_download splits the name on "_" and expects three parts,

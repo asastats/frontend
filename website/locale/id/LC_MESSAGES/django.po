@@ -9592,3 +9592,66 @@ msgstr "Diterima"
 msgctxt "DAO session phase"
 msgid "Failed"
 msgstr "Ditolak"
+
+#: core/context_processors.py
+msgid "CSV reports"
+msgstr "Laporan CSV"
+
+#: templates/profile_reports.html
+#, python-format
+msgid "The CSV reports you started, to download again or delete. The newest %(count)s are kept."
+msgstr "Laporan CSV yang kamu mulai, untuk diunduh lagi atau dihapus. %(count)s laporan terbaru disimpan."
+
+#: templates/profile_reports.html
+#, python-format
+msgid "Most addresses in one report: %(count)s."
+msgstr "Jumlah alamat terbanyak dalam satu laporan: %(count)s."
+
+#: templates/profile_reports.html
+msgid "Your subscription does not include CSV export."
+msgstr "Langgananmu tidak mencakup ekspor CSV."
+
+#: templates/profile_reports.html
+msgid "I accept the agreement statement"
+msgstr "Saya menyetujui pernyataan persetujuan"
+
+#: templates/profile_reports.html
+msgid "Agreement statement"
+msgstr "Pernyataan persetujuan"
+
+#: templates/profile_reports.html
+#, python-format
+msgid "Transactions from %(first)s to %(last)s"
+msgstr "Transaksi dari %(first)s hingga %(last)s"
+
+#: templates/profile_reports.html
+msgid "The engine met errors: some transactions may be missing."
+msgstr "Mesin menemui kesalahan: beberapa transaksi mungkin tidak ada."
+
+#: templates/profile_reports.html
+msgid "No CSV reports yet. Open an address and choose CSV export."
+msgstr "Belum ada laporan CSV. Buka sebuah alamat dan pilih Ekspor CSV."
+
+#: utils/constants/tax.py
+msgid "Accept the agreement statement to download a report."
+msgstr "Setujui pernyataan persetujuan untuk mengunduh laporan."
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Being processed"
+msgstr "Sedang diproses"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Ready"
+msgstr "Siap"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Failed"
+msgstr "Gagal"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Cancelled"
+msgstr "Dibatalkan"

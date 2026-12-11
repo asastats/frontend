@@ -9434,3 +9434,66 @@ msgstr "可決"
 msgctxt "DAO session phase"
 msgid "Failed"
 msgstr "否決"
+
+#: core/context_processors.py
+msgid "CSV reports"
+msgstr "CSV レポート"
+
+#: templates/profile_reports.html
+#, python-format
+msgid "The CSV reports you started, to download again or delete. The newest %(count)s are kept."
+msgstr "開始した CSV レポートの一覧です。再ダウンロードや削除ができます。新しいものから %(count)s 件まで保存されます。"
+
+#: templates/profile_reports.html
+#, python-format
+msgid "Most addresses in one report: %(count)s."
+msgstr "1 つのレポートに含められるアドレスの上限：%(count)s 件"
+
+#: templates/profile_reports.html
+msgid "Your subscription does not include CSV export."
+msgstr "現在のサブスクリプションには CSV エクスポートが含まれていません。"
+
+#: templates/profile_reports.html
+msgid "I accept the agreement statement"
+msgstr "同意書の内容に同意します"
+
+#: templates/profile_reports.html
+msgid "Agreement statement"
+msgstr "同意書"
+
+#: templates/profile_reports.html
+#, python-format
+msgid "Transactions from %(first)s to %(last)s"
+msgstr "%(first)s から %(last)s までのトランザクション"
+
+#: templates/profile_reports.html
+msgid "The engine met errors: some transactions may be missing."
+msgstr "処理中にエラーが発生しました。一部のトランザクションが含まれていない可能性があります。"
+
+#: templates/profile_reports.html
+msgid "No CSV reports yet. Open an address and choose CSV export."
+msgstr "CSV レポートはまだありません。アドレスを開いて「CSV エクスポート」を選んでください。"
+
+#: utils/constants/tax.py
+msgid "Accept the agreement statement to download a report."
+msgstr "レポートをダウンロードするには、同意書の内容に同意してください。"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Being processed"
+msgstr "処理中"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Ready"
+msgstr "準備完了"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Failed"
+msgstr "失敗"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Cancelled"
+msgstr "キャンセル済み"

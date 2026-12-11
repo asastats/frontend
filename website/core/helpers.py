@@ -13,7 +13,7 @@ from api.client import BackendError, export_status, pnl_state
 from api.client import cancel_export as _cancel_export
 from api.client import reset_export as _reset_export
 from api.client import start_export as _start_export
-from core.models import BundleName
+from core.models import BundleName, ExportReport
 from core.templatetags.core_extras import short_address
 from utils.charts import prepare_consolidated_charts
 from utils.constants.core import (
@@ -299,7 +299,26 @@ def start_export(url_value, addresses, request, **kwargs):
     fiat = fiat_code_for_user(getattr(request, "user", None))
     if fiat != "USD":
         options["fiat"] = fiat
-    return _start_export(url_value, addresses, options)  # enqueues process_addresses
+    started = _start_export(url_value, addresses, options)  # enqueues process_addresses
+    _record_report(request, url_value, options, started)
+    return started
+
+
+def _record_report(request, url_value, options, started):
+    """List the started export on the reader's reports page.
+
+    :param request: Django request object
+    :type request: :class:`django.http.HttpRequest`
+    :param url_value: address or bundle value found in url
+    :type url_value: str
+    :param options: options sent to the engine
+    :type options: dict
+    :param started: the engine's answer; one without runs names none
+    :type started: dict
+    """
+    run = started.get("run") if isinstance(started, dict) else None
+    if run:
+        ExportReport.start(request.user.profile, run, url_value, options)
 
 
 # # PUBLIC BUNDLES

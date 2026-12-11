@@ -9070,3 +9070,66 @@ msgstr "通过"
 msgctxt "DAO session phase"
 msgid "Failed"
 msgstr "未通过"
+
+#: core/context_processors.py
+msgid "CSV reports"
+msgstr "CSV 报告"
+
+#: templates/profile_reports.html
+#, python-format
+msgid "The CSV reports you started, to download again or delete. The newest %(count)s are kept."
+msgstr "你发起的 CSV 报告，可再次下载或删除。系统保留最新的 %(count)s 份。"
+
+#: templates/profile_reports.html
+#, python-format
+msgid "Most addresses in one report: %(count)s."
+msgstr "每份报告最多可包含的地址数：%(count)s。"
+
+#: templates/profile_reports.html
+msgid "Your subscription does not include CSV export."
+msgstr "你的订阅不包含 CSV 导出。"
+
+#: templates/profile_reports.html
+msgid "I accept the agreement statement"
+msgstr "我接受同意声明"
+
+#: templates/profile_reports.html
+msgid "Agreement statement"
+msgstr "同意声明"
+
+#: templates/profile_reports.html
+#, python-format
+msgid "Transactions from %(first)s to %(last)s"
+msgstr "%(first)s 至 %(last)s 的交易"
+
+#: templates/profile_reports.html
+msgid "The engine met errors: some transactions may be missing."
+msgstr "引擎遇到错误：可能缺少部分交易。"
+
+#: templates/profile_reports.html
+msgid "No CSV reports yet. Open an address and choose CSV export."
+msgstr "还没有 CSV 报告。打开一个地址，然后选择“CSV 导出”。"
+
+#: utils/constants/tax.py
+msgid "Accept the agreement statement to download a report."
+msgstr "接受同意声明后才能下载报告。"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Being processed"
+msgstr "处理中"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Ready"
+msgstr "就绪"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Failed"
+msgstr "失败"
+
+#: core/models.py
+msgctxt "CSV report"
+msgid "Cancelled"
+msgstr "已取消"
