@@ -169,3 +169,15 @@ class TestCorePermissiondappMainnetAlgodClient:
         client = mocker.patch(f"{MODULE}.AlgodClient")
         assert _mainnet_algod_client() is client.return_value
         client.assert_called_once_with("tok", "addr")
+
+    def test_core_permissiondapp_mainnet_algod_client_falls_back_to_settings(
+        self, mocker, settings
+    ):
+        settings.ALGOD_URL, settings.ALGOD_TOKEN = "https://node", "token"
+        mocker.patch(
+            f"{MODULE}.environment_variables",
+            return_value={"algod_token_mainnet": "", "algod_address_mainnet": None},
+        )
+        client = mocker.patch(f"{MODULE}.AlgodClient")
+        _mainnet_algod_client()
+        client.assert_called_once_with("token", "https://node")

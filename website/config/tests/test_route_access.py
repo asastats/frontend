@@ -35,11 +35,12 @@ READERS = {"anyone": None, "signed in": 0, **SUBSCRIPTION_TIER_PERMISSIONS}
 LOWEST = {
     "signed in": """
         account_change_password account_confirm_login_code account_email
-        account_reauthenticate account_set_password alerts alerts_count
+        account_confirm_reauthentication_code account_reauthenticate
+        account_request_reauthentication_code account_set_password alerts alerts_count
         alerts_device_register alerts_device_unregister alerts_rule_delete
         alerts_rule_edit alerts_rules alerts_subscribe alerts_unsubscribe asastats
-        bundlename_delete bundlename_edit deactivate_profile dustsweep folks haystack
-        hogswap home idle_farms liverefresh liverefresh-regroup pnl pnl_alert
+        bundlename_delete bundlename_edit deactivate_profile dustsweep
+        export_address export_bundle folks haystack hogswap home idle_farms liverefresh liverefresh-regroup pnl pnl_alert
         pnl_hide pnl_override pnl_process pnl_remove pnl_reset pnl_rows pnl_settings
         pnl_status pnl_updating profile profile_account profile_addresses
         profile_addresses_action profile_api_key_revoke profile_authorize

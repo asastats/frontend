@@ -9548,3 +9548,21 @@ valid key.
 the test of its 202 (kept on 2026-09-24) failed. It now asserts the 400, which still proves the grant; a 202 needs
 addresses, which queue real work. `test_export_integration.py`: only the two classes that process a report are skipped
 now. `test_zz_swap_probe.py` asserted nothing that `test_swap_integration.py` doesn't, and is gone.
+
+## website/core/views.py ExportView, export_download - sign-in and tier checked (2026-12-11)
+
+The tier only hid the CSV button (`export_access` in the address templates): anybody with the URL, signed out too, could
+open `/export/<address>/` and start, cancel, delete or download its report. Found while weighing asastats/channel#1479.
+Both views now send a signed-out reader to sign in and one whose tier does not cover the number of addresses to the
+subscriptions page, before the engine is asked anything. The limits are the ones that show the button
+(`EXPORT_TIERS_ADDRESSES_LIMIT`, in production free:5 to Cluster:10), so anyone who sees it still gets through. A
+reader whose tier lapses can no longer download a report made before. A report of a bundle hash nobody knows is not
+downloaded: its privacy can't be judged. Tests: `core/tests/test_export_access.py`.
+
+## website/core/permission_providers/permissiondapp.py - CI's failures (2026-12-11)
+
+- `_mainnet_algod_client` took the node only from the environment, so where `ALGOD_URL` is unset (GitHub's workflow) the
+  client got None, and signing in an authorized reader, and /profile/, raised `TypeError: NoneType + str`. It now falls
+  back to `settings.ALGOD_URL`, which has a default. The page visit test patches the subscriptions, not to need a node.
+- requirements name `django-allauth>=65.18.0`, and 65.23.1, which CI installs, adds two reauthentication routes. They are
+  in `LOWEST` of `config/tests/test_route_access.py`; the venv here still has 65.18.0.

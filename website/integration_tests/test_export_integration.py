@@ -29,6 +29,7 @@ import zipfile
 from io import BytesIO
 
 import pytest
+from django.contrib.auth.models import User
 from django.test import TestCase
 
 from api.client import download_export, export_status, reset_export, start_export
@@ -67,11 +68,19 @@ def _wait_for_report(address, deadline=EXPORT_DEADLINE):
     return status
 
 
+def _sign_in(client):
+    """Sign `client` in as a reader without a tier, whom one address is open to."""
+    client.force_login(User.objects.create(username="export"))
+
+
 class ExportPageTest(TestCase):
     """Testing class for the export page itself.
 
     Reads export status and renders. No processing is started.
     """
+
+    def setUp(self):
+        _sign_in(self.client)
 
     def test_integration_export_page_renders_for_an_address(self):
         response = self.client.get(f"/export/{TINY_ADDRESS}/")
@@ -209,6 +218,7 @@ class ExportLifecycleTest(TestCase):
             )
 
         with self.subTest("page offers the download once ready"):
+            _sign_in(self.client)
             response = self.client.get(f"/export/{TINY_ADDRESS}/")
             self.assertEqual(
                 response.context.get("finished_tax"),

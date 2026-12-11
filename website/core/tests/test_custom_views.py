@@ -859,7 +859,16 @@ class TestNftMarketView:
 
 
 # # TAX
-class TestExportView(BaseView):
+class SignedInExport(BaseView):
+    """Base class whose request is of a reader any export is open to."""
+
+    def setup_method(self):
+        super().setup_method()
+        self.request.user = mock.MagicMock(is_authenticated=True, is_staff=True)
+        self.request.user.profile.permission = 10**13
+
+
+class TestExportView(SignedInExport):
     """Testing class for :class:`core.views.ExportView`."""
 
     def test_core_views_exportview_is_subclass_of_templateview(self):
@@ -1309,7 +1318,7 @@ class TestTaxAddressPostDownloadView(BasePostDownloadView):
         mocked_delete.assert_not_called()
 
 
-class TestExportDownload(BaseView):
+class TestExportDownload(SignedInExport):
     """Testing class for `export_download`."""
 
     def test_core_views_export_download_for_no_report(self, mocker):

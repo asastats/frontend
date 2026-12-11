@@ -183,6 +183,15 @@ def refusals():
                 in ("/accounts/login/", "/subscriptions/")
             ),
         )
+    answer(
+        "GET",
+        f"{SITE}/export/download/?report=a_b_{ADDRESS}",
+        "export download, signed out",
+        lambda status, headers, body: (
+            status == 302
+            and urlsplit(headers.get("Location", "")).path == "/accounts/login/"
+        ),
+    )
     # a hit would return only the key's own tier
     answer(
         "GET",

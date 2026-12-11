@@ -159,6 +159,11 @@ class JavaScriptErrorTest(FunctionalTest):
             ("core.views.fetch_and_serialize_account", {"side_effect": _payload}),
             ("core.views.check_export_status", {"return_value": {}}),
             ("core.views.check_forbidden_addresses", {}),
+            # /profile/ asks the node through urllib, which the patch below misses
+            (
+                "core.permission_providers.permissiondapp.fetch_subscriptions_for_address",
+                {"return_value": {}},
+            ),
         ):
             patch = mock.patch(target, **kwargs)
             patch.start()

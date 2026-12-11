@@ -13,6 +13,7 @@ from datetime import UTC, datetime
 
 from algosdk.error import AlgodHTTPError
 from algosdk.v2client.algod import AlgodClient
+from django.conf import settings
 
 from core.permission_provider import PermissionProvider
 from core.permission_providers import holdings
@@ -34,13 +35,16 @@ from utils.constants.core import ALGOD_EXCEPTIONS
 
 
 def _mainnet_algod_client():
-    """Return a mainnet Algod client built from the dApp's own environment.
+    """Return a mainnet Algod client built from the dApp's environment, else settings.
 
     :var env: permission-dApp environment variables
     :type env: dict
     :return: :class:`AlgodClient`
     """
     env = environment_variables()
+    if not env["algod_address_mainnet"]:
+        return AlgodClient(settings.ALGOD_TOKEN, settings.ALGOD_URL)
+
     return AlgodClient(env["algod_token_mainnet"], env["algod_address_mainnet"])
 
 

@@ -158,8 +158,11 @@ class TestPrivateBundle:
             assert self.owner.get(path).content == b"x"
 
     def test_private_data_integration_an_export_not_made_yet(self):
-        response = Client().get(f"/export/download/?report=a_b_{TEST_ADDRESS}")
-        assert response.status_code in (200, 302)  # 200 if this engine has one
+        path = f"/export/download/?report=a_b_{TEST_ADDRESS}"
+        assert Client().get(path)["Location"].startswith("/accounts/login/")
+        # the file if this engine has one
+        response = reader("anyone", "Cluster").get(path)
+        assert response.status_code == 200 or response["Location"] == "/"
 
     @pytest.mark.parametrize(
         "value", ["../capabilities/?z=", "..%2Fcapabilities", "x" * 41, ""]

@@ -60,7 +60,13 @@ class ExportPageMixin:
 class ExportPageCurrencyTest(ExportPageMixin, FunctionalTest):
     """The CSV's currency and format: said on the form, sent with the export."""
 
-    def test_an_anonymous_reader_is_told_usd(self):
+    def test_a_signed_out_reader_is_asked_to_sign_in(self):
+        self.browser.get(f"{self.server_url}/export/{ADDRESS}/")
+        self.wait_until(lambda: "/accounts/login/" in self.browser.current_url, 10)
+        self.assertEqual(self.browser.find_elements(By.ID, "process_form"), [])
+
+    def test_a_dollar_reader_is_told_usd(self):
+        self._log_in("USD")
         form = self._open()
         self.assertIn("Worth amounts in USD.", form.text)
 

@@ -972,6 +972,24 @@ class DeskDisplayView(BaseStaticPageView):
 
 
 # # TAX
+def _export_refused(request, addresses):
+    """Return the response turning a reader away from the export of `addresses`, or None.
+
+    :param request: Django request object, of a signed-in reader
+    :type request: :class:`django.http.HttpRequest`
+    :param addresses: public Algorand addresses separated by spaces
+    :type addresses: str
+    :return: :class:`django.http.HttpResponseRedirect` or None
+    """
+    if not may_view_bundle(request.user, addresses):
+        return _bundle_not_viewable(request)
+
+    if not export_access(request.user.profile, len(addresses.split())):
+        return subscriptions_redirect(request)
+
+    return None
+
+
 @method_decorator(csrf_protect, name="dispatch")
 class ExportView(FormView):
     """View for creating ready to import CSV files for account(s)."""
@@ -990,16 +1008,20 @@ class ExportView(FormView):
         :type addresses: str
         :return: object
         """
+        if not request.user.is_authenticated:
+            return redirect_to_login(request.get_full_path())
+
         url_value = self.args[0].upper()
+        is_bundle = len(url_value) < 51
+        addresses = check_bundle_addresses(url_value) if is_bundle else url_value
+        if addresses == "":
+            return redirect("index")
 
-        if len(url_value) < 51:
-            addresses = check_bundle_addresses(url_value)
-            if addresses == "":
-                return redirect("index")
+        refused = _export_refused(request, addresses)
+        if refused:
+            return refused
 
-            if not may_view_bundle(getattr(request, "user", None), addresses):
-                return _bundle_not_viewable(request)
-
+        if is_bundle:
             bundle = create_bundle(addresses)
             if bundle != url_value:
                 return redirect("export_bundle", bundle)
@@ -1170,10 +1192,16 @@ def export_download(request, **kwargs):
     if not re.fullmatch(r"[0-9A-Za-z]{40}|[0-9A-Za-z]{58}", url_value):
         return redirect("index")
 
-    if len(url_value) == 40 and not may_view_bundle(
-        getattr(request, "user", None), check_bundle_addresses(url_value)
-    ):
-        return _bundle_not_viewable(request)
+    if not request.user.is_authenticated:
+        return redirect_to_login(request.get_full_path())
+
+    addresses = check_bundle_addresses(url_value) if len(url_value) == 40 else url_value
+    if addresses == "":
+        return redirect("index")
+
+    refused = _export_refused(request, addresses)
+    if refused:
+        return refused
 
     try:
         content = download_export(url_value)
