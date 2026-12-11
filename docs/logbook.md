@@ -9511,3 +9511,10 @@ Decided by the user's "proceed with how you think it's best": the rule of 2026-1
 `OPEN_WIDGETS` above is gone. `WidgetAccessMixin` refuses a bundle over `MAX_BUNDLE_SIZE` to anybody `may_view_bundle`
 refuses, with the bundle page's own message. It reads `self.addresses`, so a view must set that in its `test_func`;
 the private-bundle test finds one that doesn't.
+
+## website/functional_tests/test_javascript_errors.py: every page (2026-12-11)
+
+The test visited 12 pages; it now visits every route that answers a whole page, signed out and as an owner at the
+highest tier, with the engine down except for the account's own answer. `test_every_page_is_visited` fails for a new
+page in neither list. A visit that ends on another address or with another status than 200 fails too: an error page
+throws nothing. What a click loads later is not covered. Nothing was found.
