@@ -29,13 +29,13 @@ msgstr "Этот API-токен отозван. Выпусти новый на �
 #: api/authentication.py:103
 #, python-format
 msgid "Send the key as `Authorization: %(keyword)s <key>`."
-msgstr "Отправь ключ как `Authorization: %(keyword)s <key>`."
+msgstr "Отправьте ключ как `Authorization: %(keyword)s <key>`."
 
 #: api/authentication.py:142
 msgid ""
 "This server key has been revoked. Create a new one from your profile's API "
 "token page."
-msgstr "Этот серверный ключ отозван. Создай новый на странице API-токена в своём профиле."
+msgstr "Этот серверный ключ отозван. Создайте новый на странице API-токена в своём профиле."
 
 #: api/authentication.py:151
 msgid ""
@@ -92,11 +92,11 @@ msgstr "WebSocket API входит в подписки Professional и Cluster."
 
 #: api/stream.py:203
 msgid "Live data is not available right now; use the REST API."
-msgstr "Живые данные сейчас недоступны; используй REST API."
+msgstr "Живые данные сейчас недоступны; используйте REST API."
 
 #: api/stream.py:276 api/stream.py:281
 msgid "`page` is an address or a bundle hash."
-msgstr "`page` — это адрес или хеш группы."
+msgstr "`page` — это адрес или хеш бандла."
 
 #: api/stream.py:301
 msgid "`limit` is a positive integer."
@@ -106,12 +106,12 @@ msgstr "`limit` — это положительное целое число."
 msgid ""
 "Send `Authorization: Bearer <token>` or `Authorization: Api-Key <key>` with "
 "the handshake."
-msgstr "Отправь `Authorization: Bearer <token>` или `Authorization: Api-Key <key>` при установлении соединения (handshake)."
+msgstr "Отправьте `Authorization: Bearer <token>` или `Authorization: Api-Key <key>` при установлении соединения (handshake)."
 
 #: api/stream.py:421
 #, python-format
 msgid "Your subscription allows %(limit)s open connections."
-msgstr "Открытых подключений, которые позволяет твоя подписка: %(limit)s."
+msgstr "Открытых подключений, которые позволяет ваша подписка: %(limit)s."
 
 #: api/stream.py:460
 msgid "`action` is one of subscribe, unsubscribe, ping."
@@ -119,7 +119,7 @@ msgstr "`action` — одно из: subscribe, unsubscribe, ping."
 
 #: api/stream.py:468
 msgid "Send JSON text frames."
-msgstr "Отправляй текстовые фреймы JSON."
+msgstr "Отправляйте текстовые фреймы JSON."
 
 #: api/stream.py:477
 #, python-format
@@ -128,25 +128,25 @@ msgstr "Не более %(count)s сообщений subscribe в минуту."
 
 #: api/stream.py:499
 msgid "The account could not be valued; try again."
-msgstr "Не удалось оценить аккаунт; попробуй ещё раз."
+msgstr "Не удалось оценить аккаунт; попробуйте ещё раз."
 
 #: api/stream.py:507
 msgid ""
 "This account is too large for one frame; subscribe with `headers` or `limit`."
-msgstr "Этот аккаунт слишком велик для одного фрейма; подпишись с `headers` или `limit`."
+msgstr "Этот аккаунт слишком велик для одного фрейма; подпишитесь с `headers` или `limit`."
 
 #: api/stream.py:532
 msgid ""
 "This page does not fit the addresses your subscription keeps live; "
 "unsubscribe elsewhere or use the REST API."
-msgstr "Эта страница не помещается в число адресов, которые твоя подписка держит в реальном времени; отпишись в другом месте или используй REST API."
+msgstr "Эта страница не помещается в число адресов, которые ваша подписка держит в реальном времени; отпишитесь в другом месте или используйте REST API."
 
 #: api/tiers.py:124
 #, python-format
 msgid ""
 "This bundle has %(asked)s addresses and your subscription allows %(allowed)s "
 "per request."
-msgstr "Адресов в этой группе: %(asked)s; твоя подписка позволяет %(allowed)s на запрос."
+msgstr "Адресов в этом бандле: %(asked)s; ваша подписка позволяет %(allowed)s на запрос."
 
 #: api/value.py:70
 msgid "amount must be a positive whole number of base units."
@@ -158,7 +158,7 @@ msgstr "currency должно быть algo или usd."
 
 #: assetfeedback/forms.py:20
 msgid "What can you tell us?"
-msgstr "Что ты можешь нам рассказать?"
+msgstr "Что вы можете нам рассказать?"
 
 #: assetfeedback/forms.py:25
 msgid "Link (market, pool or announcement)"
@@ -174,11 +174,11 @@ msgstr "Контакт (Discord, X или эл. почта, необязател
 
 #: assetfeedback/forms.py:45
 msgid "Your Algorand address (optional)"
-msgstr "Твой адрес Algorand (необязательно)"
+msgstr "Ваш адрес Algorand (необязательно)"
 
 #: assetfeedback/forms.py:73
 msgid "Enter a valid Algorand address."
-msgstr "Введи действительный адрес Algorand."
+msgstr "Введите действительный адрес Algorand."
 
 #: assetfeedback/models.py:12
 msgid "Where it can be sold"
@@ -202,7 +202,7 @@ msgstr "Другое"
 
 #: core/appclient.py:13
 msgid "Not included in your current plan."
-msgstr "Не входит в твой текущий план."
+msgstr "Не входит в ваш текущий план."
 
 #: core/context_processors.py:38 templates/account/account_inactive.html:21
 #: templates/account/email.html:80 templates/account/password_change.html:36
@@ -275,13 +275,13 @@ msgstr "Настройки"
 #: templates/profile_watchlist.html:4 templates/profile_watchlist.html:7
 #: templates/profile_watchlist.html:8 templates/snippets/watchlist.html:10
 msgid "Watchlist"
-msgstr "Список отслеживания"
+msgstr "Избранное"
 
 #: core/context_processors.py:57 templates/profile_appearance.html:13
 #: templates/profile_appearance.html:16 templates/profile_appearance.html:17
 #: templates/snippets/theme_picker.html:26
 msgid "Appearance"
-msgstr "Внешний вид"
+msgstr "Оформление"
 
 #: core/forms.py:140
 msgid "Use maximum value engine"
@@ -313,7 +313,7 @@ msgstr "Стоимость в"
 
 #: core/forms.py:244
 msgid "Enter Algorand addresses and/or .algo names"
-msgstr "Введи адреса Algorand и/или имена .algo"
+msgstr "Введите адреса Algorand и/или имена .algo"
 
 #: core/forms.py:251
 msgid "Public URL"
@@ -339,7 +339,7 @@ msgstr "Умный маршрутизатор"
 #: core/forms.py:439 templates/profile_settings.html:146
 #: templates/profile_settings.html:159 templates/snippets/asas/meta.html:22
 msgid "Explorer"
-msgstr "Обозреватель блоков"
+msgstr "Эксплорер"
 
 #: core/forms.py:487 templates/profile_settings.html:56
 #: templates/profile_settings.html:68
@@ -422,7 +422,7 @@ msgstr "Валюта сохранена."
 
 #: core/views.py:1779
 msgid "Explorer preference saved."
-msgstr "Обозреватель блоков сохранён."
+msgstr "Эксплорер сохранён."
 
 #: core/views.py:1790
 msgid "Smart router preference saved."
@@ -430,7 +430,7 @@ msgstr "Умный маршрутизатор сохранён."
 
 #: languages/django_msgids.py:12
 msgid "Your password can’t be too similar to your other personal information."
-msgstr "Твой пароль не может быть слишком похож на другую твою личную информацию."
+msgstr "Ваш пароль не может быть слишком похож на другую вашу личную информацию."
 
 #: languages/django_msgids.py:14
 #, python-format
@@ -458,7 +458,7 @@ msgstr[3] "Пароль слишком короткий. Он должен со�
 
 #: languages/django_msgids.py:25
 msgid "Your password can’t be a commonly used password."
-msgstr "Твой пароль не может быть одним из распространённых паролей."
+msgstr "Ваш пароль не может быть одним из распространённых паролей."
 
 #: languages/django_msgids.py:26
 msgid "This password is too common."
@@ -466,7 +466,7 @@ msgstr "Этот пароль слишком распространённый."
 
 #: languages/django_msgids.py:27
 msgid "Your password can’t be entirely numeric."
-msgstr "Твой пароль не может состоять только из цифр."
+msgstr "Ваш пароль не может состоять только из цифр."
 
 #: languages/django_msgids.py:28
 msgid "This password is entirely numeric."
@@ -534,7 +534,7 @@ msgstr "Управление Algofi"
 
 #: languages/engine_msgids.py:26
 msgid "Algofi lend"
-msgstr "Кредитование Algofi"
+msgstr "Лендинг Algofi"
 
 #: languages/engine_msgids.py:27
 msgid "Algofi stability"
@@ -550,7 +550,7 @@ msgstr "Ферма Algofi v2"
 
 #: languages/engine_msgids.py:30
 msgid "Algofi v2 lend"
-msgstr "Кредитование Algofi v2"
+msgstr "Лендинг Algofi v2"
 
 #: languages/engine_msgids.py:31
 msgid "Algofi v2 staking"
@@ -988,7 +988,7 @@ msgstr "Перейти на страницу {0} на Live Coin Watch"
 
 #: languages/engine_msgids.py:122
 msgid "Goanna Lending"
-msgstr "Кредитование Goanna"
+msgstr "Лендинг Goanna"
 
 #: languages/engine_msgids.py:123
 msgid "Gora.fi Validator"
@@ -1287,7 +1287,7 @@ msgstr "Сообщить о неверном переводе"
 
 #: languages/templates/languages/report.html:7
 msgid "Only your note, the page and the language are sent."
-msgstr "Отправляются только твоё примечание, страница и язык."
+msgstr "Отправляются только ваше примечание, страница и язык."
 
 #: languages/templates/languages/report.html:15
 #: templates/assetfeedback/_modal.html:28
@@ -1329,7 +1329,7 @@ msgstr "Страница не найдена"
 
 #: templates/404.html:20
 msgid "Sorry, but the page you were trying to view does not exist."
-msgstr "Извини, страницы, которую ты пытаешься открыть, не существует."
+msgstr "Извините, страницы, которую вы пытаетесь открыть, не существует."
 
 #: templates/404.html:21 templates/500.html:18
 msgid "Go to the home page"
@@ -1343,7 +1343,7 @@ msgstr "Внутренняя ошибка сервера"
 msgid ""
 "We're sorry, but something went wrong. The development team has been "
 "informed and the problem will be resolved as soon as possible."
-msgstr "Извини, что-то пошло не так. Команда разработчиков уже уведомлена, и проблема будет устранена как можно скорее."
+msgstr "Извините, что-то пошло не так. Команда разработчиков уже уведомлена, и проблема будет устранена как можно скорее."
 
 #: templates/500r.html:5
 msgid "Cache is loading"
@@ -1356,7 +1356,7 @@ msgstr "Сервер загружает кеш"
 #: templates/500r.html:22
 msgid ""
 "Sorry for the inconvenience - the requested page will refresh in a minute."
-msgstr "Извини за неудобства: запрошенная страница обновится через минуту."
+msgstr "Извините за неудобства: запрошенная страница обновится через минуту."
 
 #: templates/503r.html:5 templates/503r.html:59
 msgid "Too many requests"
@@ -1400,14 +1400,14 @@ msgid_plural ""
 "This page keeps updating on the slower sixty-second timer. Your free "
 "allowance tops up by <span class=\"whitespace-nowrap\">%(minutes)s minutes</"
 "span> each week."
-msgstr[0] "Эта страница продолжает обновляться с более медленным интервалом в шестьдесят секунд. Твой бесплатный лимит каждую неделю пополняется на <span class=\"whitespace-nowrap\">%(minutes)s минуту</span>."
-msgstr[1] "Эта страница продолжает обновляться с более медленным интервалом в шестьдесят секунд. Твой бесплатный лимит каждую неделю пополняется на <span class=\"whitespace-nowrap\">%(minutes)s минуты</span>."
-msgstr[2] "Эта страница продолжает обновляться с более медленным интервалом в шестьдесят секунд. Твой бесплатный лимит каждую неделю пополняется на <span class=\"whitespace-nowrap\">%(minutes)s минут</span>."
-msgstr[3] "Эта страница продолжает обновляться с более медленным интервалом в шестьдесят секунд. Твой бесплатный лимит каждую неделю пополняется на <span class=\"whitespace-nowrap\">%(minutes)s минуты</span>."
+msgstr[0] "Эта страница продолжает обновляться с более медленным интервалом в шестьдесят секунд. Ваш бесплатный лимит каждую неделю пополняется на <span class=\"whitespace-nowrap\">%(minutes)s минуту</span>."
+msgstr[1] "Эта страница продолжает обновляться с более медленным интервалом в шестьдесят секунд. Ваш бесплатный лимит каждую неделю пополняется на <span class=\"whitespace-nowrap\">%(minutes)s минуты</span>."
+msgstr[2] "Эта страница продолжает обновляться с более медленным интервалом в шестьдесят секунд. Ваш бесплатный лимит каждую неделю пополняется на <span class=\"whitespace-nowrap\">%(minutes)s минут</span>."
+msgstr[3] "Эта страница продолжает обновляться с более медленным интервалом в шестьдесят секунд. Ваш бесплатный лимит каждую неделю пополняется на <span class=\"whitespace-nowrap\">%(minutes)s минуты</span>."
 
 #: templates/_swap_entry.html:134
 msgid "Subscribe for unlimited"
-msgstr "Оформи подписку без ограничений"
+msgstr "Оформите подписку без ограничений"
 
 #: templates/_swap_entry.html:145
 msgid "Live log"
@@ -1448,7 +1448,7 @@ msgid ""
 "To deliver real-time valuations and complete asset visibility for every ASA "
 "and NFT on Algorand — empowering users, developers, and investors to manage "
 "portfolios with confidence, transparency, and full data sovereignty."
-msgstr "Давать оценку в реальном времени и полную картину каждого ASA и NFT в Algorand, чтобы пользователи, разработчики и инвесторы управляли портфелями уверенно, прозрачно и с полным контролем над своими данными."
+msgstr "Давать оценку в реальном времени и полную картину каждого ASA и NFT в Algorand, чтобы пользователи, разработчики и инвесторы управляли портфолио уверенно, прозрачно и с полным контролем над своими данными."
 
 #: templates/about.html:16
 msgid "What We Offer"
@@ -1462,12 +1462,12 @@ msgstr "✅ Оценка ASA и NFT в реальном времени со вс
 msgid ""
 "✅ Comprehensive portfolio tracking across wallets, DeFi protocols, and "
 "smart contracts"
-msgstr "✅ Полное отслеживание портфеля в кошельках, протоколах DeFi и смарт-контрактах"
+msgstr "✅ Полное отслеживание портфолио в кошельках, DeFi-протоколах и смарт-контрактах"
 
 #: templates/about.html:21
 msgid ""
 "✅ Bundle management — group and label multiple addresses with custom names"
-msgstr "✅ Управление группами — объединяй несколько адресов и давай им собственные названия"
+msgstr "✅ Управление бандлами — объединяйте несколько адресов и давайте им собственные названия"
 
 #: templates/about.html:22
 msgid "✅ Mobile apps for iOS and Android"
@@ -1476,7 +1476,7 @@ msgstr "✅ Мобильные приложения для iOS и Android"
 #: templates/about.html:23
 msgid ""
 "✅ Developer API (v2) — fetch valuations, bundle data, NFT pricing, and more"
-msgstr "✅ API для разработчиков (v2) — оценки, данные групп, цены NFT и многое другое"
+msgstr "✅ API для разработчиков (v2) — оценки, данные бандлов, цены NFT и многое другое"
 
 #: templates/about.html:24
 msgid ""
@@ -1508,13 +1508,13 @@ msgstr "Управление DAO сформировано через долго�
 #: templates/about.html:33
 msgid ""
 "The initial governor cohort is fixed; no new seats are currently being added."
-msgstr "Первоначальный состав governors зафиксирован; новые места сейчас не добавляются."
+msgstr "Первоначальный состав участников DAO зафиксирован; новые места сейчас не добавляются."
 
 #: templates/about.html:34
 msgid ""
 "Governors' privileges on the site, such as API access, are active via on-"
 "chain smart contracts (Permission, Subtopia)."
-msgstr "Привилегии governors на сайте, такие как доступ к API, действуют через смарт-контракты в блокчейне (Permission, Subtopia)."
+msgstr "Привилегии участников DAO на сайте, такие как доступ к API, действуют через смарт-контракты в блокчейне (Permission, Subtopia)."
 
 #: templates/about.html:35
 msgid ""
@@ -1538,7 +1538,7 @@ msgid ""
 "discussions\" target=\"_blank\" rel=\"noopener\" title=\"Visit discussions "
 "section in our GitHub\">DAO Governance discussions</a> are all publicly "
 "available on GitHub."
-msgstr "«DAO задумано стабильным. Новые места будут добавляться только по конкретным предложениям, за которые голосуют действующие governors. Членство намеренно закрытое, прозрачное и зафиксированное, если его не расширит официальное управление в блокчейне». — <a href=\"https://medium.com/@asastats/dao-subscription-and-governance-staking-updates-c2d3244f4c03\" target=\"_blank\" rel=\"noopener\" title=\"Read the full article on Medium\">ASA Stats на Medium: новая модель мест DAO</a> <a href=\"https://github.com/asastats/dao-discussion/discussions\" target=\"_blank\" rel=\"noopener\" title=\"Visit discussions section in our GitHub\">Обсуждения управления DAO</a> полностью открыты на GitHub."
+msgstr "«DAO задумано стабильным. Новые места будут добавляться только по конкретным предложениям, за которые голосуют действующие участники DAO. Членство намеренно закрытое, прозрачное и зафиксированное, если его не расширит официальное управление в блокчейне». — <a href=\"https://medium.com/@asastats/dao-subscription-and-governance-staking-updates-c2d3244f4c03\" target=\"_blank\" rel=\"noopener\" title=\"Read the full article on Medium\">ASA Stats на Medium: новая модель мест DAO</a> <a href=\"https://github.com/asastats/dao-discussion/discussions\" target=\"_blank\" rel=\"noopener\" title=\"Visit discussions section in our GitHub\">Обсуждения управления DAO</a> полностью открыты на GitHub."
 
 #: templates/about.html:41
 msgid "Infrastructure & Design Principles"
@@ -1597,7 +1597,7 @@ msgstr "Голосование DAO и расширение казны — час
 msgid ""
 "“ASA Stats no longer belongs to one person — it belongs to its governors and "
 "users.”"
-msgstr "«ASA Stats больше не принадлежит одному человеку — он принадлежит своим governors и пользователям»."
+msgstr "«ASA Stats больше не принадлежит одному человеку — он принадлежит своим участникам DAO и пользователям»."
 
 #: templates/about.html:61
 msgid "Community-Driven, Feature-Led"
@@ -1638,7 +1638,7 @@ msgstr "Аккаунт неактивен"
 #: templates/account/account_inactive.html:5
 #, python-format
 msgid "Your %(url)s account is inactive."
-msgstr "Твой аккаунт %(url)s неактивен."
+msgstr "Ваш аккаунт %(url)s неактивен."
 
 #: templates/account/account_inactive.html:7
 msgid "Account inactive"
@@ -1724,7 +1724,7 @@ msgstr "Добавить или изменить эл. почту"
 msgid ""
 "Here on this page you can add, change or delete emails associated with your "
 "%(url)s account."
-msgstr "На этой странице можно добавить, изменить или удалить адреса эл. почты, связанные с твоим аккаунтом %(url)s."
+msgstr "На этой странице можно добавить, изменить или удалить адреса эл. почты, связанные с вашим аккаунтом %(url)s."
 
 #: templates/account/email.html:10
 msgid "Profile email addresses"
@@ -1732,7 +1732,7 @@ msgstr "Адреса эл. почты профиля"
 
 #: templates/account/email.html:16
 msgid "The following email addresses are associated with your account:"
-msgstr "С твоим аккаунтом связаны такие адреса эл. почты:"
+msgstr "С вашим аккаунтом связаны такие адреса эл. почты:"
 
 #: templates/account/email.html:31
 msgid "Verified"
@@ -1765,7 +1765,7 @@ msgid ""
 "<strong>Warning:</strong> You currently do not have any email address set "
 "up. You should add an email address so you can receive notifications, reset "
 "your password, etc."
-msgstr "<strong>Внимание:</strong> сейчас у тебя не указан ни один адрес эл. почты. Добавь адрес, чтобы получать уведомления, сбрасывать пароль и т. д."
+msgstr "<strong>Внимание:</strong> сейчас у вас не указан ни один адрес эл. почты. Добавьте адрес, чтобы получать уведомления, сбрасывать пароль и т. д."
 
 #: templates/account/email.html:69
 msgid "Add email"
@@ -1789,7 +1789,7 @@ msgstr "Добро пожаловать в %(name)s!"
 msgid ""
 "We're glad to have you here. After clicking on the link below, you'll be "
 "redirected to your home page on our website."
-msgstr "Мы рады, что ты с нами. Нажав на ссылку ниже, ты перейдёшь на свою главную страницу на нашем сайте."
+msgstr "Мы рады, что вы с нами. Нажав на ссылку ниже, вы перейдёте на свою главную страницу на нашем сайте."
 
 #: templates/account/email/email_confirmation_message.html:106
 #: templates/account/email/email_confirmation_message.html:143
@@ -1803,7 +1803,7 @@ msgstr "НАЧАТЬ"
 msgid ""
 "Find us on social media and let your friends, family and colleagues know "
 "about %(name)s."
-msgstr "Следи за нами в соцсетях и расскажи о %(name)s друзьям, семье и коллегам."
+msgstr "Следите за нами в соцсетях и расскажите о %(name)s друзьям, семье и коллегам."
 
 #: templates/account/email/email_confirmation_message.html:158
 #, python-format
@@ -1813,13 +1813,13 @@ msgid ""
 "webkit-text-size-adjust: 100%%; text-decoration: none; font-family: sans-"
 "serif; font-size: 12px; line-height: 15px; color: #005a34;\">delete</a> the "
 "account if it has been created without your consent."
-msgstr "Этот адрес эл. почты связан с аккаунтом %(url)s: <a href=\"%(url)s/profile/deactivate/\" style=\"-ms-text-size-adjust: 100%%; -webkit-text-size-adjust: 100%%; text-decoration: none; font-family: sans-serif; font-size: 12px; line-height: 15px; color: #005a34;\">удали</a> аккаунт, если он создан без твоего согласия."
+msgstr "Этот адрес эл. почты связан с аккаунтом %(url)s: <a href=\"%(url)s/profile/deactivate/\" style=\"-ms-text-size-adjust: 100%%; -webkit-text-size-adjust: 100%%; text-decoration: none; font-family: sans-serif; font-size: 12px; line-height: 15px; color: #005a34;\">удалите</a> аккаунт, если он создан без вашего согласия."
 
 #: templates/account/email/password_reset_key_message.html:9
 #: templates/account/email/password_reset_key_subject.txt:3
 #, python-format
 msgid "Choose a new password for %(url)s"
-msgstr "Выбери новый пароль для %(url)s"
+msgstr "Выберите новый пароль для %(url)s"
 
 #: templates/account/email/password_reset_key_message.html:70
 #: templates/account/email/password_reset_key_message.html:95
@@ -1827,7 +1827,7 @@ msgstr "Выбери новый пароль для %(url)s"
 msgid ""
 "We've received a request to reset your password. No changes have been made "
 "to your account yet."
-msgstr "Мы получили запрос на сброс твоего пароля. Твой аккаунт пока не изменён."
+msgstr "Мы получили запрос на сброс вашего пароля. Ваш аккаунт пока не изменён."
 
 #: templates/account/email/password_reset_key_message.html:94
 #: templates/account/email/password_reset_key_message.txt:1
@@ -1838,7 +1838,7 @@ msgstr "Привет, %(user_display)s!"
 #: templates/account/email/password_reset_key_message.html:97
 #: templates/account/email/password_reset_key_message.txt:5
 msgid "You can reset your password by clicking the link below:"
-msgstr "Ты можешь сбросить пароль, нажав на ссылку ниже:"
+msgstr "Вы можете сбросить пароль, нажав на ссылку ниже:"
 
 #: templates/account/email/password_reset_key_message.html:105
 msgid "RESET YOUR PASSWORD"
@@ -1847,7 +1847,7 @@ msgstr "СБРОСИТЬ ПАРОЛЬ"
 #: templates/account/email/password_reset_key_message.html:113
 #: templates/account/email/password_reset_key_message.txt:9
 msgid "If you didn't request this, you can ignore this email or let us know."
-msgstr "Если это был не твой запрос, можешь проигнорировать это письмо или сообщить нам."
+msgstr "Если это был не ваш запрос, можете проигнорировать это письмо или сообщить нам."
 
 #: templates/account/email/password_reset_key_message.html:145
 #, python-format
@@ -1856,11 +1856,11 @@ msgstr "Этот адрес эл. почты связан с аккаунтом 
 
 #: templates/account/email/password_reset_key_message.html:145
 msgid "delete"
-msgstr "удали"
+msgstr "удалите"
 
 #: templates/account/email/password_reset_key_message.html:145
 msgid "the account if it has been created without your consent."
-msgstr "аккаунт, если он создан без твоего согласия."
+msgstr "аккаунт, если он создан без вашего согласия."
 
 #: templates/account/email_confirm.html:6
 msgid "Confirm email"
@@ -1869,7 +1869,7 @@ msgstr "Подтвердить эл. почту"
 #: templates/account/email_confirm.html:7
 #, python-format
 msgid "Confirm email and associate it to your %(url)s account."
-msgstr "Подтверди эл. почту и привяжи её к своему аккаунту %(url)s."
+msgstr "Подтвердите эл. почту и привяжите её к своему аккаунту %(url)s."
 
 #: templates/account/email_confirm.html:10
 msgid "Confirm email address"
@@ -1880,7 +1880,7 @@ msgstr "Подтвердить адрес эл. почты"
 msgid ""
 "Please confirm that <a href=\"mailto:%(email)s\">%(email)s</a> is an email "
 "address for user %(user_display)s."
-msgstr "Подтверди, что <a href=\"mailto:%(email)s\">%(email)s</a> — адрес эл. почты пользователя %(user_display)s."
+msgstr "Подтвердите, что <a href=\"mailto:%(email)s\">%(email)s</a> — адрес эл. почты пользователя %(user_display)s."
 
 #: templates/account/email_confirm.html:27
 msgid "Confirm"
@@ -1891,7 +1891,7 @@ msgstr "Подтвердить"
 msgid ""
 "This email confirmation link expired or is invalid. <a "
 "href=\"%(email_url)s\">Please issue a new email confirmation request</a>."
-msgstr "Эта ссылка для подтверждения устарела или недействительна. <a href=\"%(email_url)s\">Отправь новый запрос на подтверждение эл. почты</a>."
+msgstr "Эта ссылка для подтверждения устарела или недействительна. <a href=\"%(email_url)s\">Отправьте новый запрос на подтверждение эл. почты</a>."
 
 #: templates/account/login.html:3
 msgid "Login page"
@@ -1907,7 +1907,7 @@ msgstr "Здесь можно войти в свой аккаунт %(name)s с 
 #: templates/account/login.html:6
 #, python-format
 msgid "Login to your %(name)s account"
-msgstr "Вход в твой аккаунт %(name)s"
+msgstr "Вход в аккаунт %(name)s"
 
 #: templates/account/login.html:9
 msgid "Login"
@@ -1919,18 +1919,18 @@ msgstr "Ещё нет аккаунта?"
 
 #: templates/account/login.html:16 templates/snippets/modal_login.html:75
 msgid "Forgot password?"
-msgstr "Не помнишь пароль?"
+msgstr "Не помните пароль?"
 
 #: templates/account/login.html:18
 #, python-format
 msgid ""
 "Login to your %(website_name)s account in order to reach your home page and "
 "browse your other private pages on this website."
-msgstr "Войди в свой аккаунт %(website_name)s, чтобы открыть главную страницу и просматривать другие свои личные страницы на этом сайте."
+msgstr "Войдите в свой аккаунт %(website_name)s, чтобы открыть главную страницу и просматривать другие свои личные страницы на этом сайте."
 
 #: templates/account/logout.html:7
 msgid "Are you sure you want to log out?"
-msgstr "Ты действительно хочешь выйти?"
+msgstr "Вы действительно хотите выйти?"
 
 #: templates/account/logout.html:15
 msgid "Logout"
@@ -2009,7 +2009,7 @@ msgstr "На этой странице можно начать сброс пар
 
 #: templates/account/password_reset.html:8
 msgid "Forgotten your password?"
-msgstr "Не помнишь пароль?"
+msgstr "Не помните пароль?"
 
 #: templates/account/password_reset.html:26
 msgid "Reset my password"
@@ -2021,7 +2021,7 @@ msgid ""
 "Enter your email in the field above if your %(website_name)s password is "
 "forgotten. Ask for help in our community channels if you have any trouble "
 "resetting your password."
-msgstr "Введи свою эл. почту в поле выше, если не помнишь пароль %(website_name)s. Если сбросить пароль не получается, попроси помощи в наших каналах сообщества."
+msgstr "Введите свою эл. почту в поле выше, если не помните пароль %(website_name)s. Если сбросить пароль не получается, попросите помощи в наших каналах сообщества."
 
 #: templates/account/password_reset.html:39
 #: templates/account/password_reset_done.html:15
@@ -2036,7 +2036,7 @@ msgstr "Пароль успешно изменён"
 
 #: templates/account/password_reset_done.html:5
 msgid "Your password change was successful."
-msgstr "Твой пароль успешно изменён."
+msgstr "Ваш пароль успешно изменён."
 
 #: templates/account/password_reset_done.html:7
 msgid "Password reset done"
@@ -2046,7 +2046,7 @@ msgstr "Сброс выполнен"
 msgid ""
 "We have sent you an email. Please contact us if you do not receive it within "
 "a few minutes."
-msgstr "Мы отправили тебе письмо. Свяжись с нами, если не получишь его в течение нескольких минут."
+msgstr "Мы отправили вам письмо. Свяжитесь с нами, если не получите его в течение нескольких минут."
 
 #: templates/account/password_reset_from_key.html:4
 #: templates/account/password_reset_from_key_done.html:7
@@ -2069,12 +2069,12 @@ msgid ""
 "The password reset link was invalid, possibly because it has already been "
 "used.  Please request a <a href=\"%(passwd_reset_url)s\">new password reset</"
 "a>."
-msgstr "Ссылка для сброса пароля недействительна, возможно, потому что её уже использовали. Отправь новый <a href=\"%(passwd_reset_url)s\">запрос на сброс пароля</a>."
+msgstr "Ссылка для сброса пароля недействительна, возможно, потому что её уже использовали. Отправьте новый <a href=\"%(passwd_reset_url)s\">запрос на сброс пароля</a>."
 
 #: templates/account/password_reset_from_key.html:35
 #: templates/account/password_reset_from_key_done.html:10
 msgid "Your password is now changed."
-msgstr "Твой пароль изменён."
+msgstr "Ваш пароль изменён."
 
 #: templates/account/password_reset_from_key_done.html:4
 msgid "Password change done"
@@ -2104,12 +2104,12 @@ msgstr "Страница регистрации"
 msgid ""
 "Sign up for a %(name)s account by an email and password or by connecting a "
 "social media provider."
-msgstr "Зарегистрируйся в %(name)s с помощью эл. почты и пароля или подключив соцсеть."
+msgstr "Зарегистрируйтесь в %(name)s с помощью эл. почты и пароля или подключив соцсеть."
 
 #: templates/account/signup.html:6
 #, python-format
 msgid "Signup for %(name)s account"
-msgstr "Регистрация в %(name)s"
+msgstr "Создать аккаунт %(name)s"
 
 #: templates/account/signup.html:16
 msgid "Already have an account?"
@@ -2122,7 +2122,7 @@ msgid ""
 "href=\"%(terms_url)s\" title=\"%(name)s Terms of Use\">Terms of use</a> and "
 "that you have read the %(name)s <a href=\"%(privacy_url)s\" title=\"%(name)s "
 "app privacy policy\">Privacy Policy</a>, including use of cookies."
-msgstr "Нажимая кнопку «Зарегистрироваться» на этой странице, ты соглашаешься с <a href=\"%(terms_url)s\" title=\"%(name)s Terms of Use\">условиями использования</a> %(name)s и подтверждаешь ознакомление с <a href=\"%(privacy_url)s\" title=\"%(name)s app privacy policy\">политикой конфиденциальности</a>, в том числе с использованием файлов cookie."
+msgstr "Нажимая кнопку «Зарегистрироваться» на этой странице, вы соглашаетесь с <a href=\"%(terms_url)s\" title=\"%(name)s Terms of Use\">условиями использования</a> %(name)s и подтверждаете ознакомление с <a href=\"%(privacy_url)s\" title=\"%(name)s app privacy policy\">политикой конфиденциальности</a>, в том числе с использованием файлов cookie."
 
 #: templates/account/signup.html:19
 #, python-format
@@ -2133,7 +2133,7 @@ msgid ""
 "href=\"%(url)s/auth_privacy.html\" target=\"_blank\" rel=\"noopener\" "
 "title=\"%(name)s Privacy Policy\">Privacy Policy</a>, including use of "
 "cookies."
-msgstr "Нажимая кнопку «Зарегистрироваться» на этой странице, ты соглашаешься с <a href=\"%(terms_url)s\" target=\"_blank\" rel=\"noopener\" title=\"%(name)s Terms of Use\">условиями использования</a> %(name)s и подтверждаешь ознакомление с <a href=\"%(url)s/auth_privacy.html\" target=\"_blank\" rel=\"noopener\" title=\"%(name)s Privacy Policy\">политикой конфиденциальности</a>, в том числе с использованием файлов cookie."
+msgstr "Нажимая кнопку «Зарегистрироваться» на этой странице, вы соглашаетесь с <a href=\"%(terms_url)s\" target=\"_blank\" rel=\"noopener\" title=\"%(name)s Terms of Use\">условиями использования</a> %(name)s и подтверждаете ознакомление с <a href=\"%(url)s/auth_privacy.html\" target=\"_blank\" rel=\"noopener\" title=\"%(name)s Privacy Policy\">политикой конфиденциальности</a>, в том числе с использованием файлов cookie."
 
 #: templates/account/snippets/already_logged_in.html:5
 #, python-format
@@ -2157,18 +2157,18 @@ msgstr "Подтверждение отправлено"
 
 #: templates/account/verification_sent.html:5
 msgid "We have sent an email to you for verification."
-msgstr "Мы отправили тебе письмо для подтверждения."
+msgstr "Мы отправили вам письмо для подтверждения."
 
 #: templates/account/verification_sent.html:8
 msgid "Verify your email address"
-msgstr "Подтверди свой адрес эл. почты"
+msgstr "Подтвердите свой адрес эл. почты"
 
 #: templates/account/verification_sent.html:11
 msgid ""
 "We have sent an email to you for verification. Follow the link provided to "
 "finalize the signup process. Please contact us if you do not receive it "
 "within a few minutes."
-msgstr "Мы отправили тебе письмо для подтверждения. Перейди по ссылке в нём, чтобы завершить регистрацию. Свяжись с нами, если не получишь его в течение нескольких минут."
+msgstr "Мы отправили вам письмо для подтверждения. Перейдите по ссылке в нём, чтобы завершить регистрацию. Свяжитесь с нами, если не получите его в течение нескольких минут."
 
 #: templates/account_deletion.html:3
 #, python-format
@@ -2195,7 +2195,7 @@ msgstr "Как удалить"
 
 #: templates/account_deletion.html:16
 msgid "Sign in."
-msgstr "Войди."
+msgstr "Войдите."
 
 #: templates/account_deletion.html:17
 msgid "Open <strong>Profile</strong>, then <strong>Account</strong>."
@@ -2205,12 +2205,12 @@ msgstr "Открой <strong>Профиль</strong>, затем <strong>Акк�
 msgid ""
 "Choose <strong>Delete account</strong>, enter the characters from the image "
 "and confirm."
-msgstr "Выбери <strong>Удалить аккаунт</strong>, введи символы с изображения и подтверди."
+msgstr "Выберите <strong>Удалить аккаунт</strong>, введите символы с изображения и подтвердите."
 
 #: templates/account_deletion.html:20
 msgid ""
 "You are signed out at once, and the account can no longer be used to sign in."
-msgstr "Ты сразу выйдешь из системы, и аккаунт больше нельзя будет использовать для входа."
+msgstr "Вы сразу выйдете из системы, и аккаунт больше нельзя будет использовать для входа."
 
 #: templates/account_deletion.html:25
 msgid "When it is deleted"
@@ -2228,7 +2228,7 @@ msgstr "Что удаляется"
 
 #: templates/account_deletion.html:35
 msgid "Your account: username, email address and name."
-msgstr "Твой аккаунт: имя пользователя, адрес эл. почты и имя."
+msgstr "Ваш аккаунт: имя пользователя, адрес эл. почты и имя."
 
 #: templates/account_deletion.html:36
 msgid ""
@@ -2238,19 +2238,19 @@ msgstr "Связанные с ним способы входа: эл. почта
 
 #: templates/account_deletion.html:37
 msgid "Your profile, settings and API token."
-msgstr "Твой профиль, настройки и API-токен."
+msgstr "Ваш профиль, настройки и API-токен."
 
 #: templates/account_deletion.html:38
 msgid "Your bundle names and linked addresses."
-msgstr "Названия твоих групп и привязанные адреса."
+msgstr "Названия ваших бандлов и привязанные адреса."
 
 #: templates/account_deletion.html:39
 msgid "Your alerts and the browsers or devices registered to receive them."
-msgstr "Твои оповещения и браузеры или устройства, зарегистрированные для их получения."
+msgstr "Ваши оповещения и браузеры или устройства, зарегистрированные для их получения."
 
 #: templates/account_deletion.html:40
 msgid "Your profit and loss settings and the figures you entered."
-msgstr "Твои настройки прибыли и убытка и введённые тобой суммы."
+msgstr "Ваши настройки P&L и введённые вами суммы."
 
 #: templates/account_deletion.html:46
 msgid "What is not deleted"
@@ -2273,11 +2273,11 @@ msgstr "Вопросы"
 msgid ""
 "If you cannot sign in any more and want your account deleted, contact us at "
 "info@%(website_base_domain)s."
-msgstr "Если ты больше не можешь войти и хочешь удалить аккаунт, напиши нам на info@%(website_base_domain)s."
+msgstr "Если вы больше не можете войти и хотите удалить аккаунт, напишите нам на info@%(website_base_domain)s."
 
 #: templates/address.html:77 templates/address_dynamic.html:80
 msgid "Total value:"
-msgstr "Общая стоимость:"
+msgstr "Итого:"
 
 #: templates/address.html:109 templates/address_dynamic.html:104
 #, python-format
@@ -2303,45 +2303,45 @@ msgstr "Исторические данные"
 #: templates/address.html:130 templates/address.html:146
 #: templates/address_dynamic.html:130 templates/address_dynamic.html:146
 msgid "Profit and loss report is ready"
-msgstr "Отчёт о прибыли и убытке готов"
+msgstr "Отчёт P&L готов"
 
 #: templates/address.html:130 templates/address.html:146
 #: templates/address_dynamic.html:130 templates/address_dynamic.html:146
 msgid "Your profit and loss report is being processed"
-msgstr "Твой отчёт о прибыли и убытке обрабатывается"
+msgstr "Ваш отчёт P&L обрабатывается"
 
 #: templates/address.html:130 templates/address.html:146
 #: templates/address_dynamic.html:130 templates/address_dynamic.html:146
 msgid "Profit and loss for the addresses on this page"
-msgstr "Прибыль и убыток для адресов на этой странице"
+msgstr "P&L для адресов на этой странице"
 
 #: templates/address.html:130 templates/address.html:146
 #: templates/address_dynamic.html:130 templates/address_dynamic.html:146
 msgid "Profit and loss ready"
-msgstr "Прибыль и убыток готовы"
+msgstr "Отчёт P&L готов"
 
 #: templates/address.html:130 templates/address.html:146
 #: templates/address_dynamic.html:130 templates/address_dynamic.html:146
 msgid "Profit and loss: processing"
-msgstr "Прибыль и убыток: обработка"
+msgstr "P&L: обработка"
 
 #: templates/address.html:130 templates/address.html:146
 #: templates/address_dynamic.html:130 templates/address_dynamic.html:146
 msgid "Profit and loss"
-msgstr "Прибыль и убыток"
+msgstr "P&L"
 
 #: templates/address.html:136 templates/address_dynamic.html:136
 msgid "Download processed CSV files"
-msgstr "Скачать обработанные CSV-файлы"
+msgstr "Скачать готовые CSV-файлы"
 
 #: templates/address.html:136 templates/address.html:152
 #: templates/address_dynamic.html:136 templates/address_dynamic.html:152
 msgid "CSV export"
-msgstr "Экспорт CSV"
+msgstr "CSV-экспорт"
 
 #: templates/address.html:152 templates/address_dynamic.html:152
 msgid "Download processed CSV file"
-msgstr "Скачать обработанный CSV-файл"
+msgstr "Скачать готовый CSV-файл"
 
 #: templates/address.html:162 templates/address_dynamic.html:108
 msgid "Online"
@@ -2349,7 +2349,7 @@ msgstr "Онлайн"
 
 #: templates/address.html:175 templates/address_dynamic.html:173
 msgid "Priced from direct ALGO pools only."
-msgstr "Цена только из прямых пулов с ALGO."
+msgstr "Оценка только по прямым пулам с ALGO."
 
 #: templates/address.html:175 templates/address_dynamic.html:173
 msgid "Change"
@@ -2365,19 +2365,19 @@ msgstr "DeFi"
 
 #: templates/address.html:210
 msgid "Stable &amp; wrapped"
-msgstr "Стейблкоины и обёрнутые"
+msgstr "Стейблкоины и wrapped"
 
 #: templates/address.html:214
 msgid "NFT estimated"
-msgstr "Оценка NFT"
+msgstr "NFT (оценка)"
 
 #: templates/address.html:218
 msgid "NFT floor"
-msgstr "Минимальная цена NFT"
+msgstr "Мин. цена NFT"
 
 #: templates/address.html:222
 msgid "Click totals to show charts"
-msgstr "Нажми на итоги, чтобы показать графики"
+msgstr "Нажмите на суммы, чтобы показать графики"
 
 #: templates/address.html:256 templates/snippets/dynamic/band.html:84
 msgid "By wallet"
@@ -2414,7 +2414,7 @@ msgstr "Итого без NFT"
 #: templates/address.html:295 templates/snippets/dynamic/toolbar.html:79
 msgid ""
 "Reload this page about once a minute, waiting for a pause if you are reading"
-msgstr "Обновлять эту страницу примерно раз в минуту, дожидаясь паузы, если ты читаешь"
+msgstr "Обновлять эту страницу примерно раз в минуту, дожидаясь паузы, если вы читаете"
 
 #: templates/address.html:297 templates/snippets/dynamic/toolbar.html:79
 msgid "Auto-refresh"
@@ -2476,7 +2476,7 @@ msgstr "Наверх"
 
 #: templates/address_dynamic.html:59
 msgid "Portfolio value"
-msgstr "Стоимость портфеля"
+msgstr "Стоимость портфолио"
 
 #: templates/address_dynamic.html:96
 #, python-format
@@ -2485,16 +2485,16 @@ msgstr "%(total)s %(code)s по цене %(price)s %(code)s/ALGO"
 
 #: templates/address_dynamic.html:99
 msgid "Everything this address holds."
-msgstr "Всё, что есть на этом адресе."
+msgstr "Все активы на этом адресе."
 
 #: templates/address_dynamic.html:106
 #, python-format
 msgid "Open %(address)s in the explorer"
-msgstr "Открыть %(address)s в обозревателе блоков"
+msgstr "Открыть %(address)s в эксплорере"
 
 #: templates/address_dynamic.html:178
 msgid "Your CSV report is being processed."
-msgstr "Твой CSV-отчёт обрабатывается."
+msgstr "Ваш CSV-отчёт обрабатывается."
 
 #: templates/address_dynamic.html:190
 msgid "Pinned"
@@ -2502,7 +2502,7 @@ msgstr "Закреплённые"
 
 #: templates/address_dynamic.html:194
 msgid "Drag to reorder. A pin remembers the position, not the number."
-msgstr "Перетащи, чтобы изменить порядок. Закрепление запоминает позицию, а не сумму."
+msgstr "Перетащите, чтобы изменить порядок. Закрепление запоминает позицию, а не сумму."
 
 #: templates/address_dynamic.html:203 templates/snippets/asas.html:23
 msgid "Assets"
@@ -2546,7 +2546,7 @@ msgstr "Слишком много попыток"
 
 #: templates/appauth/message.html:12
 msgid "Wait a minute, then sign in again from the app."
-msgstr "Подожди минуту, а затем снова войди из приложения."
+msgstr "Подождите минуту, а затем снова войдите из приложения."
 
 #: templates/appauth/message.html:14
 msgid "Sign-in expired"
@@ -2554,7 +2554,7 @@ msgstr "Время входа истекло"
 
 #: templates/appauth/message.html:15
 msgid "Tap the sign-in button again."
-msgstr "Нажми кнопку входа ещё раз."
+msgstr "Нажмите кнопку входа ещё раз."
 
 #: templates/appauth/message.html:17
 msgid "Sign-in did not finish"
@@ -2563,7 +2563,7 @@ msgstr "Вход не завершён"
 #: templates/appauth/message.html:18
 #, python-format
 msgid "Go back to the %(website_name)s app and try again."
-msgstr "Вернись в приложение %(website_name)s и попробуй ещё раз."
+msgstr "Вернитесь в приложение %(website_name)s и попробуйте ещё раз."
 
 #: templates/appauth/start.html:4
 #, python-format
@@ -2594,21 +2594,21 @@ msgstr "Где ещё можно застейкать этот токен?"
 msgid ""
 "Asset %(asset_id)s. If a pool or farm is missing from the Staking line, send "
 "us its link, and we will review it."
-msgstr "Токен %(asset_id)s. Если в строке «Стейкинг» не хватает пула или фермы, пришли нам ссылку, и мы её проверим."
+msgstr "Токен %(asset_id)s. Если в строке «Стейкинг» не хватает пула или фермы, пришлите нам ссылку, и мы её проверим."
 
 #: templates/assetfeedback/_modal.html:10
 #, python-format
 msgid "Help evaluate %(name)s"
-msgstr "Помоги оценить %(name)s"
+msgstr "Помогите оценить %(name)s"
 
 #: templates/assetfeedback/_modal.html:10 templates/snippets/nonval.html:50
 msgid "Help evaluate this asset"
-msgstr "Помоги оценить этот токен"
+msgstr "Помогите оценить этот токен"
 
 #: templates/assetfeedback/_modal.html:11
 #, python-format
 msgid "Asset %(asset_id)s. Tell us what you know, and we will review it."
-msgstr "Токен %(asset_id)s. Расскажи, что знаешь, и мы проверим."
+msgstr "Токен %(asset_id)s. Расскажите, что знаете, и мы проверим."
 
 #: templates/assetfeedback/_modal.html:21
 #, python-format
@@ -2617,7 +2617,7 @@ msgid ""
 "report helps us list a staking option. See our <a class=\"link\" "
 "href=\"%(privacy_url)s#asset-reports\" target=\"_blank\" "
 "rel=\"noopener\">privacy policy</a>."
-msgstr "Оставь адрес Algorand, чтобы тебя учли при раздаче наград сообщества, если твоё сообщение поможет нам добавить вариант стейкинга. См. нашу <a class=\"link\" href=\"%(privacy_url)s#asset-reports\" target=\"_blank\" rel=\"noopener\">политику конфиденциальности</a>."
+msgstr "Оставьте адрес Algorand, чтобы вас учли при раздаче наград сообщества, если ваше сообщение поможет нам добавить вариант стейкинга. См. нашу <a class=\"link\" href=\"%(privacy_url)s#asset-reports\" target=\"_blank\" rel=\"noopener\">политику конфиденциальности</a>."
 
 #: templates/assetfeedback/_modal.html:21
 #, python-format
@@ -2626,11 +2626,11 @@ msgid ""
 "report helps us evaluate this asset. See our <a class=\"link\" "
 "href=\"%(privacy_url)s#asset-reports\" target=\"_blank\" "
 "rel=\"noopener\">privacy policy</a>."
-msgstr "Оставь адрес Algorand, чтобы тебя учли при раздаче наград сообщества, если твоё сообщение поможет нам оценить этот токен. См. нашу <a class=\"link\" href=\"%(privacy_url)s#asset-reports\" target=\"_blank\" rel=\"noopener\">политику конфиденциальности</a>."
+msgstr "Оставьте адрес Algorand, чтобы вас учли при раздаче наград сообщества, если ваше сообщение поможет нам оценить этот токен. См. нашу <a class=\"link\" href=\"%(privacy_url)s#asset-reports\" target=\"_blank\" rel=\"noopener\">политику конфиденциальности</a>."
 
 #: templates/assetfeedback/_modal.html:22
 msgid "Leave this empty"
-msgstr "Оставь это поле пустым"
+msgstr "Оставьте это поле пустым"
 
 #: templates/assetfeedback/_modal.html:27
 #: templates/assetfeedback/_thanks.html:7
@@ -2644,7 +2644,7 @@ msgstr "Спасибо"
 
 #: templates/assetfeedback/_thanks.html:6
 msgid "We have your report and will review it."
-msgstr "Мы получили твоё сообщение и проверим его."
+msgstr "Мы получили ваше сообщение и проверим его."
 
 #: templates/base.html:17
 #, python-format
@@ -2652,7 +2652,7 @@ msgid ""
 "%(name)s evaluates and presents ASA and NFT price information on the "
 "Algorand blockchain. Portfolio Tracker, API and Feature-Driven Development. "
 "Check it out."
-msgstr "%(name)s оценивает и показывает цены ASA и NFT в блокчейне Algorand. Отслеживание портфеля, API и разработка, управляемая функциями. Загляни."
+msgstr "%(name)s оценивает и представляет информацию о ценах ASA и NFT в блокчейне Algorand. Портфолио-трекер, API и функционально-ориентированная разработка. Оцените сами."
 
 #: templates/base.html:60
 #, python-format
@@ -2674,11 +2674,11 @@ msgstr "Меню"
 
 #: templates/base.html:138
 msgid "Portfolio tracking and analytics for the Algorand blockchain."
-msgstr "Отслеживание и аналитика портфеля в блокчейне Algorand."
+msgstr "Отслеживание портфолио и аналитика для блокчейна Algorand."
 
 #: templates/base.html:147
 msgid "Footer"
-msgstr "Подвал"
+msgstr "Футер"
 
 #: templates/base.html:151
 msgid "Product"
@@ -2686,7 +2686,7 @@ msgstr "Продукт"
 
 #: templates/base.html:153 templates/features.html:3
 msgid "Features"
-msgstr "Возможности"
+msgstr "Функции"
 
 #: templates/base.html:161
 msgid "App lock"
@@ -2758,11 +2758,11 @@ msgstr "Конфиденциальность"
 #: templates/disclaimer.html:8 templates/sitemap.html:40
 #: templates/terms.html:18
 msgid "Disclaimer"
-msgstr "Отказ от ответственности"
+msgstr "Дисклеймер"
 
 #: templates/base_bundlename.html:66 templates/home.html:21
 msgid "Your bundles"
-msgstr "Твои группы"
+msgstr "Ваши бандлы"
 
 #: templates/base_home.html:24 templates/base_profile.html:18
 msgid "Breadcrumb"
@@ -2774,11 +2774,11 @@ msgstr "Разделы профиля"
 
 #: templates/bundlename_add.html:3 templates/bundlename_add.html:6
 msgid "Add new bundle name"
-msgstr "Добавить название группы"
+msgstr "Добавить название бандла"
 
 #: templates/bundlename_add.html:4
 msgid "Add new bundle name to your profile."
-msgstr "Добавь новое название группы в свой профиль."
+msgstr "Добавьте новое название бандла в свой профиль."
 
 #: templates/bundlename_add.html:7 templates/profile_settings.html:43
 #: templates/profile_settings.html:75 templates/profile_settings.html:100
@@ -2789,16 +2789,16 @@ msgstr "Сохранить"
 
 #: templates/bundlename_add.html:9
 msgid "Add bundle"
-msgstr "Добавить группу"
+msgstr "Добавить бандл"
 
 #: templates/bundlename_delete.html:4
 msgid "Delete bundle name"
-msgstr "Удалить название группы"
+msgstr "Удалить название бандла"
 
 #: templates/bundlename_delete.html:5
 #, python-format
 msgid "%(bundle)s - delete bundle name from database."
-msgstr "%(bundle)s: удалить название группы из базы данных."
+msgstr "%(bundle)s: удалить название бандла из базы данных."
 
 #: templates/bundlename_delete.html:13
 #, python-format
@@ -2809,7 +2809,7 @@ msgstr "Удалить <strong>%(bundle)s</strong>? Это действие не
 msgid ""
 "The addresses stay on the chain and can be looked up without this bundle. "
 "What goes is the name, the grouping, and any historic data processed for it."
-msgstr "Адреса остаются в блокчейне, и их можно просматривать без этой группы. Удаляются название, группировка и обработанные для неё исторические данные."
+msgstr "Адреса остаются в блокчейне, и их можно просматривать без этого бандла. Удаляются название, группировка и обработанные для него исторические данные."
 
 #: templates/bundlename_delete.html:20 templates/bundlename_delete.html:24
 msgid "Delete"
@@ -2818,7 +2818,7 @@ msgstr "Удалить"
 #: templates/bundlename_edit.html:5
 #, python-format
 msgid "%(bundle)s - edit bundle name and related addresses."
-msgstr "%(bundle)s: редактировать название группы и её адреса."
+msgstr "%(bundle)s: редактировать название бандла и его адреса."
 
 #: templates/bundlename_edit.html:17 templates/home.html:91
 msgid "Created"
@@ -2832,11 +2832,11 @@ msgstr "Изменено"
 msgid ""
 "Deleting a bundle removes the name and the grouping. The addresses stay on "
 "the chain and can be looked up without it."
-msgstr "Удаление группы убирает название и группировку. Адреса остаются в блокчейне, и их можно просматривать без неё."
+msgstr "Удаление бандла убирает название и группировку. Адреса остаются в блокчейне, и их можно просматривать без него."
 
 #: templates/bundlename_edit.html:33
 msgid "Delete bundle"
-msgstr "Удалить группу"
+msgstr "Удалить бандл"
 
 #: templates/bundlename_edit.html:37 templates/profile.html:135
 msgid "Update"
@@ -2860,14 +2860,14 @@ msgstr "хеша в блокчейне пока нет"
 
 #: templates/daovoting/_vote_panel.html:3
 msgid "Your seat"
-msgstr "Твоё место"
+msgstr "Ваше место"
 
 #: templates/daovoting/_vote_panel.html:6
 #, python-format
 msgid ""
 "None of the Algorand addresses linked to your profile holds a governor seat. "
 "<a href=\"%(url1)s\" class=\"link\">Your linked addresses</a>"
-msgstr "Ни один из адресов Algorand, привязанных к твоему профилю, не занимает место governor. <a href=\"%(url1)s\" class=\"link\">Твои привязанные адреса</a>"
+msgstr "Ни один из адресов Algorand, привязанных к вашему профилю, не занимает место участника DAO. <a href=\"%(url1)s\" class=\"link\">Ваши привязанные адреса</a>"
 
 #: templates/daovoting/_vote_panel.html:9
 msgid ""
@@ -2875,7 +2875,7 @@ msgid ""
 "while voting is open), known after voting ends. The vote is an application "
 "call signed by the seat's own account. Connect the wallet that holds it, "
 "then pick an option. You can change your vote until voting ends."
-msgstr "Вес равен min(голоса × 1 ASASTATS, наименьшее количество ASASTATS на адресе места, пока идёт голосование) и становится известен после окончания голосования. Голос — это вызов приложения, подписанный самим аккаунтом места. Подключи кошелёк, в котором он находится, и выбери вариант. Изменить голос можно до окончания голосования."
+msgstr "Вес равен min(голоса × 1 ASASTATS, наименьшее количество ASASTATS на адресе места, пока идёт голосование) и становится известен после окончания голосования. Голос — это вызов приложения, подписанный самим аккаунтом места. Подключите кошелёк, в котором он находится, и выберите вариант. Изменить голос можно до окончания голосования."
 
 #: templates/daovoting/_vote_panel.html:11
 msgid ""
@@ -2884,7 +2884,7 @@ msgid ""
 "Defly: More → Preferences → Advanced → Developer mode Enabled), otherwise it "
 "refuses to sign with \"invalid testnet genesis\". If it still refuses, click "
 "Disconnect and connect again."
-msgstr "Эта сессия проходит в TestNet. Перед подключением переключи приложение кошелька на TestNet (Pera: Settings → Developer Settings → Node Settings → TestNet; Defly: More → Preferences → Advanced → Developer mode Enabled), иначе оно откажется подписывать с ошибкой «invalid testnet genesis». Если оно всё равно отказывается, нажми «Отключить» и подключись снова."
+msgstr "Эта сессия проходит в TestNet. Перед подключением переключите приложение кошелька на TestNet (Pera: Settings → Developer Settings → Node Settings → TestNet; Defly: More → Preferences → Advanced → Developer mode Enabled), иначе оно откажется подписывать с ошибкой «invalid testnet genesis». Если оно всё равно отказывается, нажмите «Отключить» и подключитесь снова."
 
 #: templates/daovoting/_vote_panel.html:22
 #: templates/daovoting/governors.html:20 templates/daovoting/session.html:69
@@ -2919,7 +2919,7 @@ msgstr "не более %(weight)s"
 
 #: templates/daovoting/_vote_panel.html:25
 msgid "Your vote"
-msgstr "Твой голос"
+msgstr "Ваш голос"
 
 #: templates/daovoting/_vote_panel.html:25 templates/daovoting/session.html:59
 #: templates/daovoting/session.html:75
@@ -2935,14 +2935,14 @@ msgstr "не голосовало"
 msgid ""
 "The lowest amount is below what this seat's votes allow, so its weight is "
 "that amount. Keep the ASASTATS on the seat address until voting ends."
-msgstr "Наименьшее количество ниже того, что позволяют голоса этого места, поэтому его вес равен этому количеству. Держи ASASTATS на адресе места до окончания голосования."
+msgstr "Наименьшее количество ниже того, что позволяют голоса этого места, поэтому его вес равен этому количеству. Держите ASASTATS на адресе места до окончания голосования."
 
 #: templates/daovoting/_vote_panel.html:27
 msgid ""
 "The lowest amount so far is below what this seat's votes allow, so its "
 "weight is that amount. Keep the ASASTATS on the seat address until voting "
 "ends."
-msgstr "Наименьшее количество на данный момент ниже того, что позволяют голоса этого места, поэтому его вес равен этому количеству. Держи ASASTATS на адресе места до окончания голосования."
+msgstr "Наименьшее количество на данный момент ниже того, что позволяют голоса этого места, поэтому его вес равен этому количеству. Держите ASASTATS на адресе места до окончания голосования."
 
 #: templates/daovoting/_vote_panel.html:30
 msgid "Where the lowest amount was found"
@@ -2955,7 +2955,7 @@ msgstr "(на данный момент)"
 #: templates/daovoting/_vote_panel.html:38
 #, python-format
 msgid "Option %(index)s (your vote)"
-msgstr "Вариант %(index)s (твой голос)"
+msgstr "Вариант %(index)s (ваш голос)"
 
 #: templates/daovoting/_vote_panel.html:38
 #, python-format
@@ -2973,11 +2973,11 @@ msgstr "Голосование ещё не началось."
 
 #: templates/daovoting/governors.html:4 templates/daovoting/governors.html:9
 msgid "DAO governors"
-msgstr "Governors DAO"
+msgstr "Участники DAO"
 
 #: templates/daovoting/governors.html:5
 msgid "ASA Stats DAO governor seats: votes and participation"
-msgstr "Места governors DAO ASA Stats: голоса и участие"
+msgstr "Места участников DAO ASA Stats: голоса и участие"
 
 #: templates/daovoting/governors.html:10
 msgid "Every seat with votes in the Permission dApp"
@@ -3060,7 +3060,7 @@ msgstr "Voting dApp %(app_id)s, %(network)s."
 
 #: templates/daovoting/index.html:17 templates/daovoting/session.html:14
 msgid "Governors"
-msgstr "Governors"
+msgstr "Участники DAO"
 
 #: templates/daovoting/index.html:19
 msgid "No voting session has been created yet."
@@ -3274,7 +3274,7 @@ msgstr "Файл"
 msgid ""
 "Governors: sign in to vote here with a linked seat. Any wallet can also call "
 "the Voting dApp directly; that vote counts the same."
-msgstr "Если ты governor, войди, чтобы голосовать здесь привязанным местом. Любой кошелёк также может вызвать Voting dApp напрямую; такой голос учитывается так же."
+msgstr "Участники DAO: войдите, чтобы голосовать здесь привязанным местом. Любой кошелёк также может вызвать Voting dApp напрямую; такой голос учитывается так же."
 
 #: templates/daovoting/session.html:45
 msgid "Totals"
@@ -3366,14 +3366,14 @@ msgid ""
 "refreshing the page.\n"
 msgstr ""
 "\n"
-"    Чтобы удалить аккаунт, введи символы с изображения. Если не можешь их разобрать, попробуй другую комбинацию, обновив страницу.\n"
+"    Чтобы удалить аккаунт, введите символы с изображения. Если не можете их разобрать, попробуйте другую комбинацию, обновив страницу.\n"
 
 #: templates/deactivate_profile.html:21
 msgid ""
 "After you submit this form you are signed out and your account is closed. "
 "The account and all its data are permanently deleted within 7 days and "
 "cannot be restored."
-msgstr "После отправки этой формы ты выйдешь из системы, а аккаунт будет закрыт. Аккаунт и все его данные окончательно удаляются в течение 7 дней, и их нельзя восстановить."
+msgstr "После отправки этой формы вы выйдете из системы, а аккаунт будет закрыт. Аккаунт и все его данные окончательно удаляются в течение 7 дней, и их нельзя восстановить."
 
 #: templates/desk_display.html:3 templates/desk_display.html:8
 msgid "A desk display"
@@ -3383,13 +3383,13 @@ msgstr "Настольный дисплей"
 msgid ""
 "Build a small wifi display that shows your Algorand portfolio's value or an "
 "asset's price from ASA Stats."
-msgstr "Собери небольшой wifi-дисплей, который показывает стоимость твоего портфеля Algorand или цену токена из ASA Stats."
+msgstr "Соберите небольшой wifi-дисплей, который показывает стоимость вашего портфолио Algorand или цену токена из ASA Stats."
 
 #: templates/desk_display.html:9
 msgid ""
 "A small screen on your desk or shelf that shows your portfolio's value, an "
 "asset's price, or both, powered by ASA Stats."
-msgstr "Небольшой экран на столе или полке, который показывает стоимость твоего портфеля, цену токена или и то и другое, с данными от ASA Stats."
+msgstr "Небольшой экран на столе или полке, который показывает стоимость вашего портфолио, цену токена или и то и другое, с данными от ASA Stats."
 
 #: templates/desk_display.html:13
 msgid "Ready-made firmware already exists"
@@ -3405,7 +3405,7 @@ msgid ""
 "rel=\"noopener\">#gadgets channel</a> of our Discord (not a member yet? <a "
 "class=\"link\" href=\"https://discord.gg/%(discord_invite)s\" "
 "target=\"_blank\" rel=\"noopener\">join here</a> first)."
-msgstr "Участник нашего сообщества <strong>@dragmz</strong> создал прошивку для такого дисплея: она показывает стоимость твоего портфеля. Прежде чем писать свою, спроси о ней в <a class=\"link font-medium\" href=\"https://discord.com/channels/906917846754418770/1327626448290316371\" target=\"_blank\" rel=\"noopener\">канале #gadgets</a> нашего Discord (ещё не участник? сначала <a class=\"link\" href=\"https://discord.gg/%(discord_invite)s\" target=\"_blank\" rel=\"noopener\">присоединяйся здесь</a>)."
+msgstr "Участник нашего сообщества <strong>@dragmz</strong> создал прошивку для такого дисплея: она показывает стоимость вашего портфолио. Прежде чем писать свою, спросите о ней в <a class=\"link font-medium\" href=\"https://discord.com/channels/906917846754418770/1327626448290316371\" target=\"_blank\" rel=\"noopener\">канале #gadgets</a> нашего Discord (ещё не участник? сначала <a class=\"link\" href=\"https://discord.gg/%(discord_invite)s\" target=\"_blank\" rel=\"noopener\">присоединяйтесь здесь</a>)."
 
 #: templates/desk_display.html:18
 msgid "What you need"
@@ -3422,7 +3422,7 @@ msgstr "Любая плата, которая умеет подключатьс�
 msgid ""
 "ASA Stats does not sell hardware. Builders help each other in #gadgets; this "
 "page lists the addresses your display reads and the limits that apply."
-msgstr "ASA Stats не продаёт оборудование. Мастера помогают друг другу в #gadgets; на этой странице перечислены адреса, которые считывает твой дисплей, и действующие ограничения."
+msgstr "ASA Stats не продаёт оборудование. Мастера помогают друг другу в #gadgets; на этой странице перечислены адреса, которые считывает ваш дисплей, и действующие ограничения."
 
 #: templates/desk_display.html:24
 msgid "What it can show"
@@ -3441,7 +3441,7 @@ msgid ""
 "href=\"%(url1)s\">subscribers</a> from Asastatser up and for DAO governors.</"
 "strong> Your portfolio's value is the usual choice, but an address or "
 "bundle's assets, NFTs and positions are there too."
-msgstr "<strong>Всё, что есть в ASA Stats API, для <a class=\"link\" href=\"%(url1)s\">подписчиков</a> начиная с Asastatser и для governors DAO.</strong> Обычно это стоимость твоего портфеля, но доступны и токены, NFT и позиции адреса или группы."
+msgstr "<strong>Всё, что есть в ASA Stats API, для <a class=\"link\" href=\"%(url1)s\">подписчиков</a> начиная с Asastatser и для участников DAO.</strong> Обычно это стоимость вашего портфолио, но доступны и токены, NFT и позиции адреса или бандла."
 
 #: templates/desk_display.html:32
 msgid "The current price"
@@ -3452,7 +3452,7 @@ msgid ""
 "No key and no account are needed. Ask for one asset, or for up to 100 "
 "separated by commas, in ALGO (<code>0</code>) or in USDC (<code>31566704</"
 "code>):"
-msgstr "Ключ и аккаунт не нужны. Запрашивай один токен или до 100 через запятую, в ALGO (<code>0</code>) или в USDC (<code>31566704</code>):"
+msgstr "Ключ и аккаунт не нужны. Запрашивайте один токен или до 100 через запятую, в ALGO (<code>0</code>) или в USDC (<code>31566704</code>):"
 
 #: templates/desk_display.html:35
 msgid ""
@@ -3464,7 +3464,7 @@ msgstr "https://www.asastats.com/api/vestige/assets/price?asset_ids=393537671&am
 msgid ""
 "The answer is a list with one object per asset. Read <code>price</code> from "
 "it:"
-msgstr "Ответ — список с одним объектом на каждый токен. Считывай из него <code>price</code>:"
+msgstr "Ответ — список с одним объектом на каждый токен. Считывайте из него <code>price</code>:"
 
 #: templates/desk_display.html:37
 msgid ""
@@ -3477,7 +3477,7 @@ msgstr "[{\"network_id\": 0, \"asset_id\": 393537671, \"denominating_asset_id\":
 msgid ""
 "An asset with no price answers <code>0</code> for both <code>price</code> "
 "and <code>confidence</code>; show a dash rather than zero."
-msgstr "Токен без цены возвращает <code>0</code> и для <code>price</code>, и для <code>confidence</code>; показывай прочерк, а не ноль."
+msgstr "Токен без цены возвращает <code>0</code> и для <code>price</code>, и для <code>confidence</code>; показывайте прочерк, а не ноль."
 
 #: templates/desk_display.html:41
 msgid "A small chart"
@@ -3488,7 +3488,7 @@ msgid ""
 "The daily candles of the last 30 days, also free, for a sparkline or the 24 "
 "hour change. Use <code>quote=usd</code>, <code>algo</code> or <code>eur</"
 "code>:"
-msgstr "Дневные свечи за последние 30 дней, тоже бесплатно, для мини-графика или изменения за 24 часа. Используй <code>quote=usd</code>, <code>algo</code> или <code>eur</code>:"
+msgstr "Дневные свечи за последние 30 дней, тоже бесплатно, для мини-графика или изменения за 24 часа. Используйте <code>quote=usd</code>, <code>algo</code> или <code>eur</code>:"
 
 #: templates/desk_display.html:44
 msgid "https://www.asastats.com/api/v2/prices/393537671/daily/?quote=usd"
@@ -3496,13 +3496,13 @@ msgstr "https://www.asastats.com/api/v2/prices/393537671/daily/?quote=usd"
 
 #: templates/desk_display.html:47
 msgid "Your portfolio's value"
-msgstr "Стоимость твоего портфеля"
+msgstr "Стоимость вашего портфолио"
 
 #: templates/desk_display.html:49
 msgid ""
 "Ask for an address, a bundle or an NFD name. The values sit in <code>total</"
 "code>: <code>total</code> in ALGO and <code>totalusdc</code> in USDC:"
-msgstr "Запроси адрес, группу или имя NFD. Значения находятся в <code>total</code>: <code>total</code> в ALGO и <code>totalusdc</code> в USDC:"
+msgstr "Запросите адрес, бандл или имя NFD. Значения находятся в <code>total</code>: <code>total</code> в ALGO и <code>totalusdc</code> в USDC:"
 
 #: templates/desk_display.html:50
 msgid "https://www.asastats.com/api/v2/yourname.algo/"
@@ -3522,7 +3522,7 @@ msgid ""
 "come with Professional and Cluster subscriptions. Otherwise obtain a token "
 "pair on the same page and let the display renew its access token with the "
 "refresh token."
-msgstr "Для дисплея лучше всего подходит <strong>серверный ключ</strong>, потому что у него нет срока действия: создай его на своей <a class=\"link\" href=\"%(url1)s\">странице API</a> и отправляй как <code>Authorization: Api-Key &lt;key&gt;</code>. Серверные ключи входят в подписки Professional и Cluster. Иначе получи пару токенов на той же странице, и пусть дисплей обновляет токен доступа с помощью токена обновления."
+msgstr "Для дисплея лучше всего подходит <strong>серверный ключ</strong>, потому что у него нет срока действия: создайте его на своей <a class=\"link\" href=\"%(url1)s\">странице API</a> и отправляйте как <code>Authorization: Api-Key &lt;key&gt;</code>. Серверные ключи входят в подписки Professional и Cluster. Иначе получите пару токенов на той же странице, и пусть дисплей обновляет токен доступа с помощью токена обновления."
 
 #: templates/desk_display.html:55
 msgid "How often to ask"
@@ -3538,19 +3538,19 @@ msgstr "Каждый бесплатный ценовой адрес допуск
 msgid ""
 "Your portfolio's value changes with prices, so once every 5 or 10 minutes is "
 "enough, and it keeps well inside your subscription's API limits."
-msgstr "Стоимость портфеля меняется вместе с ценами, поэтому достаточно запрашивать раз в 5 или 10 минут, и это далеко в пределах лимитов API твоей подписки."
+msgstr "Стоимость портфолио меняется вместе с ценами, поэтому достаточно запрашивать раз в 5 или 10 минут, и это далеко в пределах лимитов API вашей подписки."
 
 #: templates/desk_display.html:60
 msgid ""
 "Prices change every few seconds at most, so once a minute, or every 5 or 10 "
 "minutes, is plenty. Ask for the daily candles once an hour."
-msgstr "Цены меняются не чаще чем раз в несколько секунд, поэтому раза в минуту или каждые 5–10 минут вполне достаточно. Дневные свечи запрашивай раз в час."
+msgstr "Цены меняются не чаще чем раз в несколько секунд, поэтому раза в минуту или каждые 5–10 минут вполне достаточно. Дневные свечи запрашивайте раз в час."
 
 #: templates/desk_display.html:61
 msgid ""
 "When an answer is not 200, keep showing the last value with its time, and "
 "try again at the next interval."
-msgstr "Если ответ не 200, продолжай показывать последнее значение с его временем и попробуй снова в следующем интервале."
+msgstr "Если ответ не 200, продолжайте показывать последнее значение с его временем и попробуйте снова в следующем интервале."
 
 #: templates/desk_display.html:65
 msgid "Credit"
@@ -3562,7 +3562,7 @@ msgid ""
 "build one, show it in <a class=\"link\" href=\"https://discord.com/"
 "channels/906917846754418770/1327626448290316371\" target=\"_blank\" "
 "rel=\"noopener\">#gadgets</a>: we would like to see it."
-msgstr "Покажи «Powered by ASA Stats» где-нибудь на экране или корпусе. Если соберёшь такой дисплей, покажи его в <a class=\"link\" href=\"https://discord.com/channels/906917846754418770/1327626448290316371\" target=\"_blank\" rel=\"noopener\">#gadgets</a>: нам будет интересно посмотреть."
+msgstr "Покажите «Powered by ASA Stats» где-нибудь на экране или корпусе. Если соберёте такой дисплей, покажите его в <a class=\"link\" href=\"https://discord.com/channels/906917846754418770/1327626448290316371\" target=\"_blank\" rel=\"noopener\">#gadgets</a>: нам будет интересно посмотреть."
 
 #: templates/disclaimer.html:4
 #, python-format
@@ -3713,7 +3713,7 @@ msgstr "CSV-отчёт для адреса %(addr)s"
 
 #: templates/faq.html:3
 msgid "ASA Stats - FAQ page"
-msgstr "ASA Stats - Частые вопросы"
+msgstr "ASA Stats — Страница FAQ"
 
 #: templates/faq.html:4
 msgid "Frequently asked questions about ASA Stats project and ASASTATS token."
@@ -3725,7 +3725,7 @@ msgstr "Частые вопросы"
 
 #: templates/faq.html:12
 msgid "General Users"
-msgstr "Пользователям"
+msgstr "Для пользователей"
 
 #: templates/faq.html:15
 msgid "What is ASA Stats?"
@@ -3737,7 +3737,7 @@ msgid ""
 "Standard Assets (ASAs) and NFTs. It calculates live valuations, tracks "
 "assets across wallets, DeFi platforms, and smart contracts, and supports "
 "analytics via API and mobile apps."
-msgstr "ASA Stats — это <strong>трекер портфеля в реальном времени</strong> для всех Algorand Standard Assets (ASA) и NFT. Он рассчитывает живую оценку, отслеживает токены в кошельках, на платформах DeFi и в смарт-контрактах и позволяет анализировать данные через API и мобильные приложения."
+msgstr "ASA Stats — это <strong>портфолио-трекер в реальном времени</strong> для всех стандартных активов Algorand (ASA) и NFT. Он рассчитывает актуальную оценку, отслеживает активы в кошельках, на DeFi-платформах и в смарт-контрактах, а также поддерживает аналитику через API и мобильные приложения."
 
 #: templates/faq.html:19
 msgid "Is ASA Stats free?"
@@ -3748,7 +3748,7 @@ msgid ""
 "Yes. Basic portfolio tracking is always free — no login or wallet connection "
 "is required. Premium features are available via <strong>subscription</"
 "strong>."
-msgstr "Да. Базовое отслеживание портфеля всегда бесплатно, без входа и подключения кошелька. Премиум-возможности доступны по <strong>подписке</strong>."
+msgstr "Да. Базовое отслеживание портфолио всегда бесплатно, без входа и подключения кошелька. Премиум-функции доступны по <strong>подписке</strong>."
 
 #: templates/faq.html:23
 msgid "Do I need to connect my wallet?"
@@ -3760,29 +3760,29 @@ msgid ""
 "Wallet connection is required for <strong>subscription payments</strong>, "
 "<strong>governance</strong>, and <strong>accessing advanced user "
 "functionalities</strong>."
-msgstr "Нет. Просто введи любой адрес Algorand или домен .algo, чтобы начать. Подключение кошелька нужно для <strong>оплаты подписки</strong>, <strong>управления</strong> и <strong>доступа к расширенным возможностям</strong>."
+msgstr "Нет. Просто введите любой адрес Algorand или домен .algo, чтобы начать. Подключение кошелька нужно для <strong>оплаты подписки</strong>, <strong>управления</strong> и <strong>доступа к расширенным функциям</strong>."
 
 #: templates/faq.html:24
 msgid ""
 "No. Simply enter any Algorand address or .algo domain to start tracking. "
 "Wallet connection is required for <strong>governance</strong> and "
 "<strong>accessing advanced user functionalities</strong>."
-msgstr "Нет. Просто введи любой адрес Algorand или домен .algo, чтобы начать. Подключение кошелька нужно для <strong>управления</strong> и <strong>доступа к расширенным возможностям</strong>."
+msgstr "Нет. Просто введите любой адрес Algorand или домен .algo, чтобы начать. Подключение кошелька нужно для <strong>управления</strong> и <strong>доступа к расширенным функциям</strong>."
 
 #: templates/faq.html:27
 msgid "What are “bundles”?"
-msgstr "Что такое «группы»?"
+msgstr "Что такое «бандлы»?"
 
 #: templates/faq.html:28
 msgid ""
 "Bundles let you <strong>group multiple addresses</strong> into one portfolio "
 "view. You can create and name bundles (e.g. “My Wallets”, “NFT Treasury”) "
 "and track them as one unit. Bundle limits depend on your subscription tier."
-msgstr "Группы позволяют <strong>объединить несколько адресов</strong> в одно представление портфеля. Ты можешь создавать группы и давать им названия (например, «Мои кошельки», «Казна NFT») и отслеживать их как одно целое. Количество групп зависит от уровня подписки."
+msgstr "Бандлы позволяют <strong>объединить несколько адресов</strong> в одно представление портфолио. Вы можете создавать бандлы и давать им названия (например, «Мои кошельки», «Казна NFT») и отслеживать их как одно целое. Количество бандлов зависит от тарифа подписки."
 
 #: templates/faq.html:33
 msgid "Token Holders"
-msgstr "Держателям токена"
+msgstr "Холдерам токена"
 
 #: templates/faq.html:36
 msgid "What is the ASASTATS token used for?"
@@ -3791,7 +3791,7 @@ msgstr "Для чего нужен токен ASASTATS?"
 #: templates/faq.html:37
 msgid ""
 "ASASTATS (Asset ID: 393537671) is the platform’s utility token. It’s used to:"
-msgstr "ASASTATS (ID токена: 393537671) — служебный токен платформы. Он используется, чтобы:"
+msgstr "ASASTATS (ID токена: 393537671) — утилити-токен платформы. Он используется, чтобы:"
 
 #: templates/faq.html:39
 msgid "Pay for subscriptions"
@@ -3799,7 +3799,7 @@ msgstr "Оплачивать подписки"
 
 #: templates/faq.html:40
 msgid "Unlock premium features and API access"
-msgstr "Открывать премиум-возможности и доступ к API"
+msgstr "Открывать премиум-функции и доступ к API"
 
 #: templates/faq.html:41
 msgid "Stake for DAO governance (note: DAO access is currently closed)"
@@ -3823,7 +3823,7 @@ msgstr "Да, оно создано, но ещё не взяло проект п
 
 #: templates/faq.html:50
 msgid "Can I still become a governor?"
-msgstr "Можно ли ещё стать governor?"
+msgstr "Можно ли ещё стать участником DAO?"
 
 #: templates/faq.html:51
 msgid ""
@@ -3832,7 +3832,7 @@ msgid ""
 "rel=\"noopener\" title=\"Read the Medium article\">New DAO Seat Model</a>, "
 "new seats can only be created via DAO vote. You can still access full "
 "functionality by subscribing to the <strong>Cluster tier</strong>."
-msgstr "Сейчас нет. Согласно <a href=\"https://medium.com/@asastats/dao-subscription-and-governance-staking-updates-c2d3244f4c03\" target=\"_blank\" rel=\"noopener\" title=\"Read the Medium article\">новой модели мест DAO</a>, новые места можно создать только голосованием DAO. Тем не менее доступ ко всем возможностям можно получить, подписавшись на <strong>уровень Cluster</strong>."
+msgstr "Сейчас нет. Согласно <a href=\"https://medium.com/@asastats/dao-subscription-and-governance-staking-updates-c2d3244f4c03\" target=\"_blank\" rel=\"noopener\" title=\"Read the Medium article\">новой модели мест DAO</a>, новые места можно создать только голосованием DAO. Тем не менее доступ ко всем функциям можно получить, подписавшись на <strong>тариф Cluster</strong>."
 
 #: templates/faq.html:55
 msgid "Where can I buy ASASTATS?"
@@ -3856,7 +3856,7 @@ msgstr "Есть ли API?"
 msgid ""
 "Yes. ASA Stats provides a robust v2 <strong>API</strong> for querying ASA/"
 "NFT valuations, wallet holdings, and bundle data."
-msgstr "Да. ASA Stats предоставляет мощный <strong>API</strong> v2 для запросов оценок ASA и NFT, активов кошельков и данных групп."
+msgstr "Да. ASA Stats предоставляет мощный <strong>API</strong> v2 для запросов оценок ASA и NFT, активов кошельков и данных бандлов."
 
 #: templates/faq.html:67
 #, python-format
@@ -3880,7 +3880,7 @@ msgid ""
 "price endpoints</strong>, with no key. Community member @dragmz has already "
 "built firmware for one. See the <a href=\"%(url1)s\" title=\"How to build a "
 "desk display\">desk display how-to</a>."
-msgstr "Да. Небольшой wifi-экран может показывать стоимость твоего портфеля через API, для подписчиков и governors DAO, или цену токена через наши <strong>бесплатные ценовые эндпоинты</strong>, без ключа. Участник сообщества @dragmz уже создал для этого прошивку. См. <a href=\"%(url1)s\" title=\"Как собрать настольный дисплей\">руководство по настольному дисплею</a>."
+msgstr "Да. Небольшой wifi-экран может показывать стоимость вашего портфолио через API, для подписчиков и участников DAO, или цену токена через наши <strong>бесплатные ценовые эндпоинты</strong>, без ключа. Участник сообщества @dragmz уже создал для этого прошивку. См. <a href=\"%(url1)s\" title=\"Как собрать настольный дисплей\">руководство по настольному дисплею</a>."
 
 #: templates/faq.html:74
 msgid "How do I get an API key?"
@@ -3890,13 +3890,13 @@ msgstr "Как получить API-ключ?"
 msgid ""
 "Subscribe at the <strong>Asastatser tier</strong> or higher, or become a DAO "
 "governor."
-msgstr "Подпишись на <strong>уровень Asastatser</strong> или выше либо стань governor DAO."
+msgstr "Оформите подписку на <strong>тариф Asastatser</strong> или выше либо станьте участником DAO."
 
 #: templates/faq.html:76
 msgid ""
 "Once subscribed, log in and your <strong>API key is auto-generated</strong> "
 "based on your wallet’s permissions."
-msgstr "После подписки войди, и твой <strong>API-ключ будет создан автоматически</strong> в соответствии с разрешениями кошелька."
+msgstr "После подписки войдите, и ваш <strong>API-ключ будет создан автоматически</strong> в соответствии с разрешениями кошелька."
 
 #: templates/faq.html:79
 msgid "Can I publish widgets or apps?"
@@ -3907,7 +3907,7 @@ msgid ""
 "Yes. <strong>Professional</strong> and <strong>Cluster</strong> tier users "
 "can create and submit custom widgets to integrate into ASA Stats. Approved "
 "widgets may be listed and rewarded via DAO grants or community incentives."
-msgstr "Да. Пользователи уровней <strong>Professional</strong> и <strong>Cluster</strong> могут создавать и отправлять собственные виджеты для интеграции в ASA Stats. Одобренные виджеты могут быть размещены и вознаграждены грантами DAO или стимулами сообщества."
+msgstr "Да. Пользователи тарифов <strong>Professional</strong> и <strong>Cluster</strong> могут создавать и отправлять собственные виджеты для интеграции в ASA Stats. Одобренные виджеты могут быть размещены и вознаграждены грантами DAO или стимулами сообщества."
 
 #: templates/faq.html:85
 msgid "Subscriptions & Access"
@@ -3921,7 +3921,7 @@ msgstr "Как работают подписки?"
 msgid ""
 "Subscriptions are managed through <strong>Subtopia smart contracts</strong> "
 "on-chain, and your wallet’s permission level is updated automatically."
-msgstr "Подписками управляют <strong>смарт-контракты Subtopia</strong> в блокчейне, а уровень разрешения твоего кошелька обновляется автоматически."
+msgstr "Подписками управляют <strong>смарт-контракты Subtopia</strong> в блокчейне, а уровень разрешения вашего кошелька обновляется автоматически."
 
 #: templates/faq.html:92
 msgid ""
@@ -3933,7 +3933,7 @@ msgstr "Подписки оплачиваются <strong>токенами ASAST
 msgid ""
 "Once you pay for a tier, your wallet’s permission level is automatically "
 "updated."
-msgstr "Как только ты оплатишь уровень, уровень разрешения твоего кошелька обновится автоматически."
+msgstr "Как только вы оплатите тариф, уровень разрешения вашего кошелька обновится автоматически."
 
 #: templates/faq.html:95
 #, python-format
@@ -3941,17 +3941,17 @@ msgid ""
 "📘 View <a href=\"%(website_url)s/subscriptions/\" target=\"_blank\" "
 "rel=\"noopener\" title=\"Visit ASA Stats subscriptions page\">Subscription "
 "Plans</a>"
-msgstr "📘 Посмотреть <a href=\"%(website_url)s/subscriptions/\" target=\"_blank\" rel=\"noopener\" title=\"Visit ASA Stats subscriptions page\">планы подписки</a>"
+msgstr "📘 Посмотреть <a href=\"%(website_url)s/subscriptions/\" target=\"_blank\" rel=\"noopener\" title=\"Visit ASA Stats subscriptions page\">тарифные планы</a>"
 
 #: templates/faq.html:99
 msgid "Can I upgrade or cancel my subscription?"
-msgstr "Можно ли сменить уровень или отменить подписку?"
+msgstr "Можно ли сменить тариф или отменить подписку?"
 
 #: templates/faq.html:100
 msgid ""
 "Yes. Subscriptions are month-to-month. Cancel or upgrade anytime by stopping "
 "payment or selecting a higher tier."
-msgstr "Да. Подписки помесячные. Отмени подписку или перейди на более высокий уровень в любой момент, прекратив оплату или выбрав более высокий уровень."
+msgstr "Да. Подписки помесячные. Отмените подписку или перейдите на более высокий тариф в любой момент, прекратив оплату или выбрав более высокий тариф."
 
 #: templates/faq.html:104
 msgid "I’m stuck or found a bug. What should I do?"
@@ -3962,7 +3962,7 @@ msgid ""
 "First, check <a href=\"https://github.com/asastats/channel/issues\" "
 "target=\"_blank\" rel=\"noopener\" title=\"Visit issues section in our "
 "GitHub\">GitHub Issues</a> to see if it’s known"
-msgstr "Сначала проверь <a href=\"https://github.com/asastats/channel/issues\" target=\"_blank\" rel=\"noopener\" title=\"Visit issues section in our GitHub\">issues на GitHub</a>, не известна ли она уже"
+msgstr "Сначала проверьте <a href=\"https://github.com/asastats/channel/issues\" target=\"_blank\" rel=\"noopener\" title=\"Visit issues section in our GitHub\">issues на GitHub</a>, не известна ли она уже"
 
 #: templates/faq.html:107
 #, python-format
@@ -3974,7 +3974,7 @@ msgid ""
 "%(website_name)s subreddit\">Reddit</a>, or <a href=\"https://x.com/"
 "%(x_handle)s\" target=\"_blank\" rel=\"noopener\" title=\"Go to the "
 "%(website_name)s X profile page\">ping us on X</a>."
-msgstr "Если нет, создай новое issue или спроси в нашем <a href=\"https://discord.gg/Vjx7w7pAC7\" target=\"_blank\" rel=\"noopener\" title=\"Open ASA Stats Discord channel\">Discord</a>, на <a href=\"https://www.reddit.com/r/%(subreddit_name)s\" target=\"_blank\" rel=\"noopener\" title=\"Visit %(website_name)s subreddit\">Reddit</a> или <a href=\"https://x.com/%(x_handle)s\" target=\"_blank\" rel=\"noopener\" title=\"Go to the %(website_name)s X profile page\">напиши нам в X</a>."
+msgstr "Если нет, создайте новое issue или спросите в нашем <a href=\"https://discord.gg/Vjx7w7pAC7\" target=\"_blank\" rel=\"noopener\" title=\"Open ASA Stats Discord channel\">Discord</a>, на <a href=\"https://www.reddit.com/r/%(subreddit_name)s\" target=\"_blank\" rel=\"noopener\" title=\"Visit %(website_name)s subreddit\">Reddit</a> или <a href=\"https://x.com/%(x_handle)s\" target=\"_blank\" rel=\"noopener\" title=\"Go to the %(website_name)s X profile page\">напишите нам в X</a>."
 
 #: templates/faq.html:108
 msgid ""
@@ -3984,12 +3984,12 @@ msgstr "Подтверждённые ошибки и полезный вклад
 
 #: templates/features.html:4 templates/features.html:9
 msgid "Tools for Tracking, Evaluating, and Acting on Your Algorand Portfolio"
-msgstr "Инструменты для отслеживания, оценки и управления твоим портфелем Algorand"
+msgstr "Инструменты для отслеживания, оценки и управления вашим портфолио в Algorand"
 
 #: templates/features.html:8
 #, python-format
 msgid "%(website_name)s Features"
-msgstr "Возможности %(website_name)s"
+msgstr "Функции %(website_name)s"
 
 #: templates/features.html:12
 #, python-format
@@ -3997,30 +3997,30 @@ msgid ""
 "%(website_name)s tracks and values ASA and NFT holdings on Algorand: wallet "
 "balances, liquidity pools, staking, lending and other DeFi positions. "
 "Charts, exports, trading widgets and an API are built on the same figures."
-msgstr "%(website_name)s отслеживает и оценивает активы ASA и NFT в Algorand: балансы кошельков, пулы ликвидности, стейкинг, кредитование и другие позиции DeFi. Графики, экспорт, торговые виджеты и API работают на тех же цифрах."
+msgstr "%(website_name)s отслеживает и оценивает активы ASA и NFT в Algorand: балансы кошельков, пулы ликвидности, стейкинг, лендинг и другие DeFi-позиции. Графики, экспорт, торговые виджеты и API строятся на тех же данных."
 
 #: templates/features.html:13
 msgid "Live Features"
-msgstr "Доступные возможности"
+msgstr "Доступные функции"
 
 #: templates/features.html:14
 msgid "These work today. Some need a subscription tier, named in each section."
-msgstr "Они работают уже сегодня. Для некоторых нужен уровень подписки, указанный в каждом разделе."
+msgstr "Эти функции работают уже сегодня. Для некоторых нужен тариф подписки, он указан в каждом разделе."
 
 #: templates/features.html:15
 msgid "Portfolio Tracker"
-msgstr "Отслеживание портфеля"
+msgstr "Портфолио-трекер"
 
 #: templates/features.html:18
 msgid "View full ASA & NFT holdings for any <strong>Algorand address</strong>"
-msgstr "Смотри все активы ASA и NFT любого <strong>адреса Algorand</strong>"
+msgstr "Просматривайте все активы ASA и NFT любого <strong>адреса Algorand</strong>"
 
 #: templates/features.html:19
 msgid ""
 "Track values in <strong>ALGO, USD or EUR</strong>: choose your currency in "
 "your profile, and the address pages, history, profit and loss, alerts and "
 "CSV export all follow it (EUR at the European Central Bank's daily rate)"
-msgstr "Отслеживай стоимость в <strong>ALGO, USD или EUR</strong>: выбери валюту в профиле, и страницы адресов, история, прибыль и убыток, оповещения и экспорт CSV будут использовать её (EUR по ежедневному курсу Европейского центрального банка)"
+msgstr "Отслеживайте стоимость в <strong>ALGO, USD или EUR</strong>: выберите валюту в профиле, и страницы адресов, история, P&L, оповещения и экспорт в CSV будут отображаться в ней (EUR — по ежедневному курсу Европейского центрального банка)"
 
 #: templates/features.html:20
 msgid ""
@@ -4030,17 +4030,17 @@ msgstr "<strong>Кошельки, пулы ликвидности, средст�
 
 #: templates/features.html:23
 msgid "User Bundles"
-msgstr "Группы пользователя"
+msgstr "Бандлы пользователя"
 
 #: templates/features.html:26
 msgid ""
 "Combine multiple addresses (or .algo names) into one <strong>portfolio view</"
 "strong>"
-msgstr "Объединяй несколько адресов (или имён .algo) в одно <strong>представление портфеля</strong>"
+msgstr "Объединяйте несколько адресов (или имён .algo) в одно <strong>представление портфолио</strong>"
 
 #: templates/features.html:27
 msgid "Up to 38 bundles on the Cluster tier; free users always get 3"
-msgstr "До 38 групп на уровне Cluster; у пользователей без подписки всегда 3"
+msgstr "До 38 бандлов на тарифе Cluster; у пользователей без подписки всегда 3"
 
 #: templates/features.html:30
 msgid "Real-Time ASA & NFT Valuation"
@@ -4052,7 +4052,7 @@ msgstr "Живые цены с <strong>DEX, таких как Tinyman, Pact и H
 
 #: templates/features.html:34
 msgid "Swaps, vaults and liquidity pools counted in the same portfolio"
-msgstr "Обмены, хранилища и пулы ликвидности учитываются в одном портфеле"
+msgstr "Обмены, хранилища и пулы ликвидности учитываются в одном портфолио"
 
 #: templates/features.html:35
 msgid ""
@@ -4067,7 +4067,7 @@ msgstr "История цен"
 msgid ""
 "A <strong>price chart in every asset row</strong> of an address page: the "
 "last 7 days hourly or the last year daily, in your currency"
-msgstr "<strong>График цены в каждой строке токена</strong> на странице адреса: последние 7 дней по часам или последний год по дням, в твоей валюте"
+msgstr "<strong>График цены в каждой строке токена</strong> на странице адреса: последние 7 дней по часам или последний год по дням, в вашей валюте"
 
 #: templates/features.html:42
 msgid "Free for everyone, with no account needed"
@@ -4085,7 +4085,7 @@ msgid ""
 "Build a <strong>desk display</strong> that shows prices from the free "
 "endpoints, or your portfolio's value with API access: see the <a "
 "class=\"link\" href=\"%(url1)s\">how-to</a>"
-msgstr "Собери <strong>настольный дисплей</strong>, который показывает цены из бесплатных эндпоинтов или стоимость твоего портфеля с доступом к API: см. <a class=\"link\" href=\"%(url1)s\">руководство</a>"
+msgstr "Соберите <strong>настольный дисплей</strong>, который показывает цены из бесплатных эндпоинтов или стоимость вашего портфолио с доступом к API: см. <a class=\"link\" href=\"%(url1)s\">руководство</a>"
 
 #: templates/features.html:45
 msgid ""
@@ -4102,7 +4102,7 @@ msgstr "Токены в обращении"
 msgid ""
 "<strong>Circulating supply in every asset row</strong>, as a number and a "
 "share of the total supply; hover over it to see how it was worked out"
-msgstr "<strong>Количество в обращении в каждой строке токена</strong> — числом и долей от общей эмиссии; наведи курсор, чтобы увидеть, как оно рассчитано"
+msgstr "<strong>Количество в обращении в каждой строке токена</strong> — числом и долей от общей эмиссии; наведите курсор, чтобы увидеть, как оно рассчитано"
 
 #: templates/features.html:52
 msgid ""
@@ -4132,7 +4132,7 @@ msgstr "<strong>Где застейкать каждый токен</strong> —
 msgid ""
 "<strong>Farms for your LP tokens</strong>, under each liquidity position, "
 "with a link"
-msgstr "<strong>Фермы для твоих LP-токенов</strong> под каждой позицией ликвидности, со ссылкой"
+msgstr "<strong>Фермы для ваших LP-токенов</strong> под каждой позицией ликвидности, со ссылкой"
 
 #: templates/features.html:61
 msgid ""
@@ -4144,7 +4144,7 @@ msgstr "Метка <strong>простаивает</strong> отмечает LP-�
 msgid ""
 "An <strong>ended</strong> badge marks a Pact, Alpha Arcade or CyberSkulls "
 "farm that has stopped paying while your LP tokens are still in it"
-msgstr "Метка <strong>завершено</strong> отмечает ферму Pact, Alpha Arcade или CyberSkulls, которая перестала платить, хотя твои LP-токены ещё в ней"
+msgstr "Метка <strong>завершено</strong> отмечает ферму Pact, Alpha Arcade или CyberSkulls, которая перестала платить, хотя ваши LP-токены ещё в ней"
 
 #: templates/features.html:63
 msgid ""
@@ -4156,7 +4156,7 @@ msgid ""
 "If we miss a staking pool, press <strong>Missing a staking pool?</strong> in "
 "the asset row and tell us; accepted reports are eligible for community "
 "rewards"
-msgstr "Если мы пропустили пул для стейкинга, нажми <strong>Не хватает пула для стейкинга?</strong> в строке токена и сообщи нам; принятые сообщения могут получить награды сообщества"
+msgstr "Если мы пропустили пул для стейкинга, нажмите <strong>Не хватает пула для стейкинга?</strong> в строке токена и сообщите нам; принятые сообщения могут получить награды сообщества"
 
 #: templates/features.html:65
 #, python-brace-format
@@ -4174,7 +4174,7 @@ msgid ""
 "<strong>Your node's status</strong> in the ALGO row: for each online "
 "address, whether it earns rewards, how long its participation key is valid, "
 "its share of online stake and the last round it proposed"
-msgstr "<strong>Состояние твоего узла</strong> в строке ALGO: для каждого онлайн-адреса — получает ли он награды, сколько ещё действует ключ участия, его доля онлайн-стейка и последний предложенный раунд"
+msgstr "<strong>Состояние вашего узла</strong> в строке ALGO: для каждого онлайн-адреса — получает ли он награды, сколько ещё действует ключ участия, его доля онлайн-стейка и последний предложенный раунд"
 
 #: templates/features.html:72
 msgid ""
@@ -4190,13 +4190,13 @@ msgstr "Голоса не показываются, потому что Algorand
 msgid ""
 "<strong>Assets you don't hold yet</strong>, each with its price in your "
 "currency, the 24-hour change and the price chart"
-msgstr "<strong>Токены, которых у тебя ещё нет</strong>, каждый с ценой в твоей валюте, изменением за 24 часа и графиком цены"
+msgstr "<strong>Токены, которых у вас ещё нет</strong>, каждый с ценой в вашей валюте, изменением за 24 часа и графиком цены"
 
 #: templates/features.html:80
 msgid ""
 "On your profile's <strong>Watchlist</strong> tab, and under the assets on "
 "every address and bundle page"
-msgstr "На вкладке <strong>Список отслеживания</strong> в профиле и под токенами на каждой странице адреса и группы"
+msgstr "На вкладке <strong>Избранное</strong> в профиле и под токенами на каждой странице адреса и бандла"
 
 #: templates/features.html:81
 msgid ""
@@ -4218,7 +4218,7 @@ msgstr "Opt-in приложений"
 msgid ""
 "Under the watchlist on address and bundle pages: <strong>every app each "
 "address is opted in to</strong>, with the ALGO its opt-in locks"
-msgstr "Под списком отслеживания на страницах адресов и групп: <strong>все приложения, на которые каждый адрес сделал opt-in</strong>, и ALGO, которые этот opt-in блокирует"
+msgstr "Под избранным на страницах адресов и бандлов: <strong>все приложения, на которые каждый адрес сделал opt-in</strong>, и ALGO, которые этот opt-in блокирует"
 
 #: templates/features.html:89
 msgid ""
@@ -4228,18 +4228,18 @@ msgstr "Приложения без стейка и долга, а также у
 
 #: templates/features.html:90
 msgid "Free; sign in to see it"
-msgstr "Бесплатно; войди, чтобы увидеть"
+msgstr "Бесплатно; войдите, чтобы увидеть"
 
 #: templates/features.html:93
 msgid "Top Holders"
-msgstr "Крупнейшие держатели"
+msgstr "Крупнейшие холдеры"
 
 #: templates/features.html:96
 msgid ""
 "<strong>The top 100 holders of any asset</strong>, from the <strong>Top "
 "holders</strong> link in its row. Each holder's amount is their wallet "
 "balance plus what they have in pools, farms, staking and lending"
-msgstr "<strong>100 крупнейших держателей любого токена</strong> по ссылке <strong>Крупнейшие держатели</strong> в его строке. Сумма каждого держателя — это баланс кошелька плюс то, что у него есть в пулах, фермах, стейкинге и кредитовании"
+msgstr "<strong>100 крупнейших холдеров любого токена</strong> по ссылке <strong>Крупнейшие холдеры</strong> в его строке. Сумма каждого холдера — это баланс кошелька плюс то, что у него есть в пулах, фермах, стейкинге и лендинге"
 
 #: templates/features.html:97
 msgid ""
@@ -4263,7 +4263,7 @@ msgstr "Ссылка <strong>Стейкеры</strong> рядом с прило�
 msgid ""
 "<strong>Create a bundle from the top holders</strong> in one click, up to "
 "your bundle size"
-msgstr "<strong>Создай группу из крупнейших держателей</strong> одним нажатием, в пределах размера твоей группы"
+msgstr "<strong>Создайте бандл из крупнейших холдеров</strong> одним нажатием, в пределах размера вашего бандла"
 
 #: templates/features.html:101
 msgid ""
@@ -4291,26 +4291,26 @@ msgstr "Пустые позиции закрываются; мелкие ост�
 
 #: templates/features.html:109
 msgid "You choose what counts as dust, from 0.1 to 10 ALGO (1 by default)"
-msgstr "Ты сам выбираешь, что считать мелкими остатками, от 0,1 до 10 ALGO (по умолчанию 1)"
+msgstr "Вы сами выбираете, что считать мелкими остатками, от 0,1 до 10 ALGO (по умолчанию 1)"
 
 #: templates/features.html:110
 msgid ""
 "Staked, lent and pooled tokens and NFTs are never touched; an asset without "
 "a price is left alone unless you tick it, and you can untick any line to "
 "keep it"
-msgstr "Токены в стейкинге, в займах и в пулах, а также NFT никогда не затрагиваются; токен без цены не трогается, если ты его не отметишь, а с любой строки можно снять отметку, чтобы её оставить"
+msgstr "Токены в стейкинге, в займах и в пулах, а также NFT никогда не затрагиваются; токен без цены не трогается, если вы его не отметите, а с любой строки можно снять отметку, чтобы её оставить"
 
 #: templates/features.html:111
 msgid ""
 "Your wallet signs one group at a time, and your browser checks each group "
 "against what it says it does before the wallet sees it"
-msgstr "Твой кошелёк подписывает по одной группе за раз, а браузер проверяет каждую группу на соответствие заявленному, прежде чем её увидит кошелёк"
+msgstr "Ваш кошелёк подписывает по одной группе за раз, а браузер проверяет каждую группу на соответствие заявленному, прежде чем её увидит кошелёк"
 
 #: templates/features.html:112
 msgid ""
 "For addresses linked to your account, with your wallet connected; a free "
 "account is enough"
-msgstr "Для адресов, привязанных к твоему аккаунту, с подключённым кошельком; достаточно бесплатного аккаунта"
+msgstr "Для адресов, привязанных к вашему аккаунту, с подключённым кошельком; достаточно бесплатного аккаунта"
 
 #: templates/features.html:115
 msgid "Display Choices"
@@ -4320,7 +4320,7 @@ msgstr "Параметры отображения"
 msgid ""
 "<strong>Hide an asset</strong> once and it stays hidden on every address and "
 "bundle; hidden assets still count in the total and the charts"
-msgstr "<strong>Скрой токен</strong> один раз — и он останется скрытым на всех адресах и во всех группах; скрытые токены всё равно учитываются в итоге и на графиках"
+msgstr "<strong>Скрой токен</strong> один раз — и он останется скрытым на всех адресах и во всех бандлах; скрытые токены всё равно учитываются в итоге и на графиках"
 
 #: templates/features.html:119
 msgid ""
@@ -4347,13 +4347,13 @@ msgstr "<strong>Без займов</strong>: итог без заёмных п�
 msgid ""
 "<strong>Stablecoins and wrapped assets</strong> (USDC, goBTC, ...) are their "
 "own category in the allocation band and the classic totals"
-msgstr "<strong>Стейблкоины и обёрнутые токены</strong> (USDC, goBTC, ...) выделены в отдельную категорию в полосе распределения и классических итогах"
+msgstr "<strong>Стейблкоины и wrapped-токены</strong> (USDC, goBTC, ...) выделены в отдельную категорию в полосе распределения и классических итогах"
 
 #: templates/features.html:124
 msgid ""
 "Free for everyone, remembered in your browser. From <strong>Intro</strong> "
 "up, they are saved to your account and follow you to other devices"
-msgstr "Бесплатно для всех, настройки запоминаются в браузере. Начиная с <strong>Intro</strong> они сохраняются в аккаунте и переходят на другие твои устройства"
+msgstr "Бесплатно для всех, настройки запоминаются в браузере. Начиная с <strong>Intro</strong> они сохраняются в аккаунте и переходят на другие ваши устройства"
 
 #: templates/features.html:127
 msgid "Direct ALGO Pool Prices"
@@ -4375,13 +4375,13 @@ msgstr "Токены без прямого пула с ALGO показывают
 msgid ""
 "Applies to the address page; price charts, Historic and profit and loss keep "
 "the usual prices"
-msgstr "Применяется к странице адреса; графики цен, История и прибыль и убыток используют обычные цены"
+msgstr "Применяется к странице адреса; графики цен, История и P&L используют обычные цены"
 
 #: templates/features.html:133
 msgid ""
 "Available to <strong>Asastatser+ tiers</strong>, switched on under Price "
 "source in your settings"
-msgstr "Доступно для <strong>уровней Asastatser+</strong>, включается в «Источнике цен» в настройках"
+msgstr "Доступно для <strong>тарифов Asastatser+</strong>, включается в «Источнике цен» в настройках"
 
 #: templates/features.html:136
 msgid "By Wallet"
@@ -4391,7 +4391,7 @@ msgstr "По кошельку"
 msgid ""
 "On a bundle, a <strong>donut of each wallet's value</strong>, beside the "
 "other charts; cross a wallet out to take it off the total"
-msgstr "В группе — <strong>кольцевая диаграмма стоимости каждого кошелька</strong> рядом с другими графиками; зачеркни кошелёк, чтобы убрать его из итога"
+msgstr "В бандле — <strong>кольцевая диаграмма стоимости каждого кошелька</strong> рядом с другими графиками; зачеркните кошелёк, чтобы убрать его из итога"
 
 #: templates/features.html:140
 msgid "Each wallet is valued on its own"
@@ -4405,7 +4405,7 @@ msgstr "<strong>По адресу</strong> открывает таблицу с�
 
 #: templates/features.html:142 templates/features.html:150
 msgid "Available to <strong>Asastatser+ tiers</strong>"
-msgstr "Доступно для <strong>уровней Asastatser+</strong>"
+msgstr "Доступно для <strong>тарифов Asastatser+</strong>"
 
 #: templates/features.html:145
 msgid "NFD Names"
@@ -4415,7 +4415,7 @@ msgstr "Имена NFD"
 msgid ""
 "Each address's <strong>primary NFD</strong> beside it, on address and bundle "
 "pages; press a name to copy it"
-msgstr "<strong>Основное NFD</strong> каждого адреса рядом с ним на страницах адресов и групп; нажми на имя, чтобы скопировать его"
+msgstr "<strong>Основное NFD</strong> каждого адреса рядом с ним на страницах адресов и бандлов; нажмите на имя, чтобы скопировать его"
 
 #: templates/features.html:149
 msgid "Only NFDs the address is verified for are shown"
@@ -4431,7 +4431,7 @@ msgid ""
 "address page are re-priced and the ones that changed are swapped in place. "
 "Your scroll position, open rows and filters stay as they were. Without it, "
 "the page reloads itself every minute and you lose your place."
-msgstr "С каждым блоком Algorand, примерно каждые 2,7 секунды, суммы на странице адреса переоцениваются, а изменившиеся заменяются на месте. Позиция прокрутки, открытые строки и фильтры остаются как были. Без него страница перезагружается каждую минуту, и место, где ты читал, теряется."
+msgstr "С каждым блоком Algorand, примерно каждые 2,7 секунды, суммы на странице адреса переоцениваются, а изменившиеся заменяются на месте. Позиция прокрутки, открытые строки и фильтры остаются как были. Без него страница перезагружается каждую минуту, и место, где вы читали, теряется."
 
 #: templates/features.html:160
 msgid "Totals and per-asset values update on <strong>every block</strong>"
@@ -4460,7 +4460,7 @@ msgstr "Строка, стоимость которой между двумя о
 msgid ""
 "Switch it off at any time; the allowance only counts time you are actually "
 "watching"
-msgstr "Его можно отключить в любой момент; лимит учитывает только время, когда ты действительно смотришь"
+msgstr "Его можно отключить в любой момент; лимит учитывает только время, когда вы действительно смотрите"
 
 #: templates/features.html:166
 msgid ""
@@ -4469,7 +4469,7 @@ msgid ""
 "hours on any address</strong>, plus 30 minutes a week. <strong>Asastatser "
 "and above are unlimited</strong>, across 1, 5 or 20 addresses depending on "
 "tier."
-msgstr "У бесплатных аккаунтов <strong>2 часа на каждый подключённый адрес</strong>, плюс 15 минут в неделю. Intro увеличивает это до <strong>4 часов на любом адресе</strong>, плюс 30 минут в неделю. <strong>Asastatser и выше — без ограничений</strong>, на 1, 5 или 20 адресах в зависимости от уровня."
+msgstr "У бесплатных аккаунтов <strong>2 часа на каждый подключённый адрес</strong>, плюс 15 минут в неделю. Intro увеличивает это до <strong>4 часов на любом адресе</strong>, плюс 30 минут в неделю. <strong>Asastatser и выше — без ограничений</strong>, на 1, 5 или 20 адресах в зависимости от тарифа."
 
 #: templates/features.html:172
 msgid "Notices"
@@ -4479,11 +4479,11 @@ msgstr "Объявления"
 msgid ""
 "ASA Stats announcements and governor actions in a <strong>bar under the "
 "header</strong> on every page"
-msgstr "Объявления ASA Stats и действия governors в <strong>полосе под шапкой</strong> на каждой странице"
+msgstr "Объявления ASA Stats и действия участников DAO в <strong>полосе под шапкой</strong> на каждой странице"
 
 #: templates/features.html:176
 msgid "Notices meant for governors or for a tier show only to them"
-msgstr "Объявления для governors или для определённого уровня видны только им"
+msgstr "Объявления для участников DAO или для определённого тарифа видны только им"
 
 #: templates/features.html:177
 msgid "Dismiss a notice and it stays gone in that browser"
@@ -4507,25 +4507,25 @@ msgstr "Тот же механизм оценки, что и на сайте"
 msgid ""
 "Query bundles, addresses, and NFTs via REST API (JSON/XML/YAML), with values "
 "in ALGO, USD or EUR"
-msgstr "Запрашивай группы, адреса и NFT через REST API (JSON/XML/YAML) со значениями в ALGO, USD или EUR"
+msgstr "Запрашивайте бандлы, адреса и NFT через REST API (JSON/XML/YAML) со значениями в ALGO, USD или EUR"
 
 #: templates/features.html:186
 msgid ""
 "Server keys that don't expire, for scripts and servers: name a key, copy it "
 "once, revoke each one on its own. <strong>Professional</strong> 2 keys, "
 "<strong>Cluster</strong> 5"
-msgstr "Бессрочные серверные ключи для скриптов и серверов: назови ключ, скопируй его один раз, отзывай каждый отдельно. <strong>Professional</strong> 2 ключа, <strong>Cluster</strong> 5"
+msgstr "Бессрочные серверные ключи для скриптов и серверов: назовите ключ, скопируйте его один раз, отзывайте каждый отдельно. <strong>Professional</strong> 2 ключа, <strong>Cluster</strong> 5"
 
 #: templates/features.html:187
 msgid ""
 "WebSocket API: follow an address or bundle and get each change as it is "
 "valued, block by block. <strong>Professional</strong> 3 connections, "
 "<strong>Cluster</strong> 20"
-msgstr "WebSocket API: следи за адресом или группой и получай каждое изменение сразу после оценки, блок за блоком. <strong>Professional</strong> 3 подключения, <strong>Cluster</strong> 20"
+msgstr "WebSocket API: следите за адресом или бандлом и получайте каждое изменение сразу после оценки, блок за блоком. <strong>Professional</strong> 3 подключения, <strong>Cluster</strong> 20"
 
 #: templates/features.html:188
 msgid "Available to <strong>Asastatser+ tiers</strong> and all DAO governors"
-msgstr "Доступно для <strong>уровней Asastatser+</strong> и всех governors DAO"
+msgstr "Доступно для <strong>тарифов Asastatser+</strong> и всех участников DAO"
 
 #: templates/features.html:191
 msgid "CSV Export"
@@ -4533,11 +4533,11 @@ msgstr "Экспорт CSV"
 
 #: templates/features.html:194
 msgid "Export transactions by address, wallet group, or bundle"
-msgstr "Экспортируй транзакции по адресу, группе кошельков или группе"
+msgstr "Экспортируйте транзакции по адресу, группе кошельков или бандлу"
 
 #: templates/features.html:195
 msgid "Filter by asset type, protocol, or value threshold"
-msgstr "Фильтруй по типу токена, протоколу или порогу стоимости"
+msgstr "Фильтруйте по типу токена, протоколу или порогу стоимости"
 
 #: templates/features.html:196
 msgid "Tax report CSV formats are in development"
@@ -4549,11 +4549,11 @@ msgstr "В бета-версии / предварительный просмот
 
 #: templates/features.html:200
 msgid "Historical Portfolio Charts"
-msgstr "Исторические графики портфеля"
+msgstr "Исторические графики портфолио"
 
 #: templates/features.html:203
 msgid "Portfolio value over time"
-msgstr "Стоимость портфеля во времени"
+msgstr "Стоимость портфолио во времени"
 
 #: templates/features.html:204
 msgid "Rolling out as the <strong>“Historic Data” widget</strong>"
@@ -4573,11 +4573,11 @@ msgstr "Переобучается по мере появления новых �
 
 #: templates/features.html:214
 msgid "Bundle Sharing (Public URLs)"
-msgstr "Публикация групп (публичные URL)"
+msgstr "Публикация бандлов (публичные URL)"
 
 #: templates/features.html:217
 msgid "Reserve public URLs for bundles"
-msgstr "Резервируй публичные URL для групп"
+msgstr "Резервируйте публичные URL для бандлов"
 
 #: templates/features.html:218
 msgid "A public view shows live value, allocation and asset labels"
@@ -4594,7 +4594,7 @@ msgstr "Запросы функций и участие сообщества"
 #: templates/features.html:224
 #, python-format
 msgid "Most new %(website_name)s features start as requests from users:"
-msgstr "Большинство новых возможностей %(website_name)s начинаются с запросов пользователей:"
+msgstr "Большинство новых функций %(website_name)s начинаются с запросов пользователей:"
 
 #: templates/features.html:226
 msgid "GitHub issues"
@@ -4618,18 +4618,18 @@ msgstr "Чтобы предложить функцию или улучшение
 #: templates/holders.html:4
 #, python-format
 msgid "Top holders of asset %(asset_id)s - %(name)s"
-msgstr "Крупнейшие держатели токена %(asset_id)s - %(name)s"
+msgstr "Крупнейшие холдеры токена %(asset_id)s - %(name)s"
 
 #: templates/holders.html:5
 msgid ""
 "The largest holders of an Algorand asset, counting what each holds in pools, "
 "farms, staking and lending."
-msgstr "Крупнейшие держатели токена Algorand с учётом того, что у каждого есть в пулах, фермах, стейкинге и кредитовании."
+msgstr "Крупнейшие холдеры токена Algorand с учётом того, что у каждого есть в пулах, фермах, стейкинге и лендинге."
 
 #: templates/holders.html:17 templates/snippets/asas/meta.html:42
 #: templates/snippets/dynamic/asset.html:121
 msgid "Top holders"
-msgstr "Крупнейшие держатели"
+msgstr "Крупнейшие холдеры"
 
 #: templates/holders.html:18
 msgid ""
@@ -4637,7 +4637,7 @@ msgid ""
 "farms, staking and lending. Pools, apps and the reserve are never ranked. "
 "Their tokens count for the accounts behind them, and they are listed under "
 "\"Contracts and the reserve\"."
-msgstr "Сумма каждого держателя — это баланс кошелька плюс то, что у него есть в пулах, фермах, стейкинге и кредитовании. Пулы, приложения и резерв никогда не ранжируются. Их токены засчитываются аккаунтам, которые за ними стоят, а сами они перечислены в разделе «Контракты и резерв»."
+msgstr "Сумма каждого холдера — это баланс кошелька плюс то, что у него есть в пулах, фермах, стейкинге и лендинге. Пулы, приложения и резерв никогда не ранжируются. Их токены засчитываются аккаунтам, которые за ними стоят, а сами они перечислены в разделе «Контракты и резерв»."
 
 #: templates/holders.html:21
 msgid "Loading&hellip;"
@@ -4645,11 +4645,11 @@ msgstr "Загрузка&hellip;"
 
 #: templates/holders.html:23
 msgid "Find the top holders"
-msgstr "Найти крупнейших держателей"
+msgstr "Найти крупнейших холдеров"
 
 #: templates/holders.html:24
 msgid "Create a bundle from the top holders"
-msgstr "Создать группу из крупнейших держателей"
+msgstr "Создать бандл из крупнейших холдеров"
 
 #: templates/holders.html:29 templates/snippets/asas/meta.html:39
 #: templates/snippets/dynamic/asset.html:120
@@ -4658,7 +4658,7 @@ msgstr "В обращении"
 
 #: templates/holders.html:30
 msgid "Found in holders"
-msgstr "Найдено у держателей"
+msgstr "Найдено у холдеров"
 
 #: templates/holders.html:31
 msgid "Accounts valued"
@@ -4689,14 +4689,14 @@ msgstr "Стейкеры"
 
 #: templates/home.html:18 templates/sitemap.html:63
 msgid "Home page"
-msgstr "Главная страница"
+msgstr "Главная"
 
 #: templates/home.html:19
 #, python-format
 msgid ""
 "This is your home page of the %(url)s website and all of your bundle names "
 "are listed here."
-msgstr "Это твоя главная страница на сайте %(url)s: здесь перечислены все названия твоих групп."
+msgstr "Это ваша главная страница на %(url)s: здесь перечислены названия всех ваших бандлов."
 
 #: templates/home.html:48
 msgid "Open profile →"
@@ -4707,15 +4707,15 @@ msgstr "Открыть профиль →"
 msgid ""
 "To use the rest of the site, add and authorise your subscription address on "
 "the <a class=\"link\" href=\"%(profile_url)s\">profile page</a>."
-msgstr "Чтобы пользоваться остальным сайтом, добавь свой адрес подписки и подтверди владение им на <a class=\"link\" href=\"%(profile_url)s\">странице профиля</a>."
+msgstr "Чтобы пользоваться остальным сайтом, добавьте свой адрес подписки и подтвердите его на <a class=\"link\" href=\"%(profile_url)s\">странице профиля</a>."
 
 #: templates/home.html:61
 msgid "Bundles"
-msgstr "Группы"
+msgstr "Бандлы"
 
 #: templates/home.html:78 templates/snippets/dynamic/toolbar.html:38
 msgid "Sort"
-msgstr "Сортировка"
+msgstr "Сортировать"
 
 #: templates/home.html:85 templates/snippets/dynamic/toolbar.html:42
 msgid "Name"
@@ -4723,7 +4723,7 @@ msgstr "Название"
 
 #: templates/home.html:100
 msgid "Filter bundles by name or address"
-msgstr "Фильтровать группы по названию или адресу"
+msgstr "Фильтровать бандлы по названию или адресу"
 
 #: templates/home.html:101
 msgid "Filter by name or address"
@@ -4735,19 +4735,19 @@ msgstr "По убыванию"
 
 #: templates/home.html:119 templates/sitemap.html:67
 msgid "Add bundle name"
-msgstr "Добавить название группы"
+msgstr "Добавить название бандла"
 
 #: templates/index.html:52
 msgid "Click to expand"
-msgstr "Нажми, чтобы развернуть"
+msgstr "Развернуть"
 
 #: templates/index.html:52
 msgid "Enter several addresses"
-msgstr "Введи несколько адресов"
+msgstr "Введите несколько адресов"
 
 #: templates/index.html:53
 msgid "Enter Algorand address"
-msgstr "Введи адрес Algorand"
+msgstr "Введите адрес Algorand"
 
 #: templates/index.html:67
 msgid "Algorand name service"
@@ -4763,15 +4763,15 @@ msgstr "Отслеживать"
 
 #: templates/index.html:102 templates/snippets/taxprocessing.html:15
 msgid "Evaluate bundle"
-msgstr "Оценить группу"
+msgstr "Оценить бандл"
 
 #: templates/index.html:108
 msgid "Public bundle"
-msgstr "Публичная группа"
+msgstr "Публичный бандл"
 
 #: templates/index.html:110
 msgid "Process and show bundle's historic data"
-msgstr "Обработать и показать исторические данные группы"
+msgstr "Обработать и показать историю бандла"
 
 #: templates/legal/auth_privacy.html:6
 msgid "Privacy policy - ASA Stats"
@@ -4815,7 +4815,7 @@ msgstr "Что мы собираем и зачем"
 msgid ""
 "<b>Without an account:</b> the Algorand addresses and bundles you look up, "
 "so we can show them."
-msgstr "<b>Без аккаунта:</b> адреса Algorand и группы, которые вы ищете, чтобы мы могли их показать."
+msgstr "<b>Без аккаунта:</b> адреса Algorand и бандлы, которые вы ищете, чтобы мы могли их показать."
 
 #: templates/legal/auth_privacy.html:28
 msgid ""
@@ -4843,7 +4843,7 @@ msgstr "<b>Вход через кошелёк и привязанные адре
 msgid ""
 "<b>What you save:</b> bundle names and their addresses, settings, alert "
 "rules, and the profit and loss settings and figures you enter."
-msgstr "<b>То, что вы сохраняете:</b> названия групп и их адреса, настройки, правила оповещений, а также настройки и цифры прибыли и убытка, которые вы вводите."
+msgstr "<b>То, что вы сохраняете:</b> названия бандлов и их адреса, настройки, правила оповещений, а также настройки и цифры P&L, которые вы вводите."
 
 #: templates/legal/auth_privacy.html:32
 msgid ""
@@ -5010,17 +5010,17 @@ msgstr "Вопросы или запросы о ваших данных: info@as
 
 #: templates/methodology.html:3 templates/methodology.html:9
 msgid "How profit and loss is calculated"
-msgstr "Как рассчитываются прибыль и убыток"
+msgstr "Как рассчитывается P&L"
 
 #: templates/methodology.html:4
 msgid ""
 "How the profit and loss widget and report read Algorand transactions, price "
 "them and work out cost basis"
-msgstr "Как виджет прибыли и убытка и его отчёт считывают транзакции Algorand, оценивают их и рассчитывают себестоимость"
+msgstr "Как виджет P&L и его отчёт считывают транзакции Algorand, оценивают их и рассчитывают себестоимость"
 
 #: templates/methodology.html:10
 msgid "The rules behind the profit and loss widget and its PDF report"
-msgstr "Правила виджета прибыли и убытка и его PDF-отчёта"
+msgstr "Правила виджета P&L и его PDF-отчёта"
 
 #: templates/methodology.html:13
 msgid "What is counted"
@@ -5033,7 +5033,7 @@ msgid ""
 "blockchain and sorts it into swaps, liquidity added and removed, deposits "
 "into and withdrawals from dApps (lending, farms, staking), rewards, NFT "
 "purchases and sales, transfers, costs and network fees."
-msgstr "%(website_name)s считывает каждую транзакцию твоих адресов из блокчейна Algorand и классифицирует её: обмены, добавление и вывод ликвидности, депозиты в dApp и выводы из них (кредитование, фермы, стейкинг), награды, покупки и продажи NFT, переводы, расходы и сетевые комиссии."
+msgstr "%(website_name)s считывает каждую транзакцию ваших адресов из блокчейна Algorand и классифицирует её: обмены, добавление и вывод ликвидности, депозиты в dApp и выводы из них (лендинг, фермы, стейкинг), награды, покупки и продажи NFT, переводы, расходы и сетевые комиссии."
 
 #: templates/methodology.html:16
 msgid ""
@@ -5041,7 +5041,7 @@ msgid ""
 "their cost basis. A transfer to any other address takes the units out at "
 "their cost; a transfer in from one brings them in at their market value on "
 "arrival."
-msgstr "Перевод между адресами одной группы перемещает единицы и сохраняет их себестоимость. Перевод на любой другой адрес выводит единицы по их себестоимости; перевод с такого адреса вводит их по рыночной стоимости на момент поступления."
+msgstr "Перевод между адресами одного бандла перемещает единицы и сохраняет их себестоимость. Перевод на любой другой адрес выводит единицы по их себестоимости; перевод с такого адреса вводит их по рыночной стоимости на момент поступления."
 
 #: templates/methodology.html:19
 msgid "Prices"
@@ -5069,7 +5069,7 @@ msgid ""
 "the lowest price your addresses list it for. The chart over time has no NFT "
 "values and leaves them out. Professional and higher tiers can leave NFTs out "
 "of the totals altogether."
-msgstr "NFT без пула оценивается по оценке %(website_name)s, ограниченной самой низкой ценой, по которой его выставили твои адреса. На графике во времени нет стоимости NFT, и они не учитываются. Уровни Professional и выше могут полностью исключить NFT из итогов."
+msgstr "NFT без пула оценивается по оценке %(website_name)s, ограниченной самой низкой ценой, по которой его выставили ваши адреса. На графике во времени нет стоимости NFT, и они не учитываются. Тарифы Professional и выше могут полностью исключить NFT из итогов."
 
 #: templates/methodology.html:26
 msgid "Cost basis"
@@ -5081,7 +5081,7 @@ msgid ""
 "held at that moment. With FIFO the oldest units held leave first, with LIFO "
 "the newest, and with HIFO those that cost the most per unit. Average cost is "
 "the default; FIFO, LIFO and HIFO are available on the Cluster tier."
-msgstr "При средней себестоимости выбывающие единицы получают среднюю себестоимость единиц, имеющихся на этот момент. При FIFO первыми выбывают самые старые единицы, при LIFO — самые новые, а при HIFO — те, что стоили дороже всего за единицу. Средняя себестоимость — метод по умолчанию; FIFO, LIFO и HIFO доступны на уровне Cluster."
+msgstr "При средней себестоимости выбывающие единицы получают среднюю себестоимость единиц, имеющихся на этот момент. При FIFO первыми выбывают самые старые единицы, при LIFO — самые новые, а при HIFO — те, что стоили дороже всего за единицу. Средняя себестоимость — метод по умолчанию; FIFO, LIFO и HIFO доступны на тарифе Cluster."
 
 #: templates/methodology.html:29
 msgid ""
@@ -5109,7 +5109,7 @@ msgstr "Когда продажа больше количества, котор�
 
 #: templates/methodology.html:37
 msgid "Your own figures"
-msgstr "Твои собственные цифры"
+msgstr "Ваши собственные цифры"
 
 #: templates/methodology.html:39
 msgid ""
@@ -5117,14 +5117,14 @@ msgid ""
 "from outside your addresses, for example an asset bought on an exchange and "
 "withdrawn. That price becomes the deposit's cost in place of its market "
 "value on arrival."
-msgstr "Начиная с уровня Asastatser можно указать цену, уплаченную за депозит, поступивший извне твоих адресов, например за токен, купленный на бирже и выведенный. Эта цена становится себестоимостью депозита вместо его рыночной стоимости на момент поступления."
+msgstr "Начиная с тарифа Asastatser можно указать цену, уплаченную за депозит, поступивший извне ваших адресов, например за токен, купленный на бирже и выведенный. Эта цена становится себестоимостью депозита вместо его рыночной стоимости на момент поступления."
 
 #: templates/methodology.html:40
 msgid ""
 "You can also enter a value per unit for a holding without a current price. "
 "It is used only while the asset has no market price, is marked \"set by "
 "you\", and is left out of the chart over time."
-msgstr "Также можно указать стоимость единицы для токена без текущей цены. Она используется, только пока у токена нет рыночной цены, помечается как «задано тобой» и не входит в график во времени."
+msgstr "Также можно указать стоимость единицы для токена без текущей цены. Она используется, только пока у токена нет рыночной цены, помечается как «задано вами» и не входит в график во времени."
 
 #: templates/methodology.html:41
 msgid ""
@@ -5132,13 +5132,13 @@ msgid ""
 "back keep the cost they left with, instead of taking their market value on "
 "return. Both transfers still count as money out and in, because the widget "
 "cannot see what the units did while away."
-msgstr "Также можно перечислить свои другие кошельки. Единицы, которые ты отправляешь на один из них и потом возвращаешь, сохраняют себестоимость, с которой ушли, вместо рыночной стоимости при возврате. Оба перевода по-прежнему считаются выводом и поступлением денег, потому что виджет не видит, что происходило с единицами в их отсутствие."
+msgstr "Также можно перечислить свои другие кошельки. Единицы, которые вы отправляете на один из них и потом возвращаете, сохраняют себестоимость, с которой ушли, вместо рыночной стоимости при возврате. Оба перевода по-прежнему считаются выводом и поступлением денег, потому что виджет не видит, что происходило с единицами в их отсутствие."
 
 #: templates/methodology.html:42
 msgid ""
 "Your figures are kept with your account, apply to you alone, and change "
 "nothing in the classified history."
-msgstr "Твои цифры хранятся в аккаунте, касаются только тебя и ничего не меняют в классифицированной истории."
+msgstr "Ваши цифры хранятся в аккаунте, касаются только вас и ничего не меняют в классифицированной истории."
 
 #: templates/methodology.html:45
 msgid "What is decoded"
@@ -5160,7 +5160,7 @@ msgstr "<strong>Обмены и ликвидность:</strong> Tinyman (1.0, 1
 msgid ""
 "<strong>Lending and borrowing:</strong> Folks Finance (v1 and v2), Algofi, "
 "Goanna Lending"
-msgstr "<strong>Кредитование и займы:</strong> Folks Finance (v1 и v2), Algofi, Goanna Lending"
+msgstr "<strong>Лендинг и займы:</strong> Folks Finance (v1 и v2), Algofi, Goanna Lending"
 
 #: templates/methodology.html:51
 msgid "<strong>Liquid staking:</strong> xALGO, mALGO, Tinyman liquid staking"
@@ -5177,7 +5177,7 @@ msgid ""
 "<strong>NFT markets:</strong> ALGOxNFT, Rand Gallery, EXA Market, Shufl, "
 "Algogems, AB2 Gallery, Downbad, Asalytic, Dartroom, THC, NFDomains; a listed "
 "NFT stays among your holdings until it sells"
-msgstr "<strong>Маркетплейсы NFT:</strong> ALGOxNFT, Rand Gallery, EXA Market, Shufl, Algogems, AB2 Gallery, Downbad, Asalytic, Dartroom, THC, NFDomains; выставленный NFT остаётся среди твоих активов до продажи"
+msgstr "<strong>Маркетплейсы NFT:</strong> ALGOxNFT, Rand Gallery, EXA Market, Shufl, Algogems, AB2 Gallery, Downbad, Asalytic, Dartroom, THC, NFDomains; выставленный NFT остаётся среди ваших активов до продажи"
 
 #: templates/methodology.html:54
 msgid ""
@@ -5224,7 +5224,7 @@ msgid ""
 "Assets bought on an exchange and withdrawn to your address arrive at their "
 "market value unless you enter what you paid (see <a href=\"#own-figures\" "
 "class=\"link link-hover\">Your own figures</a>)."
-msgstr "Токены, купленные на бирже и выведенные на твой адрес, поступают по рыночной стоимости, если ты не укажешь уплаченную цену (см. <a href=\"#own-figures\" class=\"link link-hover\">Твои собственные цифры</a>)."
+msgstr "Токены, купленные на бирже и выведенные на ваш адрес, поступают по рыночной стоимости, если вы не укажете уплаченную цену (см. <a href=\"#own-figures\" class=\"link link-hover\">Ваши собственные цифры</a>)."
 
 #: templates/methodology.html:71
 msgid ""
@@ -5310,11 +5310,11 @@ msgstr "Страница профиля"
 
 #: templates/profile.html:12
 msgid "This is your profile page where you can change your profile data."
-msgstr "Это твоя страница профиля, где можно изменить данные профиля."
+msgstr "Это ваша страница профиля, здесь можно изменить данные профиля."
 
 #: templates/profile.html:25
 msgid "Your details"
-msgstr "Твои данные"
+msgstr "Ваши данные"
 
 #: templates/profile.html:46
 msgid "Subscription address"
@@ -5322,12 +5322,12 @@ msgstr "Адрес подписки"
 
 #: templates/profile.html:70
 msgid "Authorized"
-msgstr "Владение подтверждено"
+msgstr "Адрес подтверждён"
 
 #: templates/profile.html:71
 #, python-format
 msgid "Address authorization transaction in %(explorer)s"
-msgstr "Транзакция подтверждения владения адресом в %(explorer)s"
+msgstr "Транзакция подтверждения адреса в %(explorer)s"
 
 #: templates/profile.html:71
 msgid "view transaction"
@@ -5335,11 +5335,11 @@ msgstr "посмотреть транзакцию"
 
 #: templates/profile.html:75
 msgid "Not authorized"
-msgstr "Владение не подтверждено"
+msgstr "Адрес не подтверждён"
 
 #: templates/profile.html:76
 msgid "Authorize"
-msgstr "Подтвердить владение"
+msgstr "Подтвердить адрес"
 
 #: templates/profile.html:81
 msgid "Permission"
@@ -5383,7 +5383,7 @@ msgstr "Страница аккаунта"
 msgid ""
 "This is your profile account page where you can see your subscription tier "
 "or deactivate your account."
-msgstr "Это страница твоего аккаунта, где можно посмотреть уровень подписки или деактивировать аккаунт."
+msgstr "Это страница вашего аккаунта, где можно посмотреть тариф подписки или деактивировать аккаунт."
 
 #: templates/profile_account.html:17
 #, python-format
@@ -5393,22 +5393,22 @@ msgstr "Аккаунт профиля %(profile)s"
 #: templates/profile_account.html:33 templates/profile_api.html:23
 #: templates/profile_settings.html:386
 msgid "Active tier"
-msgstr "Активный уровень"
+msgstr "Активный тариф"
 
 #: templates/profile_account.html:37
 msgid "Your tier follows the ASA Stats token held by your authorized address."
-msgstr "Твой уровень зависит от токенов ASA Stats на адресе с подтверждённым владением."
+msgstr "Ваш тариф зависит от токенов ASA Stats на подтверждённом адресе."
 
 #: templates/profile_account.html:38
 msgid "See what each tier includes"
-msgstr "Посмотреть, что входит в каждый уровень"
+msgstr "Посмотреть, что входит в каждый тариф"
 
 #: templates/profile_account.html:55
 msgid ""
 "Your account and its data are permanently deleted within 7 days and cannot "
 "be restored. Your addresses stay on the chain and can be looked up without "
 "an account."
-msgstr "Твой аккаунт и его данные окончательно удаляются в течение 7 дней, и их нельзя восстановить. Твои адреса остаются в блокчейне, и их можно просматривать без аккаунта."
+msgstr "Ваш аккаунт и его данные окончательно удаляются в течение 7 дней, и их нельзя восстановить. Ваши адреса остаются в блокчейне, и их можно просматривать без аккаунта."
 
 #: templates/profile_addresses.html:6
 msgid "Manage addresses linked to profile"
@@ -5416,7 +5416,7 @@ msgstr "Управление адресами, привязанными к пр�
 
 #: templates/profile_addresses.html:7
 msgid "Manage your public Algorand and EVM addresses linked to your profile."
-msgstr "Управляй публичными адресами Algorand и EVM, привязанными к твоему профилю."
+msgstr "Управляйте публичными адресами Algorand и EVM, привязанными к вашему профилю."
 
 #: templates/profile_addresses.html:9
 msgid "Manage linked addresses"
@@ -5427,7 +5427,7 @@ msgid ""
 "Your primary address carries your subscription, governance and permissions. "
 "Making an address primary, or enabling sign-in for one, asks you to sign "
 "with your current primary wallet."
-msgstr "К твоему основному адресу привязаны подписка, управление и разрешения. Чтобы сделать адрес основным или включить вход через него, нужно подписать текущим основным кошельком."
+msgstr "К вашему основному адресу привязаны подписка, управление и разрешения. Чтобы сделать адрес основным или включить вход через него, нужно подписать текущим основным кошельком."
 
 #: templates/profile_addresses.html:46
 msgid "Linked addresses"
@@ -5439,7 +5439,7 @@ msgstr "Скопировать адрес"
 
 #: templates/profile_addresses.html:72
 msgid "This is your primary address."
-msgstr "Это твой основной адрес."
+msgstr "Это ваш основной адрес."
 
 #: templates/profile_addresses.html:83
 msgid "Disable login"
@@ -5487,7 +5487,7 @@ msgstr "Скопировать токен обновления"
 
 #: templates/profile_api.html:44
 msgid "Use this one to obtain a new access token when the current one expires."
-msgstr "Используй его, чтобы получить новый токен доступа, когда истечёт срок действия текущего."
+msgstr "Используйте его, чтобы получить новый токен доступа, когда истечёт срок действия текущего."
 
 #: templates/profile_api.html:50
 msgid "Access token"
@@ -5501,13 +5501,13 @@ msgstr "Скопировать токен доступа"
 msgid ""
 "Send this one as the <code class=\"text-xs\">Authorization</code> header on "
 "API requests."
-msgstr "Отправляй его в заголовке <code class=\"text-xs\">Authorization</code> запросов к API."
+msgstr "Отправляйте его в заголовке <code class=\"text-xs\">Authorization</code> запросов к API."
 
 #: templates/profile_api.html:63
 msgid ""
 "You have no tokens yet. Obtaining a pair gives you a refresh token and an "
 "access token for the ASA Stats API."
-msgstr "У тебя ещё нет токенов. Получив пару, ты будешь иметь токен обновления и токен доступа для API ASA Stats."
+msgstr "У вас ещё нет токенов. Получив пару, вы будете иметь токен обновления и токен доступа для API ASA Stats."
 
 #: templates/profile_api.html:70
 msgid "Obtain a new pair"
@@ -5535,7 +5535,7 @@ msgid ""
 "A server key does not expire. Send it as <code class=\"text-"
 "xs\">Authorization: Api-Key &lt;key&gt;</code> and revoke it here when you "
 "no longer need it."
-msgstr "У серверного ключа нет срока действия. Отправляй его как <code class=\"text-xs\">Authorization: Api-Key &lt;key&gt;</code> и отзывай здесь, когда он больше не нужен."
+msgstr "У серверного ключа нет срока действия. Отправляйте его как <code class=\"text-xs\">Authorization: Api-Key &lt;key&gt;</code> и отзывайте здесь, когда он больше не нужен."
 
 #: templates/profile_api.html:100
 #, python-format
@@ -5548,7 +5548,7 @@ msgstr "Скопировать серверный ключ"
 
 #: templates/profile_api.html:104
 msgid "Copy it now. We keep only a hash, so it can't be shown again."
-msgstr "Скопируй его сейчас. Мы храним только хеш, поэтому показать его снова невозможно."
+msgstr "Скопируйте его сейчас. Мы храним только хеш, поэтому показать его снова невозможно."
 
 #: templates/profile_api.html:116
 #, python-format
@@ -5593,10 +5593,10 @@ msgid ""
 msgid_plural ""
 "You hold all %(limit)s keys your subscription allows. Revoke one to create "
 "another."
-msgstr[0] "У тебя %(limit)s ключ — это максимум, который позволяет твоя подписка. Отзови его, чтобы создать другой."
-msgstr[1] "У тебя все %(limit)s ключа, которые позволяет твоя подписка. Отзови один, чтобы создать другой."
-msgstr[2] "У тебя все %(limit)s ключей, которые позволяет твоя подписка. Отзови один, чтобы создать другой."
-msgstr[3] "У тебя все %(limit)s ключа, которые позволяет твоя подписка. Отзови один, чтобы создать другой."
+msgstr[0] "У вас %(limit)s ключ — это максимум, который позволяет ваша подписка. Отзовите его, чтобы создать другой."
+msgstr[1] "У вас все %(limit)s ключа, которые позволяет ваша подписка. Отзовите один, чтобы создать другой."
+msgstr[2] "У вас все %(limit)s ключей, которые позволяет ваша подписка. Отзовите один, чтобы создать другой."
+msgstr[3] "У вас все %(limit)s ключа, которые позволяет ваша подписка. Отзовите один, чтобы создать другой."
 
 #: templates/profile_api.html:142
 #, python-format
@@ -5612,7 +5612,7 @@ msgstr "API-токен"
 #: templates/profile_appearance.html:14
 #, python-format
 msgid "Choose the theme and typeface used across %(url)s."
-msgstr "Выбери тему и шрифт для %(url)s."
+msgstr "Выберите тему и шрифт для %(url)s."
 
 #: templates/profile_appearance.html:22
 msgid "Themes"
@@ -5663,7 +5663,7 @@ msgstr "Professional"
 
 #: templates/profile_appearance.html:126
 msgid "Choosing a typeface is available from the Professional tier"
-msgstr "Выбор шрифта доступен начиная с уровня Professional"
+msgstr "Выбор шрифта доступен начиная с тарифа Professional"
 
 #: templates/profile_appearance.html:137
 #, python-format
@@ -5676,22 +5676,22 @@ msgstr "Автор этих тем — <a class=\"link\" href=\"%(author_url)s\"
 
 #: templates/profile_authorize.html:18
 msgid "Authorize user address"
-msgstr "Подтвердить владение адресом пользователя"
+msgstr "Подтвердить адрес пользователя"
 
 #: templates/profile_authorize.html:19
 msgid ""
 "Authorize your public Algorand address by connecting your wallet, or with a "
 "manual 0 ALGO transaction, to receive your permission value from the ASA "
 "Stats Permission dApp."
-msgstr "Подтверди владение своим публичным адресом Algorand, подключив кошелёк или отправив ручную транзакцию на 0 ALGO, чтобы получить значение разрешения из ASA Stats Permission dApp."
+msgstr "Подтвердите свой публичный адрес Algorand, подключив кошелёк или отправив ручную транзакцию на 0 ALGO, чтобы получить значение разрешения из ASA Stats Permission dApp."
 
 #: templates/profile_authorize.html:21
 msgid "Algorand/EVM address authorization"
-msgstr "Подтверждение владения адресом Algorand/EVM"
+msgstr "Подтверждение адреса Algorand/EVM"
 
 #: templates/profile_authorize.html:29
 msgid "Address to authorize"
-msgstr "Адрес для подтверждения владения"
+msgstr "Адрес для подтверждения"
 
 #: templates/profile_authorize.html:36
 msgid ""
@@ -5699,7 +5699,7 @@ msgid ""
 "Permission dApp reads your token holding and sets your tier. Connect the "
 "wallet below, or use the manual transaction if your wallet cannot connect "
 "here."
-msgstr "Подтверждение владения доказывает, что адрес твой. После этого ASA Stats Permission dApp считывает твои токены и определяет уровень. Подключи кошелёк ниже или воспользуйся ручной транзакцией, если кошелёк не может здесь подключиться."
+msgstr "Подтверждение адреса доказывает, что адрес ваш. После этого ASA Stats Permission dApp считывает ваши токены и определяет тариф. Подключите кошелёк ниже или воспользуйтесь ручной транзакцией, если кошелёк не может здесь подключиться."
 
 #: templates/profile_authorize.html:50
 msgid "Connect a wallet"
@@ -5707,13 +5707,13 @@ msgstr "Подключить кошелёк"
 
 #: templates/profile_authorize.html:67
 msgid "Authorize with a manual transaction instead"
-msgstr "Подтвердить владение ручной транзакцией"
+msgstr "Подтвердить адрес ручной транзакцией"
 
 #: templates/profile_authorize.html:72
 msgid ""
 "Send a 0 ALGO transaction from your address to the ASA Stats Administration "
 "pool address:"
-msgstr "Отправь транзакцию на 0 ALGO со своего адреса на адрес пула ASA Stats Administration:"
+msgstr "Отправьте транзакцию на 0 ALGO со своего адреса на адрес пула ASA Stats Administration:"
 
 #: templates/profile_authorize.html:76
 msgid "Copy pool address"
@@ -5727,7 +5727,7 @@ msgstr "Скопировать адрес пула Administration"
 msgid ""
 "So we can identify you, put this text in the transaction's <strong>note</"
 "strong> field:"
-msgstr "Чтобы мы могли тебя идентифицировать, впиши этот текст в поле <strong>примечания</strong> транзакции:"
+msgstr "Чтобы мы могли вас идентифицировать, впишите этот текст в поле <strong>примечания</strong> транзакции:"
 
 #: templates/profile_authorize.html:86
 msgid "Copy note"
@@ -5747,11 +5747,11 @@ msgstr "Проверить транзакцию"
 
 #: templates/profile_authorize.html:103
 msgid "Click once the transaction is confirmed on the blockchain."
-msgstr "Нажми, когда транзакция будет подтверждена в блокчейне."
+msgstr "Нажмите, когда транзакция будет подтверждена в блокчейне."
 
 #: templates/profile_authorize.html:113
 msgid "Authorize&nbsp;address"
-msgstr "Подтвердить&nbsp;владение"
+msgstr "Подтвердить&nbsp;адрес"
 
 #: templates/profile_link_address.html:21
 #: templates/profile_link_address.html:24
@@ -5767,7 +5767,7 @@ msgid ""
 "Connect another wallet to add it to your account. Linked addresses can sign "
 "in and be used in user widgets; they do not change your primary address or "
 "its permissions."
-msgstr "Подключи другой кошелёк, чтобы добавить его в аккаунт. Привязанные адреса можно использовать для входа и в пользовательских виджетах; они не меняют твой основной адрес и его разрешения."
+msgstr "Подключите другой кошелёк, чтобы добавить его в аккаунт. Привязанные адреса можно использовать для входа и в пользовательских виджетах; они не меняют ваш основной адрес и его разрешения."
 
 #: templates/profile_link_address.html:37
 msgid "Algorand wallets"
@@ -5788,17 +5788,17 @@ msgstr "Настройки пользователя"
 #: templates/profile_settings.html:6
 #, python-format
 msgid "Manage your %(name)s settings."
-msgstr "Управляй своими настройками %(name)s."
+msgstr "Управляйте своими настройками %(name)s."
 
 #: templates/profile_settings.html:16
 msgid ""
 "The language of the site, kept on your account for every device you sign in "
 "on."
-msgstr "Язык сайта, сохранённый в аккаунте для всех устройств, на которых ты входишь."
+msgstr "Язык сайта, сохранённый в аккаунте для всех устройств, на которых вы входите."
 
 #: templates/profile_settings.html:27
 msgid "The smart router used when you swap tokens from an address you own."
-msgstr "Умный маршрутизатор для обмена токенов с адреса, который тебе принадлежит."
+msgstr "Умный маршрутизатор для обмена токенов с адреса, который вам принадлежит."
 
 #: templates/profile_settings.html:59
 msgid ""
@@ -5838,11 +5838,11 @@ msgstr "Только прямые пулы с ALGO"
 
 #: templates/profile_settings.html:131 templates/profile_settings.html:243
 msgid "Available from the Asastatser tier"
-msgstr "Доступно с уровня Asastatser"
+msgstr "Доступно с тарифа Asastatser"
 
 #: templates/profile_settings.html:131 templates/profile_settings.html:243
 msgid "Available from the Asastatser tier — open subscriptions"
-msgstr "Доступно с уровня Asastatser: открыть подписки"
+msgstr "Доступно с тарифа Asastatser: открыть подписки"
 
 #: templates/profile_settings.html:137 templates/profile_settings.html:249
 #: templates/profile_settings.html:376 templates/subscriptions.html:103
@@ -5854,25 +5854,25 @@ msgstr "Asastatser"
 msgid ""
 "Choosing the price source is available from the <span class=\"text-"
 "primary\">%(tier)s</span> tier."
-msgstr "Выбор источника цен доступен с уровня <span class=\"text-primary\">%(tier)s</span>."
+msgstr "Выбор источника цен доступен с тарифа <span class=\"text-primary\">%(tier)s</span>."
 
 #: templates/profile_settings.html:137 templates/profile_settings.html:180
 #: templates/profile_settings.html:249 templates/profile_settings.html:307
 #: templates/profile_settings.html:376
 msgid "Tap to upgrade."
-msgstr "Нажми, чтобы перейти на более высокий уровень."
+msgstr "Нажмите, чтобы перейти на более высокий тариф."
 
 #: templates/profile_settings.html:149
 msgid "The blockchain explorer used for address, asset, and transaction links."
-msgstr "Обозреватель блоков для ссылок на адреса, токены и транзакции."
+msgstr "Эксплорер для ссылок на адреса, токены и транзакции."
 
 #: templates/profile_settings.html:175 templates/profile_settings.html:302
 msgid "Available from the Intro tier"
-msgstr "Доступно с уровня Intro"
+msgstr "Доступно с тарифа Intro"
 
 #: templates/profile_settings.html:175 templates/profile_settings.html:302
 msgid "Available from the Intro tier — open subscriptions"
-msgstr "Доступно с уровня Intro: открыть подписки"
+msgstr "Доступно с тарифа Intro: открыть подписки"
 
 #: templates/profile_settings.html:178
 msgid "Allo"
@@ -5888,7 +5888,7 @@ msgstr "Intro"
 msgid ""
 "Choosing an explorer is available from the <span class=\"text-"
 "primary\">%(tier)s</span> tier."
-msgstr "Выбор обозревателя блоков доступен с уровня <span class=\"text-primary\">%(tier)s</span>."
+msgstr "Выбор эксплорера доступен с тарифа <span class=\"text-primary\">%(tier)s</span>."
 
 #: templates/profile_settings.html:189
 msgid "Real-time refresh"
@@ -5902,7 +5902,7 @@ msgstr "Обновлять страницу адреса с каждым нов�
 
 #: templates/profile_settings.html:199
 msgid "Only an address connected to your account can be tracked in real time."
-msgstr "В реальном времени можно отслеживать только адрес, подключённый к твоему аккаунту."
+msgstr "В реальном времени можно отслеживать только адрес, подключённый к вашему аккаунту."
 
 #: templates/profile_settings.html:211 templates/profile_settings.html:247
 msgid "Refresh on every block"
@@ -5946,29 +5946,29 @@ msgstr "Обновление в реальном времени в твоём п
 msgid ""
 "<a href=\"%(subscriptions_url)s\" class=\"link\">Subscribe</a> to remove the "
 "limit."
-msgstr "<a href=\"%(subscriptions_url)s\" class=\"link\">Оформи подписку</a>, чтобы снять ограничение."
+msgstr "<a href=\"%(subscriptions_url)s\" class=\"link\">Оформите подписку</a>, чтобы снять ограничение."
 
 #: templates/profile_settings.html:249
 #, python-format
 msgid ""
 "Real-time refresh is available from the <span class=\"text-"
 "primary\">%(tier)s</span> tier."
-msgstr "Обновление в реальном времени доступно с уровня <span class=\"text-primary\">%(tier)s</span>."
+msgstr "Обновление в реальном времени доступно с тарифа <span class=\"text-primary\">%(tier)s</span>."
 
 #: templates/profile_settings.html:261
 msgid "How an address page arranges what it shows you."
-msgstr "Как страница адреса упорядочивает то, что тебе показывает."
+msgstr "Как страница адреса упорядочивает то, что вам показывает."
 
 #: templates/profile_settings.html:295
 #, python-format
 msgid ""
 "%(name)s &mdash; from the <span class=\"text-primary\">%(tier)s</span> tier"
-msgstr "%(name)s &mdash; с уровня <span class=\"text-primary\">%(tier)s</span>"
+msgstr "%(name)s &mdash; с тарифа <span class=\"text-primary\">%(tier)s</span>"
 
 #: templates/profile_settings.html:295
 #, python-format
 msgid "Available from the %(tier)s tier — open subscriptions"
-msgstr "Доступно с уровня %(tier)s: открыть подписки"
+msgstr "Доступно с тарифа %(tier)s: открыть подписки"
 
 #: templates/profile_settings.html:305 utils/constants/core.py:250
 msgid "Classic"
@@ -5979,7 +5979,7 @@ msgstr "Классический"
 msgid ""
 "Choosing a layout is available from the <span class=\"text-"
 "primary\">%(tier)s</span> tier."
-msgstr "Выбор макета доступен с уровня <span class=\"text-primary\">%(tier)s</span>."
+msgstr "Выбор макета доступен с тарифа <span class=\"text-primary\">%(tier)s</span>."
 
 #: templates/profile_settings.html:328
 msgid "Rows shown"
@@ -6008,27 +6008,27 @@ msgstr "Показ всего медленнее на очень больших 
 #: templates/profile_settings.html:373
 msgid ""
 "Choosing how many rows a page shows is available from the Asastatser tier"
-msgstr "Выбор количества показанных строк доступен с уровня Asastatser"
+msgstr "Выбор количества показанных строк доступен с тарифа Asastatser"
 
 #: templates/profile_settings.html:375
 msgid "Choose how many rows open at once"
-msgstr "Выбери, сколько строк открывается сразу"
+msgstr "Выберите, сколько строк открывается сразу"
 
 #: templates/profile_settings.html:376
 #, python-format
 msgid "Available from the <span class=\"text-primary\">%(tier)s</span> tier."
-msgstr "Доступно с уровня <span class=\"text-primary\">%(tier)s</span>."
+msgstr "Доступно с тарифа <span class=\"text-primary\">%(tier)s</span>."
 
 #: templates/profile_watchlist.html:5
 #, python-format
 msgid "Assets you follow on %(url)s without holding them."
-msgstr "Токены, за которыми ты следишь на %(url)s, не владея ими."
+msgstr "Токены, за которыми вы следите на %(url)s, не владея ими."
 
 #: templates/profile_watchlist.html:11
 msgid ""
 "Prices of the assets you follow, also shown under the assets on every "
 "address and bundle page."
-msgstr "Цены токенов, за которыми ты следишь; они показываются также под токенами на каждой странице адреса и группы."
+msgstr "Цены токенов, за которыми вы следите; они показываются также под токенами на каждой странице адреса и бандла."
 
 #: templates/sitemap.html:3
 #, python-format
@@ -6058,7 +6058,7 @@ msgstr "Страница FAQ"
 
 #: templates/sitemap.html:32
 msgid "Features page"
-msgstr "Страница возможностей"
+msgstr "Страница функций"
 
 #: templates/sitemap.html:34
 msgid "P&amp;L methodology"
@@ -6105,11 +6105,11 @@ msgstr "Изменить пароль"
 
 #: templates/sitemap.html:65
 msgid "Your emails"
-msgstr "Твои адреса эл. почты"
+msgstr "Ваши адреса эл. почты"
 
 #: templates/sitemap.html:66
 msgid "Your social accounts"
-msgstr "Твои аккаунты в соцсетях"
+msgstr "Ваши аккаунты в соцсетях"
 
 #: templates/snippets/asas.html:81 templates/snippets/dynamic/asset.html:150
 msgid "Swap"
@@ -6136,7 +6136,7 @@ msgstr "Скопировать ID токена"
 
 #: templates/snippets/asas/meta.html:31
 msgid "Unit name"
-msgstr "Название единицы"
+msgstr "Тикер"
 
 #: templates/snippets/asas/meta.html:34
 #: templates/snippets/dynamic/asset.html:118
@@ -6146,7 +6146,7 @@ msgstr "Общая эмиссия"
 #: templates/snippets/asas/meta.html:41
 #: templates/snippets/dynamic/asset.html:121
 msgid "Holders"
-msgstr "Держатели"
+msgstr "Холдеры"
 
 #: templates/snippets/asas/meta.html:46
 #: templates/snippets/dynamic/asset.html:123
@@ -6156,7 +6156,7 @@ msgstr "Стейкинг"
 #: templates/snippets/asas/meta.html:49
 #: templates/snippets/dynamic/asset.html:125
 msgid "Report"
-msgstr "Сообщить"
+msgstr "Сообщить о проблеме"
 
 #: templates/snippets/asas/meta.html:50
 #: templates/snippets/dynamic/asset.html:125
@@ -6179,7 +6179,7 @@ msgstr "Цена за единицу"
 
 #: templates/snippets/asas/meta.html:63
 msgid "Click to show the reciprocal price"
-msgstr "Нажми, чтобы показать обратную цену"
+msgstr "Нажмите, чтобы показать обратную цену"
 
 #: templates/snippets/asas/meta.html:68
 msgid "Official URL"
@@ -6208,18 +6208,18 @@ msgstr "Открытые фермы:"
 #: templates/snippets/asas/program.html:109
 #: templates/snippets/dynamic/position.html:101
 msgid "Top holders of this pool"
-msgstr "Крупнейшие держатели этого пула"
+msgstr "Крупнейшие холдеры этого пула"
 
 #: templates/snippets/dynamic/asset.html:35
 #: templates/snippets/dynamic/collection.html:54
 msgid "Drag to reorder, or use the arrow keys"
-msgstr "Перетащи, чтобы изменить порядок, или используй клавиши со стрелками"
+msgstr "Перетащите, чтобы изменить порядок, или используйте клавиши со стрелками"
 
 #: templates/snippets/dynamic/asset.html:36
 #: templates/snippets/dynamic/collection.html:55
 #, python-format
 msgid "Reorder %(unit)s. Press the up or down arrow to move it."
-msgstr "Изменить порядок %(unit)s. Нажми стрелку вверх или вниз, чтобы переместить."
+msgstr "Изменить порядок %(unit)s. Нажмите стрелку вверх или вниз, чтобы переместить."
 
 #: templates/snippets/dynamic/asset.html:67
 #, python-format
@@ -6255,7 +6255,7 @@ msgstr "ID токена"
 #: templates/snippets/dynamic/asset.html:109
 #, python-format
 msgid "Open asset %(id)s in the explorer"
-msgstr "Открыть токен %(id)s в обозревателе блоков"
+msgstr "Открыть токен %(id)s в эксплорере"
 
 #: templates/snippets/dynamic/asset.html:110
 msgid "Price"
@@ -6286,7 +6286,7 @@ msgstr "Графики"
 msgid ""
 "the same numbers, drawn &mdash; cross a legend entry out to take it off the "
 "total"
-msgstr "те же цифры в виде графика &mdash; зачеркни пункт легенды, чтобы убрать его из итога"
+msgstr "те же цифры в виде графика &mdash; зачеркните пункт легенды, чтобы убрать его из итога"
 
 #: templates/snippets/dynamic/collection.html:78
 #, python-format
@@ -6327,7 +6327,7 @@ msgstr "Загрузка элементов&hellip;"
 
 #: templates/snippets/dynamic/livelog.html:11
 msgid "a collection you hold"
-msgstr "коллекция, которая у тебя есть"
+msgstr "коллекция, которая у вас есть"
 
 #: templates/snippets/dynamic/livelog.html:11
 #, python-format
@@ -6586,7 +6586,7 @@ msgstr "в эскроу на %(market)s"
 #: templates/snippets/dynamic/nft.html:105
 #, python-format
 msgid "your ask on %(market)s"
-msgstr "твоя цена на %(market)s"
+msgstr "ваша цена на %(market)s"
 
 #: templates/snippets/dynamic/nft.html:110
 msgid "escrowed at"
@@ -6723,12 +6723,12 @@ msgstr "Другие блокчейны (EVM)"
 msgid ""
 "Connect an Ethereum-compatible wallet and prove control by signing a "
 "message. Nothing is sent on-chain and there is no fee."
-msgstr "Подключи кошелёк, совместимый с Ethereum, и докажи, что управляешь им, подписав сообщение. В блокчейн ничего не отправляется, и комиссии нет."
+msgstr "Подключите кошелёк, совместимый с Ethereum, и докажите, что управляете им, подписав сообщение. В блокчейн ничего не отправляется, и комиссии нет."
 
 #: templates/snippets/evm_signing.html:14
 msgid ""
 "No EVM wallet found. Install a browser wallet, or configure WalletConnect."
-msgstr "Кошелёк EVM не найден. Установи браузерный кошелёк или настрой WalletConnect."
+msgstr "Кошелёк EVM не найден. Установите браузерный кошелёк или настройте WalletConnect."
 
 #: templates/snippets/hidden_note.html:3
 msgid "Show"
@@ -6776,11 +6776,11 @@ msgstr "Редактировать"
 
 #: templates/snippets/home_bundlenames.html:60
 msgid "No bundles yet."
-msgstr "Групп пока нет."
+msgstr "Бандлов пока нет."
 
 #: templates/snippets/home_bundlenames.html:62
 msgid "A bundle is a group of addresses evaluated together as one portfolio."
-msgstr "Группа — это набор адресов, которые оцениваются вместе как один портфель."
+msgstr "Бандл — это набор адресов, которые оцениваются вместе как одно портфолио."
 
 #: templates/snippets/messages.html:44
 #: templates/snippets/messages_section.html:22
@@ -6789,7 +6789,7 @@ msgstr "Закрыть это сообщение"
 
 #: templates/snippets/modal_confirm.html:12
 msgid "Please confirm"
-msgstr "Подтверди"
+msgstr "Подтвердите"
 
 #: templates/snippets/modal_login.html:14
 #, python-format
@@ -7038,7 +7038,7 @@ msgstr "Обработать"
 
 #: templates/snippets/taxprocessing.html:6
 msgid "Your CSV report is being processed&hellip;"
-msgstr "Твой CSV-отчёт обрабатывается&hellip;"
+msgstr "Ваш CSV-отчёт обрабатывается&hellip;"
 
 #: templates/snippets/taxprocessing.html:17
 msgid "Evaluate address"
@@ -7073,13 +7073,13 @@ msgstr "Быстрая бурая лиса"
 msgid ""
 "Prove control of the address by signing a 0&nbsp;ALGO message. Nothing is "
 "sent to the blockchain and there is no fee."
-msgstr "Докажи, что управляешь адресом, подписав сообщение на 0&nbsp;ALGO. В блокчейн ничего не отправляется, и комиссии нет."
+msgstr "Докажите, что управляете адресом, подписав сообщение на 0&nbsp;ALGO. В блокчейн ничего не отправляется, и комиссии нет."
 
 #: templates/snippets/wallet_cards.html:9
 msgid ""
 "Wallet connector failed to load. Please reload the page or use the manual "
 "transaction option below."
-msgstr "Не удалось загрузить коннектор кошелька. Обнови страницу или воспользуйся вариантом с ручной транзакцией ниже."
+msgstr "Не удалось загрузить коннектор кошелька. Обновите страницу или воспользуйтесь вариантом с ручной транзакцией ниже."
 
 #: templates/snippets/wallet_cards.html:20
 #: templates/snippets/wallet_signing.html:32
@@ -7104,11 +7104,11 @@ msgstr "Нет аккаунтов"
 
 #: templates/snippets/wallet_cards.html:35
 msgid "Select the account to authorize"
-msgstr "Выбери аккаунт для подтверждения владения"
+msgstr "Выберите аккаунт для подтверждения адреса"
 
 #: templates/snippets/wallet_cards.html:40
 msgid "Authorize address"
-msgstr "Подтвердить владение адресом"
+msgstr "Подтвердить адрес"
 
 #: templates/snippets/wallet_cards.html:45
 #: templates/snippets/wallet_signing.html:60
@@ -7124,15 +7124,15 @@ msgid ""
 "Connect a wallet you have already linked to your account and prove control "
 "by signing a 0&nbsp;ALGO message. Nothing is sent to the blockchain and "
 "there is no fee."
-msgstr "Подключи кошелёк, уже привязанный к твоему аккаунту, и докажи, что управляешь им, подписав сообщение на 0&nbsp;ALGO. В блокчейн ничего не отправляется, и комиссии нет."
+msgstr "Подключите кошелёк, уже привязанный к вашему аккаунту, и докажите, что управляете им, подписав сообщение на 0&nbsp;ALGO. В блокчейн ничего не отправляется, и комиссии нет."
 
 #: templates/snippets/wallet_signing.html:21
 msgid "Wallet connector failed to load. Please reload the page and try again."
-msgstr "Не удалось загрузить коннектор кошелька. Обнови страницу и попробуй ещё раз."
+msgstr "Не удалось загрузить коннектор кошелька. Обновите страницу и попробуйте ещё раз."
 
 #: templates/snippets/wallet_signing.html:50
 msgid "Select the account to sign in with"
-msgstr "Выбери аккаунт для входа"
+msgstr "Выберите аккаунт для входа"
 
 #: templates/snippets/wallet_signing.html:55
 msgid "Sign in"
@@ -7180,7 +7180,7 @@ msgstr "Подключённые аккаунты в соцсетях"
 msgid ""
 "You can sign in to your account using any of the following third party "
 "accounts:"
-msgstr "Ты можешь входить в свой аккаунт через любой из этих сторонних аккаунтов:"
+msgstr "Вы можете входить в свой аккаунт через любой из этих сторонних аккаунтов:"
 
 #: templates/socialaccount/connections.html:30
 msgid ""
@@ -7214,12 +7214,12 @@ msgstr "Войти через %(name)s"
 #: templates/socialaccount/login.html:14
 #, python-format
 msgid "You are about to connect a new third-party account from %(name)s."
-msgstr "Ты собираешься подключить новый сторонний аккаунт от %(name)s."
+msgstr "Вы собираетесь подключить новый сторонний аккаунт от %(name)s."
 
 #: templates/socialaccount/login.html:16
 #, python-format
 msgid "You are about to sign in using a third-party account from %(name)s."
-msgstr "Ты собираешься войти через сторонний аккаунт от %(name)s."
+msgstr "Вы собираетесь войти через сторонний аккаунт от %(name)s."
 
 #: templates/socialaccount/login.html:25
 msgid "Continue"
@@ -7239,7 +7239,7 @@ msgid ""
 "You decided to cancel logging in to our site using one of your existing "
 "accounts. If this was a mistake, please proceed to <a "
 "href=\"%(login_url)s\">sign in</a>."
-msgstr "Вход на наш сайт через один из твоих существующих аккаунтов отменён. Если это ошибка, <a href=\"%(login_url)s\">войди</a>."
+msgstr "Вход на наш сайт через один из ваших существующих аккаунтов отменён. Если это ошибка, <a href=\"%(login_url)s\">войдите</a>."
 
 #: templates/socialaccount/messages/account_connected.txt:2
 msgid "The social account has been connected."
@@ -7262,29 +7262,29 @@ msgstr "регистрация"
 msgid ""
 "You are about to use your social media account to login to %(website_url)s. "
 "As a final step, please complete the following form:"
-msgstr "Ты собираешься использовать аккаунт в соцсети для входа на %(website_url)s. Напоследок заполни эту форму:"
+msgstr "Вы собираетесь использовать аккаунт в соцсети для входа на %(website_url)s. Напоследок заполните эту форму:"
 
 #: templates/socialaccount/snippets/provider_list.html:18
 msgid "Connect Google on the website."
-msgstr "Подключи Google на сайте."
+msgstr "Подключите Google на сайте."
 
 #: templates/subscriptions.html:3
 msgid "ASA Stats - Subscription Plans"
-msgstr "ASA Stats - Планы подписки"
+msgstr "ASA Stats — Тарифные планы"
 
 #: templates/subscriptions.html:4
 msgid ""
 "ASA Stats Subscription Plans - subscribe to one of our tiers to use the ASA "
 "Stats advanced features."
-msgstr "Планы подписки ASA Stats: подпишись на один из наших уровней, чтобы пользоваться расширенными возможностями ASA Stats."
+msgstr "Тарифные планы ASA Stats: оформите подписку на один из тарифов, чтобы открыть расширенные функции ASA Stats."
 
 #: templates/subscriptions.html:8
 msgid "Subscription Plans"
-msgstr "Планы подписки"
+msgstr "Тарифные планы"
 
 #: templates/subscriptions.html:9
 msgid "What Each ASA Stats Tier Includes"
-msgstr "Что входит в каждый уровень ASA Stats"
+msgstr "Что входит в каждый тариф ASA Stats"
 
 #: templates/subscriptions.html:12
 msgid ""
@@ -7292,7 +7292,7 @@ msgid ""
 "add more bundles, address layouts, user widgets and API access. "
 "Subscriptions are paid in <strong>ASASTATS tokens</strong> and run through "
 "Subtopia's <strong>on-chain smart contracts</strong>."
-msgstr "Отслеживание портфеля в ASA Stats бесплатное, с оценкой в реальном времени. Платные уровни добавляют больше групп, макеты страницы адреса, пользовательские виджеты и доступ к API. Подписки оплачиваются <strong>токенами ASASTATS</strong> и работают через <strong>смарт-контракты в блокчейне</strong> от Subtopia."
+msgstr "Портфолио-трекер ASA Stats бесплатен и показывает оценку в реальном времени. Платные тарифы добавляют больше бандлов, макеты адресов, пользовательские виджеты и доступ к API. Подписки оплачиваются в <strong>токенах ASASTATS</strong> и работают через <strong>ончейн-смарт-контракты</strong> Subtopia."
 
 #: templates/subscriptions.html:12
 msgid ""
@@ -7300,7 +7300,7 @@ msgid ""
 "add more bundles, address layouts, user widgets and API access. "
 "Subscriptions are run through Subtopia's <strong>on-chain smart contracts</"
 "strong>."
-msgstr "Отслеживание портфеля в ASA Stats бесплатное, с оценкой в реальном времени. Платные уровни добавляют больше групп, макеты страницы адреса, пользовательские виджеты и доступ к API. Подписки работают через <strong>смарт-контракты в блокчейне</strong> от Subtopia."
+msgstr "Портфолио-трекер ASA Stats бесплатен и показывает оценку в реальном времени. Платные тарифы добавляют больше бандлов, макеты адресов, пользовательские виджеты и доступ к API. Подписки работают через <strong>ончейн-смарт-контракты</strong> Subtopia."
 
 #: templates/subscriptions.html:13
 msgid "Always Free for Everyone"
@@ -7312,22 +7312,22 @@ msgstr "Пользоваться ASA Stats можно без входа и бе�
 
 #: templates/subscriptions.html:17
 msgid "✅ Real-time valuations for any Algorand address"
-msgstr "✅ Оценка любого адреса Algorand в реальном времени"
+msgstr "✅ Оценка в реальном времени для любого адреса Algorand"
 
 #: templates/subscriptions.html:18
 msgid ""
 "✅ Live refresh: 2 hours per connected address, topping up 15 minutes a week"
-msgstr "✅ Живое обновление: 2 часа на подключённый адрес, плюс 15 минут в неделю"
+msgstr "✅ Обновление в реальном времени: 2 часа на подключённый адрес, с пополнением на 15 минут в неделю"
 
 #: templates/subscriptions.html:19
 msgid "✅ View up to 5 addresses combined"
-msgstr "✅ Просмотр до 5 адресов вместе"
+msgstr "✅ Объединённый просмотр до 5 адресов"
 
 #: templates/subscriptions.html:20
 msgid ""
 "✅ Consolidated portfolio view of assets across wallets, DeFi protocols, and "
 "smart contracts"
-msgstr "✅ Сводное представление токенов в кошельках, протоколах DeFi и смарт-контрактах"
+msgstr "✅ Сводный обзор портфолио по активам в кошельках, DeFi-протоколах и смарт-контрактах"
 
 #: templates/subscriptions.html:21
 msgid "✅ CSV Export transactions up to 5 addresses"
@@ -7365,7 +7365,7 @@ msgstr "✅ Метка «простаивает» для LP-токенов, ле
 
 #: templates/subscriptions.html:29
 msgid "✅ Watchlist of 10 assets (signed in)"
-msgstr "✅ Список отслеживания на 10 токенов (после входа)"
+msgstr "✅ Избранное: до 10 токенов (после входа)"
 
 #: templates/subscriptions.html:30
 msgid ""
@@ -7385,11 +7385,11 @@ msgstr "❌ Без API-ключа, без расширенных пользов�
 msgid ""
 "Try it now → <a href=\"%(website_url)s\" target=\"_blank\" rel=\"noopener\" "
 "title=\"Go to the ASA Stats index page\">Launch Dashboard</a>"
-msgstr "Попробуй сейчас → <a href=\"%(website_url)s\" target=\"_blank\" rel=\"noopener\" title=\"Go to the ASA Stats index page\">Открыть панель</a>"
+msgstr "Попробуйте сейчас → <a href=\"%(website_url)s\" target=\"_blank\" rel=\"noopener\" title=\"Go to the ASA Stats index page\">Открыть панель</a>"
 
 #: templates/subscriptions.html:36
 msgid "Subscription Tiers"
-msgstr "Уровни подписки"
+msgstr "Тарифы подписки"
 
 #: templates/subscriptions.html:38
 msgid ""
@@ -7401,7 +7401,7 @@ msgstr "Все платежи за подписку производятся в 
 msgid ""
 "Your subscription is recorded <strong>on chain</strong>, and it sets which "
 "features you can use."
-msgstr "Твоя подписка записана <strong>в блокчейне</strong>, и она определяет, какими возможностями ты можешь пользоваться."
+msgstr "Ваша подписка записана <strong>в блокчейне</strong>, и она определяет, какими функциями вы можете пользоваться."
 
 #: templates/subscriptions.html:40
 msgid "How Subscriptions Work (Under the Hood)"
@@ -7415,7 +7415,7 @@ msgstr "ASA Stats использует:"
 msgid ""
 "<strong>Subtopia smart contracts</strong> (per tier) for subscription "
 "validation"
-msgstr "<strong>Смарт-контракты Subtopia</strong> (для каждого уровня) для проверки подписки"
+msgstr "<strong>Смарт-контракты Subtopia</strong> (для каждого тарифа) для проверки подписки"
 
 #: templates/subscriptions.html:45
 msgid "The <strong>Permission dApp</strong> to map wallets to access levels"
@@ -7424,7 +7424,7 @@ msgstr "<strong>Permission dApp</strong> для сопоставления ко�
 #: templates/subscriptions.html:46
 msgid ""
 "Automatic <strong>refresh of your tier</strong> based on your wallet state"
-msgstr "<strong>Автоматическое обновление уровня</strong> в зависимости от состояния твоего кошелька"
+msgstr "<strong>Автоматическое обновление тарифа</strong> в зависимости от состояния вашего кошелька"
 
 #: templates/subscriptions.html:48
 msgid "All verification is on-chain and permissionless."
@@ -7436,29 +7436,29 @@ msgstr "Как подписаться"
 
 #: templates/subscriptions.html:54
 msgid "Hold enough ASASTATS in your wallet"
-msgstr "Держи достаточно ASASTATS в кошельке"
+msgstr "Держите достаточно ASASTATS в кошельке"
 
 #: templates/subscriptions.html:55
 msgid ""
 "Select your tier from the Subscription Model below and confirm payment via "
 "WalletConnect"
-msgstr "Выбери уровень в планах подписки ниже и подтверди оплату через WalletConnect"
+msgstr "Выберите тариф в тарифных планах ниже и подтвердите оплату через WalletConnect"
 
 #: templates/subscriptions.html:56
 msgid "Your permission level updates automatically"
-msgstr "Твой уровень разрешения обновится автоматически"
+msgstr "Ваш уровень разрешения обновится автоматически"
 
 #: templates/subscriptions.html:58
 msgid "You can view your tier at any time on your profile page."
-msgstr "Посмотреть свой уровень можно в любой момент на странице профиля."
+msgstr "Посмотреть свой тариф можно в любой момент на странице профиля."
 
 #: templates/subscriptions.html:61
 msgid "Subscription Models"
-msgstr "Планы подписки"
+msgstr "Тарифные планы"
 
 #: templates/subscriptions.html:66
 msgid "The entry tier, with a few extras over the free plan"
-msgstr "Начальный уровень с несколькими дополнениями к бесплатному"
+msgstr "Начальный тариф с несколькими дополнениями к бесплатному"
 
 #: templates/subscriptions.html:70
 msgid "2,500 ASASTATS / Month"
@@ -7466,7 +7466,7 @@ msgstr "2 500 ASASTATS / месяц"
 
 #: templates/subscriptions.html:71
 msgid "Subscribe to Intro tier on Subtopia.io"
-msgstr "Подписаться на уровень Intro на Subtopia.io"
+msgstr "Подписаться на тариф Intro на Subtopia.io"
 
 #: templates/subscriptions.html:76
 msgid "Live refresh: 4 hours, +30 min a week, any address"
@@ -7484,20 +7484,20 @@ msgstr "Модель ценообразования NFT"
 
 #: templates/subscriptions.html:79
 msgid "User Bundles: 3"
-msgstr "Группы пользователя: 3"
+msgstr "Бандлы пользователя: 3"
 
 #: templates/subscriptions.html:80
 msgid "Bundled Addresses: up to 8"
-msgstr "Адресов в группе: до 8"
+msgstr "Адресов в бандле: до 8"
 
 #: templates/subscriptions.html:81 templates/subscriptions.html:119
 #: templates/subscriptions.html:163 templates/subscriptions.html:212
 msgid "Bundle Naming"
-msgstr "Названия групп"
+msgstr "Названия бандлов"
 
 #: templates/subscriptions.html:82
 msgid "Bundle URL: Private"
-msgstr "URL группы: личный"
+msgstr "URL бандла: личный"
 
 #: templates/subscriptions.html:83
 msgid "Address layout: Dynamic"
@@ -7506,7 +7506,7 @@ msgstr "Макет страницы адреса: Динамический"
 #: templates/subscriptions.html:84 templates/subscriptions.html:126
 #: templates/subscriptions.html:171 templates/subscriptions.html:220
 msgid "Explorer selection"
-msgstr "Выбор обозревателя блоков"
+msgstr "Выбор эксплорера"
 
 #: templates/subscriptions.html:85 templates/subscriptions.html:127
 #: templates/subscriptions.html:172 templates/subscriptions.html:221
@@ -7520,7 +7520,7 @@ msgstr "Выбор темы: 12 тем"
 #: templates/subscriptions.html:87 templates/subscriptions.html:137
 #: templates/subscriptions.html:165 templates/subscriptions.html:214
 msgid "Bundles sorting/filtering"
-msgstr "Сортировка и фильтрация групп"
+msgstr "Сортировка и фильтрация бандлов"
 
 #: templates/subscriptions.html:88
 msgid "User Widgets"
@@ -7532,11 +7532,11 @@ msgstr "Виджет «История»"
 
 #: templates/subscriptions.html:90
 msgid "Profit and loss widget: single address"
-msgstr "Виджет прибыли и убытка: один адрес"
+msgstr "Виджет P&L: один адрес"
 
 #: templates/subscriptions.html:91
 msgid "Watchlist of 25 assets"
-msgstr "Список отслеживания на 25 токенов"
+msgstr "Избранное: до 25 токенов"
 
 #: templates/subscriptions.html:92
 msgid "API Access"
@@ -7575,7 +7575,7 @@ msgstr "18 000 ASASTATS / месяц"
 
 #: templates/subscriptions.html:109
 msgid "Subscribe to Asastatser tier on Subtopia.io"
-msgstr "Подписаться на уровень Asastatser на Subtopia.io"
+msgstr "Подписаться на тариф Asastatser на Subtopia.io"
 
 #: templates/subscriptions.html:116
 msgid "Live refresh: unlimited, 1 address"
@@ -7583,16 +7583,16 @@ msgstr "Живое обновление: без ограничений, 1 адр
 
 #: templates/subscriptions.html:117
 msgid "User Bundles: 8"
-msgstr "Группы пользователя: 8"
+msgstr "Бандлы пользователя: 8"
 
 #: templates/subscriptions.html:118
 msgid "Bundled Addresses: up to 15"
-msgstr "Адресов в группе: до 15"
+msgstr "Адресов в бандле: до 15"
 
 #: templates/subscriptions.html:120 templates/subscriptions.html:164
 #: templates/subscriptions.html:213
 msgid "Bundle URL: Public"
-msgstr "URL группы: публичный"
+msgstr "URL бандла: публичный"
 
 #: templates/subscriptions.html:121 templates/subscriptions.html:166
 #: templates/subscriptions.html:215
@@ -7607,12 +7607,12 @@ msgstr "Источник цен: только прямые пулы с ALGO"
 #: templates/subscriptions.html:123 templates/subscriptions.html:168
 #: templates/subscriptions.html:217
 msgid "By wallet chart for bundles"
-msgstr "Диаграмма «По кошельку» для групп"
+msgstr "Диаграмма «По кошельку» для бандлов"
 
 #: templates/subscriptions.html:124 templates/subscriptions.html:169
 #: templates/subscriptions.html:218
 msgid "By address table for bundles, with a CSV download"
-msgstr "Таблица «По адресу» для групп со скачиванием CSV"
+msgstr "Таблица «По адресу» для бандлов со скачиванием CSV"
 
 #: templates/subscriptions.html:125 templates/subscriptions.html:170
 #: templates/subscriptions.html:219
@@ -7636,7 +7636,7 @@ msgstr "Виджет «История»: один адрес"
 msgid ""
 "Profit and loss widget: single address, periods, ALGO view, drill-down, "
 "winners and losers"
-msgstr "Виджет прибыли и убытка: один адрес, периоды, представление в ALGO, детализация, наибольший рост и падение"
+msgstr "Виджет P&L: один адрес, периоды, представление в ALGO, детализация, наибольший рост и падение"
 
 #: templates/subscriptions.html:132 templates/subscriptions.html:178
 #: templates/subscriptions.html:227
@@ -7657,7 +7657,7 @@ msgstr "API истории цен: 30 вызовов в минуту"
 
 #: templates/subscriptions.html:136
 msgid "Watchlist of 50 assets"
-msgstr "Список отслеживания на 50 токенов"
+msgstr "Избранное: до 50 токенов"
 
 #: templates/subscriptions.html:148
 msgid ""
@@ -7670,7 +7670,7 @@ msgstr "38 000 ASASTATS / месяц"
 
 #: templates/subscriptions.html:153
 msgid "Subscribe to Professional tier on Subtopia.io"
-msgstr "Подписаться на уровень Professional на Subtopia.io"
+msgstr "Подписаться на тариф Professional на Subtopia.io"
 
 #: templates/subscriptions.html:160
 msgid "Live refresh: unlimited, 5 addresses"
@@ -7678,11 +7678,11 @@ msgstr "Живое обновление: без ограничений, 5 адр
 
 #: templates/subscriptions.html:161
 msgid "User Bundles: 18"
-msgstr "Группы пользователя: 18"
+msgstr "Бандлы пользователя: 18"
 
 #: templates/subscriptions.html:162
 msgid "Bundled Addresses: up to 35"
-msgstr "Адресов в группе: до 35"
+msgstr "Адресов в бандле: до 35"
 
 #: templates/subscriptions.html:174 templates/subscriptions.html:223
 msgid "Custom typefaces"
@@ -7694,13 +7694,13 @@ msgstr "Пользовательские виджеты: специализир�
 
 #: templates/subscriptions.html:176
 msgid "Historic widget: up to 5 addresses in bundle"
-msgstr "Виджет «История»: до 5 адресов в группе"
+msgstr "Виджет «История»: до 5 адресов в бандле"
 
 #: templates/subscriptions.html:177
 msgid ""
 "Profit and loss widget: up to 5 addresses, MVE, chart, LP analytics, NFTs in "
 "or out of the totals, drawdown and concentration"
-msgstr "Виджет прибыли и убытка: до 5 адресов, MVE, график, аналитика LP, NFT в итогах или без них, просадка и концентрация"
+msgstr "Виджет P&L: до 5 адресов, MVE, график, аналитика LP, NFT в итогах или без них, просадка и концентрация"
 
 #: templates/subscriptions.html:179
 msgid "Server API keys that don't expire: 2"
@@ -7712,7 +7712,7 @@ msgstr "WebSocket API: 3 подключения"
 
 #: templates/subscriptions.html:181
 msgid "Top holders and stakers: 3 new assets or apps a day"
-msgstr "Крупнейшие держатели и стейкеры: 3 новых токена или приложения в день"
+msgstr "Крупнейшие холдеры и стейкеры: 3 новых токена или приложения в день"
 
 #: templates/subscriptions.html:183 templates/subscriptions.html:232
 msgid "API Endpoints: Comprehensive"
@@ -7728,7 +7728,7 @@ msgstr "Публикация пользовательских виджетов A
 
 #: templates/subscriptions.html:186
 msgid "Watchlist of 100 assets"
-msgstr "Список отслеживания на 100 токенов"
+msgstr "Избранное: до 100 токенов"
 
 #: templates/subscriptions.html:191 templates/subscriptions.html:240
 msgid "* Conditional"
@@ -7750,7 +7750,7 @@ msgstr "500 000 ASASTATS / месяц"
 
 #: templates/subscriptions.html:202
 msgid "Subscribe to Cluster tier on Subtopia.io"
-msgstr "Подписаться на уровень Cluster на Subtopia.io"
+msgstr "Подписаться на тариф Cluster на Subtopia.io"
 
 #: templates/subscriptions.html:209
 msgid "Live refresh: unlimited, 20 addresses"
@@ -7758,20 +7758,20 @@ msgstr "Живое обновление: без ограничений, 20 ад�
 
 #: templates/subscriptions.html:210
 msgid "User Bundles: 38"
-msgstr "Группы пользователя: 38"
+msgstr "Бандлы пользователя: 38"
 
 #: templates/subscriptions.html:211
 msgid "Bundled Addresses: up to 100"
-msgstr "Адресов в группе: до 100"
+msgstr "Адресов в бандле: до 100"
 
 #: templates/subscriptions.html:225
 msgid "Historic widget: up to 20 addresses in bundle"
-msgstr "Виджет «История»: до 20 адресов в группе"
+msgstr "Виджет «История»: до 20 адресов в бандле"
 
 #: templates/subscriptions.html:226
 msgid ""
 "Profit and loss widget: up to 20 addresses, CSV export, FIFO, LIFO and HIFO"
-msgstr "Виджет прибыли и убытка: до 20 адресов, экспорт CSV, FIFO, LIFO и HIFO"
+msgstr "Виджет P&L: до 20 адресов, экспорт CSV, FIFO, LIFO и HIFO"
 
 #: templates/subscriptions.html:228
 msgid "Server API keys that don't expire: 5"
@@ -7783,7 +7783,7 @@ msgstr "WebSocket API: 20 подключений"
 
 #: templates/subscriptions.html:230
 msgid "Top holders and stakers: 20 new assets or apps a day"
-msgstr "Крупнейшие держатели и стейкеры: 20 новых токенов или приложений в день"
+msgstr "Крупнейшие холдеры и стейкеры: 20 новых токенов или приложений в день"
 
 #: templates/subscriptions.html:231
 msgid "API Access: Unlimited"
@@ -7795,7 +7795,7 @@ msgstr "API истории цен: 1 000 вызовов в минуту"
 
 #: templates/subscriptions.html:238
 msgid "Watchlist of 200 assets"
-msgstr "Список отслеживания на 200 токенов"
+msgstr "Избранное: до 200 токенов"
 
 #: templates/subscriptions.html:247
 msgid "Free"
@@ -7803,7 +7803,7 @@ msgstr "Бесплатно"
 
 #: templates/subscriptions.html:248
 msgid "The basic ASA Stats features stay free for everyone."
-msgstr "Основные возможности ASA Stats остаются бесплатными для всех."
+msgstr "Основные функции ASA Stats остаются бесплатными для всех."
 
 #: templates/subscriptions.html:251
 msgid "0 ASASTATS / Month"
@@ -7823,7 +7823,7 @@ msgid ""
 "From %(start)s, an address you have authorized on your profile gets the same "
 "permission as a subscription while it holds the amounts below. Nothing is "
 "locked."
-msgstr "С %(start)s адрес, владение которым подтверждено в твоём профиле, получает такое же разрешение, как подписка, пока на нём есть указанные ниже суммы. Ничего не блокируется."
+msgstr "С %(start)s адрес, подтверждённый в вашем профиле, получает такое же разрешение, как подписка, пока на нём есть указанные ниже суммы. Ничего не блокируется."
 
 #: templates/subscriptions.html:264
 msgid "Permission equal to"
@@ -7876,7 +7876,7 @@ msgid ""
 "Tinyman v2, with LP tokens in your wallet or staked in a Pact farm. LP "
 "tokens in a Tinyman farm or another contract do not count. If you hold LP "
 "tokens of another ASASTATS pool, contact us and we can add that pool."
-msgstr "<strong>Учитываются пулы</strong> ALGO/ASASTATS на Pact и Tinyman v2, с LP-токенами в кошельке или в стейкинге на ферме Pact. LP-токены на ферме Tinyman или в другом контракте не учитываются. Если у тебя есть LP-токены другого пула ASASTATS, напиши нам, и мы сможем добавить этот пул."
+msgstr "<strong>Учитываются пулы</strong> ALGO/ASASTATS на Pact и Tinyman v2, с LP-токенами в кошельке или в стейкинге на ферме Pact. LP-токены на ферме Tinyman или в другом контракте не учитываются. Если у вас есть LP-токены другого пула ASASTATS, напишите нам, и мы сможем добавить этот пул."
 
 #: templates/subscriptions.html:285
 #, python-format
@@ -7887,19 +7887,19 @@ msgid ""
 "price rise, and that does not change what we count. If the pool price has "
 "moved when you deposit, the ASASTATS and ALGO you need will differ from the "
 "table."
-msgstr "<strong>Суммы в пуле</strong> считаются по курсу %(reference_price)s ASASTATS за ALGO. Этот курс не следует за рынком, и мы не понизим его для позиции, которая у тебя уже есть. После роста цены экран пула может показывать меньше токенов — это не меняет того, что считаем мы. Если к моменту депозита цена пула изменилась, нужные ASASTATS и ALGO будут отличаться от таблицы."
+msgstr "<strong>Суммы в пуле</strong> считаются по курсу %(reference_price)s ASASTATS за ALGO. Этот курс не следует за рынком, и мы не понизим его для позиции, которая у вас уже есть. После роста цены экран пула может показывать меньше токенов — это не меняет того, что считаем мы. Если к моменту депозита цена пула изменилась, нужные ASASTATS и ALGO будут отличаться от таблицы."
 
 #: templates/subscriptions.html:286
 msgid ""
 "<strong>All your verified addresses</strong> on one account are added "
 "together, and each address counts for one account only."
-msgstr "<strong>Все твои подтверждённые адреса</strong> в одном аккаунте суммируются, и каждый адрес засчитывается только одному аккаунту."
+msgstr "<strong>Все ваши подтверждённые адреса</strong> в одном аккаунте суммируются, и каждый адрес засчитывается только одному аккаунту."
 
 #: templates/subscriptions.html:287
 msgid ""
 "A subscription and a holding do not add together. You get the higher of the "
 "two."
-msgstr "Подписка и владение токенами не складываются. Ты получаешь большее из двух."
+msgstr "Подписка и владение токенами не складываются. Вы получаете большее из двух."
 
 #: templates/subscriptions.html:288
 msgid ""
@@ -8045,7 +8045,7 @@ msgstr "ASA Stats - Метрики токена"
 
 #: templates/tokenomics.html:9 templates/tokenomics.html:14
 msgid "Understanding the Utility, Supply, and Governance Model Behind ASASTATS"
-msgstr "Полезность, эмиссия и модель управления ASASTATS"
+msgstr "Утилити, эмиссия и модель управления ASASTATS"
 
 #: templates/tokenomics.html:17
 msgid "Token Overview"
@@ -8076,11 +8076,11 @@ msgid ""
 "ASASTATS is the utility token that powers the ASA Stats platform. It enables "
 "access to premium services, participation in governance, and serves as a "
 "mechanism to reward contributors, developers, and liquidity providers."
-msgstr "ASASTATS — служебный токен, на котором работает платформа ASA Stats. Он даёт доступ к премиум-сервисам и участию в управлении, а также служит механизмом вознаграждения участников, разработчиков и поставщиков ликвидности."
+msgstr "ASASTATS — утилити-токен, на котором работает платформа ASA Stats. Он даёт доступ к премиум-сервисам и участию в управлении, а также служит механизмом вознаграждения участников, разработчиков и поставщиков ликвидности."
 
 #: templates/tokenomics.html:28
 msgid "Token Utility"
-msgstr "Полезность токена"
+msgstr "Утилити токена"
 
 #: templates/tokenomics.html:30
 msgid "ASASTATS is used for:"
@@ -8205,7 +8205,7 @@ msgstr "Скачать отчёт %(name)s о прозрачности за %(mo
 
 #: utils/constants/api.py:97
 msgid "Bundle names are not available through the API yet."
-msgstr "Названия групп пока недоступны через API."
+msgstr "Названия бандлов пока недоступны через API."
 
 #: utils/constants/apiv2.py:13
 msgid ""
@@ -8218,7 +8218,7 @@ msgstr "Нужен адрес!"
 
 #: utils/constants/apiv2.py:16
 msgid "Bundle or address is required!"
-msgstr "Нужна группа или адрес!"
+msgstr "Нужен бандл или адрес!"
 
 #: utils/constants/apiv2.py:17
 msgid "NFD .algo name is required!"
@@ -8242,31 +8242,31 @@ msgstr "Варианты стейкинга недоступны."
 
 #: utils/constants/core.py:34
 msgid "All your Algorand assets on one dashboard"
-msgstr "Все твои токены Algorand на одной панели"
+msgstr "Все ваши токены Algorand на одной панели"
 
 #: utils/constants/core.py:35
 msgid "Your entire Algorand portfolio in one place"
-msgstr "Весь твой портфель Algorand в одном месте"
+msgstr "Всё ваше портфолио Algorand в одном месте"
 
 #: utils/constants/core.py:36
 msgid "The maximum value of your assets across all Algorand liquidity"
-msgstr "Максимальная стоимость твоих токенов во всей ликвидности Algorand"
+msgstr "Максимальная стоимость ваших токенов во всей ликвидности Algorand"
 
 #: utils/constants/core.py:37
 msgid "Real-time valuations for your ASAs, NFTs, and liquidity pool positions"
-msgstr "Оценка в реальном времени для твоих ASA, NFT и позиций в пулах ликвидности"
+msgstr "Оценка в реальном времени для ваших ASA, NFT и позиций в пулах ликвидности"
 
 #: utils/constants/core.py:38
 msgid "See what your Algorand holdings are worth across every protocol"
-msgstr "Смотри, сколько стоят твои активы Algorand в каждом протоколе"
+msgstr "Смотрите, сколько стоят ваши активы Algorand в каждом протоколе"
 
 #: utils/constants/core.py:39
 msgid "See any Algorand wallet without connecting a thing"
-msgstr "Смотри любой кошелёк Algorand, ничего не подключая"
+msgstr "Смотрите любой кошелёк Algorand, ничего не подключая"
 
 #: utils/constants/core.py:40
 msgid "The community-built portfolio visualizer for Algorand"
-msgstr "Визуализатор портфеля для Algorand, созданный сообществом"
+msgstr "Визуализатор портфолио для Algorand, созданный сообществом"
 
 #: utils/constants/core.py:41
 msgid "Live asset prices from Algorand's decentralized exchanges"
@@ -8278,11 +8278,11 @@ msgstr "Аналитика Algorand от сообщества для сообщ�
 
 #: utils/constants/core.py:43
 msgid "Keep an eye on your Algorand wealth"
-msgstr "Следи за своим состоянием в Algorand"
+msgstr "Следите за своим состоянием в Algorand"
 
 #: utils/constants/core.py:44
 msgid "Track multiple Algorand accounts as one portfolio"
-msgstr "Отслеживай несколько аккаунтов Algorand как один портфель"
+msgstr "Отслеживайте несколько аккаунтов Algorand как одно портфолио"
 
 #: utils/constants/core.py:79
 msgid "Invalid Algorand address!"
@@ -8290,7 +8290,7 @@ msgstr "Недействительный адрес Algorand!"
 
 #: utils/constants/core.py:96
 msgid "Bundle doesn't exist!"
-msgstr "Группа не существует!"
+msgstr "Бандл не существует!"
 
 #: utils/constants/core.py:251
 msgid "One asset per row, breakdown beside the figure."
@@ -8323,13 +8323,13 @@ msgid ""
 "below. Algorand assets other than ALGO, USDC and a few majors are named by "
 "ASA ID (such as A13OCV6K) so CoinTracking cannot mistake them for other "
 "coins; the assets file in the archive lists each one"
-msgstr "CoinTracking: при импорте выбери часовой пояс UTC и оставь валюту аккаунта CoinTracking такой же, как валюта сумм стоимости ниже. Токены Algorand, кроме ALGO, USDC и нескольких основных, названы по ID ASA (например, A13OCV6K), чтобы CoinTracking не перепутал их с другими монетами; файл токенов в архиве перечисляет каждый из них"
+msgstr "CoinTracking: при импорте выберите часовой пояс UTC и оставьте валюту аккаунта CoinTracking такой же, как валюта сумм стоимости ниже. Токены Algorand, кроме ALGO, USDC и нескольких основных, названы по ID ASA (например, A13OCV6K), чтобы CoinTracking не перепутал их с другими монетами; файл токенов в архиве перечисляет каждый из них"
 
 #: utils/constants/tax.py:22
 msgid ""
 "Select to calculate fiat values concerning available asset AMM liquidity at "
 "that time or leave it unselected for applying asset price per unit only"
-msgstr "Отметь, чтобы рассчитывать фиатную стоимость с учётом доступной на тот момент AMM-ликвидности токена, или оставь без отметки, чтобы применять только цену токена за единицу"
+msgstr "Отметьте, чтобы рассчитывать фиатную стоимость с учётом доступной на тот момент AMM-ликвидности токена, или оставьте без отметки, чтобы применять только цену токена за единицу"
 
 #: utils/constants/tax.py:26
 msgid ""
@@ -8363,13 +8363,13 @@ msgid ""
 "address fetches its whole history from the blockchain; later reports use the "
 "stored data. You can leave this page: when the report is ready, this page "
 "and the CSV export button on the address page offer the download."
-msgstr "Это может занять от нескольких минут до многих часов. Первый отчёт для адреса загружает всю его историю из блокчейна; последующие отчёты используют сохранённые данные. Можешь покинуть эту страницу: когда отчёт будет готов, эта страница и кнопка экспорта CSV на странице адреса предложат его скачать."
+msgstr "Это может занять от нескольких минут до многих часов. Первый отчёт для адреса загружает всю его историю из блокчейна; последующие отчёты используют сохранённые данные. Можете покинуть эту страницу: когда отчёт будет готов, эта страница и кнопка экспорта CSV на странице адреса предложат его скачать."
 
 #: utils/constants/tax.py:50
 msgid ""
 "The report could not be cancelled; it may have just finished. Reload this "
 "page."
-msgstr "Не удалось отменить отчёт; возможно, он только что завершился. Обнови эту страницу."
+msgstr "Не удалось отменить отчёт; возможно, он только что завершился. Обновите эту страницу."
 
 #: utils/constants/tax.py:53
 msgid ""
@@ -8389,7 +8389,7 @@ msgstr ""
 "Процедура состоит в получении каждой транзакции адреса и её обработке нашим механизмом. Первый запрос для адреса длится дольше всего, потому что все связанные транзакции загружаются из блокчейна. Последующие запросы, напротив, используют кешированные данные, и сам процесс состоит только из оценки в механизме. (*)\n"
 "Вся процедура может занять от нескольких минут до многих часов в зависимости от того, первый ли это запрос для адреса, от объёма транзакций адреса и от количества адресов в очереди нашего механизма.\n"
 "Как только отчёт будет готов, эта страница и кнопка экспорта CSV на странице адреса предложат его скачать.\n"
-"(*) Адреса всех governors ASA Stats и несколько сотен других адресов загружаются заранее и тестируются в ходе разработки.\n"
+"(*) Адреса всех участников DAO ASA Stats и несколько сотен других адресов загружаются заранее и тестируются в ходе разработки.\n"
 
 #: utils/constants/users.py:40
 msgid "Server keys come with Professional and Cluster subscriptions."
@@ -8401,14 +8401,14 @@ msgid ""
 "Your subscription allows %(limit)s server key. Revoke it to create another."
 msgid_plural ""
 "Your subscription allows %(limit)s server keys. Revoke one to create another."
-msgstr[0] "Твоя подписка позволяет %(limit)s серверный ключ. Отзови его, чтобы создать другой."
-msgstr[1] "Твоя подписка позволяет %(limit)s серверных ключа. Отзови один, чтобы создать другой."
-msgstr[2] "Твоя подписка позволяет %(limit)s серверных ключей. Отзови один, чтобы создать другой."
-msgstr[3] "Твоя подписка позволяет %(limit)s серверного ключа. Отзови один, чтобы создать другой."
+msgstr[0] "Ваша подписка позволяет %(limit)s серверный ключ. Отзовите его, чтобы создать другой."
+msgstr[1] "Ваша подписка позволяет %(limit)s серверных ключа. Отзовите один, чтобы создать другой."
+msgstr[2] "Ваша подписка позволяет %(limit)s серверных ключей. Отзовите один, чтобы создать другой."
+msgstr[3] "Ваша подписка позволяет %(limit)s серверного ключа. Отзовите один, чтобы создать другой."
 
 #: utils/constants/users.py:46
 msgid "Give the key a name, so you can tell it apart later."
-msgstr "Дай ключу название, чтобы потом его различать."
+msgstr "Дайте ключу название, чтобы потом его различать."
 
 #: utils/constants/users.py:47
 msgid "Server key revoked. It stops working immediately."
@@ -8428,7 +8428,7 @@ msgstr "Фамилия ограничена 150 символами"
 
 #: utils/constants/users.py:88
 msgid "Bundle name should contain no more than 50 characters"
-msgstr "Название группы должно содержать не более 50 символов"
+msgstr "Название бандла должно содержать не более 50 символов"
 
 #: utils/constants/users.py:89
 msgid "Too long addresses field"
@@ -8436,11 +8436,11 @@ msgstr "Слишком длинное поле адресов"
 
 #: utils/constants/users.py:91
 msgid "You've already have got this bundle name"
-msgstr "У тебя уже есть такое название группы"
+msgstr "У вас уже есть такое название бандла"
 
 #: utils/constants/users.py:92
 msgid "You've already have got such a bundle"
-msgstr "У тебя уже есть такая группа"
+msgstr "У вас уже есть такой бандл"
 
 #: utils/constants/users.py:94
 msgid "This field is required"
@@ -8452,53 +8452,53 @@ msgstr "Нужен публичный адрес Algorand"
 
 #: utils/constants/users.py:97
 msgid "This bundle name is occupied"
-msgstr "Это название группы занято"
+msgstr "Это название бандла занято"
 
 #: utils/constants/users.py:98
 msgid "Maximum number of addresses in a bundle is {}.<br>"
-msgstr "Максимальное количество адресов в группе — {}.<br>"
+msgstr "Максимальное количество адресов в бандле — {}.<br>"
 
 #: utils/constants/users.py:100
 msgid "Maximum number of addresses in a public bundle is {}."
-msgstr "Максимальное количество адресов в публичной группе — {}."
+msgstr "Максимальное количество адресов в публичном бандле — {}."
 
 #: utils/constants/users.py:103
 msgid "Your subscription tier doesn't allow creating a new public bundle."
-msgstr "Твой уровень подписки не позволяет создать новую публичную группу."
+msgstr "Ваш тариф подписки не позволяет создать новый публичный бандл."
 
 #: utils/constants/users.py:106
 msgid "Bundle name not found!"
-msgstr "Название группы не найдено!"
+msgstr "Название бандла не найдено!"
 
 #: utils/constants/users.py:108
 msgid ""
 "A bundle of more than {} addresses can be viewed by its owner, or by anyone "
 "once the owner makes it public."
-msgstr "Группу из более чем {} адресов может просматривать её владелец или любой желающий, как только владелец сделает её публичной."
+msgstr "Бандл из более чем {} адресов может просматривать его владелец или любой желающий, как только владелец сделает его публичным."
 
 #: utils/constants/users.py:112
 msgid "Bundle name has been deleted"
-msgstr "Название группы удалено"
+msgstr "Название бандла удалено"
 
 #: utils/constants/users.py:115
 msgid ""
 "Decrease number of bundle names and/or their size to fit your <a href='/"
 "subscriptions/' target='_blank' rel='noopener'>subscription tier</a>."
-msgstr "Уменьши количество названий групп и/или их размер в соответствии со своим <a href='/subscriptions/' target='_blank' rel='noopener'>уровнем подписки</a>."
+msgstr "Уменьшите количество названий бандлов и/или их размер в соответствии со своим <a href='/subscriptions/' target='_blank' rel='noopener'>тарифом подписки</a>."
 
 #: utils/constants/users.py:120
 msgid ""
 "Decrease number of bundle names and/or their size to fit your subscription "
 "tier."
-msgstr "Уменьши количество названий групп и/или их размер в соответствии со своим уровнем подписки."
+msgstr "Уменьшите количество названий бандлов и/или их размер в соответствии со своим тарифом подписки."
 
 #: utils/constants/users.py:122
 msgid "Address is authorized!"
-msgstr "Владение адресом подтверждено!"
+msgstr "Адрес подтверждён!"
 
 #: utils/constants/users.py:124
 msgid "Authorization transaction to our escrow not found!"
-msgstr "Транзакция подтверждения владения на наш эскроу не найдена!"
+msgstr "Транзакция подтверждения адреса на наш эскроу не найдена!"
 
 #: utils/constants/users.py:127
 msgid "The name is a reserved system URL"
@@ -8506,11 +8506,11 @@ msgstr "Это название — зарезервированный сист�
 
 #: utils/constants/users.py:129
 msgid "NFDomains .algo names are not allowed as bundle names"
-msgstr "Имена .algo от NFDomains нельзя использовать как названия групп"
+msgstr "Имена .algo от NFDomains нельзя использовать как названия бандлов"
 
 #: utils/constants/users.py:132
 msgid "Make bundle name unique and publicly accessible by anyone"
-msgstr "Сделать название группы уникальным и публично доступным для всех"
+msgstr "Сделать название бандла уникальным и публично доступным для всех"
 
 #: walletauth/gating_views.py:44
 msgid "addresses must be a list"
@@ -8575,17 +8575,17 @@ msgstr "Недействительный или использованный о�
 msgid ""
 "This wallet is linked to more than one account, so it can't be used to sign "
 "in. Please log in with your email and password or a social account."
-msgstr "Этот кошелёк привязан к нескольким аккаунтам, поэтому через него нельзя войти. Войди с помощью эл. почты и пароля или аккаунта в соцсети."
+msgstr "Этот кошелёк привязан к нескольким аккаунтам, поэтому через него нельзя войти. Войдите с помощью эл. почты и пароля или аккаунта в соцсети."
 
 #: walletauth/login_views.py:296
 msgid ""
 "No account is linked to this wallet. Sign in another way first, then link "
 "this wallet from your profile."
-msgstr "К этому кошельку не привязан ни один аккаунт. Сначала войди другим способом, а затем привяжи этот кошелёк в своём профиле."
+msgstr "К этому кошельку не привязан ни один аккаунт. Сначала войдите другим способом, а затем привяжите этот кошелёк в своём профиле."
 
 #: walletauth/management.py:191
 msgid "Set another address as primary before removing it"
-msgstr "Прежде чем удалять этот адрес, сделай основным другой"
+msgstr "Прежде чем удалять этот адрес, сделайте основным другой"
 
 #: walletauth/management.py:209
 msgid "The primary address must remain login-capable"
@@ -8593,11 +8593,11 @@ msgstr "Основной адрес должен оставаться досту
 
 #: walletauth/management_views.py:52
 msgid "No primary address to authorize with"
-msgstr "Нет основного адреса для подтверждения владения"
+msgstr "Нет основного адреса для подтверждения"
 
 #: walletauth/views.py:82
 msgid "Address does not match your profile address"
-msgstr "Адрес не совпадает с адресом твоего профиля"
+msgstr "Адрес не совпадает с адресом вашего профиля"
 
 #: walletauth/views.py:139
 msgid "Your profile has no valid address"
@@ -8640,7 +8640,7 @@ msgstr "CSV-отчёты"
 #: templates/snippets/taxreports.html
 #, python-format
 msgid "The CSV reports you started, to download again or delete. The newest %(count)s are kept."
-msgstr "Запущенные тобой CSV-отчёты: их можно скачать снова или удалить. Сколько последних отчётов хранится: %(count)s."
+msgstr "Запущенные вами CSV-отчёты: их можно скачать снова или удалить. Сколько последних отчётов хранится: %(count)s."
 
 #: templates/snippets/taxreports.html
 #, python-format
@@ -8649,7 +8649,7 @@ msgstr "Максимум адресов в одном отчёте: %(count)s."
 
 #: templates/snippets/taxreports.html
 msgid "Your subscription does not include CSV export."
-msgstr "Твоя подписка не включает экспорт CSV."
+msgstr "Ваша подписка не включает экспорт CSV."
 
 #: templates/snippets/taxreports.html
 msgid "I accept the agreement statement"
@@ -8670,11 +8670,11 @@ msgstr "При обработке возникли ошибки: некотор�
 
 #: templates/snippets/taxreports.html
 msgid "No CSV reports yet. Open an address and choose CSV export."
-msgstr "CSV-отчётов пока нет. Открой адрес и выбери «Экспорт CSV»."
+msgstr "CSV-отчётов пока нет. Откройте адрес и выберите «Экспорт CSV»."
 
 #: utils/constants/tax.py
 msgid "Accept the agreement statement to download a report."
-msgstr "Прими заявление о согласии, чтобы скачать отчёт."
+msgstr "Примите заявление о согласии, чтобы скачать отчёт."
 
 #: core/models.py
 msgctxt "CSV report"
@@ -8714,23 +8714,23 @@ msgstr "Отчёт по этому аккаунту уже обрабатыва�
 
 #: utils/constants/tax.py
 msgid "The report could not be started. Try again later, or start a full report."
-msgstr "Не удалось запустить отчёт. Попробуй позже или запусти полный отчёт."
+msgstr "Не удалось запустить отчёт. Попробуйте позже или запустите полный отчёт."
 
 #: utils/constants/tax.py
 msgid "Koinly: liquidity pool tokens now keep the same name in all your reports. If you imported a report made before this change, delete those transactions in Koinly and import a new full report."
-msgstr "Koinly: токены пулов ликвидности теперь называются одинаково во всех твоих отчётах. Если в Koinly импортирован отчёт, созданный до этого изменения, удали там эти транзакции и импортируй новый полный отчёт."
+msgstr "Koinly: токены пулов ликвидности теперь называются одинаково во всех ваших отчётах. Если в Koinly импортирован отчёт, созданный до этого изменения, удалите там эти транзакции и импортируйте новый полный отчёт."
 
 #: templates/snippets/taxreports.html
 msgid "Your reports for this address"
-msgstr "Твои отчёты по этому адресу"
+msgstr "Ваши отчёты по этому адресу"
 
 #: templates/snippets/taxreports.html
 msgid "Your reports for this bundle"
-msgstr "Твои отчёты по этой группе"
+msgstr "Ваши отчёты по этому бандлу"
 
 #: templates/snippets/taxreports.html
 msgid "Your other reports"
-msgstr "Другие твои отчёты"
+msgstr "Другие ваши отчёты"
 
 #: templates/snippets/taxreports.html
 msgid "Earlier report"
