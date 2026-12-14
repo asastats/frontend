@@ -12,6 +12,34 @@ Prior to playbook invocation:
   # export ANSIBLE_STDOUT_CALLBACK=yaml
 
 
+Checking a deploy
+-----------------
+
+After every deploy, and after a server moves to a new virtualenv, run from your
+own computer:
+
+.. code-block:: bash
+
+  cd website
+  python scripts/deploy_check.py
+
+It takes about a minute and only reads the live site and engine: the main pages
+arrive whole, the keyless API answers what its published schema says, keyed and
+private paths refuse a signed-out request, and the engine refuses a request
+without a key. It needs no key.
+
+Each line starts with ``ok`` or ``FAIL``. The last line is ``All is well`` or the
+number of failures, and the exit status is 1 if anything failed. A failed line
+shows the status and the start of the answer after ``->``; read the server's
+logs for that request (see *Django errors* below).
+
+Run it with the project's virtualenv: without ``jsonschema`` it says so and
+skips comparing API answers with the schema.
+
+It does not sign in, so also open the site, sign in and, after a package
+upgrade, try a social sign-in and the captcha.
+
+
 Django errors
 -------------
 

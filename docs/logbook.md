@@ -9678,3 +9678,14 @@ Left, because they need something the machine may not have:
   builds it. By hand, from the engine's folder in its venv (writes one key to Redis, reads the node):
 
       python manage.py shell --settings=engine.settings -c "from core.tasks import update_staking_options as u; u.call_local()"
+
+### `wallet/package.json`: `use-wallet-kibisis` and `use-wallet-lute` pinned exactly (2026-12-14)
+
+They were `^5.0.0` while `@txnlab/use-wallet` and the Pera and Defly adapters
+are exact. The lockfile held 5.0.0, so nothing broke until a package was
+moved: any `npm update` or `npm audit fix` then resolved kibisis 5.4.3, whose
+peer `@txnlab/use-wallet@^5.4.3` conflicts with the exact 5.0.0, and npm
+stopped with ERESOLVE. Now the whole group is exact, as in rewards-suite, and
+moves together. Installed versions did not change (lockfile: the two root
+specs only). Monthly steps: `asastats_work/update-packages/ASASTATS-JS-UPGRADE.md`
+in the workspace.
