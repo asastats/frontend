@@ -9699,3 +9699,19 @@ not shipped. The earlier copy came from jsDelivr, which drops the line. Copies
 of npm files go in without it now (`upgrade.sh vendored-get` in the workspace
 strips it, `upgrade.sh staticcheck` runs collectstatic as production does).
 `hammerjs.min.js` keeps its line: its `.map` is shipped beside it.
+
+### `website/tailwind-toolchain.sh`: Tailwind 4.3.5, daisyUI 5.8.3 (2026-12-14)
+
+Moved from 4.3.3 / 5.7.50 to match againer (its 1657397), at the user's
+request; both projects keep the same pins. Checksums checked against
+Tailwind's release `sha256sums.txt` and the daisyUI release files. Before the
+move the old toolchain rebuilt the committed `style.tw.css` byte for byte.
+
+The rebuilt `style.tw.css` is 397 KB instead of 455 KB. The difference is
+daisyUI 5.8: it groups selectors and no longer emits the size and direction
+modifiers nobody uses here (`card-*`/`menu-*` sizes, `dropdown-*` positions,
+`steps-*`, `divider-*`, `image-full`; searched in templates, widget templates
+and scripts). Base component rules (`checkbox`, `radio`, `input`, `select`,
+`tab-content`) are still there in combined form.
+`core/tests/test_stylesheet_build.py` passes, and so does collectstatic with
+the manifest storage. Not yet looked at in a browser.

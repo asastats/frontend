@@ -3,8 +3,8 @@
 # Change a version only together with every checksum and a rebuilt, committed
 # style.tw.css. See docs/logbook.md.
 
-TAILWIND_VERSION=4.3.3
-DAISYUI_VERSION=5.7.50
+TAILWIND_VERSION=4.3.5
+DAISYUI_VERSION=5.8.3
 
 # The standalone binary's release asset for this machine.
 tw_asset() {
@@ -20,12 +20,12 @@ tw_asset() {
 # SHA-256 of each release asset (tailwind: the release's sha256sums.txt).
 pinned_sha() {
   case "$1" in
-    tailwindcss-linux-arm64)  echo "55fd0b241214eff3de1e8ee4f22796662f2d2e7a49bcfca7477cfd0bac398195" ;;
-    tailwindcss-linux-x64)    echo "dc61b3ac6b8c9ca874c0cc4c57b2409791a64c5540404ca5f5367360babc313a" ;;
-    tailwindcss-macos-arm64)  echo "cdf646702987a743464dff4d9c60fd4480d1c1e73dd819a9a67f1078815dce9d" ;;
-    tailwindcss-macos-x64)    echo "7922e0953f2110c05976e3bf58f14e643d90427575e766b7d433f5f80cbee7e1" ;;
-    daisyui.mjs)              echo "d69de07c7463bb1f41548e2688f88ee105cdadf9779fce5b3c47b3bfaa6be472" ;;
-    daisyui-theme.mjs)        echo "e48a35d8326d650181ca600560e8520cf6b44cf9242bbd9d45825607e641f251" ;;
+    tailwindcss-linux-arm64)  echo "ffcd0d21dbd7c605dc12743ff0c0b47debc963c86b399674084c1c8f2c96ecad" ;;
+    tailwindcss-linux-x64)    echo "e47695cee3f0d90623a91f3939b08bdee610eb5ad99340adff9d4145b284d6cc" ;;
+    tailwindcss-macos-arm64)  echo "f3f4f5d1727e2b693b8f1c9a1492b5dd87008c86ea286bee1589cb458e6235fc" ;;
+    tailwindcss-macos-x64)    echo "a63702686a3ed048b3135d84a73be49ea9d47f880c9b20e54b3ef60934ad8cdf" ;;
+    daisyui.mjs)              echo "b1e758e7a719ca213ec51b2ebcc58678dd5b79a845b2853cb8a7426b53680762" ;;
+    daisyui-theme.mjs)        echo "e3dc6a029c5e98dadb1eb108aa7559dfc6dbe35b0334677093ce044f93e3197c" ;;
     *) return 1 ;;
   esac
 }
