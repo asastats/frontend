@@ -9689,3 +9689,13 @@ stopped with ERESOLVE. Now the whole group is exact, as in rewards-suite, and
 moves together. Installed versions did not change (lockfile: the two root
 specs only). Monthly steps: `asastats_work/update-packages/ASASTATS-JS-UPGRADE.md`
 in the workspace.
+
+### `website/static/js/chart.min.js` (and the historic widget's copy): no source-map line (2026-12-14)
+
+Chart.js 4.6.3 was copied from npm's `dist/chart.umd.js`, which ends with
+`//# sourceMappingURL=chart.umd.js.map`. ManifestStaticFilesStorage rewrites
+that reference and failed the deploy's collectstatic, because the `.map` is
+not shipped. The earlier copy came from jsDelivr, which drops the line. Copies
+of npm files go in without it now (`upgrade.sh vendored-get` in the workspace
+strips it, `upgrade.sh staticcheck` runs collectstatic as production does).
+`hammerjs.min.js` keeps its line: its `.map` is shipped beside it.
