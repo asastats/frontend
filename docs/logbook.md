@@ -9715,3 +9715,24 @@ and scripts). Base component rules (`checkbox`, `radio`, `input`, `select`,
 `tab-content`) are still there in combined form.
 `core/tests/test_stylesheet_build.py` passes, and so does collectstatic with
 the manifest storage. Not yet looked at in a browser.
+
+## website/static/icons/providers/liquihog.png, website/locale/*/django.po - LiquiHog asset link (2026-12-14)
+
+The engine replaces the Vestige asset link with LiquiHog's from 2027-01-01 (backend logbook, `core/interpretation.py`
+of the same date). Two things here follow from it:
+
+- The icon is made from the 96x93 RGBA source the user gave (`asastats_work/liquihog/liquihog.png`), padded to a
+  square and scaled to 64x64 like the other provider icons. The website reads it from the CDN
+  (`provider_icon` -> `icons/providers/liquihog.png`), so it has to be uploaded there by hand; this copy is for the
+  legacy app's `providers` path.
+- "Go to LiquiHog {0} page" was regenerated into `languages/engine_msgids.py` and added by hand to the 15
+  `django.po`, each made from that language's "Go to Haystack Screener {0} page" with the name swapped (Croatian
+  declines it: "na LiquiHogu"). Unreviewed. No makemessages run, so the reference line numbers after it are one off
+  until the next run.
+
+## website/languages/engine_msgids.py - "{0}-ALGO Vestige page" gone (2026-12-14)
+
+The engine dropped the Vestige asset link the same day (backend logbook, correction under `core/interpretation.py`),
+so its title left `engine_msgids.py`. Its 15 `django.po` entries were left in place; the next makemessages marks them
+obsolete. Recorded payloads in `utils/tests/` and `javascript_tests/address.html` still carry Vestige links, which
+the templates render like any other provider.

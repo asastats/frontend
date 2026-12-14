@@ -934,6 +934,11 @@ msgstr "前往 Haystack Screener 上的 {0} 页面"
 
 #: languages/engine_msgids.py:121
 #, python-brace-format
+msgid "Go to LiquiHog {0} page"
+msgstr "前往 LiquiHog 上的 {0} 页面"
+
+#: languages/engine_msgids.py:121
+#, python-brace-format
 msgid "Go to Live Coin Watch {0} page"
 msgstr "前往 Live Coin Watch 上的 {0} 页面"
 

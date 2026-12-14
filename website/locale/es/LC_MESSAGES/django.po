@@ -984,6 +984,11 @@ msgstr "Ir a la página de {0} en Haystack Screener"
 
 #: languages/engine_msgids.py:121
 #, python-brace-format
+msgid "Go to LiquiHog {0} page"
+msgstr "Ir a la página de {0} en LiquiHog"
+
+#: languages/engine_msgids.py:121
+#, python-brace-format
 msgid "Go to Live Coin Watch {0} page"
 msgstr "Ir a la página de {0} en Live Coin Watch"
 

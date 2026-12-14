@@ -456,6 +456,7 @@ class TestFilters:
         [
             ("Vestige", "icons/providers/vestige.png"),
             ("Haystack", "icons/providers/haystack.png"),
+            ("LiquiHog", "icons/providers/liquihog.png"),
             ("CoinMarketCap", "icons/providers/coinmarketcap.png"),
             ("Live Coin Watch", "icons/providers/livecoinwatch.png"),
             ("DEX Screener", "icons/providers/dexscreener.png"),

@@ -118,6 +118,7 @@ def _engine_msgids():
     gettext_noop('Go to Coin Market Cap {0} page')
     gettext_noop('Go to DEX Screener {0} page')
     gettext_noop('Go to Haystack Screener {0} page')
+    gettext_noop('Go to LiquiHog {0} page')
     gettext_noop('Go to Live Coin Watch {0} page')
     gettext_noop('Goanna Lending')
     gettext_noop('Gora.fi Validator')
@@ -187,4 +188,3 @@ def _engine_msgids():
     gettext_noop('dualSTAKE {0}')
     gettext_noop('rug.ninja deposit')
     gettext_noop('rxelms governance')
-    gettext_noop('{0}-ALGO Vestige page')
