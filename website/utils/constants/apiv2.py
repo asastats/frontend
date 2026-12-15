@@ -573,9 +573,9 @@ STAKING_DESCRIPTION = (
     "origin.\n\n"
     "`kind` is `stake` (the asset itself), `farm` (a liquidity pool token) or "
     "`liquid` (ALGO for a liquid staking token). Pools that have ended are left "
-    "out. Covered: Pact farms, Alpha Arcade, CompX, CyberSkulls, Haystack, Reti, "
-    "Tinyman and Folks liquid staking. Options are listed by provider, with no "
-    "paid placement, and are up to an hour old."
+    "out. The options come from the Algorand dApps ASA Stats reads, so a pool "
+    "elsewhere may be missing. They are listed by provider, with no paid "
+    "placement, and are up to an hour old."
 )
 STAKING_PARAMETERS = [
     OpenApiParameter(

@@ -9750,3 +9750,10 @@ and `sapi` (the API's graceful restart, backend logbook 2026-12-15) are listed n
 The engine's new program name (backend logbook, "Sprout", same date). Added by hand to the 15 `django.po`, each made from
 that language's "Haystack stake" with the name swapped. Unreviewed. No makemessages run, so reference line numbers after it
 are one off until the next run.
+
+## website/templates/features.html, website/utils/constants/apiv2.py - staking programs no longer named (2026-12-15)
+
+The "Where to stake each asset" line and the staking endpoint's description listed every provider, so each new one meant
+editing both and 15 translations. User: individual programs are not named there. The Features line now says "from Algorand
+dApps"; the API description says a pool elsewhere may be missing, since the list is not complete. Translations changed by
+hand, unreviewed.
