@@ -1203,6 +1203,10 @@ msgstr "Стейкінг Sockbot"
 msgid "Source LP token"
 msgstr "Вихідний LP-токен"
 
+#: languages/engine_msgids.py:171
+msgid "Sprout stake"
+msgstr "Стейкінг Sprout"
+
 #: languages/engine_msgids.py:170 templates/address.html:198
 msgid "Staked"
 msgstr "У стейкінгу"
@@ -4595,12 +4599,9 @@ msgstr "Варіанти стейкінгу"
 #: templates/features.html:59
 msgid ""
 "<strong>Where to stake each asset</strong>, in its row: open pools and farms "
-"from Pact, Alpha Arcade, CompX, CyberSkulls, Haystack, Reti, Tinyman and "
-"Folks, each with a link"
+"from Algorand dApps, each with a link"
 msgstr ""
-"<strong>Де застейкати кожен токен</strong> — у його рядку: відкриті пули й "
-"ферми Pact, Alpha Arcade, CompX, CyberSkulls, Haystack, Reti, Tinyman і "
-"Folks, кожен із посиланням"
+"<strong>Де застейкати кожен токен</strong> — у його рядку: відкриті пули й ферми в dApp на Algorand, кожен із посиланням"
 
 #: templates/features.html:60
 msgid ""

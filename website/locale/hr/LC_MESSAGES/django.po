@@ -1183,6 +1183,10 @@ msgstr "Sockbot staking"
 msgid "Source LP token"
 msgstr "Izvorni LP token"
 
+#: languages/engine_msgids.py:171
+msgid "Sprout stake"
+msgstr "Sprout staking"
+
 #: languages/engine_msgids.py:170 templates/address.html:198
 msgid "Staked"
 msgstr "U stakingu"
@@ -4476,12 +4480,9 @@ msgstr "Mogućnosti stakinga"
 #: templates/features.html:59
 msgid ""
 "<strong>Where to stake each asset</strong>, in its row: open pools and farms "
-"from Pact, Alpha Arcade, CompX, CyberSkulls, Haystack, Reti, Tinyman and "
-"Folks, each with a link"
+"from Algorand dApps, each with a link"
 msgstr ""
-"<strong>Gdje staviti svaki token u staking</strong>, u njegovu retku: "
-"otvoreni bazeni i farme na Pactu, Alpha Arcadeu, CompX-u, CyberSkullsu, "
-"Haystacku, Retiju, Tinymanu i Folksu, svaki s poveznicom"
+"<strong>Gdje staviti svaki token u staking</strong>, u njegovu retku: otvoreni bazeni i farme na Algorand dApp-ovima, svaki s poveznicom"
 
 #: templates/features.html:60
 msgid ""

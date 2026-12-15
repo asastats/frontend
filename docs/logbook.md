@@ -9744,3 +9744,9 @@ The section still told the reader to paste an `asgi-restart` shell function and 
 (entry "rolling Daphne restart, asgir and sasgi"). The section now says what the installed commands do, that
 `supervisorctl restart asgi:` alone stops all four workers, and points to the backend docs' "Aliases" page, where `apir`
 and `sapi` (the API's graceful restart, backend logbook 2026-12-15) are listed next to them.
+
+## website/languages/engine_msgids.py, website/locale/*/django.po - "Sprout stake" (2026-12-15)
+
+The engine's new program name (backend logbook, "Sprout", same date). Added by hand to the 15 `django.po`, each made from
+that language's "Haystack stake" with the name swapped. Unreviewed. No makemessages run, so reference line numbers after it
+are one off until the next run.

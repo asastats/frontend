@@ -1148,6 +1148,10 @@ msgstr "Sockbot 스테이킹"
 msgid "Source LP token"
 msgstr "원본 LP 토큰"
 
+#: languages/engine_msgids.py:171
+msgid "Sprout stake"
+msgstr "Sprout 스테이킹"
+
 #: languages/engine_msgids.py:170 templates/address.html:198
 msgid "Staked"
 msgstr "스테이킹"
@@ -4400,12 +4404,9 @@ msgstr "스테이킹 옵션"
 #: templates/features.html:59
 msgid ""
 "<strong>Where to stake each asset</strong>, in its row: open pools and farms "
-"from Pact, Alpha Arcade, CompX, CyberSkulls, Haystack, Reti, Tinyman and "
-"Folks, each with a link"
+"from Algorand dApps, each with a link"
 msgstr ""
-"<strong>토큰별 스테이킹 장소</strong>를 해당 행에 표시: Pact, Alpha Arcade, "
-"CompX, CyberSkulls, Haystack, Reti, Tinyman, Folks의 진행 중인 풀과 팜을 각"
-"각 링크와 함께"
+"<strong>토큰별 스테이킹 장소</strong>를 해당 행에 표시: Algorand dApp에서 진행 중인 풀과 팜을 각각 링크와 함께"
 
 #: templates/features.html:60
 msgid ""

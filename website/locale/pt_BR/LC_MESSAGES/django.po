@@ -1170,6 +1170,10 @@ msgstr "Staking Sockbot"
 msgid "Source LP token"
 msgstr "Token LP de origem"
 
+#: languages/engine_msgids.py:171
+msgid "Sprout stake"
+msgstr "Staking Sprout"
+
 #: languages/engine_msgids.py:170 templates/address.html:198
 msgid "Staked"
 msgstr "Em staking"
@@ -4547,12 +4551,9 @@ msgstr "Opções de staking"
 #: templates/features.html:59
 msgid ""
 "<strong>Where to stake each asset</strong>, in its row: open pools and farms "
-"from Pact, Alpha Arcade, CompX, CyberSkulls, Haystack, Reti, Tinyman and "
-"Folks, each with a link"
+"from Algorand dApps, each with a link"
 msgstr ""
-"<strong>Onde fazer staking de cada token</strong>, na linha dele: pools e "
-"farms abertos da Pact, Alpha Arcade, CompX, CyberSkulls, Haystack, Reti, "
-"Tinyman e Folks, cada um com link"
+"<strong>Onde fazer staking de cada token</strong>, na linha dele: pools e farms abertos em dApps da Algorand, cada um com link"
 
 #: templates/features.html:60
 msgid ""

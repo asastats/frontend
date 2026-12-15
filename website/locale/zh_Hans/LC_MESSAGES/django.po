@@ -1140,6 +1140,10 @@ msgstr "Sockbot 质押"
 msgid "Source LP token"
 msgstr "来源 LP 代币"
 
+#: languages/engine_msgids.py:171
+msgid "Sprout stake"
+msgstr "Sprout 质押"
+
 #: languages/engine_msgids.py:170 templates/address.html:198
 msgid "Staked"
 msgstr "已质押"
@@ -4314,11 +4318,9 @@ msgstr "质押选项"
 #: templates/features.html:59
 msgid ""
 "<strong>Where to stake each asset</strong>, in its row: open pools and farms "
-"from Pact, Alpha Arcade, CompX, CyberSkulls, Haystack, Reti, Tinyman and "
-"Folks, each with a link"
+"from Algorand dApps, each with a link"
 msgstr ""
-"在每个代币所在行显示<strong>可以在哪里质押</strong>：Pact、Alpha Arcade、"
-"CompX、CyberSkulls、Haystack、Reti、Tinyman 和 Folks 的开放池和农场，均附链接"
+"在每个代币所在行显示<strong>可以在哪里质押</strong>：Algorand 各 dApp 的开放池和农场，均附链接"
 
 #: templates/features.html:60
 msgid ""

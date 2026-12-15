@@ -168,6 +168,7 @@ def _engine_msgids():
     gettext_noop('Smile Staking')
     gettext_noop('Sockbot Staking')
     gettext_noop('Source LP token')
+    gettext_noop('Sprout stake')
     gettext_noop('Staked')
     gettext_noop('Supplied')
     gettext_noop('Tinyman governance')
