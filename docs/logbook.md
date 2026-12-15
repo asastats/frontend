@@ -9736,3 +9736,11 @@ The engine dropped the Vestige asset link the same day (backend logbook, correct
 so its title left `engine_msgids.py`. Its 15 `django.po` entries were left in place; the next makemessages marks them
 obsolete. Recorded payloads in `utils/tests/` and `javascript_tests/address.html` still carry Vestige links, which
 the templates render like any other provider.
+
+## docs/howto.rst - "Restart Daphne workers" now describes asgir and sasgi (2026-12-15)
+
+The section still told the reader to paste an `asgi-restart` shell function and an `asgi-status` alias into
+`~/.bashrc`; the deploy has installed `/usr/local/bin/asgir` and `/etc/profile.d/asgi.sh` (`sasgi`) since 2026-10-19
+(entry "rolling Daphne restart, asgir and sasgi"). The section now says what the installed commands do, that
+`supervisorctl restart asgi:` alone stops all four workers, and points to the backend docs' "Aliases" page, where `apir`
+and `sapi` (the API's graceful restart, backend logbook 2026-12-15) are listed next to them.

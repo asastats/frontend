@@ -126,41 +126,20 @@ replica and is read-only, and the app writes to its cache on every miss.
 Restart Daphne workers
 ----------------------
 
-Add this shell function to your ``~/.bashrc`` to restart the Daphne
-workers one at a time, so that live refresh keeps working in open browsers.
-It waits for each worker to come back before moving on to the next.
+The deploy installs two commands on the web host (``roles/websockets``), for every login shell:
 
-.. code-block:: bash
-  :caption: ~/.bashrc
+``asgir``
+  Rolling restart of the Daphne workers, one at a time, so live refresh keeps working in open browsers. It waits for
+  each worker to be RUNNING with a new socket before it starts the next, and stops the rollout with exit 1 if one is
+  not back within ``daphne_restart_timeout`` (30 s). It runs itself under ``sudo``. The Ansible deploy runs it too
+  after a code or ``.env`` change.
 
-  # Rolling restart of the Daphne workers, one at a time
-  asgi-restart() {
-    local n p sock i ready
-    sudo supervisorctl status 'asgi:*'
-    for n in 0 1 2 3; do
-      p="asgi:asgi$n"
-      sock="/var/www/asastats.com/run/daphne$n.sock"
-      sudo supervisorctl restart "$p" || return 1
+``sasgi``
+  The status of the ``asgi:*`` group (an alias for ``sudo supervisorctl status``).
 
-      ready=0
-      for i in $(seq 1 30); do
-        if sudo supervisorctl status "$p" | grep -q RUNNING && [ -S "$sock" ]; then
-          ready=1
-          break
-        fi
-        sleep 1
-      done
-
-      if [ "$ready" -ne 1 ]; then
-        echo "$p did not come back within 30s; stopping the rollout" >&2
-        sudo supervisorctl status "$p"
-        return 1
-      fi
-      sudo supervisorctl status "$p"
-    done
-  }
-
-  alias asgi-status="sudo supervisorctl status 'asgi:*'"
+Both come from ``/usr/local/bin/asgir`` and ``/etc/profile.d/asgi.sh``; a shell opened before the first deploy needs
+``source /etc/profile.d/asgi.sh``. Never use ``supervisorctl restart asgi:`` on its own: it stops all four workers at
+once. The API's counterpart is ``apir`` (backend docs, "Aliases").
 
 
 Read asset feedback reports
