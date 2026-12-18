@@ -388,3 +388,171 @@
           A /api/v2/wallet/ request was answered 429. The throttle is catching the
           browser's sign-in flow — check the location regex.
         success_msg: "The wallet endpoints are outside the throttle."
+
+    # Reloads and log rotation, as behaviour rather than config text.
+    # docs/logbook.md#deploymoleculesharedverifyyml---reload-and-rotation-behaviour-2026-12-18
+    - name: Note gunicorn's master and workers before the reload
+      ansible.builtin.shell: |
+        set -o pipefail
+        main=$(systemctl show -p MainPID --value gunicorn-{{ env_name }})
+        echo "$main"
+        pgrep -P "$main" | sort | tr '\n' ' '
+      args:
+        executable: /bin/bash
+      register: verify_gunicorn_before
+      changed_when: false
+
+    - name: Request the about page throughout a gunicorn reload
+      ansible.builtin.shell: |
+        set -e
+        python3 - "{{ verify_codes }}" <<'PY' &
+        import sys, time, urllib.error, urllib.request
+        codes, end = [], time.time() + 12
+        while time.time() < end:
+            try:
+                codes.append(urllib.request.urlopen("http://localhost/about/", timeout=15).status)
+            except urllib.error.HTTPError as error:
+                codes.append(error.code)
+            except OSError:
+                codes.append(0)
+            time.sleep(0.05)
+        open(sys.argv[1], "w").write(" ".join(map(str, codes)))
+        PY
+        sleep 2
+        systemctl reload gunicorn-{{ env_name }}
+        wait
+        cat "{{ verify_codes }}"
+      args:
+        executable: /bin/bash
+      vars:
+        verify_codes: /tmp/verify-reload-codes
+      register: verify_reload_codes
+      changed_when: false
+
+    - name: Note gunicorn's master and workers after the reload
+      ansible.builtin.shell: |
+        set -o pipefail
+        main=$(systemctl show -p MainPID --value gunicorn-{{ env_name }})
+        echo "$main"
+        pgrep -P "$main" | sort | tr '\n' ' '
+      args:
+        executable: /bin/bash
+      register: verify_gunicorn_after
+      changed_when: false
+
+    - name: Assert the reload dropped no request and kept the master
+      ansible.builtin.assert:
+        that:
+          - verify_codes | length > 20
+          - verify_codes | unique == ['200']
+          - verify_gunicorn_after.stdout_lines[0] == verify_gunicorn_before.stdout_lines[0]
+          - verify_new_workers | length > 0
+        fail_msg: >-
+          Answers during the reload: {{ verify_codes | unique }}; master
+          {{ verify_gunicorn_before.stdout_lines[0] }} -> {{ verify_gunicorn_after.stdout_lines[0] }}.
+          A changed master means a restart, not a reload; anything but 200 reached a visitor.
+        success_msg: "gunicorn reloaded under load: new workers, same master, every request 200."
+      vars:
+        verify_codes: "{{ verify_reload_codes.stdout.split() }}"
+        verify_new_workers: >-
+          {{ (verify_gunicorn_after.stdout_lines[1] | default('')).split()
+             | difference((verify_gunicorn_before.stdout_lines[1] | default('')).split()) }}
+
+    - name: Learn what the live poll answers before the Daphne restart
+      ansible.builtin.uri:
+        url: "http://localhost/widgets/liverefresh/{{ verify_live_address }}"
+        status_code: [200, 204, 400, 403, 404]
+      vars:
+        verify_live_address: 2EVGZ4BGOSL3J64UYDE2BUGTNTBZZZLI54VUQQNZZLYCDODLY33UGXNSIU
+      register: verify_live_baseline
+
+    - name: Poll the ASGI upstream throughout asgir
+      ansible.builtin.shell: |
+        set -e
+        python3 - "{{ verify_codes }}" "{{ verify_url }}" <<'PY' &
+        import sys, time, urllib.error, urllib.request
+        codes, end = [], time.time() + 40
+        while time.time() < end:
+            try:
+                codes.append(urllib.request.urlopen(sys.argv[2], timeout=15).status)
+            except urllib.error.HTTPError as error:
+                codes.append(error.code)
+            except OSError:
+                codes.append(0)
+            time.sleep(0.1)
+        open(sys.argv[1], "w").write(" ".join(map(str, codes)))
+        PY
+        sleep 2
+        /usr/local/bin/asgir > /dev/null
+        wait
+        cat "{{ verify_codes }}"
+      args:
+        executable: /bin/bash
+      vars:
+        verify_codes: /tmp/verify-asgir-codes
+        verify_url: http://localhost/widgets/liverefresh/2EVGZ4BGOSL3J64UYDE2BUGTNTBZZZLI54VUQQNZZLYCDODLY33UGXNSIU
+      register: verify_asgir_codes
+      changed_when: false
+
+    - name: Assert asgir dropped no poll
+      ansible.builtin.assert:
+        that:
+          - verify_codes | length > 20
+          - verify_codes | unique == [verify_live_baseline.status | string]
+        fail_msg: >-
+          Answers during asgir: {{ verify_codes | unique }}, before it:
+          {{ verify_live_baseline.status }}. A 502 means nginx found no Daphne worker
+          while one was restarting.
+        success_msg: "Daphne restarted one worker at a time without a failed poll."
+      vars:
+        verify_codes: "{{ verify_asgir_codes.stdout.split() }}"
+
+    - name: Rotate the nginx logs and send a marked request after it
+      ansible.builtin.shell: |
+        set -e
+        logrotate -f /etc/logrotate.d/nginx
+        sleep 2
+        python3 -c "import urllib.request; urllib.request.urlopen('http://localhost/about/?rotated=verify')"
+        sleep 1
+        grep -c 'rotated=verify' /var/log/nginx/access.log || true
+        grep -c 'rotated=verify' /var/log/nginx/access.log.1 || true
+      args:
+        executable: /bin/bash
+      register: verify_nginx_rotation
+      changed_when: false
+
+    - name: Assert openresty writes the new access.log after rotation
+      ansible.builtin.assert:
+        that:
+          - verify_nginx_rotation.stdout_lines[-2] == '1'
+          - verify_nginx_rotation.stdout_lines[-1] == '0'
+        fail_msg: >-
+          The request after rotation went to access.log.1: openresty did not
+          reopen its logs, so the rotated file keeps growing (2026-12-18).
+        success_msg: "openresty reopened its logs on rotation."
+
+    - name: Rotate asgi.log and write a line after it
+      ansible.builtin.shell: |
+        set -e
+        log={{ site_path }}/logs/asgi.log
+        logrotate -f /etc/logrotate.d/daphne-{{ env_name }}-asgi
+        size_after_rotation=$(stat -c %s "$log")
+        # One Daphne access line, without a restart (a restart reopens the file).
+        python3 -c "import urllib.request; urllib.request.urlopen('{{ verify_url }}')" || true
+        sleep 2
+        echo "$size_after_rotation $(stat -c %s "$log")"
+      args:
+        executable: /bin/bash
+      vars:
+        verify_url: http://localhost/widgets/liverefresh/2EVGZ4BGOSL3J64UYDE2BUGTNTBZZZLI54VUQQNZZLYCDODLY33UGXNSIU
+      register: verify_asgi_rotation
+      changed_when: false
+
+    - name: Assert Daphne keeps writing asgi.log after rotation
+      ansible.builtin.assert:
+        that:
+          - (verify_asgi_rotation.stdout.split()[1] | int) > (verify_asgi_rotation.stdout.split()[0] | int)
+        fail_msg: >-
+          asgi.log did not grow after rotation (sizes {{ verify_asgi_rotation.stdout }}):
+          supervisord is writing the rotated file.
+        success_msg: "asgi.log is written after rotation."

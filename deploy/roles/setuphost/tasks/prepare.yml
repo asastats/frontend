@@ -48,6 +48,14 @@
   become: true
   tags: [setup-host]
 
+# The nginx and asgi.log rules need it; minimal images lack it.
+- name: Ensure logrotate package is installed
+  ansible.builtin.package:
+    name: logrotate
+    state: present
+  become: true
+  tags: [setup-host]
+
 - name: Ensure screen package is installed
   ansible.builtin.package:
     name: screen

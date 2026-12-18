@@ -9773,3 +9773,84 @@ The task rewrites that one line to `systemctl kill --kill-whom=main --signal=USR
 master = reopen logs; no pid file involved). The file is a dpkg conffile; unattended-upgrades keeps the local version.
 The handler sends the same signal once when the line changes, because otherwise the empty current files would never be
 rotated and postrotate would never run. Molecule `verify.yml` asserts the line.
+
+## deploy/molecule/shared/verify.yml - reload and rotation behaviour (2026-12-18)
+
+The verify used to check what the config says; these tasks check what it does. From the test-gap analysis of
+2026-12-18 (workspace `asastats_work/test-coverage/TEST-GAPS-2026-12-18.md`, M2 and M5).
+
+- **gunicorn reload under load.** A Python loop requests `/about/` for 12 s while `systemctl reload` (HUP) runs. Every
+  answer must be 200, the master PID must stay, and at least one worker PID must be new (proof that a reload happened).
+  A restart instead of a reload, or a socket gap, shows as a changed master or a 502. The backend's 2026-12-14 500s were
+  exactly such a gap, on the api.
+- **asgir under load.** The same loop against the live poll (`/widgets/liverefresh/<address>`, served by Daphne) for
+  40 s while `asgir` restarts the workers one by one. Every answer must equal what the poll answered before the
+  restart; the poll's status itself is not asserted (it depends on the engine's data, absent in Molecule). A 502 means
+  nginx found no worker.
+- **nginx log rotation.** `logrotate -f` on the nginx rule, then a request marked `?rotated=verify`. It must be in
+  `access.log` and not in `access.log.1`. The 2026-12-18 bug (openresty never reopened its logs) would have failed this.
+- **asgi.log rotation.** `logrotate -f` on the Daphne rule, then one poll request (Daphne's access log goes to stdout,
+  hence to asgi.log). The file must grow. No asgir here: a restart reopens the file and would hide the bug below.
+
+`setuphost` now installs `logrotate` (minimal images lack it; every server has it).
+
+## deploy/roles/websockets/templates/asgi-logrotate - copytruncate (2026-12-18)
+
+The 2026-10-19 entry noted that the postrotate HUP went to `daphne-<env>:*`, a group that does not exist (the program
+is `asgi`), hidden by `|| true`. Fixing the name would not have helped: supervisord, not Daphne, holds `asgi.log` open,
+and it has no "reopen" command. So after each weekly rotation every line went to the renamed `asgi.log.1` until the
+next Daphne restart (a deploy, or asgir), the same failure as openresty's logs on 2026-12-18. Not checked on
+liveserver; `ls -l --time-style=full-iso /var/www/asastats.com/logs/asgi.log*` shows it (the newest write on `.1`).
+
+Now `copytruncate`: logrotate copies the file and truncates it in place. supervisord opens it in append mode, so its
+next write lands at the new end. A few lines written between the copy and the truncate can be lost, acceptable for an
+access log. `stdout_logfile_maxbytes=0` in `daphne-supervisor.conf` turns off supervisord's own rotation (default
+50 MB, 10 backups), which renamed the same file under logrotate's feet. That conf change makes the deploy's
+`supervisorctl update asgi` restart all Daphne workers at once, once: a second or two of failed live polls.
+
+## website/integration_tests/test_nft_collection_items_integration.py (2026-12-18)
+
+`api.client.fetch_collection_items` was the one engine call no integration test made (test-gap analysis of 2026-12-18,
+workspace `asastats_work/test-coverage/TEST-GAPS-2026-12-18.md`). It serves two things: opening a folded collection on
+the address page (`/nft-collection/<value>/?name=`) and the My NFT groups widget (`/widgets/nftgroups/<value>/items`).
+The tests take the collection names from the light payload of the address the address-page tests use, then: every name
+comes back from the engine with items; an unknown name is a 404 (the engine view documents it); the collection page
+gets the engine's collection in its context; a group holding a whole collection renders one
+`data-nftgroups-collection` row per item and no "unavailable" note. They skip when the payload lists no collection.
+Written without a run: the engine they start lives outside the workspace. First run is the user's.
+
+## website/integration_tests/test_dao_provider_integration.py (2026-12-18)
+
+The DAO pages' functional tests use `FakeProvider`, so nothing read the deployed Voting dApp (mainnet 3807180709) through
+`core/dao_providers/votingdapp.py`. These read it, read-only, and check what the contract keeps true: session 1's box
+decodes (start before end, a total per option, weighed <= voters); the ballot boxes number `voters_count`, the
+weighed ones `weighed_count`, each option's total is the sum of its weighed ballots' weights, no weight above
+`max_votes` * 1e6; the Permission dApp boxes decode to valid addresses with votes; `/dao/`, `/dao/governors/` and
+`/dao/session/1/` render with `available`. A box layout out of step with the app breaks the sums first. Not asserted:
+that every voter still holds a seat, since seats change after voting. Skips without a mainnet algod in the
+permission dApp's environment. Session 2's app will be a new one (`SESSION-2-PLAN.md`): then `VOTING_APP_ID` and
+`SESSION` here move with it. Written without a run, as the test above.
+
+## deploy/roles/setuphost/files/needrestart-asastats.conf - gunicorn and Daphne list only (2026-12-18)
+
+User decision, 2026-12-18. On 12-18 06:40 unattended-upgrades updated python3.12, perl, libpython and others, and
+needrestart then stopped and started 14 units in one second, among them both gunicorns (gunicorn-production_api,
+gunicorn-production_website) and supervisor, which runs every Daphne worker. A stop/start drops gunicorn's socket for
+about a second (the 12-14 502s were the same thing, by hand), and restarting supervisor restarts all Daphne workers
+at once. Now `^gunicorn` and `^supervisor` are list only, like Redis and PostgreSQL. Checked locally the way needrestart
+reads the file: both gunicorns and supervisor.service list only; collector, huey, openresty, fail2ban and cron.service
+still restart.
+
+What this costs: a gunicorn reload (`apir`, HUP) forks new workers from the running master, so after an upgrade of
+Python or a library it links, gunicorn keeps the old code until a real restart or a reboot. When the upgrade mail
+names such packages, `sudo needrestart -r l` lists what still runs old code; then reboot later, or hard-restart at a
+quiet hour (about 1 s of 502s). Daphne loses nothing: `asgir` restarts each worker process. Only supervisord itself
+stays old until a reboot. Socket activation for gunicorn (offered 12-15, not built) would make a hard restart
+lossless and this exclusion unnecessary. openresty still restarts on an OpenSSL upgrade; not changed (not asked).
+Both repos carry the same file: the frontend's `setuphost` applies it on one host, the backend's when the engine
+has its own.
+
+Reverted the same day (user changed their mind, 2026-12-18): gunicorn and supervisor are restarted by needrestart
+again, as before. The file and task name are back to their 2026-12-08 state; never deployed. The cost stays as it was:
+an unattended upgrade that touches their libraries stops and starts both gunicorns (about 1 s of 502s) and all Daphne
+workers at once, and they always run current library code.

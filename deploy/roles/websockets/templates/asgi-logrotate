@@ -5,9 +5,6 @@
     compress
     delaycompress
     notifempty
-    create 0640 {{ webapp_user }} {{ webapp_group }}
-    sharedscripts
-    postrotate
-        supervisorctl -c /etc/supervisor/supervisord.conf signal HUP daphne-{{ env_name }}:* > /dev/null 2>&1 || true
-    endscript
+    # supervisord holds the file open and cannot reopen it: copy, then truncate in place.
+    copytruncate
 }
