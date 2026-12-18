@@ -1,7 +1,8 @@
 [Unit]
 Description=Gunicorn server for {{ site_name }}
 Wants=network-online.target
-After=network.target network-online.target
+After=network.target network-online.target gunicorn-{{ env_name }}.socket
+Requires=gunicorn-{{ env_name }}.socket
 
 [Service]
 User={{ webapp_user }}
@@ -18,6 +19,8 @@ ExecStart={{ site_path }}/venv/bin/gunicorn \
         --log-file=- \
         config.wsgi:application
 ExecReload=/bin/kill -s HUP $MAINPID
+# SIGTERM to the master only: it stops its workers gracefully.
+KillMode=mixed
 
 [Install]
 WantedBy=multi-user.target

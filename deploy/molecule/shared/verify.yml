@@ -458,6 +458,58 @@
           {{ (verify_gunicorn_after.stdout_lines[1] | default('')).split()
              | difference((verify_gunicorn_before.stdout_lines[1] | default('')).split()) }}
 
+    # systemd holds the socket across restarts; docs/logbook.md (2026-12-18)
+    - name: Read the gunicorn socket unit's state  # noqa: command-instead-of-module
+      ansible.builtin.shell: |
+        systemctl is-active gunicorn-{{ env_name }}.socket
+        systemctl is-enabled gunicorn-{{ env_name }}.socket
+      args:
+        executable: /bin/bash
+      register: verify_socket_state
+      changed_when: false
+      failed_when: false
+
+    - name: Request the about page throughout a gunicorn hard restart
+      ansible.builtin.shell: |
+        set -e
+        python3 - "{{ verify_codes }}" <<'PY' &
+        import sys, time, urllib.error, urllib.request
+        codes, end = [], time.time() + 20
+        while time.time() < end:
+            try:
+                codes.append(urllib.request.urlopen("http://localhost/about/", timeout=30).status)
+            except urllib.error.HTTPError as error:
+                codes.append(error.code)
+            except OSError:
+                codes.append(0)
+            time.sleep(0.05)
+        open(sys.argv[1], "w").write(" ".join(map(str, codes)))
+        PY
+        sleep 2
+        systemctl restart gunicorn-{{ env_name }}
+        wait
+        cat "{{ verify_codes }}"
+      args:
+        executable: /bin/bash
+      vars:
+        verify_codes: /tmp/verify-restart-codes
+      register: verify_restart_codes
+      changed_when: false
+
+    - name: Assert a hard restart dropped no request
+      ansible.builtin.assert:
+        that:
+          - verify_socket_state.stdout_lines == ['active', 'enabled']
+          - verify_codes | length > 20
+          - verify_codes | unique == ['200']
+        fail_msg: >-
+          Socket {{ verify_socket_state.stdout_lines }}; answers during the restart:
+          {{ verify_codes | unique }}. A 502 means nginx found no listener while gunicorn
+          restarted: the socket is not held by systemd.
+        success_msg: "gunicorn restarted with requests queued on the systemd socket, none dropped."
+      vars:
+        verify_codes: "{{ verify_restart_codes.stdout.split() }}"
+
     - name: Learn what the live poll answers before the Daphne restart
       ansible.builtin.uri:
         url: "http://localhost/widgets/liverefresh/{{ verify_live_address }}"

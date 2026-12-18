@@ -1,4 +1,28 @@
 ---
+# Before "Enable and restart gunicorn": a changed socket unit is the only restart that drops connections.
+- name: Stop gunicorn before its socket is replaced
+  ansible.builtin.systemd:
+    name: "gunicorn-{{ env_name }}"
+    state: stopped
+    daemon_reload: true
+  become: true
+  listen: "Restart gunicorn socket"
+
+- name: Restart the gunicorn socket
+  ansible.builtin.systemd:
+    name: "gunicorn-{{ env_name }}.socket"
+    state: restarted
+    enabled: true
+  become: true
+  listen: "Restart gunicorn socket"
+
+- name: Start gunicorn on its socket
+  ansible.builtin.systemd:
+    name: "gunicorn-{{ env_name }}"
+    state: started
+  become: true
+  listen: "Restart gunicorn socket"
+
 - name: Enable and restart gunicorn
   ansible.builtin.systemd:
     name: "gunicorn-{{ env_name }}"

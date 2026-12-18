@@ -340,6 +340,10 @@ class TestCoreHelpersTaxClientSideFunctions:
         assert returned == mocked_export.return_value
         mocked_export.assert_called_once_with(url_value)
 
+    def test_core_helpers_check_export_status_when_the_engine_fails(self, mocker):
+        mocker.patch("core.helpers.export_status", side_effect=BackendError("502"))
+        assert check_export_status(TEST_ADDRESS) == {}
+
     # # check_pnl_state
     def test_core_helpers_check_pnl_state_functionality(self, mocker):
         mocked_state = mocker.patch(

@@ -211,13 +211,17 @@ def _send_enqueued_messages(request, addresses):
 
 
 def check_export_status(url_value):
-    """Return tax data from cache for provided `url_value`.
+    """Return tax data from cache for provided `url_value`, empty when the engine fails.
 
     :param url_value: address or bundle value found in url
     :type url_value: str
     :return: dict
     """
-    return export_status(url_value)
+    try:
+        return export_status(url_value)
+
+    except BackendError:
+        return {}
 
 
 def check_pnl_state(bundle):

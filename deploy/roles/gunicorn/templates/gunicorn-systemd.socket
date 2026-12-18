@@ -1,0 +1,12 @@
+# Held by systemd across gunicorn restarts: requests queue instead of 502. docs/logbook.md (2026-12-18)
+[Unit]
+Description=Gunicorn socket for {{ site_name }}
+
+[Socket]
+ListenStream={{ site_path }}/run/{{ site_name }}.socket
+SocketUser={{ webapp_user }}
+SocketGroup={{ webapp_group }}
+SocketMode=0666
+
+[Install]
+WantedBy=sockets.target

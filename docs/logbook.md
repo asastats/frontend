@@ -9854,3 +9854,40 @@ Reverted the same day (user changed their mind, 2026-12-18): gunicorn and superv
 again, as before. The file and task name are back to their 2026-12-08 state; never deployed. The cost stays as it was:
 an unattended upgrade that touches their libraries stops and starts both gunicorns (about 1 s of 502s) and all Daphne
 workers at once, and they always run current library code.
+
+## deploy/roles/gunicorn - systemd socket activation (2026-12-18)
+
+A gunicorn stop/start used to drop its socket for about a second, and every request in that second got a 502: the
+2026-12-14 website 500s (manual `try-restart` of the api), and every needrestart run after an upgrade touching Python
+(2026-12-18 06:40), which the user chose to keep (needrestart entry, same day). Now `gunicorn-<env>.socket` owns
+`<site_path>/run/<site_name>.socket`: systemd keeps it listening while gunicorn restarts, the kernel queues new
+connections, and the new master accepts them. nginx sees a slow answer, not a refused connection, as long as the
+restart takes less than its `proxy_read_timeout`.
+
+Read from gunicorn 26.0.0's source (2026-12-18): with `LISTEN_FDS` set, `create_sockets` builds its listeners from the
+passed descriptors and ignores `--bind` (kept in the unit, harmless), and `stop()` never unlinks a systemd socket.
+`KillMode=mixed`: systemd sends SIGTERM to the master only, which stops its workers gracefully, instead of to every
+process at once.
+
+The service `Requires=` and comes `After=` its socket, so starting the service starts the socket on a fresh host. The
+first deploy on a running host needs one short planned gap: the old gunicorn bound the path itself, so the handler
+stops gunicorn, (re)starts the socket, then starts gunicorn (`Restart gunicorn socket`, defined before `Enable and
+restart gunicorn` because handlers run in file order). From then on only a changed socket unit drops connections.
+The socket task only enables it, never starts it, so a running host is not switched before the handler stops gunicorn.
+
+Molecule: the frontend verify hard-restarts gunicorn (`systemctl restart`) under 20 s of requests and asserts every
+answer is 200 and the socket is active and enabled; without the socket this fails with 502s. The backend scenarios do
+not start services, so `verify_api.yml` asserts the units only.
+
+Correction (same day): `SocketMode=0666`, not 0660. gunicorn created its own socket with umask 0 (mode 0777), and
+not every client of the api socket is known to run in `webapps`; access stays gated by the `run/` directory, as before.
+
+## website/core/helpers.py check_export_status - engine errors read as "no export" (2026-12-18)
+
+On 2026-12-14 a manual `try-restart` of the api gunicorn left its socket missing for about a second, and three
+address-page requests answered 500: `export_status` raised `BackendError` (502 from nginx) straight through
+`get_context_data`. The helper now returns `{}` on `BackendError`, as `check_pnl_state` beside it always has: the
+address and export pages render as if no export were running. Accepted cost: during an engine outage the export page
+offers the form and hides a running export's Cancel button; submitting then fails on `start_export` with its own
+message. The client function `api.client.export_status` still raises (the private-data integration test relies on it).
+Socket activation for both gunicorns (same day) removes the restart case itself; this covers every other engine error.
