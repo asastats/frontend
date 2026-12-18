@@ -9891,3 +9891,32 @@ address and export pages render as if no export were running. Accepted cost: dur
 offers the form and hides a running export's Cancel button; submitting then fails on `start_export` with its own
 message. The client function `api.client.export_status` still raises (the private-data integration test relies on it).
 Socket activation for both gunicorns (same day) removes the restart case itself; this covers every other engine error.
+
+## deploy/roles/postgresql/templates/pg_backup_rotated.sh - pipefail (2026-12-18)
+
+The script tested `if ! pg_dump ... | gzip > file.in_progress`, which without `pipefail` is gzip's exit status only.
+A pg_dump that failed (password, connection, disk) left a gzip of nothing, renamed as a finished backup, with no
+message: the hourly backups could have been empty for any length of time without a cron mail. `set -o pipefail` now
+makes the failure branch run (stderr, so cron mails the admin). Found while writing the restore check below; whether
+any production backup was ever empty is not known (a size check on the server would tell: `ls -l` of the newest
+`.sql.gz` files).
+
+## deploy/molecule/shared/verify.yml - crons, backup restore, fail2ban, certbot (2026-12-18)
+
+Every scenario now checks: each cron job is in the right crontab (backup in the admin's, site jobs in the web user's)
+and its script exists and is executable; a backup made the way the cron makes it finishes with no stderr and
+restores into a scratch database with the same number of public tables and `django_migrations` rows; fail2ban answers
+with all eight jails the role configures (its journal goes into the failure message), the URL-scanner jail reads
+`/var/log/nginx/access.log` (openresty's) and ignores 127.0.0.1 and the controller 46.4.59.234; `certbot --version`
+runs and the renewal hook is in place. The renewal cron itself is production-only and skipped under Molecule.
+
+Not tested, on purpose: pgbouncer. It is installed, configured and running, but the website connects straight to
+PostgreSQL on 5432 (`pg_service.conf`), so nothing uses it. Its `userlist.txt` line gives the database name as the
+password. Whether to remove it is the user's call.
+
+## website/integration_tests/test_pnl_integration.py PnlStateTest - the address page's P&L call (2026-12-18)
+
+Nothing tested `/api/v2/pnl/<bundle>/state/` against a real engine: the other P&L integration tests use the widget's
+scoped key, and the address page calls `pnl_state` with the website's own key (`IsAuthenticated` on the engine). An
+unknown bundle must answer `{"state": None, "seen": False}`, directly and through `check_pnl_state`. Not run here
+(the integration tests start the engine outside the workspace).

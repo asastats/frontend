@@ -608,3 +608,150 @@
           asgi.log did not grow after rotation (sizes {{ verify_asgi_rotation.stdout }}):
           supervisord is writing the rotated file.
         success_msg: "asgi.log is written after rotation."
+
+    # Crons, the database backup and its restore, fail2ban, certbot; docs/logbook.md (2026-12-18)
+    - name: Read the web user's and the admin's crontabs
+      ansible.builtin.command: "crontab -l -u {{ item }}"
+      loop:
+        - "{{ webapp_user }}"
+        - "{{ admin_user }}"
+      register: verify_crontabs
+      changed_when: false
+
+    - name: Stat every script a cron job runs
+      ansible.builtin.stat:
+        path: "{{ item }}"
+      loop: "{{ verify_cron_scripts }}"
+      register: verify_cron_script_files
+      vars:
+        verify_cron_scripts: &verify_cron_scripts
+          - "{{ site_path }}/scripts/clearsessions.sh"
+          - "{{ site_path }}/scripts/assetfeedbackpurge.sh"
+          - "{{ site_path }}/scripts/syncholdings.sh"
+          - "{{ site_path }}/scripts/assetfeedbackmailcron.sh"
+          - "{{ site_path }}/scripts/translationreportsmailcron.sh"
+          - "{{ site_path }}/scripts/deletedeactivatedcron.sh"
+          - "{{ site_path }}/scripts/checkpublicbundlescron.sh"
+          - "{{ database_backup_folder }}pg_backup_rotated.sh"
+
+    - name: Assert every cron job is installed and its script is executable
+      ansible.builtin.assert:
+        that:
+          - item.item in (verify_crontabs.results[0].stdout ~ verify_crontabs.results[1].stdout)
+          - item.stat.exists and item.stat.executable
+        fail_msg: >-
+          {{ item.item }}: in a crontab {{ item.item in (verify_crontabs.results | map(attribute='stdout') | join) }},
+          executable {{ item.stat.executable | default(false) }}
+      loop: "{{ verify_cron_script_files.results }}"
+      loop_control:
+        label: "{{ item.item }}"
+
+    - name: Assert the backup runs from the admin's crontab, the site jobs from the web user's
+      ansible.builtin.assert:
+        that:
+          - "'pg_backup_rotated.sh' in verify_crontabs.results[1].stdout"
+          - "'pg_backup_rotated.sh' not in verify_crontabs.results[0].stdout"
+          - "'syncholdings.sh' in verify_crontabs.results[0].stdout"
+          - "'SHELL=/bin/bash' in verify_crontabs.results[0].stdout"
+
+    - name: Make a database backup the way the hourly cron does
+      ansible.builtin.command: "{{ database_backup_folder }}pg_backup_rotated.sh"
+      become: true
+      become_user: "{{ admin_user }}"
+      register: verify_backup
+      changed_when: true
+
+    - name: Find the plain backups
+      ansible.builtin.find:
+        paths: "{{ database_backup_folder }}postgresql"
+        patterns: "{{ database_name }}.sql.gz"
+        recurse: true
+      register: verify_backup_files
+
+    - name: Assert the backup finished without an error
+      ansible.builtin.assert:
+        that:
+          - verify_backup.stderr == ''
+          - verify_backup_files.matched > 0
+        fail_msg: "Backup stderr: {{ verify_backup.stderr }}; backups found: {{ verify_backup_files.matched }}"
+
+    - name: Restore the newest backup into a scratch database and count what came back
+      ansible.builtin.shell: |
+        set -euo pipefail
+        dropdb -U postgres --if-exists verify_restore
+        createdb -U postgres verify_restore
+        gunzip -c "{{ (verify_backup_files.files | sort(attribute='mtime') | last).path }}" \
+          | psql -U postgres -q -v ON_ERROR_STOP=1 -d verify_restore > /dev/null
+        for db in {{ database_name }} verify_restore; do
+          psql -U postgres -d "$db" -tAc "SELECT (SELECT count(*) FROM information_schema.tables
+            WHERE table_schema = 'public') || ' ' || (SELECT count(*) FROM django_migrations)"
+        done
+        dropdb -U postgres verify_restore
+      args:
+        executable: /bin/bash
+      register: verify_restore
+      changed_when: false
+
+    - name: Assert the restored database has every table and migration of the live one
+      ansible.builtin.assert:
+        that:
+          - verify_restore.stdout_lines | length == 2
+          - verify_restore.stdout_lines[0] == verify_restore.stdout_lines[1]
+          - (verify_restore.stdout_lines[0].split()[1] | int) > 0
+        fail_msg: "Live (tables migrations) {{ verify_restore.stdout_lines[0] | default('?') }}, restored {{ verify_restore.stdout_lines[1] | default('?') }}"
+        success_msg: "The backup restores: {{ verify_restore.stdout_lines[0] }} (tables, migrations)."
+
+    - name: Ask fail2ban for its jails
+      ansible.builtin.command: fail2ban-client status
+      register: verify_f2b
+      changed_when: false
+      failed_when: false
+
+    - name: Read fail2ban's journal when it does not answer  # noqa: command-instead-of-module
+      ansible.builtin.command: journalctl -u fail2ban --no-pager -n 30
+      register: verify_f2b_journal
+      changed_when: false
+      when: verify_f2b.rc != 0
+
+    - name: Assert fail2ban runs every jail the role configures
+      ansible.builtin.assert:
+        that:
+          - verify_f2b.rc == 0
+          - verify_f2b_jails | difference(verify_f2b_running) == []
+        fail_msg: >-
+          fail2ban: {{ verify_f2b.stdout | default('') }} {{ verify_f2b.stderr | default('') }}
+          {{ verify_f2b_journal.stdout | default('') }}
+      vars:
+        verify_f2b_jails: [ssh, ssh-ddos, nginx-http-auth, nginx-noscript, nginx-badbots, nginx-nohome, nginx-noproxy, nginx-urlscanners]
+        verify_f2b_running: "{{ (verify_f2b.stdout | regex_search('Jail list:\\s*(.*)', '\\1') | default([''], true) | first).split(', ') }}"
+
+    - name: Read what the URL-scanner jail watches and whom it never bans
+      ansible.builtin.command: "fail2ban-client get nginx-urlscanners {{ item }}"
+      loop: [logpath, ignoreip]
+      register: verify_f2b_jail
+      changed_when: false
+
+    - name: Assert it reads openresty's access log and never bans this host or the controller
+      ansible.builtin.assert:
+        that:
+          - "'/var/log/nginx/access.log' in verify_f2b_jail.results[0].stdout"
+          - "'127.0.0.1' in verify_f2b_jail.results[1].stdout"
+          - "'46.4.59.234' in verify_f2b_jail.results[1].stdout"
+        fail_msg: "{{ verify_f2b_jail.results | map(attribute='stdout') | list }}"
+
+    - name: Ask certbot for its version
+      ansible.builtin.command: certbot --version
+      register: verify_certbot
+      changed_when: false
+
+    - name: Stat the certificate renewal hook
+      ansible.builtin.stat:
+        path: /var/www/cron_letsencrypt.sh
+      register: verify_renew_hook
+
+    - name: Assert certbot runs and its renewal hook is in place
+      ansible.builtin.assert:
+        that:
+          - verify_certbot.rc == 0
+          - verify_renew_hook.stat.exists
+          - verify_renew_hook.stat.mode == '0750'

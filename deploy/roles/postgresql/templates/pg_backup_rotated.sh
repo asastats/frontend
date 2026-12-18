@@ -1,4 +1,6 @@
 #!/bin/bash
+# A failed pg_dump must fail its `| gzip` pipeline, or an empty backup counts as made.
+set -o pipefail
 
 ###########################
 ####### LOAD CONFIG #######

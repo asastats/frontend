@@ -7,7 +7,8 @@ file's path.
 
 from django.test import TestCase
 
-from api.client import BackendError, engine_request
+from api.client import BackendError, engine_request, pnl_state
+from core.helpers import check_pnl_state
 from widgets.inhouse.pnl.manifest import MANIFEST
 
 #: A bundle hash nothing has ever processed (the shape the engine expects).
@@ -152,3 +153,13 @@ class PnlOverridesTest(TestCase):
         with self.assertRaises(BackendError) as raised:
             _pnl("pnl:evaluate", "POST", "evaluate/", json={**EVALUATE, "overrides": bad})
         self.assertEqual(raised.exception.status_code, 400)
+
+
+class PnlStateTest(TestCase):
+    """The address page's P&L state call (website key, not a widget scope)."""
+
+    def test_integration_pnl_state_of_an_unknown_bundle_is_empty(self):
+        self.assertEqual(pnl_state(UNKNOWN_BUNDLE), {"state": None, "seen": False})
+
+    def test_integration_pnl_state_as_the_address_page_reads_it(self):
+        self.assertEqual(check_pnl_state(UNKNOWN_BUNDLE), {"state": None, "seen": False})
