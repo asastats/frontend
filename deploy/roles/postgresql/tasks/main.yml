@@ -8,7 +8,7 @@
 - name: Import PostgreSQL tuning tasks
   ansible.builtin.import_tasks: tuning.yml
 
-- name: Import PgBouncer configuration tasks
+- name: Import PgBouncer removal tasks
   ansible.builtin.import_tasks: pgbouncer.yml
 
 - name: Import PostgreSQL backup configuration tasks

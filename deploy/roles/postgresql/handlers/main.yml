@@ -4,9 +4,3 @@
   ansible.builtin.systemd:
     name: postgresql
     state: restarted
-
-- name: Restart pgbouncer
-  become: true
-  ansible.builtin.systemd:
-    name: pgbouncer
-    state: restarted

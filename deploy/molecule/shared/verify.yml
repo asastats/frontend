@@ -755,3 +755,20 @@
           - verify_certbot.rc == 0
           - verify_renew_hook.stat.exists
           - verify_renew_hook.stat.mode == '0750'
+
+    - name: Look for pgbouncer's package, configuration and port
+      ansible.builtin.shell: |
+        set -o pipefail
+        dpkg-query -W -f='${Status}' pgbouncer 2>/dev/null | grep -c "ok installed" || true
+        test -e /etc/pgbouncer && echo config || echo no-config
+        python3 -c "import socket; print(int(socket.socket().connect_ex(('127.0.0.1', 6432)) == 0))"
+      args:
+        executable: /bin/bash
+      register: verify_pgbouncer
+      changed_when: false
+
+    - name: Assert pgbouncer is gone
+      ansible.builtin.assert:
+        that:
+          - verify_pgbouncer.stdout_lines == ['0', 'no-config', '0']
+        fail_msg: "pgbouncer (installed, config, listeners on 6432): {{ verify_pgbouncer.stdout_lines }}"

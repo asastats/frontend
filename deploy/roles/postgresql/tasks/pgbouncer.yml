@@ -1,43 +1,16 @@
 ---
-- name: Make sure pgbouncer package is installed
+# pgbouncer was never used (both apps connect to 5432) and held the database password; docs/logbook.md (2026-12-18)
+- name: Remove pgbouncer and its configuration
   ansible.builtin.apt:
-    name:
-      - pgbouncer
-    state: present
+    name: pgbouncer
+    state: absent
+    purge: true
   become: true
   tags: [postgresql, pgbouncer]
 
-- name: Set pgbouncer users
-  ansible.builtin.lineinfile:
-    path: /etc/pgbouncer/userlist.txt
-    line: '"{{ hostvars["localhost"].env_vars.DATABASE_NAME }}" "{{ hostvars["localhost"].env_vars.DATABASE_NAME }}"'
-    state: present
+- name: Remove anything left in pgbouncer's configuration directory
+  ansible.builtin.file:
+    path: /etc/pgbouncer
+    state: absent
   become: true
-  tags: [postgresql, pgbouncer]
-
-- name: Tune pgbouncer
-  ansible.builtin.lineinfile:
-    path: /etc/pgbouncer/pgbouncer.ini
-    regexp: "{{ item.regex }}"
-    line: "{{ item.value }}"
-    backrefs: true
-    state: present
-  become: true
-  loop:
-    - regex: "^(;)?foodb ="
-      value: >-
-        {{ hostvars['localhost'].env_vars.DATABASE_NAME }}
-        = host=localhost port=5432
-        dbname={{ hostvars['localhost'].env_vars.DATABASE_NAME }}
-        user={{ hostvars['localhost'].env_vars.DATABASE_USER }}
-        password={{ hostvars['localhost'].env_vars.DATABASE_PASSWORD }}
-
-    - regex: "^(;)?admin_users = user2, someadmin, otheradmin"
-      value: >-
-        admin_users = postgres, {{ hostvars['localhost'].env_vars.ADMIN_USER }}
-
-    - regex: "^(;)?stats_users = stats, root"
-      value: >-
-        stats_users = {{ hostvars['localhost'].env_vars.WEBAPP_USER }}, root
-  notify: Restart pgbouncer
   tags: [postgresql, pgbouncer]

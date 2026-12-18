@@ -9920,3 +9920,14 @@ Nothing tested `/api/v2/pnl/<bundle>/state/` against a real engine: the other P&
 scoped key, and the address page calls `pnl_state` with the website's own key (`IsAuthenticated` on the engine). An
 unknown bundle must answer `{"state": None, "seen": False}`, directly and through `check_pnl_state`. Not run here
 (the integration tests start the engine outside the workspace).
+
+## deploy/roles/postgresql/tasks/pgbouncer.yml - pgbouncer removed (user, 2026-12-18)
+
+pgbouncer was installed, configured and running on the website's host but nothing used it: the website connects
+through `pg_service.conf` to 5432, the engine API's `DATABASE_PORT` is 5432, and nothing in either repository names
+6432. Its `userlist.txt` line gave the database name as user and password, so a connection through it would have
+failed anyway, while `pgbouncer.ini` held the real database password in plain text. The user decided to remove it.
+The tasks now purge the package and delete `/etc/pgbouncer` (the purge stops the service); the restart handler is
+gone. Molecule asserts the package, the directory and a listener on 6432 are all absent. The `^pgbouncer` line in
+`needrestart-asastats.conf` is left; it matches nothing now and is harmless. Once every host has been converged, the
+two removal tasks can be deleted too.
