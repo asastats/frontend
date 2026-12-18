@@ -9757,3 +9757,19 @@ The "Where to stake each asset" line and the staking endpoint's description list
 editing both and 15 translations. User: individual programs are not named there. The Features line now says "from Algorand
 dApps"; the API description says a pool elsewhere may be missing, since the list is not complete. Translations changed by
 hand, unreviewed.
+
+## deploy/roles/nginx/tasks/setup_openresty.yml: logrotate reopens openresty's logs (2026-12-18)
+
+`/etc/logrotate.d/nginx` (the distribution's, from nginx-common) ends with `invoke-rc.d nginx rotate`, which signals the
+pid in `/run/nginx.pid`. The role comments that `pid` line out of `nginx.conf`, so openresty keeps its pid in
+`/usr/local/openresty/nginx/logs/nginx.pid` and nginx.service is inactive: the signal went nowhere since the move to
+openresty. nginx kept writing to the renamed `access.log.1` and `error.log.1`; the fresh files stayed empty, and
+`notifempty` then skipped them, so `.1` grew until the next openresty reload or restart reopened the logs. Each `.N.gz`
+covered reload to reload, not a day, so "14 daily files" (the privacy page's "about two weeks") was not true either.
+Found 12-18 when the 500 check's download of `access.log` was empty (workspace `asastats_logs/benchmark/nginx-logs-2026-12-18.txt`:
+71 MB in `.1` since 12-16 00:00, no line lost).
+
+The task rewrites that one line to `systemctl kill --kill-whom=main --signal=USR1 openresty.service` (USR1 to the
+master = reopen logs; no pid file involved). The file is a dpkg conffile; unattended-upgrades keeps the local version.
+The handler sends the same signal once when the line changes, because otherwise the empty current files would never be
+rotated and postrotate would never run. Molecule `verify.yml` asserts the line.

@@ -93,6 +93,16 @@
   become: true
   tags: [nginx, openresty, nginx-configuration]
 
+# The distro rule signals /run/nginx.pid, which openresty never writes (logbook, 2026-12-18).
+- name: Make logrotate tell openresty, not nginx, to reopen its logs
+  ansible.builtin.replace:
+    path: /etc/logrotate.d/nginx
+    regexp: '^(\s*)invoke-rc\.d nginx rotate.*$'
+    replace: '\1systemctl kill --kill-whom=main --signal=USR1 openresty.service'
+  become: true
+  notify: Reopen openresty logs
+  tags: [nginx, openresty, nginx-configuration, logrotate]
+
 - name: Enable openresty at boot
   ansible.builtin.systemd:
     name: openresty

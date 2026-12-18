@@ -71,6 +71,19 @@
         fail_msg: "openresty is not enabled, or nginx is enabled too (they race for the ports at boot)"
         success_msg: "openresty is enabled and nginx is not"
 
+    - name: Read the nginx logrotate rule
+      ansible.builtin.slurp:
+        src: /etc/logrotate.d/nginx
+      register: verify_logrotate_nginx
+
+    - name: Assert logrotate signals openresty, not the distribution nginx
+      ansible.builtin.assert:
+        that:
+          - "'systemctl kill --kill-whom=main --signal=USR1 openresty.service' in (verify_logrotate_nginx.content | b64decode)"
+          - "'invoke-rc.d nginx rotate' not in (verify_logrotate_nginx.content | b64decode)"
+        fail_msg: "/etc/logrotate.d/nginx still signals nginx: openresty would keep writing to the rotated files"
+        success_msg: "logrotate reopens openresty's logs"
+
     - name: Assert the Gunicorn service is running and enabled
       ansible.builtin.assert:
         that:

@@ -5,3 +5,9 @@
     state: restarted
   become: true
   listen: Restart openresty
+
+- name: Reopen openresty logs
+  ansible.builtin.command: systemctl kill --kill-whom=main --signal=USR1 openresty.service
+  become: true
+  changed_when: true
+  listen: Reopen openresty logs
