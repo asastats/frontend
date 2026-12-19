@@ -493,6 +493,15 @@
   :show-inheritance:
 
 
+:mod:`core.management.commands.reportstodiscord` -- reader reports to Discord command
+-------------------------------------------------------------------------------------
+
+.. automodule:: core.management.commands.reportstodiscord
+  :members:
+  :undoc-members:
+  :show-inheritance:
+
+
 :mod:`core.management.commands.revoke_api_tokens` -- API token revocation command
 ----------------------------------------------------------------------------------
 

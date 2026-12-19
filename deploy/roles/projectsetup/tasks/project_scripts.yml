@@ -13,6 +13,7 @@
     - clearsessions
     - assetfeedbackpurge
     - syncholdings
+    - reportstodiscord
   become: true
   become_user: "{{ webapp_user }}"
   tags: [project-setup, create-scripts]
@@ -131,6 +132,16 @@
     name: "{{ project_name }} holdings sync"
     user: "{{ webapp_user }}"
     job: ": Holdings sync ; /usr/bin/nice -n 10 {{ site_path }}/scripts/syncholdings.sh > /dev/null"
+  become: true
+  tags: [project-setup, cronjobs]
+
+# Failures go to the journal (`journalctl -t reportstodiscord`): no mail leaves the server.
+- name: Create the cron job posting reader reports to Discord
+  ansible.builtin.cron:
+    minute: "*/10"
+    name: "{{ project_name }} reader reports to Discord"
+    user: "{{ webapp_user }}"
+    job: ": Reader reports to Discord ; {{ site_path }}/scripts/reportstodiscord.sh 2>&1 | logger -t reportstodiscord"
   become: true
   tags: [project-setup, cronjobs]
 

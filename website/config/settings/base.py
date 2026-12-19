@@ -497,6 +497,8 @@ SUBREDDIT_NAME = get_env_variable("SUBREDDIT_NAME", "asastats")
 ANDROID_APP = get_env_variable("ANDROID_APP", "com.asastats.app")
 IOS_APP = get_env_variable("IOS_APP", "asa-stats-mobile/id6443547246")
 MEDIUM_NAME = get_env_variable("MEDIUM_NAME", "@asastats")
+#: Channel for reader reports (`reportstodiscord`); a secret, off when empty.
+REPORTS_DISCORD_WEBHOOK_URL = get_env_variable("REPORTS_DISCORD_WEBHOOK_URL", "")
 DISCORD_INVITE = get_env_variable("DISCORD_INVITE", "Vjx7w7pAC7")
 GITHUB_ORGANIZATION = get_env_variable("GITHUB_ORGANIZATION", "asastats")
 

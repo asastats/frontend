@@ -167,12 +167,18 @@ Run these on the frontend host, from the ``website`` directory, with ``--setting
     - The first accepted report per asset that left an address, for entering in Rewards Suite by hand.
   * - ``assetfeedbackresolve <id> <status> --note "why"``
     - Sets ``accepted``, ``rejected``, ``duplicate`` or ``rewarded``, and clears the contact.
+  * - ``reportstodiscord``
+    - Posts new asset and translation reports to the Discord channel. Runs every 10 minutes; ``--test`` posts only a test.
   * - ``assetfeedbackpurge``
     - Clears contacts older than 12 months. Runs weekly.
 
 Read a contact from a manual export before resolving the report, because resolving clears it.
 
-New reports reach the webapp user's mailbox at 08:12 and 20:12, and repeat until they are resolved. The mail has no contact
+New reports, translation reports included, reach the private Discord channel within 10 minutes, each once. The message says
+whether a contact or an address was left, never what it is. The channel's webhook is ``REPORTS_DISCORD_WEBHOOK_URL`` in ``deploy/.env.production``; without it nothing is posted. Failures are in
+``journalctl -t reportstodiscord``, and the report is tried again.
+
+New reports also reach the webapp user's mailbox on the server at 08:12 and 20:12, and repeat until they are resolved. The mail has no contact
 column, so ``static/auth_privacy.html`` stays accurate about how long contacts are kept.
 
 A report needs details or a link. Anonymous readers get a captcha after 10 reports an hour, and signed-in readers are refused

@@ -670,6 +670,7 @@
           - "{{ site_path }}/scripts/clearsessions.sh"
           - "{{ site_path }}/scripts/assetfeedbackpurge.sh"
           - "{{ site_path }}/scripts/syncholdings.sh"
+          - "{{ site_path }}/scripts/reportstodiscord.sh"
           - "{{ site_path }}/scripts/assetfeedbackmailcron.sh"
           - "{{ site_path }}/scripts/translationreportsmailcron.sh"
           - "{{ site_path }}/scripts/deletedeactivatedcron.sh"

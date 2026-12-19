@@ -14,6 +14,7 @@ class TranslationReport(models.Model):
     page = models.CharField(max_length=500)
     note = models.TextField(max_length=1000)
     handled = models.BooleanField(default=False)
+    posted = models.BooleanField(default=False)
     created = models.DateTimeField(auto_now_add=True)
 
     class Meta:

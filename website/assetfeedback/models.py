@@ -43,6 +43,7 @@ class AssetFeedback(models.Model):
     source = models.CharField(max_length=8, choices=Source.choices, default=Source.WEB)
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.NEW)
     reviewer_note = models.TextField(blank=True)
+    posted = models.BooleanField(default=False)
     created = models.DateTimeField(auto_now_add=True, db_index=True)
 
     class Meta:

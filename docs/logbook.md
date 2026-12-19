@@ -10011,3 +10011,21 @@ the two logs if they are missing: without one fail2ban does not start, and SSH w
 It loaded the real `.env.production` files, so a test container ran the website with production's mail, social and API
 secrets. It now loads the same three files as `ci`; they hold every key the production settings and the roles need
 (compared by name). `default` still prefers a local `.env.testing`.
+
+## website/core/management/commands/reportstodiscord.py - reader reports to Discord (2026-12-19)
+
+The reports' cron mail never leaves the server (the host blocks it), so nobody saw new reports. User: post them to
+Discord. A cron job every 10 minutes posts asset and translation reports that are open and not yet `posted`.
+
+- **`posted` is set only after Discord took the message**, so an outage delays a report and loses none. The first run posts
+  every report still open.
+- **At most 10 per run**: anonymous readers can send reports, and Discord limits a webhook.
+- **No contact, address or username is posted**, only whether one was left. The website's privacy policy names Discord for
+  the rest. **Reports from the app are posted without their text**, because the app's own policy does not name Discord.
+- Readers' text is in a code block without backticks, mentions are off, link previews are off.
+- The webhook's URL is a secret (whoever has it can post), so errors name only the kind of failure.
+- The mail scripts stay: `backend/scripts/gunicorn_check.sh` runs `assetfeedbackmailcron.sh`.
+- Tried against a local stand-in, never against Discord. `--test` is for that.
+
+**Correction, same day.** The privacy policy does not name Discord and reports from the app are posted with their text.
+I had added a policy line because Discord stores the text; user: the policy need not say that we read bug reports.
