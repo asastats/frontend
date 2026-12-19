@@ -9986,3 +9986,28 @@ The check looked for `SHELL=/bin/bash` and failed on its first CI run: `ansible.
 Molecule's first real backup printed "find: .../postgresql/: No such file or directory": expired backups are looked for
 before `perform_backups` creates the folder. The backup was made all the same, and a server that has backups never
 shows it. The script now creates the folder first, so any output of this job means something again.
+
+## deploy/roles/hardening - the nginx jails never read a log (2026-12-19)
+
+Molecule's new check found it: "No file is currently monitored". Ubuntu 24.04's fail2ban sets `backend = systemd` in
+`jail.d/defaults-debian.conf` for every jail, and that backend ignores `logpath`. All six nginx jails ran and could never
+ban anybody; SSH was not affected (it is in the journal). They now have `backend = auto`.
+
+Working jails needed narrower filters. `nginx-noscript` looked for `.php`, `.pl`, ... anywhere in the line, and the user
+agent of Facebook's link-preview bot ends in `externalhit_uatext.php`; a reader coming from google.pl would match too.
+`noscript`, `nohome`, `noproxy` and `urlscanners` now match the requested path only.
+
+Measured on liveserver's access logs, 2026-10-29 to 2026-11-16 (2.9 million lines): about 459 bans of 120 minutes in 19
+days, 386 of them by `noscript`, whose matches were never answered 200. `action_mw` mails each ban. `maxretry = 2` is in
+effect one request over http, since the redirect to https is logged as well.
+
+`nginx-badbots` still cannot match: its pattern ends at the user agent, and the `timed` format has two more fields.
+
+Tried with Ubuntu's own fail2ban 1.0.2 package, unprivileged, old and new configuration side by side. The role creates
+the two logs if they are missing: without one fail2ban does not start, and SSH would lose its jail.
+
+## deploy/molecule/production/converge.yml - test values only (2026-12-19)
+
+It loaded the real `.env.production` files, so a test container ran the website with production's mail, social and API
+secrets. It now loads the same three files as `ci`; they hold every key the production settings and the roles need
+(compared by name). `default` still prefers a local `.env.testing`.

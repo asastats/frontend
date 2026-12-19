@@ -767,19 +767,40 @@
         verify_f2b_jails: [ssh, ssh-ddos, nginx-http-auth, nginx-noscript, nginx-badbots, nginx-nohome, nginx-noproxy, nginx-urlscanners]
         verify_f2b_running: "{{ (verify_f2b.stdout | regex_search('Jail list:\\s*(.*)', '\\1') | default([''], true) | first).split(', ') }}"
 
-    - name: Read what the URL-scanner jail watches and whom it never bans
-      ansible.builtin.command: "fail2ban-client get nginx-urlscanners {{ item }}"
-      loop: [logpath, ignoreip]
-      register: verify_f2b_jail
+    - name: Read which log each nginx jail watches
+      ansible.builtin.command: "fail2ban-client get {{ item.jail }} logpath"
+      loop:
+        - {jail: nginx-http-auth, log: /var/log/nginx/error.log}
+        - {jail: nginx-noscript, log: /var/log/nginx/access.log}
+        - {jail: nginx-badbots, log: /var/log/nginx/access.log}
+        - {jail: nginx-nohome, log: /var/log/nginx/access.log}
+        - {jail: nginx-noproxy, log: /var/log/nginx/access.log}
+        - {jail: nginx-urlscanners, log: /var/log/nginx/access.log}
+      loop_control:
+        label: "{{ item.jail }}"
+      register: verify_f2b_logs
       changed_when: false
+      failed_when: item.log not in verify_f2b_logs.stdout
 
-    - name: Assert it reads openresty's access log and never bans this host or the controller
-      ansible.builtin.assert:
-        that:
-          - "'/var/log/nginx/access.log' in verify_f2b_jail.results[0].stdout"
-          - "'127.0.0.1' in verify_f2b_jail.results[1].stdout"
-          - "'46.4.59.234' in verify_f2b_jail.results[1].stdout"
-        fail_msg: "{{ verify_f2b_jail.results | map(attribute='stdout') | list }}"
+    - name: Read whom the jails never ban
+      ansible.builtin.command: fail2ban-client get nginx-urlscanners ignoreip
+      register: verify_f2b_ignored
+      changed_when: false
+      failed_when: "'127.0.0.1' not in verify_f2b_ignored.stdout or '46.4.59.234' not in verify_f2b_ignored.stdout"
+
+    - name: Try the script filter on a scanner and on Facebook's preview bot
+      ansible.builtin.command:
+        argv: [fail2ban-regex, "{{ item.line }}", nginx-noscript]
+      loop:
+        - matched: 1
+          line: '203.0.113.1 - - [19/Dec/2026:12:00:00 +0000] "GET /wp-login.php HTTP/1.1" 404 5 "-" "Mozilla/5.0" 0.1 0.1'
+        - matched: 0
+          line: >-
+            203.0.113.2 - - [19/Dec/2026:12:00:00 +0000] "GET / HTTP/1.1" 200 5 "-"
+            "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)" 0.1 0.1
+      register: verify_f2b_filter
+      changed_when: false
+      failed_when: (item.matched ~ ' matched') not in verify_f2b_filter.stdout
 
     - name: Ask certbot for its version
       ansible.builtin.command: certbot --version

@@ -2,6 +2,7 @@
 
 [Definition]
 
-failregex = ^<HOST> -.*GET.*(\.php|\.asp|\.exe|\.pl|\.cgi|\.scgi)
+# The path only: the user agent of Facebook's preview bot contains ".php".
+failregex = ^<HOST> -.*"GET [^" ?]*\.(php|aspx?|exe|pl|cgi|scgi)(/|\?| )
 
 ignoreregex =

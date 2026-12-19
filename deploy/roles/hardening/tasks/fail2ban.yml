@@ -20,6 +20,19 @@
     - { src: nginx-nohome.jinja, dest: nginx-nohome }
     - { src: nginx-noproxy.jinja, dest: nginx-noproxy }
     - { src: nginx-urlscanners.jinja, dest: nginx-urlscanners }
+  notify: Restart fail2ban
+  tags: [fail2ban]
+
+# Without one of them fail2ban does not start at all, and SSH loses its jail too.
+- name: Make sure the logs the nginx jails read exist
+  ansible.builtin.file:
+    path: "/var/log/nginx/{{ item }}"
+    state: touch
+    access_time: preserve
+    modification_time: preserve
+    mode: "0640"  # what logrotate creates
+  become: true
+  loop: [access.log, error.log]
   tags: [fail2ban]
 
 - name: Copy Fail2Ban default config

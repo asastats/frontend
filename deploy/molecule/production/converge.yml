@@ -3,7 +3,7 @@
   import_playbook: "../shared/converge.yml"
   vars:
     env_files:
-      # first, so a real env file below overrides anything it also defines
+      # Test values only, as in ci: never the real .env.production (docs/logbook.md, 2026-12-19).
       - "{{ playbook_dir }}/../shared/.env.molecule"
-      - "{{ playbook_dir }}/../../.env.production"
-      - "{{ playbook_dir }}/../../../website/.env.production"
+      - "{{ playbook_dir }}/../../.env-example"
+      - "{{ playbook_dir }}/../../../website/.env.example"
