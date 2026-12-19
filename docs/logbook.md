@@ -10029,3 +10029,10 @@ Discord. A cron job every 10 minutes posts asset and translation reports that ar
 
 **Correction, same day.** The privacy policy does not name Discord and reports from the app are posted with their text.
 I had added a policy line because Discord stores the text; user: the policy need not say that we read bug reports.
+
+## website/static/site.webmanifest, website/config/urls.py ROOT_ASSETS, deploy nginx favicon.conf - names and the 512px icon (2026-12-19)
+
+`name` and `short_name` were empty, so an installed web app had no name from the manifest. The manifest also listed
+`/android-chrome-512x512.png`, which neither nginx nor `ROOT_ASSETS` knew: on the live site it fell through to the
+bundle-name catch-all and answered 302 to an HTML page. Found while looking at a cropped Firefox new-tab tile, which is a
+separate matter (the tile showed the wide logo, which no icon link names). The 256px entries stay, though no such file exists.

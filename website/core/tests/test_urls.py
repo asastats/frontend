@@ -1,6 +1,8 @@
 """Testing module for core app synchronous url dispatcher module."""
 
+import json
 import re
+from pathlib import Path
 
 from django.conf import settings
 from django.contrib.messages import get_messages
@@ -455,6 +457,23 @@ class RootAssetUrlTest(TestCase):
         assert "site.webmanifest" in response["Location"]
         assert response["Location"] != "/site.webmanifest"
         assert list(get_messages(response.wsgi_request)) == []
+
+    def test_the_manifest_is_named_and_its_icons_are_served(self):
+        """Every icon exists, and both Django and nginx answer for it."""
+        root = Path(__file__).resolve().parents[3]
+        static_dir = root / "website/static"
+        conf = (root / "deploy/roles/nginx/templates/favicon.conf").read_text()
+        manifest = json.loads((static_dir / "site.webmanifest").read_text())
+
+        assert manifest["name"] == manifest["short_name"] == "ASA Stats"
+        assert manifest["icons"]
+        for icon in manifest["icons"]:
+            name = icon["src"].lstrip("/")
+            with self.subTest(icon=name):
+                assert (static_dir / name).is_file()
+                assert name in ROOT_ASSETS
+                assert f"location = /{name} {{" in conf
+                assert f"/static/{name};" in conf
 
     def test_a_real_bundle_name_still_reaches_the_catch_all(self):
         """The new pattern is anchored, so it must not shadow ordinary names."""

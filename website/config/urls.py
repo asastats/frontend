@@ -66,6 +66,7 @@ ROOT_ASSETS = (
     "mstile-150x150.png",
     "android-chrome-192x192.png",
     "android-chrome-256x256.png",
+    "android-chrome-512x512.png",
 )
 
 handler500 = "core.views.custom_server_error"
