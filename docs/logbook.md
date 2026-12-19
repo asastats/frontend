@@ -9931,3 +9931,23 @@ The tasks now purge the package and delete `/etc/pgbouncer` (the purge stops the
 gone. Molecule asserts the package, the directory and a listener on 6432 are all absent. The `^pgbouncer` line in
 `needrestart-asastats.conf` is left; it matches nothing now and is harmless. Once every host has been converged, the
 two removal tasks can be deleted too.
+
+## deploy/molecule/shared/converge.yml, verify.yml - Daphne runs in Molecule (2026-12-19)
+
+The first CI run of the 2026-12-18 checks failed at "Learn what the live poll answers": 502 from openresty. The shared
+converge listed every role of `site_playbook.yml` except `websockets`, so no scenario had ever installed supervisor or
+Daphne, and the nginx upstream had no sockets. Nothing was wrong on the servers. The role is in the list now, in the
+playbook's order; a role added to the playbook must be added there too.
+
+Corrected in the check at the same time:
+
+- The poll's answer is asserted after all: 302. An anonymous reader is sent to `/accounts/login/` by the widget's
+  access gate, before Redis or the engine is asked. The old status list lacked 302, and both `uri` and the Python loop
+  followed it to the login page, which gunicorn serves. Now neither follows redirects.
+- All workers must be RUNNING first, since nginx hides a dead one by asking the next. `supervisorctl status` exits 0
+  for STARTING too (seen), so the states are read, not the exit code.
+- If Daphne does not answer, the failure shows the workers' states and the end of `asgi.log`.
+
+Tried on this computer without nginx: the rendered supervisor conf (no user switch), the rendered `asgir` and the
+check's own loop against a stand-in that tries the next socket on an error. 337 polls across the four restarts, all 302.
+Polling from the moment supervisord started gave 29 502s, the seconds before the first worker binds its socket.

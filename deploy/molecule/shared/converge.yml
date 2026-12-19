@@ -114,7 +114,7 @@
     - createuser
 
 # ──────────────────────────────────────────────
-# PLAY 3: Provision roles
+# PLAY 3: Provision roles (the same list, in the same order, as site_playbook.yml)
 # ──────────────────────────────────────────────
 - name: Provisioning of the portfolio tracker website
   hosts: all:!localhost
@@ -125,5 +125,6 @@
     - postgresql
     - projectsetup
     - gunicorn
+    - websockets
     - nginx
     - hardening

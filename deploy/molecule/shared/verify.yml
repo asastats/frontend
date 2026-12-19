@@ -510,23 +510,65 @@
       vars:
         verify_codes: "{{ verify_restart_codes.stdout.split() }}"
 
+    # Every worker, not just one answer: nginx hides a dead worker by asking the next.
+    # Read the states: `status` exits 0 for STARTING and BACKOFF too.
+    - name: Wait until supervisor runs every Daphne worker  # noqa: command-instead-of-module
+      ansible.builtin.command: supervisorctl -c /etc/supervisor/supervisord.conf status asgi:*
+      register: verify_daphne_status
+      until: &verify_daphne_runs >-
+        verify_daphne_status.stdout_lines | default([]) | length > 0 and
+        verify_daphne_status.stdout_lines | reject('search', ' RUNNING ') | list | length == 0
+      retries: 15
+      delay: 2
+      changed_when: false
+      failed_when: false
+
+    # An anonymous poll is Daphne's own redirect to the login page. Never follow it:
+    # the login page is gunicorn's. docs/logbook.md (2026-12-19)
     - name: Learn what the live poll answers before the Daphne restart
       ansible.builtin.uri:
         url: "http://localhost/widgets/liverefresh/{{ verify_live_address }}"
-        status_code: [200, 204, 400, 403, 404]
+        follow_redirects: none
       vars:
         verify_live_address: 2EVGZ4BGOSL3J64UYDE2BUGTNTBZZZLI54VUQQNZZLYCDODLY33UGXNSIU
       register: verify_live_baseline
+      until: verify_live_baseline.status == 302
+      retries: 10
+      delay: 2
+      failed_when: false
+
+    - name: Read Daphne's log when it does not answer
+      ansible.builtin.command: "tail -n 40 {{ site_path }}/logs/asgi.log"
+      register: verify_daphne_log
+      changed_when: false
+      failed_when: false
+      when: verify_live_baseline.status != 302 or verify_daphne_status.stdout is not search(' RUNNING ')
+            or verify_daphne_status.stdout is search('STARTING|BACKOFF|FATAL|EXITED|STOPPED')
+
+    - name: Assert Daphne runs and answers the live poll
+      ansible.builtin.assert:
+        that:
+          - *verify_daphne_runs
+          - verify_live_baseline.status == 302
+        fail_msg: >-
+          The live poll answered {{ verify_live_baseline.status }}, not 302. Workers:
+          {{ verify_daphne_status.stdout }} {{ verify_daphne_status.stderr }}.
+          asgi.log: {{ verify_daphne_log.stdout | default('') }}
+        success_msg: "Every Daphne worker runs and the live poll reaches them."
 
     - name: Poll the ASGI upstream throughout asgir
       ansible.builtin.shell: |
         set -e
         python3 - "{{ verify_codes }}" "{{ verify_url }}" <<'PY' &
         import sys, time, urllib.error, urllib.request
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, *args):
+                return None
+        opener = urllib.request.build_opener(NoRedirect)
         codes, end = [], time.time() + 40
         while time.time() < end:
             try:
-                codes.append(urllib.request.urlopen(sys.argv[2], timeout=15).status)
+                codes.append(opener.open(sys.argv[2], timeout=15).status)
             except urllib.error.HTTPError as error:
                 codes.append(error.code)
             except OSError:
