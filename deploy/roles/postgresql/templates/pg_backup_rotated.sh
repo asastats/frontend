@@ -126,6 +126,9 @@ function perform_backups()
 	# echo -e "\nAll database backups complete!"
 }
 
+# The first run on a new host: the `find`s below need the folder.
+mkdir -p "$BACKUP_DIR" || exit 1
+
 # MONTHLY BACKUPS
 
 DAY_OF_MONTH=`date +%d`

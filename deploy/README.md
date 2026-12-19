@@ -53,6 +53,9 @@ ansible-playbook site_playbook.yml --limit testing
 `--limit testing|production` selects both the host group and the matching
 `.env.<environment>` file.
 
+The run stops before changing anything if Redis refuses `REDIS_PASSWORD`, or if a setting the server has would
+disappear (`tasks/env_check.yml`). `--tags env-check` runs only that check.
+
 ## Test locally
 
 ```bash

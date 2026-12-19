@@ -9951,3 +9951,38 @@ Corrected in the check at the same time:
 Tried on this computer without nginx: the rendered supervisor conf (no user switch), the rendered `asgir` and the
 check's own loop against a stand-in that tries the next socket on an error. 337 polls across the four restarts, all 302.
 Polling from the moment supervisord started gave 29 502s, the seconds before the first worker binds its socket.
+
+## deploy/tasks/env_check.yml - stop before writing a bad .env (2026-12-19)
+
+Two faults of one day's deploys. An old `deploy/.env.production` on the deploying computer put a Redis password into the
+website's `.env` that Redis 6380 refuses: every cached page answered 500. On 2026-11-25 a deploy had dropped the `DAO_*`
+settings. Now `tasks/env_check.yml`, in `pre_tasks` and so before any role, stops the run if
+
+- a Redis listening on this host refuses `REDIS_PASSWORD` (WRONGPASS or NOAUTH; a closed port or a Redis without a
+  password passes, so a new host does). Before the roles, because the `redis` role writes `requirepass` from the same
+  value: a full run with a wrong password would have locked the other application out of the shared 6380 instead.
+- a setting with a value in the server's `.env` would be missing or empty in the new one. The new file is the role's
+  own template rendered on the controller, with the key lists read from the task in `environment.yml` (they stay there:
+  `backend/scripts/check_envs.sh` reads them from it too).
+
+Names only, never values. On purpose: `-e allow_redis_password_change=true`, `-e allow_dropped_settings=true`. Runs with
+the tags that write either (`--tags env-check` alone only checks). Every Molecule converge imports it, which covers the
+passing side (new host, second run). The refusals were tried on this computer with real ansible and scratch Redis
+servers: wrong, missing and quoted passwords, dropped and emptied settings, both overrides, `--check`.
+
+## website/scripts/deploy_check.py - voting (2026-12-19)
+
+`/dao/` answers 200 with voting off, so the check passed while `/dao/session/1/` was a 404 (the `votingdapp` submodule
+had gone back to a version without a mainnet app). It now fails on `id-dao-unavailable`, and opens the newest session
+linked from `/dao/`. No session linked is a failure too.
+
+## deploy/molecule/shared/verify.yml - SHELL in the web user's crontab (2026-12-19)
+
+The check looked for `SHELL=/bin/bash` and failed on its first CI run: `ansible.builtin.cron` with `env: true` writes
+`SHELL="/bin/bash"`, and cron drops the quotes. The role was right. The check now takes both forms.
+
+## deploy/roles/postgresql/templates/pg_backup_rotated.sh - first run on a new host (2026-12-19)
+
+Molecule's first real backup printed "find: .../postgresql/: No such file or directory": expired backups are looked for
+before `perform_backups` creates the folder. The backup was made all the same, and a server that has backups never
+shows it. The script now creates the folder first, so any output of this job means something again.

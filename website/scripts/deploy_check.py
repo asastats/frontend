@@ -6,6 +6,7 @@ the API's answers. What each check is for: docs/logbook.md.
 
 import http.client
 import json
+import re
 import sys
 import time
 from urllib.parse import urlsplit
@@ -112,6 +113,31 @@ def pages():
             # a page cut short has no closing tag, and its scripts are dead
             lambda status, headers, body, text=text: (
                 status == 200 and text in body and b"</html>" in body[-200:].lower()
+            ),
+        )
+
+
+def voting():
+    """Voting is on, and its newest session opens."""
+    body = answer(
+        "GET",
+        f"{SITE}/dao/",
+        "voting available",
+        # the page itself answers 200 with voting off
+        lambda status, headers, body: (
+            status == 200 and b"id-dao-unavailable" not in body
+        ),
+    )
+    sessions = [int(found) for found in re.findall(rb"/dao/session/(\d+)/", body or b"")]
+    check("voting sessions listed", sessions, "no link to a session on /dao/")
+    if sessions:
+        path = f"/dao/session/{max(sessions)}/"
+        answer(
+            "GET",
+            SITE + path,
+            f"page {path}",
+            lambda status, headers, body: (
+                status == 200 and b"</html>" in body[-200:].lower()
             ),
         )
 
@@ -230,7 +256,7 @@ def engine():
 
 
 if __name__ == "__main__":
-    for part in (pages, api, refusals, engine):
+    for part in (pages, voting, api, refusals, engine):
         print(f"\n{part.__doc__}")
         part()
     print(f"\n{len(failures)} failed" if failures else "\nAll is well")

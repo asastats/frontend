@@ -119,6 +119,12 @@
 - name: Provisioning of the portfolio tracker website
   hosts: all:!localhost
   gather_facts: true
+  pre_tasks:
+    - name: Check the settings about to be written
+      ansible.builtin.import_tasks: ../../tasks/env_check.yml
+      vars:
+        env_check_role_dir: "{{ playbook_dir }}/../../roles/projectsetup"
+      tags: [env-check, repository, update-project-code, redis-web-cache]
   roles:
     - setuphost
     - redis

@@ -694,7 +694,7 @@
           - "'pg_backup_rotated.sh' in verify_crontabs.results[1].stdout"
           - "'pg_backup_rotated.sh' not in verify_crontabs.results[0].stdout"
           - "'syncholdings.sh' in verify_crontabs.results[0].stdout"
-          - "'SHELL=/bin/bash' in verify_crontabs.results[0].stdout"
+          - verify_crontabs.results[0].stdout is search('(?m)^SHELL="?/bin/bash"?$')
 
     - name: Make a database backup the way the hourly cron does
       ansible.builtin.command: "{{ database_backup_folder }}pg_backup_rotated.sh"

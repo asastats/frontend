@@ -90,6 +90,12 @@
   hosts: all
   vars:
     ansible_user: "{{ hostvars['localhost'].env_vars.ADMIN_USER }}"
+  pre_tasks:
+    - name: Check the settings about to be written
+      ansible.builtin.import_tasks: tasks/env_check.yml
+      vars:
+        env_check_role_dir: "{{ playbook_dir }}/roles/projectsetup"
+      tags: [env-check, repository, update-project-code, redis-web-cache]
   roles:
     - role: setuphost
     - role: redis

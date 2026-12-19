@@ -1,0 +1,62 @@
+---
+# Stops before any role runs: the .env about to be written must log in to the running Redis
+# and must not drop a setting the server has. docs/logbook.md#deploytasksenv_checkyml
+# Needs `env_check_role_dir`, the projectsetup role's directory. Prints names only.
+- name: Read the settings this server has now
+  ansible.builtin.slurp:
+    src: "{{ site_path }}/source/{{ app_name }}/.env"
+  become: true
+  register: env_check_current
+  failed_when: false
+  no_log: true
+
+# A port nobody listens on (a new host) and a Redis without a password both pass.
+- name: Try the deploy's Redis password on every Redis running here
+  ansible.builtin.command:
+    argv: [redis-cli, -h, 127.0.0.1, -p, "{{ item }}", ping]
+  environment:
+    # the quotes of a quoted .env value are not part of it
+    REDISCLI_AUTH: >-
+      {{ hostvars['localhost'].env_vars.REDIS_PASSWORD | default('')
+         | regex_replace('^"(.*)"$', '\1') | regex_replace("^'(.*)'$", '\1') }}
+  loop: "{{ [redis_port | int] }}"
+  register: env_check_redis
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  no_log: true
+
+- name: Assert Redis accepts the password
+  ansible.builtin.assert:
+    that:
+      - allow_redis_password_change | default(false) | bool or env_check_refused | length == 0
+    fail_msg: >-
+      The Redis on port {{ env_check_refused | join(', ') }} refuses REDIS_PASSWORD of this deploy's env files.
+      Nothing was changed. Most likely deploy/.env.<environment> on this computer is an old copy: the website and
+      the engine share one password. To change the password on purpose: -e allow_redis_password_change=true
+    quiet: true
+  vars:
+    env_check_refused: >-
+      {{ env_check_redis.results | selectattr('stdout', 'defined')
+         | selectattr('stdout', 'search', 'WRONGPASS|NOAUTH|invalid password') | map(attribute='item') | list }}
+
+- name: Assert no setting the server has would disappear
+  ansible.builtin.assert:
+    that:
+      - allow_dropped_settings | default(false) | bool or env_check_dropped | length == 0
+    fail_msg: >-
+      The server's .env has settings this deploy would remove or empty: {{ env_check_dropped | join(', ') }}.
+      Nothing was changed. Put them in deploy/.env.<environment> (and, if new, in the key list of
+      roles/projectsetup/tasks/environment.yml). To drop them on purpose: -e allow_dropped_settings=true
+    quiet: true
+  vars:
+    env_check_task: >-
+      {{ lookup('file', env_check_role_dir ~ '/tasks/environment.yml') | from_yaml
+         | selectattr('name', 'equalto', "Create app's environment file") | first }}
+    env_var_keys: "{{ env_check_task.vars.env_var_keys }}"
+    # names with a value
+    env_check_names: '(?m)^([A-Za-z_][A-Za-z0-9_]*)=[ \t]*["'']?[^"''\s]'
+    env_check_dropped: >-
+      {{ env_check_current.content | default('') | b64decode | regex_findall(env_check_names)
+         | difference(lookup('template', env_check_role_dir ~ '/templates/environment_file')
+                      | regex_findall(env_check_names)) | sort }}
