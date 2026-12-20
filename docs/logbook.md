@@ -10036,3 +10036,10 @@ I had added a policy line because Discord stores the text; user: the policy need
 `/android-chrome-512x512.png`, which neither nginx nor `ROOT_ASSETS` knew: on the live site it fell through to the
 bundle-name catch-all and answered 302 to an HTML page. Found while looking at a cropped Firefox new-tab tile, which is a
 separate matter (the tile showed the wide logo, which no icon link names). The 256px entries stay, though no such file exists.
+
+## deploy/roles/projectsetup - cron scripts pass on their exit code (2026-12-20)
+
+`site-watch` (backend, role backupalert) now tells Discord when a crontab job exits with an error. Three jobs could not fail:
+`managementcommandoutputcron.sh` (deleted accounts, public bundles) ended with `exit 0` whatever happened, `translationreportsmailcron.sh`
+with an `if`, and the reader reports are piped into `logger`, whose exit code won. The first two now return the command's code, the
+third has `set -o pipefail` (the crontab's SHELL is bash). Output and mail are as before.

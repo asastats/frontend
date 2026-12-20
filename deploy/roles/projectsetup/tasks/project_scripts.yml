@@ -141,7 +141,7 @@
     minute: "*/10"
     name: "{{ project_name }} reader reports to Discord"
     user: "{{ webapp_user }}"
-    job: ": Reader reports to Discord ; {{ site_path }}/scripts/reportstodiscord.sh 2>&1 | logger -t reportstodiscord"
+    job: ": Reader reports to Discord ; set -o pipefail ; {{ site_path }}/scripts/reportstodiscord.sh 2>&1 | logger -t reportstodiscord"
   become: true
   tags: [project-setup, cronjobs]
 
