@@ -198,6 +198,14 @@
           api.asastats.com server block would not be picked up.
         success_msg: "nginx.conf includes the sites-enabled drop-in directory."
 
+    - name: Assert only TLS 1.2 and 1.3 are on at http level
+      ansible.builtin.assert:
+        that:
+          - "'ssl_protocols TLSv1.2 TLSv1.3;' in (verify_nginx_conf.content | b64decode)"
+          - "'TLSv1.1' not in (verify_nginx_conf.content | b64decode)"
+        fail_msg: "nginx.conf still allows TLS 1.0 or 1.1, or a second ssl_protocols line adds them back."
+        success_msg: "nginx.conf allows TLS 1.2 and 1.3 only."
+
     - name: Dump the effective nginx configuration
       ansible.builtin.command: /usr/local/openresty/nginx/sbin/nginx -T -c /etc/nginx/nginx.conf
       register: verify_nginx_dump

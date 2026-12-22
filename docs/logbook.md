@@ -10081,3 +10081,17 @@ gunicorn: 12 requests at once gave 6 answers from the application and 6 refusals
 
 nginx served the template file itself, so crawlers read `Sitemap: {{ WEBSITE_URL }}/sitemap.xml`. Without the location the
 request reaches Django's `index_file` view, which renders it as text/plain and was there all along.
+
+## deploy/roles/nginx - TLS 1.2 and 1.3 (2026-12-22)
+
+`ssl.conf` allowed TLS 1.0, 1.1 and 1.2 and had no 1.3. Every browser that runs the site's scripts knows 1.2; 1.3 saves one
+round trip on each new connection. The curve was secp384r1 alone, the slowest of the common ones for the server; X25519 comes
+first now. The ciphers are the six of Mozilla's "intermediate" list.
+
+**The versions stand in two places on purpose.** The default server on :443 answers first, before the host name is known, so its
+version list decides for every site. It takes the http-level line, which the distribution ships in `nginx.conf` with TLS 1.0 in
+it. `setup_nginx.yml` edits that line. A file in `conf.d` with its own `ssl_protocols` does not replace it: nginx refused to
+start on the duplicate.
+
+`ssl_stapling` and the `resolver` it needed are gone. Let's Encrypt closed its OCSP service in 2025 and its certificates name no
+responder, so nginx only logged "ssl_stapling ignored" at every start. Nothing else used the resolver.

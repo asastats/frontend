@@ -63,6 +63,18 @@
   become: true
   tags: [nginx-conf]
 
+# Edits the distribution's own line: a second one adds to it, and TLS 1.0 stays on.
+- name: Set the TLS versions at http level
+  ansible.builtin.lineinfile:
+    path: /etc/nginx/nginx.conf
+    regexp: '^\s*ssl_protocols\s'
+    insertafter: '^http \{'
+    line: "        ssl_protocols TLSv1.2 TLSv1.3;"
+    state: present
+  become: true
+  notify: Restart openresty
+  tags: [nginx-conf]
+
 - name: Add woff2 to nginx mime.types
   ansible.builtin.lineinfile:
     path: /etc/nginx/mime.types
