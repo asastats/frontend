@@ -10069,3 +10069,10 @@ unencrypted unless it knew the site's HSTS. The three `*_COOKIE_SECURE` settings
 
 `SECURE_PROXY_SSL_HEADER` stays unset on purpose. With it `request.is_secure()` becomes true, and Django then refuses a POST
 that carries neither `Origin` nor `Referer`; whether every client of ours sends one was not checked.
+
+## deploy/roles/nginx/templates/site_server_block.conf - the API token address limited in nginx (2026-12-22)
+
+`/api/v2/token/` and `/api/v2/token/refresh/` take the login page's zone: 4 a minute per address after a burst of 5. Django has
+its own limits (`website/api/tokens.py`), but a refusal there still holds a worker for a moment; nginx refuses before one is
+used. 429 and not 503, so `error_page 503` never answers an API client with HTML. Tested with nginx 1.22 and a stand-in for
+gunicorn: 12 requests at once gave 6 answers from the application and 6 refusals.

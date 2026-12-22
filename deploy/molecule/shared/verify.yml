@@ -293,6 +293,21 @@
           /verify/, /wallets/), which sends a session cookie and no Authorization header.
         success_msg: "The unauthenticated-API throttle is scoped to address-shaped paths."
 
+    - name: Extract the API token location block
+      ansible.builtin.set_fact:
+        verify_token_block: >-
+          {{ verify_nginx_dump.stdout
+             | regex_search('location /api/v2/token/[^}]*}')
+             | default('', true) }}
+
+    - name: Assert password guesses at the API token address are limited
+      ansible.builtin.assert:
+        that:
+          - "'limit_req zone=login' in verify_token_block"
+          - "'limit_req_status 429' in verify_token_block"
+        fail_msg: "/api/v2/token/ has no rate limit, so passwords can be guessed there without one."
+        success_msg: "The API token address is limited like the login page."
+
     # Address-page limit reaches the location that serves /<address>
     # see docs/logbook.md#deploymoleculesharedverifyyml
     - name: Assert zone=main is keyed on address-shaped paths
