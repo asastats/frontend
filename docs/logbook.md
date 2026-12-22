@@ -10044,6 +10044,24 @@ separate matter (the tile showed the wide logo, which no icon link names). The 2
 with an `if`, and the reader reports are piped into `logger`, whose exit code won. The first two now return the command's code, the
 third has `set -o pipefail` (the crontab's SHELL is bash). Output and mail are as before.
 
+## website/api/tokens.py, api/urls.py, config/settings/base.py - password guesses limited, revocation reaches refresh tokens (2026-12-22)
+
+`POST /api/v2/token/` had no limit anywhere: 500 wrong passwords got 500 answers, and the right one then got a token. Each
+guess costs a password hash, about 0.57 s of CPU here, so guessing could also keep the workers busy. Measured on a local copy.
+liveserver's logs of 2026-10-29 to 2026-11-16 hold 17 requests to it from 13 addresses, none of them successful.
+
+- **10 a minute per address, for both token endpoints.** The address is `X-Real-IP`, as in `api/vestige.py`.
+- **20 an hour per username, from all addresses together**, successful requests included. The price is that somebody can keep an
+  account from getting tokens with its password for an hour; signing in and tokens already issued are not affected. The name is
+  hashed in the cache key, because it is personal and may hold characters a key can't.
+- **A refresh token is checked against `Profile.api_tokens_valid_from`.** `revoke_api_tokens` stopped access tokens only: an old
+  refresh token (730 days) still gave a new access token, whose `iat` was after the cutoff. simplejwt's own refresh also
+  answered 500 for a deleted account; it is a 401 now.
+- **`NUM_PROXIES = 1`.** DRF otherwise identifies an anonymous caller by the whole `X-Forwarded-For`, and nginx appends to what
+  the client sent, so a different made-up value each time was a new caller each time: 20 of 20 requests passed the wallet
+  sign-in's limit of 5 a minute. It covers every throttle that uses `get_ident`: `walletauth-login`, the app's sign-in and the
+  anonymous part of the consensus panel. A second proxy in front of nginx would need 2.
+
 ## website/core/urls.py, website/templates/base.html - dates past 2026 (2026-12-22)
 
 The address pattern of the monthly transparency reports ended at 2026. From the first 2027 report on, `/sitemap.xml` would have
@@ -10137,6 +10155,16 @@ colour vision 21.1 and 22.0. With the old colours Staked and DeFi differed by 2.
 The historic page (`consolidated.js`) still draws
 the old colours.
 
+## website/static/css/input.css - charts on a phone, one at a time (2026-12-22)
+
+On a phone the five charts stood under each other, each with a one-column legend, and the first asset began at 2,870 px, four
+screens down. They are swiped sideways now, with the next one peeking in as the hint, and the legends have two columns. The
+first asset begins at 1,360 px. The overview pie comes first through `order`, because the bar chart is half as tall.
+
+From 640 px up nothing moves except the canvas: its flex basis is 0, since the `width="500"` attribute took the legend's room
+and long asset names were cut to nothing. The conditions of `test_charts_stack_their_legend_on_a_narrow_screen` and
+`test_charts_never_overflow_their_column` were measured in headless Firefox at 450, 768 and 1400 px and hold.
+
 ## website/templates/account/base_auth.html - the button stands under its fields (2026-12-22)
 
 "Log in" and "Sign up" stood under the five provider buttons, the divider and the "Forgot your password?" links: at 989 px on a
@@ -10173,20 +10201,12 @@ a context, because "Subscribe" and "Start" need other words elsewhere.
 The nine new texts were added by hand to the 15 `django.po`, without makemessages, and compiled with `msgfmt --check`; the same
 command rebuilds the previous `.mo` files byte for byte. Unreviewed by native speakers.
 
-## website/api/tokens.py, api/urls.py, config/settings/base.py - password guesses limited, revocation reaches refresh tokens (2026-12-22)
+## website/static/css/input.css - charts on a phone, one at a time (2026-12-22)
 
-`POST /api/v2/token/` had no limit anywhere: 500 wrong passwords got 500 answers, and the right one then got a token. Each
-guess costs a password hash, about 0.57 s of CPU here, so guessing could also keep the workers busy. Measured on a local copy.
-liveserver's logs of 2026-10-29 to 2026-11-16 hold 17 requests to it from 13 addresses, none of them successful.
+On a phone the five charts stood under each other, each with a one-column legend, and the first asset began at 2,870 px, four
+screens down. They are swiped sideways now, with the next one peeking in as the hint, and the legends have two columns. The
+first asset begins at 1,360 px. The overview pie comes first through `order`, because the bar chart is half as tall.
 
-- **10 a minute per address, for both token endpoints.** The address is `X-Real-IP`, as in `api/vestige.py`.
-- **20 an hour per username, from all addresses together**, successful requests included. The price is that somebody can keep an
-  account from getting tokens with its password for an hour; signing in and tokens already issued are not affected. The name is
-  hashed in the cache key, because it is personal and may hold characters a key can't.
-- **A refresh token is checked against `Profile.api_tokens_valid_from`.** `revoke_api_tokens` stopped access tokens only: an old
-  refresh token (730 days) still gave a new access token, whose `iat` was after the cutoff. simplejwt's own refresh also
-  answered 500 for a deleted account; it is a 401 now.
-- **`NUM_PROXIES = 1`.** DRF otherwise identifies an anonymous caller by the whole `X-Forwarded-For`, and nginx appends to what
-  the client sent, so a different made-up value each time was a new caller each time: 20 of 20 requests passed the wallet
-  sign-in's limit of 5 a minute. It covers every throttle that uses `get_ident`: `walletauth-login`, the app's sign-in and the
-  anonymous part of the consensus panel. A second proxy in front of nginx would need 2.
+From 640 px up nothing moves except the canvas: its flex basis is 0, since the `width="500"` attribute took the legend's room
+and long asset names were cut to nothing. The conditions of `test_charts_stack_their_legend_on_a_narrow_screen` and
+`test_charts_never_overflow_their_column` were measured in headless Firefox at 450, 768 and 1400 px and hold.
