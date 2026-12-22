@@ -415,6 +415,10 @@ msgstr "Tidak ada staker yang ditemukan."
 msgid "No holders found."
 msgstr "Tidak ada pemegang yang ditemukan."
 
+#: static/js/index.js:118
+msgid "Enter up to five Algorand addresses"
+msgstr "Masukkan hingga lima alamat Algorand"
+
 #: static/js/index.js:227
 #, javascript-format
 msgid "Bundle of %s"

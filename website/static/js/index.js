@@ -114,7 +114,8 @@ function setProgress(event) {
  *
  */
 function createTextarea(value) {
-  return $('<textarea id="id_addresses" name="addresses" class="textarea w-full [field-sizing:content]" rows="3" autofocus="autofocus" placeholder="Enter up to five Algorand addresses"></textarea>').val(value);
+  return $('<textarea id="id_addresses" name="addresses" class="textarea w-full [field-sizing:content]" rows="3" autofocus="autofocus"></textarea>')
+    .attr('placeholder', gettext('Enter up to five Algorand addresses')).val(value);
 }
 
 /**

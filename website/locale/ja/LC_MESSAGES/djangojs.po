@@ -418,6 +418,10 @@ msgstr "ステーカーが見つかりません。"
 msgid "No holders found."
 msgstr "保有者が見つかりません。"
 
+#: static/js/index.js:118
+msgid "Enter up to five Algorand addresses"
+msgstr "最大 5 つの Algorand アドレスを入力"
+
 #: static/js/index.js:227
 #, javascript-format
 msgid "Bundle of %s"

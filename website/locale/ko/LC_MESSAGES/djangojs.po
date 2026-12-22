@@ -410,6 +410,10 @@ msgstr "스테이커를 찾지 못했어요."
 msgid "No holders found."
 msgstr "보유자를 찾지 못했어요."
 
+#: static/js/index.js:118
+msgid "Enter up to five Algorand addresses"
+msgstr "Algorand 주소 최대 5개 입력"
+
 #: static/js/index.js:227
 #, javascript-format
 msgid "Bundle of %s"

@@ -442,6 +442,10 @@ msgstr "Стейкерів не знайдено."
 msgid "No holders found."
 msgstr "Власників не знайдено."
 
+#: static/js/index.js:118
+msgid "Enter up to five Algorand addresses"
+msgstr "Введи до п'яти адрес Algorand"
+
 #: static/js/index.js:227
 #, javascript-format
 msgid "Bundle of %s"

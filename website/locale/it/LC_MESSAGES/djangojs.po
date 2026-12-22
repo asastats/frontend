@@ -429,6 +429,10 @@ msgstr "Nessuno staker trovato."
 msgid "No holders found."
 msgstr "Nessun detentore trovato."
 
+#: static/js/index.js:118
+msgid "Enter up to five Algorand addresses"
+msgstr "Inserisci fino a cinque indirizzi Algorand"
+
 #: static/js/index.js:227
 #, javascript-format
 msgid "Bundle of %s"

@@ -443,6 +443,10 @@ msgstr "Nie znaleziono stakujących."
 msgid "No holders found."
 msgstr "Nie znaleziono posiadaczy."
 
+#: static/js/index.js:118
+msgid "Enter up to five Algorand addresses"
+msgstr "Wpisz do pięciu adresów Algorand"
+
 #: static/js/index.js:227
 #, javascript-format
 msgid "Bundle of %s"

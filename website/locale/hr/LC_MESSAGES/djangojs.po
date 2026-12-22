@@ -432,6 +432,10 @@ msgstr "Nisu pronađeni stakeri."
 msgid "No holders found."
 msgstr "Nisu pronađeni imatelji."
 
+#: static/js/index.js:118
+msgid "Enter up to five Algorand addresses"
+msgstr "Unesi do pet Algorand adresa"
+
 #: static/js/index.js:227
 #, javascript-format
 msgid "Bundle of %s"

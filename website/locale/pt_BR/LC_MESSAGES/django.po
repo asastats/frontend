@@ -4963,9 +4963,7 @@ msgstr "Compras, vendas e staking aparecem no <strong>bloco seguinte</strong>"
 msgid ""
 "DeFi positions (staked, deposited, supplied, borrowed) are re-priced with "
 "wallet balances"
-msgstr ""
-"Posições DeFi (em staking, depositadas, fornecidas, emprestadas) são "
-"reprecificadas junto com os saldos da carteira"
+msgstr "Posições DeFi (em staking, depositadas, fornecidas, tomadas em empréstimo) são reprecificadas junto com os saldos da carteira"
 
 #: templates/features.html:163
 #, python-format

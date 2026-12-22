@@ -10259,3 +10259,13 @@ needs sign-in checks with real wallets), `es-toolkit` (1, came the same evening;
 `template`, which the served files do not contain. An override changes three of them, so it can go with Vite), `minimatch` 10 under `typedoc` (2; with 11 it stops at "mini.matchOne is not a function"),
 `decode-uri-component` 0.2 (2, Defly's WalletConnect v1), `zod` 3 (1, WalletConnect), `uuid` 9 (1, Kibisis) and `elliptic` (1, no
 fixed version).
+
+## website/static/js/index.js:createTextarea, website/locale - the address field's hint in 15 languages (2026-12-22)
+
+"Enter up to five Algorand addresses" stood inside the markup, so every reader saw it in English. It goes through `gettext` now and is
+set as an attribute, so a quotation mark in a translation cannot end the tag. Five is `MAX_BUNDLE_SIZE`, the same for everybody on the
+home page.
+
+Four texts were corrected with it. Ukrainian: "підписки" instead of "передплати", as everywhere else, and "сплачено" instead of
+"заплатив", which assumed a man. Brazilian: borrowed positions are "tomadas em empréstimo", because "emprestadas" can also mean lent.
+Edited without makemessages, compiled with `msgfmt --check-format`, not read by native speakers.

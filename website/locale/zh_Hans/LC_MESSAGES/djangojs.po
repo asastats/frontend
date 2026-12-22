@@ -404,6 +404,10 @@ msgstr "未找到质押者。"
 msgid "No holders found."
 msgstr "未找到持有者。"
 
+#: static/js/index.js:118
+msgid "Enter up to five Algorand addresses"
+msgstr "最多输入 5 个 Algorand 地址"
+
 #: static/js/index.js:227
 #, javascript-format
 msgid "Bundle of %s"

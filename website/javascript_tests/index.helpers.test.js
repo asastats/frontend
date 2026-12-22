@@ -101,6 +101,12 @@ describe("in SECTION: Helper functions", function () {
       expect($("#id_addresses").val()).toBe(typed);
       expect($("#id_bundle").val()).toBe(typed);
     });
+    it("shows the hint in the page's language", function () {
+      const spy = jest.spyOn(global, "gettext").mockImplementation((msgid) => 'T: "' + msgid + '"');
+      $(".prefix").trigger("click");
+      spy.mockRestore();
+      expect($("#id_addresses").attr("placeholder")).toBe('T: "Enter up to five Algorand addresses"');
+    });
     it('updates the bundle when the textarea changes', function () {
       $("#id_address").val("ADDR-ONE");
       $(".prefix").trigger("click");
