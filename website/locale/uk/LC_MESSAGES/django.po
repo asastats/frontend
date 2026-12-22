@@ -137,13 +137,12 @@ msgstr "Найбільше повідомлень subscribe за хвилину:
 
 #: api/stream.py:499
 msgid "The account could not be valued; try again."
-msgstr "Не вдалося оцінити рахунок; спробуй ще раз."
+msgstr "Не вдалося оцінити обліковий запис; спробуй ще раз."
 
 #: api/stream.py:507
 msgid ""
 "This account is too large for one frame; subscribe with `headers` or `limit`."
-msgstr ""
-"Цей рахунок завеликий для одного фрейму; підпишися з `headers` або `limit`."
+msgstr "Цей обліковий запис завеликий для одного фрейму; підпишися з `headers` або `limit`."
 
 #: api/stream.py:532
 msgid ""
@@ -3719,11 +3718,7 @@ msgid ""
 "href=\"%(url1)s\">subscribers</a> from Asastatser up and for DAO governors.</"
 "strong> Your portfolio's value is the usual choice, but an address or "
 "bundle's assets, NFTs and positions are there too."
-msgstr ""
-"<strong>Усе, що дає ASA Stats API, для <a class=\"link\" "
-"href=\"%(url1)s\">передплатників</a> від рівня Asastatser і для губернаторів "
-"DAO.</strong> Зазвичай це вартість твого портфеля, але також доступні "
-"токени, NFT і позиції адреси чи групи."
+msgstr "<strong>Усе, що дає ASA Stats API, для <a class=\"link\" href=\"%(url1)s\">користувачів із підпискою</a> від рівня Asastatser і для губернаторів DAO.</strong> Зазвичай це вартість твого портфеля, але також доступні токени, NFT і позиції адреси чи групи."
 
 #: templates/desk_display.html:32
 msgid "The current price"
@@ -3845,10 +3840,7 @@ msgstr ""
 msgid ""
 "Your portfolio's value changes with prices, so once every 5 or 10 minutes is "
 "enough, and it keeps well inside your subscription's API limits."
-msgstr ""
-"Вартість портфеля змінюється разом із цінами, тож досить запитувати раз на 5 "
-"або 10 хвилин, і так ти залишаєшся далеко в межах лімітів API своєї "
-"передплати."
+msgstr "Вартість портфеля змінюється разом із цінами, тож досить запитувати раз на 5 або 10 хвилин, і так ти залишаєшся далеко в межах лімітів API своєї підписки."
 
 #: templates/desk_display.html:60
 msgid ""
@@ -4287,12 +4279,7 @@ msgid ""
 "price endpoints</strong>, with no key. Community member @dragmz has already "
 "built firmware for one. See the <a href=\"%(url1)s\" title=\"How to build a "
 "desk display\">desk display how-to</a>."
-msgstr ""
-"Так. Невеликий wifi-екран може показувати вартість твого портфеля через API, "
-"для передплатників і губернаторів DAO, або ціну токена через наші "
-"<strong>безкоштовні цінові ендпоінти</strong>, без ключа. Учасник спільноти "
-"@dragmz уже створив для цього прошивку. Дивись <a href=\"%(url1)s\" "
-"title=\"Як зібрати настільний дисплей\">посібник із настільного дисплея</a>."
+msgstr "Так. Невеликий wifi-екран може показувати вартість твого портфеля через API, для користувачів із підпискою і губернаторів DAO, або ціну токена через наші <strong>безкоштовні цінові ендпоінти</strong>, без ключа. Учасник спільноти @dragmz уже створив для цього прошивку. Дивись <a href=\"%(url1)s\" title=\"Як зібрати настільний дисплей\">посібник із настільного дисплея</a>."
 
 #: templates/faq.html:74
 msgid "How do I get an API key?"
@@ -9780,7 +9767,7 @@ msgstr "Нових транзакцій після попереднього зв
 
 #: utils/constants/tax.py
 msgid "A report for this account is already being processed."
-msgstr "Звіт для цього акаунта вже обробляється."
+msgstr "Звіт для цього облікового запису вже обробляється."
 
 #: utils/constants/tax.py
 msgid "The report could not be started. Try again later, or start a full report."

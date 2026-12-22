@@ -1301,7 +1301,7 @@ msgstr "죄송해요. 찾으시는 페이지가 존재하지 않아요."
 
 #: templates/404.html:21 templates/500.html:18
 msgid "Go to the home page"
-msgstr "홈페이지로 이동"
+msgstr "홈으로 이동"
 
 #: templates/500.html:5 templates/500.html:16
 msgid "Internal server error"
@@ -1791,8 +1791,7 @@ msgstr "%(name)s에 오신 것을 환영해요!"
 msgid ""
 "We're glad to have you here. After clicking on the link below, you'll be "
 "redirected to your home page on our website."
-msgstr ""
-"함께하게 되어 기뻐요. 아래 링크를 클릭하면 웹사이트의 내 홈페이지로 이동해요."
+msgstr "함께하게 되어 기뻐요. 아래 링크를 클릭하면 웹사이트의 내 홈으로 이동해요."
 
 #: templates/account/email/email_confirmation_message.html:106
 #: templates/account/email/email_confirmation_message.html:143
@@ -1943,9 +1942,7 @@ msgstr "비밀번호를 잊었나요?"
 msgid ""
 "Login to your %(website_name)s account in order to reach your home page and "
 "browse your other private pages on this website."
-msgstr ""
-"%(website_name)s 계정에 로그인하면 내 홈페이지와 이 웹사이트의 다른 비공개 페"
-"이지를 볼 수 있어요."
+msgstr "%(website_name)s 계정에 로그인하면 내 홈과 이 웹사이트의 다른 비공개 페이지를 볼 수 있어요."
 
 #: templates/account/logout.html:7
 msgid "Are you sure you want to log out?"
@@ -5067,15 +5064,14 @@ msgstr "스테이커"
 
 #: templates/home.html:18 templates/sitemap.html:63
 msgid "Home page"
-msgstr "홈페이지"
+msgstr "홈"
 
 #: templates/home.html:19
 #, python-format
 msgid ""
 "This is your home page of the %(url)s website and all of your bundle names "
 "are listed here."
-msgstr ""
-"%(url)s 웹사이트의 내 홈페이지예요. 모든 주소 그룹 이름이 여기에 표시돼요."
+msgstr "%(url)s 웹사이트의 내 홈이에요. 모든 주소 그룹 이름이 여기에 표시돼요."
 
 #: templates/home.html:48
 msgid "Open profile →"

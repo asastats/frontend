@@ -7001,7 +7001,7 @@ msgstr "已支付"
 #: templates/snippets/dynamic/nft.html:136
 #, python-format
 msgid "Best purchase on %(market)s"
-msgstr "%(market)s 上的最高出价"
+msgstr "%(market)s 上的最高成交价"
 
 #: templates/snippets/dynamic/nfts.html:21 templates/snippets/nfts.html:16
 msgid "NFT collections"
@@ -7242,7 +7242,7 @@ msgstr "最近购买"
 
 #: templates/snippets/nfts/item.html:70
 msgid "Max purchase"
-msgstr "最高出价"
+msgstr "最高成交价"
 
 #: templates/snippets/nfts/item.html:81
 msgid "Floor price on"
@@ -9167,11 +9167,11 @@ msgstr "Koinly：流动性池代币现在在你的所有报告中名称保持一
 
 #: templates/snippets/taxreports.html
 msgid "Your reports for this address"
-msgstr "你的此地址报告"
+msgstr "此地址的报告"
 
 #: templates/snippets/taxreports.html
 msgid "Your reports for this bundle"
-msgstr "你的此地址组报告"
+msgstr "此地址组的报告"
 
 #: templates/snippets/taxreports.html
 msgid "Your other reports"

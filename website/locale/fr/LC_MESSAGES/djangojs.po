@@ -92,7 +92,7 @@ msgstr "Expiré il y a %s, le "
 #: static/js/address.js:1505
 #, javascript-format
 msgid "%s ago on "
-msgstr "Il y a %s, le "
+msgstr "Il y a %s sur "
 
 #: static/js/byaddress.js:14
 msgid ""

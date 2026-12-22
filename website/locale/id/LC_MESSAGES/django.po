@@ -4574,8 +4574,7 @@ msgid ""
 "If we miss a staking pool, press <strong>Missing a staking pool?</strong> in "
 "the asset row "
 "and tell us; accepted reports are eligible for community rewards"
-msgstr ""
-"Jika ada pool staking yang terlewat, tekan <strong>Ada pool staking yang hilang?</strong> di baris token dan beri tahu kami; laporan yang diterima berhak atas imbalan komunitas"
+msgstr "Jika ada pool staking yang terlewat, tekan <strong>Ada pool staking yang belum tercantum?</strong> di baris token dan beri tahu kami; laporan yang diterima berhak atas imbalan komunitas"
 
 #: templates/features.html:65
 #, python-brace-format
@@ -6962,7 +6961,7 @@ msgstr "Laporkan"
 #: templates/snippets/asas/meta.html:50
 #: templates/snippets/dynamic/asset.html:125
 msgid "Missing a staking pool?"
-msgstr "Ada pool staking yang hilang?"
+msgstr "Ada pool staking yang belum tercantum?"
 
 #: templates/snippets/asas/meta.html:54
 #: templates/snippets/dynamic/asset.html:128
@@ -7358,7 +7357,7 @@ msgstr "di escrow"
 
 #: templates/snippets/dynamic/nft.html:105
 msgid "listed"
-msgstr "terdaftar"
+msgstr "dijual"
 
 #: templates/snippets/dynamic/nft.html:105
 #, python-format

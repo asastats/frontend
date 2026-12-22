@@ -2564,7 +2564,7 @@ msgstr "Total na aba"
 
 #: templates/address.html:325 templates/snippets/dynamic/toolbar.html:92
 msgid "Also show the total without borrowed positions"
-msgstr "Mostrar também o total sem as posições emprestadas"
+msgstr "Mostrar também o total sem os empréstimos tomados"
 
 #: templates/address.html:327 templates/snippets/dynamic/toolbar.html:92
 msgid "Without borrows"
@@ -4834,9 +4834,7 @@ msgstr ""
 msgid ""
 "<strong>Without borrows</strong>: the total without borrowed positions, "
 "beside the real one"
-msgstr ""
-"<strong>Sem empréstimos</strong>: o total sem as posições emprestadas, ao "
-"lado do real"
+msgstr "<strong>Sem empréstimos</strong>: o total sem os empréstimos tomados, ao lado do real"
 
 #: templates/features.html:123
 msgid ""

@@ -2825,9 +2825,7 @@ msgid ""
 "%(name)s evaluates and presents ASA and NFT price information on the "
 "Algorand blockchain. Portfolio Tracker, API and Feature-Driven Development. "
 "Check it out."
-msgstr ""
-"%(name)s wycenia i prezentuje informacje o cenach ASA i NFT na blockchainie "
-"Algorand. Tracker portfela, API i rozwój oparty na funkcjach. Sprawdź."
+msgstr "%(name)s wycenia i prezentuje informacje o cenach ASA i NFT na blockchainie Algorand. Tracker portfolio, API i rozwój oparty na funkcjach. Sprawdź."
 
 #: templates/base.html:60
 #, python-format
@@ -7457,7 +7455,7 @@ msgstr "w escrow za"
 
 #: templates/snippets/dynamic/nft.html:110
 msgid "asking"
-msgstr "cena wywoławcza"
+msgstr "cena ofertowa"
 
 #: templates/snippets/dynamic/nft.html:119
 #: templates/snippets/dynamic/nft.html:136 templates/snippets/nfts/item.html:63

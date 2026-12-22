@@ -282,16 +282,16 @@ msgstr "Mostrar"
 
 #: static/js/display.js:506
 msgid "Nothing borrowed here"
-msgstr "Aquí no hay nada prestado"
+msgstr "Aquí no hay préstamos recibidos"
 
 #: static/js/display.js:509
 msgid "Without borrows: %(rest)s ALGO (%(borrowed)s ALGO borrowed)"
-msgstr "Sin préstamos: %(rest)s ALGO (%(borrowed)s ALGO prestados)"
+msgstr "Sin préstamos: %(rest)s ALGO (%(borrowed)s ALGO tomados en préstamo)"
 
 #: static/js/display.js:513
 #, javascript-format
 msgid "%s ALGO borrowed"
-msgstr "%s ALGO prestados"
+msgstr "%s ALGO tomados en préstamo"
 
 #: static/js/dynamic.js:46 static/js/dynamic.js:545 static/js/dynamic.js:552
 msgid "Allocation"

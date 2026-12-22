@@ -1385,7 +1385,7 @@ msgstr "В этой коллекции нет элементов."
 msgid ""
 "The details for this collection could not be loaded. Close and open it again "
 "to retry."
-msgstr "Не удалось загрузить данные этой коллекции. Закрой и открой её снова, чтобы повторить попытку."
+msgstr "Не удалось загрузить данные этой коллекции. Закройте и откройте её снова, чтобы повторить попытку."
 
 #: templates/_swap_entry.html:60
 msgid "Sweep dust"
@@ -2208,7 +2208,7 @@ msgstr "Войдите."
 
 #: templates/account_deletion.html:17
 msgid "Open <strong>Profile</strong>, then <strong>Account</strong>."
-msgstr "Открой <strong>Профиль</strong>, затем <strong>Аккаунт</strong>."
+msgstr "Откройте <strong>Профиль</strong>, затем <strong>Аккаунт</strong>."
 
 #: templates/account_deletion.html:18
 msgid ""
@@ -2547,7 +2547,7 @@ msgstr "Вернуться в приложение %(website_name)s"
 msgid ""
 "This page finishes a sign-in inside the %(website_name)s app. Open the app "
 "to continue."
-msgstr "Эта страница завершает вход в приложении %(website_name)s. Открой приложение, чтобы продолжить."
+msgstr "Эта страница завершает вход в приложении %(website_name)s. Откройте приложение, чтобы продолжить."
 
 #: templates/appauth/message.html:11
 msgid "Too many attempts"
@@ -4622,7 +4622,7 @@ msgid ""
 "To ask for a feature or an improvement, open a <a href=\"https://github.com/"
 "asastats/channel/issues\" target=\"_blank\" rel=\"noopener\" title=\"Visit "
 "issues section of our GitHub\">GitHub Issue</a>."
-msgstr "Чтобы предложить функцию или улучшение, открой <a href=\"https://github.com/asastats/channel/issues\" target=\"_blank\" rel=\"noopener\" title=\"Visit issues section of our GitHub\">issue на GitHub</a>."
+msgstr "Чтобы предложить функцию или улучшение, откройте <a href=\"https://github.com/asastats/channel/issues\" target=\"_blank\" rel=\"noopener\" title=\"Visit issues section of our GitHub\">issue на GitHub</a>."
 
 #: templates/holders.html:4
 #, python-format
@@ -5941,14 +5941,14 @@ msgid ""
 "Your plan includes <span class=\"text-primary\">%(hours_text)s</span> of "
 "real-time refresh per connected address, topping up by %(minutes_text)s a "
 "week."
-msgstr "Обновление в реальном времени в твоём плане: <span class=\"text-primary\">%(hours_text)s</span> на каждый подключённый адрес, и каждую неделю добавляется %(minutes_text)s."
+msgstr "Обновление в реальном времени в вашем плане: <span class=\"text-primary\">%(hours_text)s</span> на каждый подключённый адрес, и каждую неделю добавляется %(minutes_text)s."
 
 #: templates/profile_settings.html:227
 #, python-format
 msgid ""
 "Your plan includes <span class=\"text-primary\">%(hours_text)s</span> of "
 "real-time refresh, topping up by %(minutes_text)s a week."
-msgstr "Обновление в реальном времени в твоём плане: <span class=\"text-primary\">%(hours_text)s</span>, и каждую неделю добавляется %(minutes_text)s."
+msgstr "Обновление в реальном времени в вашем плане: <span class=\"text-primary\">%(hours_text)s</span>, и каждую неделю добавляется %(minutes_text)s."
 
 #: templates/profile_settings.html:230
 #, python-format
@@ -8610,7 +8610,7 @@ msgstr "Адрес не совпадает с адресом вашего про
 
 #: walletauth/views.py:139
 msgid "Your profile has no valid address"
-msgstr "В твоём профиле нет действительного адреса"
+msgstr "В вашем профиле нет действительного адреса"
 
 #: daovoting/summary.py:17
 msgctxt "DAO session phase"

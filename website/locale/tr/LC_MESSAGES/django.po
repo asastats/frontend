@@ -9690,7 +9690,7 @@ msgstr "Rapor başlatılamadı. Daha sonra yeniden dene veya tam bir rapor başl
 
 #: utils/constants/tax.py
 msgid "Koinly: liquidity pool tokens now keep the same name in all your reports. If you imported a report made before this change, delete those transactions in Koinly and import a new full report."
-msgstr "Koinly: likidite havuzu token'ları artık tüm raporlarında aynı adı taşıyor. Bu değişiklikten önceki bir raporu içe aktardıysan Koinly'de o işlemleri sil ve yeni bir tam raporu içe aktar."
+msgstr "Koinly: likidite havuzu tokenleri artık tüm raporlarında aynı adı taşıyor. Bu değişiklikten önceki bir raporu içe aktardıysan Koinly'de o işlemleri sil ve yeni bir tam raporu içe aktar."
 
 #: templates/snippets/taxreports.html
 msgid "Your reports for this address"

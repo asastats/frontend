@@ -1304,7 +1304,7 @@ msgstr "申し訳ありません。お探しのページは存在しません。
 
 #: templates/404.html:21 templates/500.html:18
 msgid "Go to the home page"
-msgstr "ホームページへ移動"
+msgstr "トップページへ移動"
 
 #: templates/500.html:5 templates/500.html:16
 msgid "Internal server error"
@@ -1808,9 +1808,7 @@ msgstr "%(name)s へようこそ！"
 msgid ""
 "We're glad to have you here. After clicking on the link below, you'll be "
 "redirected to your home page on our website."
-msgstr ""
-"ご登録ありがとうございます。下のリンクをクリックすると、ウェブサイトのホーム"
-"ページに移動します。"
+msgstr "ご登録ありがとうございます。下のリンクをクリックすると、ウェブサイトのホームに移動します。"
 
 #: templates/account/email/email_confirmation_message.html:106
 #: templates/account/email/email_confirmation_message.html:143
@@ -1964,9 +1962,7 @@ msgstr "パスワードをお忘れですか？"
 msgid ""
 "Login to your %(website_name)s account in order to reach your home page and "
 "browse your other private pages on this website."
-msgstr ""
-"%(website_name)s アカウントにログインすると、ホームページやこのウェブサイトの"
-"他の非公開ページを閲覧できます。"
+msgstr "%(website_name)s アカウントにログインすると、ホームやこのウェブサイトの他の非公開ページを閲覧できます。"
 
 #: templates/account/logout.html:7
 msgid "Are you sure you want to log out?"
@@ -5138,16 +5134,14 @@ msgstr "ステーカー"
 
 #: templates/home.html:18 templates/sitemap.html:63
 msgid "Home page"
-msgstr "ホームページ"
+msgstr "ホーム"
 
 #: templates/home.html:19
 #, python-format
 msgid ""
 "This is your home page of the %(url)s website and all of your bundle names "
 "are listed here."
-msgstr ""
-"%(url)s ウェブサイトのホームページです。すべてのアドレスグループ名がここに表"
-"示されます。"
+msgstr "%(url)s ウェブサイトのホームです。すべてのアドレスグループ名がここに表示されます。"
 
 #: templates/home.html:48
 msgid "Open profile →"

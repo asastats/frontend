@@ -10210,3 +10210,14 @@ first asset begins at 1,360 px. The overview pie comes first through `order`, be
 From 640 px up nothing moves except the canvas: its flex basis is 0, since the `width="500"` attribute took the legend's room
 and long asset names were cut to nothing. The conditions of `test_charts_stack_their_legend_on_a_narrow_screen` and
 `test_charts_never_overflow_their_column` were measured in headless Firefox at 450, 768 and 1400 px and hold.
+
+## website/locale/*/LC_MESSAGES - 50 corrections in twelve languages (2026-12-22)
+
+From a reading of the texts added since 2026-12-06 and of the busiest pages. Some said the wrong thing: the French "ago on" put a
+date's "le" before a marketplace's name, "Max purchase" was the highest bid in Chinese, "asking" an auction's starting price in
+Polish, "Missing a staking pool?" a lost pool in Indonesian, and "borrowed" could mean "lent" in Spanish, Portuguese and Italian.
+The rest follows the glossary or what the other texts already say. Seven Russian texts still had "ты", which the community review
+of 2026-12-13 had replaced with "вы".
+
+Edited entry by entry in the `.po` files, without makemessages, and compiled with `msgfmt --check-format`. Comparing the `.mo` files
+before and after shows these 50 and nothing else. Not read by native speakers.

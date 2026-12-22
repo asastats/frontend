@@ -277,12 +277,12 @@ msgstr "Niente in prestito qui"
 
 #: static/js/display.js:509
 msgid "Without borrows: %(rest)s ALGO (%(borrowed)s ALGO borrowed)"
-msgstr "Senza prestiti: %(rest)s ALGO (%(borrowed)s ALGO in prestito)"
+msgstr "Senza prestiti: %(rest)s ALGO (%(borrowed)s ALGO presi in prestito)"
 
 #: static/js/display.js:513
 #, javascript-format
 msgid "%s ALGO borrowed"
-msgstr "%s ALGO in prestito"
+msgstr "%s ALGO presi in prestito"
 
 #: static/js/dynamic.js:46 static/js/dynamic.js:545 static/js/dynamic.js:552
 msgid "Allocation"

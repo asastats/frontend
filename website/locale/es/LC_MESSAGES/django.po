@@ -629,7 +629,7 @@ msgstr "Puja por {0}"
 
 #: languages/engine_msgids.py:46
 msgid "Borrowed"
-msgstr "Prestado"
+msgstr "Tomado en préstamo"
 
 #: languages/engine_msgids.py:47
 msgid "Cables escrows fee"
@@ -2570,8 +2570,7 @@ msgstr "Total sin NFT"
 #: templates/address.html:295 templates/snippets/dynamic/toolbar.html:79
 msgid ""
 "Reload this page about once a minute, waiting for a pause if you are reading"
-msgstr ""
-"Recargar esta página una vez por minuto, esperando una pausa si estás leyendo"
+msgstr "Recargar esta página más o menos una vez por minuto, esperando una pausa si estás leyendo"
 
 #: templates/address.html:297 templates/snippets/dynamic/toolbar.html:79
 msgid "Auto-refresh"
@@ -2603,7 +2602,7 @@ msgstr "Total en la pestaña"
 
 #: templates/address.html:325 templates/snippets/dynamic/toolbar.html:92
 msgid "Also show the total without borrowed positions"
-msgstr "Mostrar también el total sin posiciones prestadas"
+msgstr "Mostrar también el total sin los préstamos recibidos"
 
 #: templates/address.html:327 templates/snippets/dynamic/toolbar.html:92
 msgid "Without borrows"
@@ -4900,9 +4899,7 @@ msgstr ""
 msgid ""
 "<strong>Without borrows</strong>: the total without borrowed positions, "
 "beside the real one"
-msgstr ""
-"<strong>Sin préstamos</strong>: el total sin posiciones prestadas, junto al "
-"real"
+msgstr "<strong>Sin préstamos</strong>: el total sin los préstamos recibidos, junto al real"
 
 #: templates/features.html:123
 msgid ""
@@ -5036,9 +5033,7 @@ msgstr ""
 msgid ""
 "DeFi positions (staked, deposited, supplied, borrowed) are re-priced with "
 "wallet balances"
-msgstr ""
-"Las posiciones DeFi (en staking, depositadas, aportadas, prestadas) se "
-"vuelven a valorar junto con los saldos de la billetera"
+msgstr "Las posiciones DeFi (en staking, depositadas, aportadas, tomadas en préstamo) se vuelven a valorar junto con los saldos de la billetera"
 
 #: templates/features.html:163
 #, python-format
@@ -7469,7 +7464,7 @@ msgstr "en escrow"
 
 #: templates/snippets/dynamic/nft.html:105
 msgid "listed"
-msgstr "listado"
+msgstr "en venta"
 
 #: templates/snippets/dynamic/nft.html:105
 #, python-format
