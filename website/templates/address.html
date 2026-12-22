@@ -124,7 +124,7 @@
         {% if user.profile|export_access:historic.1 %}
         <a class="btn btn-outline btn-sm"
           href="{% url 'export_bundle' bundle|bundle_hash %}"
-          title="Create and download CSV file">
+          title="{% translate 'Create and download CSV file' %}">
           {% translate "CSV export" %}</a>
         {% endif %}
       {% endif %}
@@ -140,7 +140,7 @@
         {% if user.profile|export_access:1 %}
         <a class="btn btn-outline btn-sm"
           href="{% url 'export_address' address.0 %}"
-          title="Create and download CSV file">
+          title="{% translate 'Create and download CSV file' %}">
           {% translate "CSV export" %}</a>
         {% endif %}
       {% endif %}
@@ -150,7 +150,7 @@
       cache entry is not, and it keeps its own styling: like Swap it opens a
       modal rather than going anywhere. {% endcomment %}
     <span id="id-dustsweep-slot"></span>
-    {% if account_info.online %}<span class="badge badge-success badge-outline" title="{% if is_bundle %}One or more addresses are{% else %}Address is{% endif %} participating in Algorand consensus">{% translate "Online" %}</span>{% endif %}
+    {% if account_info.online %}<span class="badge badge-success badge-outline" title="{% if is_bundle %}{% translate 'One or more addresses take part in Algorand consensus' %}{% else %}{% translate 'This address takes part in Algorand consensus' %}{% endif %}">{% translate "Online" %}</span>{% endif %}
   </div>
 
   {% comment %} `status` rather than `alert`: worth announcing once the reader

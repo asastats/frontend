@@ -9701,3 +9701,42 @@ msgstr "Laporanmu yang lain"
 #: templates/snippets/taxreports.html
 msgid "Earlier report"
 msgstr "Laporan sebelumnya"
+
+#: templates/subscriptions.html
+msgctxt "subscription plan"
+msgid "Subscribe"
+msgstr "Berlangganan"
+
+#: templates/subscriptions.html
+msgctxt "start using the site"
+msgid "Start"
+msgstr "Mulai"
+
+#: templates/snippets/nfts/item.html
+msgid "Listed on"
+msgstr "Dijual di"
+
+#: templates/snippets/taxreports.html
+msgid "Open a GitHub issue"
+msgstr "Buka Issue GitHub"
+
+#: templates/snippets/taxreports.html
+#, python-format
+msgid "%(channel)s on Discord"
+msgstr "%(channel)s di Discord"
+
+#: templates/address.html
+msgid "Create and download CSV file"
+msgstr "Buat dan unduh file CSV"
+
+#: templates/address.html
+msgid "This address takes part in Algorand consensus"
+msgstr "Alamat ini berpartisipasi dalam konsensus Algorand"
+
+#: templates/address.html
+msgid "One or more addresses take part in Algorand consensus"
+msgstr "Satu atau lebih alamat berpartisipasi dalam konsensus Algorand"
+
+#: templates/snippets/taxreports.html
+msgid "If a report has an error, or your tax software will not import it, please tell us on GitHub or in our community channels. Suggested fixes and other feedback are welcome too."
+msgstr "Jika laporan berisi kesalahan, atau perangkat lunak pajakmu tidak bisa mengimpornya, beri tahu kami di GitHub atau di kanal komunitas kami. Saran perbaikan dan masukan lainnya juga kami sambut."

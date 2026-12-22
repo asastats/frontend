@@ -10159,3 +10159,16 @@ copy. The swap and sweep markers arrive by htmx, hence the listener on `htmx:aft
 **A new mount point must be added to `MOUNTS`**, or its feature never starts. `entry.test.ts` reads the bootstraps' own
 selectors and fails when one is missing. Two cases load everything at once, as before: the app, which finishes interrupted
 wallet steps and clears them at logout on any page, and the browser tests' mock wallet. Not tested with a real wallet.
+
+## website/templates - English texts left on translated pages (2026-12-22)
+
+Seven templates still had texts outside the catalogs: the CSV export and "Online" tooltips, the marketplace link titles, the
+plan buttons, the "Not implemented yet" tip, the main menu's label and the paragraph under the tax reports. That paragraph is
+also shorter now, and its four link titles, which repeated the links, are gone.
+
+"Listed at" stood before a marketplace's name, but eleven languages had translated it as a price ("Gelistet für"). The English is
+"Listed on" now, with new translations; the old entry stays in the catalogs until the next makemessages. The plan buttons have
+a context, because "Subscribe" and "Start" need other words elsewhere.
+
+The nine new texts were added by hand to the 15 `django.po`, without makemessages, and compiled with `msgfmt --check`; the same
+command rebuilds the previous `.mo` files byte for byte. Unreviewed by native speakers.

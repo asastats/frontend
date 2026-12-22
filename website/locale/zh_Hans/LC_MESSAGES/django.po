@@ -9180,3 +9180,42 @@ msgstr "你的其他报告"
 #: templates/snippets/taxreports.html
 msgid "Earlier report"
 msgstr "较早的报告"
+
+#: templates/subscriptions.html
+msgctxt "subscription plan"
+msgid "Subscribe"
+msgstr "订阅"
+
+#: templates/subscriptions.html
+msgctxt "start using the site"
+msgid "Start"
+msgstr "开始使用"
+
+#: templates/snippets/nfts/item.html
+msgid "Listed on"
+msgstr "挂单于"
+
+#: templates/snippets/taxreports.html
+msgid "Open a GitHub issue"
+msgstr "提交 GitHub issue"
+
+#: templates/snippets/taxreports.html
+#, python-format
+msgid "%(channel)s on Discord"
+msgstr "Discord 上的 %(channel)s"
+
+#: templates/address.html
+msgid "Create and download CSV file"
+msgstr "生成并下载 CSV 文件"
+
+#: templates/address.html
+msgid "This address takes part in Algorand consensus"
+msgstr "此地址参与 Algorand 共识"
+
+#: templates/address.html
+msgid "One or more addresses take part in Algorand consensus"
+msgstr "有一个或多个地址参与 Algorand 共识"
+
+#: templates/snippets/taxreports.html
+msgid "If a report has an error, or your tax software will not import it, please tell us on GitHub or in our community channels. Suggested fixes and other feedback are welcome too."
+msgstr "如果报告有错误，或你的税务软件无法导入它，请在 GitHub 或我们的社区频道告诉我们。也欢迎提出修复建议和其他反馈。"

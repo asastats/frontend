@@ -124,7 +124,7 @@
           {% if user.profile|export_access:historic.1 %}
           <a class="btn btn-outline btn-sm"
             href="{% url 'export_bundle' bundle|bundle_hash %}"
-            title="Create and download CSV file">
+            title="{% translate 'Create and download CSV file' %}">
             {% translate "CSV export" %}</a>
           {% endif %}
         {% endif %}
@@ -140,7 +140,7 @@
           {% if user.profile|export_access:1 %}
           <a class="btn btn-outline btn-sm"
             href="{% url 'export_address' address.0 %}"
-            title="Create and download CSV file">
+            title="{% translate 'Create and download CSV file' %}">
             {% translate "CSV export" %}</a>
           {% endif %}
         {% endif %}

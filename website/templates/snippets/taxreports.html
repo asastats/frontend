@@ -52,15 +52,12 @@
     </ul>
   </form>
 
-  <p class="mt-8 text-center text-sm text-base-content/70">Please use our official channel on GitHub or our community channels to report any errors
-    that you've discovered throughout your analysis, to inform us about the problems you've encountered
-    while importing the report file(s) into the tax software, to suggest solutions to the issues
-    you have with the report, as well as to provide general feedback.</p>
+  <p class="mt-8 text-center text-sm text-base-content/70">{% translate "If a report has an error, or your tax software will not import it, please tell us on GitHub or in our community channels. Suggested fixes and other feedback are welcome too." %}</p>
   <div class="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
-    <a class="link link-hover" href="https://github.com/asastats/channel/issues/new/choose" target="_blank" rel="noopener" title="Create an issue in ASA Stats Channel on GitHub">Open a GitHub issue</a>
-    <a class="link link-hover" href="https://discord.com/channels/906917846754418770/1209176713485881384" target="_blank" rel="noopener" title="Add a comment in the #tax-report channel in our Discord server">#tax-report on Discord</a>
-    <a class="link link-hover" href="https://x.com/{{ X_HANDLE }}" target="_blank" rel="noopener" title="{{ WEBSITE_NAME }} on X platform">X</a>
-    <a class="link link-hover" href="https://www.reddit.com/r/{{ SUBREDDIT_NAME }}" target="_blank" rel="noopener" title="{{ WEBSITE_NAME }} on Reddit">Reddit</a>
+    <a class="link link-hover" href="https://github.com/asastats/channel/issues/new/choose" target="_blank" rel="noopener">{% translate "Open a GitHub issue" %}</a>
+    <a class="link link-hover" href="https://discord.com/channels/906917846754418770/1209176713485881384" target="_blank" rel="noopener">{% blocktranslate with channel="#tax-report" %}{{ channel }} on Discord{% endblocktranslate %}</a>
+    <a class="link link-hover" href="https://x.com/{{ X_HANDLE }}" target="_blank" rel="noopener">X</a>
+    <a class="link link-hover" href="https://www.reddit.com/r/{{ SUBREDDIT_NAME }}" target="_blank" rel="noopener">Reddit</a>
   </div>
 </section>
 {% endif %}

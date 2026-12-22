@@ -9707,3 +9707,42 @@ msgstr "Diğer raporların"
 #: templates/snippets/taxreports.html
 msgid "Earlier report"
 msgstr "Önceki rapor"
+
+#: templates/subscriptions.html
+msgctxt "subscription plan"
+msgid "Subscribe"
+msgstr "Abone ol"
+
+#: templates/subscriptions.html
+msgctxt "start using the site"
+msgid "Start"
+msgstr "Başla"
+
+#: templates/snippets/nfts/item.html
+msgid "Listed on"
+msgstr "Satışta:"
+
+#: templates/snippets/taxreports.html
+msgid "Open a GitHub issue"
+msgstr "GitHub Issue aç"
+
+#: templates/snippets/taxreports.html
+#, python-format
+msgid "%(channel)s on Discord"
+msgstr "Discord'da %(channel)s"
+
+#: templates/address.html
+msgid "Create and download CSV file"
+msgstr "CSV dosyası oluştur ve indir"
+
+#: templates/address.html
+msgid "This address takes part in Algorand consensus"
+msgstr "Bu adres Algorand konsensüsüne katılıyor"
+
+#: templates/address.html
+msgid "One or more addresses take part in Algorand consensus"
+msgstr "Bir veya daha fazla adres Algorand konsensüsüne katılıyor"
+
+#: templates/snippets/taxreports.html
+msgid "If a report has an error, or your tax software will not import it, please tell us on GitHub or in our community channels. Suggested fixes and other feedback are welcome too."
+msgstr "Bir raporda hata varsa ya da vergi yazılımın raporu içe aktarmıyorsa, GitHub'da veya topluluk kanallarımızda bize bildir. Düzeltme önerilerini ve diğer geri bildirimlerini de bekliyoruz."

@@ -9678,3 +9678,42 @@ msgstr "Tvoja ostala izvješća"
 #: templates/snippets/taxreports.html
 msgid "Earlier report"
 msgstr "Ranije izvješće"
+
+#: templates/subscriptions.html
+msgctxt "subscription plan"
+msgid "Subscribe"
+msgstr "Pretplati se"
+
+#: templates/subscriptions.html
+msgctxt "start using the site"
+msgid "Start"
+msgstr "Započni"
+
+#: templates/snippets/nfts/item.html
+msgid "Listed on"
+msgstr "Izlistano na"
+
+#: templates/snippets/taxreports.html
+msgid "Open a GitHub issue"
+msgstr "Otvori GitHub Issue"
+
+#: templates/snippets/taxreports.html
+#, python-format
+msgid "%(channel)s on Discord"
+msgstr "%(channel)s na Discordu"
+
+#: templates/address.html
+msgid "Create and download CSV file"
+msgstr "Izradi i preuzmi CSV datoteku"
+
+#: templates/address.html
+msgid "This address takes part in Algorand consensus"
+msgstr "Ova adresa sudjeluje u konsenzusu Algoranda"
+
+#: templates/address.html
+msgid "One or more addresses take part in Algorand consensus"
+msgstr "Jedna ili više adresa sudjeluje u konsenzusu Algoranda"
+
+#: templates/snippets/taxreports.html
+msgid "If a report has an error, or your tax software will not import it, please tell us on GitHub or in our community channels. Suggested fixes and other feedback are welcome too."
+msgstr "Ako izvješće sadrži pogrešku ili ga tvoj porezni program ne želi uvesti, javi nam na GitHubu ili na kanalima naše zajednice. Dobro su došli i prijedlozi ispravaka i ostale povratne informacije."

@@ -9398,3 +9398,42 @@ msgstr "내 다른 보고서"
 #: templates/snippets/taxreports.html
 msgid "Earlier report"
 msgstr "이전 보고서"
+
+#: templates/subscriptions.html
+msgctxt "subscription plan"
+msgid "Subscribe"
+msgstr "구독"
+
+#: templates/subscriptions.html
+msgctxt "start using the site"
+msgid "Start"
+msgstr "시작"
+
+#: templates/snippets/nfts/item.html
+msgid "Listed on"
+msgstr "판매처:"
+
+#: templates/snippets/taxreports.html
+msgid "Open a GitHub issue"
+msgstr "GitHub 이슈 열기"
+
+#: templates/snippets/taxreports.html
+#, python-format
+msgid "%(channel)s on Discord"
+msgstr "Discord의 %(channel)s"
+
+#: templates/address.html
+msgid "Create and download CSV file"
+msgstr "CSV 파일 만들어 다운로드"
+
+#: templates/address.html
+msgid "This address takes part in Algorand consensus"
+msgstr "이 주소는 Algorand 컨센서스에 참여하고 있어요"
+
+#: templates/address.html
+msgid "One or more addresses take part in Algorand consensus"
+msgstr "하나 이상의 주소가 Algorand 컨센서스에 참여하고 있어요"
+
+#: templates/snippets/taxreports.html
+msgid "If a report has an error, or your tax software will not import it, please tell us on GitHub or in our community channels. Suggested fixes and other feedback are welcome too."
+msgstr "보고서에 오류가 있거나 세금 소프트웨어에서 가져오지 못하면 GitHub나 커뮤니티 채널에 알려 주세요. 해결 방법 제안과 다른 의견도 환영해요."

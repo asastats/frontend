@@ -9890,3 +9890,42 @@ msgstr "Tus otros informes"
 #: templates/snippets/taxreports.html
 msgid "Earlier report"
 msgstr "Informe anterior"
+
+#: templates/subscriptions.html
+msgctxt "subscription plan"
+msgid "Subscribe"
+msgstr "Suscribirse"
+
+#: templates/subscriptions.html
+msgctxt "start using the site"
+msgid "Start"
+msgstr "Empezar"
+
+#: templates/snippets/nfts/item.html
+msgid "Listed on"
+msgstr "En venta en"
+
+#: templates/snippets/taxreports.html
+msgid "Open a GitHub issue"
+msgstr "Abrir un issue en GitHub"
+
+#: templates/snippets/taxreports.html
+#, python-format
+msgid "%(channel)s on Discord"
+msgstr "%(channel)s en Discord"
+
+#: templates/address.html
+msgid "Create and download CSV file"
+msgstr "Crear y descargar un archivo CSV"
+
+#: templates/address.html
+msgid "This address takes part in Algorand consensus"
+msgstr "Esta dirección participa en el consenso de Algorand"
+
+#: templates/address.html
+msgid "One or more addresses take part in Algorand consensus"
+msgstr "Una o más direcciones participan en el consenso de Algorand"
+
+#: templates/snippets/taxreports.html
+msgid "If a report has an error, or your tax software will not import it, please tell us on GitHub or in our community channels. Suggested fixes and other feedback are welcome too."
+msgstr "Si un informe tiene un error, o tu software fiscal no lo importa, avísanos en GitHub o en nuestros canales de la comunidad. También son bienvenidas las soluciones que propongas y cualquier otro comentario."

@@ -9805,3 +9805,42 @@ msgstr "Інші твої звіти"
 #: templates/snippets/taxreports.html
 msgid "Earlier report"
 msgstr "Попередній звіт"
+
+#: templates/subscriptions.html
+msgctxt "subscription plan"
+msgid "Subscribe"
+msgstr "Підписатися"
+
+#: templates/subscriptions.html
+msgctxt "start using the site"
+msgid "Start"
+msgstr "Почати"
+
+#: templates/snippets/nfts/item.html
+msgid "Listed on"
+msgstr "Виставлено на"
+
+#: templates/snippets/taxreports.html
+msgid "Open a GitHub issue"
+msgstr "Відкрити issue на GitHub"
+
+#: templates/snippets/taxreports.html
+#, python-format
+msgid "%(channel)s on Discord"
+msgstr "%(channel)s у Discord"
+
+#: templates/address.html
+msgid "Create and download CSV file"
+msgstr "Створити й завантажити CSV-файл"
+
+#: templates/address.html
+msgid "This address takes part in Algorand consensus"
+msgstr "Ця адреса бере участь у консенсусі Algorand"
+
+#: templates/address.html
+msgid "One or more addresses take part in Algorand consensus"
+msgstr "Одна чи кілька адрес беруть участь у консенсусі Algorand"
+
+#: templates/snippets/taxreports.html
+msgid "If a report has an error, or your tax software will not import it, please tell us on GitHub or in our community channels. Suggested fixes and other feedback are welcome too."
+msgstr "Якщо у звіті є помилка або твоя податкова програма його не імпортує, напиши нам на GitHub або в наших каналах спільноти. Пропозиції виправлень та інші відгуки теж вітаються."

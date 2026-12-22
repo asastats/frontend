@@ -24,7 +24,7 @@
       {% else %}
       {% comment %} The input itself is disabled by ProviderRadioSelect. {% endcomment %}
       <label class="tooltip flex cursor-default items-center gap-2 rounded-field border border-base-300 bg-base-200 p-3 text-sm opacity-60"
-             data-tip="Not implemented yet" aria-disabled="true">
+             data-tip="{% translate 'Not implemented yet' %}" aria-disabled="true">
         {{ radio.tag }}
         <span class="flex flex-col items-start gap-1">
           <span>{{ radio.choice_label }}</span>

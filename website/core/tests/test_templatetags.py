@@ -914,7 +914,22 @@ class TestCoreExtrasExplorerTags:
         )
         assert "Claim on Downbad" in html
         assert 'href="https://www.downbad.farm/me?tab=offers"' in html
-        assert "Listed at" not in html
+        assert "Listed on" not in html
+
+    def test_an_nft_listing_names_its_marketplace(self):
+        from django.template.loader import render_to_string
+
+        listing = {
+            "price": "5",
+            "market": {"name": "Downbad"},
+            "link": "https://www.downbad.farm/asset/1",
+        }
+        html = render_to_string(
+            "snippets/nfts/item.html",
+            {"row": {"nft": {"id": 1, "name": "NFT", "listings": [listing]}, "price": 1}},
+        )
+        assert "Listed on" in html
+        assert 'title="Downbad link to NFT"' in html
 
     def test_program_url_empty_string_returns_as_is(self):
         context = {}
