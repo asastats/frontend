@@ -10231,3 +10231,12 @@ totals. They use `textContent` and `val()` now.
 The price switches read their own text to know which way to turn, and that failed for some names. "0.5 xALGO/ALGO" contains "ALGO/",
 so clicking a price of xALGO, gALGO, mALGO or TALGO changed nothing; a unit with "&" or "<" never matched the page's HTML; and "A"
 is a part of "ALGO". They look for " ALGO/" and for the unit followed by a slash now.
+
+## website/functional_tests - the visual changes of 2026-12-22, in a browser (2026-12-22)
+
+Nine tests: the charts' colours after a change of theme and their swipe at 390 px, the login button's place on a phone, the browser
+bar's colour, the wallet code that waits for its dialog, the Croatian texts of five pages, and text from the chain on the historic
+page. All nine fail on the code from before those changes (`1d47867c`, widgets `6e029ec`).
+
+On a busy computer a chart's first picture can differ slightly from a later one in the same theme (seen twice, cause unknown). The
+way back to the light theme therefore compares the colours that fill each canvas, not the pictures.

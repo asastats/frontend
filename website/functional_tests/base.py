@@ -389,6 +389,13 @@ class FunctionalTest(Setup):
             self.browser, timeout, ignored_exceptions=[StaleElementReferenceException]
         ).until(lambda _: predicate())
 
+    def use_phone_screen(self):
+        """Give the page 390 px, whatever the narrowest window Chrome allows."""
+        self.browser.execute_cdp_cmd(
+            "Emulation.setDeviceMetricsOverride",
+            {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": False},
+        )
+
     #: Release the pin so the next assignment lands. The property is defined
     #: `configurable`, so `delete` restores an ordinary writable global.
     _UNPIN_BRIDGE = (

@@ -87,6 +87,29 @@ class AuthPagesTest(FunctionalTest):
         self.assertTrue(form.find_elements(By.ID, "id_login"))
 
 
+class AuthPagesOnAPhoneTest(FunctionalTest):
+    """The button stood a screen below the password, under the provider list."""
+
+    def test_the_button_stands_right_under_the_last_field(self):
+        self.use_phone_screen()
+        for name, last in (
+            ("account_login", "id_password"),
+            ("account_signup", "id_password2"),
+        ):
+            with self.subTest(page=name):
+                self.browser.get(self.server_url + reverse(name))
+                field, button, provider = self.browser.execute_script(
+                    "var box = (css) =>"
+                    "  document.querySelector(css).getBoundingClientRect();"
+                    "return [box('#' + arguments[0]).bottom,"
+                    "        box('.primaryAction').top, box('#id_discord').top];",
+                    last,
+                )
+                self.assertLess(field, button)
+                self.assertLess(button - field, 120)
+                self.assertLess(button, provider)
+
+
 class SignInWithAppleTest(FunctionalTest):
     """Sign in with Apple appears once configured, first among the providers (F5)."""
 

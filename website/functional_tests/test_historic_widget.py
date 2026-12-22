@@ -97,9 +97,15 @@ Object.assign(window.WebSocket, {CONNECTING: 0, OPEN: 1, CLOSING: 2, CLOSED: 3})
 """
 
 
-def _snapshot_frames(language="en", **extra):
-    """Return the HTML frames the consumer streams for one snapshot."""
+def _snapshot_frames(language="en", chain_text=None, **extra):
+    """Return the HTML frames the consumer streams for one snapshot.
+
+    `chain_text` is what the creators of the asset and of an NFT wrote into them.
+    """
     wire = json.loads(WIRE.read_text())
+    if chain_text:
+        wire["asa"][0]["info"].update(name=chain_text, unit=chain_text, url=chain_text)
+        wire["nft"][0]["body"][0]["asset"].update(name=chain_text, unit=chain_text)
     # the fixture's prices are zeros: USD per ALGO 0.2, ALGO per USD 5
     wire["total"].update({"totalusdc": 5.166, "priceusdc": 5.0, "pricealgo": 0.2})
     assets_data = deserialize_assets_data(wire)
@@ -327,6 +333,23 @@ class HistoricWidgetTest(FunctionalTest):
         self.tab("tsettings")
         self.press(".switch input")
         self.assertIn("5.17 USD", self.find_elem_by_id("id-assets").text)
+        self.assertEqual(self.javascript_errors(), [])
+
+    def test_text_from_the_chain_is_shown_as_text(self):
+        written = "<b hx-post=/accounts/logout/ hx-trigger=load>gift</b>"
+        self.receive({"type": "assets_begin"})
+        for frame in _snapshot_frames(chain_text=written):
+            self.receive(frame)
+        self.receive({"type": "assets_end"})
+
+        # the asset's name, unit, URL and balance, the NFT's unit and name
+        shown = "return document.getElementById('id-assets').textContent;"
+        self.wait_until(
+            lambda: self.browser.execute_script(shown).count(written) == 6, timeout=10
+        )
+        self.assertEqual(
+            self.browser.find_elements(By.CSS_SELECTOR, "#id-assets b[hx-post]"), []
+        )
         self.assertEqual(self.javascript_errors(), [])
 
     def test_a_croatian_reader_gets_croatian_dates_and_figures_in_euros(self):

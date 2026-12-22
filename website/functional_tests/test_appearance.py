@@ -174,6 +174,32 @@ class AnonymousThemeSwitchTest(FunctionalTest):
         switch.click()
         self.wait_until(lambda: self._stamped_theme() == settings.BRAND_THEME_LIGHT)
 
+    def test_the_phone_browsers_bar_takes_the_headers_colour(self):
+        """`theme-color` was white for everybody, over a dark page too."""
+
+        def colours():
+            return self.browser.execute_script(
+                "return [getComputedStyle(document.querySelector('header'))"
+                "    .backgroundColor].concat([].map.call("
+                "  document.querySelectorAll('meta[name=\"theme-color\"]'),"
+                "  function (meta) { return meta.content; }));"
+            )
+
+        switch = self._switch()
+        shown = []
+        for theme in (settings.BRAND_THEME_DARK, settings.BRAND_THEME_LIGHT):
+            switch.click()
+            self.wait_until(lambda: self._stamped_theme() == theme)
+            header, *bars = colours()
+            self.assertEqual(bars, [header, header])
+            shown.append(header)
+        self.assertNotEqual(*shown)
+
+        # and on the next page, without a click
+        switch.click()
+        self.browser.get(self.server_url + reverse("faq"))
+        self.wait_until(lambda: colours() == [shown[0]] * 3)
+
     def test_the_choice_survives_a_page_change(self):
         """Stored client-side, and read back early enough to avoid a flash."""
         switch = self._switch()

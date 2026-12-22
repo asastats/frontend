@@ -1,20 +1,32 @@
 """Functional tests for choosing the site's language."""
 
+import json
+import uuid
+from pathlib import Path
 from unittest import mock
 
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
+from django.utils import translation
+from django.utils.translation import gettext, pgettext
 from selenium.webdriver.common.by import By
 
+from core.models import ExportReport
 from languages.models import TranslationReport
 
 from .base import COOKIE_SEED_URL, FunctionalTest
 
 USERNAME = "languages@example.com"
+SAMPLE_PATH = (
+    Path(__file__).parents[1] / "utils" / "tests" / "sample_serialized_540A5.json"
+)
+ADDRESS = "2EVGZ4BGOSL3J64UYDE2BUGTNTBZZZLI54VUQQNZZLYCDODLY33UGXNSIU"
+ADDRESSES = f"{ADDRESS} VW55KZ3NF4GDOWI7IPWLGZDFWNXWKSRD5PETRLDABZVU5XPKRJJRK3CBSU"
+BUNDLE = "540A5D8CEC896E073F9170AF0A962503E69147CF"
 
 
-class LanguageSwitchTest(FunctionalTest):
-    """The footer's languages, for a visitor and for a signed-in reader."""
+class LanguagePages(FunctionalTest):
+    """Opening pages and choosing their language in the footer."""
 
     def setUp(self):
         super().setUp()
@@ -53,6 +65,10 @@ class LanguageSwitchTest(FunctionalTest):
 
     def path(self):
         return self.browser.execute_script("return location.pathname;")
+
+
+class LanguageSwitchTest(LanguagePages):
+    """The footer's languages, for a visitor and for a signed-in reader."""
 
     def test_a_visitor_changes_the_language_and_changes_it_back(self):
         self.open("/faq/")
@@ -144,4 +160,96 @@ class LanguageSwitchTest(FunctionalTest):
         self.assertEqual(
             (report.page, report.language, report.note, report.reporter.username),
             ("/faq/", "hr", "The second heading.", USERNAME),
+        )
+
+
+class TranslatedPagesTest(LanguagePages):
+    """Texts that stayed English on a translated page until 2026-12-22."""
+
+    def setUp(self):
+        super().setUp()
+        self.payload = json.loads(SAMPLE_PATH.read_text())
+        self.payload["account_info"]["online"] = True
+        for target, value in (
+            ("core.views.check_export_status", {}),
+            ("core.views.fetch_and_serialize_account", self.payload),
+            ("core.views.check_pnl_state", {}),
+            ("core.views.bundle_and_addresses_from_path", (BUNDLE, ADDRESSES)),
+            ("core.views.check_bundle_addresses", ADDRESSES),
+            ("core.views.check_forbidden_addresses", None),
+        ):
+            patcher = mock.patch(target, return_value=value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def croatian(self, text, context=None):
+        """Return the catalogue's Croatian for `text`, which has to differ from it."""
+        with translation.override("hr"):
+            translated = pgettext(context, text) if context else gettext(text)
+        self.assertNotEqual(translated, text)
+        return translated
+
+    def values(self, selector, name):
+        """Return property or attribute `name` of all elements `selector` finds."""
+        return self.browser.execute_script(
+            "var name = arguments[1];"
+            "return [].map.call(document.querySelectorAll(arguments[0]), (each) =>"
+            "  (name in each ? each[name] : each.getAttribute(name) || '').trim());",
+            selector,
+            name,
+        )
+
+    def test_the_plans(self):
+        self.open("/subscriptions/")
+        self.choose("hr")
+
+        buttons = self.values("a.btn-primary", "textContent")
+        subscribe = self.croatian("Subscribe", "subscription plan")
+        self.assertEqual(buttons.count(subscribe), 4)
+        self.assertIn(self.croatian("Start", "start using the site"), buttons)
+        self.assertIn(self.croatian("Menu"), self.values("header nav", "ariaLabel"))
+
+    def test_an_address_and_a_bundle(self):
+        self.sign_in()
+        for path, online in (
+            (f"/{ADDRESS}", "This address takes part in Algorand consensus"),
+            (f"/{BUNDLE}", "One or more addresses take part in Algorand consensus"),
+        ):
+            with self.subTest(path=path):
+                self.open(path)
+                self.choose("hr")
+
+                titles = self.values("[title]", "title")
+                self.assertIn(self.croatian(online), titles)
+                self.assertIn(self.croatian("Create and download CSV file"), titles)
+                link = self.croatian("%(market)s link to NFT") % {"market": "Shufl"}
+                self.assertIn(link, titles)
+                text = " ".join(self.values("body", "textContent")[0].split())
+                self.assertIn(self.croatian("Listed on") + " Shufl", text)
+                self.choose("en")
+
+    def test_the_tax_reports(self):
+        self.sign_in()
+        ExportReport.objects.create(
+            profile=self.profile(),
+            run=uuid.uuid4(),
+            value=ADDRESS,
+            state=ExportReport.READY,
+        )
+        self.open(f"/export/{ADDRESS}/")
+        self.choose("hr")
+
+        text = self.find_elem_by_id("reports").text
+        for wanted in (
+            self.croatian(
+                "If a report has an error, or your tax software will not import it,"
+                " please tell us on GitHub or in our community channels. Suggested"
+                " fixes and other feedback are welcome too."
+            ),
+            self.croatian("Open a GitHub issue"),
+            self.croatian("%(channel)s on Discord") % {"channel": "#tax-report"},
+        ):
+            self.assertIn(wanted, text)
+        self.assertIn(
+            self.croatian("Not implemented yet"), self.values("[data-tip]", "data-tip")
         )

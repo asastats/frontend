@@ -1,5 +1,7 @@
 from selenium.webdriver.common.by import By
 
+from utils.constants.core import ALGORAND_WALLETS
+
 from .base import FunctionalTest
 
 
@@ -185,6 +187,41 @@ class CustomAuthTest(FunctionalTest):
         # There's cancel button
         elem = self.find_elem_by_id("id_cancel")
         self.assertLabel(elem, "Cancel")
+
+
+class WalletCodeOnDemandTest(FunctionalTest):
+    """The wallet code is a megabyte, so a signed-out page waits for its dialog."""
+
+    def _requested(self, part):
+        """Return the addresses the page has requested that contain `part`."""
+        return self.browser.execute_script(
+            "var part = arguments[0];"
+            "return performance.getEntriesByType('resource')"
+            "  .map((entry) => entry.name).filter((name) => name.includes(part));",
+            part,
+        )
+
+    def test_the_dialog_loads_the_wallets(self):
+        self.visit(self.server_url)
+        self.assertEqual(self._requested("/static/dist/main-"), [])
+        self.assertEqual(self._requested("/wallets/"), [])
+
+        self.browser.find_element(By.XPATH, '//a[@href="#modalLogin"]').click()
+
+        self.wait_until(lambda: self._requested("/static/dist/main-"), timeout=20)
+        self.wait_until(lambda: self._requested("/wallets/"), timeout=20)
+        self.browser.find_element(By.XPATH, '//a[@href="#modal-tab-wallet"]').click()
+        shown = [
+            each.get_attribute("id")
+            for each in self.browser.find_elements(
+                By.CSS_SELECTOR, '#modalLogin [id^="connect-button-"]'
+            )
+            if each.is_displayed()
+        ]
+        self.assertEqual(
+            shown, [f"connect-button-{each['id']}" for each in ALGORAND_WALLETS]
+        )
+        self.assertFalse(self.find_elem_by_id("app-error").is_displayed())
 
 
 class WalletHandoffTest(FunctionalTest):

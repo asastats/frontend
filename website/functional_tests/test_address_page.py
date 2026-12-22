@@ -529,6 +529,101 @@ class AssetRowLayoutTest(FunctionalTest):
                 )
 
 
+class ChartsTest(FunctionalTest):
+    """The six charts: drawn in the theme's colours, swiped sideways on a phone."""
+
+    #: Each canvas as a picture, and the colours that fill more than a hundredth of it.
+    DRAWN = """
+        if (Object.values(Chart.instances).some((each) => Chart.animator.running(each)))
+          return null;
+        return [].map.call(
+          document.querySelectorAll('#id-cons-body .charts canvas'), (canvas) => {
+            var data = canvas.getContext('2d')
+              .getImageData(0, 0, canvas.width, canvas.height).data;
+            var pixels = new Uint32Array(data.buffer), counts = new Map();
+            pixels.forEach((each) => counts.set(each, (counts.get(each) || 0) + 1));
+            var filling = [...counts].filter((each) => each[1] > pixels.length / 100)
+              .map((each) => each[0].toString(16)).sort();
+            return {picture: canvas.toDataURL(), filling: filling.join(' ')};
+          });
+    """
+
+    def setUp(self):
+        super().setUp()
+        for target, value in (
+            ("core.context_processors.fetch_capabilities", {"permission": 0}),
+            ("core.views.check_export_status", {}),
+            ("core.views.fetch_and_serialize_account", _sample_payload()),
+        ):
+            patcher = mock.patch(target, return_value=value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def _drawn(self):
+        """Return what the charts show, once nothing moves in them."""
+        seen = []
+
+        def still():
+            seen.append(self.browser.execute_script(self.DRAWN))
+            self.sleep(0.3)
+            return len(seen) > 1 and seen[-1] and seen[-1] == seen[-2] and seen[-1]
+
+        return self.wait_until(still, timeout=30)
+
+    def _switch_theme(self):
+        switch = self.browser.find_element(By.CSS_SELECTOR, "[data-theme-toggle]")
+        self.browser.execute_script("arguments[0].click();", switch)
+
+    def test_a_change_of_theme_redraws_the_charts(self):
+        self.browser.get(f"{self.server_url}/{ADDRESS}")
+        light = self._drawn()
+        self.assertEqual(len(light), 6)
+
+        self._switch_theme()
+        dark = self._drawn()
+        redrawn = [one["picture"] != two["picture"] for one, two in zip(light, dark)]
+        self.assertEqual(redrawn, [True] * 6)
+        # the first three are split by category and take the theme's colours
+        refilled = [one["filling"] != two["filling"] for one, two in zip(light, dark)]
+        self.assertEqual(refilled[:3], [True] * 3)
+
+        self._switch_theme()
+        self.assertEqual(
+            [each["filling"] for each in self._drawn()],
+            [each["filling"] for each in light],
+        )
+
+    def test_on_a_phone_the_charts_scroll_and_the_page_does_not(self):
+        self.use_phone_screen()
+        self.browser.get(f"{self.server_url}/{ADDRESS}")
+        self._drawn()
+
+        inner, page, row, charts = self.browser.execute_script(
+            "var row = document.querySelector('#id-cons-body .charts');"
+            "return [innerWidth, document.documentElement.scrollWidth, row.clientWidth,"
+            "        row.scrollWidth];"
+        )
+        self.assertEqual(inner, 390)
+        self.assertLessEqual(page, inner)
+        self.assertGreater(charts, 2 * row)
+
+        # the second chart peeks in, and a swipe brings all of it
+        before, after = self.browser.execute_script(
+            "var row = document.querySelector('#id-cons-body .charts');"
+            "var box = (each) => each.getBoundingClientRect();"
+            "var second = [].filter.call(row.children, (chart) => chart.offsetWidth)"
+            "  .sort((one, other) => box(one).left - box(other).left)[1];"
+            "var inside = () => [box(second).left - box(row).left,"
+            "                    box(row).right - box(second).right];"
+            "var before = inside();"
+            "row.scrollTo({left: before[0], behavior: 'instant'});"
+            "return [before, inside()];"
+        )
+        self.assertLess(before[0], row)
+        self.assertLess(before[1], 0)
+        self.assertGreaterEqual(min(after), 0)
+
+
 class SectionFoldingTest(FunctionalTest):
     """The load-more rule, measured in a browser.
 
