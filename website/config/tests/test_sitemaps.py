@@ -166,6 +166,14 @@ class SitemapTest(TestCase):
                 ("assets_file", ["transparency-report-2026-05.pdf"])
             )
 
+    def test_sitemap_xml_lists_a_report_of_a_later_year(self):
+        reports = [{"year": 2031, "months": [{"year": "2031", "month": "01"}]}]
+        with mock.patch(
+            "config.sitemaps.load_transparency_reports", return_value=reports
+        ):
+            response = self.client.get("/sitemap.xml")
+        self.assertContains(response, "/transparency-report-2031-01.pdf")
+
     def test_location_returns_url_for_supplied_sole_item(self):
         location = self.sitemap.location(("about", ()))
         self.assertEqual(location, reverse("about"))

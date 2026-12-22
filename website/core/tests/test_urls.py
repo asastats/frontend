@@ -43,7 +43,7 @@ class TestCoreUrls:
             rf"^(?P<suffix>({settings.WEBSITE_SHORT_NAME}\.png|"
             rf"{settings.WEBSITE_SHORT_NAME}-icon\.png"
             r"|logo\.png|logo\.svg|logo400\.png|whitepaper\.pdf"
-            r"|transparency-report-202[1-6]-(?:1[012]|0?[1-9])\.pdf))$",
+            r"|transparency-report-20[2-9]\d-(?:1[012]|0?[1-9])\.pdf))$",
         )
         assert isinstance(url, URLPattern)
         assert url.lookup_str == "core.views.assets_file"

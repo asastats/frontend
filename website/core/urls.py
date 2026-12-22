@@ -60,7 +60,7 @@ urlpatterns = [
         rf"^(?P<suffix>({ re.escape(settings.WEBSITE_SHORT_NAME) }\.png|"
         rf"{ re.escape(settings.WEBSITE_SHORT_NAME) }-icon\.png"
         r"|logo\.png|logo\.svg|logo400\.png|whitepaper\.pdf"
-        r"|transparency-report-202[1-6]-(?:1[012]|0?[1-9])\.pdf))$",
+        r"|transparency-report-20[2-9]\d-(?:1[012]|0?[1-9])\.pdf))$",
         core_views.assets_file,
         name="assets_file",
     ),

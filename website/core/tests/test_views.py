@@ -1,6 +1,7 @@
 """Testing module for :py:mod:`website.core.views` module."""
 
 import re
+from datetime import UTC, datetime
 from unittest import mock
 
 from allauth.account.forms import LoginForm
@@ -103,6 +104,10 @@ class FilesViewTest(TestCase):
         )
         self.assertEqual(response.status_code, 404)
         self.assertEqual(response.reason_phrase, "Not Found")
+
+    def test_assets_file_raises_404_for_a_missing_report_of_a_later_year(self):
+        response = self.client.get("/transparency-report-2031-01.pdf")
+        self.assertEqual(response.status_code, 404)
 
     # # index_file
     def test_index_file_returns_txt_content_type_for_robots_file(self):
@@ -217,6 +222,12 @@ class IndexPageTest(TestCase):
         self.assertEqual(response.status_code, 302)
         # TODO check this
         # self.assertRegex(response.url, create_bundle(bundle))
+
+    def test_footer_shows_the_current_year(self):
+        with mock.patch("django.template.defaulttags.datetime") as clock:
+            clock.now.return_value = datetime(2031, 5, 1, tzinfo=UTC)
+            response = self.client.get(reverse("index"))
+        self.assertContains(response, "&copy;&nbsp;2031&nbsp;")
 
     def test_index_page_links_to_about_page(self):
         response = self.client.get(reverse("index"))

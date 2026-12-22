@@ -10043,3 +10043,9 @@ separate matter (the tile showed the wide logo, which no icon link names). The 2
 `managementcommandoutputcron.sh` (deleted accounts, public bundles) ended with `exit 0` whatever happened, `translationreportsmailcron.sh`
 with an `if`, and the reader reports are piped into `logger`, whose exit code won. The first two now return the command's code, the
 third has `set -o pipefail` (the crontab's SHELL is bash). Output and mail are as before.
+
+## website/core/urls.py, website/templates/base.html - dates past 2026 (2026-12-22)
+
+The address pattern of the monthly transparency reports ended at 2026. From the first 2027 report on, `/sitemap.xml` would have
+answered 500, because the sitemap reverses the address of every report, and the report's own address would have been read as a
+bundle name. The pattern now covers 2020 to 2099. The year in the footer was typed in; it comes from `{% now "Y" %}` now.
