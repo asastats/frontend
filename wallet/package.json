@@ -22,7 +22,7 @@
     "typedoc": "^0.28.19",
     "typedoc-plugin-markdown": "^4.12.0",
     "typescript": "6.0.3",
-    "vite": "8.0.16",
+    "vite": "8.4.5",
     "vite-plugin-node-polyfills": "0.28.0"
   },
   "dependencies": {
@@ -48,7 +48,7 @@
     "viem": "^2.52.2"
   },
   "overrides": {
-    "js-yaml": "^4.2.0",
+    "js-yaml": "^4.3.3",
     "@tootallnate/once": ">=3.0.1",
     "bn.js": ">=4.12.3",
     "algosdk": "^3.7.0"
