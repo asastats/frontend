@@ -10240,3 +10240,22 @@ page. All nine fail on the code from before those changes (`1d47867c`, widgets `
 
 On a busy computer a chart's first picture can differ slightly from a later one in the same theme (seen twice, cause unknown). The
 way back to the light theme therefore compares the colours that fill each canvas, not the pictures.
+
+## wallet/package.json - packages with security notices (2026-12-22)
+
+GitHub listed 64 notices for `package-lock.json`. 27 of its entries moved, each to a version at least a week old, `proxy-from-env` went,
+and that closes 50.
+JSON takes no comments, so here is what the new overrides are for:
+
+- `axios`: `@coinbase/cdp-sdk`, below WalletConnect, pins 1.16.0 exactly.
+- `semver` under `@reown/appkit` and `ws` under `@walletconnect/socket-transport` 1.8.0: pinned exactly too (7.7.2 and 7.5.3).
+- `js-yaml`: raised from ^4.2.0.
+
+Jest (816 tests, coverage 100%), `tsc`, `typedoc` and both builds pass, and **the builds write the same files byte for byte**, so
+nothing that readers load has changed. `npm update` left `brace-expansion` at 1.1.15 until its entry in the lock was deleted.
+
+Left open, 14 notices: Vite (6, all about its development server; 8.1.7 has the fixes but renames nearly every built file, so it
+needs sign-in checks with real wallets), `es-toolkit` (1, came the same evening; WalletConnect pins it exactly. The fault is in
+`template`, which the served files do not contain. An override changes three of them, so it can go with Vite), `minimatch` 10 under `typedoc` (2; with 11 it stops at "mini.matchOne is not a function"),
+`decode-uri-component` 0.2 (2, Defly's WalletConnect v1), `zod` 3 (1, WalletConnect), `uuid` 9 (1, Kibisis) and `elliptic` (1, no
+fixed version).
