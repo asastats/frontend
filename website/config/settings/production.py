@@ -68,6 +68,11 @@ CACHE_TTL = 59 * 90  # Cache time to live is 90 minutes.
 
 COOKIE_ARGUMENTS = {"domain": f"{WEBSITE_DOMAIN}"}
 
+# Browsers send these over HTTPS only; plain HTTP reaches nginx's redirect alone.
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+LANGUAGE_COOKIE_SECURE = True
+
 # allauth
 ACCOUNT_DEFAULT_HTTP_PROTOCOL = "https"
 ALLAUTH_TRUSTED_CLIENT_IP_HEADER = "X-Real-IP"

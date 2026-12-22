@@ -10060,3 +10060,12 @@ the connection until the next one.
 Both database reads moved from `sync_to_async` to `database_sync_to_async`. Daphne sends no `request_started`, so nothing closed
 a dead connection: after PostgreSQL dropped it, every sign-in in that process failed until another WebSocket of the same process
 repaired it (3 of 3 attempts on a local copy).
+
+## website/config/settings/production.py - cookies over HTTPS only (2026-12-22)
+
+`manage.py check --deploy` reported the session cookie and the CSRF cookie without `Secure` (security.W012, W016). A plain
+`http://` request reaches nginx only, which answers with a redirect, but the browser had already sent the 28-day session cookie
+unencrypted unless it knew the site's HSTS. The three `*_COOKIE_SECURE` settings stop that.
+
+`SECURE_PROXY_SSL_HEADER` stays unset on purpose. With it `request.is_secure()` becomes true, and Django then refuses a POST
+that carries neither `Origin` nor `Referer`; whether every client of ours sends one was not checked.
