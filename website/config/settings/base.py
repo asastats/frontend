@@ -460,11 +460,16 @@ REST_FRAMEWORK = {
         "api.authentication.ApiKeyAuthentication",
     ),
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    # nginx appends the peer to X-Forwarded-For; without this, DRF identifies a caller
+    # by the whole header, which the caller can change at will.
+    "NUM_PROXIES": 1,
     "DEFAULT_THROTTLE_RATES": {
         "walletauth": "10/min",  # authorize (per user)
         "walletauth-login": "5/min",  # sign-in (per IP)
         "app-auth-redeem": "10/min",  # app sign-in ticket (per IP)
         "app-auth-native": "10/min",  # app native sign-in (per IP)
+        "token": "10/min",  # API token endpoints (per IP)
+        "token-account": "20/hour",  # password guesses at one account (per username)
         "vestige": "60/min",  # Vestige-compatible prices, no key (per IP)
         "prices-free": "60/min",  # daily candles, no key (per IP)
         "prices-chart": "60/min",  # asset-row chart candles (per IP)

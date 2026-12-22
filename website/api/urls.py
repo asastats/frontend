@@ -8,11 +8,11 @@ from drf_spectacular.views import (
     SpectacularRedocView,
     SpectacularSwaggerSplitView,
 )
-from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from api import prices, staking, supply, value
 from api import views as api_views
 from api.schema import responses
+from api.tokens import TokenObtainPairView, TokenRefreshView
 
 schema_view = SpectacularAPIView.as_view()
 # The split view serves its config script as a file: the CSP allows no inline script.
@@ -32,7 +32,7 @@ def _token_view(view):
     :return: callable
     """
     documented = extend_schema(
-        responses=responses(view().get_serializer_class(), 400, 401, 404)
+        responses=responses(view().get_serializer_class(), 400, 401, 404, 429)
     )
     return extend_schema_view(post=documented)(type(view.__name__, (view,), {})).as_view()
 

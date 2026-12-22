@@ -10172,3 +10172,21 @@ a context, because "Subscribe" and "Start" need other words elsewhere.
 
 The nine new texts were added by hand to the 15 `django.po`, without makemessages, and compiled with `msgfmt --check`; the same
 command rebuilds the previous `.mo` files byte for byte. Unreviewed by native speakers.
+
+## website/api/tokens.py, api/urls.py, config/settings/base.py - password guesses limited, revocation reaches refresh tokens (2026-12-22)
+
+`POST /api/v2/token/` had no limit anywhere: 500 wrong passwords got 500 answers, and the right one then got a token. Each
+guess costs a password hash, about 0.57 s of CPU here, so guessing could also keep the workers busy. Measured on a local copy.
+liveserver's logs of 2026-10-29 to 2026-11-16 hold 17 requests to it from 13 addresses, none of them successful.
+
+- **10 a minute per address, for both token endpoints.** The address is `X-Real-IP`, as in `api/vestige.py`.
+- **20 an hour per username, from all addresses together**, successful requests included. The price is that somebody can keep an
+  account from getting tokens with its password for an hour; signing in and tokens already issued are not affected. The name is
+  hashed in the cache key, because it is personal and may hold characters a key can't.
+- **A refresh token is checked against `Profile.api_tokens_valid_from`.** `revoke_api_tokens` stopped access tokens only: an old
+  refresh token (730 days) still gave a new access token, whose `iat` was after the cutoff. simplejwt's own refresh also
+  answered 500 for a deleted account; it is a 401 now.
+- **`NUM_PROXIES = 1`.** DRF otherwise identifies an anonymous caller by the whole `X-Forwarded-For`, and nginx appends to what
+  the client sent, so a different made-up value each time was a new caller each time: 20 of 20 requests passed the wallet
+  sign-in's limit of 5 a minute. It covers every throttle that uses `get_ident`: `walletauth-login`, the app's sign-in and the
+  anonymous part of the consensus panel. A second proxy in front of nginx would need 2.
