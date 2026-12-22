@@ -4,8 +4,8 @@ Every widget's ``widget.toml`` carries ``hosts`` -- "the external hosts this
 widget may call" -- and ``Manifest.hosts`` parses it. The browser's permission
 to make those calls comes from somewhere else entirely: the
 ``Content-Security-Policy`` header in
-``deploy/roles/nginx/templates/ssl.conf``, whose ``connect-src`` list is
-maintained by hand.
+``deploy/roles/nginx/templates/security_headers.conf``, whose ``connect-src``
+list is maintained by hand.
 
 The two fell out of step, and the way it showed up is the point. HogSwap
 declares ``https://hogswap-v1.liquihog.dev``; ``connect-src`` never named it.
@@ -38,7 +38,7 @@ from widgethost.registry import discover_manifests
 #: website/widgethost/tests/ -> the repository root.
 REPOSITORY = Path(__file__).resolve().parents[3]
 
-SSL_CONF = REPOSITORY / "deploy" / "roles" / "nginx" / "templates" / "ssl.conf"
+HEADERS_CONF = REPOSITORY / "deploy/roles/nginx/templates/security_headers.conf"
 
 
 def _connect_src():
@@ -46,7 +46,7 @@ def _connect_src():
 
     :return: list of str
     """
-    directive = re.search(r"connect-src\s+([^;\"]*)", SSL_CONF.read_text())
+    directive = re.search(r"connect-src\s+([^;\"]*)", HEADERS_CONF.read_text())
     return directive.group(1).split() if directive else []
 
 
@@ -97,16 +97,16 @@ class TestDeclaredHostsAreAllowedByTheCsp:
         then the sweep fails for every host with a confusing message instead
         of this one.
         """
-        if not SSL_CONF.exists():
-            pytest.skip(f"no nginx template at {SSL_CONF}")
+        if not HEADERS_CONF.exists():
+            pytest.skip(f"no nginx template at {HEADERS_CONF}")
 
         sources = _connect_src()
 
         assert "'self'" in sources, f"parsed connect-src as {sources}"
 
     def test_every_declared_host_is_allowed(self):
-        if not SSL_CONF.exists():
-            pytest.skip(f"no nginx template at {SSL_CONF}")
+        if not HEADERS_CONF.exists():
+            pytest.skip(f"no nginx template at {HEADERS_CONF}")
 
         sources = _connect_src()
         blocked = {
@@ -119,7 +119,7 @@ class TestDeclaredHostsAreAllowedByTheCsp:
             "these widgets declare hosts the deployed Content-Security-Policy "
             f"does not allow, so the browser will refuse the call: {blocked}. "
             "Add each to connect-src in "
-            "deploy/roles/nginx/templates/ssl.conf."
+            "deploy/roles/nginx/templates/security_headers.conf."
         )
 
     def test_a_host_nobody_allowed_is_reported(self):
@@ -162,8 +162,8 @@ class TestDeclaredHostsAreAllowedByTheCsp:
 
     def test_the_hogswap_router_can_reach_its_quote_endpoint(self):
         """The regression, named, so it survives a refactor of the sweep."""
-        if not SSL_CONF.exists():
-            pytest.skip(f"no nginx template at {SSL_CONF}")
+        if not HEADERS_CONF.exists():
+            pytest.skip(f"no nginx template at {HEADERS_CONF}")
 
         hosts = [host for widget, host in _declared_hosts() if widget == "hogswap"]
         if not hosts:

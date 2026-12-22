@@ -51,6 +51,7 @@
     - site_server_block.conf
     - letsencrypt.conf
     - ssl.conf
+    - security_headers.conf
     - proxy_headers.conf
     - favicon.conf
   notify: Restart openresty

@@ -218,6 +218,26 @@
         fail_msg: "nginx is not loading any sites-enabled drop-in; the api site would be ignored."
         success_msg: "nginx loads sites-enabled drop-ins (api site will be honored)."
 
+    - name: Extract the hashed static files' location block
+      vars:
+        verify_hashed_location_header: 'location ~ "^/static/'
+      ansible.builtin.set_fact:
+        verify_hashed_block: >-
+          {{ verify_nginx_dump.stdout
+             | regex_search((verify_hashed_location_header | regex_escape) ~ '.*[^}]*}')
+             | default('', true) }}
+
+    - name: Assert the hashed static files keep the security headers
+      ansible.builtin.assert:
+        that:
+          - "'include /etc/nginx/snippets/security_headers.conf;' in verify_hashed_block"
+          - "'expires' not in verify_hashed_block"
+          - '"frame-ancestors" in verify_nginx_dump.stdout'
+        fail_msg: >-
+          The hashed static files' location has an add_header of its own without
+          security_headers.conf, which drops the HSTS and CSP headers it inherits.
+        success_msg: "The hashed static files keep the security headers."
+
     # Request timings are logged
     # docs/logbook.md#deploymoleculesharedverifyyml
     - name: Assert the timed log format is defined and used

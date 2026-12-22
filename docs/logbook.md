@@ -10095,3 +10095,17 @@ start on the duplicate.
 
 `ssl_stapling` and the `resolver` it needed are gone. Let's Encrypt closed its OCSP service in 2025 and its certificates name no
 responder, so nginx only logged "ssl_stapling ignored" at every start. Nothing else used the resolver.
+
+## deploy/roles/nginx/templates/security_headers.conf - one file for the security headers (2026-12-22)
+
+The three headers moved out of `ssl.conf` into a file of their own, because a location with an `add_header` drops every one it
+inherits. The location for hashed static files did that with its `Cache-Control`, so scripts and styles went out without HSTS,
+`nosniff` and the CSP. They also carried two `Cache-Control` headers, one from `expires` and one from `add_header`.
+
+`frame-ancestors 'self'` is new: no other site can show ours inside its own page (Django's clickjacking middleware is not
+installed). Widgets need no exception. In the server's logs of November none of 1,587,622 requests under `/widgets/` named
+another site as the referring page, and no code or document of ours mentions an iframe. The risk was small before too, because
+the session cookie is `SameSite=Lax` and never reaches a page framed by another site.
+
+`always` puts the headers on error answers as well. `backend/deploy` includes `ssl.conf` for api.asastats.com, so that site
+gets the same headers.
