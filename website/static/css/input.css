@@ -2796,6 +2796,36 @@
   }
 }
 
+/* A phone shows one chart at a time, swiped sideways, or the assets start
+   four screens down. The next one peeks in, which is the hint. */
+@media (max-width: 639px) {
+  #id-cons-body .charts {
+    display: flex;
+    align-items: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+  }
+
+  #id-cons-body .charts > .chart-container {
+    flex: 0 0 88%;
+    scroll-snap-align: center;
+  }
+
+  /* The overview first: the bar chart is half as tall and would leave a gap. */
+  #id-chart-ratio,
+  #id-chart-ratiofloor {
+    order: -1;
+  }
+
+  /* address.js lays the list out inline as one column. */
+  #id-cons-body .legend ul {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.75rem;
+  }
+}
+
 /* Side by side once the row is wide enough to hold both. The legend takes what
    it needs between a floor and a ceiling rather than a fixed share, so a chart
    of long asset names and one of short ones both read properly. */
@@ -2811,9 +2841,10 @@
     max-width: 40%;
   }
 
+  /* Basis 0, or the canvas's own width squeezes the legend's text away. */
   .chart-container .canvas {
     width: auto;
-    flex: 1 1 auto;
+    flex: 1 1 0;
   }
 }
 
