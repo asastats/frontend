@@ -2774,6 +2774,28 @@
   max-width: 100%;
 }
 
+/* Category colours of the classic charts, read by address.js; distinct in
+   every pairing, for colour-blind readers too, in both schemes (logbook). */
+.charts {
+  --c-balance: #2f9e7b;
+  --c-staked: #0b5c8f;
+  --c-liquidity: #6e2cf4;
+  --c-defi: #e06c00;
+  --c-stable: #d062d6;
+  --c-nft: #a30d3c;
+}
+
+@supports (color: light-dark(#000, #fff)) {
+  .charts {
+    --c-balance: light-dark(#2f9e7b, #0a7d5c);
+    --c-staked: light-dark(#0b5c8f, #1fa2f2);
+    --c-liquidity: light-dark(#6e2cf4, #8a3ffb);
+    --c-defi: light-dark(#e06c00, #bd953f);
+    --c-stable: light-dark(#d062d6, #f94fc1);
+    --c-nft: light-dark(#a30d3c, #d91414);
+  }
+}
+
 /* Side by side once the row is wide enough to hold both. The legend takes what
    it needs between a floor and a ceiling rather than a fixed share, so a chart
    of long asset names and one of short ones both read properly. */

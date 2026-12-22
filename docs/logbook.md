@@ -10120,3 +10120,19 @@ The location matches Vite's names too (`dist/esm-DOo2C0cT.js`). Those carry a co
 10-day expiry, because the pattern knew only Django's 12 hex digits. SVG files and the web manifest joined `gzip_types`.
 
 `gzip_static` must be compiled in: `openresty -V 2>&1 | grep -o http_gzip_static_module`. Without it nginx does not start.
+
+## website/static/js/charttheme.js, static/css/input.css - the classic charts in the theme's colours (2026-12-22)
+
+Chart.js draws on a canvas, which follows no CSS variables. The charts kept one set of hex colours in all themes: a dark green
+that disappeared on dark cards, two greys for Liquidity and DeFi, white lines between slices and grey text. `charttheme.js`
+resolves the theme's own colours for text, lines and slices, and repaints when the theme or the device's scheme changes.
+
+**The payload stays as it was**, because the PDF, the Dynamic layout and the tests read it. The script maps the payload's six
+category colours to the `--c-*` properties of `.charts`. `utils/tests/test_charts.py` fails when a category colour changes in
+Python and not there. In the asset and NFT charts `#ababab` is "Others", so only the three category charts are mapped.
+
+The new colours were measured in every pairing, because any category can be empty and bring two others together. The smallest
+difference (OKLab x100) for a reader with a red-green deficiency is 11.3 in the light set and 11.0 in the dark one, with full
+colour vision 21.1 and 22.0. With the old colours Staked and DeFi differed by 2.4 for such a reader; 8 is the usual minimum.
+The historic page (`consolidated.js`) still draws
+the old colours.

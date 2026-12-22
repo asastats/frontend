@@ -1,6 +1,7 @@
 """Testing module for :py:mod:`utils.charts` module."""
 
 import json
+import re
 from copy import deepcopy
 from pathlib import Path
 from unittest import mock
@@ -1108,3 +1109,17 @@ class TestChartsCarryAssetIds:
         )
 
         assert chart["ids"] == [2200000000, 378382099]
+
+
+class TestChartThemeColors:
+    """Testing class for the theme colours `charttheme.js` draws instead of ours."""
+
+    WEBSITE = Path(__file__).parents[2]
+
+    def test_every_category_color_has_one_for_each_scheme(self):
+        script = (self.WEBSITE / "static/js/charttheme.js").read_text()
+        styles = (self.WEBSITE / "static/css/input.css").read_text()
+        mapped = dict(re.findall(r'"(#[0-9a-f]{6})": "(--c-[a-z]+)"', script))
+        assert set(mapped) == {*DISTRIBUTION_COLORS.values(), CHART_NFT_COLOR}
+        for name in mapped.values():
+            assert f"\n    {name}: light-dark(" in styles

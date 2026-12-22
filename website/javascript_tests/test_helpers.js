@@ -37,6 +37,7 @@ global.interpolate = (fmt, obj, named) =>
     : fmt.replace(/%s/g, () => String(obj.shift()));
 
 require("../static/js/numbers.js"); // sets window.Numbers, as base.html does before the page scripts
+require("../static/js/charttheme.js"); // sets window.ChartTheme, as address.html does
 
 // base.html loads fiat.js before every page script; without `data-fiat` it answers USD.
 require("../static/js/fiat.js"); // sets window.Fiat, which is the global

@@ -139,13 +139,11 @@
         plugins: {
           title: {
             display: true,
-            color: "#ababab",
             position: "bottom",
             text: "",
           },
           legend: {
             position: "left",
-            labels: { color: "#ababab" },
             // Crossing a wallet out takes it off the total, as on the other charts.
             onClick: function (event, item, legend) {
               legend.chart.toggleDataVisibility(item.index);

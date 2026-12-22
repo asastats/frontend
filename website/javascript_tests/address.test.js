@@ -348,12 +348,25 @@ describe("populatePieCharts", function () {
     address.populatePieCharts();
     expect(window.Chart).toHaveBeenCalledTimes(5);
   });
+  it('draws them in the theme\'s colours', function () {
+    var data = jest.spyOn(window.ChartTheme, 'data').mockImplementation(function (name) {
+      return { datasets: [{ data: [] }], labels: [name] };
+    });
+    address.populatePieCharts();
+    expect(window.Chart.mock.calls.map(function (call) { return call[1].data.labels[0]; }))
+      .toEqual(data.mock.calls.map(function (call) { return call[0]; }));
+    expect(data.mock.calls.map(function (call) { return call[0]; })).toContain('ratiochart');
+    data.mockRestore();
+  });
   it('sets the chart locale to the reader\'s number format', function () {
     window.Chart.defaults = {};
+    var follow = jest.spyOn(window.ChartTheme, 'follow').mockImplementation(function () {});
     jest.useFakeTimers();
     window.Chart.getChart.mockReturnValue(chartInstance());
     address.mainAddress();  // populateDistChart is not exported
     expect(window.Chart.defaults.locale).toBe(Numbers.locale());
+    expect(follow).toHaveBeenCalledTimes(1);
+    follow.mockRestore();
     window.Chart.defaults = {};
     address.populatePieCharts();
     expect(window.Chart.defaults.locale).toBe(Numbers.locale());
