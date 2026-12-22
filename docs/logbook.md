@@ -10136,3 +10136,9 @@ difference (OKLab x100) for a reader with a red-green deficiency is 11.3 in the 
 colour vision 21.1 and 22.0. With the old colours Staked and DeFi differed by 2.4 for such a reader; 8 is the usual minimum.
 The historic page (`consolidated.js`) still draws
 the old colours.
+
+## website/templates/account/base_auth.html - the button stands under its fields (2026-12-22)
+
+"Log in" and "Sign up" stood under the five provider buttons, the divider and the "Forgot your password?" links: at 989 px on a
+phone, a screen below the password field. The button now closes the form's own section, at 505 px, and is the next stop for the
+Tab key after the last field. The class `primaryAction` stays; `functional_tests/test_custom_login.py` reads its first match.

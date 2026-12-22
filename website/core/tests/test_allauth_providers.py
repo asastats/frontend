@@ -124,6 +124,12 @@ class TestCoreAllauthProviders:
 
         assert _installed_providers() == set(links)
 
+    @pytest.mark.parametrize("name", ["account_login", "account_signup"])
+    def test_core_allauth_form_button_stands_before_the_providers(self, client, name):
+        page = client.get(reverse(name)).content.decode()
+        assert page.count('class="primaryAction') == 1
+        assert page.index('class="primaryAction') < page.index('id="id_discord"')
+
     def test_core_allauth_the_expected_hosts_are_the_installed_ones(self):
         """Guards this module against the project changing under it."""
         assert set(AUTHORIZE_URLS) == _installed_providers()
