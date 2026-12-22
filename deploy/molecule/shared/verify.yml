@@ -152,6 +152,22 @@
         fail_msg: "nginx did not serve the language copy of /auth_privacy.html."
         success_msg: "nginx served /auth_privacy.html by cookie and by Accept-Language."
 
+    - name: Fetch robots.txt
+      ansible.builtin.uri:
+        url: "http://localhost/robots.txt"
+        return_content: true
+        status_code: [200]
+      register: verify_robots
+      changed_when: false
+
+    - name: Ensure robots.txt is rendered, not a raw template
+      ansible.builtin.assert:
+        that:
+          - "'Sitemap: http' in verify_robots.content"
+          - "'WEBSITE_URL' not in verify_robots.content"
+        fail_msg: "/robots.txt was served with template tags left in it, so no crawler finds the sitemap."
+        success_msg: "/robots.txt names the sitemap."
+
     - name: Verify a collected static asset is served
       ansible.builtin.uri:
         url: "http://localhost/static/logo.png"

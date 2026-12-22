@@ -10076,3 +10076,8 @@ that carries neither `Origin` nor `Referer`; whether every client of ours sends 
 its own limits (`website/api/tokens.py`), but a refusal there still holds a worker for a moment; nginx refuses before one is
 used. 429 and not 503, so `error_page 503` never answers an API client with HTML. Tested with nginx 1.22 and a stand-in for
 gunicorn: 12 requests at once gave 6 answers from the application and 6 refusals.
+
+## deploy/roles/nginx/templates/site_server_block.conf - robots.txt rendered by Django (2026-12-22)
+
+nginx served the template file itself, so crawlers read `Sitemap: {{ WEBSITE_URL }}/sitemap.xml`. Without the location the
+request reaches Django's `index_file` view, which renders it as text/plain and was there all along.
