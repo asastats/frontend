@@ -15,6 +15,19 @@
   var TYPEFACE_KEY = "typeface";
 
   /**
+   * Paint the phone browser's own bar in the page's header colour.
+   * Both media variants get it: a chosen theme outranks the phone's setting.
+   */
+  function syncThemeColor() {
+    var header = document.querySelector("header");
+    if (!header) return;
+    var color = window.getComputedStyle(header).backgroundColor;
+    Array.prototype.forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function (meta) {
+      meta.setAttribute("content", color);
+    });
+  }
+
+  /**
    * Apply `theme` to the document and remember it.
    *
    * @param {string} theme - a theme name registered in input.css
@@ -23,6 +36,7 @@
   function applyTheme(theme) {
     if (!theme) return false;
     document.documentElement.setAttribute("data-theme", theme);
+    syncThemeColor();
     try {
       localStorage.setItem(STORAGE_KEY, theme);
     } catch (e) {
@@ -478,6 +492,7 @@
     module.exports = {
       STORAGE_KEY: STORAGE_KEY,
       applyTheme: applyTheme,
+      syncThemeColor: syncThemeColor,
       applyTypeface: applyTypeface,
       TYPEFACE_KEY: TYPEFACE_KEY,
       wireTypefacePicker: wireTypefacePicker,
@@ -499,6 +514,7 @@
   } else {
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", function () {
+        if (currentTheme()) syncThemeColor();
         countThemeUse();
         wireRecentThemes(document);
         wireThemePicker(document);
@@ -509,6 +525,7 @@
         selectSchemeTab(document);
       });
     } else {
+      if (currentTheme()) syncThemeColor();
       countThemeUse();
       wireRecentThemes(document);
       wireThemePicker(document);

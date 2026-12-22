@@ -10142,3 +10142,9 @@ the old colours.
 "Log in" and "Sign up" stood under the five provider buttons, the divider and the "Forgot your password?" links: at 989 px on a
 phone, a screen below the password field. The button now closes the form's own section, at 505 px, and is the next stop for the
 Tab key after the last field. The class `primaryAction` stays; `functional_tests/test_custom_login.py` reads its first match.
+
+## website/static/js/theme.js, templates/base.html - the phone browser's bar in the page's colour (2026-12-22)
+
+`theme-color` was #ffffff for everybody, so a phone in a dark theme kept a white bar over the page. The page now names the
+header's colour of each brand theme, one per colour scheme, and `syncThemeColor()` writes the chosen theme's own into both:
+a reader's theme outranks the phone's setting. A page without a header keeps the two defaults.

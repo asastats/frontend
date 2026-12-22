@@ -19,6 +19,9 @@ snippet depends on context processors and on `user`, and testing it in
 isolation would assert less than it appears to.
 """
 
+import re
+from pathlib import Path
+
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.test import TestCase
@@ -177,3 +180,19 @@ class ThemeControlTest(TestCase):
         response = self.client.get(reverse("index"))
 
         self.assertContains(response, "data-theme-toggle", count=1)
+
+    # # the phone browser's own bar
+    def test_core_theme_control_browser_bar_starts_in_the_brand_themes(self):
+        """`theme.js` repaints it; before that it shows the header's colour."""
+        styles = Path(settings.STATICFILES_DIRS[0], "css", "input.css").read_text()
+        response = self.client.get(self.url)
+        for theme, scheme in (
+            (settings.BRAND_THEME_LIGHT, "light"),
+            (settings.BRAND_THEME_DARK, "dark"),
+        ):
+            block = styles.split(f'name: "{theme}";')[1]
+            color = re.search(r"--color-base-100: (#[0-9a-f]{6})", block)[1]
+            self.assertContains(
+                response,
+                f'media="(prefers-color-scheme: {scheme})" content="{color}"',
+            )

@@ -97,6 +97,31 @@ describe("theme.js", () => {
     });
   });
 
+  describe("syncThemeColor", () => {
+    const metas = () => [...document.querySelectorAll('meta[name="theme-color"]')].map((m) => m.content);
+
+    beforeEach(() => {
+      document.head.innerHTML =
+        '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">' +
+        '<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1724">';
+    });
+
+    afterEach(() => {
+      document.head.innerHTML = "";
+    });
+
+    it("gives the phone's browser bar the header's colour when a theme is applied", () => {
+      document.body.innerHTML = '<header style="background-color: rgb(1, 2, 3)"></header>';
+      T.applyTheme("mocha");
+      expect(metas()).toEqual(["rgb(1, 2, 3)", "rgb(1, 2, 3)"]);
+    });
+
+    it("leaves it alone on a page without a header", () => {
+      T.syncThemeColor();
+      expect(metas()).toEqual(["#ffffff", "#1b1724"]);
+    });
+  });
+
   describe("wireThemePicker", () => {
     it("ticks the saved theme so the picker opens on the current choice", () => {
       localStorage.setItem(T.STORAGE_KEY, "luxury");
