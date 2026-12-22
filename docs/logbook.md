@@ -10221,3 +10221,13 @@ of 2026-12-13 had replaced with "вы".
 
 Edited entry by entry in the `.po` files, without makemessages, and compiled with `msgfmt --check-format`. Comparing the `.mo` files
 before and after shows these 50 and nothing else. Not read by native speakers.
+
+## website/static/js/address.js, consolidated.js, index.js - page text is written as text (2026-12-22)
+
+GitHub's code scanning named five places that put a page's text into its HTML: the address field's content in the larger field that
+replaces it, an asset's unit name (its creator chooses it, at most eight bytes) in the price switches, and the currency code in the
+totals. They use `textContent` and `val()` now.
+
+The price switches read their own text to know which way to turn, and that failed for some names. "0.5 xALGO/ALGO" contains "ALGO/",
+so clicking a price of xALGO, gALGO, mALGO or TALGO changed nothing; a unit with "&" or "<" never matched the page's HTML; and "A"
+is a part of "ALGO". They look for " ALGO/" and for the unit followed by a slash now.

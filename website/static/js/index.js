@@ -106,14 +106,15 @@ function setProgress(event) {
 
 
 /**
- * Return html textarea element
+ * Return a textarea holding the entered value
  * @function createTextarea
  *
  * @param {String} value value entered in address input box
+ * @return {jQuery}
  *
  */
 function createTextarea(value) {
-  return '<textarea id="id_addresses" name="addresses" class="textarea w-full [field-sizing:content]" rows="3" autofocus="autofocus" placeholder="Enter up to five Algorand addresses" >' + value + '</textarea>';
+  return $('<textarea id="id_addresses" name="addresses" class="textarea w-full [field-sizing:content]" rows="3" autofocus="autofocus" placeholder="Enter up to five Algorand addresses"></textarea>').val(value);
 }
 
 /**

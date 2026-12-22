@@ -93,6 +93,14 @@ describe("in SECTION: Helper functions", function () {
       // to assert.
       expect($("#id_addresses").attr("class")).toContain("field-sizing:content");
     });
+    it('takes what was typed as text', function () {
+      var typed = "</textarea><b id=\"made\">x</b>";
+      $("#id_address").val(typed);
+      $(".prefix").trigger("click");
+      expect($("#made").length).toBe(0);
+      expect($("#id_addresses").val()).toBe(typed);
+      expect($("#id_bundle").val()).toBe(typed);
+    });
     it('updates the bundle when the textarea changes', function () {
       $("#id_address").val("ADDR-ONE");
       $(".prefix").trigger("click");

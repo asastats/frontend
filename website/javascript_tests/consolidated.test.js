@@ -249,10 +249,12 @@ describe("setTotalNoNft (via mainConsolidated)", function () {
     localStorage.setItem("htotalnonft", "y");
     consolidated.mainConsolidated();
     expect($(".totalnonft input[type=checkbox]").prop("checked")).toBe(true);
+    expect($(".pricetip")[0].textContent).toMatch(/ USD$/);
   });
   it('computes the total with NFTs in ALGO', function () {
     consolidated.mainConsolidated();
     expect($(".totalnonft input[type=checkbox]").prop("checked")).toBe(false);
+    expect($(".pricetip")[0].textContent).toMatch(/ ALGO$/);
   });
 });
 

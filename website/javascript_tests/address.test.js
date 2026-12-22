@@ -273,43 +273,47 @@ describe("toggleCurrency", function () {
 });
 
 
+/** Make an element a price row as the server writes it, switched by `handler`. */
+function priceRow(selector, unit, text, handler) {
+  var el = $(selector).off("click").on("click", handler)[0];
+  el.dataset.unit = unit;
+  el.dataset.val = "2";
+  el.textContent = text;
+  return el;
+}
+
+
 describe("togglePrice", function () {
-  it('switches to ALGO/unit form', function () {
-    var el = $(".price")[0];
-    address.togglePrice.call(el, { target: { innerHTML: "2 USD/ALGO" } });
-    expect(el.innerHTML).toContain("ALGO/");
-  });
-  it('switches to reciprocal form', function () {
-    var el = $(".price")[0];
-    address.togglePrice.call(el, { target: { innerHTML: "2 ALGO/USD" } });
-    expect(el.innerHTML).toContain("/ALGO");
+
+  it.each(["USDC", "xALGO", "A&B", "<b>x</b>"])('switches the price of %s there and back', function (unit) {
+    var el = priceRow(".price", unit, "0.50 " + unit + "/ALGO", address.togglePrice);
+    $(el).trigger("click");
+    expect(el.textContent).toBe("2.00 ALGO/" + unit);
+    $(el).trigger("click");
+    expect(el.textContent).toBe("0.50 " + unit + "/ALGO");
+    expect(el.children.length).toBe(0);
   });
 });
 
 
 describe("toggleUnitPrice", function () {
-  it('shows reciprocal in ALGO', function () {
-    var el = $(".unitprice")[0];
-    address.toggleUnitPrice.call(el, { target: { innerHTML: "nope" } });
-    expect(el.innerHTML).toContain("/ALGO");
+  // "A" is a part of "ALGO", the text the row starts with.
+  it.each(["USDC", "xALGO", "A", "A&B", "<b>x</b>"])('switches the price of %s there and back', function (unit) {
+    var el = priceRow(".unitprice", unit, "2 ALGO", address.toggleUnitPrice);
+    $(el).trigger("click");
+    expect(el.textContent).toBe("0.50 " + unit + "/ALGO");
+    $(el).trigger("click");
+    expect(el.textContent).toBe("2.00 ALGO");
+    expect(el.children.length).toBe(0);
   });
-  it('shows direct value in USD', function () {
+
+  it('switches between the two in USD', function () {
     localStorage.setItem("cur", "USD");
-    var el = $(".unitprice")[0];
-    address.toggleUnitPrice.call(el, { target: { innerHTML: "USDC" } });
-    expect(el.innerHTML).toContain("USD");
-  });
-
-  it('shows the direct price when the label already names the unit', function () {
-    // The control flips between `X/ALGO` and `ALGO/X`, and which way round it
-    // goes is decided by whether the text already contains the asset's own
-    // unit. Both directions are reachable from a real row.
-    var el = $(".unitprice")[0];
-
-    address.toggleUnitPrice.call(el, { target: { innerHTML: el.dataset.unit } });
-
-    expect(el.innerHTML).toContain("ALGO");
-    expect(el.innerHTML).not.toContain("/ALGO");
+    var el = priceRow(".unitprice", "USDC", "2 ALGO", address.toggleUnitPrice);
+    $(el).trigger("click");
+    expect(el.textContent).toMatch(/ USDC\/USD$/);
+    $(el).trigger("click");
+    expect(el.textContent).toMatch(/^[\d.,]+ USD$/);
   });
 });
 
@@ -3230,11 +3234,11 @@ describe("a reader whose fiat is EUR", function () {
   it('labels a unit price in EUR', function () {
     eur();
     localStorage.setItem("cur", "EUR");
-    var el = $(".unitprice")[0];
-    address.toggleUnitPrice.call(el, { target: { innerHTML: el.dataset.unit } });
-    expect(el.innerHTML).toContain(" EUR");
-    address.toggleUnitPrice.call(el, { target: { innerHTML: "nope" } });
-    expect(el.innerHTML).toContain("/EUR");
+    var el = priceRow(".unitprice", "USDC", "2 ALGO", address.toggleUnitPrice);
+    $(el).trigger("click");
+    expect(el.textContent).toMatch(/ USDC\/EUR$/);
+    $(el).trigger("click");
+    expect(el.textContent).toMatch(/^[\d.,]+ EUR$/);
   });
 
   it('converts chart totals with the rate', function () {

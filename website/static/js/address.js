@@ -1516,11 +1516,12 @@ function fillEpochs(root) {
  *
  */
 function togglePrice(event) {
-  var reciprocal = event.target.innerHTML.indexOf("ALGO/") !== -1 ? false : true;
+  // The space tells "ALGO/xALGO" from "xALGO/ALGO".
+  var reciprocal = event.target.textContent.indexOf(" ALGO/") === -1;
   if (reciprocal) {
-    this.innerHTML = Numbers.format(parseFloat(this.dataset.val), { minimumFractionDigits: 2, maximumFractionDigits: 8 }) + " ALGO/" + this.dataset.unit;
+    this.textContent = Numbers.format(parseFloat(this.dataset.val), { minimumFractionDigits: 2, maximumFractionDigits: 8 }) + " ALGO/" + this.dataset.unit;
   } else {
-    this.innerHTML = Numbers.format(parseFloat(1.0 / this.dataset.val), { minimumFractionDigits: 2, maximumFractionDigits: 8 }) + " " + this.dataset.unit + "/ALGO";
+    this.textContent = Numbers.format(parseFloat(1.0 / this.dataset.val), { minimumFractionDigits: 2, maximumFractionDigits: 8 }) + " " + this.dataset.unit + "/ALGO";
   }
 }
 
@@ -1543,11 +1544,11 @@ function toggleUnitPrice(event) {
   }
   var unit = currencyLabel(code);
 
-  var reciprocal = event.target.innerHTML.indexOf(this.dataset.unit) !== -1 ? false : true;
+  var reciprocal = event.target.textContent.indexOf(this.dataset.unit + "/") === -1;
   if (reciprocal) {
-    this.innerHTML = Numbers.format(parseFloat(1.0 / value), { minimumFractionDigits: 2, maximumFractionDigits: 6 }) + " " + this.dataset.unit + "/" + unit;
+    this.textContent = Numbers.format(parseFloat(1.0 / value), { minimumFractionDigits: 2, maximumFractionDigits: 6 }) + " " + this.dataset.unit + "/" + unit;
   } else {
-    this.innerHTML = Numbers.format(parseFloat(value), { minimumFractionDigits: 2, maximumFractionDigits: 6 }) + " " + unit;
+    this.textContent = Numbers.format(parseFloat(value), { minimumFractionDigits: 2, maximumFractionDigits: 6 }) + " " + unit;
   }
 }
 
@@ -1815,12 +1816,12 @@ function setTotalNoNft(value) {
   if (Fiat.isFiatSide(code)) {
     $(".pricetip").each(function () {
       setTip(this, cur(total * price) + " ALGO (" + dec6(price / rate) + " ALGO/" + fiat + ")");
-      this.innerHTML = cur(total * rate) + " " + fiat;
+      this.textContent = cur(total * rate) + " " + fiat;
     });
   } else {
     $(".pricetip").each(function () {
       setTip(this, cur(total * rate) + " " + fiat + " (" + dec6(pricealgo * rate) + " " + fiat + "/ALGO)");
-      this.innerHTML = cur(total * price) + " ALGO";
+      this.textContent = cur(total * price) + " ALGO";
     });
   }
 

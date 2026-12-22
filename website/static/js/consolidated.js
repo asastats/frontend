@@ -407,12 +407,12 @@ function setTotalNoNft(value) {
   if (isFiatSide(code)) {
     $(".pricetip").each(function () {
       setTip(this, cur(total * price) + " ALGO (" + dec6(price / shown.rate) + " ALGO/" + shown.code + ")");
-      this.innerHTML = cur(total * shown.rate) + " " + shown.code;
+      this.textContent = cur(total * shown.rate) + " " + shown.code;
     });
   } else {
     $(".pricetip").each(function () {
       setTip(this, cur(total * shown.rate) + " " + shown.code + " (" + dec6(pricealgo * shown.rate) + " " + shown.code + "/ALGO)");
-      this.innerHTML = cur(total * price) + " ALGO";
+      this.textContent = cur(total * price) + " ALGO";
     });
   }
 
