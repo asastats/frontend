@@ -10109,3 +10109,14 @@ the session cookie is `SameSite=Lax` and never reaches a page framed by another 
 
 `always` puts the headers on error answers as well. `backend/deploy` includes `ssl.conf` for api.asastats.com, so that site
 gets the same headers.
+
+## deploy/roles/projectsetup/tasks/project_scripts.yml - scripts and styles compressed once (2026-12-22)
+
+nginx compressed every script and style again for each request, at level 3. After `collectstatic` the deploy now writes a `.gz`
+at level 9 beside each hashed file, and `gzip_static` sends that. For the reader the stylesheet falls from 61,883 to 51,798
+bytes and the largest wallet script from 262,393 to 237,749. A second run writes nothing.
+
+The location matches Vite's names too (`dist/esm-DOo2C0cT.js`). Those carry a content hash of their own, but had the plain
+10-day expiry, because the pattern knew only Django's 12 hex digits. SVG files and the web manifest joined `gzip_types`.
+
+`gzip_static` must be compiled in: `openresty -V 2>&1 | grep -o http_gzip_static_module`. Without it nginx does not start.

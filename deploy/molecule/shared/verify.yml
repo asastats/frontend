@@ -182,6 +182,39 @@
         fail_msg: "Collected static asset was not served by nginx."
         success_msg: "Static assets are served by nginx."
 
+    - name: Find the compressed copies of the wallet code
+      ansible.builtin.find:
+        paths: "{{ site_path }}/static/dist"
+        patterns: "*.js.gz"
+      register: verify_compressed
+
+    - name: Assert the hashed scripts were compressed
+      ansible.builtin.assert:
+        that:
+          - verify_compressed.matched > 0
+        fail_msg: "No .js.gz beside the wallet code, so nginx compresses it again on every request."
+        success_msg: "The hashed scripts have a compressed copy."
+
+    - name: Fetch one of them from nginx
+      vars:
+        verify_script: "{{ verify_compressed.files[0].path | basename | regex_replace('\\.gz$', '') }}"
+      ansible.builtin.uri:
+        url: "http://localhost/static/dist/{{ verify_script }}"
+        headers:
+          Accept-Encoding: gzip
+        decompress: false
+        status_code: [200]
+      register: verify_compressed_answer
+      changed_when: false
+
+    - name: Assert nginx sent the compressed copy as it is
+      ansible.builtin.assert:
+        that:
+          - verify_compressed_answer.content_encoding | default('') == 'gzip'
+          - verify_compressed_answer.content_length | default(0) | int == verify_compressed.files[0].size
+        fail_msg: "nginx did not send the .gz copy: gzip_static is off or the location does not match."
+        success_msg: "nginx sends the compressed copies."
+
     # Cross-repo coupling: api.asastats.com drop-in must be includable
     # docs/logbook.md#deploymoleculesharedverifyyml
     - name: Read the nginx main configuration

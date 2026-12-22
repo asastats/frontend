@@ -84,6 +84,28 @@
   tags: [project-setup, run-project-scripts, update-project-code]
   # See docs/logbook.md#deployrolesprojectsetuptasksproject_scriptsyml
 
+# `gzip_static` in site_server_block.conf sends these copies. Written aside and
+# moved, so an interrupted run never leaves half a file to be served.
+- name: Compress the hashed scripts and styles once, at the highest level
+  ansible.builtin.shell: |
+    set -euo pipefail
+    find "{{ site_path }}/static" -regextype posix-extended -type f \
+      -regex '.*(\.[0-9a-f]{12}\.(css|js)|/dist/.+-[A-Za-z0-9_-]{8}\.js)' -print0 |
+      while IFS= read -r -d '' file; do
+        if [ ! -e "$file.gz" ]; then
+          gzip -9 -n -c "$file" > "$file.gz.part"
+          mv "$file.gz.part" "$file.gz"
+          echo "$file"
+        fi
+      done
+  args:
+    executable: /bin/bash
+  become: true
+  become_user: "{{ webapp_user }}"
+  register: projectsetup_compress_static
+  changed_when: projectsetup_compress_static.stdout | length > 0
+  tags: [project-setup, run-project-scripts, update-project-code]
+
 # nginx serves these files for its own error pages (site_server_block.conf).
 - name: Render the error pages nginx serves
   ansible.builtin.command: ./rendererrorpages.sh
