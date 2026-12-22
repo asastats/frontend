@@ -10148,3 +10148,14 @@ Tab key after the last field. The class `primaryAction` stays; `functional_tests
 `theme-color` was #ffffff for everybody, so a phone in a dark theme kept a white bar over the page. The page now names the
 header's colour of each brand theme, one per colour scheme, and `syncThemeColor()` writes the chosen theme's own into both:
 a reader's theme outranks the phone's setting. A page without a header keeps the two defaults.
+
+## wallet/src/entry.ts - the wallet code loads when a page can use it (2026-12-22)
+
+Every page loaded the whole wallet package, 1,025,872 bytes (303,893 compressed), because `bundle.js` imported `main.ts` at
+once. It now waits for one of the mount points in `MOUNTS`. A signed-out page has its only one inside the closed sign-in
+dialog, so there the import starts when the dialog opens; the list of wallets was requested 0.35 s after the click on a local
+copy. The swap and sweep markers arrive by htmx, hence the listener on `htmx:after:settle`.
+
+**A new mount point must be added to `MOUNTS`**, or its feature never starts. `entry.test.ts` reads the bootstraps' own
+selectors and fails when one is missing. Two cases load everything at once, as before: the app, which finishes interrupted
+wallet steps and clears them at logout on any page, and the browser tests' mock wallet. Not tested with a real wallet.
