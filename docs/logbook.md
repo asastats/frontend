@@ -10049,3 +10049,14 @@ third has `set -o pipefail` (the crontab's SHELL is bash). Output and mail are a
 The address pattern of the monthly transparency reports ended at 2026. From the first 2027 report on, `/sitemap.xml` would have
 answered 500, because the sitemap reverses the address of every report, and the report's own address would have been read as a
 bundle name. The pattern now covers 2020 to 2099. The year in the footer was typed in; it comes from `{% now "Y" %}` now.
+
+## website/api/stream.py - an open connection is checked again (2026-12-22)
+
+The credential and the tier were read once, when the connection opened. A revoked key, a deleted account or an ended
+subscription kept receiving data until the client left. `admitted()` now runs again every `RECHECK_EVERY` seconds (300) and
+closes with the codes of a refused connection. An error during that check, such as the database being away, is logged and keeps
+the connection until the next one.
+
+Both database reads moved from `sync_to_async` to `database_sync_to_async`. Daphne sends no `request_started`, so nothing closed
+a dead connection: after PostgreSQL dropped it, every sign-in in that process failed until another WebSocket of the same process
+repaired it (3 of 3 attempts on a local copy).

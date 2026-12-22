@@ -643,6 +643,8 @@ Add `?lang=<code>` to the URL for the program texts and the `detail` messages
 in another language, as `lang` does on the REST endpoints.
 A refused connection is closed with 4401 (bad credentials), 4403 (tier),
 4429 (too many connections) or 4503 (live data unavailable).
+The credentials and the tier are checked again every few minutes. When either
+ends, the open connection is closed with the same code.
 
 __What your tier includes:__
 

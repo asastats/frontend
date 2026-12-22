@@ -16,6 +16,7 @@ from urllib.parse import parse_qs
 import msgpack
 from algosdk.encoding import is_valid_address
 from asgiref.sync import sync_to_async
+from channels.db import database_sync_to_async
 from channels.generic.websocket import AsyncJsonWebsocketConsumer
 from django.conf import settings
 from django.core.serializers.json import DjangoJSONEncoder
@@ -55,6 +56,8 @@ CONNECTION_STALE = 120
 TICK = 1.0
 #: Seconds between renewing the page in the live pass and the member above.
 RENEW_EVERY = 30
+#: Seconds between checks that the credential and the tier still hold.
+RECHECK_EVERY = 300
 #: Seconds of silence before a heartbeat frame (nginx reads time out at 241).
 HEARTBEAT_EVERY = 60
 #: Subscribe messages one connection may send per minute.
@@ -393,8 +396,30 @@ class LiveConsumer(AsyncJsonWebsocketConsumer):
         self.subscribes = []
         await self.accept()
 
+        admitted = await self.admitted()
+        if admitted is None:
+            return None
+        user, permission, limit = admitted
+        if not await off_thread(claim)(user.pk, self.channel_name, limit):
+            return await self.refuse(
+                CLOSE_TOO_MANY,
+                "too_many_connections",
+                gettext("Your subscription allows %(limit)s open connections.")
+                % {"limit": limit},
+            )
+
+        self.user = user
+        self.permission = permission
+        self.checked = self.sent = time.monotonic()
+        await self.send_json({"type": "ready", "connections": limit})
+        self.loop = asyncio.ensure_future(self.watch())
+
+    async def admitted(self):
+        """Return `(user, permission, limit)`, or None after refusing the caller."""
         try:
-            user = await sync_to_async(authenticate)(self.scope.get("headers", []))
+            user = await database_sync_to_async(authenticate)(
+                self.scope.get("headers", [])
+            )
         except AuthenticationFailed as error:
             return await self.refuse(
                 CLOSE_UNAUTHENTICATED, "not_authenticated", str(error.detail)
@@ -411,22 +436,10 @@ class LiveConsumer(AsyncJsonWebsocketConsumer):
                 ),
             )
 
-        permission, limit, refusal = await sync_to_async(entitlement)(user)
+        permission, limit, refusal = await database_sync_to_async(entitlement)(user)
         if refusal:
             return await self.refuse(*refusal)
-        if not await off_thread(claim)(user.pk, self.channel_name, limit):
-            return await self.refuse(
-                CLOSE_TOO_MANY,
-                "too_many_connections",
-                gettext("Your subscription allows %(limit)s open connections.")
-                % {"limit": limit},
-            )
-
-        self.user = user
-        self.permission = permission
-        self.sent = time.monotonic()
-        await self.send_json({"type": "ready", "connections": limit})
-        self.loop = asyncio.ensure_future(self.watch())
+        return user, permission, limit
 
     async def refuse(self, code, error, detail):
         """Send an error frame and close with `code`."""
@@ -548,6 +561,14 @@ class LiveConsumer(AsyncJsonWebsocketConsumer):
     async def step(self, renewed):
         """Run one tick and return when the connection was last renewed."""
         now = time.monotonic()
+        if now - self.checked >= RECHECK_EVERY:
+            self.checked = now
+            admitted = await self.admitted()
+            if admitted is None:
+                self.subscription = None
+                return renewed
+            self.permission = admitted[1]
+
         subscription = self.subscription
         if now - renewed >= RENEW_EVERY:
             await off_thread(refresh)(self.user.pk, self.channel_name)

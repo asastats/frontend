@@ -6,6 +6,7 @@ from decimal import Decimal
 
 import msgpack
 import pytest
+from asgiref.sync import sync_to_async
 from channels.testing import WebsocketCommunicator
 from django.contrib.auth.models import User
 from django.utils import translation
@@ -381,8 +382,6 @@ async def _keyed_user(username, tier="Professional"):
         )
         return user, secret
 
-    from asgiref.sync import sync_to_async
-
     return await sync_to_async(make)()
 
 
@@ -577,6 +576,43 @@ class TestLiveConsumer:
         frames = [await communicator.receive_json_from() for _ in range(3)]
         assert {"type": "heartbeat"} in frames
         assert live_world["subscribe"].call_count >= 2
+        await communicator.disconnect()
+
+    @pytest.mark.parametrize(
+        "change, code, error",
+        [
+            ("revoked", stream.CLOSE_UNAUTHENTICATED, "not_authenticated"),
+            ("lapsed", stream.CLOSE_FORBIDDEN, "forbidden"),
+        ],
+    )
+    async def test_api_stream_consumer_closes_when_the_right_to_it_ends(
+        self, live_world, mocker, change, code, error
+    ):
+        mocker.patch("api.stream.RECHECK_EVERY", 0)
+        user, secret = await _keyed_user(f"ws_{change}")
+        communicator = await _connect(f"Api-Key {secret}")
+        assert (await communicator.receive_json_from())["type"] == "ready"
+
+        def end():
+            if change == "revoked":
+                ApiKey.objects.filter(profile__user=user).delete()
+            else:
+                Profile.objects.filter(user=user).update(permission=0)
+
+        await sync_to_async(end)()
+        await _closed_with(communicator, code, error)
+        await communicator.disconnect()
+
+    async def test_api_stream_consumer_keeps_a_connection_still_entitled(
+        self, live_world, mocker
+    ):
+        mocker.patch("api.stream.RECHECK_EVERY", 0)
+        checks = mocker.spy(stream, "entitlement")
+        _, secret = await _keyed_user("ws_still")
+        communicator = await _connect(f"Api-Key {secret}")
+        assert (await communicator.receive_json_from())["type"] == "ready"
+        assert await communicator.receive_nothing(timeout=0.3)
+        assert checks.call_count >= 2
         await communicator.disconnect()
 
     async def test_api_stream_consumer_drops_a_page_the_renewal_refuses(
