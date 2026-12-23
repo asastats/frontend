@@ -46,6 +46,12 @@ SERVER_KEY_COUNT_ERROR = ngettext_lazy(
 SERVER_KEY_NAME_ERROR = _("Give the key a name, so you can tell it apart later.")
 SERVER_KEY_REVOKED_MESSAGE = _("Server key revoked. It stops working immediately.")
 SERVER_KEY_NOT_FOUND_ERROR = _("That server key no longer exists.")
+API_TOKENS_REVOKED_MESSAGE = _("All tokens revoked. They stop working immediately.")
+#: Not translated: only the accounts in `API_LIVE_SHARED_TOKEN_USER_IDS` see it.
+API_TOKENS_SHARED_ERROR = (
+    "The website or the phone app works with a token of this account, so its tokens "
+    "can't be revoked here."
+)
 
 SUBSCRIPTION_TIER_BUNDLE_NAMES_COUNT = {
     "Trial": (BundleLimit(0, 5),),

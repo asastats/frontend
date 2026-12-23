@@ -10269,3 +10269,27 @@ home page.
 Four texts were corrected with it. Ukrainian: "підписки" instead of "передплати", as everywhere else, and "сплачено" instead of
 "заплатив", which assumed a man. Brazilian: borrowed positions are "tomadas em empréstimo", because "emprestadas" can also mean lent.
 Edited without makemessages, compiled with `msgfmt --check-format`, not read by native speakers.
+
+## website/core/views.py:ProfileApiTokensRevokeView, core/models.py:Profile.jwt_valid_from - a reader revokes their own tokens (2026-12-22)
+
+A token pair works for one and two years, and only an administrator could end it (`revoke_api_tokens`). `/profile/api/` has a button
+now, behind a fold-out, so that it takes two clicks.
+
+**A second cutoff, for token pairs only.** `api_tokens_valid_from` refuses server keys as well. Somebody who has moved to server keys
+and wants the old pairs dead would stop their own servers with it, and each key has its own Revoke. The later of the two moments
+counts, so neither the command nor the button can weaken what the other did; `--restore` clears only the command's.
+
+**Not for the accounts in `API_LIVE_SHARED_TOKEN_USER_IDS`.** The site's widgets and the phone app work with a token of those accounts,
+and one click would stop them for every reader. The page gives the reason instead of the button, and the view refuses the request too.
+
+**Two sentences on the page were wrong.** "Obtaining a new pair invalidates the tokens above": nothing did that, the old pair worked on
+until it expired. "You have no tokens yet": the page can't know, because tokens are not stored.
+
+- `iat` counts whole seconds, so a pair obtained in the same second as the click is refused too. It fails on the safe side.
+- An open live connection ends at its next check, within five minutes (`RECHECK_EVERY` in `api/stream.py`).
+- The page that shows a pair is sent with `Cache-Control: no-store` now, like the one that shows a new server key. Without it the browser
+  kept a copy, and "Back" showed the tokens on a shared computer even after signing out.
+- The engine and the router don't check these tokens, so the website's column reaches everything that accepts one.
+- The Russian text for a revoked token said "Выпусти", the only informal verb left in that catalogue; it is "Выпустите" now.
+
+Migration core 0024, one nullable column. Texts in 15 languages, edited without makemessages, not read by native speakers.

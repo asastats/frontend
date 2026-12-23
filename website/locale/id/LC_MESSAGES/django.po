@@ -6240,13 +6240,14 @@ msgstr ""
 "Kirim token ini sebagai header <code class=\"text-xs\">Authorization</code> "
 "pada permintaan API."
 
-#: templates/profile_api.html:63
+#: templates/profile_api.html:61
 msgid ""
-"You have no tokens yet. Obtaining a pair gives you a refresh token and an "
-"access token for the ASA Stats API."
+"Obtaining a pair gives you a refresh token and an access token for the ASA "
+"Stats API. We don't store them, so copy them while they are shown."
 msgstr ""
-"Kamu belum punya token. Dengan mendapatkan sepasang token, kamu menerima "
-"refresh token dan access token untuk API ASA Stats."
+"Dengan mendapatkan sepasang token, kamu menerima refresh token dan access "
+"token untuk API ASA Stats. Kami tidak menyimpannya, jadi salin selagi "
+"ditampilkan."
 
 #: templates/profile_api.html:70
 msgid "Obtain a new pair"
@@ -6256,9 +6257,32 @@ msgstr "Dapatkan pasangan baru"
 msgid "Obtain token pair"
 msgstr "Dapatkan pasangan token"
 
-#: templates/profile_api.html:73
-msgid "Obtaining a new pair invalidates the tokens above."
-msgstr "Mendapatkan pasangan baru membuat token di atas tidak berlaku lagi."
+#: templates/profile_api.html:71
+msgid ""
+"A new pair doesn't replace the tokens above. They work until they expire or "
+"you revoke them."
+msgstr ""
+"Pasangan baru tidak menggantikan token di atas. Token itu berfungsi sampai "
+"kedaluwarsa atau kamu mencabutnya."
+
+#: templates/profile_api.html:79
+msgid "Revoke all tokens"
+msgstr "Cabut semua token"
+
+#: templates/profile_api.html:82
+msgid ""
+"Every refresh and access token you have obtained so far stops working, in "
+"every program that uses one. This can't be undone, but you can obtain a new "
+"pair afterwards. Server keys are not affected."
+msgstr ""
+"Semua refresh token dan access token yang sudah kamu dapatkan berhenti "
+"berfungsi, di setiap program yang memakainya. Tindakan ini tidak bisa "
+"dibatalkan, tetapi setelah itu kamu bisa mendapatkan pasangan baru. Kunci "
+"server tidak terpengaruh."
+
+#: templates/profile_api.html:85
+msgid "Yes, revoke all tokens"
+msgstr "Ya, cabut semua token"
 
 #: templates/profile_api.html:85
 msgid "Server keys"
@@ -9368,6 +9392,10 @@ msgstr "Beri nama kunci, agar kamu bisa membedakannya nanti."
 #: utils/constants/users.py:47
 msgid "Server key revoked. It stops working immediately."
 msgstr "Kunci server dicabut. Kunci langsung berhenti berfungsi."
+
+#: utils/constants/users.py:49
+msgid "All tokens revoked. They stop working immediately."
+msgstr "Semua token dicabut. Token langsung berhenti berfungsi."
 
 #: utils/constants/users.py:48
 msgid "That server key no longer exists."

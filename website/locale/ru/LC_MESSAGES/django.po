@@ -24,7 +24,7 @@ msgstr ""
 msgid ""
 "This API token has been revoked. Issue a new one from your profile's API "
 "token page."
-msgstr "Этот API-токен отозван. Выпусти новый на странице API-токена в своём профиле."
+msgstr "Этот API-токен отозван. Выпустите новый на странице API-токена в своём профиле."
 
 #: api/authentication.py:103
 #, python-format
@@ -5512,11 +5512,13 @@ msgid ""
 "API requests."
 msgstr "Отправляйте его в заголовке <code class=\"text-xs\">Authorization</code> запросов к API."
 
-#: templates/profile_api.html:63
+#: templates/profile_api.html:61
 msgid ""
-"You have no tokens yet. Obtaining a pair gives you a refresh token and an "
-"access token for the ASA Stats API."
-msgstr "У вас ещё нет токенов. Получив пару, вы будете иметь токен обновления и токен доступа для API ASA Stats."
+"Obtaining a pair gives you a refresh token and an access token for the ASA "
+"Stats API. We don't store them, so copy them while they are shown."
+msgstr ""
+"Получив пару, вы будете иметь токен обновления и токен доступа для API ASA "
+"Stats. Мы их не храним, поэтому скопируйте их, пока они показаны."
 
 #: templates/profile_api.html:70
 msgid "Obtain a new pair"
@@ -5526,9 +5528,31 @@ msgstr "Получить новую пару"
 msgid "Obtain token pair"
 msgstr "Получить пару токенов"
 
-#: templates/profile_api.html:73
-msgid "Obtaining a new pair invalidates the tokens above."
-msgstr "Получение новой пары делает токены выше недействительными."
+#: templates/profile_api.html:71
+msgid ""
+"A new pair doesn't replace the tokens above. They work until they expire or "
+"you revoke them."
+msgstr ""
+"Новая пара не заменяет токены выше. Они работают, пока не истечёт их срок "
+"или пока вы их не отзовёте."
+
+#: templates/profile_api.html:79
+msgid "Revoke all tokens"
+msgstr "Отозвать все токены"
+
+#: templates/profile_api.html:82
+msgid ""
+"Every refresh and access token you have obtained so far stops working, in "
+"every program that uses one. This can't be undone, but you can obtain a new "
+"pair afterwards. Server keys are not affected."
+msgstr ""
+"Все полученные до сих пор токены обновления и доступа перестают работать в "
+"каждой программе, которая их использует. Это действие нельзя отменить, но "
+"после него можно получить новую пару. Серверные ключи продолжают работать."
+
+#: templates/profile_api.html:85
+msgid "Yes, revoke all tokens"
+msgstr "Да, отозвать все токены"
 
 #: templates/profile_api.html:85
 msgid "Server keys"
@@ -8422,6 +8446,10 @@ msgstr "Дайте ключу название, чтобы потом его р�
 #: utils/constants/users.py:47
 msgid "Server key revoked. It stops working immediately."
 msgstr "Серверный ключ отозван. Он сразу перестаёт работать."
+
+#: utils/constants/users.py:49
+msgid "All tokens revoked. They stop working immediately."
+msgstr "Все токены отозваны. Они сразу перестают работать."
 
 #: utils/constants/users.py:48
 msgid "That server key no longer exists."

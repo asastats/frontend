@@ -6113,13 +6113,13 @@ msgstr ""
 "API リクエストの <code class=\"text-xs\">Authorization</code> ヘッダーとして"
 "送信します。"
 
-#: templates/profile_api.html:63
+#: templates/profile_api.html:61
 msgid ""
-"You have no tokens yet. Obtaining a pair gives you a refresh token and an "
-"access token for the ASA Stats API."
+"Obtaining a pair gives you a refresh token and an access token for the ASA "
+"Stats API. We don't store them, so copy them while they are shown."
 msgstr ""
-"トークンはまだありません。ペアを取得すると、ASA Stats API 用のリフレッシュ"
-"トークンとアクセストークンが発行されます。"
+"ペアを取得すると、ASA Stats API 用のリフレッシュトークンとアクセストークンが"
+"発行されます。保存はしないので、表示されている間にコピーしてください。"
 
 #: templates/profile_api.html:70
 msgid "Obtain a new pair"
@@ -6129,9 +6129,31 @@ msgstr "新しいペアを取得"
 msgid "Obtain token pair"
 msgstr "トークンペアを取得"
 
-#: templates/profile_api.html:73
-msgid "Obtaining a new pair invalidates the tokens above."
-msgstr "新しいペアを取得すると、上のトークンは無効になります。"
+#: templates/profile_api.html:71
+msgid ""
+"A new pair doesn't replace the tokens above. They work until they expire or "
+"you revoke them."
+msgstr ""
+"新しいペアを取得しても、上のトークンは置き換わりません。期限が切れるか、取り"
+"消すまで使えます。"
+
+#: templates/profile_api.html:79
+msgid "Revoke all tokens"
+msgstr "すべてのトークンを取り消す"
+
+#: templates/profile_api.html:82
+msgid ""
+"Every refresh and access token you have obtained so far stops working, in "
+"every program that uses one. This can't be undone, but you can obtain a new "
+"pair afterwards. Server keys are not affected."
+msgstr ""
+"これまでに取得したリフレッシュトークンとアクセストークンは、使用中のどのプロ"
+"グラムでも使えなくなります。元に戻せませんが、その後で新しいペアを取得できま"
+"す。サーバーキーには影響しません。"
+
+#: templates/profile_api.html:85
+msgid "Yes, revoke all tokens"
+msgstr "はい、すべてのトークンを取り消します"
 
 #: templates/profile_api.html:85
 msgid "Server keys"
@@ -9202,6 +9224,10 @@ msgstr "後で区別できるよう、キーに名前を付けてください。
 #: utils/constants/users.py:47
 msgid "Server key revoked. It stops working immediately."
 msgstr "サーバーキーを取り消しました。すぐに使えなくなります。"
+
+#: utils/constants/users.py:49
+msgid "All tokens revoked. They stop working immediately."
+msgstr "すべてのトークンを取り消しました。すぐに使えなくなります。"
 
 #: utils/constants/users.py:48
 msgid "That server key no longer exists."

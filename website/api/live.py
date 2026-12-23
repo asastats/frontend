@@ -102,6 +102,7 @@ def is_shared_token(user_pk):
     the live pass, and spend one warm set of five between all of them. Excluded
     by name rather than by tier, so an upgrade cannot quietly admit it.
     `WIDGETS_API_TOKEN` has the same shape and belongs in the same list.
+    The API token page doesn't offer these accounts to revoke their tokens.
 
     :param user_pk: the caller's primary key
     :type user_pk: int

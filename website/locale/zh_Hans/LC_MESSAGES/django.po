@@ -5880,13 +5880,13 @@ msgid ""
 msgstr ""
 "在 API 请求的 <code class=\"text-xs\">Authorization</code> 请求头中发送它。"
 
-#: templates/profile_api.html:63
+#: templates/profile_api.html:61
 msgid ""
-"You have no tokens yet. Obtaining a pair gives you a refresh token and an "
-"access token for the ASA Stats API."
+"Obtaining a pair gives you a refresh token and an access token for the ASA "
+"Stats API. We don't store them, so copy them while they are shown."
 msgstr ""
-"你还没有令牌。获取一对令牌后，你将得到用于 ASA Stats API 的刷新令牌和访问令"
-"牌。"
+"获取一对令牌后，你将得到用于 ASA Stats API 的刷新令牌和访问令牌。我们不保存它"
+"们，请在显示时复制。"
 
 #: templates/profile_api.html:70
 msgid "Obtain a new pair"
@@ -5896,9 +5896,28 @@ msgstr "获取新的一对"
 msgid "Obtain token pair"
 msgstr "获取一对令牌"
 
-#: templates/profile_api.html:73
-msgid "Obtaining a new pair invalidates the tokens above."
-msgstr "获取新的一对会使上面的令牌失效。"
+#: templates/profile_api.html:71
+msgid ""
+"A new pair doesn't replace the tokens above. They work until they expire or "
+"you revoke them."
+msgstr "新的一对不会取代上面的令牌。它们在过期或被你撤销之前一直有效。"
+
+#: templates/profile_api.html:79
+msgid "Revoke all tokens"
+msgstr "撤销所有令牌"
+
+#: templates/profile_api.html:82
+msgid ""
+"Every refresh and access token you have obtained so far stops working, in "
+"every program that uses one. This can't be undone, but you can obtain a new "
+"pair afterwards. Server keys are not affected."
+msgstr ""
+"你至今获取的所有刷新令牌和访问令牌都将失效，使用它们的程序都会受到影响。此操"
+"作不可逆，但之后你可以获取新的一对。服务器密钥不受影响。"
+
+#: templates/profile_api.html:85
+msgid "Yes, revoke all tokens"
+msgstr "是的，撤销所有令牌"
 
 #: templates/profile_api.html:85
 msgid "Server keys"
@@ -8854,6 +8873,10 @@ msgstr "给密钥起个名字，以便日后区分。"
 #: utils/constants/users.py:47
 msgid "Server key revoked. It stops working immediately."
 msgstr "服务器密钥已撤销，立即失效。"
+
+#: utils/constants/users.py:49
+msgid "All tokens revoked. They stop working immediately."
+msgstr "所有令牌已撤销，立即失效。"
 
 #: utils/constants/users.py:48
 msgid "That server key no longer exists."

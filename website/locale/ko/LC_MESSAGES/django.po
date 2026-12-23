@@ -6024,13 +6024,13 @@ msgid ""
 "API requests."
 msgstr "API 요청의 <code class=\"text-xs\">Authorization</code> 헤더로 보내요."
 
-#: templates/profile_api.html:63
+#: templates/profile_api.html:61
 msgid ""
-"You have no tokens yet. Obtaining a pair gives you a refresh token and an "
-"access token for the ASA Stats API."
+"Obtaining a pair gives you a refresh token and an access token for the ASA "
+"Stats API. We don't store them, so copy them while they are shown."
 msgstr ""
-"아직 토큰이 없어요. 토큰 쌍을 받으면 ASA Stats API용 리프레시 토큰과 액세스 "
-"토큰이 발급돼요."
+"토큰 쌍을 받으면 ASA Stats API용 리프레시 토큰과 액세스 토큰이 발급돼요. 저장"
+"하지 않으므로 표시되는 동안 복사해 두세요."
 
 #: templates/profile_api.html:70
 msgid "Obtain a new pair"
@@ -6040,9 +6040,31 @@ msgstr "새 토큰 쌍 받기"
 msgid "Obtain token pair"
 msgstr "토큰 쌍 받기"
 
-#: templates/profile_api.html:73
-msgid "Obtaining a new pair invalidates the tokens above."
-msgstr "새 토큰 쌍을 받으면 위의 토큰은 무효가 돼요."
+#: templates/profile_api.html:71
+msgid ""
+"A new pair doesn't replace the tokens above. They work until they expire or "
+"you revoke them."
+msgstr ""
+"새 토큰 쌍이 위의 토큰을 대체하지는 않아요. 만료되거나 폐기할 때까지 작동해"
+"요."
+
+#: templates/profile_api.html:79
+msgid "Revoke all tokens"
+msgstr "모든 토큰 폐기"
+
+#: templates/profile_api.html:82
+msgid ""
+"Every refresh and access token you have obtained so far stops working, in "
+"every program that uses one. This can't be undone, but you can obtain a new "
+"pair afterwards. Server keys are not affected."
+msgstr ""
+"지금까지 받은 모든 리프레시 토큰과 액세스 토큰이 이를 사용하는 모든 프로그램"
+"에서 작동을 멈춰요. 되돌릴 수 없지만, 그 후에 새 토큰 쌍을 받을 수 있어요. 서"
+"버 키에는 영향이 없어요."
+
+#: templates/profile_api.html:85
+msgid "Yes, revoke all tokens"
+msgstr "네, 모든 토큰을 폐기할게요"
 
 #: templates/profile_api.html:85
 msgid "Server keys"
@@ -9064,6 +9086,10 @@ msgstr "나중에 구분할 수 있도록 키에 이름을 붙여 주세요."
 #: utils/constants/users.py:47
 msgid "Server key revoked. It stops working immediately."
 msgstr "서버 키를 폐기했어요. 즉시 작동이 멈춰요."
+
+#: utils/constants/users.py:49
+msgid "All tokens revoked. They stop working immediately."
+msgstr "모든 토큰을 폐기했어요. 즉시 작동이 멈춰요."
 
 #: utils/constants/users.py:48
 msgid "That server key no longer exists."

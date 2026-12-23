@@ -58,8 +58,8 @@
            button.
         {% endcomment %}
         <p class="text-sm text-base-content/60">
-          {% blocktranslate trimmed %}You have no tokens yet. Obtaining a pair gives you a refresh token and
-an access token for the ASA Stats API.{% endblocktranslate %}
+          {% blocktranslate trimmed %}Obtaining a pair gives you a refresh token and an access token for the
+ASA Stats API. We don't store them, so copy them while they are shown.{% endblocktranslate %}
         </p>
       {% endif %}
 
@@ -68,9 +68,24 @@ an access token for the ASA Stats API.{% endblocktranslate %}
           {% if refresh or access %}{% translate "Obtain a new pair" %}{% else %}{% translate "Obtain token pair" %}{% endif %}
         </a>
         {% if refresh or access %}
-        <p class="text-xs text-base-content/60">{% translate "Obtaining a new pair invalidates the tokens above." %}</p>
+        <p class="text-xs text-base-content/60">{% translate "A new pair doesn't replace the tokens above. They work until they expire or you revoke them." %}</p>
         {% endif %}
       </div>
+
+      {% if tokens_shared %}
+      <p class="border-t border-base-300 pt-4 text-sm text-base-content/60" id="id_tokens_shared">{{ tokens_shared }}</p>
+      {% else %}
+      <details class="border-t border-base-300 pt-4 text-sm" id="id_revoke_tokens">
+        <summary class="cursor-pointer text-base-content/60">{% translate "Revoke all tokens" %}</summary>
+        <form method="post" action="{% url 'profile_api_tokens_revoke' %}" class="mt-3 space-y-3">
+          {% csrf_token %}
+          <p>{% blocktranslate trimmed %}Every refresh and access token you have obtained so far stops working,
+in every program that uses one. This can't be undone, but you can obtain a new pair
+afterwards. Server keys are not affected.{% endblocktranslate %}</p>
+          <button type="submit" class="btn btn-outline btn-error btn-sm">{% translate "Yes, revoke all tokens" %}</button>
+        </form>
+      </details>
+      {% endif %}
     </div>
   </section>
 

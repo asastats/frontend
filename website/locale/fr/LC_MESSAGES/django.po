@@ -6318,13 +6318,14 @@ msgstr ""
 "Envoie-le dans l'en-tête <code class=\"text-xs\">Authorization</code> des "
 "requêtes à l'API."
 
-#: templates/profile_api.html:63
+#: templates/profile_api.html:61
 msgid ""
-"You have no tokens yet. Obtaining a pair gives you a refresh token and an "
-"access token for the ASA Stats API."
+"Obtaining a pair gives you a refresh token and an access token for the ASA "
+"Stats API. We don't store them, so copy them while they are shown."
 msgstr ""
-"Tu n'as pas encore de jetons. Obtenir une paire te donne un jeton de "
-"renouvellement et un jeton d'accès pour l'API ASA Stats."
+"Obtenir une paire te donne un jeton de renouvellement et un jeton d'accès "
+"pour l'API ASA Stats. Nous ne les conservons pas, alors copie-les tant "
+"qu'ils sont affichés."
 
 #: templates/profile_api.html:70
 msgid "Obtain a new pair"
@@ -6334,9 +6335,32 @@ msgstr "Obtenir une nouvelle paire"
 msgid "Obtain token pair"
 msgstr "Obtenir une paire de jetons"
 
-#: templates/profile_api.html:73
-msgid "Obtaining a new pair invalidates the tokens above."
-msgstr "Obtenir une nouvelle paire invalide les jetons ci-dessus."
+#: templates/profile_api.html:71
+msgid ""
+"A new pair doesn't replace the tokens above. They work until they expire or "
+"you revoke them."
+msgstr ""
+"Une nouvelle paire ne remplace pas les jetons ci-dessus. Ils fonctionnent "
+"jusqu'à leur expiration ou jusqu'à ce que tu les révoques."
+
+#: templates/profile_api.html:79
+msgid "Revoke all tokens"
+msgstr "Révoquer tous les jetons"
+
+#: templates/profile_api.html:82
+msgid ""
+"Every refresh and access token you have obtained so far stops working, in "
+"every program that uses one. This can't be undone, but you can obtain a new "
+"pair afterwards. Server keys are not affected."
+msgstr ""
+"Tous les jetons de renouvellement et d'accès obtenus jusqu'ici cessent de "
+"fonctionner, dans chaque programme qui en utilise un. Cette action est "
+"irréversible, mais tu peux ensuite obtenir une nouvelle paire. Les clés "
+"serveur ne sont pas concernées."
+
+#: templates/profile_api.html:85
+msgid "Yes, revoke all tokens"
+msgstr "Oui, révoquer tous les jetons"
 
 #: templates/profile_api.html:85
 msgid "Server keys"
@@ -9524,6 +9548,11 @@ msgstr "Donne un nom à la clé, pour pouvoir la reconnaître plus tard."
 #: utils/constants/users.py:47
 msgid "Server key revoked. It stops working immediately."
 msgstr "Clé serveur révoquée. Elle cesse de fonctionner immédiatement."
+
+#: utils/constants/users.py:49
+msgid "All tokens revoked. They stop working immediately."
+msgstr ""
+"Tous les jetons sont révoqués. Ils cessent de fonctionner immédiatement."
 
 #: utils/constants/users.py:48
 msgid "That server key no longer exists."

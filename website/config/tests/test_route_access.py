@@ -43,7 +43,8 @@ LOWEST = {
         export_address export_bundle folks haystack hogswap home idle_farms liverefresh liverefresh-regroup pnl pnl_alert
         pnl_hide pnl_override pnl_process pnl_remove pnl_reset pnl_rows pnl_settings
         pnl_status pnl_updating profile profile_account profile_addresses
-        profile_addresses_action profile_api_key_revoke profile_authorize
+        profile_addresses_action profile_api_key_revoke profile_api_tokens_revoke
+        profile_authorize
         profile_authorize_check profile_link_address profile_permission_fetch
         profile_settings profile_watchlist report socialaccount_connections swap_assets
         swap_holdings swap_source wallet_link_nonce wallet_link_verify

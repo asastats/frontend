@@ -50,7 +50,7 @@ class TokenAccountRateThrottle(SimpleRateThrottle):
 
 
 class RevocableTokenRefreshSerializer(TokenRefreshSerializer):
-    """`TokenRefreshSerializer` that honours `Profile.api_tokens_valid_from`."""
+    """`TokenRefreshSerializer` that honours the profile's two cutoffs."""
 
     def validate(self, attrs):
         """Refuse a deleted account's token and one issued before the account's cutoff.

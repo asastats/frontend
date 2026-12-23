@@ -92,10 +92,9 @@ class ApiTokenIssueTest(TestCase):
                 self.assertEqual(3, len(str(token).split(".")))
 
     def test_integration_obtaining_a_new_pair_gives_a_different_one(self):
-        """The page warns that this invalidates the tokens above.
+        """The page says that a new pair doesn't replace the tokens above.
 
-        The least it must do is issue different ones; a page that returned the
-        same pair would make that warning a lie in the safest possible way.
+        So the pair has to be a different one, and both have to work.
         """
         client, _ = _subscriber("token-reissue")
 
@@ -104,6 +103,12 @@ class ApiTokenIssueTest(TestCase):
 
         self.assertNotEqual(first_refresh, second_refresh)
         self.assertNotEqual(first_access, second_access)
+        for access in (first_access, second_access):
+            with self.subTest(access=access == second_access):
+                response = APIClient().get(
+                    reverse("api_v2_settings"), HTTP_AUTHORIZATION=f"Bearer {access}"
+                )
+                self.assertEqual(status.HTTP_200_OK, response.status_code)
 
 
 class ApiTokenUsageTest(TestCase):

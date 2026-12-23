@@ -23,6 +23,9 @@ that tier lands on the subscriptions page instead. That is the reason
 `test_profile_pages.py` leaves this page out of its sweep.
 """
 
+import time
+
+import requests
 from django.urls import reverse
 from selenium.webdriver.common.by import By
 
@@ -65,6 +68,23 @@ class ApiTokenPageTest(FunctionalTest):
         url = self.server_url + reverse("profile_api")
         self.state = self.visit(url + ("?refresh=yes" if refresh else ""))
 
+    def _access_token(self):
+        """Return the access token the page shows."""
+        token = self.wait_until(
+            lambda: self.browser.find_element(
+                By.CSS_SELECTOR, "main code[aria-labelledby=id_access_label]"
+            )
+        )
+        return token.text.strip()
+
+    def _settings_status(self, token):
+        """Return the API's status code for a caller with this token."""
+        return requests.get(
+            self.server_url + reverse("api_v2_settings"),
+            headers={"Authorization": f"Bearer {token}"},
+            timeout=30,
+        ).status_code
+
     def test_a_reader_below_the_tier_does_not_reach_the_page(self):
         """Gated, and the redirect is to something to buy rather than a 403."""
         self.create_cookie_and_go_to_index_page_tier("nofunds@example.com", permission=0)
@@ -73,11 +93,12 @@ class ApiTokenPageTest(FunctionalTest):
 
         self.assertNotIn("/profile/api/", self.browser.current_url)
 
-    def test_a_reader_with_no_tokens_is_told_what_to_do(self):
+    def test_a_reader_who_sees_no_tokens_is_told_what_to_do(self):
         """An empty state that says something, rather than an empty area."""
         self._open()
 
-        self.assertIn("You have no tokens yet", self.browser.page_source)
+        text = self.browser.find_element(By.TAG_NAME, "main").text
+        self.assertIn("Obtaining a pair gives you a refresh token", text)
         obtain = self.find_elem_by_id("id_obtain")
         self.assertEqual("obtain token pair", obtain.text.strip().lower())
 
@@ -173,10 +194,36 @@ class ApiTokenPageTest(FunctionalTest):
                 caption = self.browser.find_element(By.ID, caption_id)
                 self.assertIn("token", caption.text.strip().lower())
 
-    def test_obtaining_a_new_pair_warns_that_it_invalidates_the_old(self):
-        """The one destructive thing on the page, said before it happens."""
+    def test_a_new_pair_does_not_replace_the_old_one(self):
+        """The page once promised that it does, and nothing made it true."""
         self._open(refresh=True)
+        first = self._access_token()
 
-        self.assertIn("invalidates the tokens above", self.browser.page_source)
+        text = self.browser.find_element(By.TAG_NAME, "main").text
+        self.assertIn("A new pair doesn't replace the tokens above", text)
         obtain = self.find_elem_by_id("id_obtain")
         self.assertEqual("obtain a new pair", obtain.text.strip().lower())
+        self.assertEqual(200, self._settings_status(first))
+
+    def test_a_reader_revokes_all_tokens(self):
+        """Two clicks, and a leaked token is dead; a new pair works."""
+        self._open(refresh=True)
+        leaked = self._access_token()
+        self.assertEqual(200, self._settings_status(leaked))
+
+        # The button lies behind a fold, so one stray click revokes nothing.
+        fold = self.find_elem_by_id("id_revoke_tokens")
+        button = fold.find_element(By.CSS_SELECTOR, "form button")
+        self.assertFalse(button.is_displayed())
+        fold.find_element(By.TAG_NAME, "summary").click()
+        self.wait_until(button.is_displayed)
+        self.assertIn("Server keys are not affected", fold.text)
+        button.click()
+
+        self.wait_until(lambda: "All tokens revoked" in self.browser.page_source)
+        self.assertEqual(401, self._settings_status(leaked))
+
+        # `iat` counts whole seconds: a pair of the same second is refused too.
+        time.sleep(1)
+        self.find_elem_by_id("id_obtain").click()
+        self.assertEqual(200, self._settings_status(self._access_token()))

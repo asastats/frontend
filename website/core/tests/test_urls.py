@@ -93,6 +93,12 @@ class TestCoreUrls:
         assert url.lookup_str == "core.views.ProfileApiView"
         assert url.name == "profile_api"
 
+    def test_core_urls_profile_api_tokens_revoke(self):
+        url = self._url_from_pattern("profile/api/tokens/revoke/")
+        assert isinstance(url, URLPattern)
+        assert url.lookup_str == "core.views.ProfileApiTokensRevokeView"
+        assert url.name == "profile_api_tokens_revoke"
+
     def test_core_urls_profile_api_key_revoke(self):
         url = self._url_from_pattern("profile/api/keys/<int:pk>/revoke/")
         assert isinstance(url, URLPattern)
@@ -420,7 +426,7 @@ class TestCoreUrls:
         assert url.name == "alerts_service_worker"
 
     def test_core_urls_patterns_count(self):
-        assert len(urls.urlpatterns) == 65
+        assert len(urls.urlpatterns) == 66
 
 
 class RootAssetUrlTest(TestCase):

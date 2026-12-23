@@ -749,6 +749,7 @@ API_LIVE_ENABLED = get_env_variable("API_LIVE_ENABLED", "") == "1"
 #: one withholds a cost they should never incur. An account can need both.
 #:
 #: **Fill this in before setting `API_LIVE_ENABLED=1`**, or the app subscribes.
+#: It also keeps the button on `/profile/api/` from revoking these tokens.
 API_LIVE_SHARED_TOKEN_USER_IDS = frozenset(
     int(value)
     for value in get_env_variable("API_LIVE_SHARED_TOKEN_USER_IDS", "").split(",")

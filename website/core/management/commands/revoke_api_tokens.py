@@ -19,6 +19,9 @@ Usage::
 
 The account holder recovers without us: re-issuing from `/profile/api/`
 produces a token whose `iat` postdates the cutoff, and it works immediately.
+
+Their own button on that page sets `Profile.jwt_valid_from`, for token pairs
+only. This command shows that moment and never changes it.
 """
 
 from django.contrib.auth.models import User
@@ -65,6 +68,7 @@ class Command(BaseCommand):
         self.stdout.write(f"  active     {user.is_active}")
         self.stdout.write(f"  permission {profile.permission}")
         self.stdout.write(f"  cutoff     {profile.api_tokens_valid_from or 'none'}")
+        self.stdout.write(f"  own cutoff {profile.jwt_valid_from or 'none'}")
 
         if options["show"]:
             return
@@ -80,6 +84,11 @@ class Command(BaseCommand):
                     "\nRESTORED. Tokens issued before the old cutoff work again."
                 )
             )
+            if profile.jwt_valid_from:
+                self.stdout.write(
+                    f"Except token pairs from before {profile.jwt_valid_from}: the "
+                    "account holder revoked those."
+                )
             return
 
         profile.api_tokens_valid_from = timezone.now()

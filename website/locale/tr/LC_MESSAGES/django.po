@@ -6229,13 +6229,13 @@ msgstr ""
 "Bunu API isteklerinde <code class=\"text-xs\">Authorization</code> başlığı "
 "olarak gönder."
 
-#: templates/profile_api.html:63
+#: templates/profile_api.html:61
 msgid ""
-"You have no tokens yet. Obtaining a pair gives you a refresh token and an "
-"access token for the ASA Stats API."
+"Obtaining a pair gives you a refresh token and an access token for the ASA "
+"Stats API. We don't store them, so copy them while they are shown."
 msgstr ""
-"Henüz tokenin yok. Bir çift aldığında ASA Stats API için bir yenileme tokeni "
-"ve bir erişim tokeni alırsın."
+"Bir çift aldığında ASA Stats API için bir yenileme tokeni ve bir erişim "
+"tokeni alırsın. Onları saklamıyoruz, bu yüzden gösterilirken kopyala."
 
 #: templates/profile_api.html:70
 msgid "Obtain a new pair"
@@ -6245,9 +6245,31 @@ msgstr "Yeni bir çift al"
 msgid "Obtain token pair"
 msgstr "Token çifti al"
 
-#: templates/profile_api.html:73
-msgid "Obtaining a new pair invalidates the tokens above."
-msgstr "Yeni bir çift almak yukarıdaki tokenleri geçersiz kılar."
+#: templates/profile_api.html:71
+msgid ""
+"A new pair doesn't replace the tokens above. They work until they expire or "
+"you revoke them."
+msgstr ""
+"Yeni bir çift yukarıdaki tokenlerin yerini almaz. Süreleri dolana ya da sen "
+"iptal edene kadar çalışırlar."
+
+#: templates/profile_api.html:79
+msgid "Revoke all tokens"
+msgstr "Tüm tokenleri iptal et"
+
+#: templates/profile_api.html:82
+msgid ""
+"Every refresh and access token you have obtained so far stops working, in "
+"every program that uses one. This can't be undone, but you can obtain a new "
+"pair afterwards. Server keys are not affected."
+msgstr ""
+"Şimdiye kadar aldığın tüm yenileme ve erişim tokenleri, onları kullanan her "
+"programda çalışmayı durdurur. Bu işlem geri alınamaz, ama sonrasında yeni "
+"bir çift alabilirsin. Sunucu anahtarları etkilenmez."
+
+#: templates/profile_api.html:85
+msgid "Yes, revoke all tokens"
+msgstr "Evet, tüm tokenleri iptal et"
 
 #: templates/profile_api.html:85
 msgid "Server keys"
@@ -9375,6 +9397,10 @@ msgstr "Anahtara bir ad ver, böylece daha sonra ayırt edebilirsin."
 #: utils/constants/users.py:47
 msgid "Server key revoked. It stops working immediately."
 msgstr "Sunucu anahtarı iptal edildi. Hemen çalışmayı durdurur."
+
+#: utils/constants/users.py:49
+msgid "All tokens revoked. They stop working immediately."
+msgstr "Tüm tokenler iptal edildi. Hemen çalışmayı durdururlar."
 
 #: utils/constants/users.py:48
 msgid "That server key no longer exists."

@@ -48,6 +48,7 @@ class TestProfileModel:
             ("permission", models.BigIntegerField),
             ("currency", models.CharField),
             ("api_tokens_valid_from", models.DateTimeField),
+            ("jwt_valid_from", models.DateTimeField),
             ("watchlist", models.JSONField),
         ],
     )
@@ -98,14 +99,16 @@ class TestProfileModel:
         profile = Profile()
         assert profile.fiat == "USD"
 
-    def test_profile_model_default_api_tokens_valid_from_for_profile(self):
+    @pytest.mark.parametrize("name", ("api_tokens_valid_from", "jwt_valid_from"))
+    def test_profile_model_default_token_cutoffs_for_profile(self, name):
         profile = Profile()
-        assert profile.api_tokens_valid_from is None
+        assert getattr(profile, name) is None
 
-    def test_profile_model_api_tokens_valid_from_is_optional(self):
+    @pytest.mark.parametrize("name", ("api_tokens_valid_from", "jwt_valid_from"))
+    def test_profile_model_token_cutoffs_are_optional(self, name):
         # No cutoff means no revocation: every profile has to be able to sit
         # here, and `full_clean` runs on profiles edited through the admin.
-        field = Profile._meta.get_field("api_tokens_valid_from")
+        field = Profile._meta.get_field(name)
         assert field.null is True
         assert field.blank is True
 

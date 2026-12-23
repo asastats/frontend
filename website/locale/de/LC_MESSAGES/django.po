@@ -6206,13 +6206,14 @@ msgstr ""
 "Sende ihn bei API-Anfragen als <code class=\"text-xs\">Authorization</code>-"
 "Header."
 
-#: templates/profile_api.html:63
+#: templates/profile_api.html:61
 msgid ""
-"You have no tokens yet. Obtaining a pair gives you a refresh token and an "
-"access token for the ASA Stats API."
+"Obtaining a pair gives you a refresh token and an access token for the ASA "
+"Stats API. We don't store them, so copy them while they are shown."
 msgstr ""
-"Du hast noch keine Token. Mit einem Paar erhältst du einen Refresh-Token und "
-"einen Access-Token für die ASA Stats API."
+"Mit einem Paar erhältst du einen Refresh-Token und einen Access-Token für "
+"die ASA Stats API. Wir speichern sie nicht, also kopiere sie, solange sie "
+"angezeigt werden."
 
 #: templates/profile_api.html:70
 msgid "Obtain a new pair"
@@ -6222,9 +6223,32 @@ msgstr "Neues Paar anfordern"
 msgid "Obtain token pair"
 msgstr "Token-Paar anfordern"
 
-#: templates/profile_api.html:73
-msgid "Obtaining a new pair invalidates the tokens above."
-msgstr "Ein neues Paar macht die Token oben ungültig."
+#: templates/profile_api.html:71
+msgid ""
+"A new pair doesn't replace the tokens above. They work until they expire or "
+"you revoke them."
+msgstr ""
+"Ein neues Paar ersetzt die Token oben nicht. Sie funktionieren, bis sie "
+"ablaufen oder du sie widerrufst."
+
+#: templates/profile_api.html:79
+msgid "Revoke all tokens"
+msgstr "Alle Token widerrufen"
+
+#: templates/profile_api.html:82
+msgid ""
+"Every refresh and access token you have obtained so far stops working, in "
+"every program that uses one. This can't be undone, but you can obtain a new "
+"pair afterwards. Server keys are not affected."
+msgstr ""
+"Alle Refresh- und Access-Token, die du bisher erhalten hast, funktionieren "
+"dann nicht mehr, egal in welchem Programm. Das kann nicht rückgängig gemacht "
+"werden, du kannst danach aber ein neues Paar anfordern. Server-Schlüssel "
+"sind nicht betroffen."
+
+#: templates/profile_api.html:85
+msgid "Yes, revoke all tokens"
+msgstr "Ja, alle Token widerrufen"
 
 #: templates/profile_api.html:85
 msgid "Server keys"
@@ -9355,6 +9379,10 @@ msgstr ""
 #: utils/constants/users.py:47
 msgid "Server key revoked. It stops working immediately."
 msgstr "Server-Schlüssel widerrufen. Er funktioniert ab sofort nicht mehr."
+
+#: utils/constants/users.py:49
+msgid "All tokens revoked. They stop working immediately."
+msgstr "Alle Token widerrufen. Sie funktionieren ab sofort nicht mehr."
 
 #: utils/constants/users.py:48
 msgid "That server key no longer exists."

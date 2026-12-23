@@ -2,8 +2,9 @@
 
 `rest_framework_simplejwt` verifies a token by signature and expiry alone, so a
 leaked credential stays valid until it expires. Comparing the token's `iat`
-against `Profile.api_tokens_valid_from` buys per-account revocation for one
-attribute read, on a profile this path already loads.
+against `Profile.api_tokens_valid_from` and `Profile.jwt_valid_from` buys
+per-account revocation for two attribute reads, on a profile this path already
+loads.
 """
 
 from datetime import datetime, timedelta, timezone
@@ -25,7 +26,7 @@ API_KEY_LAST_USED_EVERY = timedelta(hours=1)
 
 
 class RevocableJWTAuthentication(JWTAuthentication):
-    """`JWTAuthentication` that honours `Profile.api_tokens_valid_from`."""
+    """`JWTAuthentication` that honours the profile's two cutoffs."""
 
     def get_user(self, validated_token):
         """Return the token's user, unless the token has been revoked.
@@ -37,15 +38,19 @@ class RevocableJWTAuthentication(JWTAuthentication):
 
         :param validated_token: the token simplejwt has already verified
         :type validated_token: :class:`rest_framework_simplejwt.tokens.Token`
-        :var cutoff: the moment before which this account's tokens are refused
-        :type cutoff: :class:`datetime.datetime` or None
+        :var cutoffs: moments before which this account's tokens are refused
+        :type cutoffs: list of :class:`datetime.datetime`
         :return: the authenticated user
         """
         user = super().get_user(validated_token)
 
         profile = getattr(user, "profile", None)
-        cutoff = getattr(profile, "api_tokens_valid_from", None)
-        if cutoff is None:
+        cutoffs = [
+            moment
+            for name in ("api_tokens_valid_from", "jwt_valid_from")
+            if (moment := getattr(profile, name, None)) is not None
+        ]
+        if not cutoffs:
             return user
 
         # A token that cannot say when it was issued is refused once a cutoff
@@ -56,7 +61,7 @@ class RevocableJWTAuthentication(JWTAuthentication):
         if issued is None:
             raise self._revoked()
 
-        if datetime.fromtimestamp(issued, tz=timezone.utc) < cutoff:
+        if datetime.fromtimestamp(issued, tz=timezone.utc) < max(cutoffs):
             raise self._revoked()
 
         return user

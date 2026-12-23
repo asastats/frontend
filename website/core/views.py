@@ -27,6 +27,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.template import loader
 from django.template.defaultfilters import slugify
 from django.urls import reverse, reverse_lazy
+from django.utils import timezone
 from django.utils.cache import patch_cache_control
 from django.utils.decorators import method_decorator
 from django.utils.translation import gettext
@@ -48,6 +49,7 @@ from api.client import (
     fetch_collection_items,
     fetch_price,
 )
+from api.live import is_shared_token
 from api.main import fetch_and_serialize_account
 from api.widgets import bundle_and_addresses_from_path
 from core.appclient import (
@@ -112,6 +114,8 @@ from utils.constants.core import (
 from utils.constants.nameservice import NAME_SERVICE_MULTIPLE
 from utils.constants.tax import TAX_CANCEL_FAILED_MESSAGE, TAX_PROCESSING_NOTE
 from utils.constants.users import (
+    API_TOKENS_REVOKED_MESSAGE,
+    API_TOKENS_SHARED_ERROR,
     AUTHORIZATION_TRANSACTION_CONFIRMED_MESSAGE,
     AUTHORIZATION_TRANSACTION_ERROR_MESSAGE,
     BUNDLE_NAME_DELETED_MESSAGE,
@@ -1535,7 +1539,21 @@ class ProfileApiView(CanAccessApiMixin, TemplateView):
         context["server_keys"] = list(ApiKey.objects.filter(profile=profile))
         context["server_keys_limit"] = profile.server_keys_limit()
         context["server_key_name_len"] = SERVER_KEY_NAME_LEN
+        if is_shared_token(self.request.user.pk):
+            context["tokens_shared"] = API_TOKENS_SHARED_ERROR
         return context
+
+    def render_to_response(self, context, **response_kwargs):
+        """Keep a page that shows a secret out of the browser's cache.
+
+        :param context: object containing all the data needed for rendering
+        :type context: dict
+        :return: :class:`django.http.HttpResponse`
+        """
+        response = super().render_to_response(context, **response_kwargs)
+        if "access" in context or "new_secret" in context:
+            patch_cache_control(response, no_store=True)
+        return response
 
     def post(self, request, *args, **kwargs):
         """Create a server key and show its secret this once (#60).
@@ -1561,9 +1579,31 @@ class ProfileApiView(CanAccessApiMixin, TemplateView):
         context = self.get_context_data(**kwargs)
         context["new_key"] = key
         context["new_secret"] = secret
-        response = self.render_to_response(context)
-        patch_cache_control(response, no_store=True)
-        return response
+        return self.render_to_response(context)
+
+
+@method_decorator(login_required(login_url="/accounts/login/"), name="dispatch")
+class ProfileApiTokensRevokeView(View):
+    """Revoke every token pair the reader has obtained so far (POST only)."""
+
+    http_method_names = ["post"]
+
+    def post(self, request):
+        """Refuse the reader's earlier tokens from now on and return to the API page.
+
+        :param request: HTTP request object
+        :type request: :class:`django.http.HttpRequest`
+        :return: :class:`django.http.HttpResponseRedirect`
+        """
+        if is_shared_token(request.user.pk):
+            messages.error(request, API_TOKENS_SHARED_ERROR)
+            return redirect("profile_api")
+
+        profile = request.user.profile
+        profile.jwt_valid_from = timezone.now()
+        profile.save(update_fields=["jwt_valid_from"])
+        messages.success(request, API_TOKENS_REVOKED_MESSAGE)
+        return redirect("profile_api")
 
 
 @method_decorator(login_required(login_url="/accounts/login/"), name="dispatch")

@@ -16,10 +16,11 @@ from api.authentication import RevocableJWTAuthentication
 
 
 class _Profile:
-    """The one attribute the authentication class reads."""
+    """The two attributes the authentication class reads."""
 
-    def __init__(self, cutoff=None):
+    def __init__(self, cutoff=None, own=None):
         self.api_tokens_valid_from = cutoff
+        self.jwt_valid_from = own
 
 
 class _User:
@@ -95,6 +96,25 @@ class TestRevocableJWTAuthentication:
         now = datetime.now(timezone.utc)
         auth._user = _User(_Profile(cutoff=now))
 
+        assert auth.get_user(_token(now + timedelta(seconds=1))) is auth._user
+
+    @pytest.mark.parametrize("cutoff,own", ((None, 0), (-60, 0), (0, -60), (0, 0)))
+    def test_api_authentication_the_later_of_the_two_cutoffs_counts(
+        self, auth, cutoff, own
+    ):
+        """The reader's own button and the administrator's command, in any order."""
+        now = datetime.now(timezone.utc)
+        auth._user = _User(
+            _Profile(
+                *(
+                    None if seconds is None else now + timedelta(seconds=seconds)
+                    for seconds in (cutoff, own)
+                )
+            )
+        )
+
+        with pytest.raises(AuthenticationFailed):
+            auth.get_user(_token(now - timedelta(seconds=1)))
         assert auth.get_user(_token(now + timedelta(seconds=1))) is auth._user
 
     def test_api_authentication_refuses_a_token_with_no_issued_at(self, auth):

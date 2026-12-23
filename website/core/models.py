@@ -106,6 +106,9 @@ class Profile(models.Model):
     #: therefore works, which is what makes this recoverable by the account
     #: holder rather than by us.
     api_tokens_valid_from = models.DateTimeField(null=True, blank=True)
+    #: The same for token pairs only: server keys stay valid. Set by the reader's
+    #: own button on `/profile/api/`; the later of the two moments counts.
+    jwt_valid_from = models.DateTimeField(null=True, blank=True)
 
     def __str__(self):
         """Return string representation of the profile instance
