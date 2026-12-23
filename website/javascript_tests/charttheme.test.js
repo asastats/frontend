@@ -35,7 +35,7 @@ afterEach(() => {
 
 /** A drawn chart, as Chart.js keeps it in `Chart.instances`. */
 function drawn(id, datasets) {
-  const chart = { canvas: { id: id }, data: { datasets: datasets }, options: {}, update: jest.fn() };
+  const chart = { canvas: { id: id, isConnected: true }, data: { datasets: datasets }, options: {}, update: jest.fn() };
   window.Chart.instances[id] = chart;
   return chart;
 }
@@ -100,19 +100,30 @@ describe("follow", () => {
     await Promise.resolve();
 
     expect(pie.data.datasets[0].backgroundColor).toEqual(["rgb(77, 0, 0)"]);
-    expect(pie.update).toHaveBeenCalledWith("none");
+    expect(pie.update).toHaveBeenCalledWith();
     expect(wallets.data.datasets[0].backgroundColor).toEqual(["red"]);
-    expect(wallets.update).toHaveBeenCalledWith("none");
+    expect(wallets.update).toHaveBeenCalledWith();
     expect(payloads.ratiochart.datasets[0].backgroundColor).toEqual(["#005a34"]);
+  });
+
+  it("leaves out a chart that is no longer on the page", () => {
+    const old = drawn("id-distchart", [{ backgroundColor: "red" }, { backgroundColor: "blue" }]);
+    old.canvas.isConnected = false;
+    Theme.follow({ distchart: { datasets: [{ backgroundColor: "#005a34" }] } });
+    scheme.addEventListener.mock.calls[0][1]();
+    expect(old.update).not.toHaveBeenCalled();
   });
 
   it("repaints the axes, which keep a copy of the defaults", () => {
     const bar = drawn("id-distchart", []);
-    bar.options.scales = { x: { ticks: { color: "old" }, grid: { color: "old" } } };
+    const old = () => ({ color: "old" });
+    bar.options.scales = { x: { ticks: old(), grid: old(), border: old() }, y: { ticks: old(), grid: old(), border: old(), title: old() } };
     window.Chart.defaults.set = (values) => Object.assign(window.Chart.defaults, values);
     Theme.follow({});
     scheme.addEventListener.mock.calls[0][1]();
-    expect(bar.options.scales.x).toEqual({ ticks: { color: "rgb(9, 9, 9)" }, grid: { color: "rgb(3, 3, 3)" } });
+    const line = { color: "rgb(3, 3, 3)" };
+    expect(bar.options.scales.x).toEqual({ ticks: { color: "rgb(9, 9, 9)" }, grid: line, border: line });
+    expect(bar.options.scales.y.title).toEqual({ color: "rgb(9, 9, 9)" });
   });
 
   it("repaints when the device changes between light and dark", () => {
@@ -122,6 +133,6 @@ describe("follow", () => {
     const [event, listener] = scheme.addEventListener.mock.calls[0];
     expect(event).toBe("change");
     listener();
-    expect(pie.update).toHaveBeenCalledWith("none");
+    expect(pie.update).toHaveBeenCalledWith();
   });
 });

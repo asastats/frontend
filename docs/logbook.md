@@ -10307,3 +10307,16 @@ the old and the new files: same dialogs, no script error. No real wallet has sig
 
 Seven notices were dismissed on GitHub on 2026-12-23, because no fixed version exists or fits: `elliptic`, `pillow`, `zod`, and two each
 for `decode-uri-component` and `minimatch`.
+
+## website/static/js/charttheme.js, consolidated.js - the historic page too, and bars that kept their colours (2026-12-23)
+
+The historic page's charts take the theme's colours, as the address page's do since 2026-12-22. The widget's page must load
+`charttheme.js` before `consolidated.js`, so the widgets commit goes out together with this one.
+
+Correction to the entry of 2026-12-22: not everything was repainted. After a change of theme the bars of the distribution chart kept
+the old theme's colours while their legend showed the new ones, and the axis lines stayed white or dark. Chart.js 4.6.3 shares one
+set of options among the bars of a dataset and does not renew it in `update("none")`; a plain `update()` does. The browser test
+compared pictures of the whole chart, which the grid lines had changed; it compares each bar with its data now.
+
+`repaint` skips charts whose canvas left the page: the historic page draws new ones for every snapshot and never destroys the old ones,
+and one with more categories than the current snapshot would throw.

@@ -548,6 +548,16 @@ class ChartsTest(FunctionalTest):
           });
     """
 
+    #: The charts with a bar or slice in another colour than their data and legend.
+    STALE = """
+        return Object.values(Chart.instances).filter((chart) => chart.canvas.closest('.charts'))
+          .filter((chart) => chart.data.datasets.some((set, index) =>
+            chart.getDatasetMeta(index).data.some((part, at) => part.options.backgroundColor
+              !== (Array.isArray(set.backgroundColor) ? set.backgroundColor[at]
+                                                      : set.backgroundColor))))
+          .map((chart) => chart.canvas.id);
+    """
+
     def setUp(self):
         super().setUp()
         for target, value in (
@@ -586,6 +596,7 @@ class ChartsTest(FunctionalTest):
         # the first three are split by category and take the theme's colours
         refilled = [one["filling"] != two["filling"] for one, two in zip(light, dark)]
         self.assertEqual(refilled[:3], [True] * 3)
+        self.assertEqual(self.browser.execute_script(self.STALE), [])
 
         self._switch_theme()
         self.assertEqual(

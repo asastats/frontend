@@ -64,6 +64,8 @@
     Object.keys(scales).forEach(function (axis) {
       scales[axis].ticks.color = window.Chart.defaults.color;
       scales[axis].grid.color = window.Chart.defaults.borderColor;
+      scales[axis].border.color = window.Chart.defaults.borderColor;
+      if (scales[axis].title) scales[axis].title.color = window.Chart.defaults.color;
     });
   }
 
@@ -72,6 +74,7 @@
     setDefaults();
     Object.keys(window.Chart.instances).forEach(function (key) {
       var chart = window.Chart.instances[key];
+      if (!chart.canvas.isConnected) return; // an earlier snapshot on the historic page
       var name = chart.canvas.id.replace(/^id-/, "");
       if (payloads[name]) {
         var fresh = data(name, JSON.parse(JSON.stringify(payloads[name])));
@@ -80,7 +83,7 @@
         });
       }
       repaintAxes(chart);
-      chart.update("none");
+      chart.update(); // "none" leaves the bars in their old colours
     });
   }
 

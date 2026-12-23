@@ -335,6 +335,32 @@ class HistoricWidgetTest(FunctionalTest):
         self.assertIn("5.17 USD", self.find_elem_by_id("id-assets").text)
         self.assertEqual(self.javascript_errors(), [])
 
+    def test_the_snapshot_charts_follow_the_theme(self):
+        colors = (
+            "var chart = Chart.getChart('id-distchart');"
+            "return chart && chart.data.datasets.map((set, index) =>"
+            "  [set.backgroundColor, chart.getDatasetMeta(index).data[0].options.backgroundColor]);"
+        )
+        theme = "document.documentElement.dataset.theme = arguments[0];"
+        self.draw_charts()
+        self.browser.execute_script(theme, "asastats")
+        for _ in range(2):  # the second snapshot leaves the first one's charts behind
+            self.receive({"type": "assets_begin"})
+            for frame in _snapshot_frames():
+                self.receive(frame)
+            self.receive({"type": "assets_end"})
+        light = self.wait_until(lambda: self.browser.execute_script(colors))
+        self.assertNotIn("#005a34", [wanted for wanted, _ in light])
+
+        self.browser.execute_script(theme, "asastats-dark")
+
+        def dark():
+            shown = self.browser.execute_script(colors)
+            return shown != light and all(wanted == drawn for wanted, drawn in shown)
+
+        self.wait_until(dark)
+        self.assertEqual(self.javascript_errors(), [])
+
     def test_text_from_the_chain_is_shown_as_text(self):
         written = "<b hx-post=/accounts/logout/ hx-trigger=load>gift</b>"
         self.receive({"type": "assets_begin"})

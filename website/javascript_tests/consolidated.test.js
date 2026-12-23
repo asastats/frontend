@@ -376,6 +376,20 @@ describe("populateDistChart", function () {
 });
 
 
+describe("chart colours", function () {
+  it("draws every chart with the theme's colours", function () {
+    var data = jest.spyOn(window.ChartTheme, "data").mockImplementation(function (name) {
+      return { datasets: [{ data: [] }], labels: [name] };
+    });
+    window.Chart.mockClear();
+    consolidated.populateDistChart();
+    consolidated.populatePieCharts();
+    var drawn = window.Chart.mock.calls.map(function (call) { return call[1].data.labels[0]; });
+    expect(drawn).toEqual(["distchart", "ratiochart", "asachart", "nftchart"]);
+    data.mockRestore();
+  });
+});
+
 describe("chart locale", function () {
   it('follows the reader\'s number format', function () {
     window.Chart.defaults = {};

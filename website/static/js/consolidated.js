@@ -120,12 +120,11 @@ var htmlLegendPlugin = {
 
       // Text
       var textContainer = document.createElement('p');
-      textContainer.style.color = "#ababab";
       textContainer.style.fontSize = "12px";
       textContainer.style.margin = 0;
       textContainer.style.padding = 0;
       textContainer.style.textDecoration = item.hidden ? 'line-through' : '';
-      textContainer.className = "truncate";
+      textContainer.className = "truncate text-base-content/70";
       var text = document.createTextNode(item.text);
       textContainer.appendChild(text);
       li.appendChild(boxSpan);
@@ -512,7 +511,7 @@ function populateDistChart() {
   var ctx = canvas.getContext('2d');
   if (Chart.defaults) Chart.defaults.locale = Numbers.locale();
   var chart = new Chart(ctx, {
-    type: 'bar', data: parseJsonScript(name), options: {
+    type: 'bar', data: ChartTheme.data(name, parseJsonScript(name)), options: {
       indexAxis: 'y',
       responsive: true,
       animation: {
@@ -593,7 +592,7 @@ function populatePieCharts() {
     var ctx = canvas.getContext('2d');
     if (Chart.defaults) Chart.defaults.locale = Numbers.locale();
     var chart = new Chart(ctx, {
-      type: 'pie', data: parseJsonScript(name), options: {
+      type: 'pie', data: ChartTheme.data(name, parseJsonScript(name)), options: {
         responsive: true,
         animation: {
           duration: 300
@@ -608,7 +607,6 @@ function populatePieCharts() {
           },
           title: {
             display: true,
-            color: "#ababab",
             position: "bottom",
             align: "center",
             text: ''
