@@ -1515,9 +1515,9 @@ msgstr "Hak istimewa governor di situs, seperti akses API, aktif melalui smart c
 
 #: templates/about.html:35
 msgid ""
-"On-chain proposal voting is being tested on testnet and is planned for "
+"On-chain proposal voting is being tested on mainnet and is planned for "
 "release in a future update."
-msgstr "Pemungutan suara proposal on-chain sedang diuji di testnet dan direncanakan untuk dirilis dalam pembaruan mendatang."
+msgstr "Pemungutan suara proposal on-chain sedang diuji di mainnet dan direncanakan untuk dirilis dalam pembaruan mendatang."
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"

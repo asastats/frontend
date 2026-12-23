@@ -1571,9 +1571,9 @@ msgstr "Привілеї губернаторів на сайті, як-от д�
 
 #: templates/about.html:35
 msgid ""
-"On-chain proposal voting is being tested on testnet and is planned for "
+"On-chain proposal voting is being tested on mainnet and is planned for "
 "release in a future update."
-msgstr "Голосування за пропозиції в блокчейні тестується в тестовій мережі й заплановане в одному з наступних оновлень."
+msgstr "Голосування за пропозиції в блокчейні тестується в основній мережі й заплановане в одному з наступних оновлень."
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"

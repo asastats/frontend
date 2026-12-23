@@ -1531,9 +1531,9 @@ msgstr "Governor'ların sitedeki ayrıcalıkları (ör. API erişimi) zincir üs
 
 #: templates/about.html:35
 msgid ""
-"On-chain proposal voting is being tested on testnet and is planned for "
+"On-chain proposal voting is being tested on mainnet and is planned for "
 "release in a future update."
-msgstr "Zincir üstü teklif oylaması testnet'te test ediliyor ve gelecekteki bir güncellemede yayımlanması planlanıyor."
+msgstr "Zincir üstü teklif oylaması mainnet'te test ediliyor ve gelecekteki bir güncellemede yayımlanması planlanıyor."
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"

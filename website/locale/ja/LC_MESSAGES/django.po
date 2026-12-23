@@ -1508,9 +1508,9 @@ msgstr "サイトでのガバナーの権限（API アクセスなど）は、�
 
 #: templates/about.html:35
 msgid ""
-"On-chain proposal voting is being tested on testnet and is planned for "
+"On-chain proposal voting is being tested on mainnet and is planned for "
 "release in a future update."
-msgstr "オンチェーンでの提案投票はテストネットでテスト中で、今後のアップデートで公開予定です。"
+msgstr "オンチェーンでの提案投票はメインネットでテスト中で、今後のアップデートで公開予定です。"
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"

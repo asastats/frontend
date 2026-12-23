@@ -1527,9 +1527,9 @@ msgstr "Привилегии участников DAO на сайте, таки�
 
 #: templates/about.html:35
 msgid ""
-"On-chain proposal voting is being tested on testnet and is planned for "
+"On-chain proposal voting is being tested on mainnet and is planned for "
 "release in a future update."
-msgstr "Голосование по предложениям в блокчейне тестируется в TestNet и запланировано в одном из следующих обновлений."
+msgstr "Голосование по предложениям в блокчейне тестируется в MainNet и запланировано в одном из следующих обновлений."
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"

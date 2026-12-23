@@ -1576,9 +1576,9 @@ msgstr "Uprawnienia governorów w serwisie, takie jak dostęp do API, działają
 
 #: templates/about.html:35
 msgid ""
-"On-chain proposal voting is being tested on testnet and is planned for "
+"On-chain proposal voting is being tested on mainnet and is planned for "
 "release in a future update."
-msgstr "Głosowanie nad propozycjami on-chain jest testowane w testnecie i planowane w jednej z przyszłych aktualizacji."
+msgstr "Głosowanie nad propozycjami on-chain jest testowane w mainnecie i planowane w jednej z przyszłych aktualizacji."
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"

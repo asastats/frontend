@@ -1562,9 +1562,9 @@ msgstr "Los privilegios de los gobernadores en el sitio, como el acceso a la API
 
 #: templates/about.html:35
 msgid ""
-"On-chain proposal voting is being tested on testnet and is planned for "
+"On-chain proposal voting is being tested on mainnet and is planned for "
 "release in a future update."
-msgstr "La votación de propuestas on-chain se está probando en testnet y se lanzará en una actualización futura."
+msgstr "La votación de propuestas on-chain se está probando en mainnet y se lanzará en una actualización futura."
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"

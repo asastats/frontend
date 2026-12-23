@@ -1481,9 +1481,9 @@ msgstr "治理者在网站上的权限（例如 API 访问）通过链上智能�
 
 #: templates/about.html:35
 msgid ""
-"On-chain proposal voting is being tested on testnet and is planned for "
+"On-chain proposal voting is being tested on mainnet and is planned for "
 "release in a future update."
-msgstr "链上提案投票正在测试网上测试，计划在未来的更新中发布。"
+msgstr "链上提案投票正在主网上测试，计划在未来的更新中发布。"
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"

@@ -1496,9 +1496,9 @@ msgstr "사이트에서 거버너가 가진 권한(API 액세스 등)은 온체�
 
 #: templates/about.html:35
 msgid ""
-"On-chain proposal voting is being tested on testnet and is planned for "
+"On-chain proposal voting is being tested on mainnet and is planned for "
 "release in a future update."
-msgstr "온체인 제안 투표는 테스트넷에서 테스트 중이며 향후 업데이트에서 공개할 예정이에요."
+msgstr "온체인 제안 투표는 메인넷에서 테스트 중이며 향후 업데이트에서 공개할 예정이에요."
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"

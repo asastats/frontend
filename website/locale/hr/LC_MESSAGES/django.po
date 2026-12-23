@@ -1550,9 +1550,9 @@ msgstr "Ovlasti guvernera na stranici, poput pristupa API-ju, aktivne su putem p
 
 #: templates/about.html:35
 msgid ""
-"On-chain proposal voting is being tested on testnet and is planned for "
+"On-chain proposal voting is being tested on mainnet and is planned for "
 "release in a future update."
-msgstr "Glasovanje o prijedlozima na blockchainu testira se na testnetu i planirano je za jedno od budućih ažuriranja."
+msgstr "Glasovanje o prijedlozima na blockchainu testira se na mainnetu i planirano je za jedno od budućih ažuriranja."
 
 #: templates/about.html:37
 msgid "Why Access Is Limited"

@@ -10320,3 +10320,9 @@ compared pictures of the whole chart, which the grid lines had changed; it compa
 
 `repaint` skips charts whose canvas left the page: the historic page draws new ones for every snapshot and never destroys the old ones,
 and one with more categories than the current snapshot would throw.
+
+## website/templates/about.html - on-chain voting is tested on mainnet (2026-12-23)
+
+The sentence still said testnet. The first test session on mainnet had its vote until 2026-12-21, and a second one with changed code is
+planned, so the sentence names no session. It has to change again when voting is released. Translations edited without makemessages, only
+the network's name differs; not read by native speakers.
