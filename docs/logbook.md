@@ -10333,3 +10333,10 @@ the network's name differs; not read by native speakers.
 with 403 before Django is asked. robots.txt stays readable, so that it can learn the rule. `facebookexternalhit`, which makes the previews
 of links shared on Facebook, WhatsApp and Instagram, is another agent and is not refused. The refusals stay in the access log; no
 fail2ban filter reads a status, so none of them bans because of a 403.
+
+## website/functional_tests/base.py - `wait_until` retries on chromedriver's other stale error (2026-12-23)
+
+GitHub's `build` run 51288364866 failed on Python 3.14 (3.12 passed) in `test_a_reset_the_engine_refuses_says_so`: the form had just been
+sent, and the body was read while the new page replaced it. Chrome 159 then says "Node with given id does not belong to the document" as a
+plain `WebDriverException`, not as a stale element. The page-load helper knew that since before, `wait_until` did not. Both use one check now;
+any other browser error still fails at once.

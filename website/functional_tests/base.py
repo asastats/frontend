@@ -385,9 +385,15 @@ class FunctionalTest(Setup):
         settling, a JS-driven re-render -- where polling beats a fixed sleep.
         """
         # A re-render between finding an element and reading it is a retry.
-        return WebDriverWait(
-            self.browser, timeout, ignored_exceptions=[StaleElementReferenceException]
-        ).until(lambda _: predicate())
+        def attempt(_):
+            try:
+                return predicate()
+            except WebDriverException as error:
+                if _says_detached(error):
+                    return False
+                raise
+
+        return WebDriverWait(self.browser, timeout).until(attempt)
 
     def use_phone_screen(self):
         """Give the page 390 px, whatever the narrowest window Chrome allows."""
@@ -703,14 +709,19 @@ class FunctionalTest(Setup):
         self.browser.get(self.server_url + "/profile/authorize/")
 
 
+def _says_detached(error):
+    """A stale element, or what chromedriver calls one in the middle of a navigation."""
+    return isinstance(
+        error, StaleElementReferenceException
+    ) or "does not belong to the document" in str(error)
+
+
 def _is_detached(element):
     """`EC.staleness_of`, also accepting chromedriver's mid-navigation error."""
     try:
         element.is_enabled()
-    except StaleElementReferenceException:
-        return True
     except WebDriverException as error:
-        if "does not belong to the document" in str(error):
+        if _says_detached(error):
             return True
         raise
     return False
