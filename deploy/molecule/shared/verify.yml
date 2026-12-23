@@ -168,6 +168,20 @@
         fail_msg: "/robots.txt was served with template tags left in it, so no crawler finds the sitemap."
         success_msg: "/robots.txt names the sitemap."
 
+    - name: Ask as Meta's crawler, and as the bot that previews shared links
+      ansible.builtin.uri:
+        url: "http://localhost{{ item.path }}"
+        headers:
+          User-Agent: "{{ item.agent }}"
+        status_code: ["{{ item.status }}"]
+      loop:
+        - {path: /about/, status: 403, agent: "meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)"}
+        - {path: /robots.txt, status: 200, agent: "meta-externalagent/1.1"}
+        - {path: /about/, status: 200, agent: "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)"}
+      loop_control:
+        label: "{{ item.path }} {{ item.status }}"
+      changed_when: false
+
     - name: Verify a collected static asset is served
       ansible.builtin.uri:
         url: "http://localhost/static/logo.png"

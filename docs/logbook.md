@@ -10326,3 +10326,10 @@ and one with more categories than the current snapshot would throw.
 The sentence still said testnet. The first test session on mainnet had its vote until 2026-12-21, and a second one with changed code is
 planned, so the sentence names no session. It has to change again when voting is released. Translations edited without makemessages, only
 the network's name differs; not read by native speakers.
+
+## deploy/roles/nginx/templates/site_http_block.conf, site_server_block.conf - Meta's AI crawler refused (2026-12-23)
+
+`meta-externalagent` made about 225,000 requests to swap and login links in 19 days, although robots.txt disallows them. nginx answers it
+with 403 before Django is asked. robots.txt stays readable, so that it can learn the rule. `facebookexternalhit`, which makes the previews
+of links shared on Facebook, WhatsApp and Instagram, is another agent and is not refused. The refusals stay in the access log; no
+fail2ban filter reads a status, so none of them bans because of a 403.
