@@ -10293,3 +10293,17 @@ until it expired. "You have no tokens yet": the page can't know, because tokens 
 - The Russian text for a revoked token said "Выпусти", the only informal verb left in that catalogue; it is "Выпустите" now.
 
 Migration core 0024, one nullable column. Texts in 15 languages, edited without makemessages, not read by native speakers.
+
+## wallet/package.json - Vite 8.4.4, es-toolkit and uuid (2026-12-23)
+
+Closes eight of GitHub's notices: six about Vite's development server (one critical), one for `es-toolkit`, one for `uuid`.
+
+- `es-toolkit` is an override because WalletConnect pins 1.39.3 exactly.
+- `uuid` 11.1.1 is an override for Kibisis' `@agoralabs-sh/avm-web-provider`, which asks for ^9.0.1 and calls only `v4`.
+
+Nearly every built file has a new name and the total size is the same. Jest (816 tests, coverage 100%), `tsc` and both builds pass, and a
+second build gives identical files. Pera, Defly, Lute, Kibisis, Exodus and the EVM WalletConnect were started in headless Firefox with
+the old and the new files: same dialogs, no script error. No real wallet has signed in with it here.
+
+Seven notices were dismissed on GitHub on 2026-12-23, because no fixed version exists or fits: `elliptic`, `pillow`, `zod`, and two each
+for `decode-uri-component` and `minimatch`.

@@ -1,0 +1,1 @@
+import{t as e}from"./rolldown-runtime-RhRcrUX0.js";var s=e(((o,r)=>{r.exports=function(){throw new Error("ws does not work in the browser. Browser clients must use the native WebSocket object")}}));export{s as t};
