@@ -2,18 +2,15 @@
 
 The functional tests run the pages on ``daovoting.tests.fakes.FakeProvider``; this
 reads the real boxes (read-only) and checks what the contract guarantees, so a
-layout that drifted from the deployed app shows. Skips without a mainnet algod.
+layout that drifted from the deployed app shows. The node is `settings.ALGOD_URL`.
 docs/logbook.md#websiteintegration_teststest_dao_provider_integrationpy-2026-12-18
 """
-
-from unittest import SkipTest
 
 from algosdk.encoding import is_valid_address
 from django.core.cache import cache
 from django.test import TestCase, override_settings
 
 from core.dao_provider import get_dao_provider
-from permissiondapp.dapp.helpers import environment_variables
 
 PROVIDER = "core.dao_providers.votingdapp.VotingDappProvider"
 MICRO = 1_000_000
@@ -24,12 +21,6 @@ SESSION = 1
 @override_settings(DAO_PROVIDER=PROVIDER, DAO_NETWORK="mainnet")
 class VotingDappProviderIntegrationTest(TestCase):
     """The decoded boxes agree with each other as the contract keeps them."""
-
-    @classmethod
-    def setUpClass(cls):
-        if not environment_variables().get("algod_address_mainnet"):
-            raise SkipTest("no mainnet algod configured")
-        super().setUpClass()
 
     def setUp(self):
         cache.clear()

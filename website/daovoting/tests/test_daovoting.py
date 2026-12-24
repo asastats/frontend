@@ -459,6 +459,20 @@ class TestDaovotingVotingDappProvider:
             assert provider._algod() is provider._algod()
         client.assert_called_once_with("", "http://node")
 
+    def test_daovoting_votingdapp_provider_mainnet_algod_from_settings(
+        self, module, settings
+    ):
+        settings.DAO_NETWORK = "mainnet"
+        settings.ALGOD_URL, settings.ALGOD_TOKEN = "https://node", "token"
+        provider = module.VotingDappProvider()
+        with (
+            mock.patch.object(module, "environment_variables") as env,
+            mock.patch.object(module, "AlgodClient") as client,
+        ):
+            assert provider._algod() is provider._algod()
+        client.assert_called_once_with("token", "https://node")
+        env.assert_not_called()
+
     @staticmethod
     def _boxes(*names):
         return {"boxes": [{"name": base64.b64encode(name).decode()} for name in names]}

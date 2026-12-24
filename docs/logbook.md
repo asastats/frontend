@@ -10375,3 +10375,35 @@ Not changed, but it matters before a move to Python 3.14, where a pool starts it
 the updater never runs a cycle, with or without this change: the settings put the dApp's folder first on `sys.path`, so a fresh worker
 finds the dApp's `utils.py` before the website's `utils`. A pool from `multiprocessing.get_context("fork")` would avoid it. The unit tests
 don't show it, because they replace the pool.
+
+## website/core/permission_providers/permissiondapp.py, core/dao_providers/votingdapp.py - the node from our settings (2026-12-24)
+
+Finding P9 of the Permission dApp's audit. Both asked the dApp's `environment_variables()` for a node, which loads the dApp's whole
+`.env` into the process: every web process held the writer's words from the first sign-in on. They use `ALGOD_URL` and `ALGOD_TOKEN` now;
+the server's `.env` has had both nodes the same, `127.0.0.1:8080` (user, 2026-12-24). On Testnet, in development only, the DAO pages still
+ask the dApp's environment, because the website has no setting for a second node. The updater needs the words and still loads them.
+
+It's the same system user, so somebody who can read files on the server still can read the words. A separate user for the updater was
+considered and left out: since the dApp compares whole boxes, the updater itself undoes what a stolen writer's key does, and that key can't touch votes.
+
+This replaces the first point of "CI's failures" (2026-12-11): the settings are no fallback any more.
+
+## website/core/models.py - large numbers from a box, and votes after a change of address (2026-12-24)
+
+- P10: a box holds up to 2**64 - 1 and these columns up to 2**63 - 1, so a larger permission made signing in fail with error 500. Only a
+  stolen key or a bug writes one; the largest real permission is a million times smaller. Both numbers are cut to the column's limit.
+- P11: `save()` cleared the permission and left the votes when the address changed. "Votes don't go to 0" then blocked every later update, so
+  a governor who moved to an address with a subscription never got it. Votes are cleared too. The rule itself stays: a wrong answer from the
+  chain must not take away what a governor has.
+
+## website/core/permission_providers/updater.py - its errors have a file name of their own (2026-12-24)
+
+The second process, where the errors are logged since `5ab42d3`, wrote to `process_ForkPoolWorker-1_<pid>.log`, a name that says nothing about
+the updater. It's `permissions_ForkPoolWorker-1_<pid>.log` now, and `site-watch` reads the newest one (backend logbook,
+"deploy/roles/backupalert - the permissions updater").
+
+## website/permissiondapp - whole boxes compared, no error stops the others (2026-12-24)
+
+The dApp's commit "Scripts: fixed document numbers, whole boxes compared, no error stops the others"; its logbook has the why. For the website: `refresh()` can raise an `ExceptionGroup` that names every box that failed,
+or that something else had changed, after all the others were written. The section above, "the updater signs as the writer", says
+"Not live yet": it has been live since 2026-12-24.

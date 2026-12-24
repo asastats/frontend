@@ -54,11 +54,16 @@ class VotingDappProvider(DaoProvider):
     def _algod(self):
         """Return the algod client for the configured network, built once.
 
+        Only Testnet, used in development, reads the dApp's environment: that loads the
+        writer's words too.
+
         :var env: permission-dApp environment variables
         :type env: dict
         :return: :class:`AlgodClient`
         """
-        if self._client is None:
+        if self._client is None and self.network == "mainnet":
+            self._client = AlgodClient(settings.ALGOD_TOKEN, settings.ALGOD_URL)
+        elif self._client is None:
             env = environment_variables()
             self._client = AlgodClient(
                 env.get(f"algod_token_{self.network}") or "",

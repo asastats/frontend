@@ -418,7 +418,9 @@ class Profile(models.Model):
         votes, permission = result
         provider = get_permission_provider()
         earned = provider.earned_permission(self)
-        permission = max(permission, earned)
+        # a box holds up to 2**64 - 1, these columns half of that
+        votes = min(votes, models.BigIntegerField.MAX_BIGINT)
+        permission = min(max(permission, earned), models.BigIntegerField.MAX_BIGINT)
         if (
             self.votes != votes
             or self.permission != permission
@@ -433,13 +435,14 @@ class Profile(models.Model):
             self.save()
 
     def save(self, **kwargs):
-        """Reset authorized and permission fields if authorized address is changed."""
+        """Reset authorized, votes and permission if authorized address is changed."""
         if self.id:
             instance = Profile.objects.get(pk=self.id)
             if instance.address and instance.address != self.address:
                 self.authorized = ""
                 self.auth_method = ""
                 self.authorized_at = None
+                self.votes = 0
                 self.permission = 0
                 self.earned_permission = 0
 

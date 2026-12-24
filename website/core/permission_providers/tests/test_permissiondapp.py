@@ -18,6 +18,7 @@ from core.permission_providers.permissiondapp import (  # noqa: E402
 )
 
 MODULE = "core.permission_providers.permissiondapp"
+TEST_ADDRESS = "2EVGZ4BGOSL3J64UYDE2BUGTNTBZZZLI54VUQQNZZLYCDODLY33UGXNSIU"
 
 
 class TestCorePermissiondappDeserializedBoxValue:
@@ -158,26 +159,20 @@ class TestCorePermissiondappFormattedSubscriptionTimestamps:
 class TestCorePermissiondappMainnetAlgodClient:
     """Testing class for :py:func:`...permissiondapp._mainnet_algod_client`."""
 
-    def test_core_permissiondapp_mainnet_algod_client_builds_from_env(self, mocker):
-        mocker.patch(
-            f"{MODULE}.environment_variables",
-            return_value={
-                "algod_token_mainnet": "tok",
-                "algod_address_mainnet": "addr",
-            },
-        )
-        client = mocker.patch(f"{MODULE}.AlgodClient")
-        assert _mainnet_algod_client() is client.return_value
-        client.assert_called_once_with("tok", "addr")
-
-    def test_core_permissiondapp_mainnet_algod_client_falls_back_to_settings(
+    def test_core_permissiondapp_mainnet_algod_client_uses_settings(
         self, mocker, settings
     ):
         settings.ALGOD_URL, settings.ALGOD_TOKEN = "https://node", "token"
-        mocker.patch(
-            f"{MODULE}.environment_variables",
-            return_value={"algod_token_mainnet": "", "algod_address_mainnet": None},
-        )
         client = mocker.patch(f"{MODULE}.AlgodClient")
-        _mainnet_algod_client()
+        assert _mainnet_algod_client() is client.return_value
         client.assert_called_once_with("token", "https://node")
+
+    def test_core_permissiondapp_reading_never_loads_the_dapps_environment(self, mocker):
+        """The writer's words are in there."""
+        load = mocker.patch("permissiondapp.dapp.helpers.load_dotenv")
+        client = mocker.patch(f"{MODULE}.AlgodClient").return_value
+        client.application_box_by_name.side_effect = AlgodHTTPError("none", code=404)
+        provider = PermissionDappProvider()
+        assert provider.votes_and_permission(TEST_ADDRESS) == (0, 0)
+        assert provider.subscriptions(TEST_ADDRESS) is None
+        load.assert_not_called()

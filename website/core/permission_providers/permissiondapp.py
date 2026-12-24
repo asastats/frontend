@@ -28,24 +28,19 @@ from permissiondapp.dapp.foundation import (
 from permissiondapp.dapp.helpers import (
     box_name_from_address,
     deserialize_values_data,
-    environment_variables,
 )
 from permissiondapp.dapp.network import fetch_subscriptions_for_address
 from utils.constants.core import ALGOD_EXCEPTIONS
 
 
 def _mainnet_algod_client():
-    """Return a mainnet Algod client built from the dApp's environment, else settings.
+    """Return a mainnet Algod client built from the website's own settings.
 
-    :var env: permission-dApp environment variables
-    :type env: dict
+    Never from the dApp's environment: that loads the writer's words too.
+
     :return: :class:`AlgodClient`
     """
-    env = environment_variables()
-    if not env["algod_address_mainnet"]:
-        return AlgodClient(settings.ALGOD_TOKEN, settings.ALGOD_URL)
-
-    return AlgodClient(env["algod_token_mainnet"], env["algod_address_mainnet"])
+    return AlgodClient(settings.ALGOD_TOKEN, settings.ALGOD_URL)
 
 
 def _format_tier_name_as_link(tier_name):

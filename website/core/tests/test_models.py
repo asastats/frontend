@@ -221,6 +221,40 @@ class TestProfileModel:
         assert (profile.votes, profile.permission) == (3, 100)
         save.assert_called_once()
 
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("number", (2**63 - 1, 2**63, 2**64 - 1))
+    def test_profile_model_check_votes_and_permission_caps_a_large_number(
+        self, mocker, number
+    ):
+        provider = mocker.patch("core.models.get_permission_provider").return_value
+        provider.votes_and_permission.return_value = (number, number)
+        provider.earned_permission.return_value = 0
+        user = user_model.objects.create(email="large@subscribed.com")
+        user.profile.address = TEST_ADDRESS
+        user.profile.authorized = "PROOF"
+        user.profile.check_votes_and_permission()
+        profile = Profile.objects.get(pk=user.profile.pk)
+        assert (profile.votes, profile.permission) == (2**63 - 1, 2**63 - 1)
+
+    @pytest.mark.django_db
+    def test_profile_model_subscription_arrives_after_a_seats_address_is_changed(
+        self, mocker
+    ):
+        provider = mocker.patch("core.models.get_permission_provider").return_value
+        provider.earned_permission.return_value = 0
+        user = user_model.objects.create(email="moved@subscribed.com")
+        profile = user.profile
+        profile.address, profile.authorized = TEST_ADDRESS, "PROOF"
+        profile.votes, profile.permission = 5, 100
+        profile.save()
+        profile.address = TEST_ADDRESS2
+        profile.save()
+        assert (profile.votes, profile.permission) == (0, 0)
+        profile.authorized = "PROOF"
+        provider.votes_and_permission.return_value = (0, 700)
+        profile.check_votes_and_permission()
+        assert (profile.votes, profile.permission) == (0, 700)
+
     def test_profile_model_check_votes_and_permission_uses_the_higher_value(self, mocker):
         provider = mocker.patch("core.models.get_permission_provider").return_value
         provider.votes_and_permission.return_value = (3, 100)
@@ -409,7 +443,9 @@ class TestProfileModel:
             (3_236_067_977_500, 20),
         ],
     )
-    def test_profile_model_top_holders_runs_limit_follows_the_tier(self, permission, runs):
+    def test_profile_model_top_holders_runs_limit_follows_the_tier(
+        self, permission, runs
+    ):
         assert Profile(permission=permission).top_holders_runs_limit() == runs
 
     # # update_authorized

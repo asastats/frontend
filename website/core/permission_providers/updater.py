@@ -61,7 +61,8 @@ def _exit_gracefully(*args):
 def _initializer():
     """Initialize global variables needed for multiprocessing pool functioning."""
     global logger
-    logger = create_multiprocess_logger(os.getpid())
+    # backend/deploy's site-watch reads the newest permissions_ForkPoolWorker-*.log
+    logger = create_multiprocess_logger(os.getpid(), prefix="permissions")
 
 
 def run_permissions_update():

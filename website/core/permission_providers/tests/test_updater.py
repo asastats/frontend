@@ -79,7 +79,9 @@ class TestCorePermissionProvidersUpdaterHelperFunctions:
             _initializer()
             mocked_pid.assert_called_once_with()
         assert updater.logger == mocked_logger.return_value
-        mocked_logger.assert_called_once_with(mocked_pid.return_value)
+        mocked_logger.assert_called_once_with(
+            mocked_pid.return_value, prefix="permissions"
+        )
 
 
 class TestCorePermissionProvidersUpdaterRunPermissionsUpdate:
