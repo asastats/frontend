@@ -517,6 +517,45 @@ class TestDaovotingVotingDappProvider:
         assert box.call_count == 3
         assert decode.call_count == 2
 
+    def test_daovoting_votingdapp_provider_reads_old_sessions_in_their_app(
+        self, module, provider
+    ):
+        provider._client = mock.MagicMock()
+        earlier = {"testnet": {1: 55}, "mainnet": {2: 66}}
+        with (
+            mock.patch.object(module, "EARLIER_SESSIONS", earlier),
+            mock.patch.object(
+                module, "app_global_state", return_value={"session_count": 2}
+            ),
+            mock.patch.object(
+                module, "session_values", return_value={"status": 0}
+            ) as session,
+            mock.patch.object(provider, "_box_values", return_value={}) as boxes,
+        ):
+            for session_id in (1, 2):
+                provider.ballots(session_id)
+        assert [call.args[1:] for call in session.call_args_list] == [
+            (55, 1),
+            (provider.app_id, 2),
+        ]
+        assert [call.args[0] for call in boxes.call_args_list] == [55, provider.app_id]
+
+    @pytest.mark.parametrize(
+        "written,seal", [(0, 300), (240, 300), (260, 310), (305, 355)]
+    )
+    def test_daovoting_votingdapp_provider_seal_waits_for_the_review(
+        self, module, provider, written, seal
+    ):
+        provider._client = mock.MagicMock()
+        state = {"session_count": 1, "min_review": 50}
+        box = {"seal_round": 300, "written_round": written}
+        with (
+            mock.patch.object(module, "EARLIER_SESSIONS", {}),
+            mock.patch.object(module, "app_global_state", return_value=state),
+            mock.patch.object(module, "session_values", return_value=box),
+        ):
+            assert provider.session(1)["seal_round"] == seal
+
     def test_daovoting_votingdapp_provider_box_values(self, module, provider):
         client = mock.MagicMock()
         provider._client = client

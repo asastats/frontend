@@ -9344,6 +9344,16 @@ not the labels, are what the functional tests assert (`data-phase`).
 Correction the same day: the other 14 languages got their six phase labels too (appended by hand like hr, unreviewed,
 each catalogue's own weight/seal terms).
 
+## `website/core/dao_providers/votingdapp.py`: sessions of earlier apps (2026-12-10)
+
+Session 2 gets a new Voting dApp, whose numbers go on from session 1. The provider reads
+an old session from its own app, by `EARLIER_SESSIONS` in `votingdapp/dapp/configuration.py`,
+so `/dao/session/1/` stays as it is. Needs that submodule's `session-2` branch: without the
+constant the import fails. Branch `session-2`, not for `main` before session 1 is closed.
+Correction 2026-12-24: session 1 closed on 2026-12-23, so this is on `main`. It must be deployed together with the submodule's new commit.
+Also 2026-12-24: `session()` returns as `seal_round` the first round the contract allows the seal in, `written_round +
+min_review` after late amounts, as the engine's `dao/session.py` does. The page promised the box's earlier round.
+
 ## website/api/ — malformed requests answered 500, and a wrong 304 (2026-12-10)
 
 Found by a trial run of Schemathesis (property tests from our OpenAPI schema) and probes beside it. Regression tests:

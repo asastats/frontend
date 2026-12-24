@@ -16,7 +16,11 @@ from django.core.cache import cache
 
 from core.dao_provider import DaoProvider
 from permissiondapp.dapp.helpers import deserialize_values_data, environment_variables
-from votingdapp.dapp.configuration import VOTING_APP_ID, VOTING_APP_ID_TESTNET
+from votingdapp.dapp.configuration import (
+    EARLIER_SESSIONS,
+    VOTING_APP_ID,
+    VOTING_APP_ID_TESTNET,
+)
 from votingdapp.dapp.helpers import (
     ARTIFACTS,
     DAPP_NAME,
@@ -146,6 +150,15 @@ class VotingDappProvider(DaoProvider):
         """
         return self.app_id is not None
 
+    def _session_app_id(self, session_id):
+        """Return the application holding `session_id`, an earlier one for old sessions.
+
+        :param session_id: voting session identifier
+        :type session_id: int
+        :return: int
+        """
+        return EARLIER_SESSIONS.get(self.network, {}).get(session_id, self.app_id)
+
     def current_round(self):
         """Return the network's latest round.
 
@@ -165,6 +178,24 @@ class VotingDappProvider(DaoProvider):
             lambda: app_global_state(self._algod(), self.app_id).get("session_count", 0),
         )
 
+    def _read_session(self, session_id):
+        """Return the session's values with the first round the seal is allowed in.
+
+        Amounts written late move that round past the box's own `seal_round`.
+
+        :param session_id: voting session identifier
+        :type session_id: int
+        :return: dict
+        """
+        app_id = self._session_app_id(session_id)
+        session = session_values(self._algod(), app_id, session_id)
+        if session and session.get("written_round"):
+            review = app_global_state(self._algod(), app_id).get("min_review", 0)
+            session["seal_round"] = max(
+                session["seal_round"], session["written_round"] + review
+            )
+        return session
+
     def session(self, session_id):
         """Return the decoded session box, None if there is no such session.
 
@@ -175,8 +206,7 @@ class VotingDappProvider(DaoProvider):
         if not self.available() or not 0 < session_id <= self.session_count():
             return None
         return self._cached(
-            f"session:{session_id}",
-            lambda: session_values(self._algod(), self.app_id, session_id),
+            f"session:{session_id}", lambda: self._read_session(session_id)
         )
 
     def ballots(self, session_id):
@@ -193,7 +223,9 @@ class VotingDappProvider(DaoProvider):
             prefix = b"v" + session_id.to_bytes(8, "big")
             return {
                 encode_address(name[len(prefix) :]): decode_ballot(value)
-                for name, value in self._box_values(self.app_id, prefix).items()
+                for name, value in self._box_values(
+                    self._session_app_id(session_id), prefix
+                ).items()
             }
 
         session = self.session(session_id)
