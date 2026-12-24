@@ -23,9 +23,14 @@ exit_signal = False
 def _refresh_permissions():
     """Run the configured permission backend's periodic update.
 
+    An error is logged here: the main process waits forever for one it can't rebuild.
+
     :return: None
     """
-    get_permission_provider().refresh()
+    try:
+        get_permission_provider().refresh()
+    except Exception as e:
+        logger.exception(e)
 
 
 # # MAIN

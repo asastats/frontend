@@ -3,6 +3,8 @@
 import signal
 from unittest import mock
 
+from algosdk.error import WrongKeyBytesLengthError
+
 import core.permission_providers.updater as updater
 from core.permission_providers.updater import (
     _check_interval_passed,
@@ -25,6 +27,15 @@ class TestCorePermissionProvidersUpdaterProcessFunctions:
         provider = mocker.patch(f"{MODULE}.get_permission_provider").return_value
         _refresh_permissions()
         provider.refresh.assert_called_once_with()
+
+    def test_core_permission_providers_updater_refresh_permissions_logs_error(
+        self, mocker
+    ):
+        provider = mocker.patch(f"{MODULE}.get_permission_provider").return_value
+        provider.refresh.side_effect = error = WrongKeyBytesLengthError()
+        mocked_logger = mocker.patch(f"{MODULE}.logger", create=True)
+        assert _refresh_permissions() is None
+        mocked_logger.exception.assert_called_once_with(error)
 
 
 class TestCorePermissionProvidersUpdaterHelperFunctions:

@@ -10350,3 +10350,28 @@ GitHub's `build` run 51288364866 failed on Python 3.14 (3.12 passed) in `test_a_
 sent, and the body was read while the new page replaced it. Chrome 159 then says "Node with given id does not belong to the document" as a
 plain `WebDriverException`, not as a stale element. The page-load helper knew that since before, `wait_until` did not. Both use one check now;
 any other browser error still fails at once.
+
+## website/permissiondapp - the updater signs as the writer (2026-12-24)
+
+Not live yet: it waits for the submodule's commit "A writer who can't change votes, for the updater". From that commit on,
+`check_and_update_permission_dapp_boxes` signs with `WRITER_MAINNET_MNEMONIC` and `WRITER_MAINNET_ADDRESS`, not with `CREATOR_MAINNET_*`.
+Both have to be in the server's `permissiondapp/dapp/.env` before the website is deployed with it, or `permissionsupdater` can't write.
+Why and how: the submodule's `docs/logbook.md`.
+
+## website/core/permission_providers/updater.py - an error can't hang the updater any more (2026-12-24)
+
+`_refresh_permissions` logs its error in the worker process. Before, the pool sent it to the main process, and 30 of the Algorand SDK's
+errors can't be rebuilt there, because their classes take no arguments. `async_result.get()` then never returned and nothing was logged;
+only the unit's `RuntimeMaxSec=20h` ended that. A discount on a Subtopia tier would do it: its box is named `b_d`, and `encode_address`
+raises `WrongKeyBytesLengthError` for that. No tier has one now. Found while auditing the Permission dApp.
+
+**Discounts are still not safe.** While one exists, every run ends with that error before it writes anything, only now it's in the log and
+the updates go on once the discount is gone. Skipping its box is a change for the dApp (`network.py`, `fetch_subscriptions_from_boxes`).
+
+Tried with the real loop: such an error in the first cycle, three more cycles, a normal exit. The error is in the worker's own log and in
+`permissions_MainProcess*`, the one that the backup collects, because a forked worker inherits that handler.
+
+Not changed, but it matters before a move to Python 3.14, where a pool starts its workers with `forkserver`. Tried with that start method,
+the updater never runs a cycle, with or without this change: the settings put the dApp's folder first on `sys.path`, so a fresh worker
+finds the dApp's `utils.py` before the website's `utils`. A pool from `multiprocessing.get_context("fork")` would avoid it. The unit tests
+don't show it, because they replace the pool.
